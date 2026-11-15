@@ -1,9 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 
 export default function PrivateVariableSimulator() {
   const [person, setPerson] = useState(() => {
@@ -31,24 +28,24 @@ export default function PrivateVariableSimulator() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Private Variable Simulator</CardTitle>
-      </CardHeader>
-      <CardContent>
+    <div>
+      <div>
+        <h2>Private Variable Simulator</h2>
+      </div>
+      <div>
         <p className="mb-2">Name: {person.getName()}</p>
         <p className="mb-4">Age: {person.getAge()}</p>
         <div className="flex space-x-2">
-          <Input
+          <input
             type="number"
             value={newAge}
             onChange={(e) => setNewAge(e.target.value)}
             placeholder="Enter new age"
           />
-          <Button onClick={handleSetAge}>Set Age</Button>
+          <button onClick={handleSetAge}>Set Age</button>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
 

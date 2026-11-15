@@ -148,3 +148,4 @@ Combine lazy loading with responsive formats (e.g., AVIF/WebP) and adaptive reso
 | **`loading="lazy"`**       | 90% of web use cases              | Native, lightweight, requires dimensions (`width`/`height`) |
 | **`IntersectionObserver`** | Blurred previews, custom fade-ins | Flexible, allows custom `rootMargin` prefetching            |
 | **`fetchpriority="high"`** | LCP (Hero) image only             | **Never** lazy load your largest above-the-fold content     |
+  

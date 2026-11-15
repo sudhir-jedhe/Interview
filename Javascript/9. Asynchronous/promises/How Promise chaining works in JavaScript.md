@@ -115,3 +115,5 @@ getUser()
   .then(settings => { ... });
 
 ```
+
+

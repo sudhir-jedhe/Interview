@@ -1,4 +1,4 @@
-***  == vs ===.md ***
+***== vs ===.md***
 
 Here is a clean, structured guide breaking down **Event Delegation** and the inner workings of **Abstract Equality (`==`) vs. Strict Equality (`===`)** in JavaScript according to the official ECMAScript Specification (Abstract Equality Comparison Algorithm).
 
@@ -306,5 +306,103 @@ if (value == null) {
 if (value === null || value === undefined) {
   // ...
 }
+
+```
+
+In JavaScript, **strict equality (`===`)** compares both **value and type** without performing type conversion, whereas **loose equality (`==`)** attempts to convert operands of different types to a common type (abstract equality coercion) before comparing them.
+
+---
+
+### 1. Loose Equality (`==`) vs. Strict Equality (`===`)
+
+| Behavior                   | Strict Equality (`===`)                               | Loose Equality (`==`)                                                                                                 |
+| -------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Type Conversion**        | **None.** Different types immediately return `false`. | **Coerces operands** (usually toward numbers) when types differ.                                                      |
+| **Same-Type Operands**     | Compares values directly.                             | Behaves **identically** to `===`.                                                                                     |
+| **`null` vs. `undefined**` | `null === undefined` is `false`.                      | `null == undefined` is `true` (and neither equals anything else).                                                     |
+| **`NaN` Comparison**       | `NaN === NaN` is `false`.                             | `NaN == NaN` is `false`.                                                                                              |
+| **Signed Zeros**           | `+0 === -0` is `true`.                                | `+0 == -0` is `true`.                                                                                                 |
+| **Objects & Arrays**       | Compares **reference identity** in memory.            | Compares reference if both are objects; converts object to primitive (`ToPrimitive`) if compared against a primitive. |
+
+#### How Loose Equality Coercion Works (The Traps)
+
+When types differ in `a == b`, JavaScript follows a specific conversion hierarchy—most notably **converting booleans and strings to numbers**:
+
+```javascript
+// 1. Booleans are converted to numbers first (true -> 1, false -> 0)
+true == 1;          // true  (1 == 1)
+true == "1";        // true  (1 == 1)
+true == "true";     // false (1 == NaN) -> Classic interview trap!
+
+// 2. Empty strings and whitespace coerce to 0
+"" == 0;            // true  (0 == 0)
+"   \n\t " == 0;    // true  (0 == 0)
+
+// 3. Objects/Arrays coerce via .valueOf() / .toString()
+[1, 2] == "1,2";    // true  ([1, 2].toString() -> "1,2")
+[] == false;        // true  ([] -> "" -> 0, false -> 0)
+[] == ![];          // true  ([] -> 0, ![] -> false -> 0)
+
+```
+
+> **The One Legitimate Use Case for `==`:** Checking `value == null` catches **both** `null` and `undefined` in a single check without matching `0`, `""`, or `false`—making it equivalent to `value === null || value === undefined`.
+
+---
+
+### 2. The Complete List of Falsy Values in JavaScript
+
+JavaScript has **exactly 8 falsy values** (plus one legacy browser-only quirk). Every other value in the language is **truthy**.
+
+| #     | Falsy Value            | Type                         | Notes                                                                          |
+| ----- | ---------------------- | ---------------------------- | ------------------------------------------------------------------------------ |
+| **1** | `false`                | `boolean`                    | The Boolean `false` primitive.                                                 |
+| **2** | `0`                    | `number`                     | Positive zero.                                                                 |
+| **3** | `-0`                   | `number`                     | Negative zero (distinct in IEEE 754, falsy in boolean contexts).               |
+| **4** | `0n`                   | `bigint`                     | BigInt zero (and `-0n`, which normalizes to `0n`).                             |
+| **5** | `""` (or `''`, ` ` ``) | `string`                     | Empty string of length `0`.                                                    |
+| **6** | `null`                 | `object` *(historical bug)*  | Intentional absence of any object value.                                       |
+| **7** | `undefined`            | `undefined`                  | Uninitialized variable or missing property.                                    |
+| **8** | `NaN`                  | `number`                     | "Not-a-Number" result of invalid math operations.                              |
+| *(9)* | `document.all`         | `undefined` *(legacy quirk)* | Non-standard browser host object treated as falsy for backwards compatibility. |
+
+---
+
+### 3. Common Edge Cases with Falsy & Truthy Values
+
+#### A. Falsy Values Are Not All Loosely Equal (`==`) to Each Other
+
+A common misconception is that because two values are falsy, `a == b` must be `true`. In reality, falsy values fall into **three isolated groups** under `==`:
+
+1. **`false`, `0`, `-0`, `0n`, `""**` all loosely equal each other (`"" == 0`, `0 == false`, `0n == ""`).
+2. **`null` and `undefined**` loosely equal each other, and **nothing else** (`null == false` is `false`, `null == 0` is `false`).
+3. **`NaN`** does not equal anything—not even itself (`NaN == NaN` is `false`).
+
+#### B. Surprisingly Truthy Values
+
+Because anything outside the 8 falsy values is truthy, these common expressions evaluate to `true` in `if (...)` conditions:
+
+```javascript
+Boolean([]);              // true (empty arrays are objects -> truthy)
+Boolean({});              // true (empty objects are truthy)
+Boolean("0");             // true (non-empty string)
+Boolean("false");         // true (non-empty string)
+Boolean("   ");           // true (whitespace-only string has length > 0)
+Boolean(new Boolean(false)); // true (wrapper objects are objects -> truthy!)
+Boolean(new Number(0));      // true (wrapper object -> truthy!)
+Boolean(Infinity);        // true
+Boolean(-Infinity);       // true
+
+```
+
+#### C. `Object.is()` for Exact Identity (`NaN` and `-0`)
+
+When `===` is not precise enough—specifically when distinguishing `+0` from `-0` or checking if a value is `NaN`—use `Object.is()`:
+
+```javascript
+NaN === NaN;          // false
+Object.is(NaN, NaN);  // true
+
++0 === -0;            // true
+Object.is(+0, -0);    // false
 
 ```

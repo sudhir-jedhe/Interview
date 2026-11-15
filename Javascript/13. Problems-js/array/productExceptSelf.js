@@ -89,3 +89,6 @@ console.log(maxExceptSelf([1, 5, 3]));                 // [5, 3, 5]
 console.log(prefixProducts([1, 2, 3, 4]));             // [1, 2, 6, 24]
 
 module.exports = { productExceptSelf, productExceptSelfDivision, sumExceptSelf, maxExceptSelf, prefixProducts };
+
+
+
