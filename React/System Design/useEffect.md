@@ -1,2 +1,0 @@
-***  useEffect.md ***
-
