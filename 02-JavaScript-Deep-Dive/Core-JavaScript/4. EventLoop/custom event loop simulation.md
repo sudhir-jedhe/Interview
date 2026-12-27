@@ -628,3 +628,519 @@ loop.start();
 
 1. **Microtask Enclosure:** `CustomPromise` delegates all `.then()` handlers to `eventLoop.queueMicrotask()`. Even if a promise is already fulfilled, `.then()` callbacks are forced to run asynchronously in the next microtask turn.
 2. **Chainability:** Every `.then()` call creates and returns a new `CustomPromise` instance bound to the same `CustomEventLoop`, maintaining proper microtask ordering across deep promise chains.
+
+*****************************************
+
+# **Custom Event Loop Simulation in JavaScript — Review and Interview Notes**
+
+Your document progresses through four important topics:
+
+1. Building a custom Event Loop.
+2. Simulating synchronous tasks, microtasks, macrotasks, and timers.
+3. Understanding Node.js Event Loop phases.
+4. Implementing a custom Promise that integrates with the custom Event Loop.
+
+The concepts are useful for senior JavaScript interviews. However, **the implementations are educational simulations, not accurate replicas of the browser or Node.js runtime**. There are several important issues to correct before using this code in an interview.
+
+## **1. First implementation:&#x20;**`EventLoop`
+
+Your first implementation uses:
+
+- `callStack`
+- `eventQueue`
+- `microTaskQueue`
+- `setTimeout()`
+
+### **Issues in the implementation**
+
+| Code or concept                            | Issue                                                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `callStack.shift()`                        | A real call stack uses LIFO behavior, not FIFO.                                                   |
+| `callStack.push(eventTask)`                | Moving an event callback into a simulated stack is not equivalent to actual JavaScript execution. |
+| `simulateAsyncBehavior()`                  | Creates a real timer outside the simulated event loop.                                            |
+| `setTimeout()` inside every loop iteration | Schedules unnecessary native timers, even when no useful work remains.                            |
+| `while (callStack.length > 0)`             | The simulation can finish while asynchronous work is still pending.                               |
+
+**Important:** JavaScript's actual call stack is managed by the runtime. We can simulate a stack using an array, but we cannot reproduce the real runtime call stack merely by storing callback functions.
+
+## **2. Second implementation:&#x20;**`CustomEventLoop`
+
+This is the more advanced implementation in your notes.
+
+It introduces four queues or mechanisms:
+
+```javascript
+class CustomEventLoop {
+  constructor() {
+    this.callStack = [];
+    this.microtaskQueue = [];
+    this.macrotaskQueue = [];
+    this.timers = [];
+    this.isRunning = false;
+  }
+}
+```
+
+### **What is good?**
+
+- Separates microtasks from macrotasks.
+- Supports timer delays.
+- Drains microtasks before processing the next macrotask.
+- Processes one macrotask per simulated tick.
+- Uses a running flag to prevent multiple loop starts.
+
+### **Important problems**
+
+**Problem 1:&#x20;**`runSync()`**&#x20;doesn't really simulate a call stack.**
+
+```javascript
+runSync(task, ...args) {
+  this.callStack.push({ task, args });
+  this._processCallStack();
+}
+```
+
+Because `_processCallStack()` runs immediately, synchronous work is executed before `start()` is called. This is acceptable for a small demonstration, but the simulated stack is not coordinating all execution in the same way as the actual JavaScript runtime.
+
+**Problem 2:&#x20;**`setImmediate()`**&#x20;is Node.js-specific.**
+
+```javascript
+setImmediate(tick);
+```
+
+This is not a standard browser API. Your implementation therefore cannot be described as a browser-compatible Event Loop simulator.
+
+**Problem 3: The timer polling can waste CPU.**
+
+```javascript
+if (this.timers.length > 0) {
+  setImmediate(tick);
+}
+```
+
+If a timer is scheduled for several seconds later, this repeatedly schedules loop iterations while waiting. That creates unnecessary CPU activity.
+
+A better simulator would schedule the next wake-up based on the nearest timer deadline rather than continuously polling.
+
+**Problem 4: The loop doesn't model rendering.**
+
+Browsers can perform rendering work at appropriate points between tasks. Your simulation has no rendering phase, so it cannot demonstrate the complete browser rendering lifecycle.
+
+**Problem 5: Exceptions are swallowed.**
+
+```javascript
+catch (err) {
+  console.error("Error in macrotask:", err);
+}
+```
+
+This is a deliberate simulator design choice, not an exact reproduction of JavaScript's uncaught exception handling.
+
+### **Understanding the demonstration**
+
+Your example schedules two microtasks, one timer, and one synchronous callback.
+
+The expected simplified output is:
+
+```plaintext
+--- Enqueuing Tasks ---
+1. Synchronous Execution
+2. Microtask 1
+3. Microtask 2
+4. Macrotask 1 (setTimeout 0)
+5. Microtask inside Macrotask 1
+
+[EventLoop] All queues empty. Execution finished.
+```
+
+This illustrates the intended ordering correctly, assuming the simulator has processed the synchronous callback and reached its first microtask checkpoint.
+
+The important rule is:
+
+**After a task completes, microtasks are processed before the runtime proceeds to another task. Microtasks added while draining the queue are also processed before that checkpoint finishes.**
+
+## **3. Node.js Event Loop — Important corrections**
+
+Your Node.js section is useful, but two distinctions are important.
+
+### **Node.js phases**
+
+The six commonly documented phases are:
+
+| Phase             | Responsibility                                                  |
+| ----------------- | --------------------------------------------------------------- |
+| Timers            | Executes eligible `setTimeout()` and `setInterval()` callbacks. |
+| Pending callbacks | Executes certain deferred system-level I/O callbacks.           |
+| Idle, prepare     | Internal Node.js operations.                                    |
+| Poll              | Retrieves and processes I/O events and callbacks.               |
+| Check             | Executes `setImmediate()` callbacks.                            |
+| Close callbacks   | Handles certain close events, such as socket closure.           |
+
+[Understanding the Node.js Event Loop and Asynchronous Flow - DEV Community](https://images.openai.com/static-rsc-4/bab64POUNwgtMmAoXFeW7fSrk6eVlViIWuDEYArSL9TYkdb0JeiEqFopkR-OclmzVUEfElmEv_nndTGYRV0Uj3mrFo5noz3pkrd4PoUvuF61mK9d2_fF3f4ETWyHcrPxla0_cB_NB2-JfaO5PfRw14j5i-q7MwvlucYwSviZKqk?purpose=inline)
+
+[dev.to](https://dev.to/ayako_yk/understanding-the-nodejs-event-loop-and-asynchronous-flow-2ob3?utm_source=chatgpt.com)
+
+Note that Node.js uses libuv, and its timer scheduling behavior has changed across versions. In particular, since libuv 1.45 (used by Node.js 20 and later), timers are run after the poll phase rather than both before and after it as in earlier behavior. The six-phase diagram is a conceptual model, not a guarantee that every callback executes in a fixed simplistic sequence.
+
+### `process.nextTick()`**&#x20;versus Promise microtasks**
+
+Your notes say that Node.js has two microtask queues. This is a useful simplification, but technically `process.nextTick()` uses a separate next-tick queue.
+
+A practical priority model in ordinary CommonJS execution is:
+
+1. Current synchronous JavaScript.
+2. `process.nextTick()` callbacks.
+3. Promise reactions and `queueMicrotask()` callbacks.
+4. Event Loop phase callbacks.
+
+Example:
+
+```javascript
+console.log("Start");
+
+process.nextTick(() => {
+  console.log("Next Tick");
+});
+
+Promise.resolve().then(() => {
+  console.log("Promise");
+});
+
+queueMicrotask(() => {
+  console.log("Queue Microtask");
+});
+
+console.log("End");
+```
+
+Typical CommonJS output:
+
+```plaintext
+Start
+End
+Next Tick
+Promise
+Queue Microtask
+```
+
+The ordering between Promise reactions and `queueMicrotask()` here follows their enqueue order.
+
+**Interview distinction:** ESM execution can produce different observations involving `process.nextTick()` and Promise callbacks because module evaluation itself runs through Promise-based machinery. Avoid claiming that the simplified priority example applies identically to every Node.js execution context.
+
+### `setTimeout()`**&#x20;versus&#x20;**`setImmediate()`
+
+Your two examples are valuable interview questions.
+
+**Scenario 1: Top-level execution**
+
+```javascript
+setTimeout(() => console.log("setTimeout"), 0);
+
+setImmediate(() => console.log("setImmediate"));
+```
+
+The ordering is not guaranteed. Either callback can execute first.
+
+**Scenario 2: Inside an I/O callback**
+
+```javascript
+const fs = require("node:fs");
+
+fs.readFile(__filename, () => {
+  setTimeout(() => console.log("setTimeout"), 0);
+
+  setImmediate(() => console.log("setImmediate"));
+});
+```
+
+Typical and documented behavior: `setImmediate()` runs first.
+
+Why? The I/O callback executes during poll processing, and Node.js proceeds to the check phase, where the `setImmediate()` callback is processed.
+
+## **4. Custom Promise implementation — review**
+
+Your implementation introduces the right basic Promise concepts:
+
+- `PENDING`
+- `FULFILLED`
+- `REJECTED`
+- `resolve()`
+- `reject()`
+- `then()`
+- `catch()`
+- Promise chaining
+- Microtask scheduling
+
+However, there is an important technical issue with the claim that it is **Promises/A+ compliant**.
+
+Not fully Promises/A+ compliant
+
+### **What is missing?**
+
+| Requirement                           | Your implementation                         |
+| ------------------------------------- | ------------------------------------------- |
+| Three Promise states                  | Implemented                                 |
+| Only one settlement                   | Partially implemented                       |
+| Asynchronous `.then()` callbacks      | Implemented when the custom loop is running |
+| Promise chaining                      | Basic implementation                        |
+| Handler return-value adoption         | Only supports `CustomPromise`               |
+| Native thenable assimilation          | Missing                                     |
+| Self-resolution rejection             | Missing                                     |
+| Complete Promise resolution procedure | Missing                                     |
+| Static `reject`, `all`, `race`, etc.  | Missing                                     |
+
+### **Most important issue: Thenable assimilation**
+
+Consider:
+
+```javascript
+const thenable = {
+  then(resolve) {
+    resolve("Success");
+  }
+};
+```
+
+A compliant Promise resolution procedure must assimilate objects with a callable `then` method, not just instances of your own `CustomPromise`.
+
+Your code checks:
+
+```javascript
+if (value instanceof CustomPromise) {
+  return value.then(resolve, reject);
+}
+```
+
+This is insufficient.
+
+The standard Promise resolution procedure also needs to handle:
+
+- Native Promises.
+- Custom thenables.
+- Thenables that resolve asynchronously.
+- Thenables that reject.
+- Thenables that throw.
+- A Promise resolving to itself.
+
+### **Another important issue: the custom loop must be running**
+
+Your Promise schedules callbacks using:
+
+```javascript
+this.eventLoop.queueMicrotask(callback);
+```
+
+That is fine for a custom scheduler, but it means a callback can remain queued indefinitely if the custom event loop is not started or resumed.
+
+A real JavaScript Promise uses the runtime's own microtask scheduling mechanism; it doesn't depend on a manually started event loop object.
+
+**Interview takeaway:** Your code is a useful learning implementation of a Promise-like abstraction, but don't describe it as a production-ready or fully standards-compliant Promise implementation.
+
+## **5. How to improve the custom Event Loop simulator**
+
+For interview preparation, I recommend keeping the simulator intentionally simple. Don't try to recreate V8 or libuv.
+
+Here is a cleaner educational version that demonstrates the core scheduling rules:
+
+```javascript
+class SimpleEventLoop {
+  constructor() {
+    this.microtasks = [];
+    this.tasks = [];
+    this.running = false;
+  }
+
+  queueMicrotask(callback) {
+    this.microtasks.push(callback);
+  }
+
+  queueTask(callback) {
+    this.tasks.push(callback);
+  }
+
+  runMicrotasks() {
+    while (this.microtasks.length > 0) {
+      const callback = this.microtasks.shift();
+      callback();
+    }
+  }
+
+  runNextTask() {
+    if (this.tasks.length === 0) {
+      return false;
+    }
+
+    const callback = this.tasks.shift();
+
+    callback();
+
+    // Drain microtasks after each task.
+    this.runMicrotasks();
+
+    return true;
+  }
+
+  run() {
+    if (this.running) return;
+
+    this.running = true;
+
+    // Process the initial microtask checkpoint.
+    this.runMicrotasks();
+
+    // Process one task at a time.
+    while (this.runNextTask()) {
+      // Continue until there are no more tasks.
+    }
+
+    this.running = false;
+  }
+}
+
+const loop = new SimpleEventLoop();
+
+console.log("Start");
+
+loop.queueTask(() => {
+  console.log("Task 1");
+
+  loop.queueMicrotask(() => {
+    console.log("Microtask inside Task 1");
+  });
+});
+
+loop.queueMicrotask(() => {
+  console.log("Microtask 1");
+});
+
+loop.queueTask(() => {
+  console.log("Task 2");
+});
+
+console.log("End");
+
+loop.run();
+```
+
+Output:
+
+```plaintext
+Start
+End
+Microtask 1
+Task 1
+Microtask inside Task 1
+Task 2
+```
+
+This is still a simplified scheduler. It does not implement real timers, browser rendering, I/O, error propagation, or the complete JavaScript execution stack.
+
+Its purpose is to demonstrate task and microtask ordering.
+
+## **6. Senior React developer — real-world connection**
+
+Understanding the Event Loop is useful when debugging React applications.
+
+Consider an API request:
+
+```javascript
+import { useEffect, useState } from "react";
+
+function UserProfile() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchUser() {
+      try {
+        const response = await fetch("/api/user");
+        const data = await response.json();
+
+        setUser(data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchUser();
+  }, []);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  return <h2>{user?.name}</h2>;
+}
+```
+
+Execution flow:
+
+1. React renders the component.
+2. React commits the initial UI.
+3. The effect runs according to React's effect scheduling.
+4. `fetch()` initiates an asynchronous network request.
+5. JavaScript can continue executing other work.
+6. When the response becomes available, Promise continuations execute through microtask scheduling.
+7. State updates are scheduled by React.
+8. React processes the update and renders the component again.
+9. The updated UI is committed, and the browser gets an opportunity to display it.
+
+**Important interview point:** The Promise microtask queue and React's rendering scheduler are different mechanisms. A Promise resolving does not mean React immediately paints the updated UI.
+
+## **7. Interview questions and answers**
+
+**Q1. Can we implement JavaScript's actual Event Loop using JavaScript?**
+
+Not completely. We can build a simplified scheduler that models task queues and microtask ordering. The actual Event Loop is managed by the JavaScript runtime and host environment.
+
+**Q2. Why do Promise callbacks execute before&#x20;**`setTimeout()`**&#x20;callbacks?**
+
+Promise reactions are microtasks. Timer callbacks are tasks. After the current synchronous execution finishes, the runtime performs a microtask checkpoint before selecting another task.
+
+**Q3. What happens if a microtask continuously schedules another microtask?**
+
+The microtask checkpoint may never finish. This can starve timers, other tasks, and browser rendering opportunities.
+
+**Q4. What is the difference between browser and Node.js Event Loops?**
+
+Browsers follow the HTML Event Loop model, which includes task sources, microtask checkpoints, and rendering opportunities. Node.js uses libuv phases and also has Node-specific scheduling mechanisms such as `process.nextTick()` and `setImmediate()`.
+
+**Q5. What is the difference between&#x20;**`setImmediate()`**&#x20;and&#x20;**`setTimeout()`**?**
+
+`setImmediate()` executes in Node.js's check phase. `setTimeout()` executes when its timer threshold has elapsed and its callback becomes eligible in the timers processing. Their ordering at top level is not guaranteed.
+
+**Q6. Why does&#x20;**`.then()`**&#x20;return another Promise?**
+
+It enables chaining. The new Promise adopts the result returned by the handler, including fulfilled values, rejected results, and thenables.
+
+**Q7. Is&#x20;**`process.nextTick()`**&#x20;the same as&#x20;**`queueMicrotask()`**?**
+
+No. Node.js maintains a separate next-tick queue. In typical CommonJS execution, next-tick callbacks are processed before Promise and `queueMicrotask()` callbacks.
+
+**Q8. Does&#x20;**`await`**&#x20;block the JavaScript main thread?**
+
+No. It suspends the execution of the async function while allowing other JavaScript work to run. The continuation is scheduled asynchronously.
+
+## **8. Final revision summary**
+
+| Topic                | What to remember                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------ |
+| Custom Event Loop    | Educational simulation, not actual runtime implementation                            |
+| Call Stack           | LIFO execution model                                                                 |
+| Microtask Queue      | Promise callbacks and `queueMicrotask()`                                             |
+| Task Queue           | Timer callbacks and other scheduled tasks                                            |
+| Microtask checkpoint | Drains microtasks, including newly added ones                                        |
+| Browser Event Loop   | Includes rendering opportunities                                                     |
+| Node.js Event Loop   | Uses libuv phases                                                                    |
+| `process.nextTick()` | Separate Node.js next-tick queue                                                     |
+| `setImmediate()`     | Node.js check phase                                                                  |
+| Custom Promise       | Must implement Promise resolution and thenable assimilation for standards compliance |
+| React                | React scheduling and browser Event Loop are separate concerns                        |
+
+**My recommendation:** Keep this topic as an advanced JavaScript interview chapter. Focus on explaining the real Event Loop accurately, then use the custom simulator to demonstrate your understanding. You do not need to memorize every line of a custom Promise implementation.
+
+*Source reviewed: your uploaded `custom event loop simulation.md` notes.*&#x20;
+
+Pasted text(9).txt

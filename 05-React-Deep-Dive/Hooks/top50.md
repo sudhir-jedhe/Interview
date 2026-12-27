@@ -1981,3 +1981,252 @@ describe('react-use-kit production fixes', () => {
 });
 
 ```
+
+Here are the drop-in patched versions of **`useMap`**, **`useCountdown`**, **`useList`**, and **`useLocalStorage`** for `src/index.ts` in **`react-use-kit`**.
+
+---
+
+### **1. `useMap` (Fixes Compile-Breaking Syntax Error)**
+
+Removes the stray `>` after `useState` and adds explicit `>` typing.
+
+```ts
+// ============================================================================
+// 20. useMap
+// ============================================================================
+export function useMap<K, V>(initialValue?: [K, V][]) {
+  const [map, setMap] = useState>(() => new Map(initialValue));
+
+  const set = useCallback((key: K, value: V) => {
+    setMap((prev) => {
+      const next = new Map(prev);
+      next.set(key, value);
+      return next;
+    });
+  }, []);
+
+  const remove = useCallback((key: K) => {
+    setMap((prev) => {
+      if (!prev.has(key)) return prev;
+      const next = new Map(prev);
+      next.delete(key);
+      return next;
+    });
+  }, []);
+
+  const clear = useCallback(() => {
+    setMap((prev) => (prev.size === 0 ? prev : new Map()));
+  }, []);
+
+  return [map, { set, remove, clear }] as const;
+}
+
+```
+
+---
+
+### **2. `useCountdown` (Fixes Impure `setIsRunning(false)` Inside `setCount` Updater)**
+
+Moves the completion check into a `useEffect` so `setCount`'s updater stays completely pure under React 18/19 Strict Mode double-invocation.
+
+```ts
+// ============================================================================
+// 45. useCountdown (Drift-free interval + pure state updaters)
+// ============================================================================
+export function useCountdown(initialSeconds: number, interval = 1000) {
+  const [count, setCount] = useState(initialSeconds);
+  const [isRunning, setIsRunning] = useState(false);
+
+  const start = useCallback(() => {
+    setCount((c) => (c > 0 ? c : initialSeconds));
+    setIsRunning(true);
+  }, [initialSeconds]);
+
+  const stop = useCallback(() => setIsRunning(false), []);
+
+  const reset = useCallback(() => {
+    setIsRunning(false);
+    setCount(initialSeconds);
+  }, [initialSeconds]);
+
+  // Stop the timer cleanly when count reaches 0 (keeps updater pure)
+  useEffect(() => {
+    if (count === 0 && isRunning) {
+      setIsRunning(false);
+    }
+  }, [count, isRunning]);
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const timer = setInterval(() => {
+      setCount((c) => (c <= 1 ? 0 : c - 1));
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, [isRunning, interval]);
+
+  return [count, { start, stop, reset, isRunning }] as const;
+}
+
+```
+
+---
+
+### **3. `useList` (Fixes Negative-Index `slice` Bug + No-Op Bounds Guards)**
+
+Guards `updateAt` and `removeAt` against negative or out-of-range indices so they never corrupt the array via `slice(0, -1)` or trigger pointless re-renders.
+
+```ts
+// ============================================================================
+// 16. useList
+// ============================================================================
+export function useList<T>(defaultList: T[] = []) {
+  const [list, setList] = useState<T[]>(defaultList);
+
+  const set = useCallback((newList: T[]) => setList(newList), []);
+
+  const push = useCallback(
+    (...elements: T[]) => setList((l) => [...l, ...elements]),
+    []
+  );
+
+  const updateAt = useCallback((index: number, element: T) => {
+    setList((l) => {
+      if (index < 0 || index >= l.length) return l;
+      if (Object.is(l[index], element)) return l;
+      return [...l.slice(0, index), element, ...l.slice(index + 1)];
+    });
+  }, []);
+
+  const removeAt = useCallback((index: number) => {
+    setList((l) => {
+      if (index < 0 || index >= l.length) return l;
+      return [...l.slice(0, index), ...l.slice(index + 1)];
+    });
+  }, []);
+
+  const clear = useCallback(() => {
+    setList((l) => (l.length === 0 ? l : []));
+  }, []);
+
+  return [list, { set, push, updateAt, removeAt, clear }] as const;
+}
+
+```
+
+---
+
+### **4. `useLocalStorage` (Fixes Strict Mode Side Effects Inside State Updater)**
+
+Tracks the latest value in a `ref` and computes `nextValue` **outside** the `setStoredValue` updater, so `window.localStorage.setItem` and `window.dispatchEvent` only fire once per call—even in dev Strict Mode—while still handling rapid back-to-back functional updates without stale closures.
+
+```ts
+// ============================================================================
+// 17. useLocalStorage (Next.js SSR hydration safe + pure Strict Mode writes)
+// ============================================================================
+export interface StorageOptions {
+  /** Set to false to defer reading storage until after hydration (prevents Next.js hydration mismatch) */
+  initializeWithValue?: boolean;
+}
+
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+  options: StorageOptions = {}
+) {
+  const { initializeWithValue = false } = options;
+
+  const readValue = useCallback((): T => {
+    if (!isBrowser) return initialValue;
+    try {
+      const item = window.localStorage.getItem(key);
+      return item !== null ? (JSON.parse(item) as T) : initialValue;
+    } catch {
+      return initialValue;
+    }
+  }, [key, initialValue]);
+
+  const [storedValue, setStoredValue] = useState<T>(() =>
+    initializeWithValue ? readValue() : initialValue
+  );
+
+  // Ref tracks the latest value synchronously across rapid consecutive updates
+  const latestValueRef = useRef<T>(storedValue);
+  useEffect(() => {
+    latestValueRef.current = storedValue;
+  }, [storedValue]);
+
+  const setValue = useCallback(
+    (value: T | ((val: T) => T)) => {
+      try {
+        const nextValue =
+          value instanceof Function ? value(latestValueRef.current) : value;
+
+        // Update ref synchronously so back-to-back calls see the latest value
+        latestValueRef.current = nextValue;
+        setStoredValue(nextValue);
+
+        if (isBrowser) {
+          window.localStorage.setItem(key, JSON.stringify(nextValue));
+          window.dispatchEvent(
+            new CustomEvent('local-storage', { detail: { key } })
+          );
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [key]
+  );
+
+  const removeValue = useCallback(() => {
+    latestValueRef.current = initialValue;
+    setStoredValue(initialValue);
+
+    if (isBrowser) {
+      window.localStorage.removeItem(key);
+      window.dispatchEvent(
+        new CustomEvent('local-storage', { detail: { key } })
+      );
+    }
+  }, [key, initialValue]);
+
+  useEffect(() => {
+    const value = readValue();
+    latestValueRef.current = value;
+    setStoredValue(value);
+  }, [key, readValue]);
+
+  useEffect(() => {
+    if (!isBrowser) return;
+
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.storageArea === window.localStorage && event.key === key) {
+        const value = readValue();
+        latestValueRef.current = value;
+        setStoredValue(value);
+      }
+    };
+
+    const handleLocalDispatch = (event: Event) => {
+      const customEvent = event as CustomEvent<{ key: string }>;
+      if (customEvent.detail?.key === key) {
+        const value = readValue();
+        latestValueRef.current = value;
+        setStoredValue(value);
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('local-storage', handleLocalDispatch);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('local-storage', handleLocalDispatch);
+    };
+  }, [key, readValue]);
+
+  return [storedValue, setValue, removeValue] as const;
+}
+
+```

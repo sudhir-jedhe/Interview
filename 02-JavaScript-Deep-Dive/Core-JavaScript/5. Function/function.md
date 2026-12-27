@@ -897,7 +897,7 @@ Most teams avoid it.
 | Has Name        | ✅                    | Optional            | Usually Variable Name | ❌                    |
 | Has own `this`  | ✅                    | ✅                   | ❌                     | ✅                    |
 | Constructor     | ✅                    | ✅                   | ❌                     | ✅                    |
-| Common in React | ⚠️                   | ✅                   | ✅✅                    | ❌                    |
+| Common in React | ⚠️                    | ✅                   | ✅✅                    | ❌                    |
 
 ***
 
@@ -1196,7 +1196,7 @@ for consistency.
 | Can Call Before Definition | ✅ Yes                | ❌ No                |
 | Assigned to Variable       | ❌ No                 | ✅ Yes               |
 | Good for Utilities         | ✅                    | ✅                   |
-| Common in React            | ⚠️                   | ✅                   |
+| Common in React            | ⚠️                    | ✅                   |
 
 ***
 
@@ -1839,3 +1839,829 @@ Better readability
 # Senior Interview Answer
 
 > The biggest difference is that function expressions have their own `this`, `arguments`, and can be used as constructors, whereas arrow functions do not. Arrow functions inherit `this` from the surrounding scope (lexical `this`), support concise syntax with implicit returns, and are commonly used in React components, callbacks, and array operations. Function expressions are preferred when constructor behaviour, dynamic `this`, or the `arguments` object is required. [\[Siddhi Ahi...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HiTech-SLF%20AI-interview%20reports/Siddhi%20Ahire_00002425_AI_Inteview_Evaluation.pdf?web=1)
+
+***********************
+
+JavaScript Functions – Complete Senior Interview Preparation
+Your notes cover many important JavaScript function concepts. They are a good foundation for senior JavaScript and React interviews.
+
+However, there are a few inaccuracies and some advanced concepts worth adding. I'll organize them into a learning guide, correct the code, and highlight the questions interviewers commonly ask.
+
+1. Higher-order functions
+A higher-order function (HOF) is a function that does at least one of these:
+1. Accepts another function as an argument.
+1. Returns another function.
+A. Function returning another function
+function higherOrderFunction() {
+  function displayHello() {
+    console.log("Hello");
+  }
+
+  return displayHello;
+}
+
+const func = higherOrderFunction();
+
+func(); // Hello
+
+Notice:
+return displayHello;
+
+We return the function reference, not its execution result.
+
+Compare:
+return displayHello;   // Returns function
+return displayHello(); // Executes function and returns its result
+
+B. Function accepting another function
+function callbackExecutor(callback) {
+  if (typeof callback === "function") {
+    callback();
+  }
+}
+
+function callbackFunc() {
+  console.log("Callback executed");
+}
+
+callbackExecutor(callbackFunc);
+
+Output:
+Callback executed
+
+Real-world React example
+const users = [
+  { id: 1, name: "John", active: true },
+  { id: 2, name: "David", active: false },
+  { id: 3, name: "Smith", active: true }
+];
+
+const activeUsers = users.filter(user => user.active);
+
+console.log(activeUsers);
+
+Here, filter() is a higher-order function because it accepts a callback.
+
+Interview takeaway: map(), filter(), reduce(), forEach(), setTimeout() and custom callback executors are common examples of higher-order function usage.
+2. Arguments object vs Rest parameters
+Your explanation is correct, but there are some important differences.
+A. Arguments object
+function printArguments() {
+  console.log(arguments);
+}
+
+printArguments(10, "Hello", true);
+
+Output:
+[Arguments] { 0: 10, 1: "Hello", 2: true }
+
+Important characteristics:
+
+- Available inside regular functions.
+- Array-like, but not a real array.
+- Contains all arguments passed to the function.
+- Not available as its own binding inside arrow functions.
+Convert it into an array:
+function printArguments() {
+  const args = Array.from(arguments);
+
+  args.forEach(value => console.log(value));
+}
+
+B. Rest parameters
+function printArguments(...args) {
+  console.log(args);
+}
+
+printArguments(10, "Hello", true);
+
+Output:
+[10, "Hello", true]
+
+Rest parameters create a real array.
+Feature Arguments Rest parameters
+Type Array-like object Array
+Available in regular functions Yes Yes
+Own binding in arrow functions No Yes, if declared
+Array methods Not directly Yes
+Syntax arguments ...args
+Recommendation: Prefer rest parameters in modern JavaScript.
+3. Function length vs arguments.length
+Your fourth example works for its specific case, but there is an important distinction.
+function sum(a, b, c) {
+  console.log(sum.length);
+  console.log(arguments.length);
+}
+
+sum(10, 20, 30);
+
+Output:
+3
+3
+
+- sum.length gives the number of formal parameters before the first default parameter or rest parameter.
+- arguments.length gives the actual number of arguments passed.
+Example: Different number of arguments
+function sum(a, b, c) {
+  console.log(sum.length);
+  console.log(arguments.length);
+}
+
+sum(10, 20);
+
+Output:
+3
+2
+
+Default parameter example
+function calculate(a, b = 10, c) {
+  console.log(calculate.length);
+}
+
+calculate(5);
+
+Output:
+1
+
+Why? The function's length stops counting at the first default parameter.
+Rest parameter example
+function calculate(a, b, ...rest) {
+  console.log(calculate.length);
+}
+
+calculate(1, 2, 3, 4);
+
+Output:
+2
+
+Interview question: Does JavaScript enforce the number of function arguments?
+
+No. JavaScript functions can receive fewer or more arguments than declared. Missing parameters become undefined unless defaults apply.
+4. Four common ways to create functions
+A. Function declaration
+function add(a, b) {
+  return a + b;
+}
+
+console.log(add(10, 20));
+
+Characteristics:
+
+- Named function.
+- Hoisted with its function definition.
+- Can be called before its declaration in the applicable scope.
+sayHello();
+
+function sayHello() {
+  console.log("Hello");
+}
+
+Output:
+Hello
+
+B. Function expression
+const add = function(a, b) {
+  return a + b;
+};
+
+Characteristics:
+
+- Function assigned to a variable.
+- Can be anonymous or named.
+- Cannot be invoked through that variable before initialization when declared with const or let.
+C. Arrow function
+const add = (a, b) => a + b;
+
+Characteristics:
+
+- Concise syntax.
+- Lexical this.
+- No own arguments.
+- Cannot be used as a constructor.
+- Supports implicit return for expression bodies.
+D. Function constructor
+const add = new Function(
+  "a",
+  "b",
+  "return a + b"
+);
+
+console.log(add(10, 20)); // 30
+
+Characteristics:
+
+- Creates a function dynamically at runtime.
+- Does not capture local lexical variables.
+- Parses function source dynamically.
+- Can introduce code-injection risks when constructed from untrusted input.
+Avoid it in ordinary application code.
+Comparison
+Feature Declaration Expression Arrow Constructor
+Function definition Yes Yes Yes Dynamic
+Own this Yes Yes No Yes
+Own arguments Yes Yes No Yes
+Can use new Yes Usually yes No Yes
+Lexical this No No Yes No
+Captures lexical scope Yes Yes Yes No
+Note: Function expressions can be anonymous or named. Generator and async functions are additional function forms, so these four are common forms rather than an exhaustive list.
+
+5. Hoisting – Important interview concept
+JavaScript creates execution contexts before executing code.
+
+During this process, declarations are processed according to their type.
+Function declaration
+printHello();
+
+function printHello() {
+  console.log("Hello");
+}
+
+Output:
+Hello
+
+The function can be called before its declaration.
+Function expression with var
+console.log(printHello);
+
+var printHello = function() {
+  console.log("Hello");
+};
+
+printHello();
+
+Output:
+undefined
+Hello
+
+Why?
+
+Conceptually, the var declaration is initialized to undefined before execution. The function assignment happens later.
+Function expression with let or const
+printHello();
+
+const printHello = function() {
+  console.log("Hello");
+};
+
+Output:
+ReferenceError
+
+The variable is in the temporal dead zone until initialization.
+Important correction to your notes
+Instead of saying:
+Function expressions are not hoisted.
+
+Say:
+Function expressions themselves are not hoisted as callable function definitions. Their containing variable declarations follow their own hoisting rules.
+
+1. Arrow functions vs normal functions
+This is particularly important for React interviews.
+A. this
+Normal function:
+const person = {
+  name: "John",
+
+  greet: function() {
+    console.log(this.name);
+  }
+};
+
+person.greet(); // John
+
+Arrow function:
+const person = {
+  name: "John",
+
+  greet: () => {
+    console.log(this.name);
+  }
+};
+
+person.greet(); // Does not refer to person.name
+
+B. Arguments
+Normal function:
+function print() {
+  console.log(arguments);
+}
+
+print(10, 20, 30);
+
+Arrow function:
+const print = (...args) => {
+  console.log(args);
+};
+
+print(10, 20, 30);
+
+C. Constructor
+Normal function:
+function Person(name) {
+  this.name = name;
+}
+
+const person = new Person("John");
+
+console.log(person.name); // John
+
+Arrow function:
+const Person = name => {
+  this.name = name;
+};
+
+const person = new Person("John"); // TypeError
+
+D. Prototype
+function normalFunction() {}
+
+const arrowFunction = () => {};
+
+console.log(normalFunction.prototype); // Object
+console.log(arrowFunction.prototype);  // undefined
+
+Normal constructible functions generally have a prototype property. Arrow functions do not.
+Comparison
+Feature Normal function Arrow function
+Own this Yes No
+Own arguments Yes No
+Constructor Yes, if constructible No
+Own prototype property Usually yes if constructible No
+call/apply/bind can change this Yes No
+Implicit return No Yes
+Generator form Possible with function* Not supported
+One correction: Not every normal function is constructible. For example, generator functions and async functions cannot be used with new.
+7. IIFE – Immediately Invoked Function Expression
+IIFE executes immediately after being defined.
+(function() {
+  console.log("IIFE executed");
+})();
+
+Output:
+IIFE executed
+
+Why use IIFE?
+Traditionally, IIFEs were used to create private scopes and avoid polluting the global namespace.
+(function() {
+  const secret = "private";
+
+  console.log(secret);
+})();
+
+console.log(secret); // ReferenceError
+
+IIFE with arguments
+(function(name) {
+  console.log(`Hello ${name}`);
+})("John");
+
+Output:
+Hello John
+
+IIFE returning a value
+const randomNumber = (function() {
+  return Math.floor(Math.random() * 100);
+})();
+
+console.log(randomNumber);
+
+Async IIFE
+Useful when you need to use await inside a non-async outer context.
+(async function() {
+  const response = await fetch("/api/users");
+  const users = await response.json();
+
+  console.log(users);
+})();
+
+Modern JavaScript modules already provide their own scope, so IIFEs are less necessary for basic scope isolation.
+8. Returning multiple values
+JavaScript functions return one value. But that value can contain multiple pieces of data.
+A. Array
+function getValues() {
+  return [10, 20];
+}
+
+const [a, b] = getValues();
+
+console.log(a, b); // 10 20
+
+B. Object
+function getUser() {
+  return {
+    name: "John",
+    age: 30
+  };
+}
+
+const { name, age } = getUser();
+
+C. Generator
+function* getValues() {
+  yield 10;
+  yield 20;
+}
+
+const iterator = getValues();
+
+console.log(iterator.next()); // { value: 10, done: false }
+console.log(iterator.next()); // { value: 20, done: false }
+console.log(iterator.next()); // { value: undefined, done: true }
+
+Important: yield produces values over time; it is not the same as returning an array of values.
+9. Default parameters
+function calculate(a = 10, b = 20) {
+  return a + b;
+}
+
+console.log(calculate());          // 30
+console.log(calculate(5));         // 25
+console.log(calculate(5, 10));     // 15
+console.log(calculate(undefined)); // 30
+console.log(calculate(null));      // 20
+
+Important distinction:
+
+- undefined triggers the default parameter.
+- null does not trigger the default parameter.
+Default parameters can reference earlier parameters
+function calculate(a, b = 10, total = a + b) {
+  return total;
+}
+
+console.log(calculate(5)); // 15
+
+ 1. call(), apply() and bind()
+All three are used to control the this value of regular functions.
+function display(value1, value2) {
+  console.log(this.name, value1, value2);
+}
+
+const user = {
+  name: "John"
+};
+
+call():
+display.call(user, 10, 20);
+
+apply():
+display.apply(user, [10, 20]);
+
+bind():
+const boundFunction = display.bind(user, 10);
+
+boundFunction(20);
+
+Output for all:
+John 10 20
+
+Method Execution Arguments
+call Immediately Individual
+apply Immediately Array-like
+bind Returns new function Individual
+Remember: call, apply and bind cannot change the lexical this of an arrow function.
+11. Constructor functions and prototypal inheritance
+Your example is correct. Let's understand the prototype relationship.
+function Employee(id) {
+  this.id = id;
+}
+
+Employee.prototype.setSalary = function(salary) {
+  this.salary = salary;
+};
+
+Employee.prototype.getSalary = function() {
+  return this.salary;
+};
+
+const emp = new Employee(1);
+
+emp.setSalary(10000);
+
+console.log(emp.getSalary()); // 10000
+
+When we use new Employee(1), JavaScript:
+
+1. Creates a new object.
+2. Links the object's prototype to Employee.prototype.
+3. Calls Employee with this referring to the new object.
+4. Returns the new object, unless the constructor explicitly returns another object.
+Check:
+console.log(emp.**proto** === Employee.prototype); // true
+
+Prefer:
+console.log(Object.getPrototypeOf(emp) === Employee.prototype);
+
+Why attach methods to prototype?
+const emp1 = new Employee(1);
+const emp2 = new Employee(2);
+
+console.log(emp1.getSalary === emp2.getSalary); // true
+
+Both instances share the same method instead of creating a separate method for every instance.
+12. Factory functions
+A factory function creates and returns objects without using new.
+function createUser(username, isAdmin = false) {
+  return {
+    username,
+    isAdmin,
+    created: new Date()
+  };
+}
+
+const user = createUser("admin", true);
+
+Factory function with private data
+function createBankAccount(initialBalance) {
+  let balance = initialBalance;
+
+  return {
+    deposit(amount) {
+      balance += amount;
+    },
+
+    getBalance() {
+      return balance;
+    }
+  };
+}
+
+const account = createBankAccount(1000);
+
+account.deposit(500);
+
+console.log(account.getBalance()); // 1500
+console.log(account.balance);      // undefined
+
+Here, closure provides private state.
+
+This is useful when you want controlled access to data without exposing internal variables.
+13. Currying vs partial application
+These two concepts are often confused.
+Currying
+Converts a function taking multiple arguments into a sequence of functions, each taking one argument.
+function multiply(a) {
+  return function(b) {
+    return function(c) {
+      return a *b* c;
+    };
+  };
+}
+
+console.log(multiply(2)(3)(4)); // 24
+
+Partial application
+Fixes some arguments of a function, returning another function that accepts the remaining arguments.
+function multiply(a, b, c) {
+  return a *b* c;
+}
+
+function partialMultiply(a) {
+  return function(b, c) {
+    return multiply(a, b, c);
+  };
+}
+
+console.log(partialMultiply(2)(3, 4)); // 24
+
+Difference:
+
+- Currying transforms the function into nested single-argument functions.
+- Partial application fixes some arguments and leaves the rest to be supplied later.
+React example
+const createApiUrl = baseUrl => endpoint => {
+  return `${baseUrl}/${endpoint}`;
+};
+
+const createUserApi = createApiUrl("/api");
+
+console.log(createUserApi("users"));
+console.log(createUserApi("products"));
+
+This is a practical use of currying to configure reusable functions.
+14. Mixin
+A mixin allows an object to receive functionality from another object.
+
+Your example uses Object.assign(), which performs a shallow copy.
+const canWalk = {
+  walk() {
+    console.log("Walking");
+  }
+};
+
+const canEat = {
+  eat() {
+    console.log("Eating");
+  }
+};
+
+const person = Object.assign({}, canWalk, canEat);
+
+person.walk();
+person.eat();
+
+Output:
+Walking
+Eating
+
+Important: Object.assign() copies enumerable own properties, not inherited properties, and does not perform a deep clone.
+15. Proxy for functions
+Your example demonstrates the apply trap.
+
+A Proxy allows us to intercept function calls.
+const originalFunction = function(...args) {
+  console.log("Original function:", args);
+  return args.reduce((sum, value) => sum + value, 0);
+};
+
+const proxy = new Proxy(originalFunction, {
+  apply(target, thisArg, args) {
+    console.log("Before function execution");
+
+    const result = Reflect.apply(target, thisArg, args);
+
+    console.log("After function execution");
+
+    return result;
+  }
+});
+
+console.log(proxy(10, 20, 30));
+
+Output:
+Before function execution
+Original function: [10, 20, 30]
+After function execution
+60
+
+Real-world use cases:
+
+- Logging function calls.
+- Performance measurement.
+- Input validation.
+- Access control.
+- Instrumentation and debugging.
+ 1. Additional senior-level function concepts
+These are important topics missing from your notes.
+A. Pure function
+A pure function:
+
+- Returns the same output for the same input.
+- Does not produce observable side effects.
+function add(a, b) {
+  return a + b;
+}
+
+An impure function:
+let total = 0;
+
+function addToTotal(value) {
+  total += value;
+  return total;
+}
+
+Why important in React?
+
+Pure rendering and predictable state updates help prevent bugs and make components easier to test.
+B. Recursive function
+A recursive function calls itself.
+function factorial(n) {
+  if (n <= 1) return 1;
+
+  return n * factorial(n - 1);
+}
+
+console.log(factorial(5)); // 120
+
+Every recursive function needs a base case to stop recursion.
+C. Generator function
+A generator can pause and resume execution using yield.
+function* generateNumbers() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+for (const value of generateNumbers()) {
+  console.log(value);
+}
+
+D. Async function
+An async function always returns a Promise.
+async function getUser() {
+  return { id: 1, name: "John" };
+}
+
+getUser().then(console.log);
+
+Even though we return an object, JavaScript wraps the result in a fulfilled Promise.
+E. Debounce and throttle
+These are common real-world frontend interview topics.
+
+Debounce: Execute a function after the user stops triggering it for a specified duration.
+function debounce(callback, delay) {
+  let timer;
+
+  return function(...args) {
+    clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      callback.apply(this, args);
+    }, delay);
+  };
+}
+
+Use cases:
+
+- Search input.
+- API calls after typing.
+- Form validation.
+Throttle: Limit how frequently a function executes.
+function throttle(callback, delay) {
+  let lastExecution = 0;
+
+  return function(...args) {
+    const now = Date.now();
+
+    if (now - lastExecution >= delay) {
+      lastExecution = now;
+      return callback.apply(this, args);
+    }
+  };
+}
+
+Use cases:
+
+- Scroll events.
+- Resize events.
+- Mouse movement tracking.
+
+17. Corrections to your original notes
+These are the important corrections to retain.
+Your note Correct understanding
+Function expressions are not hoisted The variable declaration is hoisted according to var/let/const; the function assignment happens during execution.
+func.length is expected arguments It counts formal parameters before the first default or rest parameter.
+Arrow function is equivalent to normal function It differs in this, arguments, super, new.target and constructor support.
+All normal functions can be constructors Some normal function forms, such as generators and async functions, cannot be constructors.
+IIFE is needed to avoid global scope pollution ES modules already provide their own scope; IIFEs remain useful in certain situations.
+Function constructor is always slower Dynamic parsing and creation have overhead; avoid making an absolute performance claim without benchmarking.
+Function constructor always has security risk Risk depends on how the generated source is constructed; untrusted input can create code-injection vulnerabilities.
+Partial application always returns a function taking multiple arguments It returns a function with some arguments already supplied; the remaining arguments can be one or more.
+2. Senior JavaScript interview questions
+Use these as your revision checklist.
+Interview revision
+15/15 revealed
+
+3. What is a higher-order function?
+Hide answerA function that accepts another function as an argument or returns another function.
+
+4. What is the difference between arguments and rest parameters?
+Hide answerarguments is an array-like object available in regular functions. Rest parameters create a real array and work in arrow functions too.
+
+5. What is the difference between function.length and arguments.length?
+Hide answerFunction.length counts formal parameters before the first default or rest parameter. arguments.length counts the actual arguments passed.
+
+6. Why can't arrow functions be used as constructors?
+Hide answerThey do not have the internal construct capability required by the new operator.
+
+7. Can we override this using bind() on an arrow function?
+Hide answerNo. Arrow functions capture this lexically, so bind cannot replace it.
+
+8. What is the difference between call, apply and bind?
+Hide answercall and apply invoke immediately; bind returns a new function with a bound this and optionally preset arguments.
+
+9. What is an IIFE?
+Hide answerAn Immediately Invoked Function Expression: a function expression that is invoked immediately after creation.
+
+10. What is the difference between currying and partial application?
+Hide answerCurrying transforms a multi-argument function into nested single-argument functions. Partial application fixes some arguments and returns a function for the remaining ones.
+
+11. What is a closure?
+Hide answerA function retains access to variables from its lexical scope even after the outer function has finished executing.
+
+12. What is a pure function?
+Hide answerA function that produces the same output for the same inputs and has no observable side effects.
+
+13. What does an async function return?
+Hide answerA Promise. A returned value becomes the fulfilled value of that Promise.
+
+14. What is the difference between debounce and throttle?
+Hide answerDebounce waits until triggering stops for a specified delay. Throttle limits execution frequency during repeated triggering.
+
+15. What is the difference between a constructor and factory function?
+Hide answerA constructor is generally invoked with new and initializes this. A factory function creates and returns an object directly.
+
+16. Why are functions first-class citizens in JavaScript?
+Hide answerThey can be assigned to variables, passed as arguments, returned from functions, and stored in data structures.
+
+17. What is the difference between a function declaration and a named function expression?
+Hide answerA declaration defines a function in its scope. A named function expression creates a function whose name is available inside its own function body, useful for recursion and debugging.
+
+18. What I recommend prioritizing for a senior React developer interview
+Priority Topics
+High Closures, HOF, callbacks, this, hoisting
+High Arrow functions, call/apply/bind, promises, async functions
+High Currying, debounce, throttle, pure functions
+Medium IIFE, generators, recursion, factory functions
+Medium Proxies, mixins, constructor functions, prototype inheritance
+Lower Function constructor and unusual IIFE invocation syntax
+My suggestion: Don't just memorize the definitions. Practise implementing debounce, throttle, curry, once, memoize, compose, and pipe from scratch. These are particularly useful coding exercises for senior JavaScript and React interviews.

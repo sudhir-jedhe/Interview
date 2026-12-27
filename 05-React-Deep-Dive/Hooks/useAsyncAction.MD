@@ -415,3 +415,188 @@ export const ReportGeneratorButton = () => {
 * **Network-Level Cancellation:** Unlike counter-only checks (which wait for the request to complete before discarding the response), `controller.abort()` cancels the open HTTP socket connection, saving client bandwidth and server compute time.
 * **`AbortError` Filtering:** Normal aborts do not turn the button red or show an error banner—`isAbortError()` ensures canceled requests simply resolve quietly to `undefined` without setting `error`.
 * **Component Unmount Safety:** If a user triggers a save and immediately navigates away to another route, the `useEffect` cleanup hook fires `abort()`, terminating background uploads or long-polling requests cleanly.
+
+This `useAsyncAction` design is solid—especially pairing `callIdRef` with `AbortController`, filtering `AbortError`/`CanceledError`, and keeping `actionRef.current` updated so callers don't have to memoize inline mutations.
+
+Before adding it to **`react-use-kit`** (or a production codebase), there are **two subtle edge cases** to catch:
+
+---
+
+### **1. `abort()` vs. `setIsPending(false)` Timing**
+
+Currently, if the user clicks **Cancel** (`abort()`), `isPending` stays `true` until the aborted promise actually rejects and hits `catch (err)`. If an action doesn't propagate the `AbortSignal` synchronously (or swallows the error), the UI can remain stuck in a loading state.
+
+* **Fix:** Increment `callIdRef.current += 1` and call `setIsPending(false)` directly inside `abort()` (or guard it cleanly when `abort()` is triggered manually vs. from the start of a new `run()`).
+
+### **2. `abortControllerRef.current` Cleanup on Completion**
+
+After a run finishes normally (`try` or non-abort `catch`), `abortControllerRef.current` still holds a reference to the finished `AbortController`. Clearing it when `currentCallId === callIdRef.current` avoids keeping stale controller references around:
+
+```ts
+if (currentCallId === callIdRef.current) {
+  abortControllerRef.current = null;
+  setData(result);
+  setIsPending(false);
+}
+
+```
+
+### **3. Quick Note on `useEffect` Unmount + React 18/19 Strict Mode**
+
+In dev Strict Mode, React runs `mount → effect cleanup → remount`. Since `useAsyncAction` only creates an `AbortController` *inside `run()`* (not on mount), the Strict Mode cleanup runs harmlessly with `abortControllerRef.current === null`—zero spurious aborts.
+
+---
+
+Give me a drop-in patched version of useAsyncAction.ts that immediately clears isPending on manual abort() and nulls out abortControllerRef on completion.
+
+Here is the drop-in patched **`useAsyncAction.ts`**. It immediately clears `isPending` and invalidates the active run when `abort()` is called manually, and nulls out `abortControllerRef.current` as soon as the latest run completes (whether it resolves, aborts, or rejects).
+
+```tsx
+import { useState, useRef, useCallback, useEffect } from 'react';
+
+export interface AsyncActionContext {
+  /** The signal tied to the active run. Pass to fetch, axios, etc. */
+  signal: AbortSignal;
+}
+
+export interface UseAsyncActionReturn<TArgs extends any[], TResult> {
+  /** Dispatches the action, aborting any existing in-flight run. */
+  run: (...args: TArgs) => Promise<TResult | undefined>;
+  /** True while the latest run is executing. */
+  isPending: boolean;
+  /** Rejection from the latest finished run (ignores AbortError), or null. */
+  error: unknown | null;
+  /** Resolution from the latest successful run. */
+  data: TResult | undefined;
+  /** Cancels any active in-flight run and resets pending, error, and data. */
+  reset: () => void;
+  /** Manually cancels the in-flight request, immediately clearing isPending without clearing past data. */
+  abort: () => void;
+}
+
+/** Check if an error was caused by AbortController.abort() */
+function isAbortError(err: unknown): boolean {
+  if (err instanceof DOMException && err.name === 'AbortError') return true;
+  if (
+    err instanceof Error &&
+    (err.name === 'AbortError' || err.name === 'CanceledError')
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Wraps an async function for button and mutation UIs.
+ * Injects an `AbortSignal` and automatically cancels prior pending executions.
+ */
+export function useAsyncAction<TArgs extends any[], TResult>(
+  action: (context: AsyncActionContext, ...args: TArgs) => Promise<TResult>
+): UseAsyncActionReturn<TArgs, TResult> {
+  const [isPending, setIsPending] = useState(false);
+  const [data, setData] = useState<TResult | undefined>(undefined);
+  const [error, setError] = useState<unknown | null>(null);
+
+  // Keep a ref to the latest action to avoid stale closures
+  const actionRef = useRef(action);
+  useEffect(() => {
+    actionRef.current = action;
+  });
+
+  const abortControllerRef = useRef<AbortController | null>(null);
+  const callIdRef = useRef(0);
+
+  // Internal helper: cancels the active controller without triggering a React state update
+  const cancelActiveController = useCallback(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+      abortControllerRef.current = null;
+    }
+  }, []);
+
+  // Public manual abort: cancels immediately, invalidates in-flight call, clears isPending
+  const abort = useCallback(() => {
+    callIdRef.current += 1;
+    cancelActiveController();
+    setIsPending(false);
+  }, [cancelActiveController]);
+
+  const reset = useCallback(() => {
+    callIdRef.current += 1;
+    cancelActiveController();
+    setIsPending(false);
+    setData(undefined);
+    setError(null);
+  }, [cancelActiveController]);
+
+  // Clean up on unmount without updating state
+  useEffect(() => {
+    return () => {
+      callIdRef.current += 1;
+      cancelActiveController();
+    };
+  }, [cancelActiveController]);
+
+  const run = useCallback(
+    async (...args: TArgs): Promise<TResult | undefined> => {
+      // 1. Cancel previous in-flight invocation (no extra isPending: false flash)
+      cancelActiveController();
+
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+      const currentCallId = ++callIdRef.current;
+
+      setIsPending(true);
+      setError(null);
+
+      try {
+        const result = await actionRef.current(
+          { signal: controller.signal },
+          ...args
+        );
+
+        if (currentCallId === callIdRef.current) {
+          abortControllerRef.current = null;
+          setData(result);
+          setIsPending(false);
+        }
+
+        return result;
+      } catch (err) {
+        if (isAbortError(err)) {
+          if (currentCallId === callIdRef.current) {
+            abortControllerRef.current = null;
+            setIsPending(false);
+          }
+          return undefined;
+        }
+
+        if (currentCallId === callIdRef.current) {
+          abortControllerRef.current = null;
+          setError(err);
+          setIsPending(false);
+        }
+
+        throw err;
+      }
+    },
+    [cancelActiveController]
+  );
+
+  return {
+    run,
+    isPending,
+    error,
+    data,
+    reset,
+    abort,
+  };
+}
+
+```
+
+### What Changed
+
+* **`cancelActiveController()` helper:** Separates aborting the `AbortController` from updating React state so starting a new `run()` doesn't briefly flip `isPending` to `false`, and unmount cleanup doesn't fire state updates.
+* **Immediate `abort()` clearing:** Increments `callIdRef.current`, aborts the active request, and sets `isPending` to `false` right away—so the button stops spinning even if the underlying promise is slow to reject.
+* **Controller reference cleanup:** Clears `abortControllerRef.current = null` inside the `currentCallId === callIdRef.current` guards on success, `AbortError`, and failure.

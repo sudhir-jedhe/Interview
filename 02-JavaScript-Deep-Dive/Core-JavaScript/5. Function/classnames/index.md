@@ -105,3 +105,362 @@ console.log(classNames(null, false, 'bar', undefined, { baz: null }, '')); // 'b
 - **De-duplication**: The `Set` ensures that each class name appears only once in the final output.
 
 This solution provides a flexible and robust way to handle various input types while ensuring the output string is formatted correctly, with no extra spaces or duplicate class names.
+
+*********************
+
+# `index.md`**&#x20;— JavaScript&#x20;**`classNames()`**&#x20;Implementation**
+
+Your implementation is a good solution for a practical JavaScript interview problem. It handles strings, numbers, objects, nested arrays, falsy values, and duplicate removal.
+
+However, there are some important details worth understanding before using it in a senior React developer interview.
+
+## **1. How the implementation works**
+
+The function accepts multiple arguments and processes them according to their types.
+
+| Input type      | Processing                         |
+| --------------- | ---------------------------------- |
+| String          | Adds the string to the result      |
+| Number          | Converts the number to a string    |
+| Array           | Recursively processes its elements |
+| Object          | Adds keys whose values are truthy  |
+| `null`          | Ignored                            |
+| `undefined`     | Ignored                            |
+| `false`         | Ignored                            |
+| Empty string    | Ignored                            |
+| Duplicate class | Removed using `Set`                |
+
+### **Processing flow**
+
+**Input arguments**
+
+String · Number · Array · Object
+
+**Recursive helper function**
+
+Identifies and processes each argument
+
+**String / Number**
+
+Convert and add
+
+**Array**
+
+Recursive processing
+
+**Object**
+
+Check truthy values
+
+**Set**
+
+Removes duplicate class names
+
+**Final output**
+
+`foo bar baz`
+
+## **2. Important implementation details**
+
+### **A. Why use&#x20;**`Set`**?**
+
+```javascript
+const classes = new Set();
+
+classes.add("foo");
+classes.add("bar");
+classes.add("foo");
+
+console.log([...classes]);
+```
+
+Output:
+
+```plaintext
+["foo", "bar"]
+```
+
+- Automatically removes duplicate values.
+- Preserves insertion order.
+- Provides efficient average lookup and insertion.
+
+### **B. Why use recursion?**
+
+Consider nested arrays:
+
+```javascript
+classNames(
+  "container",
+  ["header", ["active", ["visible"]]]
+);
+```
+
+The helper function recursively processes each nested array.
+
+Output:
+
+```plaintext
+container header active visible
+```
+
+### **C. Why use&#x20;**`Object.hasOwn()`**?**
+
+```javascript
+const parent = {
+  inherited: true,
+};
+
+const styles = Object.create(parent);
+
+styles.active = true;
+
+console.log(classNames(styles));
+```
+
+Output:
+
+```plaintext
+active
+```
+
+`Object.hasOwn()` ensures inherited properties are excluded.
+
+### **D. Why use&#x20;**`Boolean()`**&#x20;or a truthy check?**
+
+```javascript
+classNames({
+  active: true,
+  disabled: false,
+  selected: 1,
+  hidden: 0,
+});
+```
+
+Output:
+
+```plaintext
+active selected
+```
+
+Only properties with truthy values are included.
+
+## **3. Important corrections and limitations**
+
+Your implementation has some edge cases worth mentioning.
+
+| Scenario                    | Current behavior                                                |
+| --------------------------- | --------------------------------------------------------------- |
+| `NaN`                       | Ignored because it is falsy                                     |
+| `0`                         | Ignored                                                         |
+| Negative number             | Included                                                        |
+| `Infinity`                  | Included                                                        |
+| Empty array                 | Ignored because it is truthy but contains no values             |
+| Empty object                | Ignored effectively because it has no keys                      |
+| Cyclic array                | Infinite recursion; eventually stack overflow                   |
+| BigInt                      | Ignored because it is truthy but unsupported by the type checks |
+| Symbol                      | Ignored                                                         |
+| Symbol object keys          | Not enumerated by `for...in`                                    |
+| Function                    | Ignored                                                         |
+| Inherited object properties | Excluded by `Object.hasOwn()`                                   |
+
+**One TypeScript improvement:** `Record<string, any>` is permissive. Prefer `Record<string, unknown>` when you do not need unrestricted values.
+
+**One recursion improvement:** `classNamesImpl(...arg)` spreads each nested array into function arguments. For very large arrays, this can hit argument-count limits. Iterating over the array directly avoids that limitation.
+
+## **4. Improved implementation for interview practice**
+
+This version preserves your original behavior while avoiding argument spreading for nested arrays and handling cyclic arrays.
+
+```typescript
+export type ClassValue =
+  | string
+  | number
+  | ClassDictionary
+  | ClassArray
+  | null
+  | boolean
+  | undefined;
+
+export type ClassDictionary = Record<string, unknown>;
+export type ClassArray = ClassValue[];
+
+export default function classNames(...args: ClassValue[]): string {
+  const classes = new Set<string>();
+  const visitedArrays = new WeakSet<ClassArray>();
+
+  function process(value: ClassValue): void {
+    if (!value) return;
+
+    const type = typeof value;
+
+    if (type === "string" || type === "number") {
+      classes.add(String(value));
+      return;
+    }
+
+    if (Array.isArray(value)) {
+      if (visitedArrays.has(value)) return;
+
+      visitedArrays.add(value);
+
+      for (const item of value) {
+        process(item);
+      }
+
+      return;
+    }
+
+    if (type === "object") {
+      for (const key in value) {
+        if (
+          Object.hasOwn(value, key) &&
+          value[key]
+        ) {
+          classes.add(key);
+        }
+      }
+    }
+  }
+
+  for (const arg of args) {
+    process(arg);
+  }
+
+  return [...classes].join(" ");
+}
+```
+
+This version still intentionally does not support BigInt or symbols; those require extending the input type and processing rules.
+
+## **5. Output-based interview questions**
+
+**Question 1: What is the output?**
+
+```javascript
+console.log(classNames("a", "b", "a", "c", "b"));
+```
+
+Answer:
+
+```plaintext
+a b c
+```
+
+**Question 2: What is the output?**
+
+```javascript
+console.log(
+  classNames(["header", ["active", ["visible"]]])
+);
+```
+
+Answer:
+
+```plaintext
+header active visible
+```
+
+**Question 3: What is the output?**
+
+```javascript
+console.log(
+  classNames({
+    active: true,
+    disabled: false,
+    selected: 1,
+    hidden: 0,
+    loading: "yes",
+  })
+);
+```
+
+Answer:
+
+```plaintext
+active selected loading
+```
+
+**Question 4: What is the output?**
+
+```javascript
+console.log(
+  classNames(0, -10, NaN, 100, "", "hello")
+);
+```
+
+Answer:
+
+```plaintext
+-10 100 hello
+```
+
+**Question 5: What happens here?**
+
+```javascript
+const arr = ["container", "active"];
+arr.push(arr);
+
+console.log(classNames(arr));
+```
+
+Answer: The original implementation enters infinite recursion and eventually throws a stack overflow error. The improved implementation skips an array it has already visited.
+
+## **6. Senior React interview: Real-world use case**
+
+A `classNames()` utility is commonly used to conditionally apply CSS classes in React components.
+
+```javascript
+function Button({ primary, disabled, loading, children }) {
+  const className = classNames("btn", {
+    "btn-primary": primary,
+    "btn-disabled": disabled,
+    "btn-loading": loading,
+  });
+
+  return (
+    <button className={className} disabled={disabled}>
+      {children}
+    </button>
+  );
+}
+```
+
+Example:
+
+```javascript
+<Button primary loading>
+  Submit
+</Button>
+```
+
+Generated class:
+
+```plaintext
+btn btn-primary btn-loading
+```
+
+**Interview question: Why use a&#x20;**`classNames()`**&#x20;utility instead of string concatenation?**
+
+Answer:
+
+- Cleaner conditional styling.
+- Supports nested arrays and objects.
+- Avoids manually handling spaces.
+- Removes duplicate class names.
+- Improves component readability and maintainability.
+
+## **Quick revision**
+
+| JavaScript concept | Purpose                          |
+| ------------------ | -------------------------------- |
+| Rest parameters    | Accept multiple arguments        |
+| `typeof`           | Identify input types             |
+| `Array.isArray()`  | Identify arrays                  |
+| Recursion          | Process nested arrays            |
+| `Object.hasOwn()`  | Check own properties             |
+| `Set`              | Remove duplicates                |
+| `WeakSet`          | Detect previously visited arrays |
+| `String()`         | Convert numbers to strings       |
+| `join(" ")`        | Generate final class string      |
+
+**Senior interview takeaway:** The important part is not just writing the recursive function. It is understanding edge cases such as cyclic references, large arrays, object inheritance, falsy values, type handling, insertion order, and complexity.

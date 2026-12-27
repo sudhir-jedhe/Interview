@@ -126,11 +126,11 @@ setTimeout(() => throttledLog(), 150); // j = 2 (after 100ms)
 
 ### **Differences Between Debounce and Throttle**
 
-| Feature            | Debounce                                         | Throttle                                |
-|--------------------|-------------------------------------------------|----------------------------------------|
-| Behavior           | Delays execution until after a specified delay since the last invocation. | Ensures execution at most once in a specified interval. |
-| Best for           | Reducing excessive API calls for rapid actions like resizing or keypress. | Regular updates like scrolling, dragging, or resizing. |
-| Examples           | Search bar suggestions, form validation, window resize. | Infinite scroll, rate-limited API calls. |
+| Feature  | Debounce                                                                  | Throttle                                                |
+| -------- | ------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Behavior | Delays execution until after a specified delay since the last invocation. | Ensures execution at most once in a specified interval. |
+| Best for | Reducing excessive API calls for rapid actions like resizing or keypress. | Regular updates like scrolling, dragging, or resizing.  |
+| Examples | Search bar suggestions, form validation, window resize.                   | Infinite scroll, rate-limited API calls.                |
 
 ---
 
@@ -957,3 +957,569 @@ Space: O(1)
 # Senior React Interview Answer
 
 > Debouncing delays execution until the user stops triggering an event, making it ideal for search inputs and form validation. Throttling limits execution to once per interval, making it ideal for scroll, resize, and mouse events. In React applications, debouncing is commonly used with API calls to reduce server load, while throttling is used to improve rendering performance during high-frequency browser events. The most common implementation uses closures and `setTimeout`, and production applications often use Lodash's `debounce` and `throttle` utilities.
+
+*********************
+
+# **Debouncing vs Throttling — JavaScript & Senior React Interview Notes**
+
+Your notes cover the main concepts correctly. However, there are a few important implementation issues and React-specific pitfalls that interviewers may expect a senior developer to identify.
+
+The most important distinction:
+
+- **Debounce:** Execute after a period of inactivity.
+- **Throttle:** Control execution frequency so a function cannot run more often than the defined interval.
+
+One important clarification: throttling does not always mean executing exactly every `N` milliseconds. It depends on whether the implementation uses leading execution, trailing execution, or both.
+
+## **1. Debounce implementation — corrected**
+
+Your basic implementation is correct for trailing-edge debounce. The first implementation's `flush()` method needs improvement because it calls `callback()` without the original arguments or `this` context.
+
+Use this implementation:
+
+```javascript
+function debounce(callback, wait) {
+  let timeout = null;
+  let lastArgs;
+  let lastThis;
+
+  function debounced(...args) {
+    lastArgs = args;
+    lastThis = this;
+
+    clearTimeout(timeout);
+
+    timeout = setTimeout(() => {
+      timeout = null;
+
+      callback.apply(lastThis, lastArgs);
+
+      lastArgs = null;
+      lastThis = null;
+    }, wait);
+  }
+
+  debounced.cancel = function () {
+    clearTimeout(timeout);
+    timeout = null;
+    lastArgs = null;
+    lastThis = null;
+  };
+
+  debounced.flush = function () {
+    if (timeout === null) {
+      return;
+    }
+
+    clearTimeout(timeout);
+    timeout = null;
+
+    const args = lastArgs;
+    const context = lastThis;
+
+    lastArgs = null;
+    lastThis = null;
+
+    return callback.apply(context, args);
+  };
+
+  return debounced;
+}
+```
+
+### **Understanding the methods**
+
+| Method        | Behavior                                            |
+| ------------- | --------------------------------------------------- |
+| `debounced()` | Resets the timer and schedules execution            |
+| `cancel()`    | Cancels the pending execution                       |
+| `flush()`     | Immediately executes the pending callback           |
+| `apply()`     | Preserves the original `this` context and arguments |
+
+**Important:** `flush()` executes only if an invocation is pending. It should not call the callback again after the timer has already executed.
+
+### **Execution example**
+
+```javascript
+function search(value) {
+  console.log("Searching:", value);
+}
+
+const debouncedSearch = debounce(search, 500);
+
+debouncedSearch("React");
+debouncedSearch("React JS");
+
+// Only the last invocation executes after 500ms.
+```
+
+Output:
+
+```plaintext
+Searching: React JS
+```
+
+## **2. Throttle implementation — important correction**
+
+Your first throttle implementation schedules a trailing call, but it captures the arguments from the first call that schedules the timer. If more calls happen during the waiting period, the latest arguments are not used.
+
+Your second implementation is a valid **leading-only throttle**, but it discards events that happen during the waiting period.
+
+Here is a corrected throttle implementation supporting both leading and trailing execution:
+
+```javascript
+function throttle(callback, wait) {
+  let lastExecution = 0;
+  let timeout = null;
+  let lastArgs;
+  let lastThis;
+
+  function throttled(...args) {
+    const now = Date.now();
+
+    lastArgs = args;
+    lastThis = this;
+
+    const remaining = wait - (now - lastExecution);
+
+    if (remaining <= 0) {
+      if (timeout !== null) {
+        clearTimeout(timeout);
+        timeout = null;
+      }
+
+      lastExecution = now;
+
+      const currentArgs = lastArgs;
+      const currentThis = lastThis;
+
+      lastArgs = null;
+      lastThis = null;
+
+      callback.apply(currentThis, currentArgs);
+    } else if (timeout === null) {
+      timeout = setTimeout(() => {
+        timeout = null;
+        lastExecution = Date.now();
+
+        const currentArgs = lastArgs;
+        const currentThis = lastThis;
+
+        lastArgs = null;
+        lastThis = null;
+
+        callback.apply(currentThis, currentArgs);
+      }, remaining);
+    }
+  }
+
+  throttled.cancel = function () {
+    clearTimeout(timeout);
+    timeout = null;
+    lastExecution = 0;
+    lastArgs = null;
+    lastThis = null;
+  };
+
+  return throttled;
+}
+```
+
+This version executes immediately when the interval allows and schedules the latest pending arguments for a trailing execution.
+
+**Interview distinction:** There are different valid throttle implementations. Always clarify whether the interviewer expects leading-only, trailing-only, or leading-and-trailing behavior.
+
+## **3. Debounce vs throttle — detailed comparison**
+
+| Feature          | Debounce                                | Throttle                      |
+| ---------------- | --------------------------------------- | ----------------------------- |
+| Execution        | After inactivity                        | Controlled frequency          |
+| Repeated events  | Resets the timer                        | Limits executions             |
+| Typical behavior | One final execution                     | Multiple executions over time |
+| Search input     | Excellent fit                           | Usually not ideal             |
+| Scroll tracking  | Useful when only final position matters | Useful for periodic updates   |
+| Auto-save        | Useful after user stops editing         | Useful for periodic saving    |
+| Mouse movement   | Useful for final position               | Useful for tracking movement  |
+| Resize           | Useful after resizing finishes          | Useful during resizing        |
+
+**A useful interview nuance:** Resize events can use either technique. Use debounce when you only need to recalculate after resizing finishes. Use throttle when you need periodic updates while resizing.
+
+Also, infinite scrolling is not automatically a throttle problem. An `IntersectionObserver` is often a better solution for detecting when a user approaches the bottom of a list.
+
+## **4. React debounce example — fix the re-render problem**
+
+Your React example creates a new debounced function on every render:
+
+```javascript
+function Search() {
+  const [query, setQuery] = useState("");
+
+  const searchApi = debounce(value => {
+    console.log("Searching:", value);
+  }, 500);
+
+  // ...
+}
+```
+
+This is problematic because each render creates a new timer closure. Previous timers may still execute, and debounce calls across renders will not share the same timer.
+
+### **Better approach: useMemo and cleanup**
+
+```javascript
+import { useEffect, useMemo, useState } from "react";
+
+function Search() {
+  const [query, setQuery] = useState("");
+
+  const searchApi = useMemo(
+    () =>
+      debounce((value) => {
+        console.log("Searching:", value);
+      }, 500),
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      searchApi.cancel();
+    };
+  }, [searchApi]);
+
+  function handleChange(event) {
+    const value = event.target.value;
+
+    setQuery(value);
+    searchApi(value);
+  }
+
+  return (
+    <input
+      value={query}
+      onChange={handleChange}
+      placeholder="Search employees"
+    />
+  );
+}
+```
+
+**Why use&#x20;**`useMemo`**&#x20;here?**
+
+- Creates the debounced function once for the component's lifetime.
+- Keeps its timer between renders.
+- Prevents unnecessary recreation.
+- Cleanup cancels a pending invocation when the component unmounts.
+
+`useCallback` can also be used, but `useMemo` is convenient when the value being memoized is the result of calling `debounce()`.
+
+### **Another approach: debounce the value**
+
+For React applications, you can also debounce the state value instead of the event handler.
+
+```javascript
+import { useEffect, useState } from "react";
+
+function useDebounce(value, delay) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+}
+
+function EmployeeSearch() {
+  const [query, setQuery] = useState("");
+
+  const debouncedQuery = useDebounce(query, 500);
+
+  useEffect(() => {
+    if (!debouncedQuery.trim()) {
+      return;
+    }
+
+    console.log("Call employee API:", debouncedQuery);
+  }, [debouncedQuery]);
+
+  return (
+    <input
+      value={query}
+      onChange={(event) => setQuery(event.target.value)}
+      placeholder="Search employees"
+    />
+  );
+}
+```
+
+This is a clean pattern when the API request should happen whenever the debounced input value changes.
+
+## **5. React API search — handling race conditions**
+
+A senior developer should know that debounce alone does not solve API race conditions.
+
+Consider this sequence:
+
+1. User searches for `React`.
+2. API request A starts.
+3. User changes the search to `Angular`.
+4. API request B starts.
+5. Request B finishes first.
+6. Request A finishes later and overwrites the Angular results.
+
+Use `AbortController` to cancel the previous request:
+
+```javascript
+import { useEffect, useState } from "react";
+
+function EmployeeSearch() {
+  const [query, setQuery] = useState("");
+  const [employees, setEmployees] = useState([]);
+
+  const debouncedQuery = useDebounce(query, 500);
+
+  useEffect(() => {
+    if (!debouncedQuery.trim()) {
+      setEmployees([]);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function fetchEmployees() {
+      try {
+        const response = await fetch(
+          `/api/employees?search=${encodeURIComponent(debouncedQuery)}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch employees");
+        }
+
+        const data = await response.json();
+        setEmployees(data);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      }
+    }
+
+    fetchEmployees();
+
+    return () => {
+      controller.abort();
+    };
+  }, [debouncedQuery]);
+
+  return (
+    <div>
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search employees"
+      />
+
+      <ul>
+        {employees.map((employee) => (
+          <li key={employee.id}>{employee.name}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+
+This combines two separate optimizations:
+
+- **Debounce:** Reduces how frequently requests are started.
+- **AbortController:** Cancels an outdated in-flight request when the query changes or the component unmounts.
+
+For production applications, also consider loading states, error messages, caching, pagination, and server-side filtering.
+
+## **6. React throttle example — proper cleanup**
+
+Your scroll example removes the event listener, but a pending trailing timer could still execute after the component unmounts.
+
+```javascript
+import { useEffect } from "react";
+
+function ScrollTracker() {
+  useEffect(() => {
+    const handleScroll = throttle(() => {
+      console.log("Scroll position:", window.scrollY);
+    }, 500);
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      handleScroll.cancel();
+    };
+  }, []);
+
+  return <div>Scroll tracking enabled</div>;
+}
+```
+
+The `cancel()` method is important because removing an event listener does not automatically clear timers created by that listener.
+
+## **7. Common interview mistakes**
+
+| Mistake                                         | Correct understanding                                                                   |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Debounce guarantees exactly one API call        | It executes after inactivity; more calls are possible if the user pauses between typing |
+| Throttle always executes every interval         | It limits frequency; exact behavior depends on implementation                           |
+| Debounce cancels an API request already started | It only controls when a function is invoked                                             |
+| `useCallback(debounce(...), [])` is always safe | It can work, but callback freshness and cleanup must be considered                      |
+| Removing an event listener clears its timer     | It does not; cancel pending timers separately                                           |
+| Throttle is always best for infinite scroll     | `IntersectionObserver` is often preferable                                              |
+| Debounce and throttle are interchangeable       | They solve different timing requirements                                                |
+
+## **8. Frequently asked senior interview follow-ups**
+
+**Q1. What happens if the user types continuously for 10 seconds with a 500ms debounce?**
+
+The callback does not execute until there is a 500ms period without another invocation. If the user never pauses long enough, the callback may not execute at all.
+
+**Q2. Can debounce improve API performance?**
+
+Yes. It reduces the number of requests initiated by frequent events, such as typing. It does not reduce the cost of a request that has already started.
+
+**Q3. What is the difference between leading and trailing debounce?**
+
+- Leading: Executes immediately on the first call in a burst.
+- Trailing: Executes after the last call in a burst.
+- Both: Can execute immediately and again after the burst, depending on whether additional calls occurred.
+
+**Q4. Why should we preserve&#x20;**`this`**&#x20;and arguments?**
+
+A generic utility should behave like the original function. Using `callback.apply(context, args)` preserves the invocation context and all arguments.
+
+**Q5. What is&#x20;**`maxWait`**&#x20;in Lodash debounce?**
+
+`maxWait` ensures that continuous calls cannot postpone execution indefinitely. It forces an invocation after a maximum waiting period, even if events keep occurring.
+
+**Q6. Can debounce and throttle be used together?**
+
+Yes, but only when there is a clear requirement. For example, a UI might throttle live scroll-position updates and debounce an expensive final calculation after scrolling stops.
+
+## **9. Correctness of your original test cases**
+
+There are two timing details worth correcting.
+
+### **Debounce test**
+
+```javascript
+debouncedIncrement(); // t = 0
+setTimeout(() => debouncedIncrement(), 50);  // t = 50
+setTimeout(() => debouncedIncrement(), 150); // t = 150
+```
+
+With a 100ms delay:
+
+| Time  | Event                                 |
+| ----- | ------------------------------------- |
+| 0ms   | First call; timer scheduled for 100ms |
+| 50ms  | Second call; timer reset to 150ms     |
+| 150ms | Third call; timer reset to 250ms      |
+| 250ms | Callback executes once                |
+
+The callback executes approximately at 250ms, not 150ms.
+
+### **Throttle test**
+
+For your first throttle implementation:
+
+```javascript
+throttledLog(); // t = 0
+setTimeout(() => throttledLog(), 50);
+setTimeout(() => throttledLog(), 150);
+```
+
+With a 100ms interval:
+
+- At 0ms, callback executes immediately.
+- At 50ms, a trailing execution is scheduled.
+- At approximately 100ms, the trailing execution occurs.
+- At 150ms, another execution can happen because the interval has elapsed.
+
+The exact timing can vary slightly because JavaScript timers are not guaranteed to execute at the exact requested millisecond.
+
+## **10. Time and space complexity**
+
+For the basic debounce and throttle implementations:
+
+| Complexity | Explanation                                                           |
+| ---------- | --------------------------------------------------------------------- |
+| Time       | O(1) scheduling overhead per invocation, excluding callback execution |
+| Space      | O(1) timer state, excluding stored arguments and callback context     |
+
+More precisely, if the implementation stores the latest arguments, additional space is O(k), where `k` is the number of stored arguments.
+
+## **11. Lodash implementation**
+
+Lodash provides production-tested implementations with options such as `leading`, `trailing`, `maxWait`, `cancel()` and `flush()`.
+
+```javascript
+import debounce from "lodash/debounce";
+import throttle from "lodash/throttle";
+
+const search = debounce((value) => {
+  console.log("Searching:", value);
+}, 500);
+
+const trackScroll = throttle(() => {
+  console.log("Scroll event");
+}, 1000);
+```
+
+Cancel pending executions:
+
+```javascript
+search.cancel();
+trackScroll.cancel();
+```
+
+Immediately execute a pending debounced callback:
+
+```javascript
+search.flush();
+```
+
+## **12. Final interview revision**
+
+**Debounce = Wait for inactivity**
+
+Best when only the final event matters.
+
+```plaintext
+Events:    A B C D
+Execution:         D
+```
+
+**Examples:** Search API, auto-save, form validation.
+
+**Throttle = Limit execution frequency**
+
+Best when periodic updates are needed during continuous activity.
+
+```plaintext
+Events:    A B C D E F G
+Execution: A     D     G
+```
+
+**Examples:** Scroll tracking, mouse movement, resize updates.
+
+**Senior React interview answer:**
+
+> Debouncing and throttling are techniques used to control high-frequency function invocations. Debouncing executes a function after a specified period of inactivity, making it suitable for search inputs and auto-save. Throttling limits how frequently a function executes, making it suitable for scroll tracking and continuous UI events. In React, I ensure that debounced or throttled functions remain stable across renders, clean up timers and event listeners, and handle asynchronous request cancellation and stale responses where necessary.
+
+**Most important topics to practise next:** leading vs trailing execution, `cancel()` and `flush()`, `maxWait`, React hook implementation, and API race-condition handling.

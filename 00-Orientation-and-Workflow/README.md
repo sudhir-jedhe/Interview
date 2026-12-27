@@ -7,6 +7,7 @@ Welcome to **Track 00** of the Fullstack & Frontend Engineering Curriculum. This
 ## 🎯 Learning Objectives
 
 By the end of this track, you will understand:
+
 1. Advanced Git workflows, branching strategies, and CI/CD integration.
 2. Production code review standards and acceptance criteria.
 3. Build systems, bundler internals (Webpack vs. Vite), and monorepo architectures (Turborepo).
@@ -16,6 +17,7 @@ By the end of this track, you will understand:
 ## 📚 Curriculum & Modules
 
 ### Module 1: Version Control & Git Mastery
+
 - [Git Roadmap](<Git Roadmap.md>) — End-to-end learning roadmap for Git.
 - [Git Fundamentals & Essentials](Git/git.md) — Comprehensive Git core concepts.
 - [Git Command Reference](Git/command.md) — Essential daily and advanced Git commands.
@@ -26,6 +28,7 @@ By the end of this track, you will understand:
 - [Git Interview Questions & Answers](Git/interview.md) — High-frequency Git interview questions.
 
 ### Module 2: Code Quality, PR Reviews & Agile Practices
+
 - [Acceptance Criteria vs. Definition of Done](<ACCEPTANCE CRITERIA  VS DONE.MD>) — Clarifying requirements and delivery boundaries.
 - [PR Review Checklist for JS/React Developers](<PR-Review/PR review check list as javascript react developer.md>) — Production PR review standards.
 - [AI Code Reviews](<PR-Review/AI review.md>) — Automated and AI-augmented code reviews.
@@ -33,6 +36,7 @@ By the end of this track, you will understand:
 - [Action Plan](Action-Plan/plan.md) — Structured career and study action plan.
 
 ### Module 3: Build Tools & Monorepo Architecture
+
 - [Webpack vs. Vite Overview](<Webpack vs Vite.md>) — High-level comparison of bundling approaches.
 - [Turborepo & Monorepos](<Turbo Monorepo.md>) — Building scalable multi-package repositories.
 - **Webpack In-Depth:**

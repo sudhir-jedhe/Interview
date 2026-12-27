@@ -429,3 +429,141 @@ If an interviewer asks you to explain this code, highlight these three concepts:
 1. **Lazy Initialization:** By passing an arrow function to `useState(() => { ... })`, React only executes that function on the initial render. Reading from `localStorage` is synchronous and can be slow; doing it on every render would cause performance bottlenecks.
 2. **API Parity:** The custom `setValue` function checks if the passed value is a function (`value instanceof Function`). This ensures our hook supports the functional update pattern of regular `useState` (e.g., `setCount(prev => prev + 1)`).
 3. **Error Handling:** `localStorage` can throw errors. For example, if a user's storage quota is exceeded, or if they are using restrictive privacy settings (like older Safari incognito mode), `getItem` or `setItem` might fail. Wrapping them in `try/catch` prevents the entire React app from crashing.
+
+This is a solid, interview-ready reference covering `useReducer` vs `useState`, the Split-Context pattern, building `useReducer` / `useState` from scratch, and `useLocalStorage`.
+
+Here is a quick senior-level review highlighting a few subtle bugs in those snippets before they go into your master repo—they are the exact follow-up traps interviewers love to probe.
+
+---
+
+### **1. Subtle Bug in `useCustomReducer`**
+
+```javascript
+function dispatch(action) {
+  const nextState = reducer(state, action); // Reads closed-over `state`!
+  setState(nextState);
+}
+
+```
+
+* **The trap:** Calling `dispatch` twice inside the same event handler (or inside a `setTimeout` / `useEffect`) reads a **stale `state`**, so the second update overwrites the first.
+* **The fix:** Use a **functional updater** and wrap `dispatch` in `useCallback` so its identity stays stable—matching native `useReducer`:
+
+```javascript
+const dispatch = useCallback((action) => {
+  setState((prevState) => reducer(prevState, action));
+}, [reducer]);
+
+```
+
+---
+
+### **2. Two Subtle Edge Cases in `useLocalStorage`**
+
+* **Stale closure in `setValue`:** `value(storedValue)` closes over `storedValue`, so rapid consecutive calls like `setCount(c => c + 1); setCount(c => c + 1);` will lose one increment. Prefer `setStoredValue((prev) => { const next = typeof value === 'function' ? value(prev) : value; ... })`.
+* **SSR safety & cross-tab sync:** Reading `window.localStorage` throws a `ReferenceError` during server-side rendering (caught by `try/catch`, though an explicit `if (typeof window === 'undefined') return initialValue;` guard is cleaner). For production apps that need live same-tab and cross-tab syncing without stale closures, prefer the **`useSyncExternalStore`** pattern (`useSyncLocalStorage`).
+
+---
+
+### **3. Quick Note on `TaskContext` & Vanilla JS `myUseState`**
+
+* In **`TaskContext`**, `Date.now()` can collide if two tasks are added in the same millisecond—prefer `crypto.randomUUID()`.
+* In **`ReactInternals.myUseState`**, storing `undefined` explicitly would accidentally re-initialize on the next render; checking `if (!(currentCursor in hooksArray))` handles `undefined` as a valid state value.
+
+Here are both items from the previous turn: the **TypeScript `useCustomReducer`** (fixing stale closures with functional updaters, `useCallback` stability, and lazy initialization) followed by the **side-by-side comparison** of `useLocalStorage` vs. `useSyncLocalStorage`.
+
+---
+
+### 1. Fixed `useCustomReducer` in TypeScript
+
+Unlike the naive version that closes over `state`, this version:
+
+* Uses a **functional updater** (`setState((prev) => ...)`) so multiple `dispatch` calls in the same tick or async callback never read stale state.
+* Keeps **`dispatch` identity-stable** with `useCallback` (using a `ref` for the latest reducer so consumers don't re-render even if an inline reducer function is passed).
+* Supports native `useReducer`'s **optional 3rd lazy initializer argument** (`init`).
+
+```typescript
+import { useCallback, useRef, useState } from 'react';
+
+type Dispatch<A> = (action: A) => void;
+
+// Overload 1: Without lazy initializer
+export function useCustomReducer<S, A>(
+  reducer: (state: S, action: A) => S,
+  initialState: S
+): [S, Dispatch<A>];
+
+// Overload 2: With lazy initializer (3rd argument)
+export function useCustomReducer<S, A, I>(
+  reducer: (state: S, action: A) => S,
+  initialArg: I,
+  init: (arg: I) => S
+): [S, Dispatch<A>];
+
+export function useCustomReducer<S, A, I>(
+  reducer: (state: S, action: A) => S,
+  initialArg: S | I,
+  init?: (arg: I) => S
+): [S, Dispatch<A>] {
+  // Lazy initialization runs only on mount
+  const [state, setState] = useState<S>(() =>
+    init ? init(initialArg as I) : (initialArg as S)
+  );
+
+  // Keep latest reducer in a ref so `dispatch` stays identity-stable
+  const reducerRef = useRef(reducer);
+  reducerRef.current = reducer;
+
+  const dispatch = useCallback<Dispatch<A>>((action) => {
+    setState((prevState) => reducerRef.current(prevState, action));
+  }, []);
+
+  return [state, dispatch];
+}
+
+```
+
+#### Usage Example
+
+```typescript
+type State = { count: number };
+type Action = { type: 'INC'; by?: number } | { type: 'RESET' };
+
+const init = (start: number): State => ({ count: start });
+
+const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case 'INC':
+      return { count: state.count + (action.by ?? 1) };
+    case 'RESET':
+      return { count: 0 };
+  }
+};
+
+// Inside a component:
+const [state, dispatch] = useCustomReducer(reducer, 10, init);
+
+// Calling dispatch twice in the same handler safely produces count = 12 (no stale state!)
+const handleDoubleIncrement = () => {
+  dispatch({ type: 'INC' });
+  dispatch({ type: 'INC' });
+};
+
+```
+
+---
+
+### 2. Comparison: `useLocalStorage` vs. `useSyncLocalStorage`
+
+| Feature                         | `useState`-based `useLocalStorage`                                             | `useSyncExternalStore`-based `useSyncLocalStorage`                       |
+| ------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| **Underlying Hook**             | `useState` + manual `localStorage.setItem`                                     | `useSyncExternalStore` (React 18+ concurrent-safe)                       |
+| **Same-Tab Sync**               | Out of sync across multiple components using the same key                      | Automatically synced via a custom event (`local-storage`) or pub/sub     |
+| **Cross-Tab Sync**              | Requires adding a manual `window.addEventListener('storage', ...)` `useEffect` | Built directly into `subscribe` via the native `storage` event           |
+| **SSR / Hydration Safety**      | Needs `typeof window === 'undefined'` guard inside initializer                 | Native `getServerSnapshot` parameter prevents hydration mismatch         |
+| **Tearing in Concurrent React** | Possible if storage mutates mid-render                                         | Avoided because `useSyncExternalStore` enforces consistent snapshots     |
+| **Stale Closure Risk**          | Easy to hit if `setValue` calls `value(storedValue)` directly                  | Low when reading the latest value from storage/store inside the updater  |
+| **Boilerplate / Complexity**    | Minimal (~25 lines)                                                            | Moderate (~50–70 lines, plus snapshot caching for `Object.is` stability) |
+| **Best Fit**                    | Simple single-component preferences (e.g., local UI toggle)                    | Shared state across components/tabs (`TodoApp`, `UserCrudApp`, cart)     |
+
+---

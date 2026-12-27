@@ -1,88 +1,130 @@
-***useArray.md***
 
-Your `useArray` custom hook implementation is clean, well-typed, and follows React best practices.
+This `useArray` note is clean, well-typed, and hits the right core principles—especially typing `initialValue` as `T[] | (() => T[])` for native lazy initialization support, functional updaters with empty `useCallback` dependencies, and `useMemo` on the returned object.
 
-Here is a review of what makes this implementation solid, along with a few useful enhancements you can add.
-
----
-
-## 1. What Your Code Does Well
-
-* **Immutability:** `setValue((prev) => ...)` updates array state immutably (using spread `[...prev]` and `prev.slice().splice()`), ensuring React properly detects state changes.
-* **Functional State Updates:** Passing callbacks `setValue((prev) => ...)` guarantees that `push` and `removeByIndex` operate on the latest state without needing `value` in their `useCallback` dependency arrays.
-* **Stable Action References:** Because `setValue`'s functional form is used, `push` and `removeByIndex` have empty dependency arrays `[]`. Their function references remain perfectly stable across re-renders.
-* **Memoized Return Value:** `useMemo` ensures that the returned object reference only changes when `value` changes.
+Before dropping this into your master repository (or alongside `useList` in `react-use-kit`), here are a few subtle edge cases and refinements worth noting:
 
 ---
 
-## 2. Potential Improvement: Initial State Lazy Initialization
+### **1. Three Subtle Improvements**
 
-If a caller passes an expensive array function call like `useArray(generateLargeList())`, JavaScript evaluates `generateLargeList()` on every re-render of the calling component.
+* **Out-of-bounds no-op guard on `removeByIndex`:**
+`.filter((_, i) => i !== index)` always allocates a *new* array reference, even if `index` is negative or `>= prev.length`. Checking bounds first avoids an unnecessary re-render:
 
-To support both raw values and initializer functions safely, you can pass `initialValue` to `useState` directly, or wrap it in a function initializer if needed:
-
-```typescript
-const [value, setValue] = useState<T[]>(initialValue);
+```ts
+const removeByIndex = useCallback((index: number) => {
+  setValue((prev) => {
+    if (index < 0 || index >= prev.length) return prev;
+    return prev.filter((_, i) => i !== index);
+  });
+}, []);
 
 ```
 
+* **No-op guard on `clear()`:**
+Calling `clear()` when `value` is already `[]` triggers an extra render because `[] !== []` under `Object.is`. Using `setValue((prev) => (prev.length === 0 ? prev : []))` makes it a safe no-op.
+* **No-op guard on `filter()` & `default` empty array:**
+* If `filter(callback)` keeps every item, returning `prev` instead of the new array avoids a pointless re-render (`const next = prev.filter(callback); return next.length === prev.length ? prev : next;`).
+* Consider making `initialValue` optional with a default (`initialValue: T[] | (() => T[]) = []`) so callers can write `useArray<string>()`.
+
 ---
 
-## 3. Recommended Feature Enhancements
+### **2. `useArray` vs. `useList` (Worth Adding as a Repo Note)**
 
-For a complete `useArray` hook, adding common array operations like `clear`, `set`, `filter`, or `pop` makes it much more versatile:
+Since your repository now has both `useArray.md` and `useList` (in `react-use-kit`), a quick distinction keeps them from overlapping:
+
+* **`useArray`:** Returns a single **memoized object** `{ value, push, removeByIndex, clear, set, filter }` — great when you only destructure what you need.
+* **`useList`:** Returns a **tuple** `[list, { set, push, updateAt, removeAt, clear }]` (matching `useState` conventions) — makes it easy to rename multiple lists in the same component (`const [users, userActions] = useList()`).
+
+Here is the production-ready TypeScript **`useArray.ts`** hook with optional default `initialValue = []`, out-of-bounds/no-op guards on `removeByIndex`, `clear`, `filter`, `updateAt`, and `pop`, plus stable `useCallback` action references and a memoized return object.
+
+### `useArray.ts`
 
 ```typescript
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from 'react';
 
-type UseArrayActions<T> = {
-  push: (item: T) => void;
+export interface UseArrayActions<T> {
+  push: (...items: T[]) => void;
+  pop: () => void;
+  updateAt: (index: number, item: T) => void;
   removeByIndex: (index: number) => void;
+  filter: (callback: (item: T, index: number, array: T[]) => boolean) => void;
   clear: () => void;
-  set: (newArray: T[]) => void;
-  filter: (callback: (item: T, index: number) => boolean) => void;
-};
+  set: (newArray: T[] | ((prev: T[]) => T[])) => void;
+}
 
-export function useArray<T>(initialValue: T[] | (() => T[])): { value: T[] } & UseArrayActions<T> {
+export type UseArrayResult<T> = { value: T[] } & UseArrayActions<T>;
+
+export function useArray<T>(
+  initialValue: T[] | (() => T[]) = []
+): UseArrayResult<T> {
   const [value, setValue] = useState<T[]>(initialValue);
 
-  const push = useCallback((item: T) => {
-    setValue((prev) => [...prev, item]);
+  const push = useCallback((...items: T[]) => {
+    if (items.length === 0) return;
+    setValue((prev) => [...prev, ...items]);
+  }, []);
+
+  const pop = useCallback(() => {
+    setValue((prev) => (prev.length === 0 ? prev : prev.slice(0, -1)));
+  }, []);
+
+  const updateAt = useCallback((index: number, item: T) => {
+    setValue((prev) => {
+      if (index < 0 || index >= prev.length) return prev;
+      if (Object.is(prev[index], item)) return prev;
+      return [...prev.slice(0, index), item, ...prev.slice(index + 1)];
+    });
   }, []);
 
   const removeByIndex = useCallback((index: number) => {
-    setValue((prev) => prev.filter((_, i) => i !== index));
+    setValue((prev) => {
+      if (index < 0 || index >= prev.length) return prev;
+      return [...prev.slice(0, index), ...prev.slice(index + 1)];
+    });
   }, []);
+
+  const filter = useCallback(
+    (callback: (item: T, index: number, array: T[]) => boolean) => {
+      setValue((prev) => {
+        const next = prev.filter(callback);
+        return next.length === prev.length ? prev : next;
+      });
+    },
+    []
+  );
 
   const clear = useCallback(() => {
-    setValue([]);
+    setValue((prev) => (prev.length === 0 ? prev : []));
   }, []);
 
-  const set = useCallback((newArray: T[]) => {
+  const set = useCallback((newArray: T[] | ((prev: T[]) => T[])) => {
     setValue(newArray);
-  }, []);
-
-  const filter = useCallback((callback: (item: T, index: number) => boolean) => {
-    setValue((prev) => prev.filter(callback));
   }, []);
 
   return useMemo(
     () => ({
       value,
       push,
+      pop,
+      updateAt,
       removeByIndex,
+      filter,
       clear,
       set,
-      filter,
     }),
-    [value, push, removeByIndex, clear, set, filter]
+    [value, push, pop, updateAt, removeByIndex, filter, clear, set]
   );
 }
 
 ```
 
----
+### What's Improved
 
-### Key Optimization in `removeByIndex`
+* **Optional default `initialValue = []`:** Callers can use `useArray<string>()` with no arguments, pass a raw array, or pass a lazy initializer `useArray(() => generateLargeList())`.
+* **No-op guards prevent wasted re-renders:**
+* `removeByIndex` and `updateAt` return `prev` unchanged if `index < 0 || index >= prev.length`.
+* `updateAt` also skips allocation when `Object.is(prev[index], item)` is `true`.
+* `pop` and `clear` return `prev` when the array is already empty.
+* `filter` returns `prev` when every element passes the predicate (`next.length === prev.length`).
 
-Replacing `slice()` + `splice()` with `.filter((_, i) => i !== index)` achieves the exact same immutable result in a single, more idiomatic line of code.
+* **Variadic `push(...items)`:** Supports both single (`push('a')`) and batched (`push('a', 'b')`) appends cleanly.

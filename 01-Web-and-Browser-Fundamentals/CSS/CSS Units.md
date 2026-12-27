@@ -129,18 +129,18 @@ Relative units depend on some other value in the document or viewport. These uni
 
 ### **Comparison of Units**
 
-| **Unit**    | **Type**        | **Usage**                              | **Description**                                |
-|-------------|-----------------|----------------------------------------|------------------------------------------------|
-| **px**      | Absolute        | Fixed width/height                     | 1 pixel on screen                             |
-| **%**       | Relative        | Width, height, margins, padding        | Relative to the parent element                |
-| **em**      | Relative        | Font size, layout sizes                | Relative to the parent element’s font size    |
-| **rem**     | Relative        | Consistent font size, layout elements  | Relative to the root element’s font size      |
-| **vw**      | Relative        | Width-based properties                 | Relative to 1% of the viewport’s width        |
-| **vh**      | Relative        | Height-based properties                | Relative to 1% of the viewport’s height       |
-| **vmin**    | Relative        | Responsive width/height                | Smallest dimension of viewport width/height   |
-| **vmax**    | Relative        | Responsive width/height                | Largest dimension of viewport width/height    |
-| **pt**      | Absolute        | Typography                            | 1/72 of an inch, used mostly in print         |
-| **in**      | Absolute        | Print layout                           | Inches (2.54 cm)                              |
+| **Unit** | **Type** | **Usage**                             | **Description**                             |
+| -------- | -------- | ------------------------------------- | ------------------------------------------- |
+| **px**   | Absolute | Fixed width/height                    | 1 pixel on screen                           |
+| **%**    | Relative | Width, height, margins, padding       | Relative to the parent element              |
+| **em**   | Relative | Font size, layout sizes               | Relative to the parent element’s font size  |
+| **rem**  | Relative | Consistent font size, layout elements | Relative to the root element’s font size    |
+| **vw**   | Relative | Width-based properties                | Relative to 1% of the viewport’s width      |
+| **vh**   | Relative | Height-based properties               | Relative to 1% of the viewport’s height     |
+| **vmin** | Relative | Responsive width/height               | Smallest dimension of viewport width/height |
+| **vmax** | Relative | Responsive width/height               | Largest dimension of viewport width/height  |
+| **pt**   | Absolute | Typography                            | 1/72 of an inch, used mostly in print       |
+| **in**   | Absolute | Print layout                          | Inches (2.54 cm)                            |
 
 ---
 
@@ -152,3 +152,54 @@ Relative units depend on some other value in the document or viewport. These uni
 - **em and rem** are particularly useful for typography because they allow for scalable and consistent text sizing.
 
 Choosing the right CSS unit depends on the context of your layout and whether you need the design to be responsive or fixed.
+
+In CSS, **`px` (CSS pixels)** are not literally physical screen dots. They are an **absolute visual unit** anchored to a reference viewing angle so that a `16px` font or a `1px` border looks roughly the same physical size across a phone held close to your face, a laptop, and a 4K Retina monitor.
+
+---
+
+### **1. CSS Pixels vs. Physical (Device) Pixels**
+
+Modern high-DPI screens (Retina, OLED phones, 4K displays) pack multiple physical hardware pixels into a single CSS pixel.
+
+- **Device Pixel Ratio (`DPR`):** The multiplier between physical pixels and CSS pixels (`window.devicePixelRatio`).
+- **1x display (standard desktop):** `1px` CSS = `1 × 1` physical pixel.
+- **2x display (MacBook Retina / many tablets):** `1px` CSS = `2 × 2` (`4`) physical pixels.
+- **3x display (modern flagship phones):** `1px` CSS = `3 × 3` (`9`) physical pixels.
+
+> **Mental model:** When you write `width: 200px`, the browser gives the element `200` logical CSS pixels of layout space. On a `3x` phone, the GPU renders that box across `600` physical pixels so text and curves stay razor-sharp.
+
+---
+
+### **2. Common CSS Units Compared**
+
+| Unit                      | Type              | Relative To                                           | Best Used For                                                                    |
+| ------------------------- | ----------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| **`px`**                  | Absolute (visual) | Reference pixel (`1/96` inch at arm's length)         | Hairline borders (`1px`), shadows, icon sizes, fixed accents                     |
+| **`rem`**                 | Relative          | Root element (`<html>`) `font-size` (default `16px`)  | Font sizes, spacing, padding, layout widths that respect user zoom/accessibility |
+| **`em`**                  | Relative          | Current element's `font-size` (inherits & compounds)  | Button padding, spacing proportional to a component's own text size              |
+| **`%`**                   | Relative          | Parent element's corresponding property               | Fluid column widths, responsive containers                                       |
+| **`vw` / `vh`**           | Viewport          | 1% of viewport width / height                         | Full-bleed hero sections, fluid typography with `clamp()`                        |
+| **`dvh` / `svh` / `lvh`** | Dynamic Viewport  | Mobile viewport height accounting for browser UI bars | Full-screen mobile layouts (avoids `100vh` jumpiness on iOS/Android)             |
+| **`ch`**                  | Font metric       | Width of the `0` glyph in the current font            | Readable prose line lengths (`max-width: 65ch`)                                  |
+
+---
+
+### **3. When to Use `px` vs. `rem` in Practice**
+
+- **Use `rem` for typography and global spacing:** If a user increases their browser's default font size from `16px` to `24px` for readability, `rem` scales up automatically while `px` ignores that preference.
+- **Use `px` for micro-details that shouldn't bloat:** Borders (`1px solid`), outline offsets, box-shadow blurs, and subtle rounding (`border-radius: 6px`).
+- **Combine with `clamp()` for fluid responsive sizing:**
+
+```css
+/* Scales smoothly between 16px and 24px based on viewport width */
+h1 {
+  font-size: clamp(1rem, 2.5vw + 0.5rem, 1.5rem);
+}
+
+```
+
+---
+
+### **4. Quick Trick: Subpixel / Crisp `1px` Borders on Retina**
+
+On a `2x` or `3x` screen, `border: 1px solid` renders as `2` or `3` physical pixels thick. If you ever need a true physical hairline (`1` device pixel), you can scale a pseudo-element using `transform: scaleY(0.5)` inside a `@media (min-resolution: 2dppx)` query—or simply use `box-shadow: 0 0 0 0.5px` where browser support allows.

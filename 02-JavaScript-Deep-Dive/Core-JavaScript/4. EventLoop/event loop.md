@@ -354,3 +354,632 @@ After await
 - **Async/Await**: Syntactic sugar over promises. `await` pauses execution of the function, but other tasks (including microtasks) continue to execute. This improves readability and maintains non-blocking behavior.
 
 Each of these approaches is designed to handle asynchronous tasks, and their interaction with the event loop ensures that JavaScript remains non-blocking and responsive.
+
+********************************
+
+# **JavaScript Event Loop — Complete Review and Senior Interview Notes**
+
+Your `event loop.md` document covers the fundamentals of JavaScript concurrency, the Event Loop, callbacks, Promises, `async/await`, and Web Workers.
+
+The overall structure is good. However, some explanations simplify browser and Node.js behavior too much. Below are the corrections and an interview-ready version.
+
+## **1. Is JavaScript single-threaded or multi-threaded?**
+
+**JavaScript execution on the main thread is generally single-threaded, but the JavaScript runtime and host environment can use multiple threads.**
+
+For example:
+
+- The main JavaScript thread executes application code.
+- Browser APIs handle timers, networking, and other asynchronous operations.
+- Web Workers execute JavaScript in separate threads.
+- Node.js uses libuv and its worker pool for certain operations.
+
+An important distinction:
+
+| Concept                   | Meaning                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| Single-threaded execution | One JavaScript execution thread processes one piece of code at a time.        |
+| Asynchronous programming  | Allows operations to complete later without blocking the current execution.   |
+| Concurrency               | Multiple operations make progress during overlapping periods.                 |
+| Parallelism               | Multiple operations execute simultaneously on different processing resources. |
+| Web Workers               | Allow JavaScript execution in separate browser threads.                       |
+
+**Interview answer:** JavaScript is single-threaded in its normal main-thread execution model, but its runtime supports asynchronous operations and parallel execution through mechanisms such as Web Workers.
+
+## **2. Event Loop architecture**
+
+Your document identifies four important components:
+
+1. Call Stack
+2. Web APIs
+3. Callback Queue
+4. Event Loop
+
+We should expand this to include the microtask queue.
+
+[Why Your Cart Updates So Fast — The Secret Trick Behind It (Optimistic Update) | by Prasiddha Khadka | Apr, 2026 | Medium](https://images.openai.com/static-rsc-4/qTpdDXrQLpUuizMkj0ZGB4-BUO0ziTD7YhVLOB3zfostEkP3N6Y2KFGX8AIc-YTZPgSgcL79lKPrgDYO-M1abWF-ZnD6zWAD48hYoZCVWehPWux4qZnXo-agZrsgrslq10ZDal-rIHYYeonm3bwVgVqL-TkBKA8bwfrXF8B9NqQ?purpose=inline)
+
+[medium.com](https://medium.com/%40prasiddhak77/why-your-cart-updates-so-fast-the-secret-trick-behind-it-optimistic-update-ea9142fa63ea?utm_source=chatgpt.com)
+
+| Component       | Responsibility                                                           |
+| --------------- | ------------------------------------------------------------------------ |
+| Call Stack      | Executes synchronous JavaScript functions.                               |
+| Web APIs        | Browser-provided capabilities such as timers, fetch, and DOM events.     |
+| Microtask Queue | Holds Promise reactions and `queueMicrotask()` callbacks.                |
+| Task Queue      | Holds eligible tasks such as timer callbacks and user interaction tasks. |
+| Event Loop      | Coordinates task execution and microtask checkpoints.                    |
+
+### **How the Event Loop works**
+
+1. JavaScript executes synchronous code on the call stack.
+2. An asynchronous operation is initiated through a host API.
+3. The host environment handles the operation.
+4. When the operation is ready, its callback or Promise reaction becomes eligible for scheduling.
+5. After the current task finishes, the runtime performs a microtask checkpoint.
+6. Once microtasks are drained, the runtime can select another task.
+7. The browser may perform rendering work at an appropriate opportunity.
+
+**Important correction:** The callback queue is not one universal queue. Browser task sources can have different scheduling behavior. The simplified task queue is useful for interviews, but it is not a complete representation of the HTML Event Loop specification.
+
+## **3. Synchronous vs asynchronous execution**
+
+Your original example:
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("This is asynchronous!");
+}, 1000);
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+End
+This is asynchronous!
+```
+
+Explanation:
+
+- `Start` executes immediately.
+- `setTimeout()` registers a timer with the host environment.
+- `End` executes without waiting for the timer.
+- When the timer becomes eligible, its callback is scheduled as a task.
+- The callback executes when the runtime gets an opportunity to process it.
+
+**Interview trap:** A 1000 ms timeout does not guarantee execution exactly after 1000 ms. It specifies a minimum delay subject to runtime scheduling and other constraints.
+
+## **4. Call Stack — LIFO execution**
+
+The call stack follows Last In, First Out (LIFO).
+
+```javascript
+function first() {
+  console.log("First");
+
+  second();
+}
+
+function second() {
+  console.log("Second");
+
+  third();
+}
+
+function third() {
+  console.log("Third");
+}
+
+first();
+```
+
+Output:
+
+```plaintext
+First
+Second
+Third
+```
+
+Execution:
+
+**Call Stack progression**
+
+1\. `first()` called
+
+Stack: first
+
+2\. `second()` called
+
+Stack: first → second
+
+3\. `third()` called
+
+Stack: first → second → third
+
+4\. Functions return in reverse order
+
+third → second → first
+
+The function at the top of the stack executes first and is removed when it returns.
+
+## **5. Microtask vs task (macrotask) queue**
+
+This is one of the most important interview topics.
+
+| Microtasks                   | Tasks (often called macrotasks) |
+| ---------------------------- | ------------------------------- |
+| `Promise.then()`             | `setTimeout()`                  |
+| `Promise.catch()`            | `setInterval()`                 |
+| `Promise.finally()`          | DOM event callbacks             |
+| `queueMicrotask()`           | Many browser event callbacks    |
+| Async function continuations | Other host-scheduled tasks      |
+
+Example from your document:
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("This is a setTimeout callback.");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("This is a Promise callback.");
+});
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+End
+This is a Promise callback.
+This is a setTimeout callback.
+```
+
+Why?
+
+1. Synchronous statements execute first.
+2. The timer callback becomes eligible as a task.
+3. The Promise reaction is queued as a microtask.
+4. Synchronous execution finishes.
+5. Microtasks are drained.
+6. The timer task executes afterward.
+
+**Important:** Microtasks are not simply a higher-priority task queue that is checked once. The runtime drains the microtask queue completely, including microtasks added while it is being drained.
+
+## **6. Callbacks and the Event Loop**
+
+A callback is a function passed as an argument to another function.
+
+A callback can execute synchronously or asynchronously. **Not every callback goes into the task queue.**
+
+### **Synchronous callback**
+
+```javascript
+function greet(callback) {
+  console.log("Hello");
+
+  callback();
+}
+
+greet(() => {
+  console.log("Welcome");
+});
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Hello
+Welcome
+End
+```
+
+The callback executes immediately as part of the current synchronous execution.
+
+### **Asynchronous callback**
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Callback executed");
+}, 1000);
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+End
+Callback executed
+```
+
+The timer callback is scheduled for later execution.
+
+**Interview takeaway:** A callback describes a programming pattern, not a specific Event Loop queue.
+
+## **7. Promises and the Event Loop**
+
+A Promise represents the eventual completion or failure of an asynchronous operation.
+
+A Promise has three states:
+
+- Pending
+- Fulfilled
+- Rejected
+
+Example from your notes:
+
+```javascript
+console.log("Start");
+
+new Promise((resolve, reject) => {
+  setTimeout(() => {
+    resolve("Promise resolved");
+  }, 1000);
+}).then((message) => {
+  console.log(message);
+});
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+End
+Promise resolved
+```
+
+Execution flow:
+
+1. `Start` executes.
+2. The Promise executor executes synchronously.
+3. The timer is registered.
+4. `End` executes.
+5. The timer callback executes when eligible and resolves the Promise.
+6. The `.then()` callback is scheduled as a microtask.
+7. The Promise callback executes at the next microtask checkpoint.
+
+### **Important interview question**
+
+Does the Promise executor execute asynchronously?
+
+**No.** The Promise executor executes synchronously.
+
+```javascript
+console.log("Start");
+
+const promise = new Promise((resolve) => {
+  console.log("Inside Promise Executor");
+
+  resolve("Success");
+});
+
+promise.then((result) => {
+  console.log(result);
+});
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+Inside Promise Executor
+End
+Success
+```
+
+This is a frequently asked JavaScript interview question.
+
+## **8. Async/Await and the Event Loop**
+
+`async/await` is syntax built on top of Promises.
+
+- An `async` function always returns a Promise.
+- `await` suspends the execution of the current async function.
+- It does not block the main JavaScript thread.
+- The continuation after `await` is scheduled asynchronously.
+
+Example:
+
+```javascript
+console.log("Start");
+
+async function asyncFunction() {
+  console.log("Before await");
+
+  await new Promise((resolve) => {
+    setTimeout(resolve, 1000);
+  });
+
+  console.log("After await");
+}
+
+asyncFunction();
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+Before await
+End
+After await
+```
+
+### **Important:&#x20;**`await`**&#x20;with an already fulfilled Promise**
+
+```javascript
+console.log("A");
+
+async function test() {
+  console.log("B");
+
+  await Promise.resolve();
+
+  console.log("C");
+}
+
+test();
+
+Promise.resolve().then(() => {
+  console.log("D");
+});
+
+console.log("E");
+```
+
+Output:
+
+```plaintext
+A
+B
+E
+C
+D
+```
+
+Why?
+
+- `A`, `B`, and `E` execute synchronously.
+- `await` schedules the continuation of `test()`.
+- The subsequent `.then()` schedules another microtask.
+- `C` was queued first, so it executes before `D`.
+
+## **9. Callbacks vs Promises vs Async/Await**
+
+| Feature           | Callbacks                                          | Promises                        | Async/Await                          |
+| ----------------- | -------------------------------------------------- | ------------------------------- | ------------------------------------ |
+| Programming style | Function-based                                     | Chain-based                     | Synchronous-looking syntax           |
+| Error handling    | Error-first callback convention or custom handling | `.catch()`                      | `try/catch`                          |
+| Scheduling        | Depends on API                                     | Promise handlers use microtasks | Continuations use Promise scheduling |
+| Chaining          | Can become nested                                  | `.then()`                       | Sequential `await`                   |
+| Readability       | Can become difficult                               | Better structured               | Usually easier to follow             |
+
+### **Real-world React API example**
+
+```javascript
+import { useEffect, useState } from "react";
+
+function UserList() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchUsers() {
+      try {
+        const response = await fetch("/api/users");
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch users");
+        }
+
+        const data = await response.json();
+
+        setUsers(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchUsers();
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
+
+  return (
+    <ul>
+      {users.map((user) => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+**Senior interview explanation:**
+
+The network operation does not block the JavaScript main thread. Once the response is available, Promise continuations execute asynchronously. React state updates then schedule React work, which eventually produces and commits the updated UI.
+
+React's scheduler and the JavaScript Event Loop are related, but they are not the same mechanism.
+
+## **10. Web Workers — JavaScript parallel execution**
+
+Web Workers allow JavaScript to execute in a separate background thread.
+
+They are useful for CPU-intensive operations such as:
+
+- Large data processing.
+- Complex calculations.
+- Image processing.
+- Parsing large files.
+- Data transformations.
+
+[Boosting React App Performance with Web Workers and Offloading Tasks | by Abhishek Pragada | Medium](https://images.openai.com/static-rsc-4/2aS-hKKZscvcFxVLFZbfysZrLtVwvSGBXPJmSqWRDV_txPdjRVuSxZVVatVXSW_F8yk_3oKQT_FH7mmfFf6wCC0E5OnB0jTyz3dD_Gq8XOwu8MC3NGwtpRqI6G23vrx0nNNosfn_mRLxE_5-lC1-gxCtuu0mbdpESVEnuSWrHSs?purpose=inline)
+
+[medium.com](https://medium.com/%40abhi.venkata54/boosting-react-app-performance-with-web-workers-and-offloading-tasks-c45de476b707?utm_source=chatgpt.com)
+
+**main.js**
+
+```javascript
+const worker = new Worker("./worker.js");
+
+worker.postMessage({
+  numbers: [10, 20, 30, 40, 50],
+});
+
+worker.onmessage = (event) => {
+  console.log("Result from worker:", event.data);
+};
+```
+
+**worker.js**
+
+```javascript
+self.onmessage = (event) => {
+  const numbers = event.data.numbers;
+
+  const total = numbers.reduce((sum, value) => {
+    return sum + value;
+  }, 0);
+
+  self.postMessage(total);
+};
+```
+
+Output:
+
+```plaintext
+Result from worker: 150
+```
+
+### **Important Web Worker interview points**
+
+| Question                                  | Answer                                                                                                                                |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Does a worker share the main thread?      | No, it runs in a separate thread.                                                                                                     |
+| Can it directly access the DOM?           | No, ordinary Web Workers cannot access the document DOM.                                                                              |
+| How do threads communicate?               | Through messages using `postMessage()` and message events.                                                                            |
+| Can objects be shared?                    | Usually data is structured-cloned or transferred; `SharedArrayBuffer` provides shared memory under appropriate security requirements. |
+| Does a worker improve CPU-intensive work? | Yes, by moving computation off the main thread.                                                                                       |
+
+## **11. Advanced interview output questions**
+
+These are useful for senior JavaScript interviews.
+
+**Test your Event Loop knowledge**
+
+4/4 answered
+
+**Question 1. What is the output?**
+
+console.log("1");\
+\
+setTimeout(() => console.log("2"), 0);\
+\
+Promise.resolve().then(() => console.log("3"));\
+\
+console.log("4");
+
+**Output: 1 → 4 → 3 → 2**
+
+Synchronous code runs first, followed by Promise microtasks, then the timer task.
+
+**Question 2. What is the output?**
+
+Promise.resolve().then(() => {\
+&#x20; console.log("A");\
+&#x20; Promise.resolve().then(() => console.log("B"));\
+});\
+\
+Promise.resolve().then(() => console.log("C"));
+
+**Output: A → C → B**
+
+The first Promise callback queues B behind the already queued C microtask.
+
+**Question 3. What is the output?**
+
+console.log("Start");\
+\
+async function test() {\
+&#x20; console.log("Inside");\
+&#x20; return "Done";\
+}\
+\
+test().then(console.log);\
+console.log("End");
+
+**Output: Start → Inside → End → Done**
+
+The async function body runs synchronously until completion. Its returned Promise handler runs asynchronously.
+
+**Question 4. What is the output?**
+
+console.log("A");\
+\
+queueMicrotask(() => {\
+&#x20; console.log("B");\
+&#x20; queueMicrotask(() => console.log("C"));\
+});\
+\
+queueMicrotask(() => console.log("D"));\
+console.log("E");
+
+**Output: A → E → B → D → C**
+
+New microtasks are appended to the queue. D was already queued before C.
+
+Reset answers
+
+## **12. Final interview revision sheet**
+
+| Topic                | One-line explanation                                                  |
+| -------------------- | --------------------------------------------------------------------- |
+| JavaScript execution | Main-thread JavaScript normally executes one operation at a time.     |
+| Event Loop           | Coordinates execution of tasks and microtasks.                        |
+| Call Stack           | Tracks active function execution using LIFO.                          |
+| Web APIs             | Host environment facilities for asynchronous operations.              |
+| Callback             | Function passed to another function for later or immediate execution. |
+| Promise              | Represents eventual fulfillment or rejection.                         |
+| Microtask            | Runs at a microtask checkpoint before another task is selected.       |
+| Macrotask            | Informal name for a task, such as a timer callback.                   |
+| `async/await`        | Promise-based syntax for asynchronous programming.                    |
+| Web Worker           | Executes JavaScript on a separate thread.                             |
+| `setTimeout(0)`      | Schedules a timer callback, not immediate execution.                  |
+| `queueMicrotask()`   | Explicitly schedules a microtask.                                     |
+
+### **What to prioritize for a senior React interview**
+
+1. Event Loop execution-order output questions.
+2. Promise executor vs `.then()` execution.
+3. Microtasks vs tasks.
+4. `async/await` and Promise chaining.
+5. Timer behavior and microtask starvation.
+6. React state batching and asynchronous API updates.
+7. Web Workers and main-thread performance.
+
+**Final recommendation:** Your `event loop.md` is a good fundamentals chapter. Keep it as the introductory explanation and use your previous `custom event loop simulation.md` as the advanced implementation chapter. Together, they cover both conceptual understanding and practical implementation.&#x20;

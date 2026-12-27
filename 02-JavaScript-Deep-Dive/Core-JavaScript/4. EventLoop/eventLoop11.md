@@ -202,3 +202,547 @@ Even if `setTimeout` is given a delay of `0ms`, it still has to wait for the cur
 ### Conclusion
 
 To summarize, **Promises** get higher priority than **`setTimeout`** in JavaScript because Promises are handled in the **microtask queue**, which is processed before the **macrotask queue** (which handles tasks like `setTimeout`). This ensures that Promises are resolved as soon as possible after the synchronous code execution, without being delayed by macrotasks.
+
+*******************
+
+# **eventLoop11.md — Review and Senior-Level Corrections**
+
+This note introduces an important additional topic: `requestAnimationFrame()`**&#x20;and browser rendering scheduling**.
+
+Your Promise vs `setTimeout` explanation is mostly correct. However, the biggest issue is the execution-order explanation involving `requestAnimationFrame()`. There are also a few inaccuracies around macrotasks and rendering.
+
+## **1. Important corrections**
+
+| Your explanation                                             | Correct explanation                                                                                                                 |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| JavaScript handles multiple tasks simultaneously.            | JavaScript can coordinate asynchronous operations concurrently, but main-thread JavaScript executes one operation at a time.        |
+| `requestAnimationFrame()` is a macrotask.                    | Incorrect. It uses a separate animation-frame callback mechanism associated with the browser's rendering update.                    |
+| `requestAnimationFrame()` always runs before `setTimeout()`. | Not guaranteed. Its execution depends on rendering opportunities and timer eligibility.                                             |
+| All microtasks execute before rendering.                     | Generally, the browser performs microtask checkpoints before rendering opportunities. Microtasks can also run at other checkpoints. |
+| Event Loop processes one macrotask after all microtasks.     | A useful simplified model, but browsers have multiple task sources and more detailed scheduling rules.                              |
+| Rendering happens after macrotasks.                          | Rendering is not a normal task queue. The browser gets rendering opportunities between tasks when appropriate.                      |
+
+## **2. Understanding&#x20;**`requestAnimationFrame()`
+
+`requestAnimationFrame()` (commonly called rAF) schedules a callback to run before the browser performs a rendering update.
+
+It is commonly used for:
+
+- Animations.
+- Updating visual elements.
+- Canvas drawing.
+- Synchronizing visual changes with browser refresh cycles.
+
+Example:
+
+```javascript
+console.log("Start");
+
+requestAnimationFrame(() => {
+  console.log("Animation Frame");
+});
+
+console.log("End");
+```
+
+Typical output:
+
+```plaintext
+Start
+End
+Animation Frame
+```
+
+Why?
+
+1. Synchronous JavaScript executes first.
+2. The browser schedules the animation-frame callback.
+3. The current JavaScript execution completes.
+4. The callback runs during a rendering update, before the associated paint.
+
+**Important:** rAF is not simply another macrotask and should not be placed in the same queue as `setTimeout()`.
+
+[Что ты такое, Event Loop? Или как устроен цикл событий в браузере Chrome / Хабр](https://images.openai.com/static-rsc-4/urZXpZLFLJZMub2aeTFd_rojgX6fPuIprg2uoEu1dhtuXPwUYtCJBlY9kGDzIhNMZKTgmnaMJZpHjC2w-eagqSxtnU-snzOh3IvIIi7qydiWTpRnW70f9nGQv2-XsPyPxenrNTgSdR3Lk6UPC16uXMEDxfIB_qM4L_uaVllpRO0?purpose=inline)
+
+[habr.com](https://habr.com/ru/articles/461401/?utm_source=chatgpt.com)
+
+## **3. Your advanced example — correct interpretation**
+
+Original code:
+
+```javascript
+console.log(1);
+
+setTimeout(() => {
+  console.log(2);
+}, 100);
+
+requestAnimationFrame(() => {
+  console.log(3);
+});
+
+requestAnimationFrame(() => {
+  console.log(4);
+
+  setTimeout(() => {
+    console.log(5);
+  }, 10);
+});
+
+const end = Date.now() + 200;
+
+while (Date.now() < end) {}
+
+console.log(6);
+```
+
+### **Step-by-step execution**
+
+**Step 1: Synchronous execution**
+
+```javascript
+console.log(1);
+```
+
+Output:
+
+```plaintext
+1
+```
+
+**Step 2: Schedule timer**
+
+```javascript
+setTimeout(() => {
+  console.log(2);
+}, 100);
+```
+
+The timer callback becomes eligible after its delay, subject to browser scheduling.
+
+**Step 3: Schedule animation-frame callbacks**
+
+```javascript
+requestAnimationFrame(() => {
+  console.log(3);
+});
+
+requestAnimationFrame(() => {
+  console.log(4);
+});
+```
+
+Both callbacks are registered for a future rendering update.
+
+**Step 4: Block the main thread**
+
+```javascript
+const end = Date.now() + 200;
+
+while (Date.now() < end) {}
+```
+
+This blocks JavaScript execution for approximately 200 milliseconds.
+
+During this time:
+
+- Timer callbacks cannot execute on the main thread.
+- Animation-frame callbacks cannot execute.
+- Promise callbacks cannot execute.
+- The browser cannot paint an updated frame.
+
+**Step 5: Continue synchronous execution**
+
+```javascript
+console.log(6);
+```
+
+Output:
+
+```plaintext
+6
+```
+
+At this point, the synchronous script has completed.
+
+### **What happens next?**
+
+The browser can process eligible work and provide a rendering opportunity.
+
+The two rAF callbacks are normally invoked together during the same rendering update, in registration order:
+
+```plaintext
+3
+4
+```
+
+The second callback schedules another timer:
+
+```javascript
+setTimeout(() => {
+  console.log(5);
+}, 10);
+```
+
+The original timer for `2` became eligible during the blocking period, while the timer for `5` starts its delay only when the second rAF callback executes.
+
+### **Is the final output guaranteed?**
+
+Important interview distinction
+
+Your proposed output:
+
+```plaintext
+1
+6
+3
+4
+2
+5
+```
+
+is a possible outcome, but it is **not guaranteed by browser scheduling rules**.
+
+The actual ordering of the timer callbacks and animation-frame callbacks depends on rendering opportunities and timer scheduling. The browser may also delay rendering, for example when a page is in the background.
+
+Do not memorize `3, 4, 2, 5` as a universal rule.
+
+## **4. Promise vs setTimeout vs requestAnimationFrame**
+
+This is the most useful comparison from this note.
+
+| Feature              | Promise `.then()`             | `setTimeout()`                                       | `requestAnimationFrame()`         |
+| -------------------- | ----------------------------- | ---------------------------------------------------- | --------------------------------- |
+| Scheduling mechanism | Microtask                     | Timer task                                           | Animation-frame callback          |
+| Execution            | At a microtask checkpoint     | When timer becomes eligible and its task is selected | During a browser rendering update |
+| Main use             | Async continuation            | Delayed execution                                    | Visual updates                    |
+| Exact execution time | No                            | No                                                   | No                                |
+| Can block UI?        | Yes, if callback is expensive | Yes, if callback is expensive                        | Yes, if callback is expensive     |
+
+### **Combined example**
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Timeout");
+}, 0);
+
+requestAnimationFrame(() => {
+  console.log("Animation Frame");
+});
+
+Promise.resolve().then(() => {
+  console.log("Promise");
+});
+
+console.log("End");
+```
+
+Output begins with:
+
+```plaintext
+Start
+End
+Promise
+```
+
+After that, the animation-frame callback and timer callback depend on browser scheduling.
+
+Two possible outcomes are:
+
+```plaintext
+Start
+End
+Promise
+Animation Frame
+Timeout
+```
+
+Or:
+
+```plaintext
+Start
+End
+Promise
+Timeout
+Animation Frame
+```
+
+The important interview answer is that Promise microtasks are processed at the microtask checkpoint, whereas rAF callbacks are associated with rendering updates and timers use task scheduling.
+
+## **5. Why Promise callbacks execute before setTimeout**
+
+Your explanation here is correct.
+
+Consider:
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("setTimeout");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("Promise");
+});
+
+console.log("End");
+```
+
+Output:
+
+```plaintext
+Start
+End
+Promise
+setTimeout
+```
+
+Execution order:
+
+```plaintext
+Synchronous JavaScript
+        ↓
+Start
+End
+        ↓
+Microtask Checkpoint
+        ↓
+Promise
+        ↓
+Next Eligible Timer Task
+        ↓
+setTimeout
+```
+
+The Promise is already fulfilled, so its `.then()` reaction is queued as a microtask.
+
+The timer callback cannot execute until the current task completes and the browser selects its timer task.
+
+**One important detail:** Promises do not execute faster because they are inherently faster than timers. They use a different scheduling mechanism.
+
+## **6. Additional important browser scheduling examples**
+
+### **Example 1: Promise inside requestAnimationFrame**
+
+```javascript
+console.log("A");
+
+requestAnimationFrame(() => {
+  console.log("B");
+
+  Promise.resolve().then(() => {
+    console.log("C");
+  });
+
+  console.log("D");
+});
+
+console.log("E");
+```
+
+Output:
+
+```plaintext
+A
+E
+B
+D
+C
+```
+
+Explanation:
+
+- `A` and `E` are synchronous.
+- `B` and `D` execute inside the animation-frame callback.
+- `C` executes at the microtask checkpoint following the callback.
+
+### **Example 2: Promise inside setTimeout**
+
+```javascript
+console.log("A");
+
+setTimeout(() => {
+  console.log("B");
+
+  Promise.resolve().then(() => {
+    console.log("C");
+  });
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("D");
+});
+
+console.log("E");
+```
+
+Output:
+
+```plaintext
+A
+E
+D
+B
+C
+```
+
+Explanation:
+
+1. `A` and `E` execute synchronously.
+2. `D` executes at the initial microtask checkpoint.
+3. The timer callback prints `B`.
+4. Its Promise reaction prints `C` at the subsequent microtask checkpoint.
+
+### **Example 3: Nested requestAnimationFrame**
+
+```javascript
+console.log("Start");
+
+requestAnimationFrame(() => {
+  console.log("RAF 1");
+
+  requestAnimationFrame(() => {
+    console.log("RAF 2");
+  });
+});
+
+console.log("End");
+```
+
+Typical output:
+
+```plaintext
+Start
+End
+RAF 1
+RAF 2
+```
+
+However, `RAF 2` is scheduled for a subsequent rendering update, not the same animation-frame callback batch as `RAF 1`.
+
+The browser may skip or delay rendering updates, so do not assume an exact wall-clock interval.
+
+## **7. React interview connection**
+
+`requestAnimationFrame()` is particularly useful in React applications when working with visual updates.
+
+### **Example: Animate an element**
+
+```javascript
+import { useEffect, useRef } from "react";
+
+function Animation() {
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    let animationId;
+    let position = 0;
+
+    function animate() {
+      position += 2;
+
+      if (boxRef.current) {
+        boxRef.current.style.transform =
+          `translateX(${position}px)`;
+      }
+
+      if (position < 300) {
+        animationId = requestAnimationFrame(animate);
+      }
+    }
+
+    animationId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationId);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={boxRef}
+      style={{
+        width: 50,
+        height: 50,
+        background: "royalblue"
+      }}
+    />
+  );
+}
+```
+
+**Why use rAF here?**
+
+- Synchronizes visual updates with the browser's rendering cycle.
+- Avoids using arbitrary timer intervals for animation.
+- Helps create smoother animations.
+- `cancelAnimationFrame()` cleans up scheduled callbacks.
+
+In production, consider using the rAF timestamp argument to make animation movement independent of frame rate.
+
+## **8. Senior interview questions**
+
+**Q1. Is&#x20;**`requestAnimationFrame()`**&#x20;a macrotask?**
+
+No. It is an animation-frame callback mechanism associated with the browser's rendering update.
+
+**Q2. Does rAF execute before every browser paint?**
+
+It executes during a rendering update before the associated paint, when the browser performs that update. It is not guaranteed to run for every possible paint or at a fixed interval.
+
+**Q3. What is the difference between rAF and setTimeout?**
+
+`setTimeout()` schedules a timer callback after a minimum delay. `requestAnimationFrame()` schedules visual work for a browser rendering update.
+
+**Q4. Can a Promise callback execute before an rAF callback?**
+
+A Promise queued during the current script normally executes at the microtask checkpoint before the browser proceeds to a rendering update.
+
+**Q5. Can rAF improve performance for heavy calculations?**
+
+Not automatically. A long-running rAF callback still blocks the main thread and can cause dropped frames. Use Web Workers for CPU-intensive calculations.
+
+**Q6. Why should we not use setTimeout for animations?**
+
+Timer callbacks are not synchronized with the display refresh cycle. rAF is designed for frame-synchronized visual updates.
+
+**Q7. What happens to rAF in a background tab?**
+
+Browsers commonly throttle or pause animation-frame callbacks in background tabs to conserve resources.
+
+## **9. Final revision notes**
+
+**Three important scheduling mechanisms**
+
+**Microtasks**
+
+Microtask checkpoint
+
+- Promise `.then()`
+- Promise `.catch()`
+- Promise `.finally()`
+- `queueMicrotask()`
+- Async function continuations
+
+**Timer and other tasks**
+
+Task scheduling
+
+- `setTimeout()`
+- `setInterval()`
+- User interaction tasks
+- Other browser task sources
+
+**Animation frames**
+
+Rendering update
+
+- `requestAnimationFrame()`
+- Visual animation
+- Canvas updates
+- Frame-synchronized DOM updates
+
+**My recommendation:** Add this note to your previous Event Loop notes as a separate section called **Browser Rendering and requestAnimationFrame**. The most important correction is that rAF is not a macrotask and does not have a guaranteed priority over `setTimeout()`.

@@ -32,7 +32,7 @@ Here are the most common React + Node.js authorization interview questions, brok
 
 - **Code Example:**
 
-```javascript
+```js
 const checkRole = (allowedRoles) => {
   return (req, res, next) => {
     // req.user is populated by your previous auth JWT middleware
@@ -58,7 +58,7 @@ app.delete(
 #### Q: Where should you store JWTs on the client side, and what are the security trade-offs?
 
 - **Local Storage / Session Storage:** Easy to implement in React, but vulnerable to **XSS (Cross-Site Scripting)** attacks because any malicious script running on the page can access `localStorage.getItem('token')`.
-- **HttpOnly Cookies:** The most secure approach. The Node.js backend sets the cookie with `httpOnly: true`, `secure: true`, and `sameSite: 'strict'`. JavaScript cannot read it, making it immune to XSS. However, you must explicitly handle **CSRF (Cross-Site Request Forgery)** protection if using cookies.
+- **HttpOnly Cookies:** The most secure approach. The Node.js backend sets the cookie with `httpOnly: true`, `secure: true`, and `sameSite: 'strict'`. js cannot read it, making it immune to XSS. However, you must explicitly handle **CSRF (Cross-Site Request Forgery)** protection if using cookies.
 
 ---
 
@@ -69,7 +69,7 @@ app.delete(
 - **Answer:** Create a wrapper component (often called `ProtectedRoute` or `RequireAuth`) that checks if the user is authenticated and possesses the required role. If they do, render the `<Outlet/>` or children components; if not, redirect them to a `/login` or `/unauthorized` page.
 - **Code Example:**
 
-```jsx
+```js
 import { Navigate, Outlet } from "react-router-dom";
 
 const ProtectedRoute = ({ allowedRoles }) => {
@@ -98,7 +98,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
 - **Answer:** You can use conditional rendering (`&&`, ternary operators) or build a custom reusable `Can` or `Authorize` component driven by a global state provider (like React Context).
 - **Example using React Context:**
 
-```jsx
+```js
 const AdminButton = () => {
   const { user } = useAuth(); // Custom hook accessing AuthContext
 
@@ -144,7 +144,7 @@ const AdminButton = () => {
 1. **Shift from Roles to Permissions (Granular ACL):** Instead of checking hardcoded roles in your backend middleware, map roles to specific *granular permissions* (e.g., `task:create`, `task:delete`, `project:manage`).
 2. **Backend Storage & Inheritance:** Store a mapping in your database or configuration file:
 
-```javascript
+```js
 const rolePermissions = {
   viewer: ["task:read", "project:read"],
   contributor: ["task:read", "task:create", "task:update", "project:read"],
@@ -161,7 +161,7 @@ const rolePermissions = {
 
 1. **Node.js Permission Middleware:** Write a middleware that checks if the user's role contains the required permission (handling the wildcard `*` case):
 
-```javascript
+```js
 const checkPermission = (requiredPermission) => {
   return (req, res, next) => {
     const userRole = req.user?.role; // e.g., 'manager'
@@ -196,7 +196,7 @@ app.post(
 1. **Database Query Filtering (Frontend/API level):** Ensure your database queries automatically scope data to the current user's team or ID if they aren't an admin.
 2. **Controller/Service-Level Guard:** In your Node.js route controller, fetch the resource *first*, then compare its metadata (`ownerId` or `teamId`) against `req.user.id` or `req.user.teamId`.
 
-```javascript
+```js
 const updateTaskController = async (req, res) => {
   try {
     const taskId = req.params.id;
@@ -247,7 +247,7 @@ const updateTaskController = async (req, res) => {
 - When a role changes on the backend, push a `{ type: 'ROLE_UPDATE' }` event to the specific client.
 - Upon receiving this event, the React application triggers a silent API call to fetch the updated user profile/permissions and updates the global React Context state dynamically.
 
-```javascript
+```js
 // React side snippet handling a real-time role refresh event
 useEffect(() => {
   socket.on("permissions_updated", async () => {
@@ -354,7 +354,7 @@ Providing code implementations for all **54 scenarios** requires structured, hig
 
 #### 1. The Stale Route Cache
 
-```jsx
+```js
 // Force route validation check on location change
 const ProtectedRoute = ({ role }) => {
   const { currentRole } = useAuth();
@@ -368,7 +368,7 @@ const ProtectedRoute = ({ role }) => {
 
 #### 2. Deep-Link Bypass
 
-```jsx
+```js
 // Intercepting deep links before layout renders
 const AppRouter = () => (
   <Routes>
@@ -381,7 +381,7 @@ const AppRouter = () => (
 
 #### 3. Async Route Permissions
 
-```jsx
+```js
 const AsyncProtectedRoute = () => {
   const { user, loading } = useAuth();
   if (loading) return <FullPageSpinner />;
@@ -391,7 +391,7 @@ const AsyncProtectedRoute = () => {
 
 #### 4. Dynamic Sidebar Navigation
 
-```jsx
+```js
 const Sidebar = ({ permissions }) => {
   const navItems = [
     { label: "Reports", path: "/reports", perm: "reports:read" },
@@ -406,7 +406,7 @@ const Sidebar = ({ permissions }) => {
 
 #### 5. Nested Route Protection
 
-```jsx
+```js
 <Route path="dashboard" element={<DashboardLayout />}>
   <Route element={<RequireRole role="editor" />}>
     <Route path="edit" element={<EditorPanel />} />
@@ -416,7 +416,7 @@ const Sidebar = ({ permissions }) => {
 
 #### 6. Concurrent Navigation Canceling
 
-```jsx
+```js
 // Using AbortController for stale permission checks
 useEffect(() => {
   const controller = new AbortController();
@@ -427,7 +427,7 @@ useEffect(() => {
 
 #### 7. Browser Back-Button Exploits
 
-```javascript
+```js
 // Clear session flags and replace history stack on logout
 const handleLogout = () => {
   localStorage.clear();
@@ -437,7 +437,7 @@ const handleLogout = () => {
 
 #### 8. Multi-Step Wizard Authorization
 
-```jsx
+```js
 const WizardStep3 = () => {
   const { hasPermission } = useAuth();
   if (!hasPermission("supervisor:signoff"))
@@ -448,14 +448,14 @@ const WizardStep3 = () => {
 
 #### 9. Micro-Frontend Authorization
 
-```jsx
+```js
 // Passing context down to Module Federation remotes
 <RemoteApp userPermissions={user.permissions} />
 ```
 
 #### 10. Tab-Switch Authorization Sync
 
-```javascript
+```js
 // Listen to storage events to catch cross-tab logouts
 window.addEventListener("storage", (event) => {
   if (event.key === "logout") window.location.href = "/login";
@@ -468,7 +468,7 @@ window.addEventListener("storage", (event) => {
 
 #### 11. Context Prop Drilling vs Global Stores (Zustand)
 
-```javascript
+```js
 import { create } from "zustand";
 const useAuthStore = create((set) => ({
   permissions: [],
@@ -478,7 +478,7 @@ const useAuthStore = create((set) => ({
 
 #### 12. The "Flash of Unauthorized Content" (FOUC)
 
-```jsx
+```js
 const ProtectedButton = () => {
   const { isInitialized, hasRole } = useAuth();
   if (!isInitialized) return null; // Prevent flash
@@ -488,7 +488,7 @@ const ProtectedButton = () => {
 
 #### 13. Local State Tampering
 
-```javascript
+```js
 // React state modified in DevTools is ignored; backend decides security
 const handleDelete = async () => {
   await axios.delete("/api/resource"); // Backend validates token, not client state
@@ -497,7 +497,7 @@ const handleDelete = async () => {
 
 #### 14. Optimistic UI Updates with Rollback
 
-```javascript
+```js
 const deleteItem = async (id) => {
   setItems(items.filter((i) => i.id !== id)); // Optimistic
   try {
@@ -510,7 +510,7 @@ const deleteItem = async (id) => {
 
 #### 15. Offline Mode Authorization
 
-```javascript
+```js
 const canPerformOffline = (action, cachedPermissions) => {
   return cachedPermissions.includes(action);
 };
@@ -518,7 +518,7 @@ const canPerformOffline = (action, cachedPermissions) => {
 
 #### 16. Shared Device State Leak
 
-```javascript
+```js
 const secureLogout = () => {
   localStorage.clear();
   sessionStorage.clear();
@@ -535,7 +535,7 @@ const secureLogout = () => {
 
 #### 17. Multi-Role User Switching
 
-```javascript
+```js
 const switchActiveRole = async (newRole) => {
   const { data } = await axios.post("/api/auth/switch-role", { role: newRole });
   setToken(data.token);
@@ -544,7 +544,7 @@ const switchActiveRole = async (newRole) => {
 
 #### 18. Third-Party OAuth State Mismatch
 
-```javascript
+```js
 const mapOAuthScopesToRoles = (scopes) => {
   if (scopes.includes("admin:all")) return "admin";
   return "user";
@@ -557,7 +557,7 @@ const mapOAuthScopesToRoles = (scopes) => {
 
 #### 19. XSS vs CSRF Trade-offs (HttpOnly Cookie Set)
 
-```javascript
+```js
 // Node.js backend setting secure cookie
 res.cookie("token", jwtToken, {
   httpOnly: true,
@@ -568,7 +568,7 @@ res.cookie("token", jwtToken, {
 
 #### 20. Silent Token Refresh Queueing
 
-```javascript
+```js
 let isRefreshing = false;
 let failedQueue = [];
 // Queue requests during token refresh lifecycle...
@@ -576,14 +576,14 @@ let failedQueue = [];
 
 #### 21. JWT Payload Bloat
 
-```javascript
+```js
 // Instead of storing 100 permissions, store a role ID or hash reference
 const tokenPayload = { userId: user._id, role: user.role };
 ```
 
 #### 22. Token Revocation Blacklisting (Redis)
 
-```javascript
+```js
 const checkBlacklist = async (req, res, next) => {
   const token = req.headers.authorization?.split(" ")[1];
   if (await redis.get(`bl_${token}`)) return res.status(401).send("Revoked");
@@ -593,13 +593,13 @@ const checkBlacklist = async (req, res, next) => {
 
 #### 23. Cross-Subdomain Authentication
 
-```javascript
+```js
 res.cookie("token", token, { domain: ".domain.com", httpOnly: true });
 ```
 
 #### 24. JWT Secret Rotation
 
-```javascript
+```js
 const verifyWithMultipleKeys = (token) => {
   try {
     return jwt.verify(token, CURRENT_SECRET);
@@ -611,20 +611,20 @@ const verifyWithMultipleKeys = (token) => {
 
 #### 25. Decoupled Mobile App Support
 
-```javascript
+```js
 // Support Bearer header for mobile apps alongside HttpOnly cookies for web
 const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
 ```
 
 #### 26. Clock Skew Issues
 
-```javascript
+```js
 jwt.verify(token, secret, { clockTolerance: 30 }); // Allow 30 seconds drift
 ```
 
 #### 27. Session Hijacking Detection
 
-```javascript
+```js
 if (req.headers["user-agent"] !== session.userAgent) {
   return res.status(401).json({ error: "Session anomaly detected" });
 }
@@ -632,7 +632,7 @@ if (req.headers["user-agent"] !== session.userAgent) {
 
 #### 28. Immediate Logout Propagation
 
-```javascript
+```js
 // Increment user token version in database, invalidating older JWT payloads
 await User.findByIdAndUpdate(userId, { $inc: { tokenVersion: 1 } });
 ```
@@ -643,21 +643,21 @@ await User.findByIdAndUpdate(userId, { $inc: { tokenVersion: 1 } });
 
 #### 29. Middleware Execution Order Bug
 
-```javascript
+```js
 // Correct order: Verify user first, check roles second
 app.delete("/data", verifyJWT, checkRole(["admin"]), controller);
 ```
 
 #### 30. Granular ACL Middleware Generator
 
-```javascript
+```js
 const permit = (permission) => (req, res, next) =>
   req.user.permissions.includes(permission) ? next() : res.sendStatus(403);
 ```
 
 #### 31. Wildcard Permission Logic
 
-```javascript
+```js
 const hasPerm = (userPerms, required) =>
   userPerms.includes("*") ||
   userPerms.includes(required) ||
@@ -668,7 +668,7 @@ const hasPerm = (userPerms, required) =>
 
 #### 32. Rate Limiting by Role
 
-```javascript
+```js
 const dynamicLimiter = (req, res, next) => {
   const limit = req.user.tier === "free" ? 10 : 1000;
   return getRateLimiter(limit)(req, res, next);
@@ -677,14 +677,14 @@ const dynamicLimiter = (req, res, next) => {
 
 #### 33. API Versioning and Breaking Auth Changes
 
-```javascript
+```js
 app.use("/api/v1", v1AuthMiddleware);
 app.use("/api/v2", v2AuthMiddleware);
 ```
 
 #### 34. Internal Service-to-Service Authorization
 
-```javascript
+```js
 // Sign internal requests with a shared HMAC service token
 const internalSig = crypto
   .createHmac("sha256", SECRET)
@@ -694,7 +694,7 @@ const internalSig = crypto
 
 #### 35. Database Connection Pooling Exhaustion via Auth Queries
 
-```javascript
+```js
 // Cache role lookups in Redis to save DB connections
 const role =
   (await redis.get(`role_${userId}`)) || (await fetchRoleFromDB(userId));
@@ -702,7 +702,7 @@ const role =
 
 #### 36. Handling Malformed or Tampered JWTs
 
-```javascript
+```js
 try {
   jwt.verify(token, secret);
 } catch (err) {
@@ -712,7 +712,7 @@ try {
 
 #### 37. GraphQL Authorization Complexity
 
-```javascript
+```js
 const typeDefs = `#graphql
   type Query { secretData: String @auth(requires: ADMIN) }
 `;
@@ -720,7 +720,7 @@ const typeDefs = `#graphql
 
 #### 38. Webhooks and Third-Party API Security
 
-```javascript
+```js
 const signature = req.headers["stripe-signature"];
 const event = stripe.webhooks.constructEvent(
   req.rawBody,
@@ -735,7 +735,7 @@ const event = stripe.webhooks.constructEvent(
 
 #### 39. Multi-Tenant Data Isolation
 
-```javascript
+```js
 const data = await Model.find({
   tenantId: req.user.tenantId,
   _id: req.params.id,
@@ -744,7 +744,7 @@ const data = await Model.find({
 
 #### 40. Hierarchical Resource Ownership
 
-```javascript
+```js
 const canEdit =
   doc.ownerId.equals(req.user._id) ||
   (req.user.teamId.equals(doc.teamId) && req.user.role === "admin");
@@ -752,7 +752,7 @@ const canEdit =
 
 #### 41. Partial Field-Level Authorization
 
-```javascript
+```js
 const sanitizeUser = (user, role) => {
   if (role !== "admin") {
     delete user.salary;
@@ -764,7 +764,7 @@ const sanitizeUser = (user, role) => {
 
 #### 42. Shared Resource Collaborators
 
-```javascript
+```js
 const isCollab = await CollaboratorModel.exists({
   fileId: req.params.id,
   userId: req.user._id,
@@ -773,14 +773,14 @@ const isCollab = await CollaboratorModel.exists({
 
 #### 43. Soft-Deleted Resource Access
 
-```javascript
+```js
 const doc = await Document.findOne({ _id: id, isDeleted: false });
 if (!doc) return res.status(404).json({ message: "Not found" }); // Prevent disclosure
 ```
 
 #### 44. Cascading Permissions on Deletion
 
-```javascript
+```js
 const canDeleteProject = async (userId, projectId) => {
   const tasks = await Task.find({ projectId });
   return tasks.every((t) => t.ownerId.toString() === userId);
@@ -789,7 +789,7 @@ const canDeleteProject = async (userId, projectId) => {
 
 #### 45. Conditional Write Validation
 
-```javascript
+```js
 if (req.body.status === "Completed" && req.user.role !== "manager") {
   return res.status(403).json({ error: "Only managers can complete" });
 }
@@ -797,7 +797,7 @@ if (req.body.status === "Completed" && req.user.role !== "manager") {
 
 #### 46. Bulk Operations Authorization
 
-```javascript
+```js
 const authorizedIds = requestedIds.filter((id) => userOwnedIds.includes(id));
 ```
 
@@ -807,7 +807,7 @@ const authorizedIds = requestedIds.filter((id) => userOwnedIds.includes(id));
 
 #### 47. Mass Assignment / Over-Posting Vulnerability
 
-```javascript
+```js
 // Explicitly pick allowed fields, stripping malicious 'role: admin' inputs
 const updates = _.pick(req.body, ["name", "bio"]);
 await User.findByIdAndUpdate(req.user.id, updates);
@@ -815,7 +815,7 @@ await User.findByIdAndUpdate(req.user.id, updates);
 
 #### 48. Insecure Direct Object References (IDOR)
 
-```javascript
+```js
 // Use UUIDs instead of sequential IDs, combined with strict ownership checks
 const resource = await Resource.findOne({
   _id: req.params.uuid,
@@ -825,14 +825,14 @@ const resource = await Resource.findOne({
 
 #### 49. Timing Attacks on Token/API Keys
 
-```javascript
+```js
 const secureCompare = (a, b) =>
   crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 ```
 
 #### 50. CSRF Vulnerabilities with Cookie-Based JWTs
 
-```javascript
+```js
 // Enforce SameSite=Strict and validate custom CSRF header tokens
 if (req.headers["x-csrf-token"] !== req.cookies["csrf-token"])
   return res.sendStatus(403);
@@ -840,14 +840,14 @@ if (req.headers["x-csrf-token"] !== req.cookies["csrf-token"])
 
 #### 51. CORS Misconfigurations
 
-```javascript
+```js
 // Never combine credentials: true with origin: *
 app.use(cors({ origin: "https://app.domain.com", credentials: true }));
 ```
 
 #### 52. Denial of Service (DoS) via Heavy Auth Middleware
 
-```javascript
+```js
 // Implement rate limiting on auth middleware endpoints before verification
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 100 });
 app.post("/api/login", authLimiter, loginController);
@@ -855,7 +855,7 @@ app.post("/api/login", authLimiter, loginController);
 
 #### 53. Session Fixation Attacks
 
-```javascript
+```js
 req.session.regenerate((err) => {
   req.session.userId = user._id; // Re-assign session ID upon login
 });
@@ -863,7 +863,7 @@ req.session.regenerate((err) => {
 
 #### 54. Privilege Creep Audit Trails
 
-```javascript
+```js
 await AuditLog.create({
   adminId: req.user.id,
   targetUserId: req.body.userId,
@@ -936,7 +936,7 @@ This complete backend codebase maps step-by-step to modules 2 through 29 of the 
 
 #### 1. Role & Permission Models (`models/RolePermission.js`)
 
-```javascript
+```js
 const mongoose = require("mongoose");
 
 const permissionSchema = new mongoose.Schema(
@@ -976,7 +976,7 @@ module.exports = { Permission, Role, RouterPermission };
 
 #### 2. User Model (`models/User.js`)
 
-```javascript
+```js
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema(
@@ -995,7 +995,7 @@ module.exports = mongoose.model("User", userSchema);
 
 #### 3. Category & Post Models (`models/CategoryPost.js`)
 
-```javascript
+```js
 const mongoose = require("mongoose");
 
 const categorySchema = new mongoose.Schema(
@@ -1035,7 +1035,7 @@ module.exports = { Category, Post };
 
 ### Phase 2: Helper Methods (`utils/helpers.js`)
 
-```javascript
+```js
 const User = require("../models/User");
 
 // Helper method to fetch comprehensive user permissions (direct + role-based)
@@ -1064,7 +1064,7 @@ module.exports = { getUserPermissions };
 
 ### Phase 3: Authentication & Authorization Middlewares (`middleware/auth.js`)
 
-```javascript
+```js
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const { RouterPermission } = require("../models/RolePermission");
@@ -1137,7 +1137,7 @@ module.exports = { verifyJWT, isAdmin, checkRouterPermission };
 
 ### Phase 4: Main Express Server & Controllers Implementation (`server.js`)
 
-```javascript
+```js
 const express = require('express');
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');

@@ -3321,3 +3321,297 @@ Built on top of:
 ```
 
 These hooks are the foundation of enterprise-grade component libraries and highly interactive applications.
+
+This is a strong, well-organized master catalog covering everything from foundational utilities (`useWindowSize`, `useInterval`, `useDebounce`) through Staff/Architect patterns (`useQuery`, `useOptimisticCache`, `useStateMachine`, `useRovingTabIndex`, `useFocusTrap`).
+
+Before you finalize `additionalHooks.md` in your repo, here is a focused **code review of the subtle bugs** hiding in a few of these snippets—the exact edge cases interviewers tend to probe when you paste or write these hooks live:
+
+---
+
+### **1. High-Impact Bugs to Fix in Your Reference**
+
+* **`useThrottle` is actually `useDebounce`:**
+In `#13 useThrottle`, the `useEffect` cleanup clears `timer` on every change of `value`, so the value only updates *after* the user stops changing it for `delay` ms. That is **debouncing**, not throttling. A real `useThrottle` tracks `lastRanRef = useRef(Date.now())` and only updates once per interval (`delay - (Date.now() - lastRanRef.current)`).
+* **`useFetch` has no `response.ok` check, `AbortController`, or `mounted` guard in `catch`/`finally`:**
+* `fetch()` does not reject on `404`/`500`—check `if (!response.ok) throw new Error(response.statusText)`.
+* Guard `setError` and `setLoading(false)` with `if (mounted)` (or better yet, pass an `AbortController` `signal` to `fetch` and ignore `AbortError`).
+
+* **`useWindowSize`, `useLocalStorage`, `useMediaQuery`, and `useOnlineStatus` lack SSR guards:**
+Calling `window.innerWidth`, `localStorage`, `window.matchMedia`, or `navigator.onLine` directly during initial state throws a `ReferenceError` in Next.js / SSR. Guard with `typeof window === "undefined"` (or use `useSyncExternalStore` with a `getServerSnapshot` argument).
+* **`useEventListener` & `useClickAnywhere` tear down listeners on inline callbacks:**
+If a consumer passes an inline arrow function, `[callback]` / `[handler]` changes every render and repeatedly removes/re-adds the DOM listener. Storing the latest handler in a `useRef` (just like you did in `useInterval`) keeps the listener attached once.
+* **`useOptimisticCache` closes over stale `data`:**
+
+```jsx
+const oldData = data; // Stale if two optimistic updates fire back-to-back!
+
+```
+
+If a user clicks "Like" on two items quickly and the first request fails, `setData(previous)` wipes out the second like too. In production, roll back by *inverting the specific item* or using a functional reducer/queue keyed by mutation ID.
+
+* **`useUndoRedo` loses history on rapid updates:**
+`set(newValue)` reads closed-over `history` and `index`. Combining `{ history, index }` into a single state object with a functional updater `setState((prev) => ...)` eliminates stale-closure drift—matching the pattern we used in `useList`.
+* **`useFocusTrap` has three subtle accessibility bugs:**
+
+1. `elements` is queried once on mount (misses dynamically added inputs/buttons).
+2. The selector `"button,input,a[href]"` skips `<select>`, `<textarea>`, and `[tabindex]:not([tabindex="-1"])`, and doesn't exclude `[disabled]`.
+3. It doesn't restore focus to the trigger element when the modal closes.
+
+* **`useQueue.dequeue()` mutates/reads stale `queue[0]`:**
+Reading `const first = queue[0]` before `setQueue` can return a stale item on back-to-back calls.
+* **`useLocalStorage` & `useSessionStorage` missing `try/catch`:**
+Quota errors or restricted privacy modes will crash the app unless `getItem` / `setItem` / `JSON.parse` are wrapped in `try/catch`.
+
+---
+
+### **2. Quick Architecture Note on `useHotkeys` & `useButton`**
+
+* **`useHotkeys`:** Currently only parses `"Ctrl+..."` and ignores `metaKey` (macOS `Cmd`), `shiftKey`, and `altKey`. Also consider skipping the handler when `e.target` is an `<input>`, `<textarea>`, or `contentEditable` element unless explicitly allowed.
+* **`useButton`:** When handling `Enter` or `" "` on a non-`<button>` element, call `e.preventDefault()` on `" "` so the browser doesn't scroll the page downward.
+
+Rewrite useThrottle (true interval throttling), useFetch (with AbortController and response.ok), useEventListener (with latest-handler ref), and useFocusTrap (dynamic query + disabled exclusion + focus restore) as production-ready hooks.
+
+Here are drop-in, production-ready JavaScript rewrites for **`useThrottle`**, **`useFetch`**, **`useEventListener`**, and **`useFocusTrap`**—fixing the subtle bugs from `additionalHooks.md` while keeping clean APIs and SSR safety.
+
+---
+
+### 1. `useThrottle.js` (True Interval Throttling)
+
+Unlike `useDebounce` (which resets the timer on every change), this version tracks `lastRanRef` so `throttledValue` updates **at most once every `delay` ms**, with a trailing update queued if `value` changed mid-interval.
+
+```javascript
+import { useEffect, useRef, useState } from 'react';
+
+export function useThrottle(value, delay = 300) {
+  const [throttledValue, setThrottledValue] = useState(value);
+  const lastRanRef = useRef(Date.now());
+
+  useEffect(() => {
+    const remaining = delay - (Date.now() - lastRanRef.current);
+
+    if (remaining <= 0) {
+      setThrottledValue(value);
+      lastRanRef.current = Date.now();
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setThrottledValue(value);
+      lastRanRef.current = Date.now();
+    }, remaining);
+
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return throttledValue;
+}
+
+```
+
+---
+
+### 2. `useFetch.js` (`AbortController` + `response.ok` + Stale-Request Protection)
+
+* Aborts in-flight requests on URL change or unmount using `AbortController`.
+* Checks `response.ok` so HTTP `404`/`500` responses properly surface as errors.
+* Ignores `AbortError` and guards state updates so stale requests never overwrite newer data.
+* Supports `null`/`undefined` URLs for conditional fetching.
+
+```javascript
+import { useEffect, useState } from 'react';
+
+export function useFetch(url, options) {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(Boolean(url));
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (!url) {
+      setData(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    let isActive = true;
+
+    async function fetchData() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const response = await fetch(url, {
+          ...options,
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const json = await response.json();
+        if (isActive) {
+          setData(json);
+        }
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        if (isActive) {
+          setError(err);
+        }
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchData();
+
+    return () => {
+      isActive = false;
+      controller.abort();
+    };
+    // Note: pass a memoized `options` object if needed
+  }, [url, options]);
+
+  return { data, loading, error };
+}
+
+```
+
+---
+
+### 3. `useEventListener.js` (Latest-Handler Ref + SSR Safe)
+
+* Keeps the latest `handler` inside `savedHandlerRef` so passing inline arrow functions does **not** tear down and re-attach the DOM listener on every render.
+* Accepts either a raw DOM element (`window`, `document`) or a React `ref` object (`ref.current`).
+* Guards against `typeof window === 'undefined'` for SSR safety.
+
+```javascript
+import { useEffect, useRef } from 'react';
+
+export function useEventListener(eventName, handler, element, options) {
+  const savedHandlerRef = useRef(handler);
+
+  // Keep latest handler reference without re-subscribing
+  useEffect(() => {
+    savedHandlerRef.current = handler;
+  }, [handler]);
+
+  useEffect(() => {
+    const targetElement =
+      element && 'current' in element
+        ? element.current
+        : element ?? (typeof window !== 'undefined' ? window : null);
+
+    if (!targetElement?.addEventListener) return;
+
+    const eventListener = (event) => {
+      savedHandlerRef.current?.(event);
+    };
+
+    targetElement.addEventListener(eventName, eventListener, options);
+
+    return () => {
+      targetElement.removeEventListener(eventName, eventListener, options);
+    };
+  }, [eventName, element, options]);
+}
+
+```
+
+---
+
+### 4. `useFocusTrap.js` (Dynamic Query + Disabled Exclusion + Focus Restore)
+
+* Queries focusable elements **dynamically on every `Tab` press** so newly added inputs/buttons inside a modal are always included.
+* Covers all standard interactive controls while excluding `disabled`, `tabindex="-1"`, and hidden elements (`offsetParent === null`).
+* Moves focus into the container when `isActive` becomes `true`, and **restores focus to the previously focused trigger element** on deactivate/unmount.
+
+```javascript
+import { useEffect, useRef } from 'react';
+
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
+function getFocusableElements(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+    (el) => el.offsetParent !== null || el === document.activeElement
+  );
+}
+
+export function useFocusTrap(containerRef, isActive = true) {
+  const previousFocusRef = useRef(null);
+
+  useEffect(() => {
+    if (!isActive || typeof document === 'undefined') return;
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    // Remember element that triggered the modal/dialog
+    previousFocusRef.current = document.activeElement;
+
+    // Move initial focus inside the trap
+    const initialFocusable = getFocusableElements(container);
+    if (initialFocusable.length > 0) {
+      initialFocusable[0].focus();
+    } else if (container.tabIndex === -1) {
+      container.focus();
+    }
+
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Tab') return;
+
+      const focusable = getFocusableElements(container);
+      if (focusable.length === 0) {
+        e.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey) {
+        if (
+          document.activeElement === first ||
+          !container.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (
+          document.activeElement === last ||
+          !container.contains(document.activeElement)
+        ) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      // Restore focus back to the trigger element if it's still in the DOM
+      if (
+        previousFocusRef.current &&
+        typeof previousFocusRef.current.focus === 'function'
+      ) {
+        previousFocusRef.current.focus();
+      }
+    };
+  }, [containerRef, isActive]);
+}
+
+```

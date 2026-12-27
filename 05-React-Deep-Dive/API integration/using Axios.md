@@ -135,3 +135,121 @@ export default function UserDirectory() {
 }
 
 ```
+
+Here is a curated set of interview questions based on your **`useState` + `useEffect` + Axios (`axiosInstance.js` & `UserDirectory.jsx`)** implementation, progressing from **fundamentals** to **advanced React/Axios scenarios** and **security**.
+
+---
+
+## 1. Basic / Fundamentals
+
+### Q1. Why create a custom Axios instance (`axios.create(...)`) instead of using the global `axios` default?
+
+* **Answer:** A custom instance isolates configuration (`baseURL`, `timeout`, default headers, and interceptors) for a specific backend API.
+* **Why it matters:** If your app talks to multiple services (e.g., your own REST API + a public third-party API like Stripe or Maps), global `axios` interceptors would apply to *all* of them—accidentally sending your auth headers or wrong `baseURL` to external domains.
+
+### Q2. In `axiosInstance.js`, what is the difference between a Request Interceptor and a Response Interceptor?
+
+* **Request Interceptor:** Runs *before* the HTTP request leaves the browser. Commonly used to attach `Authorization` headers, correlation/trace IDs, or transform outgoing payloads.
+* **Response Interceptor:** Runs *after* the HTTP response (or error) arrives, *before* it reaches your component's `try/catch` or `.then()/.catch()`. Commonly used for global error handling (`401`, `403`, `5xx`), unwrapping `response.data`, or silent token refresh.
+
+### Q3. Why is the `async` function defined *inside* `useEffect` instead of writing `useEffect(async () => { ... }, [])`?
+
+* **Answer:** An `async` function always returns a `Promise`. However, `useEffect` expects its callback to return either `undefined` or a synchronous **cleanup function** (to run on unmount or before the next effect). Returning a Promise breaks React's cleanup contract and triggers a React warning/TypeScript error.
+
+---
+
+## 2. Intermediate / React & Axios Gotchas
+
+### Q4. In `UserDirectory.jsx`, what happens if the user navigates away before `api.get('/users')` resolves?
+
+* **Answer:** The HTTP request continues in the background, and when it settles, `setUsers`, `setError`, or `setLoading` is called for an unmounted component (a wasted network request and potential race condition if the user navigates back quickly).
+* **How to fix it:** Pass an `AbortController` signal to Axios and abort it in the `useEffect` cleanup function:
+
+```javascript
+useEffect(() => {
+  const controller = new AbortController();
+
+  const fetchUsers = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await api.get('/users', { signal: controller.signal });
+      setUsers(response.data);
+    } catch (err) {
+      if (axios.isCancel(err)) return; // Ignore intentional abort
+      setError(err.response?.data?.message || err.message || 'Failed to fetch data.');
+    } finally {
+      if (!controller.signal.aborted) setLoading(false);
+    }
+  };
+
+  fetchUsers();
+  return () => controller.abort();
+}, []);
+
+```
+
+### Q5. In React 18 Strict Mode (development), `useEffect` runs twice on mount. What happens in your `UserDirectory` component?
+
+* **Answer:** `api.get('/users')` fires twice. Without an `AbortController` cleanup (or a boolean `ignore` flag), the first request could resolve *after* the second one and overwrite newer state with stale data.
+
+### Q6. Look at your `finally` block: `setLoading(false)`. What happens if you add `AbortController` without checking `controller.signal.aborted`?
+
+* **Answer:** When the first request is aborted, execution enters `catch` (where you ignore the cancel error), and then still runs `finally { setLoading(false) }`. If a *second* request is already in flight, `setLoading(false)` prematurely turns off the loading spinner while data is still fetching.
+
+### Q7. In your Response Interceptor, you kept `return response;` and `return Promise.reject(error);`. Why is preserving the full `error` object better than rejecting with just a string?
+
+* **Answer:** Rejecting with the full `error` preserves `error.response.status` (e.g., `404` vs `500`), headers, and Axios metadata (`error.code === 'ERR_CANCELED'`, `ECONNABORTED` for timeouts). Your component or interceptor can then make smart decisions—like ignoring cancellations or retrying `503` errors.
+
+---
+
+## 3. Advanced / Real-World Scenarios
+
+### Q8. Scenario: Your access token expires (`401`), and 4 components mount at the same time and all get `401`. How do you handle silent token refresh without firing 4 refresh requests?
+
+* **Answer:** In `axiosInstance.js`, implement a refresh lock and a pending queue:
+
+1. Keep `let isRefreshing = false;` and `let failedQueue = [];` at module scope.
+2. Mark the retried request with `originalRequest._retry = true` so a second `401` doesn't cause an infinite loop.
+3. On the first `401`, set `isRefreshing = true` and call `/auth/refresh`.
+4. While refreshing, queue the other 3 failed requests by returning a new Promise whose `resolve`/`reject` callbacks are pushed into `failedQueue`.
+5. When the new token arrives, update storage/headers, replay all queued requests, and reset `isRefreshing = false`.
+
+### Q9. Scenario: What happens if a `GET /users` request times out after 10 seconds (`timeout: 10000`)? What does `error.response` equal?
+
+* **Answer:** When a timeout (or offline network failure) occurs, the server never sent a response, so `error.response` is **`undefined`**.
+* Notice your interceptor checks `if (error.response && error.response.status === 401)`—that safely avoids a `TypeError`.
+* In `UserDirectory.jsx`, `err.response?.data?.message` is `undefined`, so it falls back to `err.message` (e.g., `"timeout of 10000ms exceeded"`).
+
+### Q10. Why might a team replace this `useState` + `useEffect` + Axios pattern with TanStack Query (React Query) or RTK Query in production?
+
+* **Answer:** Manual `useState`/`useEffect` doesn't give you:
+* Request deduplication (if two components mount and both call `/users`, two requests fire).
+* Caching and stale-while-revalidate background updates.
+* Automatic retries with exponential backoff.
+* Built-in pagination, polling, and window-focus refetching.
+
+---
+
+## 4. Security-Related Questions
+
+### Q11. Storing `app_auth_token` in `localStorage` exposes your app to which major vulnerability?
+
+* **Answer:** **XSS (Cross-Site Scripting)**. Any malicious script running on your origin can read `localStorage.getItem('app_auth_token')` and steal the token.
+* **Better approach:** Store session/refresh tokens in **`HttpOnly`, `Secure`, `SameSite=Lax/Strict` cookies** set by the backend. JavaScript cannot read `HttpOnly` cookies, and Axios can send them automatically with `withCredentials: true`.
+
+### Q12. If you switch to `HttpOnly` cookies with `withCredentials: true`, what *new* vulnerability must you defend against?
+
+* **Answer:** **CSRF (Cross-Site Request Forgery)**, since browsers automatically attach cookies to cross-origin requests.
+* **Mitigation:** Configure `SameSite=Lax` or `Strict` cookies on the backend and use a **CSRF token** (e.g., double-submit cookie pattern sent in a custom header by your Axios request interceptor).
+
+### Q13. Your request interceptor attaches `Authorization: Bearer ${token}` unconditionally. How can this accidentally leak your user's token?
+
+* **Answer:** If any code calls `api.get('[https://external-api.com/data](https://external-api.com/data)')`, Axios overrides `baseURL` with the external domain—but your interceptor **still runs and sends your user's Bearer token** to that third-party server.
+* **Fix:** Validate that the request URL is relative (or matches your trusted `baseURL` origin) before attaching the `Authorization` header.
+
+### Q14. In `UserDirectory.jsx`, you display `{error}` directly in the UI. Is this an XSS risk? What *is* the real risk?
+
+* **Answer:** React escapes text inside `{error}` by default, so raw HTML/JS won't execute (low direct XSS risk). However, rendering raw `err.response?.data?.message` creates an **Information Disclosure** risk if the backend accidentally returns stack traces, database errors, or internal paths on `5xx` errors. Best practice is to show a generic user-friendly message for unexpected `5xx` responses and log details only to your monitoring tool (e.g., Sentry).
+
+---

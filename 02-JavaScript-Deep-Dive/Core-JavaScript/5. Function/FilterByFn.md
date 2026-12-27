@@ -105,3 +105,248 @@ console.log(filter(arr3, fn3)); // Output: [1, 2]
 ```
 
 This will ensure that the test cases behave as expected.
+
+*********************
+
+# **Implement Custom&#x20;**`filter()`**&#x20;Function in JavaScript**
+
+Your implementation is correct. However, there is one important interview concept to understand:
+
+**JavaScript's&#x20;**`filter()`**&#x20;does not require the callback to return an actual Boolean. It uses truthy and falsy values to decide whether to include an element.**
+
+Let's explore this in detail.
+
+## **1. Basic implementation**
+
+```javascript
+function filter(arr, fn) {
+  const result = [];
+
+  for (let i = 0; i < arr.length; i++) {
+    if (fn(arr[i], i)) {
+      result.push(arr[i]);
+    }
+  }
+
+  return result;
+}
+```
+
+### **How it works**
+
+1. Create an empty result array.
+2. Iterate through the original array.
+3. Pass the current element and index to the callback.
+4. If the callback returns a truthy value, push the element into the result.
+5. Return the filtered array.
+
+## **2. Understand all three test cases**
+
+**Test case 1: Filter numbers greater than 10**
+
+```javascript
+const arr = [0, 10, 20, 30];
+
+const result = filter(arr, n => n > 10);
+
+console.log(result);
+```
+
+Output:
+
+```javascript
+[20, 30]
+```
+
+**Test case 2: Filter using index**
+
+```javascript
+const arr = [1, 2, 3];
+
+const result = filter(arr, (n, i) => i === 0);
+
+console.log(result);
+```
+
+Output:
+
+```javascript
+[1]
+```
+
+**Test case 3: Callback returns a number**
+
+```javascript
+const arr = [-2, -1, 0, 1, 2];
+
+const result = filter(arr, n => n + 1);
+
+console.log(result);
+```
+
+Output:
+
+```javascript
+[-2, -1, 0, 1, 2]
+```
+
+Why?
+
+JavaScript evaluates the callback result using truthiness:
+
+| Input | `n + 1` | Truthy or falsy? | Included? |
+| ----- | ------- | ---------------- | --------- |
+| -2    | -1      | Truthy           | Yes       |
+| -1    | 0       | Falsy            | No        |
+| 0     | 1       | Truthy           | Yes       |
+| 1     | 2       | Truthy           | Yes       |
+| 2     | 3       | Truthy           | Yes       |
+
+Correct output
+
+`[-2, 0, 1, 2]`
+
+This is the actual output of your original third test case, not the entire original array.
+
+## **3. Important: Truthy and falsy values**
+
+JavaScript considers the following values falsy:
+
+```javascript
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+```
+
+Everything else is truthy, including:
+
+```javascript
+[]
+{}
+"false"
+"0"
+"hello"
+```
+
+For example:
+
+```javascript
+const arr = [0, 1, 2, 3, 4, 5];
+
+const result = filter(arr, n => n);
+
+console.log(result);
+```
+
+Output:
+
+```javascript
+[1, 2, 3, 4, 5]
+```
+
+Zero is excluded because it is falsy.
+
+## **4. Improve the custom filter implementation**
+
+The native `Array.prototype.filter()` has some additional behavior:
+
+- Passes three arguments to the callback: element, index and original array.
+- Skips empty array slots (sparse arrays).
+- Supports an optional `thisArg`.
+- Does not modify the original array.
+
+A closer implementation is:
+
+```javascript
+function customFilter(arr, callback, thisArg) {
+  if (arr == null) {
+    throw new TypeError("Array cannot be null or undefined");
+  }
+
+  if (typeof callback !== "function") {
+    throw new TypeError("Callback must be a function");
+  }
+
+  const result = [];
+  const length = arr.length;
+
+  for (let i = 0; i < length; i++) {
+    if (i in arr) {
+      const value = arr[i];
+
+      if (callback.call(thisArg, value, i, arr)) {
+        result.push(value);
+      }
+    }
+  }
+
+  return result;
+}
+```
+
+Example:
+
+```javascript
+const numbers = [10, 20, 30, 40];
+
+const result = customFilter(
+  numbers,
+  (value, index, array) => {
+    console.log(value, index);
+    return value > 20;
+  }
+);
+
+console.log(result); // [30, 40]
+```
+
+Note: This is an educational implementation for ordinary arrays, not a complete specification-level polyfill for all array-like objects and unusual property behaviors.
+
+## **5. Time and space complexity**
+
+| Complexity     | Explanation                                |
+| -------------- | ------------------------------------------ |
+| Time           | O(n), assuming constant-time callback work |
+| Space          | O(n) worst case for the result array       |
+| Original array | Not modified                               |
+
+## **6. Senior JavaScript interview questions**
+
+**Test your understanding**
+
+**1. Does filter require the callback to return true or false?**
+
+Hide answer
+
+No. It converts the callback result to a Boolean internally. Any truthy value includes the element.
+
+**2. Does filter modify the original array?**
+
+Hide answer
+
+No. It creates and returns a new shallow array.
+
+**3. What happens if the callback returns undefined?**
+
+Hide answer
+
+undefined is falsy, so that element is excluded.
+
+**4. Does filter skip empty slots in sparse arrays?**
+
+Hide answer
+
+Yes. Native filter does not invoke its callback for indexes that are absent from the array.
+
+**5. What is the difference between map() and filter()?**
+
+Hide answer
+
+map transforms every visited element and preserves the visited index structure. filter selects elements based on a condition and returns a new array containing the selected elements.
+
+**Interview takeaway:** The most important concept is that `filter()` uses the truthiness of the callback result, not strict Boolean comparison. Also understand sparse arrays, callback arguments, shallow copying and the difference between `map()` and `filter()`.

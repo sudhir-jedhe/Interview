@@ -404,3 +404,54 @@ export const InventoryManager = () => {
 * **`dynamicTyping: true`:** Prevents numeric fields (`stock`, `unitPrice`) from remaining raw strings like `"45"`, ensuring sort algorithms compare values mathematically rather than alphabetically.
 * **`skipEmptyLines: 'greedy'`:** Ignores trailing blank lines produced by spreadsheet software exports (e.g., Excel/Numbers) that would otherwise fail schema validation as empty objects.
 * **Row-Level Error Isolation:** Wrapping each row in `schema.safeParse` ensures a single invalid row (e.g., negative price or missing title) does not reject the entire file; valid entries are accepted while bad rows are flagged for review.
+
+This `useAsyncSelect` + PapaParse + Zod integration is well-architected—especially the overloaded `AsyncSelectFn` return types, mobile WebKit `document.body.appendChild(input)`, native `cancel` event paired with the `focus` fallback, and row-level `schema.safeParse` isolation.
+
+Before dropping it into **`react-use-kit`** or a production app, here are **four subtle edge cases** to catch:
+
+---
+
+### **1. `useAsyncSelect` Edge Cases**
+
+* **Duplicate `setTimeout` leak on `focus` fallback:** If the user cancels via the native `cancel` event *after* the window regains focus (which happens in some browsers), `cleanup()` removes the `focus` listener, but if `handleCancelCheck` already ran, its `300ms` timer isn't cleared. Storing `timerId` and calling `clearTimeout(timerId)` inside `cleanup()` keeps teardown spotless.
+* **SSR safety guard:** If `selectFile()` is ever triggered outside a browser context (or in a test without `document`), guarding `if (typeof document === 'undefined') return null;` keeps it consistent with the rest of `react-use-kit`.
+
+### **2. `InventoryManager` / `parseCsvFile` Edge Cases**
+
+* **`successCount` vs. duplicate SKUs:** In `handleImportCsv`, `setItems` deduplicates by `sku`, so `nonDuplicates.length` may be smaller than `newRows.length`—yet `setImportNotice` always reports `successCount: newRows.length`. Computing the added count and duplicate count explicitly makes the diagnostic banner accurate.
+* **`dynamicTyping: true` + string SKUs/ZIPs:** If a CSV has numeric-looking string identifiers like `"00123"` (leading zeros), `dynamicTyping: true` casts them to the number `123`, which then fails `z.string()` validation. Using `z.coerce.string()` for `sku` (or disabling `dynamicTyping` and relying on `z.coerce.number()` per numeric column) prevents silent rejections.
+* **Double-check `row.index` error line number:** `Row ${index + 2}` is right for a standard 1-line header without skipped blank lines inside the body. If a CSV has empty lines in the middle, `results.data` indices shift slightly relative to raw spreadsheet row numbers.
+
+---
+
+### **3. Patching `timerId` & SSR Guard in `useAsyncSelect.ts`**
+
+```ts
+if (typeof document === 'undefined') return null;
+
+let settled = false;
+let cancelTimerId: ReturnType<typeof setTimeout> | null = null;
+
+const cleanup = () => {
+  if (cancelTimerId !== null) {
+    clearTimeout(cancelTimerId);
+    cancelTimerId = null;
+  }
+  window.removeEventListener('focus', handleCancelCheck);
+  input.remove();
+};
+
+```
+
+And inside `handleCancelCheck`:
+
+```ts
+const handleCancelCheck = () => {
+  cancelTimerId = setTimeout(() => {
+    if (!settled && (!input.files || input.files.length === 0)) {
+      finish(null);
+    }
+  }, 300);
+};
+
+```

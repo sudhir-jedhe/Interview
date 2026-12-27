@@ -7,6 +7,7 @@ Welcome to **Track 01** of the Fullstack & Frontend Engineering Curriculum. This
 ## 🎯 Learning Objectives
 
 By completing this track, you will master:
+
 1. **Semantic HTML & Accessibility (a11y)**: Accessible document structures, ARIA roles, and screen-reader friendliness.
 2. **CSS Layout Engines**: Flexbox, CSS Grid, Box Model, Stacking Contexts (`z-index`), animations, and modern CSS features (`:has()`, container queries, cascade layers).
 3. **Browser Internals**: The Critical Rendering Path (CRP), Reflow/Repaint, DOM/BOM architecture, and Chrome DevTools profiling.
@@ -18,6 +19,7 @@ By completing this track, you will master:
 ## 📚 Curriculum & Modules
 
 ### Module 1: HTML, DOM & Accessibility
+
 - **Core HTML & DOM Architecture:**
   - [DOM Architecture & Tree](HTML/DOM/) — Tree structure, element nodes, traversals, and live collections.
   - [Document Object & Methods](HTML/document/) — Core document querying and manipulation APIs.
@@ -28,6 +30,7 @@ By completing this track, you will master:
   - [HTML Interview Mastery Guide](HTML/html-interview-mastery/) — Comprehensive interview QA, scenarios, and output challenges.
 
 ### Module 2: CSS Architecture & Mastery
+
 - **CSS Interview Mastery Series (Structured 11-Topic Program):**
   - [01: Selectors & Specificity](CSS-Interview-Mastery/01-selectors-specificity/) — Specificity calculation, combinators, and attribute selectors.
   - [02: Box Model & Layout](CSS-Interview-Mastery/02-box-model-layout/) — Content box vs. border box, margin collapsing, and sizing rules.
@@ -44,22 +47,26 @@ By completing this track, you will master:
   - [CSS Reference & Deep Dives](CSS/) — Additional CSS cheat sheets, flex/grid exercises, and styling guides.
 
 ### Module 3: Browser Internals & Chrome DevTools
+
 - [Chrome DevTools Overview](Chrome-DevTools/Chrome%20DevTools.md) — Mastering the Elements, Console, Sources, and Network panels.
 - [Debugging Performance with DevTools](<Chrome-DevTools/How  Debugging Performance Issues Using Chrome DevTools.md>) — Profiling flame charts, identifying jank, and measuring frame rates.
 - [Chrome Extensions Every Developer Needs](<Chrome-DevTools/Chrome Extensions Every Developer.md>) — Productivity extensions for web engineering.
 - [DevTools Notes & Tips](Chrome-DevTools/1.md) — Practical debugging workflows.
 
 ### Module 4: Web APIs, DOM Challenges & Concepts
+
 - [Web Interactive Pages & Concepts](Web-APIs-and-DOM/pages/concepts/) — Primitives, functions, objects, async, collections, and DOM APIs.
 - [Web Challenges & Exercises](Web-APIs-and-DOM/pages/challenges/) — Practical problem sets for DOM manipulation and event delegation.
 - [Web Interview FAQ](Web-APIs-and-DOM/pages/interview_questions/) — Frequently asked JavaScript and DOM interview questions.
 
 ### Module 5: Web Security Fundamentals
+
 - [Cross-Site, Same-Site, Cross-Origin & Same-Origin](<Web-Security/ What is cross-site, same-site, cross-origin & same-origin | Web Security.md>) — Security boundaries in web browsers.
 - [Sec-Fetch Headers & Fetch Metadata](<Web-Security/Explain Sec-Fetch-Site and Fetch Metadata headers with practical examples for protecting APIs against CSRF and XS-Leaks.md>) — Modern protection against CSRF and XS-Leaks.
 - [DDoS Mitigation & Concepts](Web-Security/ddos.md) — Fundamentals of Distributed Denial of Service attacks and mitigation.
 
 ### Module 6: Progressive Web Apps (PWAs)
+
 - [PWA Overview & Architecture](PWA/pwa.md) — Service workers, caching mechanisms, messaging channels (`BetterChannel`), and lighthouse audits.
 - [What is a PWA?](<PWA/what is PWA.md>) — App-like web applications, add-to-home-screen, and offline-first concepts.
 

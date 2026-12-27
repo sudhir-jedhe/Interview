@@ -1213,3 +1213,87 @@ export async function handleEdgeRequest(request, env) {
   }
 }
 ```
+
+Here is a crisp, interview-ready code review of your **`jwt.md`** guide. The architecture and breadth are strong (dual-token flow, RBAC, `RS256`, secret rotation, session vs. token trade-offs), and catching the **subtle production bugs** inside your own reference code is one of the best ways to stand out in a senior full-stack interview.
+
+---
+
+### **1. Subtle Bugs & Security Issues to Fix in `jwt.md`**
+
+- **Refresh endpoint returns `403` vs `401` inconsistency:**
+In Part 2 (`api/axios.js`), your interceptor catches `401` in the first example and `403` in the RBAC example (`if (error.response?.status === 403 && !originalRequest._retry)`).
+- **Why it matters:** If a regular user hits an admin route and gets `403 Forbidden` (insufficient role), retrying `/auth/refresh` will waste a network call and loop into an unwanted failure. Use **`401 Unauthorized`** strictly for missing/expired tokens and **`403 Forbidden`** strictly for insufficient permissions (`checkRole`).
+
+- **Concurrent refresh queue omits `withCredentials: true` and uses `api.get`:**
+In Scenario 4, the refresh call uses `api.get("/auth/refresh")` on the *same* Axios instance that has the interceptor attached—so if `/auth/refresh` returns `401`, it can re-enter the interceptor and deadlock the queue. Always call a **separate** plain `axios.get(...)` instance (with `withCredentials: true`) or explicitly exclude `/auth/refresh` inside the interceptor.
+- **`ProtectedRoute` reads `localStorage` even though the dual-token flow moved to memory:**
+In `ProtectedRoute.jsx` and Scenario 9 (`AuthContext`), reading `localStorage.getItem("accessToken")` re-introduces **XSS token theft**. Either keep the access token strictly in memory (and call `/auth/refresh` once on app boot to restore the session) or store it in an `HttpOnly` cookie.
+- **Client-side `jwtDecode` is for UI convenience only—not security:**
+Anyone can tamper with a token in DevTools to pass `ProtectedRoute` on the frontend. Real authorization must remain enforced on every backend route via `verifyJWT` and `checkRole`.
+- **Redis `KEYS sess:*` blocks Redis in production (Session Scenario 1):**
+In the admin revocation example, `redisClient.keys('sess:*')` is $O(N)$ and blocks the single-threaded Redis server under load. Use **`SCAN`** or maintain a per-user Redis Set (`user_sessions:<userId>`) of active session IDs for $O(1)$ lookup and deletion.
+- **Unrotated refresh token & missing `token` expiry check on Scenario 10 (`jti`):**
+- In `exports.refresh`, you issue a new `accessToken` but reuse the same `refreshToken`. For true **refresh token rotation**, issue a new `refreshToken`, save it (or hash it) in the DB, and overwrite the cookie—plus detect reuse if an old token is presented again.
+- In Scenario 10, if `ttl <= 0`, `client.setEx` throws an error; guard with `if (ttl > 0)`.
+
+---
+
+### **2. High-Signal Interview Questions Drawn from `jwt.md`**
+
+- **Q1: In your `refreshToken` controller, why should you store a *hash* of the refresh token (or a token family ID) in the DB instead of the raw JWT?**
+- *Answer:* If your database is leaked or read via an injection flaw, raw refresh tokens let an attacker immediately impersonate every active user. Hashing them (e.g., SHA-256) mitigates database-dump replay.
+
+- **Q2: If you switch from `localStorage` to `HttpOnly; SameSite=Strict` cookies for the refresh token, do you still need CSRF protection?**
+- *Answer:* `SameSite=Strict` blocks most cross-site POST/GET cookie attachment in modern browsers, though older clients and same-site subdomain attacks remain edge cases. Adding a CSRF token header (double-submit cookie) or checking the `Origin` header provides defense-in-depth for state-changing requests.
+
+- **Q3: In Scenario 5 (`verifyWithSecretRotation`), what happens if you forget to specify `algorithms: ["HS256"]`?**
+- *Answer:* Explicitly pinning `algorithms` ensures algorithm confusion attacks (like sending an `RS256` token signed with a public key as an `HS256` secret, or `"alg": "none"`) are rejected even during key rotation.
+
+- **Q4: In your `api.js` vs `server.js` flow, what happens when the user opens two browser tabs and both tabs trigger `/auth/refresh` after a refresh token rotates?**
+- *Answer:* Tab A rotates the refresh token in the DB; Tab B sends the now-old refresh token and gets `403` (false-positive reuse detection). Teams solve this with a short **grace window** (e.g., 5–10 seconds) where the previous refresh token is still accepted during rotation, or by coordinating refreshes across tabs via the `BroadcastChannel` API.
+
+---
+
+Here are **5 rapid-fire interview questions and answers** based directly on your `jwt.md` guide, covering the `alg: "none"` exploit, refresh token rotation, Redis revocation, RBAC (`401` vs `403`), and session vs. token trade-offs.
+
+---
+
+### **1. The `alg: "none"` Attack & Algorithm Pinning**
+
+- **Question:** Why isn't calling `jwt.verify(token, secret)` enough on some configurations, and how do you defend against both `"alg": "none"` and algorithm-confusion attacks?
+- **Answer:** Historically, some JWT libraries trusted the token header's `alg` field—allowing an attacker to set `"alg": "none"` (stripping the signature) or swap `RS256` to `HS256` (signing with a public key as an HMAC secret). Explicitly pin allowed algorithms during verification:
+
+```javascript
+jwt.verify(token, publicKey, { algorithms: ["RS256"] });
+
+```
+
+---
+
+### **2. Refresh Token Rotation & Reuse Detection**
+
+- **Question:** In your `jwt.md` dual-token flow, what happens when a refresh token is stolen, and how does **refresh token rotation** limit the damage?
+- **Answer:** With rotation, every call to `/auth/refresh` issues a **brand-new** refresh token, replaces the previous one in the database (ideally stored as a hash), and invalidates the old one. If an attacker later tries to replay the stolen old token, the server detects reuse (mismatch against the DB), revokes the user's entire token family/session, and forces re-authentication.
+
+---
+
+### **3. Redis Revocation Without Blocking (`KEYS` vs `SCAN` / Sets)**
+
+- **Question:** In Session Scenario 1, you used `redisClient.keys("sess:*")` to find and delete a user's sessions. Why is `KEYS` risky in production, and what should you use instead?
+- **Answer:** `KEYS` is $O(N)$ and blocks Redis's single-threaded event loop while scanning the entire keyspace, causing latency spikes under load. Instead, maintain a per-user Redis Set (e.g., `user_sessions:<userId>`) of active session IDs for $O(1)$ lookup and instant deletion—or use `SCAN` if iterating is unavoidable.
+
+---
+
+### **4. RBAC & `401` vs `403` in Axios Interceptors**
+
+- **Question:** In your RBAC example, `axios.js` triggers `/auth/refresh` on `403 Forbidden`. What breaks when a standard `"user"` clicks an admin-only action?
+- **Answer:** An authenticated user lacking the `"admin"` role gets `403 Forbidden` from `checkRole(["admin"])`—refreshing their token won't grant them admin permissions and triggers a wasted `/auth/refresh` call. Return **`401 Unauthorized`** strictly for missing/expired tokens (trigger refresh) and **`403 Forbidden`** strictly for insufficient permissions (show an access-denied UI without refreshing).
+
+---
+
+### **5. Session-Based vs. Token-Based (JWT) Trade-off**
+
+- **Question:** When is **stateful session authentication** (Redis + `HttpOnly` cookie) generally a better architectural fit than stateless JWTs?
+- **Answer:** Single-domain web apps that require **instant administrative revocation** (such as banking/internal portals) or store lightweight server-side state (like shopping carts). Deleting the session key in Redis cuts off access on the very next request without managing JWT denylists, token versioning, or refresh rotation.
+
+---

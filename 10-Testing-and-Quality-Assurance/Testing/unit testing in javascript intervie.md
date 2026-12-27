@@ -196,3 +196,886 @@ test("logs user action on audit", () => {
 ### **Q23: Is Unit Testing worth the effort?**
 
 **Yes.** While unit testing adds upfront development effort, it drastically reduces long-term software maintenance costs, lowers production bug occurrences, speeds up continuous integration pipelines, and enables confident code refactoring at scale.
+
+For a **Senior React Developer interview**, you can answer this question by explaining your experience with unit testing, the tools you use, and how you test React components.
+
+## **1. Interview-ready answer**
+
+**Question: Do you have experience writing unit test cases? What testing framework/tools do you use?**
+
+You can frame your answer like this:
+
+"Yes, I have experience writing unit test cases for React applications. I use **Jest** or **Vitest** as the test runner and assertion framework, along with **React Testing Library** to test React components from the user's perspective.
+
+I write unit tests for:
+
+- React components and their rendering.
+- User interactions such as clicks, form submissions and input changes.
+- Custom hooks.
+- API success, failure and loading scenarios.
+- Form validations and conditional rendering.
+- Utility functions and business logic.
+
+I also use **Mock Service Worker (MSW)** to mock API responses and **Jest coverage or Vitest coverage** to measure test coverage.
+
+My goal is to ensure that components behave correctly, edge cases are handled, and existing functionality does not break when new changes are introduced."
+
+## **2. Testing tools in React**
+
+| Tool                   | Purpose                                        |
+| ---------------------- | ---------------------------------------------- |
+| Jest                   | Test runner, assertions and mocking            |
+| Vitest                 | Fast test runner, especially for Vite projects |
+| React Testing Library  | Test React components                          |
+| MSW                    | Mock REST API requests                         |
+| jest-dom               | DOM-related assertions                         |
+| Cypress / Playwright   | End-to-end testing                             |
+| Istanbul / V8 coverage | Measure code coverage                          |
+
+## **3. Real-world banking application example**
+
+Suppose you are developing a banking dashboard with a transaction history component.
+
+You should write test cases for:
+
+| Scenario                  | Expected result                   |
+| ------------------------- | --------------------------------- |
+| Component loads           | Transaction page renders          |
+| API returns data          | Transactions display              |
+| API returns empty array   | No transactions message displays  |
+| API is loading            | Loading indicator displays        |
+| API fails                 | Error message displays            |
+| User searches transaction | Matching transactions display     |
+| User filters by date      | Transactions match selected dates |
+| User clicks Download      | Download action is triggered      |
+
+## **4. Example: React unit test**
+
+Component:
+
+```javascript
+export function Greeting({ name }) {
+  return <h1>Welcome, {name}</h1>;
+}
+```
+
+Unit test using Vitest and React Testing Library:
+
+```javascript
+import { render, screen } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { Greeting } from "./Greeting";
+
+describe("Greeting component", () => {
+  it("should display the welcome message", () => {
+    render(<Greeting name="Sudhir" />);
+
+    expect(
+      screen.getByText("Welcome, Sudhir")
+    ).toBeInTheDocument();
+  });
+});
+```
+
+## **5. Important senior-level interview questions**
+
+1. What is the difference between unit testing, integration testing and end-to-end testing?
+2. What is the difference between Jest and React Testing Library?
+3. How do you test API calls in React?
+4. How do you mock API responses?
+5. How do you test custom hooks?
+6. How do you test asynchronous operations?
+7. How do you test loading, success and error states?
+8. How do you test components that use Redux or Context API?
+9. What is code coverage? Is 100% coverage necessary?
+10. How do you test a component that has multiple child components?
+
+**My recommendation:** If your React project uses Vite, learn **Vitest + React Testing Library + MSW**. This is a practical combination for modern React applications.
+
+We can next build a complete banking dashboard unit-testing project, starting from component tests and progressing to API mocking, custom hooks, Redux and code coverage.
+
+# **React Unit Testing – 10 Senior Developer Interview Questions**
+
+Let's understand all 10 questions with **real-world banking application examples**, code snippets, and interview-ready answers.
+
+For practical examples, we'll use:
+
+- **Vitest** – Test runner and assertions.
+- **React Testing Library (RTL)** – Test React components.
+- **MSW** – Mock API requests.
+- **Redux Toolkit** – State management examples.
+
+## **1. What is the difference between unit testing, integration testing and end-to-end testing?**
+
+These three testing approaches verify an application at different levels.
+
+Unit testing
+
+**Tests an individual function or component.**
+
+Example: Verify that a transaction amount formatter converts `10000` into `₹10,000`.
+
+Focus: Individual functionality.
+
+Integration testing
+
+**Tests whether multiple components or modules work together.**
+
+Example: Verify that selecting a transaction date filter calls the API and displays the filtered transactions.
+
+Focus: Interaction between modules.
+
+End-to-end testing
+
+**Tests the complete application workflow from the user's perspective.**
+
+Example: Login → Open dashboard → View transactions → Filter transactions → Download statement.
+
+Focus: Complete business workflow.
+
+### **Comparison**
+
+| Feature      | Unit           | Integration            | E2E                 |
+| ------------ | -------------- | ---------------------- | ------------------- |
+| Scope        | Small          | Multiple modules       | Entire application  |
+| Speed        | Fast           | Medium                 | Slower              |
+| Dependencies | Usually mocked | Some real interactions | More realistic      |
+| Tools        | Vitest, Jest   | RTL, Vitest            | Playwright, Cypress |
+| Main purpose | Correctness    | Module interaction     | User workflow       |
+
+**Interview answer:**
+
+"Unit testing validates individual functions or components. Integration testing verifies whether different modules work correctly together. End-to-end testing validates complete user workflows through the application, such as login and completing a fund transfer."
+
+## **2. What is the difference between Jest and React Testing Library?**
+
+This is a very common React interview question.
+
+**Jest** is a JavaScript testing framework, whereas **React Testing Library** is a library for testing React components through their rendered DOM and user interactions.
+
+| Jest                                | React Testing Library                    |
+| ----------------------------------- | ---------------------------------------- |
+| Test runner and assertion framework | React component testing library          |
+| Provides `describe`, `it`, `expect` | Provides `render`, `screen`, `fireEvent` |
+| Supports mocks and spies            | Helps interact with rendered components  |
+| Can test JavaScript functions       | Focuses on user-visible behavior         |
+| Not React-specific                  | Designed for React testing               |
+
+### **Example**
+
+React component:
+
+```javascript
+function LoginButton() {
+  return <button>Login</button>;
+}
+```
+
+Test:
+
+```javascript
+import { render, screen } from "@testing-library/react";
+import { expect, it } from "vitest";
+
+it("should display Login button", () => {
+  render(<LoginButton />);
+
+  expect(
+    screen.getByRole("button", { name: "Login" })
+  ).toBeInTheDocument();
+});
+```
+
+Here:
+
+- Vitest provides `it` and `expect`.
+- React Testing Library provides `render` and `screen`.
+- jest-dom provides `toBeInTheDocument()`.
+
+**Senior-level point:** React Testing Library encourages testing what users can see and do instead of testing internal implementation details.
+
+## **3. How do you test API calls in React?**
+
+Suppose your banking application calls an API to retrieve transaction history.
+
+API:
+
+```javascript
+GET /api/transactions
+```
+
+Expected response:
+
+```json
+[
+  {
+    "id": 1,
+    "description": "Salary Credit",
+    "amount": 50000
+  },
+  {
+    "id": 2,
+    "description": "Electricity Bill",
+    "amount": -2000
+  }
+]
+```
+
+### **Step 1: Create API service**
+
+```javascript
+// transactionService.js
+
+export async function getTransactions() {
+  const response = await fetch("/api/transactions");
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch transactions");
+  }
+
+  return response.json();
+}
+```
+
+### **Step 2: Create React component**
+
+```javascript
+import { useEffect, useState } from "react";
+import { getTransactions } from "./transactionService";
+
+function TransactionList() {
+  const [transactions, setTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    getTransactions()
+      .then(setTransactions)
+      .catch(() => setError("Unable to load transactions"))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
+
+  if (transactions.length === 0) {
+    return <p>No transactions found</p>;
+  }
+
+  return (
+    <ul>
+      {transactions.map((transaction) => (
+        <li key={transaction.id}>
+          {transaction.description}: {transaction.amount}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default TransactionList;
+```
+
+### **Step 3: Test API-related behavior**
+
+Instead of calling the real backend, mock the API response.
+
+```javascript
+import { render, screen } from "@testing-library/react";
+import { vi, it, expect } from "vitest";
+import TransactionList from "./TransactionList";
+import { getTransactions } from "./transactionService";
+
+vi.mock("./transactionService", () => ({
+  getTransactions: vi.fn()
+}));
+
+it("should display transactions", async () => {
+  getTransactions.mockResolvedValue([
+    {
+      id: 1,
+      description: "Salary Credit",
+      amount: 50000
+    }
+  ]);
+
+  render(<TransactionList />);
+
+  expect(
+    await screen.findByText("Salary Credit: 50000")
+  ).toBeInTheDocument();
+});
+```
+
+**Interview answer:**
+
+"I separate API logic into service files. In unit tests, I mock the service response and verify whether the component correctly displays the returned data, handles errors and manages loading states."
+
+## **4. How do you mock API responses?**
+
+API mocking means simulating backend responses without making actual network requests.
+
+There are three common approaches:
+
+### **Approach 1: Mock a service function**
+
+```javascript
+vi.mock("./transactionService", () => ({
+  getTransactions: vi.fn()
+}));
+```
+
+Control its response:
+
+```javascript
+getTransactions.mockResolvedValue([
+  { id: 1, description: "Salary" }
+]);
+```
+
+### **Approach 2: Mock fetch**
+
+```javascript
+vi.stubGlobal(
+  "fetch",
+  vi.fn().mockResolvedValue({
+    ok: true,
+    json: async () => [
+      { id: 1, description: "Salary" }
+    ]
+  })
+);
+```
+
+### **Approach 3: Mock using MSW**
+
+MSW intercepts HTTP requests and returns mocked responses.
+
+```javascript
+import { http, HttpResponse } from "msw";
+
+export const handlers = [
+  http.get("/api/transactions", () => {
+    return HttpResponse.json([
+      {
+        id: 1,
+        description: "Salary",
+        amount: 50000
+      }
+    ]);
+  })
+];
+```
+
+### **When should you use which?**
+
+| Approach     | Best use                                       |
+| ------------ | ---------------------------------------------- |
+| `vi.mock()`  | Isolated component/service tests               |
+| Mock `fetch` | Testing fetch-based service logic              |
+| MSW          | Integration tests with realistic HTTP behavior |
+
+**Senior-level recommendation:** MSW is particularly useful when you want components to make normal HTTP requests while controlling backend responses.
+
+## **5. How do you test custom hooks?**
+
+Suppose you have a custom hook called `useCounter`.
+
+```javascript
+import { useState } from "react";
+
+export function useCounter() {
+  const [count, setCount] = useState(0);
+
+  const increment = () => {
+    setCount((prev) => prev + 1);
+  };
+
+  return { count, increment };
+}
+```
+
+### **Test custom hook**
+
+Use `renderHook` and `act` from React Testing Library.
+
+```javascript
+import { renderHook, act } from "@testing-library/react";
+import { describe, it, expect } from "vitest";
+import { useCounter } from "./useCounter";
+
+describe("useCounter", () => {
+  it("should increment the counter", () => {
+    const { result } = renderHook(() => useCounter());
+
+    expect(result.current.count).toBe(0);
+
+    act(() => {
+      result.current.increment();
+    });
+
+    expect(result.current.count).toBe(1);
+  });
+});
+```
+
+### **Important methods**
+
+- `renderHook()` – Executes the custom hook in a React test environment.
+- `result.current` – Accesses the current hook return value.
+- `act()` – Applies updates and flushes React state changes before assertions.
+
+**Interview answer:**
+
+"I use renderHook from React Testing Library to test custom hooks independently. I verify their initial state, state updates, returned values, side effects and cleanup behavior."
+
+## **6. How do you test asynchronous operations?**
+
+Asynchronous operations include:
+
+- API requests.
+- Promise resolution.
+- Search suggestions.
+- Debounced input.
+- Timer-based functionality.
+- Delayed UI updates.
+
+React Testing Library provides asynchronous queries and utilities.
+
+### **Important methods**
+
+| Method                        | Purpose                           |
+| ----------------------------- | --------------------------------- |
+| `findBy...`                   | Waits for an element to appear    |
+| `waitFor()`                   | Waits for an assertion to pass    |
+| `waitForElementToBeRemoved()` | Waits until an element disappears |
+| `act()`                       | Flushes React updates             |
+
+### **Example**
+
+```javascript
+import { render, screen } from "@testing-library/react";
+import { it, expect } from "vitest";
+
+function UserProfile() {
+  const [name, setName] = React.useState("");
+
+  React.useEffect(() => {
+    setTimeout(() => {
+      setName("Sudhir");
+    }, 1000);
+  }, []);
+
+  return <div>{name || "Loading..."}</div>;
+}
+
+it("should display user name asynchronously", async () => {
+  render(<UserProfile />);
+
+  expect(screen.getByText("Loading...")).toBeInTheDocument();
+
+  expect(
+    await screen.findByText("Sudhir")
+  ).toBeInTheDocument();
+});
+```
+
+For deterministic tests, use fake timers rather than waiting for real delays.
+
+**Senior-level point:** Avoid arbitrary `setTimeout` delays in tests. Prefer `findBy`, `waitFor`, and controlled fake timers.
+
+## **7. How do you test loading, success and error states?**
+
+This is an important real-world interview scenario.
+
+For a banking transaction API, test three conditions.
+
+**Loading state**
+
+Pending
+
+Expected: Show loading indicator.
+
+Loading transactions...
+
+**Success state**
+
+Success
+
+Expected: Display transaction data.
+
+Salary Credit: ₹50,000
+
+**Error state**
+
+Failed
+
+Expected: Display error message.
+
+Unable to load transactions.
+
+### **Test loading and success**
+
+```javascript
+it("should show loading and then transactions", async () => {
+  getTransactions.mockResolvedValue([
+    {
+      id: 1,
+      description: "Salary Credit",
+      amount: 50000
+    }
+  ]);
+
+  render(<TransactionList />);
+
+  expect(
+    screen.getByText("Loading...")
+  ).toBeInTheDocument();
+
+  expect(
+    await screen.findByText("Salary Credit: 50000")
+  ).toBeInTheDocument();
+});
+```
+
+### **Test error state**
+
+```javascript
+it("should show error when API fails", async () => {
+  getTransactions.mockRejectedValue(
+    new Error("Network error")
+  );
+
+  render(<TransactionList />);
+
+  expect(
+    await screen.findByText("Unable to load transactions")
+  ).toBeInTheDocument();
+});
+```
+
+### **Test empty state**
+
+```javascript
+it("should show empty message", async () => {
+  getTransactions.mockResolvedValue([]);
+
+  render(<TransactionList />);
+
+  expect(
+    await screen.findByText("No transactions found")
+  ).toBeInTheDocument();
+});
+```
+
+**Senior-level point:** Don't test only the successful API response. Always cover loading, empty, error and success scenarios.
+
+## **8. How do you test components that use Redux or Context API?**
+
+Components that depend on global state need their providers during testing.
+
+### **A. Testing Context API**
+
+Context:
+
+```javascript
+import { createContext, useContext } from "react";
+
+export const AuthContext = createContext(null);
+
+export function UserProfile() {
+  const user = useContext(AuthContext);
+
+  return <h1>Welcome {user.name}</h1>;
+}
+```
+
+Test:
+
+```javascript
+import { render, screen } from "@testing-library/react";
+import { AuthContext, UserProfile } from "./Auth";
+import { it, expect } from "vitest";
+
+it("should display logged-in user", () => {
+  render(
+    <AuthContext.Provider value={{ name: "Sudhir" }}>
+      <UserProfile />
+    </AuthContext.Provider>
+  );
+
+  expect(
+    screen.getByText("Welcome Sudhir")
+  ).toBeInTheDocument();
+});
+```
+
+### **B. Testing Redux**
+
+For Redux components, create a test store and wrap the component with `<Provider>`.
+
+```javascript
+import { configureStore } from "@reduxjs/toolkit";
+import { Provider } from "react-redux";
+import { render, screen } from "@testing-library/react";
+
+const store = configureStore({
+  reducer: {
+    transactions: transactionReducer
+  },
+  preloadedState: {
+    transactions: {
+      items: [
+        { id: 1, description: "Salary" }
+      ]
+    }
+  }
+});
+
+render(
+  <Provider store={store}>
+    <TransactionComponent />
+  </Provider>
+);
+```
+
+Then verify the rendered output:
+
+```javascript
+expect(
+  screen.getByText("Salary")
+).toBeInTheDocument();
+```
+
+**Senior-level point:** Prefer testing Redux components with a real test store and controlled initial state rather than mocking every `useSelector` and `useDispatch` call.
+
+## **9. What is code coverage? Is 100% coverage necessary?**
+
+Code coverage measures how much of your source code is executed when tests run.
+
+### **Four important coverage metrics**
+
+| Metric             | Meaning                                |
+| ------------------ | -------------------------------------- |
+| Statement coverage | How many executable statements ran?    |
+| Branch coverage    | Were both true and false paths tested? |
+| Function coverage  | How many functions were called?        |
+| Line coverage      | How many lines were executed?          |
+
+### **Example**
+
+```javascript
+function calculateDiscount(amount) {
+  if (amount > 10000) {
+    return amount * 0.1;
+  }
+
+  return 0;
+}
+```
+
+To achieve branch coverage, test both conditions:
+
+```javascript
+expect(calculateDiscount(20000)).toBe(2000);
+
+expect(calculateDiscount(5000)).toBe(0);
+```
+
+### **Is 100% coverage necessary?**
+
+No. High coverage does not guarantee high-quality tests.
+
+For example, a test might execute a function without checking whether the result is correct.
+
+A good test should verify:
+
+- Expected output.
+- Business rules.
+- Edge cases.
+- Error handling.
+- Security-related behavior where applicable.
+
+### **Generate coverage report with Vitest**
+
+```bash
+npm install -D @vitest/coverage-v8
+```
+
+```javascript
+// vite.config.js
+import { defineConfig } from "vitest/config";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+  test: {
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "html"]
+    }
+  }
+});
+```
+
+Run:
+
+```bash
+npx vitest run --coverage
+```
+
+Note: This configuration assumes Vitest is already installed and configured.
+
+**Interview answer:**
+
+"Code coverage tells us how much of our application code is exercised by automated tests. I focus on meaningful test coverage, especially critical business logic, error handling and edge cases. I don't consider 100% coverage mandatory because coverage alone doesn't guarantee correctness."
+
+## **10. How do you test a component that has multiple child components?**
+
+Suppose your banking dashboard has this structure:
+
+**TransactionPage**
+
+**TransactionFilter**
+
+**TransactionSummary**
+
+**TransactionTable**
+
+### **Recommended testing approach**
+
+1. Test each child component independently.
+2. Test the parent component with all children integrated.
+3. Verify props passed from parent to children.
+4. Test communication between components.
+5. Test user interactions across the complete component.
+
+### **Example**
+
+```javascript
+function TransactionSummary({ total }) {
+  return <h2>Total: ₹{total}</h2>;
+}
+
+function TransactionTable({ transactions }) {
+  return (
+    <ul>
+      {transactions.map((item) => (
+        <li key={item.id}>{item.description}</li>
+      ))}
+    </ul>
+  );
+}
+
+function TransactionPage() {
+  const transactions = [
+    { id: 1, description: "Salary Credit" },
+    { id: 2, description: "Electricity Bill" }
+  ];
+
+  return (
+    <>
+      <TransactionSummary total={2} />
+      <TransactionTable transactions={transactions} />
+    </>
+  );
+}
+```
+
+Test the parent and its children together:
+
+```javascript
+import { render, screen } from "@testing-library/react";
+import { it, expect } from "vitest";
+
+it("should render summary and transaction list", () => {
+  render(<TransactionPage />);
+
+  expect(
+    screen.getByText("Total: ₹2")
+  ).toBeInTheDocument();
+
+  expect(
+    screen.getByText("Salary Credit")
+  ).toBeInTheDocument();
+
+  expect(
+    screen.getByText("Electricity Bill")
+  ).toBeInTheDocument();
+});
+```
+
+**Senior-level point:** Avoid mocking every child component. Test the parent-child integration with real children when practical, and mock only expensive or external dependencies when necessary.
+
+# **11. Senior React Developer – Practical interview exercise**
+
+Let's check your understanding with a real-world scenario.
+
+**Scenario:** You are developing a fund transfer page for a banking application.
+
+The page contains:
+
+- From Account dropdown.
+- To Account dropdown.
+- Transfer Amount input.
+- Transfer button.
+- API integration.
+- Transaction confirmation message.
+
+**Test your knowledge**
+
+0/5 answered
+
+**1. Which testing tool would you use to test the React component?**
+
+React Testing Library
+
+Postman only
+
+Jira
+
+Webpack
+
+**2. How would you mock the fund transfer API?**
+
+Use MSW or vi.mock()
+
+Use CSS
+
+Use React.memo
+
+Use localStorage only
+
+**3. How would you test that the Transfer button is disabled for an invalid amount?**
+
+Check the disabled state using RTL
+
+Check bundle size
+
+Use console.log only
+
+Test only the backend
+
+**4. How would you test a failed transfer API response?**
+
+Mock a rejected promise and verify the error message
+
+Skip the test
+
+Verify only the button color
+
+Reload the browser
+
+**5. Which test is most appropriate for the complete login-to-transfer workflow?**
+
+Unit test
+
+End-to-end test
+
+Snapshot test
+
+Lint test
+
+Submit answers
+
+**My recommendation for senior-level preparation:** Don't just memorize testing definitions. Be ready to write tests for API failures, duplicate fund-transfer submissions, invalid amounts, loading states, permissions and transaction confirmation. These demonstrate practical testing skills in a banking application.

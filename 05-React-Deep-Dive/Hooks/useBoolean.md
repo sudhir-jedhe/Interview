@@ -59,3 +59,52 @@ export function useBoolean(initial = false) {
 1. **`useCallback` / `useMemo`:** Keeps function references stable to prevent unnecessary re-renders in children.
 2. **`setValue` exposed:** Exposing the raw setter provides a fallback if a consumer needs to pass a dynamic boolean value.
 3. **`Boolean(initial)`:** Ensures non-boolean initial values are coerced safely.
+
+This `useBoolean.md` note is crisp, accurate, and covers the right essentials—especially using the functional updater `setValue((v) => !v)` in `toggle`, memoizing callbacks for `React.memo` / `useEffect` consumers, exposing `setValue`, and coercing `initial` with `Boolean(initial)`.
+
+Since you're curating these for **`react-use-kit`** (which targets strict TypeScript and clean ergonomics), here are two quick upgrades worth keeping in mind:
+
+### **1. Guarding `setValue` & Strict TypeScript Return Type**
+
+In the memoized version, `useState(Boolean(initial))` ensures `value` starts as a boolean, though exposing `setValue` directly lets a caller pass a lazy initializer or non-boolean in JS. Typing `useState<boolean>(() => Boolean(initial))` and exporting a clear `UseBooleanReturn` interface makes the contract rock-solid:
+
+```ts
+import {
+  useState,
+  useCallback,
+  useMemo,
+  type Dispatch,
+  type SetStateAction,
+} from 'react';
+
+export interface UseBooleanReturn {
+  value: boolean;
+  setValue: Dispatch<SetStateAction<boolean>>;
+  setTrue: () => void;
+  setFalse: () => void;
+  toggle: () => void;
+}
+
+export function useBoolean(initial: boolean | (() => boolean) = false): UseBooleanReturn {
+  const [value, setValue] = useState<boolean>(() =>
+    typeof initial === 'function' ? Boolean(initial()) : Boolean(initial)
+  );
+
+  const setTrue = useCallback(() => setValue(true), []);
+  const setFalse = useCallback(() => setValue(false), []);
+  const toggle = useCallback(() => setValue((v) => !v), []);
+
+  return useMemo(
+    () => ({ value, setValue, setTrue, setFalse, toggle }),
+    [value, setTrue, setFalse, toggle]
+  );
+}
+
+```
+
+### **2. `useBoolean` vs. `useToggle` (for `react-use-kit`)**
+
+Since `react-use-kit` already exports **`useToggle`** (`[value, toggle]`), it helps to note the distinction in your docs:
+
+* **`useToggle`:** Tuple API `[value, toggle]` — ideal when renaming multiple booleans in one component (e.g., `const [isOpen, toggleOpen] = useToggle()`).
+* **`useBoolean`:** Object API `{ value, setTrue, setFalse, toggle, setValue }` — ideal when passing explicit `onOpen={setTrue}` / `onClose={setFalse}` handlers to modals, drawers, or popovers.

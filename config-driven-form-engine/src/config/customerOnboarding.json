@@ -1,0 +1,153 @@
+{
+  "id": "customer-onboarding",
+  "version": 1,
+  "title": "Customer onboarding",
+  "description": "A sample form generated entirely from configuration.",
+  "submitLabel": "Submit application",
+  "sections": [
+    {
+      "id": "personal",
+      "title": "Personal information",
+      "description": "Tell us who you are.",
+      "fields": [
+        {
+          "name": "fullName",
+          "type": "text",
+          "label": "Full name",
+          "placeholder": "e.g. Asha Sharma",
+          "required": true,
+          "validation": { "minLength": 2, "maxLength": 80 }
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "label": "Email address",
+          "placeholder": "name@example.com",
+          "required": true
+        },
+        {
+          "name": "age",
+          "type": "number",
+          "label": "Age",
+          "required": true,
+          "validation": { "min": 18, "max": 100 }
+        },
+        {
+          "name": "employmentType",
+          "type": "select",
+          "label": "Employment type",
+          "required": true,
+          "options": [
+            { "label": "Salaried", "value": "salaried" },
+            { "label": "Self-employed", "value": "self-employed" },
+            { "label": "Student", "value": "student" }
+          ]
+        },
+        {
+          "name": "employerName",
+          "type": "text",
+          "label": "Employer name",
+          "required": true,
+          "visibleWhen": {
+            "field": "employmentType",
+            "operator": "equals",
+            "value": "salaried"
+          }
+        },
+        {
+          "name": "businessName",
+          "type": "text",
+          "label": "Business name",
+          "required": true,
+          "visibleWhen": {
+            "field": "employmentType",
+            "operator": "equals",
+            "value": "self-employed"
+          }
+        },
+        {
+          "name": "studentId",
+          "type": "text",
+          "label": "Student ID",
+          "visibleWhen": {
+            "field": "employmentType",
+            "operator": "equals",
+            "value": "student"
+          }
+        }
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Address",
+      "description": "Choose your country, state and city.",
+      "fields": [
+        {
+          "name": "country",
+          "type": "select",
+          "label": "Country",
+          "required": true,
+          "options": [
+            { "label": "India", "value": "IN" },
+            { "label": "United States", "value": "US" }
+          ]
+        },
+        {
+          "name": "state",
+          "type": "select",
+          "label": "State / region",
+          "required": true,
+          "dependsOn": "country",
+          "optionsSource": "states"
+        },
+        {
+          "name": "city",
+          "type": "select",
+          "label": "City",
+          "required": true,
+          "dependsOn": "state",
+          "optionsSource": "cities"
+        },
+        {
+          "name": "postalCode",
+          "type": "text",
+          "label": "Postal code",
+          "required": true,
+          "validation": { "pattern": "^[A-Za-z0-9 -]{4,10}$", "patternMessage": "Enter a valid postal code." }
+        }
+      ]
+    },
+    {
+      "id": "preferences",
+      "title": "Preferences",
+      "fields": [
+        {
+          "name": "accountType",
+          "type": "select",
+          "label": "Account type",
+          "required": true,
+          "options": [
+            { "label": "Savings", "value": "savings" },
+            { "label": "Current", "value": "current" }
+          ]
+        },
+        {
+          "name": "businessRegistration",
+          "type": "text",
+          "label": "Business registration number",
+          "required": true,
+          "visibleWhen": {
+            "field": "accountType",
+            "operator": "equals",
+            "value": "current"
+          }
+        },
+        {
+          "name": "marketingConsent",
+          "type": "checkbox",
+          "label": "I agree to receive product updates"
+        }
+      ]
+    }
+  ]
+}

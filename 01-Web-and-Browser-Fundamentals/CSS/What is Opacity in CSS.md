@@ -196,3 +196,482 @@ This will only affect the background color's transparency, not the text or any o
 - It is useful for creating visual effects, layering, overlays, and transitions.
 - It affects the **entire element**, including text, images, and backgrounds.
 - If you need transparency only for specific properties (like the background), consider using `rgba()` or `hsla()` instead of `opacity`.
+
+# **CSS Opacity – Senior React Developer Interview Preparation**
+
+The `opacity` property controls the transparency of an HTML element. It is commonly used in React applications for hover effects, loading states, modal transitions, image overlays, disabled UI elements and animations.
+
+For senior developer interviews, focus on the difference between `opacity`, `visibility`, `display` and transparent background colors, along with its impact on stacking contexts and accessibility.
+
+## **1. Important concepts**
+
+| Opacity value   | Behavior          |
+| --------------- | ----------------- |
+| `opacity: 0`    | Fully transparent |
+| `opacity: 0.25` | 25% opaque        |
+| `opacity: 0.5`  | 50% opaque        |
+| `opacity: 0.75` | 75% opaque        |
+| `opacity: 1`    | Fully opaque      |
+
+**Important points:**
+
+- Opacity does not change the element's layout dimensions.
+- It affects the entire element, including children.
+- An element with `opacity: 0` can still receive mouse and keyboard interactions.
+- Any opacity value below `1` creates a stacking context.
+- Opacity can be animated using CSS transitions.
+
+## **2. Opacity vs RGBA vs Visibility vs Display**
+
+This is one of the most common interview questions.
+
+| Property             | Visible?                  | Takes layout space? | Interactive?                        |
+| -------------------- | ------------------------- | ------------------- | ----------------------------------- |
+| `opacity: 0`         | No                        | Yes                 | Yes, unless interaction is disabled |
+| `visibility: hidden` | No                        | Yes                 | No                                  |
+| `display: none`      | No                        | No                  | No                                  |
+| `background: rgba()` | Background is transparent | Yes                 | Yes                                 |
+
+**Example:**
+
+```css
+
+/* Entire element becomes transparent */
+.card {
+  opacity: 0.5;
+}
+
+/* Only background becomes transparent */
+.card {
+  background-color: rgb(0 0 255 / 50%);
+}
+
+/* Element becomes invisible */
+.card {
+  visibility: hidden;
+}
+
+/* Element is removed from layout */
+.card {
+  display: none;
+}
+
+```
+
+**Interview answer:**
+
+I use opacity when I need visual transparency or smooth fade effects. If I only want to make the background transparent while keeping text fully visible, I use RGBA or modern RGB alpha colors. If I need to hide an element completely, I choose `display: none` or `visibility: hidden` depending on whether it should retain its layout space.
+
+## **3. 20 senior-level interview questions and answers**
+
+### **Q1. What is opacity in CSS?**
+
+Opacity controls the transparency of an element. It accepts values between `0` and `1`, where zero is fully transparent and one is fully opaque.
+
+### **Q2. Does opacity affect the layout of an element?**
+
+No. Opacity only affects visual rendering. The element continues to occupy its original layout space.
+
+### **Q3. Does opacity affect child elements?**
+
+Yes. Applying opacity to a parent affects the entire rendered group, including its children, text, images, borders and shadows.
+
+### **Q4. How do you make only the background transparent?**
+
+Use an alpha color instead of applying opacity to the entire element.
+
+```css
+
+.card {
+  background-color: rgb(0 0 0 / 50%);
+  color: white;
+}
+
+```
+
+### **Q5. Does opacity create a stacking context?**
+
+Yes. Any element with computed opacity less than `1` creates a stacking context.
+
+This is important because increasing a child's z-index cannot make it escape its parent's stacking context.
+
+### **Q6. Can an element with opacity zero receive click events?**
+
+Yes. An element with `opacity: 0` remains in the DOM and can still receive pointer events and keyboard focus.
+
+If interaction must be disabled:
+
+```css
+
+.hidden-element {
+  opacity: 0;
+  pointer-events: none;
+}
+
+```
+
+However, `pointer-events: none` does not remove an element from keyboard navigation. For a genuinely hidden interactive element, use an appropriate visibility or DOM-rendering strategy.
+
+### **Q7. What is the difference between opacity and visibility?**
+
+Opacity changes visual transparency, whereas visibility controls whether an element is rendered as visible or hidden.
+
+An opacity-zero element can remain interactive, while a visibility-hidden element is not interactive.
+
+### **Q8. What is the difference between opacity and display none?**
+
+`opacity: 0` preserves the element's layout space. `display: none` removes the element from the layout entirely.
+
+### **Q9. How do you create a smooth fade-in effect?**
+
+Use the CSS transition property.
+
+```css
+
+.fade-element {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.fade-element.visible {
+  opacity: 1;
+}
+
+```
+
+### **Q10. Can opacity be animated?**
+
+Yes. Opacity is animatable and is commonly used for fade-in and fade-out effects.
+
+### **Q11. Is opacity better than changing background-color alpha?**
+
+It depends on the requirement. Opacity affects the entire element and its children. Background alpha affects only the specified background color.
+
+### **Q12. Does opacity affect accessibility?**
+
+It can. Transparent content may still be exposed to assistive technology and remain keyboard accessible. It can also create insufficient visual contrast.
+
+I ensure that hidden interactive content is appropriately removed from interaction and accessibility navigation.
+
+### **Q13. Can opacity values be greater than 1?**
+
+No. The supported range is `0` to `1`. Values outside this range are clamped to the valid range.
+
+### **Q14. How does opacity affect z-index?**
+
+Opacity below `1` creates a new stacking context. Therefore, child elements cannot independently compete with elements outside that context.
+
+### **Q15. How would you disable a button visually?**
+
+```
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+```
+
+I would also use the actual HTML `disabled` attribute so that the button is not interactive, rather than relying on opacity alone.
+
+### **Q16. How do you create an image overlay?**
+
+Use a positioned overlay with a semi-transparent background.
+
+```css
+
+.image-container {
+  position: relative;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
+}
+
+```
+
+### **Q17. Does opacity improve performance?**
+
+Simple opacity animations can often be handled efficiently by the browser, sometimes through compositing. However, performance depends on the rendering conditions, layer creation and device capabilities. I profile complex animations rather than assuming they are always GPU accelerated.
+
+### **Q18. What is the difference between opacity transition and visibility transition?**
+
+Opacity can transition smoothly between values. Visibility is discrete, so it does not create a gradual fade by itself. A common pattern combines both properties.
+
+### **Q19. How do you respect reduced-motion accessibility preferences?**
+
+Use the `prefers-reduced-motion` media query to remove or minimize transitions for users who request reduced motion.
+
+```css
+
+.fade-element {
+  transition: opacity 300ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-element {
+    transition: none;
+  }
+}
+
+```
+
+### **Q20. How would you manage opacity in a shared React component library?**
+
+I would define reusable design tokens and component states such as disabled, loading, hover and selected. I would avoid arbitrary opacity values and ensure that visual states do not compromise accessibility.
+
+## **4. Eight practical CSS coding challenges**
+
+### **Challenge 1: Create a hover fade effect**
+
+```css
+
+.card {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover {
+  opacity: 0.6;
+}
+
+```
+
+### **Challenge 2: Create a fade-in animation**
+
+```css
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+```
+
+### **Challenge 3: Create a semi-transparent modal overlay**
+
+```
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
+}
+
+```
+
+### **Challenge 4: Keep text fully visible over a transparent background**
+
+```css
+
+.card {
+  background: rgb(0 0 0 / 40%);
+  color: white;
+  padding: 20px;
+}
+
+```
+
+### **Challenge 5: Create a disabled button**
+
+```css
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+```
+
+### **Challenge 6: Hide an element without removing layout space**
+
+```css
+
+.hidden {
+  visibility: hidden;
+}
+
+```
+
+### **Challenge 7: Create a fade-out transition**
+
+```
+
+.fade-out {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+```
+
+### **Challenge 8: Animate a loading overlay**
+
+```css
+
+.loading-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+```
+
+## **5. Seven real-world React scenario-based questions**
+
+### **Scenario 1: A modal becomes invisible but still blocks button clicks**
+
+**Question:** You set `opacity: 0` on a modal, but users cannot click the buttons behind it. How would you fix it?
+
+**Answer:**
+
+Opacity only changes visual rendering. It does not disable pointer interactions. I would also disable pointer events and manage keyboard accessibility and modal visibility state.
+
+### **Scenario 2: Text inside a card becomes transparent**
+
+**Question:** You want only the card background to become transparent, but its text also becomes faded. Why?
+
+**Answer:**
+
+The parent has opacity applied, which affects the entire rendered element and its children. I would replace opacity with an alpha background color.
+
+### **Scenario 3: A dropdown appears behind another component**
+
+**Question:** You applied opacity to a parent container and now the dropdown has unexpected stacking behavior. Why?
+
+**Answer:**
+
+Opacity below `1` creates a stacking context. I would inspect the ancestor hierarchy and move the dropdown into an appropriate overlay layer if it needs to appear outside that context.
+
+### **Scenario 4: A disabled button looks correct but is still clickable**
+
+**Question:** You applied `opacity: 0.5` to a disabled button, but users can still click it. How would you solve this?
+
+**Answer:**
+
+Opacity only provides visual feedback. I would use the native `disabled` attribute and style the disabled state using CSS.
+
+### **Scenario 5: Fade-out animation works but the element remains accessible**
+
+**Question:** An element becomes invisible after an animation, but screen readers can still access it. How would you fix this?
+
+**Answer:**
+
+I would coordinate the visual transition with the component's accessibility state. Depending on the use case, I would apply `inert`, `aria-hidden` when appropriate, or conditionally unmount the element after the animation completes. I would also manage focus so that it does not remain inside hidden content.
+
+### **Scenario 6: Dashboard performance degrades with many animated cards**
+
+**Question:** Your dashboard contains hundreds of cards with opacity transitions. What would you investigate?
+
+**Answer:**
+
+I would use Chrome DevTools Performance and rendering tools to inspect animation costs, layer creation and unnecessary repaints. I would avoid animating large numbers of elements unnecessarily and limit transitions to elements where they improve user experience.
+
+### **Scenario 7: A loading overlay fades in but users can interact with the underlying form**
+
+**Question:** How would you prevent interactions during loading?
+
+**Answer:**
+
+I would manage loading state in React, disable the relevant form controls and use an appropriate overlay interaction layer. Opacity alone is not sufficient to block interactions.
+
+## **6. Practical React example – Fade-in and fade-out component**
+
+**Scenario:** A financial dashboard displays a loading overlay while fetching account information.
+
+```js
+
+import { useState } from "react";
+
+function LoadingOverlay() {
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <>
+      <button onClick={() => setLoading(!loading)}>
+        Toggle Loading
+      </button>
+
+      <div
+        className={`loading-overlay ${loading ? "active" : ""}`}
+        aria-hidden={!loading}
+        inert={!loading}
+      >
+        <div className="loader">
+          Loading account information...
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default LoadingOverlay;
+
+```
+
+```css
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 40%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease;
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.loader {
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+
+```
+
+**Production consideration:** If this overlay represents a blocking loading state, I would also manage `aria-busy` on the relevant content region, provide an accessible status announcement and prevent inappropriate form submissions.
+
+## **7. Final interview revision**
+
+| Topic            | Key point to remember                  |
+| ---------------- | -------------------------------------- |
+| Opacity          | Controls entire element transparency   |
+| RGBA / RGB alpha | Controls color transparency only       |
+| Visibility       | Hides element but retains layout space |
+| Display none     | Removes element from layout            |
+| Opacity zero     | Still potentially interactive          |
+| Stacking context | Opacity below 1 creates one            |
+| Transition       | Enables smooth fade effects            |
+| Accessibility    | Manage focus and hidden interactions   |
+| Performance      | Profile large-scale animations         |
+
+**Strong interview closing statement:**
+
+"I use opacity primarily for visual states and transitions, not as a replacement for hiding or disabling elements. In React applications, I coordinate opacity with component state, pointer interactions and accessibility attributes. I also consider its stacking-context behavior when implementing overlays, modals and dropdowns. This helps deliver smooth UI interactions without introducing accessibility or layering issues."

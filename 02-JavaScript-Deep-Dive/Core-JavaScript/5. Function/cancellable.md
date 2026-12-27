@@ -175,3 +175,1287 @@ promise.then(console.log); // logs 4
 ### Conclusion
 
 This implementation of `cancellable` handles both cancellation and proper promise handling for generator functions. It ensures that if the operation is cancelled, the generator responds to the cancellation, and the promise either resolves or rejects as expected.
+
+********************
+
+# `cancellable.md`**&#x20;– Cancellable Generator Functions with Promises**
+
+This problem combines three important JavaScript concepts:
+
+1. **Generators** – pause and resume execution using `yield`.
+2. **Promises** – handle asynchronous operations.
+3. **Cancellation** – interrupt generator execution by injecting an error using `generator.throw()`.
+
+The goal is to implement a function that:
+
+- Executes a generator that yields Promises.
+- Waits for each Promise to settle.
+- Sends resolved values back using `generator.next(value)`.
+- Sends rejected errors back using `generator.throw(error)`.
+- Allows cancellation through a returned `cancel()` function.
+- Resolves or rejects one outer Promise when execution finishes.
+
+There is an important issue in your implementation: **the cancellation logic can race with an already-pending Promise, causing the generator to be resumed more than once.**
+
+Let's understand the problem and correct it.
+
+## **1. Understand generator execution**
+
+Consider:
+
+```javascript
+function* tasks() {
+  const first = yield Promise.resolve(10);
+
+  const second = yield Promise.resolve(20);
+
+  return first + second;
+}
+
+const generator = tasks();
+
+console.log(generator.next());
+console.log(generator.next(10));
+console.log(generator.next(20));
+```
+
+Output:
+
+```javascript
+{ value: Promise { 10 }, done: false }
+{ value: Promise { 20 }, done: false }
+{ value: 30, done: true }
+```
+
+### **Important generator methods**
+
+| Method          | Purpose                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| `next(value)`   | Resumes generator and provides a value to the current `yield`           |
+| `throw(error)`  | Throws an error at the suspended `yield` expression                     |
+| `return(value)` | Forces the generator to complete, executing applicable `finally` blocks |
+
+The most important distinction:
+
+- `next(value)` sends a successful result into the generator.
+- `throw(error)` sends a failure into the generator.
+
+## **2. Understand normal Promise execution**
+
+```javascript
+function* tasks() {
+  const first = yield Promise.resolve(10);
+  const second = yield Promise.resolve(20);
+
+  return first + second;
+}
+```
+
+Execution flow:
+
+**generator.next()**
+
+**yield Promise.resolve(10)**
+
+**Promise resolves with 10**
+
+**generator.next(10)**
+
+**yield Promise.resolve(20)**
+
+**Promise resolves with 20**
+
+**generator.next(20)**
+
+Completed: 30
+
+## **3. Understand your original implementation**
+
+Your implementation uses this recursive function:
+
+```javascript
+const handleYield = async (result) => {
+  if (result.done) {
+    resolve(result.value);
+    return;
+  }
+
+  try {
+    const value = await result.value;
+    handleYield(generator.next(value));
+  } catch (error) {
+    handleYield(generator.throw(error));
+  }
+};
+```
+
+The logic is correct for basic Promise resolution and rejection.
+
+However, consider this situation:
+
+1. The generator yields a Promise that takes 5 seconds.
+2. The Promise is still pending.
+3. The user calls `cancel()` after 1 second.
+4. `generator.throw("Cancelled")` resumes the generator.
+5. The generator may finish or handle the cancellation.
+6. The original Promise resolves after 5 seconds.
+7. The original `handleYield()` continues and attempts to resume the generator again.
+
+This creates a race condition.
+
+A generator must not be resumed concurrently by multiple asynchronous paths.
+
+## **4. Correct implementation with cancellation and race protection**
+
+We need to manage three things:
+
+- `settled`: whether the outer Promise has completed.
+- `generation`: identifies the currently active asynchronous operation.
+- `cancelled`: prevents repeated cancellation requests.
+
+Here is a robust implementation:
+
+```javascript
+function cancellable(generatorOrFactory) {
+  const generator =
+    typeof generatorOrFactory === "function"
+      ? generatorOrFactory()
+      : generatorOrFactory;
+
+  if (
+    !generator ||
+    typeof generator.next !== "function" ||
+    typeof generator.throw !== "function"
+  ) {
+    throw new TypeError("Expected a generator or generator function");
+  }
+
+  let settled = false;
+  let cancelled = false;
+  let generation = 0;
+
+  let resolvePromise;
+  let rejectPromise;
+
+  const promise = new Promise((resolve, reject) => {
+    resolvePromise = resolve;
+    rejectPromise = reject;
+  });
+
+  function resolveOnce(value) {
+    if (settled) return;
+
+    settled = true;
+    resolvePromise(value);
+  }
+
+  function rejectOnce(error) {
+    if (settled) return;
+
+    settled = true;
+    rejectPromise(error);
+  }
+
+  function advance(method, argument) {
+    if (settled) return;
+
+    let result;
+
+    try {
+      result = generator[method](argument);
+    } catch (error) {
+      rejectOnce(error);
+      return;
+    }
+
+    if (result.done) {
+      resolveOnce(result.value);
+      return;
+    }
+
+    const currentGeneration = ++generation;
+
+    Promise.resolve(result.value).then(
+      value => {
+        if (settled || currentGeneration !== generation) return;
+
+        advance("next", value);
+      },
+      error => {
+        if (settled || currentGeneration !== generation) return;
+
+        advance("throw", error);
+      }
+    );
+  }
+
+  function cancel() {
+    if (settled || cancelled) return;
+
+    cancelled = true;
+
+    // Invalidate the previous pending Promise.
+    generation++;
+
+    // Inject cancellation into the generator.
+    advance("throw", new Error("Cancelled"));
+  }
+
+  // Start generator execution.
+  advance("next");
+
+  return [cancel, promise];
+}
+```
+
+### **What does&#x20;**`generation`**&#x20;solve?**
+
+Suppose the generator is waiting for a Promise.
+
+```javascript
+const currentGeneration = ++generation;
+```
+
+When cancellation happens:
+
+```javascript
+generation++;
+```
+
+The old Promise may still resolve, but its continuation checks:
+
+```javascript
+if (settled || currentGeneration !== generation) return;
+```
+
+Therefore, the old asynchronous operation cannot resume the generator.
+
+This prevents multiple execution paths from resuming the same generator.
+
+### **Why use&#x20;**`Promise.resolve()`**?**
+
+```javascript
+Promise.resolve(result.value)
+```
+
+It supports:
+
+- Native Promises.
+- Thenables (objects with a `.then()` method).
+- Ordinary values.
+
+The generator can therefore yield either a Promise or a regular value.
+
+## **5. Important correction in your example usage**
+
+Your implementation declares:
+
+```javascript
+function cancellable(generatorFunction) {
+  const generator = generatorFunction();
+}
+```
+
+This expects a **generator function**.
+
+But your examples call:
+
+```javascript
+cancellable(tasks());
+```
+
+Here, `tasks()` already returns a generator object.
+
+These are two different inputs:
+
+```javascript
+function* tasks() {
+  yield Promise.resolve(10);
+}
+
+// Generator function
+cancellable(tasks);
+
+// Generator object
+cancellable(tasks());
+```
+
+The improved implementation above supports both forms.
+
+## **6. Understand cancellation with a practical example**
+
+```javascript
+function* tasks() {
+  console.log("Task started");
+
+  try {
+    const result = yield new Promise(resolve => {
+      setTimeout(() => resolve(100), 3000);
+    });
+
+    console.log("Result:", result);
+
+    return "Completed";
+  } catch (error) {
+    console.log("Caught:", error.message);
+    throw error;
+  }
+}
+
+const [cancel, promise] = cancellable(tasks());
+
+setTimeout(cancel, 1000);
+
+promise
+  .then(console.log)
+  .catch(error => console.log(error.message));
+```
+
+Output:
+
+```plaintext
+Task started
+Caught: Cancelled
+Cancelled
+```
+
+Execution:
+
+| Time  | Action                                               |
+| ----- | ---------------------------------------------------- |
+| 0 sec | Generator starts                                     |
+| 0 sec | Generator yields a Promise                           |
+| 1 sec | `cancel()` is called                                 |
+| 1 sec | Cancellation error is injected                       |
+| 1 sec | Generator catches and rethrows error                 |
+| 1 sec | Outer Promise rejects                                |
+| 3 sec | Original Promise resolves, but its result is ignored |
+
+Race condition prevented
+
+## **7. Can a generator catch the cancellation error?**
+
+Yes. This is an important generator concept.
+
+Consider:
+
+```javascript
+function* tasks() {
+  try {
+    yield new Promise(resolve => {
+      setTimeout(resolve, 2000);
+    });
+
+    return "Success";
+  } catch (error) {
+    if (error.message === "Cancelled") {
+      return "Cancellation handled";
+    }
+
+    throw error;
+  }
+}
+
+const [cancel, promise] = cancellable(tasks());
+
+setTimeout(cancel, 500);
+
+promise.then(console.log).catch(console.error);
+```
+
+Output:
+
+```plaintext
+Cancellation handled
+```
+
+Why?
+
+- `generator.throw()` injects the error at the suspended `yield`.
+- The generator catches it.
+- The generator returns a normal value.
+- The outer Promise resolves successfully.
+
+**Important:** Cancellation does not necessarily mean the outer Promise must reject. The generator can catch the cancellation error and recover.
+
+## **8. Does cancellation stop the actual asynchronous operation?**
+
+Not necessarily.
+
+This is a very important senior-level distinction.
+
+Consider:
+
+```javascript
+yield fetch("/api/users");
+```
+
+Calling `generator.throw()` interrupts the generator's progress, but it does not automatically abort the HTTP request.
+
+The request may continue in the background.
+
+To abort the actual request, use `AbortController`.
+
+```javascript
+function* tasks(controller) {
+  try {
+    const response = yield fetch("/api/users", {
+      signal: controller.signal
+    });
+
+    return yield response.json();
+  } finally {
+    console.log("Generator cleanup executed");
+  }
+}
+
+const controller = new AbortController();
+
+const [cancel, promise] = cancellable(
+  () => tasks(controller)
+);
+```
+
+For this integration, cancellation must also call:
+
+```javascript
+controller.abort();
+```
+
+You can incorporate that into the cancellation function:
+
+```javascript
+function cancel() {
+  if (settled || cancelled) return;
+
+  cancelled = true;
+  generation++;
+
+  controller?.abort();
+
+  advance("throw", new Error("Cancelled"));
+}
+```
+
+Here `controller` must be available in the enclosing scope.
+
+The distinction is:
+
+| Operation                 | What it does                                               |
+| ------------------------- | ---------------------------------------------------------- |
+| `generator.throw()`       | Interrupts generator execution by injecting an error       |
+| `AbortController.abort()` | Requests cancellation of supported asynchronous operations |
+| `Promise` rejection       | Reports an asynchronous failure                            |
+| `clearTimeout()`          | Cancels a scheduled timeout                                |
+
+## **9. Important edge cases**
+
+| Scenario                                    | Expected behavior                              |
+| ------------------------------------------- | ---------------------------------------------- |
+| Generator completes normally                | Outer Promise resolves                         |
+| Yielded Promise resolves                    | Call `generator.next(value)`                   |
+| Yielded Promise rejects                     | Call `generator.throw(error)`                  |
+| Generator throws an error                   | Outer Promise rejects                          |
+| Cancellation before completion              | Inject cancellation error                      |
+| Generator catches cancellation              | It may continue or return normally             |
+| Cancellation after completion               | No effect                                      |
+| Pending Promise resolves after cancellation | Its stale result is ignored                    |
+| Generator yields a normal value             | `Promise.resolve()` handles it                 |
+| Generator has a `finally` block             | Cleanup executes when cancellation is injected |
+
+### **One more important point:&#x20;**`finally`**&#x20;blocks**
+
+```javascript
+function* tasks() {
+  try {
+    yield new Promise(resolve => {
+      setTimeout(resolve, 3000);
+    });
+  } finally {
+    console.log("Cleanup executed");
+  }
+}
+
+const [cancel, promise] = cancellable(tasks());
+
+setTimeout(cancel, 500);
+
+promise.catch(error => {
+  console.log(error.message);
+});
+```
+
+Output:
+
+```plaintext
+Cleanup executed
+Cancelled
+```
+
+When `generator.throw()` injects the cancellation error, the generator enters its `finally` block before completing or propagating the error.
+
+## **10. Original implementation vs improved implementation**
+
+| Feature                         | Original implementation | Improved implementation |
+| ------------------------------- | ----------------------- | ----------------------- |
+| Promise resolution              | Yes                     | Yes                     |
+| Promise rejection               | Yes                     | Yes                     |
+| Generator error handling        | Basic                   | Yes                     |
+| Cancellation                    | Yes, basic              | Yes                     |
+| Pending Promise race protection | No                      | Yes                     |
+| Prevent multiple settlement     | No explicit guard       | Yes                     |
+| Supports generator function     | Yes                     | Yes                     |
+| Supports generator object       | No                      | Yes                     |
+| Handles cancellation recovery   | Basic                   | Yes                     |
+| Ignores stale Promise results   | No                      | Yes                     |
+
+## **11. Senior JavaScript interview questions**
+
+1. What is the difference between `generator.next()` and `generator.throw()`?
+2. What happens when a Promise yielded by a generator rejects?
+3. How does `generator.throw()` inject an error into a generator?
+4. What is the difference between `generator.throw()` and `generator.return()`?
+5. Why can cancellation cause a race condition?
+6. Why do we need a `settled` flag?
+7. What is the purpose of the generation counter?
+8. Does cancelling a generator automatically cancel its pending HTTP request?
+9. What happens if a generator catches the cancellation error?
+10. Why is `Promise.resolve()` useful when handling yielded values?
+11. How does a generator's `finally` block behave during cancellation?
+12. What happens if cancellation is called after the generator has completed?
+
+## **12. Quick comparison:&#x20;**`next()`**,&#x20;**`throw()`**, and&#x20;**`return()`
+
+| Method          | Behavior                                                           |
+| --------------- | ------------------------------------------------------------------ |
+| `next(value)`   | Resume generator with a successful value                           |
+| `throw(error)`  | Inject an error at the suspended `yield`                           |
+| `return(value)` | Force generator completion and execute applicable `finally` blocks |
+
+Example:
+
+```javascript
+function* example() {
+  try {
+    const value = yield "Waiting";
+    return value;
+  } catch (error) {
+    return "Error handled";
+  } finally {
+    console.log("Cleanup");
+  }
+}
+
+const generator = example();
+
+console.log(generator.next());
+// { value: "Waiting", done: false }
+
+console.log(generator.throw(new Error("Failed")));
+// Cleanup
+// { value: "Error handled", done: true }
+```
+
+## **13. Interview practice quiz**
+
+**Cancellable generator quiz**
+
+5/5 answered
+
+**1. Which generator method injects an error at the suspended yield?**
+
+next()
+
+throw()
+
+return()
+
+Incorrect — throw() injects an exception at the suspended yield expression.
+
+**2. Why is a generation counter useful?**
+
+To count yielded values
+
+To ignore stale Promise completions
+
+To restart the generator
+
+Incorrect — It prevents an old pending Promise from resuming the generator after cancellation.
+
+**3. Does generator.throw() abort a pending fetch request?**
+
+Yes, automatically
+
+No
+
+Only in React
+
+Correct — It interrupts generator execution, not the underlying network operation.
+
+**4. What happens if the generator catches the cancellation error and returns a value?**
+
+The outer Promise can resolve
+
+The outer Promise must reject
+
+The generator restarts
+
+Correct — A handled cancellation error can result in normal generator completion.
+
+**5. Which method forces a generator to complete?**
+
+next()
+
+throw()
+
+return()
+
+Correct — return() completes the generator and executes applicable finally blocks.
+
+# **3/5 correct**
+
+Try again
+
+**Senior interview takeaway:** This problem is about coordinating a generator with asynchronous Promises. The key challenge is not simply injecting a cancellation error; it is ensuring that a pending Promise cannot resume a generator after cancellation has already changed its execution state. Use `generator.throw()` for cooperative generator cancellation and `AbortController` when the underlying asynchronous operation must also be stopped.
+
+**************************
+
+# `cancellable.md`**&#x20;– Cancellable Generator Functions with Promises**
+
+This problem combines three important JavaScript concepts:
+
+1. **Generators** – pause and resume execution using `yield`.
+2. **Promises** – handle asynchronous operations.
+3. **Cancellation** – interrupt generator execution by injecting an error using `generator.throw()`.
+
+The goal is to implement a function that:
+
+- Executes a generator that yields Promises.
+- Waits for each Promise to settle.
+- Sends resolved values back using `generator.next(value)`.
+- Sends rejected errors back using `generator.throw(error)`.
+- Allows cancellation through a returned `cancel()` function.
+- Resolves or rejects one outer Promise when execution finishes.
+
+There is an important issue in your implementation: **the cancellation logic can race with an already-pending Promise, causing the generator to be resumed more than once.**
+
+Let's understand the problem and correct it.
+
+## **1. Understand generator execution**
+
+Consider:
+
+```javascript
+function* tasks() {
+  const first = yield Promise.resolve(10);
+
+  const second = yield Promise.resolve(20);
+
+  return first + second;
+}
+
+const generator = tasks();
+
+console.log(generator.next());
+console.log(generator.next(10));
+console.log(generator.next(20));
+```
+
+Output:
+
+```javascript
+{ value: Promise { 10 }, done: false }
+{ value: Promise { 20 }, done: false }
+{ value: 30, done: true }
+```
+
+### **Important generator methods**
+
+| Method          | Purpose                                                                 |
+| --------------- | ----------------------------------------------------------------------- |
+| `next(value)`   | Resumes generator and provides a value to the current `yield`           |
+| `throw(error)`  | Throws an error at the suspended `yield` expression                     |
+| `return(value)` | Forces the generator to complete, executing applicable `finally` blocks |
+
+The most important distinction:
+
+- `next(value)` sends a successful result into the generator.
+- `throw(error)` sends a failure into the generator.
+
+## **2. Understand normal Promise execution**
+
+```javascript
+function* tasks() {
+  const first = yield Promise.resolve(10);
+  const second = yield Promise.resolve(20);
+
+  return first + second;
+}
+```
+
+Execution flow:
+
+**generator.next()**
+
+**yield Promise.resolve(10)**
+
+**Promise resolves with 10**
+
+**generator.next(10)**
+
+**yield Promise.resolve(20)**
+
+**Promise resolves with 20**
+
+**generator.next(20)**
+
+Completed: 30
+
+## **3. Understand your original implementation**
+
+Your implementation uses this recursive function:
+
+```javascript
+const handleYield = async (result) => {
+  if (result.done) {
+    resolve(result.value);
+    return;
+  }
+
+  try {
+    const value = await result.value;
+    handleYield(generator.next(value));
+  } catch (error) {
+    handleYield(generator.throw(error));
+  }
+};
+```
+
+The logic is correct for basic Promise resolution and rejection.
+
+However, consider this situation:
+
+1. The generator yields a Promise that takes 5 seconds.
+2. The Promise is still pending.
+3. The user calls `cancel()` after 1 second.
+4. `generator.throw("Cancelled")` resumes the generator.
+5. The generator may finish or handle the cancellation.
+6. The original Promise resolves after 5 seconds.
+7. The original `handleYield()` continues and attempts to resume the generator again.
+
+This creates a race condition.
+
+A generator must not be resumed concurrently by multiple asynchronous paths.
+
+## **4. Correct implementation with cancellation and race protection**
+
+We need to manage three things:
+
+- `settled`: whether the outer Promise has completed.
+- `generation`: identifies the currently active asynchronous operation.
+- `cancelled`: prevents repeated cancellation requests.
+
+Here is a robust implementation:
+
+```javascript
+function cancellable(generatorOrFactory) {
+  const generator =
+    typeof generatorOrFactory === "function"
+      ? generatorOrFactory()
+      : generatorOrFactory;
+
+  if (
+    !generator ||
+    typeof generator.next !== "function" ||
+    typeof generator.throw !== "function"
+  ) {
+    throw new TypeError("Expected a generator or generator function");
+  }
+
+  let settled = false;
+  let cancelled = false;
+  let generation = 0;
+
+  let resolvePromise;
+  let rejectPromise;
+
+  const promise = new Promise((resolve, reject) => {
+    resolvePromise = resolve;
+    rejectPromise = reject;
+  });
+
+  function resolveOnce(value) {
+    if (settled) return;
+
+    settled = true;
+    resolvePromise(value);
+  }
+
+  function rejectOnce(error) {
+    if (settled) return;
+
+    settled = true;
+    rejectPromise(error);
+  }
+
+  function advance(method, argument) {
+    if (settled) return;
+
+    let result;
+
+    try {
+      result = generator[method](argument);
+    } catch (error) {
+      rejectOnce(error);
+      return;
+    }
+
+    if (result.done) {
+      resolveOnce(result.value);
+      return;
+    }
+
+    const currentGeneration = ++generation;
+
+    Promise.resolve(result.value).then(
+      value => {
+        if (settled || currentGeneration !== generation) return;
+
+        advance("next", value);
+      },
+      error => {
+        if (settled || currentGeneration !== generation) return;
+
+        advance("throw", error);
+      }
+    );
+  }
+
+  function cancel() {
+    if (settled || cancelled) return;
+
+    cancelled = true;
+
+    // Invalidate the previous pending Promise.
+    generation++;
+
+    // Inject cancellation into the generator.
+    advance("throw", new Error("Cancelled"));
+  }
+
+  // Start generator execution.
+  advance("next");
+
+  return [cancel, promise];
+}
+```
+
+### **What does&#x20;**`generation`**&#x20;solve?**
+
+Suppose the generator is waiting for a Promise.
+
+```javascript
+const currentGeneration = ++generation;
+```
+
+When cancellation happens:
+
+```javascript
+generation++;
+```
+
+The old Promise may still resolve, but its continuation checks:
+
+```javascript
+if (settled || currentGeneration !== generation) return;
+```
+
+Therefore, the old asynchronous operation cannot resume the generator.
+
+This prevents multiple execution paths from resuming the same generator.
+
+### **Why use&#x20;**`Promise.resolve()`**?**
+
+```javascript
+Promise.resolve(result.value)
+```
+
+It supports:
+
+- Native Promises.
+- Thenables (objects with a `.then()` method).
+- Ordinary values.
+
+The generator can therefore yield either a Promise or a regular value.
+
+## **5. Important correction in your example usage**
+
+Your implementation declares:
+
+```javascript
+function cancellable(generatorFunction) {
+  const generator = generatorFunction();
+}
+```
+
+This expects a **generator function**.
+
+But your examples call:
+
+```javascript
+cancellable(tasks());
+```
+
+Here, `tasks()` already returns a generator object.
+
+These are two different inputs:
+
+```javascript
+function* tasks() {
+  yield Promise.resolve(10);
+}
+
+// Generator function
+cancellable(tasks);
+
+// Generator object
+cancellable(tasks());
+```
+
+The improved implementation above supports both forms.
+
+## **6. Understand cancellation with a practical example**
+
+```javascript
+function* tasks() {
+  console.log("Task started");
+
+  try {
+    const result = yield new Promise(resolve => {
+      setTimeout(() => resolve(100), 3000);
+    });
+
+    console.log("Result:", result);
+
+    return "Completed";
+  } catch (error) {
+    console.log("Caught:", error.message);
+    throw error;
+  }
+}
+
+const [cancel, promise] = cancellable(tasks());
+
+setTimeout(cancel, 1000);
+
+promise
+  .then(console.log)
+  .catch(error => console.log(error.message));
+```
+
+Output:
+
+```plaintext
+Task started
+Caught: Cancelled
+Cancelled
+```
+
+Execution:
+
+| Time  | Action                                               |
+| ----- | ---------------------------------------------------- |
+| 0 sec | Generator starts                                     |
+| 0 sec | Generator yields a Promise                           |
+| 1 sec | `cancel()` is called                                 |
+| 1 sec | Cancellation error is injected                       |
+| 1 sec | Generator catches and rethrows error                 |
+| 1 sec | Outer Promise rejects                                |
+| 3 sec | Original Promise resolves, but its result is ignored |
+
+Race condition prevented
+
+## **7. Can a generator catch the cancellation error?**
+
+Yes. This is an important generator concept.
+
+Consider:
+
+```javascript
+function* tasks() {
+  try {
+    yield new Promise(resolve => {
+      setTimeout(resolve, 2000);
+    });
+
+    return "Success";
+  } catch (error) {
+    if (error.message === "Cancelled") {
+      return "Cancellation handled";
+    }
+
+    throw error;
+  }
+}
+
+const [cancel, promise] = cancellable(tasks());
+
+setTimeout(cancel, 500);
+
+promise.then(console.log).catch(console.error);
+```
+
+Output:
+
+```plaintext
+Cancellation handled
+```
+
+Why?
+
+- `generator.throw()` injects the error at the suspended `yield`.
+- The generator catches it.
+- The generator returns a normal value.
+- The outer Promise resolves successfully.
+
+**Important:** Cancellation does not necessarily mean the outer Promise must reject. The generator can catch the cancellation error and recover.
+
+## **8. Does cancellation stop the actual asynchronous operation?**
+
+Not necessarily.
+
+This is a very important senior-level distinction.
+
+Consider:
+
+```javascript
+yield fetch("/api/users");
+```
+
+Calling `generator.throw()` interrupts the generator's progress, but it does not automatically abort the HTTP request.
+
+The request may continue in the background.
+
+To abort the actual request, use `AbortController`.
+
+```javascript
+function* tasks(controller) {
+  try {
+    const response = yield fetch("/api/users", {
+      signal: controller.signal
+    });
+
+    return yield response.json();
+  } finally {
+    console.log("Generator cleanup executed");
+  }
+}
+
+const controller = new AbortController();
+
+const [cancel, promise] = cancellable(
+  () => tasks(controller)
+);
+```
+
+For this integration, cancellation must also call:
+
+```javascript
+controller.abort();
+```
+
+You can incorporate that into the cancellation function:
+
+```javascript
+function cancel() {
+  if (settled || cancelled) return;
+
+  cancelled = true;
+  generation++;
+
+  controller?.abort();
+
+  advance("throw", new Error("Cancelled"));
+}
+```
+
+Here `controller` must be available in the enclosing scope.
+
+The distinction is:
+
+| Operation                 | What it does                                               |
+| ------------------------- | ---------------------------------------------------------- |
+| `generator.throw()`       | Interrupts generator execution by injecting an error       |
+| `AbortController.abort()` | Requests cancellation of supported asynchronous operations |
+| `Promise` rejection       | Reports an asynchronous failure                            |
+| `clearTimeout()`          | Cancels a scheduled timeout                                |
+
+## **9. Important edge cases**
+
+| Scenario                                    | Expected behavior                              |
+| ------------------------------------------- | ---------------------------------------------- |
+| Generator completes normally                | Outer Promise resolves                         |
+| Yielded Promise resolves                    | Call `generator.next(value)`                   |
+| Yielded Promise rejects                     | Call `generator.throw(error)`                  |
+| Generator throws an error                   | Outer Promise rejects                          |
+| Cancellation before completion              | Inject cancellation error                      |
+| Generator catches cancellation              | It may continue or return normally             |
+| Cancellation after completion               | No effect                                      |
+| Pending Promise resolves after cancellation | Its stale result is ignored                    |
+| Generator yields a normal value             | `Promise.resolve()` handles it                 |
+| Generator has a `finally` block             | Cleanup executes when cancellation is injected |
+
+### **One more important point:&#x20;**`finally`**&#x20;blocks**
+
+```javascript
+function* tasks() {
+  try {
+    yield new Promise(resolve => {
+      setTimeout(resolve, 3000);
+    });
+  } finally {
+    console.log("Cleanup executed");
+  }
+}
+
+const [cancel, promise] = cancellable(tasks());
+
+setTimeout(cancel, 500);
+
+promise.catch(error => {
+  console.log(error.message);
+});
+```
+
+Output:
+
+```plaintext
+Cleanup executed
+Cancelled
+```
+
+When `generator.throw()` injects the cancellation error, the generator enters its `finally` block before completing or propagating the error.
+
+## **10. Original implementation vs improved implementation**
+
+| Feature                         | Original implementation | Improved implementation |
+| ------------------------------- | ----------------------- | ----------------------- |
+| Promise resolution              | Yes                     | Yes                     |
+| Promise rejection               | Yes                     | Yes                     |
+| Generator error handling        | Basic                   | Yes                     |
+| Cancellation                    | Yes, basic              | Yes                     |
+| Pending Promise race protection | No                      | Yes                     |
+| Prevent multiple settlement     | No explicit guard       | Yes                     |
+| Supports generator function     | Yes                     | Yes                     |
+| Supports generator object       | No                      | Yes                     |
+| Handles cancellation recovery   | Basic                   | Yes                     |
+| Ignores stale Promise results   | No                      | Yes                     |
+
+## **11. Senior JavaScript interview questions**
+
+1. What is the difference between `generator.next()` and `generator.throw()`?
+2. What happens when a Promise yielded by a generator rejects?
+3. How does `generator.throw()` inject an error into a generator?
+4. What is the difference between `generator.throw()` and `generator.return()`?
+5. Why can cancellation cause a race condition?
+6. Why do we need a `settled` flag?
+7. What is the purpose of the generation counter?
+8. Does cancelling a generator automatically cancel its pending HTTP request?
+9. What happens if a generator catches the cancellation error?
+10. Why is `Promise.resolve()` useful when handling yielded values?
+11. How does a generator's `finally` block behave during cancellation?
+12. What happens if cancellation is called after the generator has completed?
+
+## **12. Quick comparison:&#x20;**`next()`**,&#x20;**`throw()`**, and&#x20;**`return()`
+
+| Method          | Behavior                                                           |
+| --------------- | ------------------------------------------------------------------ |
+| `next(value)`   | Resume generator with a successful value                           |
+| `throw(error)`  | Inject an error at the suspended `yield`                           |
+| `return(value)` | Force generator completion and execute applicable `finally` blocks |
+
+Example:
+
+```javascript
+function* example() {
+  try {
+    const value = yield "Waiting";
+    return value;
+  } catch (error) {
+    return "Error handled";
+  } finally {
+    console.log("Cleanup");
+  }
+}
+
+const generator = example();
+
+console.log(generator.next());
+// { value: "Waiting", done: false }
+
+console.log(generator.throw(new Error("Failed")));
+// Cleanup
+// { value: "Error handled", done: true }
+```
+
+## **13. Interview practice quiz**
+
+**Cancellable generator quiz**
+
+5/5 answered
+
+**1. Which generator method injects an error at the suspended yield?**
+
+next()
+
+throw()
+
+return()
+
+Incorrect — throw() injects an exception at the suspended yield expression.
+
+**2. Why is a generation counter useful?**
+
+To count yielded values
+
+To ignore stale Promise completions
+
+To restart the generator
+
+Incorrect — It prevents an old pending Promise from resuming the generator after cancellation.
+
+**3. Does generator.throw() abort a pending fetch request?**
+
+Yes, automatically
+
+No
+
+Only in React
+
+Correct — It interrupts generator execution, not the underlying network operation.
+
+**4. What happens if the generator catches the cancellation error and returns a value?**
+
+The outer Promise can resolve
+
+The outer Promise must reject
+
+The generator restarts
+
+Correct — A handled cancellation error can result in normal generator completion.
+
+**5. Which method forces a generator to complete?**
+
+next()
+
+throw()
+
+return()
+
+Correct — return() completes the generator and executes applicable finally blocks.
+
+# **3/5 correct**
+
+Try again
+
+**Senior interview takeaway:** This problem is about coordinating a generator with asynchronous Promises. The key challenge is not simply injecting a cancellation error; it is ensuring that a pending Promise cannot resume a generator after cancellation has already changed its execution state. Use `generator.throw()` for cooperative generator cancellation and `AbortController` when the underlying asynchronous operation must also be stopped.

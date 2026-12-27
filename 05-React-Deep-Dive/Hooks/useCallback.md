@@ -312,3 +312,287 @@ Try running the application and observe the browser console logs:
 
 1. **Use Functional State Updates:** Notice how `setItems((prevItems) => ...)` was used inside `useCallback`. This allowed us to leave the dependency array empty `[]` because we don't reference the `items` state variable directly inside the callback body.
 2. **Don't Prematurely Memoize Small Components:** For small components rendering a few HTML tags (like basic buttons), the shallow comparison overhead of `React.memo` can actually cost more CPU cycles than letting React do a lightweight re-render. Reserve this pattern for medium-to-large components or long lists.
+
+This `useCallback.md` guide is thorough and accurate—especially pairing `React.memo` with `useCallback`, using functional state updaters to keep dependency arrays empty, and contrasting `useCallback` with `useMemo`.
+
+Since you're maintaining this for a modern React 18/19 repository, here are three small senior-level refinements worth noting:
+
+---
+
+### **1. Three Subtle Details in the Example**
+
+* **`key={index}` in `ExpensiveList`:** In a list that supports deletion (`handleDeleteItem`), using array `index` as the `key` can cause subtle state/DOM bugs (if list items ever hold local state or inputs). Switching to a stable item `id` (e.g., `{ id: string; text: string }`) keeps the example aligned with production best practices.
+* **`AbortController` note in `Case 2` (`UserProfile`):** The `useCallback` + `useEffect` fetch pattern cleanly prevents infinite loops, though adding a brief comment noting that real fetches should also pass an `AbortController` `signal` (or handle race conditions when `userId` changes rapidly) matches the standard you set in `useFetch` and `purpose of useState Use Effect.md`.
+* **React Compiler note (React 19):** If a project enables the React Compiler (`babel-plugin-react-compiler`), the compiler automatically memoizes callbacks and components—so manual `useCallback` + `React.memo` is mainly needed when the compiler isn't enabled or inside published libraries like `react-use-kit` that can't assume consumer build configs.
+
+---
+
+### **2. Quick Connection to `react-use-kit`**
+
+In `react-use-kit`, `useCallback` with empty `[]` dependencies (powered by functional updaters or `latestRef` patterns) is exactly how hooks like `useMap`, `useList`, `useSet`, `useCounter`, and `useAsyncAction` keep returned action references stable across consumer re-renders.
+
+Here is the updated **`ExpensiveList` + `ParentApp`** example for **`useCallback.md`**, refactored to use stable item IDs (`crypto.randomUUID()`) instead of array index keys, along with a concise **React 19 Compiler** note.
+
+---
+
+```tsx
+import React, { useState, useCallback } from 'react';
+
+interface TaskItem {
+  id: string;
+  label: string;
+}
+
+// ==========================================
+// 1. Child Component Wrapped in React.memo
+// ==========================================
+interface ExpensiveListProps {
+  items: TaskItem[];
+  onDeleteItem: (id: string) => void;
+}
+
+// React.memo performs a shallow comparison of incoming props (items and onDeleteItem).
+// If prop references haven't changed, React skips re-rendering this child.
+const ExpensiveList = React.memo(function ExpensiveList({
+  items,
+  onDeleteItem,
+}: ExpensiveListProps) {
+  console.log('🔴 [RED LIGHT] <ExpensiveList /> RERENDERED!');
+
+  return (
+    <div style={{ border: '1px solid #cbd5e1', padding: '16px', borderRadius: '8px' }}>
+      <h3>Task List ({items.length})</h3>
+      <ul>
+        {items.map((item) => (
+          // ✅ Stable ID key instead of array index prevents DOM/state mix-ups on delete
+          <li key={item.id} style={{ marginBottom: '8px' }}>
+            {item.label}{' '}
+            <button
+              type="button"
+              onClick={() => onDeleteItem(item.id)}
+              style={{ color: '#ef4444', cursor: 'pointer' }}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+});
+
+// ==========================================
+// 2. Parent Component
+// ==========================================
+const INITIAL_TASKS: TaskItem[] = [
+  { id: 'task-1', label: 'Task 1' },
+  { id: 'task-2', label: 'Task 2' },
+  { id: 'task-3', label: 'Task 3' },
+];
+
+export function ParentApp() {
+  const [count, setCount] = useState(0);
+  const [text, setText] = useState('');
+  const [items, setItems] = useState<TaskItem[]>(INITIAL_TASKS);
+
+  console.log('🟢 [GREEN LIGHT] <ParentApp /> RERENDERED');
+
+  // Keeps the onDeleteItem reference stable across ParentApp re-renders.
+  // Empty deps work because we use the functional state updater (prevItems => ...).
+  const handleDeleteItem = useCallback((idToDelete: string) => {
+    setItems((prevItems) => prevItems.filter((item) => item.id !== idToDelete));
+  }, []);
+
+  const handleAddItem = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    const id =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+    setItems((prev) => [...prev, { id, label: trimmed }]);
+    setText('');
+  };
+
+  return (
+    <div style={{ maxWidth: '480px', margin: '40px auto', fontFamily: 'sans-serif' }}>
+      <h2>Performance Optimization Demo</h2>
+
+      {/* Unrelated State: Updating count re-renders ParentApp, not ExpensiveList */}
+      <div style={{ marginBottom: '20px', background: '#f8fafc', padding: '12px' }}>
+        <p>
+          Unrelated Counter: <strong>{count}</strong>
+        </p>
+        <button type="button" onClick={() => setCount((c) => c + 1)}>
+          Increment Counter
+        </button>
+      </div>
+
+      {/* Form to add items */}
+      <form onSubmit={handleAddItem} style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+        <input
+          type="text"
+          placeholder="New task..."
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          style={{ flex: 1, padding: '8px' }}
+        />
+        <button type="submit">Add Task</button>
+      </form>
+
+      {/* Memoized Child Component */}
+      <ExpensiveList items={items} onDeleteItem={handleDeleteItem} />
+    </div>
+  );
+}
+
+export default ParentApp;
+
+```
+
+---
+
+### **Note: React 19 Compiler**
+
+If your app enables the **React Compiler** (`babel-plugin-react-compiler`), it automatically memoizes components and callback references during the build step—meaning you usually don't need to manually wrap every `ExpensiveList` in `React.memo` or every `handleDeleteItem` in `useCallback`.
+
+Manual `useCallback` and `React.memo` remain valuable when:
+
+* You're working in a codebase that doesn't have the React Compiler enabled.
+* You're authoring a **published hook library** like `react-use-kit`, where you can't assume consumers run the compiler and want stable action references out of the box.
+
+Here is the updated **`ExpensiveList` + `ParentApp`** example for **`useCallback.md`**, refactored to use stable item IDs (`crypto.randomUUID()`) instead of array index keys, along with a concise **React 19 Compiler** note.
+
+---
+
+```tsx
+import React, { useState, useCallback } from 'react';
+
+interface TaskItem {
+  id: string;
+  label: string;
+}
+
+// ==========================================
+// 1. Child Component Wrapped in React.memo
+// ==========================================
+interface ExpensiveListProps {
+  items: TaskItem[];
+  onDeleteItem: (id: string) => void;
+}
+
+// React.memo performs a shallow comparison of incoming props (items and onDeleteItem).
+// If prop references haven't changed, React skips re-rendering this child.
+const ExpensiveList = React.memo(function ExpensiveList({
+  items,
+  onDeleteItem,
+}: ExpensiveListProps) {
+  console.log('🔴 [RED LIGHT] <ExpensiveList /> RERENDERED!');
+
+  return (
+    <div style={{ border: '1px solid #cbd5e1', padding: '16px', borderRadius: '8px' }}>
+      <h3>Task List ({items.length})</h3>
+      <ul>
+        {items.map((item) => (
+          // ✅ Stable ID key instead of array index prevents DOM/state mix-ups on delete
+          <li key={item.id} style={{ marginBottom: '8px' }}>
+            {item.label}{' '}
+            <button
+              type="button"
+              onClick={() => onDeleteItem(item.id)}
+              style={{ color: '#ef4444', cursor: 'pointer' }}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+});
+
+// ==========================================
+// 2. Parent Component
+// ==========================================
+const INITIAL_TASKS: TaskItem[] = [
+  { id: 'task-1', label: 'Task 1' },
+  { id: 'task-2', label: 'Task 2' },
+  { id: 'task-3', label: 'Task 3' },
+];
+
+export function ParentApp() {
+  const [count, setCount] = useState(0);
+  const [text, setText] = useState('');
+  const [items, setItems] = useState<TaskItem[]>(INITIAL_TASKS);
+
+  console.log('🟢 [GREEN LIGHT] <ParentApp /> RERENDERED');
+
+  // Keeps the onDeleteItem reference stable across ParentApp re-renders.
+  // Empty deps work because we use the functional state updater (prevItems => ...).
+  const handleDeleteItem = useCallback((idToDelete: string) => {
+    setItems((prevItems) => prevItems.filter((item) => item.id !== idToDelete));
+  }, []);
+
+  const handleAddItem = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    const id =
+      typeof crypto !== 'undefined' && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+    setItems((prev) => [...prev, { id, label: trimmed }]);
+    setText('');
+  };
+
+  return (
+    <div style={{ maxWidth: '480px', margin: '40px auto', fontFamily: 'sans-serif' }}>
+      <h2>Performance Optimization Demo</h2>
+
+      {/* Unrelated State: Updating count re-renders ParentApp, not ExpensiveList */}
+      <div style={{ marginBottom: '20px', background: '#f8fafc', padding: '12px' }}>
+        <p>
+          Unrelated Counter: <strong>{count}</strong>
+        </p>
+        <button type="button" onClick={() => setCount((c) => c + 1)}>
+          Increment Counter
+        </button>
+      </div>
+
+      {/* Form to add items */}
+      <form onSubmit={handleAddItem} style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+        <input
+          type="text"
+          placeholder="New task..."
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          style={{ flex: 1, padding: '8px' }}
+        />
+        <button type="submit">Add Task</button>
+      </form>
+
+      {/* Memoized Child Component */}
+      <ExpensiveList items={items} onDeleteItem={handleDeleteItem} />
+    </div>
+  );
+}
+
+export default ParentApp;
+
+```
+
+---
+
+### **Note: React 19 Compiler**
+
+If your app enables the **React Compiler** (`babel-plugin-react-compiler`), it automatically memoizes components and callback references during the build step—meaning you usually don't need to manually wrap every `ExpensiveList` in `React.memo` or every `handleDeleteItem` in `useCallback`.
+
+Manual `useCallback` and `React.memo` remain valuable when:
+
+* You're working in a codebase that doesn't have the React Compiler enabled.
+* You're authoring a **published hook library** like `react-use-kit`, where you can't assume consumers run the compiler and want stable action references out of the box.
