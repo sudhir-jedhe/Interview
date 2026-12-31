@@ -1,0 +1,4 @@
+# Senior React Interview Answer
+
+> "Regex should be used primarily for validation and normalisation, not as a complete XSS defence. React already escapes JSX output by default, which significantly reduces XSS risk. For HTML content rendered via `dangerouslySetInnerHTML`, I use a dedicated sanitiser such as DOMPurify. I follow an allowlist approach, validate input on both client and server, use parameterised queries, enforce length limits, and avoid trusting any user-supplied data." [[cheatsheet....owasp.org]](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [[persistent...epoint.com]](https://persistentsystems.sharepoint.com/sites/POC94/Shared%20Documents/Source/node_modules/sanitize-html/README.md?web=1), [[dotnet-C#-...guidelines | PDF]](https://persistentsystems.sharepoint.com/sites/intranet/D&OE/ProcessDocumentsRepository/dotnet-C#-coding-guidelines.pdf?web=1)
+

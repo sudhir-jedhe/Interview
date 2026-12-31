@@ -1,0 +1,3 @@
+# Senior React Interview Answer
+
+> Making the accordion group production-ready requires three key enhancements. First, keyboard accessibility using Arrow keys, Home, End, Enter, and Space, backed by focus refs and ARIA attributes (`role="button"`, `aria-expanded`, `aria-controls`) to satisfy WCAG. Second, persisting open state to `localStorage` so that user preferences survive across refreshes, similar to Notion and VS Code sidebars. Third, supporting nested accordions by recursively rendering `AccordionGroup` inside each item’s content when children are present. This design produces a scalable, accessible, and highly reusable component similar to enterprise UI frameworks like Material UI, Ant Design, and ChakraUI.

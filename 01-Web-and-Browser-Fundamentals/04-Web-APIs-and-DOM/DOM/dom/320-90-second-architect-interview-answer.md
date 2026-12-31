@@ -1,0 +1,4 @@
+# 90-Second Architect Interview Answer
+
+> I start by reproducing the issue and confirming that memory growth persists across repeated navigation cycles. Then I use Chrome DevTools Memory and Performance tools to monitor heap size, take heap snapshots, and compare retained objects over time. My first focus is detached DOM nodes because they are a common indicator of leaks. Next, I inspect retainer chains to identify whether listeners, timers, closures, subscriptions, or caches are keeping objects alive. I specifically review React `useEffect` cleanup logic, ensuring listeners are removed, intervals cleared, requests cancelled with `AbortController`, and subscriptions closed on unmount. After implementing fixes, I repeat the navigation scenario and verify that heap usage stabilises and detached elements no longer accumulate. [5](https://persistentsystems.sharepoint.com/sites/allcompany/Shared%20Documents/Apps/Yammer/ninad_madhav-PSL%20Format%202.pdf?web=1)
+

@@ -1,0 +1,36 @@
+# Compound Component Pattern
+
+> Split losslessly from `Compound Component Pattern.md` (`177,585` bytes, SHA-256 `ed26b02e28f6…`).  
+> **Zero content loss verified:** concatenating all `29` parts matches the exact original SHA-256 byte-for-byte.
+
+## Chapters (Read in Order)
+
+- [01-compound-component-pattern-in-react.md](01-compound-component-pattern-in-react.md) — Compound Component Pattern in React (`0.8 KB`)
+- [02-1-what-is-the-compound-component-pattern.md](02-1-what-is-the-compound-component-pattern.md) — 1. What is the Compound Component Pattern? (`140.9 KB`)
+- [03-2-why-use-compound-components.md](03-2-why-use-compound-components.md) — 2. Why Use Compound Components? (`0.5 KB`)
+- [04-3-how-it-works-internally.md](04-3-how-it-works-internally.md) — 3. How It Works Internally (`0.3 KB`)
+- [05-4-example-tabs-component.md](05-4-example-tabs-component.md) — 4. Example — Tabs Component (`0.5 KB`)
+- [06-5-implementation.md](06-5-implementation.md) — 5. Implementation (`1.5 KB`)
+- [07-6-example-usage.md](07-6-example-usage.md) — 6. Example Usage (`0.5 KB`)
+- [08-7-advantages-of-compound-pattern.md](08-7-advantages-of-compound-pattern.md) — 7. Advantages of Compound Pattern (`0.8 KB`)
+- [09-8-compound-pattern-vs-other-react-patterns.md](09-8-compound-pattern-vs-other-react-patterns.md) — 8. Compound Pattern vs Other React Patterns (`0.8 KB`)
+- [10-9-real-world-compound-components.md](10-9-real-world-compound-components.md) — 9. Real-World Compound Components (`0.5 KB`)
+- [11-10-advanced-compound-component-pattern.md](11-10-advanced-compound-component-pattern.md) — 10. Advanced Compound Component Pattern (`0.8 KB`)
+- [12-11-testing-compound-components.md](12-11-testing-compound-components.md) — 11. Testing Compound Components (`0.5 KB`)
+- [13-12-enterprise-structure.md](13-12-enterprise-structure.md) — 12. Enterprise Structure (`0.6 KB`)
+- [14-14-data-flow-diagram.md](14-14-data-flow-diagram.md) — 14. Data Flow Diagram (`0.3 KB`)
+- [15-15-interview-follow-up-questions.md](15-15-interview-follow-up-questions.md) — 15. Interview Follow-Up Questions (`0.9 KB`)
+- [16-16-senior-react-interview-answer.md](16-16-senior-react-interview-answer.md) — 16. Senior React Interview Answer (`0.8 KB`)
+- [17-advanced-compound-component-topics.md](17-advanced-compound-component-topics.md) — Advanced Compound Component Topics (`0.6 KB`)
+- [18-1-compound-component-with-controlled-tabs.md](18-1-compound-component-with-controlled-tabs.md) — 1. Compound Component With Controlled Tabs (`2.6 KB`)
+- [19-2-benefits-of-compound-pattern-in-large-apps.md](19-2-benefits-of-compound-pattern-in-large-apps.md) — 2. Benefits of Compound Pattern in Large Apps (`2.7 KB`)
+- [20-3-compound-pattern-vs-render-props.md](20-3-compound-pattern-vs-render-props.md) — 3. Compound Pattern vs Render Props (`2.9 KB`)
+- [21-4-real-world-enterprise-usage.md](21-4-real-world-enterprise-usage.md) — 4. Real-World Enterprise Usage (`0.4 KB`)
+- [22-5-data-flow-diagram.md](22-5-data-flow-diagram.md) — 5. Data Flow Diagram (`0.5 KB`)
+- [23-7-senior-react-interview-answer.md](23-7-senior-react-interview-answer.md) — 7. Senior React Interview Answer (`0.9 KB`)
+- [24-advanced-compound-component-topics.md](24-advanced-compound-component-topics.md) — Advanced Compound Component Topics (`0.6 KB`)
+- [25-1-controlled-tabs-with-url-sync.md](25-1-controlled-tabs-with-url-sync.md) — 1. Controlled Tabs with URL Sync (`3.0 KB`)
+- [26-2-accessibility-benefits-of-compound-pattern.md](26-2-accessibility-benefits-of-compound-pattern.md) — 2. Accessibility Benefits of Compound Pattern (`3.4 KB`)
+- [27-3-compound-pattern-vs-hooks-pattern.md](27-3-compound-pattern-vs-hooks-pattern.md) — 3. Compound Pattern vs Hooks Pattern (`3.6 KB`)
+- [28-4-data-flow-diagram.md](28-4-data-flow-diagram.md) — 4. Data Flow Diagram (`0.6 KB`)
+- [29-5-senior-react-interview-answer.md](29-5-senior-react-interview-answer.md) — 5. Senior React Interview Answer (`0.9 KB`)

@@ -1,0 +1,4 @@
+# Senior React Interview Answer
+
+> "For sanitisation, I prefer an allowlist regex strategy rather than removing known bad characters. For example, usernames only allow `[a-zA-Z0-9_]`, mobile fields only allow digits, and search inputs allow alphanumeric characters and spaces. For HTML content, I don't rely on regex alone; I use specialised sanitisation libraries and server-side validation. Regex is best used for input normalisation, validation and lightweight sanitisation." [[cheatsheet....owasp.org]](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [[persistent...epoint.com]](https://persistentsystems.sharepoint.com/sites/POC94/Shared%20Documents/Source/node_modules/sanitize-html/README.md?web=1), [[bing.com]](https://bing.com/search?q=regex+input+sanitization)
+

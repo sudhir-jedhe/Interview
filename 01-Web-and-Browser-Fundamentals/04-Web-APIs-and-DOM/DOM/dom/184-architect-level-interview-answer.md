@@ -1,0 +1,4 @@
+# Architect-Level Interview Answer
+
+> Direct DOM manipulation can outperform React's Virtual DOM when updates occur at extremely high frequency or when the rendering target is not naturally represented as a DOM tree. Examples include Canvas-based games, SVG editors, real-time financial charts, drag-and-drop systems, and animation engines. In these scenarios, React's diffing, reconciliation, and scheduling introduce overhead that provides little benefit because the application is primarily updating pixels, coordinates, or transforms rather than complex UI structures. Virtual DOM excels for state-driven business applications because it minimises DOM mutations and improves maintainability, but for graphics-intensive workloads, developers often use direct Canvas, SVG, or WebGL APIs and let React manage only the surrounding UI.
+

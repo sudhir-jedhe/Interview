@@ -1,0 +1,3 @@
+# Senior React Interview Answer
+
+> "I treat validation and sanitisation as separate concerns. Validation ensures input matches expected formats using allowlists, schemas, data types, length checks and range checks. Sanitisation is necessary when rendering user-generated HTML. In React, I rely on JSX's automatic escaping for most content and use DOMPurify before any `dangerouslySetInnerHTML` usage. I also validate on both client and server and follow OWASP recommendations for defence-in-depth." [[cheatsheet....owasp.org]](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html), [[owasp.deteact.com]](https://owasp.deteact.com/cheat/cheatsheets/Input_Validation_Cheat_Sheet.html), [[npmjs.com]](https://www.npmjs.com/package/dompurify)

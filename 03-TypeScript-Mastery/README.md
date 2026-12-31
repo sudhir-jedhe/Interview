@@ -1,49 +1,37 @@
-# Track 03: TypeScript Mastery
+# Track 03 — TypeScript Mastery
 
-Welcome to **Track 03** of the Fullstack & Frontend Engineering Curriculum. This track takes you from static typing fundamentals to advanced type gymnastics, utility type implementations, and production architecture with TypeScript.
-
----
-
-## 🎯 Learning Objectives
-
-By completing this track, you will master:
-
-1. **TypeScript Type System Foundations**: Structural typing, duck typing, `any` vs. `unknown` vs. `never`, and literal types.
-2. **Type Narrowing & Guards**: Control-flow analysis, discriminating unions, `is` type predicates, and assertion functions.
-3. **Generics & Advanced Types**: Generic constraints, default type arguments, distributive conditional types, and `infer`.
-4. **Mapped Types & Template Literal Types**: Keys remapping, recursive types, and string manipulation in the type system.
-5. **Production Architecture**: Strict configuration (`tsconfig.json`), declaration files (`.d.ts`), and ambient declarations.
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md)  
+> From core annotations to type narrowing, generics, conditional types & interview mastery. (**476** markdown notes · **83%** with code examples)
 
 ---
 
-## 📚 Curriculum & Modules
+## Learning Curve Map
 
-### Module 1: Core Type System & Narrowing
-
-- Basic Types, Primitive types, Interfaces vs. Type Aliases
-- Union & Intersection Types
-- Type Narrowing with `typeof`, `instanceof`, `in`, and custom type predicates (`is`)
-- Exhaustiveness checking using the `never` type
-
-### Module 2: Generics & Utility Types
-
-- Generic Functions, Classes, and Interfaces
-- Generic Constraints (`extends keyof`)
-- Built-in Utility Types: `Partial`, `Required`, `Readonly`, `Record`, `Pick`, `Omit`, `Exclude`, `Extract`, `NonNullable`, `ReturnType`, `Parameters`
-- Recreating built-in utility types from scratch
-
-### Module 3: Advanced Type Gymnastics
-
-- [Advanced TypeScript Patterns](advanced-typescript/) — High-level type engineering patterns.
-- Conditional Types & the `infer` keyword
-- Mapped Types & Key Remapping (`as`)
-- Template Literal Types and string pattern matching
-- Recursive types for nested object traversal (e.g. DeepReadonly, DeepPartial)
-
-### Module 4: TypeScript Interview Mastery Program
-
-- [TypeScript Interview Mastery Guide](<typescript-interview-mastery 2/>) — 10+ modules covering interview scenarios, output questions, and design patterns.
+```mermaid
+flowchart LR
+  M1["01. Advanced TypeScript"]
+  M2["02. TypeScript Interview Maste"]
+  M3["03. Core Notes"]
+  M4["04. Interview and PDFs"]
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+```
 
 ---
 
-[← Return to Master Course Syllabus](../README.md)
+## W3Schools-Style Module Path
+
+| Step | Module | Notes | Code % | Level | Key Question You'll Answer | Start |
+| :-: | :--- | ---: | :---: | :---: | :--- | :---: |
+| **0** | **1-Page Cheat Sheet** | — | — | ⚡ Quick Ref | Key tables, diagrams & collapsible self-check quiz | [Open](00-CHEAT-SHEET.md) |
+| **1** | **01-Advanced-TypeScript** | 1 | 0% | 🟠 → 🔴 | How do mapped, conditional & template literal types work? | [Start →](01-Advanced-TypeScript/README.md) |
+| **2** | **02-TypeScript-Interview-Mastery** | 447 | 83% | ✅ Practice | Structured TS interview mastery course | [Start →](02-TypeScript-Interview-Mastery/README.md) |
+| **3** | **03-Core-Notes** | 23 | 83% | 🟢 → 🟡 | Core TS syntax, narrowing, utility types & config | [Start →](03-Core-Notes/README.md) |
+| **4** | **04-Interview-and-PDFs** | 5 | 80% | ✅ Quick Ref | TS interview Q&A guides & reference PDFs | [Start →](04-Interview-and-PDFs/README.md) |
+
+---
+
+## Navigation
+
+⬅ **Previous Track:** [02-JavaScript-Deep-Dive](../02-JavaScript-Deep-Dive/README.md) &nbsp;|&nbsp; **Master Map:** [README.md](../README.md) &nbsp;|&nbsp; **Next Track:** [04-Data-Structures-and-Algorithms](../04-Data-Structures-and-Algorithms/README.md) ➡

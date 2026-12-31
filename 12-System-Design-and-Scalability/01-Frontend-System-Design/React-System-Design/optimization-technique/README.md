@@ -1,0 +1,35 @@
+# Optimization Technique
+
+> Split losslessly from `Optimization Technique.md` (`1,126,710` bytes, SHA-256 `e9f6732b3707…`).  
+> **Zero content loss verified:** concatenating all `28` parts matches the exact original SHA-256 byte-for-byte.
+
+## Chapters (Read in Order)
+
+- [01-react-web-performance-optimization-techniques.md](01-react-web-performance-optimization-techniques.md) — React & Web Performance Optimization Techniques (`0.8 KB`)
+- [02-1-load-script-efficiently-with-async-and-defer.md](02-1-load-script-efficiently-with-async-and-defer.md) — 1. Load Script Efficiently With async and defer (`272.7 KB`)
+- [03-2-tree-shaking.md](03-2-tree-shaking.md) — 2. Tree Shaking (`0.7 KB`)
+- [04-3-code-splitting.md](04-3-code-splitting.md) — 3. Code Splitting (`0.7 KB`)
+- [05-4-reactivity-in-javascript-frameworks.md](05-4-reactivity-in-javascript-frameworks.md) — 4. Reactivity in JavaScript Frameworks (`0.7 KB`)
+- [06-5-pagination-offset-vs-cursor-based.md](06-5-pagination-offset-vs-cursor-based.md) — 5. Pagination — Offset vs Cursor-Based (`0.6 KB`)
+- [07-6-adaptive-loading.md](07-6-adaptive-loading.md) — 6. Adaptive Loading (`0.4 KB`)
+- [08-7-list-virtualization.md](08-7-list-virtualization.md) — 7. List Virtualization (`0.4 KB`)
+- [09-8-core-web-vitals.md](09-8-core-web-vitals.md) — 8. Core Web Vitals (`0.6 KB`)
+- [10-9-static-import.md](10-9-static-import.md) — 9. Static Import (`0.3 KB`)
+- [11-10-dynamic-import.md](11-10-dynamic-import.md) — 10. Dynamic Import (`0.3 KB`)
+- [12-11-optimizing-loading-sequence.md](12-11-optimizing-loading-sequence.md) — 11. Optimizing Loading Sequence (`0.2 KB`)
+- [13-12-import-on-visibility.md](13-12-import-on-visibility.md) — 12. Import on Visibility (`0.3 KB`)
+- [14-13-import-on-interaction.md](14-13-import-on-interaction.md) — 13. Import on Interaction (`0.3 KB`)
+- [15-14-preload-and-prefetch.md](15-14-preload-and-prefetch.md) — 14. Preload and Prefetch (`433.3 KB`)
+- [16-15-third-party-libraries-optimization.md](16-15-third-party-libraries-optimization.md) — 15. Third-Party Libraries Optimization (`0.5 KB`)
+- [17-16-compression-for-better-performance.md](17-16-compression-for-better-performance.md) — 16. Compression for Better Performance (`0.3 KB`)
+- [18-17-efficient-loading-of-media.md](18-17-efficient-loading-of-media.md) — 17. Efficient Loading of Media (`140.4 KB`)
+- [19-18-periodically-synchronize-data-in-background.md](19-18-periodically-synchronize-data-in-background.md) — 18. Periodically Synchronize Data in Background (`0.5 KB`)
+- [20-19-big-picture-optimization-strategy.md](20-19-big-picture-optimization-strategy.md) — 19. Big Picture Optimization Strategy (`0.5 KB`)
+- [21-20-real-world-enterprise-architecture.md](21-20-real-world-enterprise-architecture.md) — 20. Real-World Enterprise Architecture (`0.4 KB`)
+- [22-21-complexity-impact.md](22-21-complexity-impact.md) — 21. Complexity & Impact (`0.2 KB`)
+- [23-22-senior-react-interview-answer.md](23-22-senior-react-interview-answer.md) — 22. Senior React Interview Answer (`0.9 KB`)
+- [24-advanced-frontend-performance-optimization-deep-dive.md](24-advanced-frontend-performance-optimization-deep-dive.md) — Advanced Frontend Performance Optimization Deep Dive (`0.7 KB`)
+- [25-1-code-splitting-with-react-lazy-complete-deep-dive.md](25-1-code-splitting-with-react-lazy-complete-deep-dive.md) — 1. Code Splitting with React.lazy — Complete Deep Dive (`4.3 KB`)
+- [26-2-tree-shaking-complete-deep-dive.md](26-2-tree-shaking-complete-deep-dive.md) — 2. Tree Shaking — Complete Deep Dive (`2.7 KB`)
+- [27-3-adaptive-loading-techniques.md](27-3-adaptive-loading-techniques.md) — 3. Adaptive Loading Techniques (`235.9 KB`)
+- [28-4-enterprise-interview-answer.md](28-4-enterprise-interview-answer.md) — 4. Enterprise Interview Answer (`0.8 KB`)

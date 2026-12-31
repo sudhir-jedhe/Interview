@@ -1,31 +1,43 @@
-# Track 11: DevOps, CI/CD & Cloud Infrastructure
+# Track 11 — DevOps, CI/CD & Infrastructure
 
-Welcome to **Track 11** of the Fullstack & Frontend Engineering Curriculum. This track demystifies the deployment, operations, containerization, and orchestration layers of software engineering.
-
----
-
-## 🎯 Learning Objectives
-
-By completing this track, you will master:
-1. **Containerization with Docker**: Dockerfiles, multi-stage builds, layer caching, Docker Compose, and networking.
-2. **Container Orchestration (Kubernetes)**: Pods, Deployments, Services, Ingress controllers, ConfigMaps, and Secrets.
-3. **Continuous Integration & Delivery (CI/CD)**: GitHub Actions, automated test pipelines, semantic release, and zero-downtime deployments.
-4. **Cloud Infrastructure**: Cloud architectures, CDN distribution, object storage (S3), and serverless computing.
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md)  
+> Ship reliably with CI/CD pipelines, Docker, Kubernetes, Jenkins, Cloud & Linux. (**80** markdown notes · **66%** with code examples)
 
 ---
 
-## 📚 Curriculum & Modules
+## Learning Curve Map
 
-### Module 1: Containerization with Docker
-- [Docker Course & Labs](docker-course-main/) — Comprehensive hands-on Docker guides, containerizing Node/React apps, and multi-stage optimization.
-
-### Module 2: Continuous Integration & Continuous Deployment (CI/CD)
-- [CI/CD Pipelines Hub](CICD/) — Building automated pipelines, pull request validation, and production deployments.
-
-### Module 3: Container Orchestration & Cloud Infrastructure
-- [Kubernetes Architecture](Kubernates/) — Cluster topology, deployment strategies (Canary, Blue/Green), and scaling.
-- [Cloud Infrastructure](Clould/) — Cloud design patterns, edge compute, and CDN routing.
+```mermaid
+flowchart LR
+  M1["01. CICD"]
+  M2["02. Docker"]
+  M3["03. Kubernetes"]
+  M4["04. Jenkins"]
+  M5["05. Cloud"]
+  M6["06. Linux and Ansible"]
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+  M4 --> M5
+  M5 --> M6
+```
 
 ---
 
-[← Return to Master Course Syllabus](../README.md)
+## W3Schools-Style Module Path
+
+| Step | Module | Notes | Code % | Level | Key Question You'll Answer | Start |
+| :-: | :--- | ---: | :---: | :---: | :--- | :---: |
+| **0** | **1-Page Cheat Sheet** | — | — | ⚡ Quick Ref | Key tables, diagrams & collapsible self-check quiz | [Open](00-CHEAT-SHEET.md) |
+| **1** | **01-CICD** | 46 | 78% | 🟢 → 🟡 | Pipelines, checks, previews & safe deploy strategies | [Start →](01-CICD/README.md) |
+| **2** | **02-Docker** | 21 | 52% | 🟡 Intermediate | Images, multi-stage builds, Compose & security | [Start →](02-Docker/README.md) |
+| **3** | **03-Kubernetes** | 2 | 50% | 🟠 Advanced | Pods, Deployments, Services, Ingress & HPA | [Start →](03-Kubernetes/README.md) |
+| **4** | **04-Jenkins** | 1 | 0% | 🟡 Tooling | Pipeline-as-code & build automation | [Start →](04-Jenkins/README.md) |
+| **5** | **05-Cloud** | 9 | 56% | 🟠 Advanced | Cloud routing, CDN, serverless & infra patterns | [Start →](05-Cloud/README.md) |
+| **6** | **06-Linux-and-Ansible** | 1 | 0% | 🟡 Infra | Shell basics, permissions & config automation | [Start →](06-Linux-and-Ansible/README.md) |
+
+---
+
+## Navigation
+
+⬅ **Previous Track:** [10-Testing-and-Quality-Assurance](../10-Testing-and-Quality-Assurance/README.md) &nbsp;|&nbsp; **Master Map:** [README.md](../README.md) &nbsp;|&nbsp; **Next Track:** [12-System-Design-and-Scalability](../12-System-Design-and-Scalability/README.md) ➡

@@ -1,0 +1,4 @@
+# 7. Senior React Interview Answer
+
+> Compound Component pattern combined with controlled mode is essential in modern enterprise React apps. It supports both controlled and uncontrolled use cases so consumers can either let the component manage its state or sync the active tab with URL, Redux, or global stores. In large-scale apps, compound components provide a clean declarative API, remove prop drilling, encourage consistent design systems, and support flexible composition — which is critical for enterprise UI libraries used by teams of hundreds of engineers. Compared to render props, compound components are more scalable, less verbose, avoid nested functions, and align perfectly with the modern hooks-driven React model. This is why libraries like Radix UI, ChakraUI, Material UI, and Headless UI moved fully to the compound pattern, making it the industry standard for reusable, accessible, and composable React components.
+

@@ -1,0 +1,3 @@
+# Senior Frontend Interview Answer
+
+> For dynamic row heights, I maintain a height cache and a prefix-sum offset array, then use binary search to determine the first visible item in O(log n). For search, I debounce user input, filter the dataset (or trigger a server-side search), and then virtualize the filtered results so only visible rows are rendered. For massive datasets, I combine virtualization with infinite scrolling, fetching paginated data as the user nears the bottom while continuing to render only the visible subset of rows. This approach scales efficiently to hundreds of thousands of records while keeping DOM size and memory usage low.

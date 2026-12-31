@@ -1,0 +1,35 @@
+# What are the security measures which should be considered during development?
+
+> Split losslessly from `What are the security measures which should be considered during development?.md` (`115,967` bytes, SHA-256 `2d9f2b40b42c…`).  
+> **Zero content loss verified:** concatenating all `28` parts matches the exact original SHA-256 byte-for-byte.
+
+## Chapters (Read in Order)
+
+- [01-security-measures-to-consider-during-application.md](01-security-measures-to-consider-during-application.md) — Security Measures to Consider During Application Development (`14.3 KB`)
+- [02-security-checklist-for-react-+-node-js-applications.md](02-security-checklist-for-react-+-node-js-applications.md) — Security checklist for React + Node.js applications (`1.0 KB`)
+- [03-important-security-concepts-for-senior-interviews.md](03-important-security-concepts-for-senior-interviews.md) — Important security concepts for senior interviews (`3.1 KB`)
+- [04-senior-full-stack-security-interview-10-advanced.md](04-senior-full-stack-security-interview-10-advanced.md) — Senior Full Stack Security Interview – 10 Advanced Scenarios (`0.4 KB`)
+- [05-1-how-would-you-protect-jwt-authentication-against.md](05-1-how-would-you-protect-jwt-authentication-against.md) — 1. How would you protect JWT authentication against XSS and CSRF? (`3.2 KB`)
+- [06-2-how-would-you-implement-refresh-token-rotation.md](06-2-how-would-you-implement-refresh-token-rotation.md) — 2. How would you implement refresh token rotation and detect token reuse? (`3.0 KB`)
+- [07-3-how-would-you-prevent-idor-in-a-financial.md](07-3-how-would-you-prevent-idor-in-a-financial.md) — 3. How would you prevent IDOR in a financial application? (`1.7 KB`)
+- [08-4-what-is-the-difference-between-authentication.md](08-4-what-is-the-difference-between-authentication.md) — 4. What is the difference between Authentication, Authorization, and RBAC? (`2.7 KB`)
+- [09-5-how-would-you-implement-csp-in-a-react-application.md](09-5-how-would-you-implement-csp-in-a-react-application.md) — 5. How would you implement CSP in a React application? (`2.6 KB`)
+- [10-6-how-would-you-secure-file-uploads-in-node-js.md](10-6-how-would-you-secure-file-uploads-in-node-js.md) — 6. How would you secure file uploads in Node.js? (`2.7 KB`)
+- [11-7-how-would-you-implement-distributed-rate-limiting.md](11-7-how-would-you-implement-distributed-rate-limiting.md) — 7. How would you implement distributed rate limiting using Redis? (`2.7 KB`)
+- [12-8-how-would-you-prevent-sql-injection-and-nosql.md](12-8-how-would-you-prevent-sql-injection-and-nosql.md) — 8. How would you prevent SQL Injection and NoSQL Injection? (`2.7 KB`)
+- [13-9-how-would-you-securely-manage-secrets-across-dev.md](13-9-how-would-you-securely-manage-secrets-across-dev.md) — 9. How would you securely manage secrets across Dev, QA, and Production? (`2.9 KB`)
+- [14-10-how-would-you-design-a-secure-payment-api-with.md](14-10-how-would-you-design-a-secure-payment-api-with.md) — 10. How would you design a secure payment API with idempotency, authorization, audit logging, a (`7.1 KB`)
+- [15-final-senior-level-security-revision.md](15-final-senior-level-security-revision.md) — Final senior-level security revision (`2.8 KB`)
+- [16-advanced-senior-full-stack-security-interview-10.md](16-advanced-senior-full-stack-security-interview-10.md) — Advanced Senior Full Stack Security Interview – 10 Real-World Scenarios (`0.4 KB`)
+- [17-1-what-happens-if-redis-goes-down-during-refresh.md](17-1-what-happens-if-redis-goes-down-during-refresh.md) — 1. What happens if Redis goes down during refresh token rotation? (`2.8 KB`)
+- [18-2-how-do-you-handle-two-simultaneous-payment.md](18-2-how-do-you-handle-two-simultaneous-payment/README.md) — 2. How do you handle two simultaneous payment requests from the same user? (`2.1 KB`)
+- [19-3-how-would-you-prevent-privilege-escalation-when-a.md](19-3-how-would-you-prevent-privilege-escalation-when-a.md) — 3. How would you prevent privilege escalation when a user changes their JWT role claim? (`2.1 KB`)
+- [20-4-how-would-you-prevent-ssrf-when-users-submit.md](20-4-how-would-you-prevent-ssrf-when-users-submit.md) — 4. How would you prevent SSRF when users submit external URLs? (`2.2 KB`)
+- [21-5-how-do-you-protect-websocket-connections-against.md](21-5-how-do-you-protect-websocket-connections-against.md) — 5. How do you protect WebSocket connections against unauthorized access? (`2.8 KB`)
+- [22-6-how-would-you-handle-session-invalidation-across.md](22-6-how-would-you-handle-session-invalidation-across.md) — 6. How would you handle session invalidation across multiple Node.js instances? (`2.8 KB`)
+- [23-7-how-would-you-prevent-sensitive-information-from.md](23-7-how-would-you-prevent-sensitive-information-from/README.md) — 7. How would you prevent sensitive information from appearing in application logs? (`1.9 KB`)
+- [24-8-how-would-you-implement-tenant-isolation-in-a.md](24-8-how-would-you-implement-tenant-isolation-in-a.md) — 8. How would you implement tenant isolation in a multi-tenant SaaS application? (`3.1 KB`)
+- [25-9-how-would-you-secure-a-ci-cd-pipeline-against.md](25-9-how-would-you-secure-a-ci-cd-pipeline-against.md) — 9. How would you secure a CI/CD pipeline against secret leakage and supply-chain attacks? (`2.9 KB`)
+- [26-10-how-would-you-design-a-secure-audit-trail-that.md](26-10-how-would-you-design-a-secure-audit-trail-that.md) — 10. How would you design a secure audit trail that cannot be silently modified? (`3.6 KB`)
+- [27-final-revision-10-advanced-security-scenarios.md](27-final-revision-10-advanced-security-scenarios.md) — Final revision: 10 advanced security scenarios (`2.7 KB`)
+- [28-secure-wealth-management-application-end-to-end.md](28-secure-wealth-management-application-end-to-end.md) — Secure wealth-management application: end-to-end architecture (`31.0 KB`)

@@ -1,38 +1,37 @@
-# Track 07: Next.js & Modern Fullstack React
+# Track 07 — Next.js & Fullstack React
 
-Welcome to **Track 07** of the Fullstack & Frontend Engineering Curriculum. This track covers the modern paradigm of server-first fullstack React: Server Components (RSC), Client Components, App Router mechanics, data fetching strategies, streaming, and fullstack application delivery with Next.js.
-
----
-
-## 🎯 Learning Objectives
-
-By completing this track, you will master:
-1. **Rendering Strategies**: Client-Side Rendering (CSR), Server-Side Rendering (SSR), Static Site Generation (SSG), and Incremental Static Regeneration (ISR).
-2. **React Server Components (RSC)**: Mental model, client-server boundary (`"use client"`), bundling benefits, and zero client JavaScript.
-3. **App Router & Routing Patterns**: Layouts, templates, error boundaries, loading states (`Suspense`), parallel routes, and intercepting routes.
-4. **Data Fetching, Caching & Revalidation**: `fetch` extensions, memoization, tag-based revalidation, and Server Actions.
-5. **Fullstack Architecture in Practice**: Building and deploying fullstack Next.js applications with authentication and databases.
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md)  
+> App Router, Server Components (RSC), Server Actions, caching, ISR & real projects. (**300** markdown notes · **75%** with code examples)
 
 ---
 
-## 📚 Curriculum & Modules
+## Learning Curve Map
 
-### Module 1: Next.js Architecture & Routing
-- App Router vs. Pages Router comparison and migration paths.
-- Nested layouts, active navigation states, and dynamic segments.
-- Route prefetching and prerendering on link hover.
-
-### Module 2: Server Components & Actions
-- RSC execution flow, serialization across the wire, and composition patterns.
-- Mutating data with Server Actions, form progressive enhancement, and optimistic UI.
-- Streaming responses with `Suspense` and `loading.tsx`.
-
-### Module 3: Next.js Interview Mastery Program
-- [Next.js Interview Mastery Guide](nextjs-interview-mastery/) — Structured interview questions covering hydration, SEO, caching layers, and production optimizations.
-
-### Module 4: Fullstack Real-World Project
-- [Job Applications Tracker (Next.js)](job-applications-tracker-nextjs/) — Complete, runnable fullstack job tracker application.
+```mermaid
+flowchart LR
+  M1["01. NextJS Interview Mastery"]
+  M2["02. Projects"]
+  M3["03. Core Concepts"]
+  M4["99. Misc"]
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+```
 
 ---
 
-[← Return to Master Course Syllabus](../README.md)
+## W3Schools-Style Module Path
+
+| Step | Module | Notes | Code % | Level | Key Question You'll Answer | Start |
+| :-: | :--- | ---: | :---: | :---: | :--- | :---: |
+| **0** | **1-Page Cheat Sheet** | — | — | ⚡ Quick Ref | Key tables, diagrams & collapsible self-check quiz | [Open](00-CHEAT-SHEET.md) |
+| **1** | **01-NextJS-Interview-Mastery** | 286 | 76% | ✅ Practice | Structured Next.js interview mastery course | [Start →](01-NextJS-Interview-Mastery/README.md) |
+| **2** | **02-Projects** | 4 | 25% | 🏗️ Build | Fullstack Next.js projects & Job Tracker app | [Start →](02-Projects/README.md) |
+| **3** | **03-Core-Concepts** | 9 | 67% | 🟢 → 🟠 | SSR, SSG, ISR, Streaming, caching & routing | [Start →](03-Core-Concepts/README.md) |
+| **4** | **99-Misc** | 1 | 0% | 📚 Extra | Additional Next.js notes & references | [Start →](99-Misc/README.md) |
+
+---
+
+## Navigation
+
+⬅ **Previous Track:** [06-State-Management](../06-State-Management/README.md) &nbsp;|&nbsp; **Master Map:** [README.md](../README.md) &nbsp;|&nbsp; **Next Track:** [08-NodeJS-and-Backend-Engineering](../08-NodeJS-and-Backend-Engineering/README.md) ➡

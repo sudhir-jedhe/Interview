@@ -1,0 +1,4 @@
+# 22. Senior React Interview Answer
+
+> Modern React and web performance strategy is a layered architecture — combining code splitting, tree shaking, dynamic imports, preload/prefetch, list virtualization, adaptive loading, Core Web Vitals optimization, media optimization, compression, and background synchronization. Enterprise apps like Amazon, LinkedIn, Netflix, and Vercel apply these together to reduce JS payload, decrease TTI/INP, and increase engagement. Techniques like import on visibility, import on interaction, cursor-based pagination, third-party optimization, and streaming SSR represent the modern industry standard. The right strategy depends on device, network, business goals, and user experience metrics — but the underlying principle remains the same: deliver the least amount of code, at the right time, from the closest location, with predictable rendering to give the fastest experience possible.
+

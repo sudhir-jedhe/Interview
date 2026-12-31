@@ -1,0 +1,37 @@
+# Senior React Developer Interview Preparation
+
+> Split losslessly from `Senior React Developer Interview Preparation.md` (`150,155` bytes, SHA-256 `c5816bdc98cb…`).  
+> **Zero content loss verified:** concatenating all `30` parts matches the exact original SHA-256 byte-for-byte.
+
+## Chapters (Read in Order)
+
+- [01-senior-react-developer-interview-preparation.md](01-senior-react-developer-interview-preparation.md) — Senior React Developer Interview Preparation (`0.3 KB`)
+- [02-1-react-performance-optimization.md](02-1-react-performance-optimization.md) — 1. React Performance & Optimization (`7.7 KB`)
+- [03-2-reusable-component-design.md](03-2-reusable-component-design.md) — 2. Reusable Component Design (`3.7 KB`)
+- [04-3-api-integration-backend-collaboration.md](04-3-api-integration-backend-collaboration.md) — 3. API Integration & Backend Collaboration (`5.9 KB`)
+- [05-4-project-experience-ownership.md](05-4-project-experience-ownership.md) — 4. Project Experience & Ownership (`5.0 KB`)
+- [06-5-responsive-ui-development.md](06-5-responsive-ui-development.md) — 5. Responsive UI Development (`2.6 KB`)
+- [07-6-code-reviews-team-collaboration.md](07-6-code-reviews-team-collaboration.md) — 6. Code Reviews & Team Collaboration (`2.8 KB`)
+- [08-7-what-interviewers-expect-from-senior-react.md](08-7-what-interviewers-expect-from-senior-react.md) — 7. What Interviewers Expect from Senior React Developers (`4.0 KB`)
+- [09-senior-react-interview-preparation-hooks-state.md](09-senior-react-interview-preparation-hooks-state.md) — Senior React Interview Preparation — Hooks, State, Performance & React 19 (`0.3 KB`)
+- [10-1-react-hooks-component-rendering.md](10-1-react-hooks-component-rendering.md) — 1. React Hooks & Component Rendering (`5.8 KB`)
+- [11-2-state-management.md](11-2-state-management.md) — 2. State Management (`6.4 KB`)
+- [12-3-performance-optimization.md](12-3-performance-optimization.md) — 3. Performance Optimization (`5.5 KB`)
+- [13-4-api-integration-error-handling.md](13-4-api-integration-error-handling.md) — 4. API Integration & Error Handling (`5.4 KB`)
+- [14-5-react-architecture-application-design.md](14-5-react-architecture-application-design.md) — 5. React Architecture & Application Design (`7.9 KB`)
+- [15-6-react-19-advanced-features.md](15-6-react-19-advanced-features.md) — 6. React 19 & Advanced Features (`9.6 KB`)
+- [16-7-senior-level-react-interview-summary.md](16-7-senior-level-react-interview-summary.md) — 7. Senior-Level React Interview Summary (`3.0 KB`)
+- [17-senior-react-interview-10-real-world-scenario-based.md](17-senior-react-interview-10-real-world-scenario-based.md) — Senior React Interview — 10 Real-World Scenario-Based Questions (`21.5 KB`)
+- [18-final-senior-react-revision-table.md](18-final-senior-react-revision-table.md) — Final Senior React Revision Table (`1.2 KB`)
+- [19-additional-senior-level-follow-up-questions.md](19-additional-senior-level-follow-up-questions.md) — Additional senior-level follow-up questions (`1.3 KB`)
+- [20-react-js-interview-questions.md](20-react-js-interview-questions.md) — ⚛️ React.js Interview Questions (`6.6 KB`)
+- [21-javascript-concepts.md](21-javascript-concepts.md) — 🟨 JavaScript Concepts (`4.3 KB`)
+- [22-javascript-coding-challenges.md](22-javascript-coding-challenges/README.md) — 💻 JavaScript Coding Challenges (`2.5 KB`)
+- [23-react-practical-coding-challenge.md](23-react-practical-coding-challenge.md) — ⚛️ React Practical Coding Challenge (`2.9 KB`)
+- [24-senior-full-stack-developer-interview-preparation.md](24-senior-full-stack-developer-interview-preparation.md) — Senior Full-Stack Developer Interview Preparation (`0.2 KB`)
+- [25-1-javascript-coding-challenges.md](25-1-javascript-coding-challenges.md) — 1. JavaScript Coding Challenges (`2.8 KB`)
+- [26-2-deployment-and-sit.md](26-2-deployment-and-sit.md) — 2. Deployment and SIT (`3.3 KB`)
+- [27-3-react-output-based-interview-questions.md](27-3-react-output-based-interview-questions.md) — 3. React Output-Based Interview Questions (`4.6 KB`)
+- [28-4-react-scenario-cart-bank-offer-and-product-removal.md](28-4-react-scenario-cart-bank-offer-and-product-removal.md) — 4. React Scenario: Cart, Bank Offer and Product Removal (`7.5 KB`)
+- [29-5-node-js-concurrency-and-worker-threads.md](29-5-node-js-concurrency-and-worker-threads/README.md) — 5. Node.js Concurrency and Worker Threads (`8.3 KB`)
+- [30-6-senior-level-scenario-build-a-worker-pool.md](30-6-senior-level-scenario-build-a-worker-pool.md) — 6. Senior-Level Scenario: Build a Worker Pool (`3.6 KB`)

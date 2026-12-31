@@ -1,0 +1,3 @@
+# Architect Interview Answer
+
+> In Micro Frontends I isolate every remote behind its own Error Boundary so that failures are contained and attributed to the responsible MFE. For reliability, I use contract-first communication with versioned events and automated consumer-driven contract tests in CI/CD. For observability, I propagate correlation IDs across MFEs, instrument events and user journeys, measure per-MFE performance using browser performance APIs, and integrate Sentry, OpenTelemetry-style tracing, Prometheus/Grafana, and APM platforms like New Relic or Datadog. This allows me to identify exactly which MFE introduced an error, latency spike, or business-flow failure while preserving independent deployment autonomy.

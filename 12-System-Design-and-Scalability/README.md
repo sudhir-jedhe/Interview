@@ -1,37 +1,37 @@
-# Track 12: System Design & Scalability
+# Track 12 — System Design & Scalability
 
-Welcome to **Track 12** of the Fullstack & Frontend Engineering Curriculum. This track is dedicated to the most crucial topic for Senior, Staff, and Principal Engineer evaluations: Frontend System Design (FSD) and Distributed System Design.
-
----
-
-## 🎯 Learning Objectives
-
-By completing this track, you will master:
-1. **Frontend System Design Framework (RADIO)**: Requirements, Architecture, Data Model, Interface/APIs, and Optimizations.
-2. **Client-Side Scalability**: DOM virtualization (windowing), web worker offloading, local storage caching strategies, and asset delivery (CDNs, Brotli/Gzip).
-3. **Core Web Vitals & Web Performance**: LCP, INP, CLS, TTFB, browser rendering pipeline optimization, and critical rendering path.
-4. **Distributed Backend System Design**: Scalability bottlenecks, load balancing, horizontal vs. vertical scaling, database sharding, caching tiers (Redis/Memcached), and CAP theorem.
-5. **Real-Time Architectures**: WebSockets, Server-Sent Events (SSE), Long Polling, and WebRTC.
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md)  
+> RADIO frontend system design, Core Web Vitals, virtualization, LLD & distributed HLD. (**609** markdown notes · **75%** with code examples)
 
 ---
 
-## 📚 Curriculum & Modules
+## Learning Curve Map
 
-### Module 1: Frontend System Design (FSD)
-- [Frontend System Design Hub](Frontend-System-Design/) — Comprehensive guides, architectures, and interview blueprints.
-- **High-Level Design (HLD):** [HLD Architectures](Frontend-System-Design/HLD/) — Global state trees, routing topologies, and data layers.
-- **Low-Level Design (LLD):** [LLD Component Architectures](Frontend-System-Design/LLD/) — Component hierarchy, prop drilling vs. context, and design patterns.
-- **Performance & Web Vitals:** [Performance Hub](Frontend-System-Design/Performance/), [Critical Rendering Path](Frontend-System-Design/Critical%20Rendering%20Path.md), [Browser Rendering Pipeline](<Frontend-System-Design/browser rendering pipeline.md>), [Web Vitals Guide](Frontend-System-Design/webvital.md).
-- **DOM & Optimization:** [Virtualization Techniques](Frontend-System-Design/Virtualization%20Techniques.md), [Real DOM vs. Shadow DOM](Frontend-System-Design/Real%20and%20Shadow%20DOM.md), [Tree Shaking & Dead Code Elimination](<Frontend-System-Design/Tree Shaking and Dead Code Elimination.md>).
-- **Networking & Caching:** [Networking](Frontend-System-Design/Networking/), [Database & Caching](<Frontend-System-Design/Database and Caching/>), [CDN Architecture](Frontend-System-Design/cdn.md), [Offline Support](<Frontend-System-Design/Offline Support/>).
-
-### Module 2: Distributed Backend System Design
-- [Distributed System Design Hub](Distributed-System-Design/) — Scalability blueprints, microservices architectures, and distributed systems.
-- Rate limiting, message broker integration, database partitioning, and idempotency.
-
-### Module 3: Interview Mastery Package
-- [System Design Interview Mastery Package](system-design-interview-mastery.zip) — Complete archive of system design interview blueprints and problems.
+```mermaid
+flowchart LR
+  M1["01. Frontend System Design"]
+  M2["02. Distributed System Design"]
+  M3["03. LLD"]
+  M4["05. Archives"]
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+```
 
 ---
 
-[← Return to Master Course Syllabus](../README.md)
+## W3Schools-Style Module Path
+
+| Step | Module | Notes | Code % | Level | Key Question You'll Answer | Start |
+| :-: | :--- | ---: | :---: | :---: | :--- | :---: |
+| **0** | **1-Page Cheat Sheet** | — | — | ⚡ Quick Ref | Key tables, diagrams & collapsible self-check quiz | [Open](00-CHEAT-SHEET.md) |
+| **1** | **01-Frontend-System-Design** | 566 | 78% | 🟠 → 🔴 | Feeds, autocomplete, virtual lists, styling & Web Vitals | [Start →](01-Frontend-System-Design/README.md) |
+| **2** | **02-Distributed-System-Design** | 38 | 45% | 🔴 Senior | Caching, sharding, queues, rate limiters & HA | [Start →](02-Distributed-System-Design/README.md) |
+| **3** | **03-LLD** | 4 | 25% | 🟠 Advanced | Object modeling, state machines & component APIs | [Start →](03-LLD/README.md) |
+| **4** | **05-Archives** | 1 | 0% | 📚 Extra | Additional system design references | [Start →](05-Archives/README.md) |
+
+---
+
+## Navigation
+
+⬅ **Previous Track:** [11-DevOps-CI-CD-and-Infrastructure](../11-DevOps-CI-CD-and-Infrastructure/README.md) &nbsp;|&nbsp; **Master Map:** [README.md](../README.md) &nbsp;|&nbsp; **Next Track:** [13-AI-Engineering-and-Agents](../13-AI-Engineering-and-Agents/README.md) ➡

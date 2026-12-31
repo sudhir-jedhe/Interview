@@ -1,51 +1,43 @@
-# Track 08: Node.js & Backend Engineering
+# Track 08 — Node.js & Backend Engineering
 
-Welcome to **Track 08** of the Fullstack & Frontend Engineering Curriculum. This track is a deep dive into server-side JavaScript: the Node.js runtime, asynchronous I/O, streams, API protocol design (REST, GraphQL, WebSockets), messaging systems (Kafka), and database modeling.
-
----
-
-## 🎯 Learning Objectives
-
-By completing this track, you will master:
-1. **Node.js Runtime Internals**: V8 engine integration, Libuv architecture, thread pool, event loop phases, and backpressure in streams.
-2. **API Architecture & Design**: RESTful design principles, GraphQL schemas and resolvers, idempotency keys, rate limiting, and HTTP/HTTPS headers.
-3. **Authentication & Authorization**: JSON Web Tokens (JWT), session cookies, OAuth 2.0 flows, and role-based access control (RBAC).
-4. **Data Persistence & Caching**: SQL vs. NoSQL modeling (MongoDB, PostgreSQL), connection pooling, migrations, and Redis caching.
-5. **Message Queues & Microservices Communication**: Event-driven architecture with Apache Kafka, pub/sub patterns, and dead-letter queues.
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md)  
+> libuv event loop, streams, REST/GraphQL/WebSockets, databases, auth & backend scaling. (**1,120** markdown notes · **75%** with code examples)
 
 ---
 
-## 📚 Curriculum & Modules
+## Learning Curve Map
 
-### Module 1: Node.js Core Runtime & Internals
-- [Node.js Runtime Hub](NodeJS-Runtime/) — Event loop deep dives, core modules, and system architecture.
-- **Node.js Mastery Course:** [Namaste Node](NodeJS-Runtime/NamasteNode/) — Fundamental concepts and execution mechanics.
-- **Express from Scratch:** [Own Express.js Implementation](NodeJS-Runtime/ownExpressJS/) — Recreating the Express framework from scratch (router, middleware stack, dispatch).
-- **Testing in Node.js:** [Node.js Testing Course](NodeJS-Runtime/nodejs-testing-course/) — Unit and integration tests for backend services.
-- **Node.js Interview PDF Guide:** [Node.js Interview PDF](Node%20js%20interview.pdf) — Comprehensive interview revision document.
-
-### Module 2: API Engineering & Networking Protocols
-- [APIs & Protocols Hub](APIs-and-Protocols/) — Best practices, documentation, and networking concepts.
-- **HTTP/HTTPS Protocols:** Request/response cycles, status codes, preflight requests, and headers.
-- **REST API Design & Security:** Idempotent requests, API interceptors, error standards, and versioning.
-- **Modern Frameworks:** Fastify performance, validation schemas, and lifecycle hooks.
-
-### Module 3: GraphQL & Real-time Communication
-- [GraphQL Hub](GraphQL/) — Queries, mutations, schema design, and N+1 query problem resolution with DataLoader.
-
-### Module 4: Databases, Persistence & Caching
-- [Databases Hub](Databases/) — Relational and document databases.
-- [MongoDB In-Depth](NodeJS-Runtime/MongoDB/) — Aggregation pipelines, indexing strategies, and schema design.
-- Redis caching layers and TTL strategies.
-
-### Module 5: Event-Driven Systems & Authentication
-- [Apache Kafka & Event Streaming](NodeJS-Runtime/apache_kafka/) — Topics, partitions, consumer groups, and event-driven architectures.
-- [JWT & Security](NodeJS-Runtime/JWT/) — Access tokens, refresh tokens, key rotation, and secure cookie storage.
-
-### Module 6: Backend Interview Mastery & Projects
-- [Node.js Interview Mastery Guide](NodeJS-Runtime/nodejs-interview-mastery/) — Structured interview questions for senior backend roles.
-- [Agentic Calendar Assistant Backend](NodeJS-Runtime/agentic-calendar-assistant/) — Full-stack agentic calendar assistant service codebase.
+```mermaid
+flowchart LR
+  M1["01. NodeJS Runtime"]
+  M2["02. APIs and Protocols"]
+  M3["03. Databases"]
+  M4["04. GraphQL"]
+  M5["05. Interview Prep"]
+  M6["06. Architecture and Scaling"]
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+  M4 --> M5
+  M5 --> M6
+```
 
 ---
 
-[← Return to Master Course Syllabus](../README.md)
+## W3Schools-Style Module Path
+
+| Step | Module | Notes | Code % | Level | Key Question You'll Answer | Start |
+| :-: | :--- | ---: | :---: | :---: | :--- | :---: |
+| **0** | **1-Page Cheat Sheet** | — | — | ⚡ Quick Ref | Key tables, diagrams & collapsible self-check quiz | [Open](00-CHEAT-SHEET.md) |
+| **1** | **01-NodeJS-Runtime** | 839 | 75% | 🟢 → 🟠 | Event loop phases, streams, clusters & worker threads | [Start →](01-NodeJS-Runtime/README.md) |
+| **2** | **02-APIs-and-Protocols** | 39 | 74% | 🟡 Intermediate | REST, webhooks, polling, SSE, WebSockets & gRPC | [Start →](02-APIs-and-Protocols/README.md) |
+| **3** | **03-Databases** | 5 | 40% | 🟡 → 🟠 | SQL, MongoDB, Redis, indexing & transactions | [Start →](03-Databases/README.md) |
+| **4** | **04-GraphQL** | 1 | 0% | 🟡 Intermediate | Schemas, resolvers, N+1 & DataLoader | [Start →](04-GraphQL/README.md) |
+| **5** | **05-Interview-Prep** | 223 | 78% | ✅ Practice | Foundational & senior Node.js interview Q&A | [Start →](05-Interview-Prep/README.md) |
+| **6** | **06-Architecture-and-Scaling** | 13 | 54% | 🔴 Senior | Queues, Kafka, microservices & observability | [Start →](06-Architecture-and-Scaling/README.md) |
+
+---
+
+## Navigation
+
+⬅ **Previous Track:** [07-NextJS-and-Fullstack-React](../07-NextJS-and-Fullstack-React/README.md) &nbsp;|&nbsp; **Master Map:** [README.md](../README.md) &nbsp;|&nbsp; **Next Track:** [09-Architecture-and-System-Patterns](../09-Architecture-and-System-Patterns/README.md) ➡

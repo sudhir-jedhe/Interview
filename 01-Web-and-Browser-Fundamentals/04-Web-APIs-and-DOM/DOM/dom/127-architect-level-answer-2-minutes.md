@@ -1,0 +1,8 @@
+# Architect-Level Answer (2 Minutes)
+
+> For an application with 100,000 interactive nodes, I would avoid attaching listeners to individual elements because the memory and initialization cost would be excessive. Instead, I would use event delegation by attaching a small number of listeners to logical container elements and relying on event bubbling to identify the actual target through `event.target` or `closest()`. Bubbling would be the primary propagation mechanism, while capturing would only be used for cross-cutting concerns such as analytics or security monitoring. I would combine delegation with virtualization so that only visible DOM nodes are rendered at any time. To optimise memory further, I would avoid per-node closures, reuse shared handlers, and clean up temporary listeners. This approach keeps listener count nearly constant, supports dynamically added elements, reduces memory consumption dramatically, and scales efficiently to hundreds of thousands of interactive elements. [3](https://persistentsystems-my.sharepoint.com/personal/bhagyashri_vikhe_persistent_com/Documents/Microsoft%20Teams%20Chat%20Files/Java_Interview_Notes.pdf?web=1)[1](https://persistentsystems-my.sharepoint.com/personal/bhagyashri_vikhe_persistent_com/Documents/Microsoft%20Teams%20Chat%20Files/JavaScript%20PPT-v2%202.pdf?web=1)[2](https://persistentsystems-my.sharepoint.com/personal/bhagyashri_vikhe_persistent_com/Documents/Microsoft%20Teams%20Chat%20Files/ScenarioBased%20question-Updated.pdf?web=1)[5](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling)
+
+---
+
+### 8
+

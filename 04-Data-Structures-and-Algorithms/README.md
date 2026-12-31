@@ -1,51 +1,37 @@
-# Track 04: Data Structures & Algorithms (DSA)
+# Track 04 — Data Structures & Algorithms
 
-Welcome to **Track 04** of the Fullstack & Frontend Engineering Curriculum. This track focuses on core computer science foundations, efficient data structures, essential algorithmic patterns, and problem-solving techniques for technical coding rounds.
-
----
-
-## 🎯 Learning Objectives
-
-By completing this track, you will master:
-
-1. **Time & Space Complexity**: Big-O notation, amortized analysis, and memory footprints in JavaScript/Node runtimes.
-2. **Linear Data Structures**: Arrays, Linked Lists (Singly, Doubly, Circular), Stacks, Queues, and Deques.
-3. **Non-Linear Data Structures**: Binary Search Trees (BST), Heaps, Tries, Hash Tables, and Graphs.
-4. **Algorithmic Paradigms**: Two Pointers, Sliding Window, Fast & Slow Pointers, DFS, BFS, Backtracking, and Dynamic Programming.
-5. **Pattern Matching & Regular Expressions**: Regular expression engines, capturing groups, lookaheads, lookbehinds, and lexical tokenization.
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md)  
+> Build problem-solving speed: arrays, trees, graphs, DP patterns & regex. (**269** markdown notes · **30%** with code examples)
 
 ---
 
-## 📚 Curriculum & Modules
+## Learning Curve Map
 
-### Module 1: Data Structures Implementations & Patterns
-
-- [Data Structures Hub](Data-Structures/) — Implementations and coding challenges in JavaScript.
-- **Linked Lists:** Insertion, deletion, reversal, cycle detection (`linkedList/`).
-- **Trees & Binary Search Trees:** Tree traversals (In-order, Pre-order, Post-order), BST validation, balancing (`Tree/`).
-- **Search & Graph Structures:** Depth-First Search (`depth-first-search/`), Breadth-First Search (`breadth-first-search/`), and searching algorithms (`searching/`).
-- **Quizzes & Cheatsheets:** LeetCode patterns and JavaScript DSA quiz sets.
-
-### Module 2: Essential Algorithms & Problem Solving
-
-- [Algorithms Hub](Algorithms/) — Classic algorithms and coding interview problems.
-- **Binary Search:** Standard search, search in rotated sorted array, boundary finding (`binarySearch.md`).
-- **Tree Traversals & Diameter:** [BST Traversal](<Algorithms/BST Traversal.md>), [Binary Tree Diameter](<Algorithms/Binary Tree Diameter.md>), [Find Successor](<Algorithms/Find Successor.md>).
-- **Graph & Tree Searching:** [Depth-First Search](<Algorithms/Depth First Search.md>).
-- **Dynamic Programming & Optimization:** [Number of Ways to Make Change](<Algorithms/numberOfWaysToMakeChange.md>), Coin change, knapsack.
-- **Two Pointers & Arrays:** [Three Number Sum](<Algorithms/threeNumberSum.md>), Two Sum, Subarray sums.
-
-### Module 3: Regular Expressions & Text Processing
-
-- [Regex Hub](Regex/) — Pattern matching, parsing, and regex tricks.
-- **Tokenization & Parsing:** Building lexical tokenizers with line/column tracking.
-- **Validation Patterns:** IP address verification, digit checks, and case-insensitive lookups.
-- **Whitespace & Compacting:** Whitespace normalization and replacement utilities.
-
-### Module 4: Interview Mastery Archive
-
-- [DSA Interview Mastery Package](dsa-interview-mastery.zip) — Complete archive of structured interview patterns and problems.
+```mermaid
+flowchart LR
+  M1["01. Data Structures"]
+  M2["02. Algorithms"]
+  M3["03. Regex"]
+  M4["04. Archives"]
+  M1 --> M2
+  M2 --> M3
+  M3 --> M4
+```
 
 ---
 
-[← Return to Master Course Syllabus](../README.md)
+## W3Schools-Style Module Path
+
+| Step | Module | Notes | Code % | Level | Key Question You'll Answer | Start |
+| :-: | :--- | ---: | :---: | :---: | :--- | :---: |
+| **0** | **1-Page Cheat Sheet** | — | — | ⚡ Quick Ref | Key tables, diagrams & collapsible self-check quiz | [Open](00-CHEAT-SHEET.md) |
+| **1** | **01-Data-Structures** | 137 | 3% | 🟢 → 🟠 | When do I pick Hash Maps, Heaps, Trees, Graphs or Tries? | [Start →](01-Data-Structures/README.md) |
+| **2** | **02-Algorithms** | 21 | 19% | 🟡 → 🔴 | How do Sliding Window, Two Pointers, BFS/DFS & DP work? | [Start →](02-Algorithms/README.md) |
+| **3** | **03-Regex** | 110 | 66% | 🟡 Intermediate | How do I validate, parse & sanitize text safely with regex? | [Start →](03-Regex/README.md) |
+| **4** | **04-Archives** | 1 | 0% | 📚 Extra | Archived DSA study packs & problem sets | [Start →](04-Archives/README.md) |
+
+---
+
+## Navigation
+
+⬅ **Previous Track:** [03-TypeScript-Mastery](../03-TypeScript-Mastery/README.md) &nbsp;|&nbsp; **Master Map:** [README.md](../README.md) &nbsp;|&nbsp; **Next Track:** [05-React-Deep-Dive](../05-React-Deep-Dive/README.md) ➡

@@ -1,0 +1,4 @@
+# 14. Senior React Interview Answer
+
+> I would design an accordion as a reusable, controlled component driven by state stored in a parent group component. Each item is rendered by a base `Accordion` component with a clickable header and a collapsible content area. Whether only one section can be open at a time is controlled by a prop like `allowMultiple`. Animations are handled with CSS `max-height` transitions or `framer-motion` for smoother behavior. For accessibility, I would add `aria-expanded`, `aria-controls`, `role="region"`, and full keyboard support. In production, I would enhance the component with icons, animated toggles, deep-link support (URL sync), and lazy rendering of large content. This design mirrors how enterprise frameworks like Material UI, ChakraUI, and Ant Design implement accordions.
+

@@ -1,0 +1,4 @@
+# Architect-Level Answer (1 Minute)
+
+> Direct DOM updates offer the lowest overhead and are ideal for small, infrequent changes, but they can become expensive when many updates trigger layout recalculations. DocumentFragment improves performance for bulk DOM creation by allowing nodes to be built off-screen and inserted into the live DOM in a single operation, reducing reflows. However, it provides no diffing or state management. Virtual DOM introduces an abstraction layer that keeps an in-memory representation of the UI, performs reconciliation, and applies only the minimal set of changes to the real DOM. This adds memory and diffing overhead but significantly improves maintainability and performance for complex, frequently-updating applications. In modern React applications, Virtual DOM is generally preferred for dynamic UIs, while DocumentFragment remains a valuable optimisation for large batch insertions and direct DOM is best for simple, targeted updates.
+

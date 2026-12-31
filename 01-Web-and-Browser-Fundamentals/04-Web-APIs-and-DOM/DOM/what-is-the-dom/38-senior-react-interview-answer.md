@@ -1,0 +1,3 @@
+# Senior React Interview Answer
+
+> Shadow DOM is a browser feature used to encapsulate DOM and CSS within a Web Component. A Shadow DOM video player keeps its controls, styles, and markup isolated from the rest of the application, preventing style conflicts. In React, a Shadow DOM video player can be implemented as a custom Web Component and consumed like a normal HTML element. This approach is particularly useful for design systems, media players, embeddable widgets, and reusable components that must behave consistently across applications. The Shadow DOM provides encapsulation, whereas React's Virtual DOM focuses on efficient UI updates.
