@@ -34,13 +34,11 @@
    []
    [ 'foo', 'bar', 'john', 'ritz' ]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 'bar', 'john', 'ritz' ]
     [ 'bar', 'john' ]
     [ 'foo', 'bar', 'john', 'ritz' ]
     []
     [ 'foo', 'bar', 'john', 'ritz' ]
-
-</details>
 

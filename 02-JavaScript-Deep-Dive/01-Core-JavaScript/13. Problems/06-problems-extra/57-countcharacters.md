@@ -74,15 +74,11 @@ const chars = "atach";
 3. **Total sum of lengths of valid words**:
    - "cat" (3) + "hat" (3) = 6
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 console.log(countCharacters(words, chars)); // Output: 6
 ```
-
-
-</details>
 
 ### Example 2
 
@@ -107,15 +103,11 @@ const chars = "welldonehoneyr";
 3. **Total sum of lengths of valid words**:
    - "hello" (5) + "world" (5) = 10
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 console.log(countCharacters(words, chars)); // Output: 10
 ```
-
-
-</details>
 
 ### How It Works
 

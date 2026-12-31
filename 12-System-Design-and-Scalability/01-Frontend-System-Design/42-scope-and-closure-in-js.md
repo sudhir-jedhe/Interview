@@ -188,7 +188,7 @@ The returned functions remember their respective `multiplier` values.
 
 React hooks use concepts related to closures.
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -208,7 +208,7 @@ The `handleClick` function closes over the `count` value from the render in whic
 
 **Important React interview scenario: stale closure**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -236,7 +236,7 @@ If you click "Log after 3 seconds" and then increment the counter, the timeout l
 
 One solution when you need the latest value is `useRef`:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
   const countRef = React.useRef(count);
@@ -290,15 +290,11 @@ function test() {\
 test();\
 console.log(a);
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 20, then 10. The local function variable shadows the global variable.
 
 Hide answer
-
-
-</details>
 
 **Question 2. What will be the output?**
 
@@ -313,15 +309,11 @@ function outer() {\
 const fn = outer();\
 fn();
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 10\. The returned function retains access to the outer lexical environment.
 
 Hide answer
-
-
-</details>
 
 **Question 3. What will be the output?**
 
@@ -331,15 +323,11 @@ for (var i = 0; i < 3; i++) {\
   setTimeout(() => console.log(i), 1000);\
 }
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 3, 3, 3. All callbacks share the same function-scoped variable i.
 
 Hide answer
-
-
-</details>
 
 **Question 4. How can you fix the previous example?**
 
@@ -349,8 +337,7 @@ for (let i = 0; i < 3; i++) {\
   setTimeout(() => console.log(i), 1000);\
 }
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 0, 1, 2. let creates a new per-iteration binding for the loop variable.
 
@@ -362,9 +349,6 @@ Hide answer
 - **Closure:** How can this function still access variables from its outer scope, even after that outer function has finished executing?
 
 Because of **closures**. In JavaScript, a function doesn't just carry its code—it also retains a live reference to the **lexical environment** (scope chain) in which it was created. Even after the outer function returns and its execution frame is popped off the call stack, any outer variables still referenced by the inner function stay alive on the heap so the inner function can keep reading or updating them.
-
-
-</details>
 
 ---
 
@@ -514,7 +498,7 @@ JavaScript uses garbage collection.
 
 Consider this React example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

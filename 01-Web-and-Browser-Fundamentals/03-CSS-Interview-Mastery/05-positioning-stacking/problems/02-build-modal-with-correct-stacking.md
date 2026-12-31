@@ -25,7 +25,7 @@ The only fix that's structurally guaranteed to work regardless of what any other
 </body>
 ```
 
-```js
+```jsx
 // React example — same principle applies with vanilla JS + appendChild
 function Modal({ onClose, children }) {
   return ReactDOM.createPortal(

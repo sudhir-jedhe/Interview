@@ -8,7 +8,7 @@ Here is how to frame and deliver this topic in a system design interview.
 
 Before choosing a library, classify the data. Storing all four types in a single global store is an immediate red flag.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                   Front-End State Engine                    │
 └──────┬────────────────┬──────────────────┬──────────────────┘
@@ -178,7 +178,7 @@ Here is a complete, staff-level system design response for **ProjectFlow’s Sta
 
 To keep components isolated and re-renders optimal, state is split into four distinct layers:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                            ProjectFlow State Engine                          │
 └──────────┬──────────────────┬──────────────────┬─────────────────────────────┘
@@ -215,7 +215,7 @@ To keep components isolated and re-renders optimal, state is split into four dis
 
 When dragging a card from *Column A* to *Column B*, the user expects **0ms visual latency**. Concurrently, external users on WebSockets need real-time updates without destroying local drag states.
 
-```
+```text
 [User Drags Card] ────► 1. Optimistic Update (Mutate Local Cache)
                                │
                                ▼
@@ -258,7 +258,7 @@ WebSockets send granular delta events (e.g., `CARD_MOVED`, `CARD_UPDATED`):
 
 A critical issue in collaborative apps is **incoming real-time updates clobbering local user text inputs**.
 
-```
+```text
             Incoming WebSocket (User B changed title)
                                │
                                ▼
@@ -296,7 +296,7 @@ The two primary paradigms for resolving conflicts at the application level are *
 
 ## 1. Conflict Resolution Strategies Compared
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 Conflict Resolution Models                 │
 └───────────────┬─────────────────────────────┬───────────────┘
@@ -325,7 +325,7 @@ LWW assigns a timestamp to every field or record mutation. When two conflicting 
 
 ### LWW System Flow
 
-```
+```text
 Client A (Time: 10:00.01) ──► Mutate Title: "Alpha" ──┐
                                                     ├──► Server compares timestamps:
 Client B (Time: 10:00.05) ──► Mutate Title: "Beta"  ──┘    10:00.05 > 10:00.01 ──► "Beta" Wins
@@ -367,7 +367,7 @@ Optimistic Concurrency Control (OCC) via Version Vectors ensures that a user can
 
 ### OCC System Flow
 
-```
+```text
 Client A reads Card (Version: 5) ──► Edits Title to "New Title" (Submits Version: 5) ──► Server Accepts (Increments to V6)
                                                                                                │
 Client B reads Card (Version: 5) ──► Edits Title to "Diff Title" (Submits Version: 5) ─────────┴──► Server Rejects (HTTP 409 Conflict)
@@ -437,7 +437,7 @@ export function useUpdateCardWithOCC() {
 
 When a 409 `VERSION_CONFLICT` occurs, the front end must handle the resolution gracefully rather than failing silently.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                   Version Conflict Modal                    │
 ├─────────────────────────────────────────────────────────────┤

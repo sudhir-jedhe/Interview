@@ -468,7 +468,7 @@ These questions are particularly useful for senior-level interviews because they
 
 ### **Scenario 1: **`var`** versus function declaration**
 
-```
+```js
 console.log(typeof calculate); // "function"
 
 var calculate = 100;
@@ -490,7 +490,7 @@ console.log(calculate);        // 100
 
 ### **Scenario 2: Function declaration versus function expression**
 
-```
+```js
 console.log(declaration()); // "Hello"
 
 function declaration() {
@@ -516,7 +516,7 @@ var expression = function () {
 
 ### **Scenario 3: **`let`** shadowing and TDZ**
 
-```
+```js
 let value = "GLOBAL";
 
 function test() {
@@ -536,7 +536,7 @@ JavaScript does not fall back to the global variable.
 
 ### **Scenario 4: Block scope inside a function**
 
-```
+```js
 function test() {
   if (true) {
     var a = 10;
@@ -562,7 +562,7 @@ test();
 
 ### **Scenario 5: **`typeof`** and TDZ**
 
-```
+```js
 console.log(typeof unknownVariable); // "undefined"
 
 try {
@@ -582,7 +582,7 @@ Remember:
 
 ### **Scenario 6: Function declaration inside a block**
 
-```
+```js
 "use strict";
 
 {
@@ -600,7 +600,7 @@ In strict mode, a function declaration inside a block is block-scoped. Do not as
 
 ### **Scenario 7: **`var`** in a loop and closure**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -610,7 +610,7 @@ for (var i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 3
 3
 3
@@ -620,7 +620,7 @@ All callbacks access the same function/global-scoped `i` binding.
 
 Using `let`:
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -630,7 +630,7 @@ for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -642,7 +642,7 @@ Output:
 
 ### **Scenario 1: Why does this React component throw an error?**
 
-```
+```js
 function UserProfile() {
   console.log(userName);
 
@@ -656,7 +656,7 @@ function UserProfile() {
 
 Correct implementation:
 
-```
+```js
 function UserProfile() {
   const userName = "Sudhir";
 
@@ -668,7 +668,7 @@ function UserProfile() {
 
 ### **Scenario 2: Why does this event handler fail?**
 
-```
+```jsx
 function ProductList() {
   handleClick();
 
@@ -684,7 +684,7 @@ function ProductList() {
 
 Correct implementation:
 
-```
+```jsx
 function ProductList() {
   const handleClick = () => {
     console.log("Product clicked");
@@ -698,7 +698,7 @@ function ProductList() {
 
 ### **Scenario 3: When would you use a function declaration in React?**
 
-```
+```js
 function calculateTotal(price, quantity) {
   return price * quantity;
 }
@@ -714,7 +714,7 @@ However, this does not mean function declarations are always better than arrow f
 
 ### **Scenario 4: How can accidental global variables affect an application?**
 
-```
+```js
 function updateUser() {
   userStatus = "ACTIVE";
 }
@@ -728,7 +728,7 @@ This can cause unexpected shared state and naming collisions.
 
 Correct implementation:
 
-```
+```js
 function updateUser() {
   const userStatus = "ACTIVE";
 
@@ -761,7 +761,7 @@ It depends. An undeclared identifier returns `"undefined"` with `typeof`, but ac
 
 No. `const` prevents reassignment of the binding, not mutation of the referenced object.
 
-```
+```js
 const user = {
   name: "Sudhir"
 };

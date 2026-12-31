@@ -11,7 +11,7 @@ Front-end engineers divide this into two core concepts:
 
 The underlying architecture follows a **data-driven lookup model**:
 
-```
+```text
                        [ Locale Detector ]
                   (URL / Cookie / Browser Header)
                                 |
@@ -227,7 +227,7 @@ This structure improves SEO by allowing search engines to index language-specifi
 
 ## 1. Architecture Flow
 
-```
+```html
 User accesses: /hi/about
         |
         v

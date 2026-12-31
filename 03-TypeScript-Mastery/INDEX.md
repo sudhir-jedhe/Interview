@@ -8,16 +8,16 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-Advanced-TypeScript](01-Advanced-TypeScript/) | 1 | 0 | 0% |
-| [02-TypeScript-Interview-Mastery](02-TypeScript-Interview-Mastery/) | 447 | 372 | 83% |
-| [03-Core-Notes](03-Core-Notes/) | 23 | 19 | 83% |
-| [04-Interview-and-PDFs](04-Interview-and-PDFs/) | 5 | 4 | 80% |
+| [01-Advanced-TypeScript](01-Advanced-TypeScript/README.md) | 1 | 0 | 0% |
+| [02-TypeScript-Interview-Mastery](02-TypeScript-Interview-Mastery/README.md) | 447 | 372 | 83% |
+| [03-Core-Notes](03-Core-Notes/README.md) | 23 | 19 | 83% |
+| [04-Interview-and-PDFs](04-Interview-and-PDFs/README.md) | 5 | 4 | 80% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 73 | TypeScript Mastery — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 74 | TypeScript Mastery — Quick Cheat Sheet |
 | `01-Advanced-TypeScript` | [README.md](01-Advanced-TypeScript/README.md) | — | 11 | Study Guide: 01-Advanced-TypeScript |
 | `02-TypeScript-Interview-Mastery` | [README.md](02-TypeScript-Interview-Mastery/01-basic-types/assets/README.md) | — | 4 | Assets |
 | `02-TypeScript-Interview-Mastery` | [ts basic.md](02-TypeScript-Interview-Mastery/01-basic-types/from-your-notes/ts%20basic.md) | ✅ | 177 | 1. Static Type-Checking |
@@ -483,8 +483,8 @@
 | `03-Core-Notes` | [15-typescript-vs-javascript.md](03-Core-Notes/15-typescript-vs-javascript.md) | ✅ | 163 | TypeScript vs JavaScript: Key Differences |
 | `03-Core-Notes` | [16-how-do-i-write-a-parser-in-typescript-to-convert-vtt-and.md](03-Core-Notes/16-how-do-i-write-a-parser-in-typescript-to-convert-vtt-and.md) | ✅ | 353 | Step 1: Define the TypeScript Interfaces |
 | `03-Core-Notes` | [17-how-do-i-modify-the-typescript-token-generator-to-export.md](03-Core-Notes/17-how-do-i-modify-the-typescript-token-generator-to-export.md) | ✅ | 308 | Step 1: Extended TypeScript Generator (scripts/generate-tokens-studio.ts) |
-| `03-Core-Notes` | [18-group-array-of-objects-by-multiple-keys-ts.md](03-Core-Notes/18-group-array-of-objects-by-multiple-keys-ts.md) | ✅ | 566 | Group an Array of Objects by Multiple Keys (TypeScript) |
-| `03-Core-Notes` | [19-trycatch.md](03-Core-Notes/19-trycatch.md) | ✅ | 610 | Basic Syntax |
+| `03-Core-Notes` | [18-group-array-of-objects-by-multiple-keys-ts.md](03-Core-Notes/18-group-array-of-objects-by-multiple-keys-ts.md) | ✅ | 558 | Group an Array of Objects by Multiple Keys (TypeScript) |
+| `03-Core-Notes` | [19-trycatch.md](03-Core-Notes/19-trycatch.md) | ✅ | 594 | Basic Syntax |
 | `03-Core-Notes` | [20-typescript.md](03-Core-Notes/20-typescript.md) | ✅ | 677 | 1. Entry & Basic Questions (Screenshots 1 & 2) |
 | `03-Core-Notes` | [21-create-mapped-types-using-record-type.md](03-Core-Notes/21-create-mapped-types-using-record-type.md) | ✅ | 469 | 1. Basic Record with Union Keys (Exhaustive Dictionaries) |
 | `03-Core-Notes` | [22-show-me-how-to-implement-type-safe-custom-error.md](03-Core-Notes/22-show-me-how-to-implement-type-safe-custom-error.md) | ✅ | 589 | 1. TypeScript Configuration |

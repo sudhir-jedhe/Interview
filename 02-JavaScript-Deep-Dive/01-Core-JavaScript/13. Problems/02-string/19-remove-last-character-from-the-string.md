@@ -38,3 +38,4 @@ function removeCharacter(str) {
 }
 let str = "Geeksforgeeks";
 console.log(removeCharacter(str));
+```

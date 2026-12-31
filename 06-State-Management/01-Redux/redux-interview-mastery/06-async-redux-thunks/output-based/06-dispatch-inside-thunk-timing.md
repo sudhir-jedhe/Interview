@@ -24,7 +24,7 @@ Assume the reducer sets `status` to `'pending'` on `work/pending` and `'done'` o
 
 **Answer:**
 
-```
+```text
 before dispatch
 thunk start, status is idle
 subscriber saw: pending

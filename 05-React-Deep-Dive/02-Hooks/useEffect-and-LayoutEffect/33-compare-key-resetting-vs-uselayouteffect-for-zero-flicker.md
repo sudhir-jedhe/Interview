@@ -2,7 +2,7 @@
 
 React Fiber splits the work of updating the UI into two distinct phases to enable concurrent rendering without blocking the main browser thread.
 
-```
+```text
 [Trigger Update] ──▶ ┌────────────────────────────────────────┐
                      │              RENDER PHASE              │
                      │  • Asynchronous & interruptible        │
@@ -33,7 +33,7 @@ React Fiber splits the work of updating the UI into two distinct phases to enabl
 
 React Fiber models priorities using **Lanes**—a 31-bit binary bitmask representation where each bit (or group of bits) represents a specific task priority.
 
-```
+```text
 Bitmask Priority (31-bit integers):
 0b0000000000000000000000000000001 (SyncLane - discrete clicks, keydowns)
 0b0000000000000000000000000000010 (InputContinuousLane - scrolling, dragging)
@@ -137,7 +137,7 @@ React uses component type, position in the tree, and `key` to determine whether 
 
 Consider this example:
 
-```javascript
+```jsx
 function UserProfile({ userId }) {
   const [name, setName] = useState("");
 
@@ -255,7 +255,7 @@ Suppose you want to update local state when a prop changes, but you want to avoi
 
 A common example:
 
-```javascript
+```jsx
 import {
   useLayoutEffect,
   useState
@@ -307,7 +307,7 @@ However, this has a cost:
 
 ### **Better example: DOM measurement**
 
-```javascript
+```jsx
 import {
   useLayoutEffect,
   useRef,
@@ -361,7 +361,7 @@ Use a key when changing the entity means starting a completely fresh editing exp
 
 For example:
 
-```javascript
+```jsx
 function App() {
   const [userId, setUserId] = useState(101);
 
@@ -410,7 +410,7 @@ Often, you don't need `useEffect` or `useLayoutEffect` at all.
 
 Suppose a component receives a user name:
 
-```javascript
+```jsx
 function UserProfile({ user }) {
   const [name, setName] = useState(user.name);
 
@@ -432,7 +432,7 @@ If the user can edit the name, you need an explicit editing-state policy.
 
 For example, reset the editor when the selected user changes:
 
-```javascript
+```jsx
 function App({ user }) {
   return (
     <UserEditor
@@ -485,7 +485,7 @@ Examples include:
 
 A simplified example:
 
-```javascript
+```jsx
 import {
   useState,
   useTransition
@@ -552,7 +552,7 @@ function SearchPage() {
 
 Consider this implementation:
 
-```javascript
+```jsx
 function ProductEditor({ product }) {
   const [name, setName] = useState(product.name);
   const [expanded, setExpanded] = useState(false);

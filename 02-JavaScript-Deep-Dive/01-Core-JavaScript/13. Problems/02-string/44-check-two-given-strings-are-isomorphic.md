@@ -127,3 +127,4 @@ console.log(areIsomorphic("egg", "add")); // true
 console.log(areIsomorphic("foo", "bar")); // false
 console.log(areIsomorphic("paper", "title")); // true
 console.log(areIsomorphic("abcd", "efgh")); // true
+```

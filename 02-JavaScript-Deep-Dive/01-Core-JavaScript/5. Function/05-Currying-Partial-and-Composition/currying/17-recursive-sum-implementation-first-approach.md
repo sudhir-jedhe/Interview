@@ -407,7 +407,7 @@ This implementation supports variable argument counts and avoids mutating shared
 
 Generic currying can be useful when building reusable event handlers.
 
-```javascript
+```jsx
 function handleChange(fieldName) {
   return function (event) {
     console.log({

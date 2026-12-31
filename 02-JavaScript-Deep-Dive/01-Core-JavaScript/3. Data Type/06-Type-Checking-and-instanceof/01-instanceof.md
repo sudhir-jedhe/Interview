@@ -104,8 +104,7 @@ console.log(instanceOf(q, R)); // false
    - `Object.getPrototypeOf(q)` is `Q.prototype`, and `R.prototype` is `{}`, which is no longer in the prototype chain of `q`.
    - So, `instanceOf(q, R)` returns `false`.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 true   // q is an instance of Q
@@ -115,9 +114,6 @@ false  // q is not an instance of R
 true   // q is now an instance of R (because R's prototype is now Q.prototype)
 false  // q is no longer an instance of R (after changing R's prototype)
 ```
-
-
-</details>
 
 ### Summary
 

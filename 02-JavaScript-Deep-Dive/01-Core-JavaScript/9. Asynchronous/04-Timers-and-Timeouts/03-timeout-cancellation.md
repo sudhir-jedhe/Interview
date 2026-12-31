@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2715: **Timeout Cancellati
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -33,9 +32,6 @@ var cancellable = function(fn, args, t) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

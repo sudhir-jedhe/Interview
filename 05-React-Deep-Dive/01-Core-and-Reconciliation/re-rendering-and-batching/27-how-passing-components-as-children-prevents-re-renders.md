@@ -78,7 +78,7 @@ Let's understand the important distinction.
 
 ## **1. Without composition**
 
-```javascript
+```jsx
 function Wrapper() {
   const [count, setCount] = useState(0);
 
@@ -104,7 +104,7 @@ function Wrapper() {
 
 ## **2. With composition (children)**
 
-```javascript
+```jsx
 function Wrapper({ children }) {
   const [count, setCount] = useState(0);
 
@@ -141,7 +141,7 @@ function App() {
 
 Consider this:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 

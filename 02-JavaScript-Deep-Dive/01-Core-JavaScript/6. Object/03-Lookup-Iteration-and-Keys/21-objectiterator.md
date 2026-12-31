@@ -30,17 +30,13 @@ for (let value of myObject) {
 
 The `for...of` loop will use the iterator to extract each value yielded by the `Symbol.iterator` method and print it.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 foo
 bar
 baz
 ```
-
-
-</details>
 
 ### 2. **Creating an Iterable Object from an Existing Object (`iterable`)**
 
@@ -73,17 +69,13 @@ for (const [key, value] of obj) {
 - **`yield [key, obj[key]]`**: This returns each key-value pair as an array.
 - **`for (const [key, value] of obj)`**: The `for...of` loop destructures the array of key-value pairs into individual `key` and `value` for each iteration.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 name Sudhir
 id 1
 designation Engineer
 ```
-
-
-</details>
 
 ### Key Concepts
 

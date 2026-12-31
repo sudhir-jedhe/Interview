@@ -26,17 +26,13 @@ geek();
   - **`match4.length`** will return the number of matches (which is 3 in this case).
   - **`match4`** will return the array of matches, `["1", "2", "3"]`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Found 3 matches: 1,2,3
 ```
 
 ---
-
-
-</details>
 
 #### Code 2
 
@@ -58,17 +54,13 @@ geek();
 - **`match()`**: As in the first example, this method returns an array of all the digits found in the string `"Geeky@128"`. The digits present are `1`, `2`, and `8`.
   - So, the `match()` method will return `["1", "2", "8"]`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Found 3 matches: 1,2,8
 ```
 
 ---
-
-
-</details>
 
 ### **Summary**
 

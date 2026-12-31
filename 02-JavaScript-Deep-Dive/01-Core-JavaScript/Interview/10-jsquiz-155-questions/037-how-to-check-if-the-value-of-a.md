@@ -2,7 +2,7 @@
 
 ## Question 36. How to check if the value of a variable in an array?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 We always encounter in such situation where we need to know whether value is type of array or not.
 
@@ -93,6 +93,4 @@ function isArray(value) {
   return value instanceof Array;
 }
 ```
-
-</details>
 

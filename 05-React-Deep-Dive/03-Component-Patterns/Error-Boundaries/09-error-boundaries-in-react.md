@@ -297,7 +297,7 @@ Alternatively, you can combine **`useState`**, **`useEffect`**, and **`try-catch
 
 #### **Example: Error Boundary in Functional Component (using `useState` and `useEffect`)**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 // Error Boundary using React Hooks
@@ -383,7 +383,7 @@ npm install react-error-boundary
 
 1. Use the library in your components:
 
-```javascript
+```jsx
 import React from "react";
 import { ErrorBoundary } from "react-error-boundary";
 

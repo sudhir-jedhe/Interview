@@ -42,7 +42,7 @@ Each Fiber maintains a `dependencies` linked list pointing to every Context obje
 
 When a `<MyContext.Provider value="{newValue}">` renders, Fiber evaluates whether the value changed using strict `Object.is()`:
 
-```
+```text
                   [ Provider Renders ]
                            │
                  Object.is(oldVal, newVal)
@@ -63,7 +63,7 @@ If the value changed, React does not wait for natural traversal to reach consume
 
 `propagateContextChange()` walks down the child Fiber tree starting from the Provider node to locate all subscribers and mark them for updates:
 
-```
+```text
 Provider (Value Changed!)
    │
    ├── IntermediateComp (React.memo -> normally bails out)

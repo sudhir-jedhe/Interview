@@ -6,7 +6,7 @@ Hooks are a new addition to React 16.8 to provide state management and side-effe
 Earlier, only class components were used for local state management and lifecycle methods. These lifecycle methods have been essential for introducing side-effects, such as data fetching, listeners and many more. This led to a lot of refactoring from functional stateless components to stateful class components whenever a functional component needed to use state or lifecycle methods. With Hooks, we can use features like state and effects without actually any component transformation. We will talk more about useState and useEffect while building the app later in the post.
 import React, { useState, useEffect } from "react";
 
-```js
+```jsx
 function Counter() {
   // Using state in a functional component
   const [count, setCount] = useState(0);
@@ -29,7 +29,7 @@ Reusable stateful behaviour between React Components is a bit tricky. Though, it
 Let's start building!
 We are going to build a simple Todo App in this blog post. Demo for the same can be seen here and Github repo here.
 
-```js
+```jsx
 import React, { useState } from 'react';
 
 function Todos() {
@@ -72,7 +72,7 @@ Earlier, we have provided default values to our todos but what if we have to fet
 
 React provides us with a hook called useEffect which can be used directly into a component and provides a way to mimic these lifecycle methods and go beyond that. When we talk about effects, we are referring to things like data fetching, updates to the DOM, event listeners and likes. Let's see this in action step by step.
 
-```js
+```jsx
 import React, { useState, useEffect } from "react";
 
 const TODOS = {
@@ -169,7 +169,7 @@ We will add Loader and Empty components. Initially, there would be no todos so L
 
 ...
 
-```js
+```jsx
 function Loader() {
   return <div id="loader">Loading...</div>;
 }
@@ -286,7 +286,7 @@ Here, we declare a new state variable task and will add a form. We are going to 
 
 ...
 
-```js
+```jsx
 const [task, setTask] = useState('');
 
 function reducer(state, action) {
@@ -335,7 +335,7 @@ You can always refer to this sandbox for a live example to visualize it better.
 
 ...
 
-```js
+```jsx
 function reducer(state, action) {
   switch (action.type) {
     ...
@@ -409,7 +409,7 @@ You can always refer to this sandbox for a live example to visualize it better.
 Author: Yomesh Gupta (<https://www.twitter.com/yomeshgupta>)
 _/
 
-```js
+```jsx
 import React, { useEffect, useState, useReducer } from "react";
 import ReactDOM from "react-dom";
 import { library } from "@fortawesome/fontawesome-svg-core";

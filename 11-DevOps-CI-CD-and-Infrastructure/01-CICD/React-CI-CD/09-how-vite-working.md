@@ -8,7 +8,7 @@ Traditional tools (like classic Webpack) bundle your entire application into mem
 
 During development, Vite splits your application into two categories: **Dependencies** and **Source Code**.
 
-```
+```text
 Browser (Requests /src/App.vue or .jsx)
    │
    ▼  Native ESM HTTP Request

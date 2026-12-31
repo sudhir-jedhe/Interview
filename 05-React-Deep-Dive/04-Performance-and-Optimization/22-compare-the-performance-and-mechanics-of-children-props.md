@@ -145,7 +145,7 @@ The main difference is not simply when an element is created. It is also **who c
 
 Consider:
 
-```javascript
+```jsx
 function App() {
   return (
     <Card>
@@ -218,7 +218,7 @@ function App() {
 
 Inside `Card`:
 
-```javascript
+```jsx
 function Card({ header, sidebar, content }) {
   const [theme, setTheme] = useState("light");
 
@@ -240,7 +240,7 @@ The difference is API organization, not a special React performance mechanism.
 
 Consider:
 
-```javascript
+```jsx
 function DataProvider({ render }) {
   const [count, setCount] = useState(0);
 
@@ -308,7 +308,7 @@ This distinction is essential:
 
 Suppose the render function returns a component with unchanged props:
 
-```javascript
+```jsx
 const ExpensiveView = React.memo(
   function ExpensiveView({ title }) {
     console.log("ExpensiveView rendered");
@@ -527,7 +527,7 @@ Example: `<VirtualList renderItem={(item, index) => ...}/>`
 
 Consider:
 
-```javascript
+```jsx
 const renderContent = useCallback(() => {
   return <ExpensiveView title="Dashboard" />;
 }, []);

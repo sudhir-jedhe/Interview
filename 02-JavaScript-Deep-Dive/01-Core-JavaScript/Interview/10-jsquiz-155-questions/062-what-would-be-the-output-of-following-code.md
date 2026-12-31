@@ -17,9 +17,7 @@ console.log(employeeId);
 3. 'abc123'
 4. ReferenceError: employeeId is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. '123bcd'
-
-</details>
 

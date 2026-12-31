@@ -11,8 +11,7 @@ let a = 10;
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -22,9 +21,6 @@ console.log(a);
 This demonstrates **variable shadowing**.
 
 ---
-
-
-</details>
 
 # 14. What is the output?
 
@@ -39,8 +35,7 @@ console.log(a);
 console.log(b);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -48,9 +43,6 @@ console.log(b);
 ```
 
 ---
-
-
-</details>
 
 # 15. What is the output?
 
@@ -64,8 +56,7 @@ var a = 10;
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -74,7 +65,4 @@ console.log(a);
 `var` ignores block scope.
 
 ---
-
-
-</details>
 

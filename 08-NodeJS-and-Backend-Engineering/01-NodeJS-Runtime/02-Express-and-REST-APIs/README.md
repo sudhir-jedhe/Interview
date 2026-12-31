@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[chaslleges/](chaslleges/) · [crud api/](crud%20api/) · [ownExpressJS/](ownExpressJS/)
+[chaslleges/](chaslleges/README.md) · [crud api/](crud%20api/) · [ownExpressJS/](ownExpressJS/)
 
 ## Study Sequence
 

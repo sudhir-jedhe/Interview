@@ -42,7 +42,7 @@ self.onmessage = (event) => {
 
 **Step 2: Use the worker in React**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard({ transactions }) {

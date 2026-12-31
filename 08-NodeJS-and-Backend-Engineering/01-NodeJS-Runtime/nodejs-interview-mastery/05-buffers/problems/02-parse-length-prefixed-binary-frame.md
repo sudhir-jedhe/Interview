@@ -4,7 +4,7 @@
 
 Implement a `FrameParser` that extracts complete messages from a stream of arbitrarily-chunked `Buffer` data, where each message is framed as:
 
-```
+```text
 [ 4-byte big-endian length prefix (N) ][ N bytes of payload ]
 ```
 

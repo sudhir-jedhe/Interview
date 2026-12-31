@@ -128,7 +128,7 @@ Each call to `toggle()` creates a separate closure with its own index.
 
 A React implementation:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function ProductGallery({ images }) {

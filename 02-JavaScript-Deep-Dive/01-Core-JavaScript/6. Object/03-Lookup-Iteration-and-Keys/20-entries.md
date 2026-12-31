@@ -29,7 +29,7 @@ iterateObject();
 
 The output of this code will be:
 
-```
+```text
 book Sherlock Holmes
 author Arthur Conan Doyle
 genre Mystery
@@ -65,7 +65,7 @@ console.log(object); // { name: 'John Doe', age: 30 }
 
 The output will be:
 
-```
+```text
 { name: 'John Doe', age: 30 }
 ```
 
@@ -92,7 +92,7 @@ Object.entries(employee).forEach(([key, value]) => {
 
 The output will be:
 
-```
+```yaml
 id: 204
 name: sudhir
 city: badlapur
@@ -122,7 +122,7 @@ console.log(Object.entries(video));
 
 The output will be:
 
-```
+```text
 {
   id: 24365,
   title: 'video101',
@@ -133,7 +133,7 @@ The output will be:
 
 And `Object.entries(video)` will return the array of key-value pairs:
 
-```
+```text
 [
   ['id', 24365],
   ['title', 'video101'],
@@ -363,7 +363,7 @@ console.log(result);
 
 Output:
 
-```javascript
+```json
 {
   "0": "Apple",
   "1": "Banana",

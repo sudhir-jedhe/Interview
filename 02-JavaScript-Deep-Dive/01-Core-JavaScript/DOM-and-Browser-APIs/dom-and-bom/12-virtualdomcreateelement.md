@@ -105,8 +105,7 @@ document.body.appendChild(renderedElement);
 - **Children Handling**: The `render` function processes children recursively, whether they are strings or other elements.
 - **Append to Document**: The final rendered element is appended to the body of the document.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 When the above code runs, it will render the following HTML structure in the document:
 
@@ -121,6 +120,4 @@ When the above code runs, it will render the following HTML structure in the doc
 ```
 
 This demonstrates the power of a virtual DOM, where you can describe the structure of an element (like React JSX) and render it into a real DOM efficiently.
-
-</details>
 

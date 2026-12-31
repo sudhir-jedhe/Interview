@@ -75,7 +75,7 @@ type SelectAction =
 
 ### Context & Custom Hook Pipeline
 
-```
+```jsx
            +---------------------------------------+
            |           <SelectProvider>            |
            |   (State, Reducer, Context Dispatch)  |

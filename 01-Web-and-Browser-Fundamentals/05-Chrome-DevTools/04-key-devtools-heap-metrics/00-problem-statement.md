@@ -37,7 +37,7 @@ Heap Snapshots capture a point-in-time static map of all allocated objects. The 
 3. Sort the table by **# Delta** (count difference) or **Size Delta** in descending order.
 4. Any object class with a positive `# Delta` after repeated actions and garbage collection represents **retained memory**.
 
-```
+```text
 Snapshot Perspective Dropdown:
 [ Summary ▼ ]  --->  Change to [ Comparison ▼ ]  (Select Snapshot 1 as baseline)
 

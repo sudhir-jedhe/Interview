@@ -17,7 +17,7 @@ React's event system operates as a synthetic layer built directly over the host 
 
 * **Batching Integration:** Event dispatches execute inside React's scheduler batching context (e.g., `batchedUpdates`), ensuring that multiple state updates triggered within a single event callback are grouped into a single render cycle.
 
-```
+```text
 Native Click on <button>
        │
        ▼ (Bubbles via Native DOM)

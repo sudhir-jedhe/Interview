@@ -18,9 +18,7 @@ console.log(obj.innerMessage);
 3. Type Error
 4. undefined true
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined true
-
-</details>
 

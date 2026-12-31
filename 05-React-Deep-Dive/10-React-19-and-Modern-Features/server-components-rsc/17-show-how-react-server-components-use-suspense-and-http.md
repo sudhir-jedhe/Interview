@@ -8,7 +8,7 @@ Instead of waiting for every API request or database query on the server to fini
 
 When a user requests a page, the server breaks page generation into independent streaming chunks:
 
-```
+```text
 [ Request Starts ]
        │
        ├── 1. Instant Response: Server streams Initial HTML Shell + <Suspense> Fallbacks

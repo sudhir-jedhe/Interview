@@ -10,8 +10,7 @@ If you're given a problem where **two** numbers appear once, and all other numbe
 2. Find a bit that is different in `a` and `b` (this is the lowest set bit in the XOR result).
 3. Use this bit to divide the numbers into two groups and XOR within each group to find the two unique numbers.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 var singleNumber = function (nums) {
@@ -33,9 +32,6 @@ console.log(singleNumber([1, 2, 1, 3, 2, 5])); // Output: [3, 5] or [5, 3]
 console.log(singleNumber([-1, 0])); // Output: [-1, 0]
 console.log(singleNumber([0, 1])); // Output: [1, 0]
 ```
-
-
-</details>
 
 ### **Explanation**
 

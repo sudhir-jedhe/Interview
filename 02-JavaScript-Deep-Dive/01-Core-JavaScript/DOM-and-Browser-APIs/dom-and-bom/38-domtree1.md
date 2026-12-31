@@ -88,8 +88,7 @@ console.log(html);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```html
 <html>
@@ -110,9 +109,6 @@ console.log(html);
 This implementation provides a clean and structured way to dynamically build and render an HTML-like structure using a virtual DOM concept. It supports nested elements, custom content, and proper indentation for easy readability.
 
 ***************
-
-
-</details>
 
 # `domTree1.md`** – Implementing a DOM-like Tree Using JavaScript**
 
@@ -739,7 +735,7 @@ You manually create and modify the tree.
 
 ### **Example: React**
 
-```javascript
+```jsx
 function App() {
   const [message, setMessage] = React.useState("Hello");
 

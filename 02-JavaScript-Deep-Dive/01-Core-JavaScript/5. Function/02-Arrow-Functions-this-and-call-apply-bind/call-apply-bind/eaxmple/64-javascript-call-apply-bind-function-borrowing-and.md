@@ -18,7 +18,7 @@ All three are methods inherited from `Function.prototype`. They control how a fu
 
 ### `call()`** — individual arguments**
 
-```
+```js
 function introduce(role, department) {
   return `${this.name} works as ${role} in ${department}`;
 }
@@ -34,7 +34,7 @@ console.log(
 
 ### `apply()`** — array-like arguments**
 
-```
+```js
 function introduce(role, department) {
   return `${this.name} works as ${role} in ${department}`;
 }
@@ -49,7 +49,7 @@ console.log(introduce.apply(employee, args));
 
 ### `bind()`** — returns a new function**
 
-```
+```js
 function introduce(role, department) {
   return `${this.name} works as ${role} in ${department}`;
 }
@@ -69,7 +69,7 @@ console.log(introduceJohn("Technology"));
 
 Your example contains:
 
-```
+```text
 printThisAndData.apply(obj, ...data);
 ```
 
@@ -77,7 +77,7 @@ This is not the correct way to spread an array into `apply()`.
 
 The correct alternatives are:
 
-```
+```text
 printThisAndData.call(obj, ...data);
 
 printThisAndData.apply(obj, data);
@@ -94,7 +94,7 @@ Also, the incorrect `apply(obj, ...data)` form does not reliably throw a `TypeEr
 
 **Function borrowing** means using an existing function with a different object as its `this` value, without copying the function implementation.
 
-```
+```js
 const employee1 = {
   name: "John",
 
@@ -121,7 +121,7 @@ Here:
 
 The same can be done with `apply()`:
 
-```
+```text
 employee1.greet.apply(employee2);
 ```
 
@@ -133,7 +133,7 @@ Method borrowing is a common form of function borrowing: one object uses a metho
 
 For example, borrowing an array method for an array-like object:
 
-```
+```js
 const user = {
   0: "John",
   1: "Alice",
@@ -152,7 +152,7 @@ console.log(result);
 
 Another practical example:
 
-```
+```js
 const numbers = [10, 20, 30];
 
 const hasValue = Array.prototype.includes.call(
@@ -180,7 +180,7 @@ console.log(hasValue);
 
 The remaining arguments are supplied later.
 
-```
+```js
 function calculateTax(amount, taxRate, discount) {
   return amount + amount * taxRate - discount;
 }
@@ -202,7 +202,7 @@ Argument mapping:
 
 Partial application does not inherently require `bind()`. You can also use closures:
 
-```
+```js
 function calculateTax(amount, taxRate, discount) {
   return amount + amount * taxRate - discount;
 }
@@ -222,7 +222,7 @@ console.log(calculateGST(50));
 
 ### **Enterprise use case: API configuration**
 
-```
+```js
 function requestApi(baseUrl, token, endpoint) {
   return fetch(`${baseUrl}${endpoint}`, {
     headers: {
@@ -249,7 +249,7 @@ In production, avoid hardcoding or exposing sensitive tokens in frontend code. T
 
 Normal function:
 
-```
+```js
 function add(a, b, c) {
   return a + b + c;
 }
@@ -261,7 +261,7 @@ console.log(add(10, 20, 30));
 
 Curried function:
 
-```
+```js
 function add(a) {
   return function (b) {
     return function (c) {
@@ -277,7 +277,7 @@ console.log(add(10)(20)(30));
 
 Using arrow functions:
 
-```
+```js
 const add = a => b => c => a + b + c;
 
 console.log(add(10)(20)(30));
@@ -298,7 +298,7 @@ This distinction is frequently tested in senior JavaScript interviews.
 
 Example:
 
-```
+```js
 // Partial application
 function multiply(a, b, c) {
   return a * b * c;
@@ -311,7 +311,7 @@ console.log(multiplyByTwo(3, 4));
 // 24
 ```
 
-```
+```js
 // Currying
 const multiplyCurried = a => b => c => a * b * c;
 
@@ -328,7 +328,7 @@ Your `myBind()` implementation is a good beginner-level implementation. However,
 
 First, the basic version:
 
-```
+```js
 function myBind(func, thisArg, ...boundArgs) {
   if (typeof func !== "function") {
     throw new TypeError("First argument must be a function");
@@ -342,7 +342,7 @@ function myBind(func, thisArg, ...boundArgs) {
 
 Example:
 
-```
+```js
 function greet(greeting, punctuation) {
   return `${greeting}, ${this.name}${punctuation}`;
 }
@@ -362,7 +362,7 @@ Native `bind()` has an important additional behavior: if the bound function is c
 
 A more complete educational implementation:
 
-```
+```js
 function myBind(func, thisArg, ...boundArgs) {
   if (typeof func !== "function") {
     throw new TypeError("First argument must be a function");
@@ -394,7 +394,7 @@ function myBind(func, thisArg, ...boundArgs) {
 
 Example:
 
-```
+```js
 function Person(name, age) {
   this.name = name;
   this.age = age;
@@ -421,7 +421,7 @@ Your explanation says:
 
 That is only true for a non-strict ordinary function.
 
-```
+```js
 function nonStrictFunction() {
   return this;
 }
@@ -444,7 +444,7 @@ Also, ES modules are automatically strict mode.
 
 ### **B. Arrow functions cannot have their **`this`** changed**
 
-```
+```js
 const person = {
   name: "John",
 
@@ -462,7 +462,7 @@ The exact output depends on the surrounding environment. In an ES module, top-le
 
 ### **C. A bound function can be bound more than once**
 
-```
+```js
 function show() {
   console.log(this.name);
 }
@@ -480,7 +480,7 @@ The second `bind()` can pre-fill additional arguments, but it cannot replace the
 
 ### **D. **`new`** takes precedence over a bound **`this`
 
-```
+```js
 function Person(name) {
   this.name = name;
 }
@@ -514,7 +514,7 @@ However, understanding binding remains useful when working with JavaScript libra
 
 ### **Scenario 1: React class component — why **`bind()`** is needed**
 
-```
+```jsx
 import React from "react";
 
 class Employee extends React.Component {
@@ -548,7 +548,7 @@ Without binding, passing `this.handleClick` as a callback loses the method's ori
 
 An alternative is a class-field arrow function:
 
-```
+```jsx
 class Employee extends React.Component {
   state = {
     name: "John"
@@ -572,7 +572,7 @@ Modern React function components generally avoid this problem because they do no
 
 ### **Scenario 2: Reusable API functions using closures**
 
-```
+```js
 function createApiClient(baseUrl, token) {
   return {
     get(endpoint) {
@@ -598,7 +598,7 @@ This example uses closures rather than `bind()`: the returned methods retain acc
 
 ### **Scenario 3: Currying for reusable validation**
 
-```
+```js
 const validateField = fieldName => validator => value => {
   const valid = validator(value);
 
@@ -621,7 +621,7 @@ The same pattern can be used to create reusable validators for customer IDs, acc
 
 ### **Scenario 4: Partial application for permission checks**
 
-```
+```js
 function hasPermission(user, permission, resource) {
   return user.permissions.includes(permission) &&
     user.resources.includes(resource);
@@ -673,7 +673,7 @@ These are worth fixing in your notes:
 
 One more issue: your custom `myCall()` and `myApply()` implementations use:
 
-```
+```text
 context = context || globalThis;
 ```
 

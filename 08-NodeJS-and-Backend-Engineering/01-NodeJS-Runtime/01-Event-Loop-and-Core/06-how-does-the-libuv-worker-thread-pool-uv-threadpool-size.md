@@ -8,7 +8,7 @@ Under the hood, asynchronous operations that cannot be handled via non-blocking 
 
 Node.js splits asynchronous operations into two completely distinct categories:
 
-```
+```text
                           ┌───────────────────────────┐
                           │   Node.js (Main Thread)   │
                           └─────────────┬─────────────┘

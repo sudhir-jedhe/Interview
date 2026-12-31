@@ -17,8 +17,7 @@ const another = {
 another.show();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Alice
@@ -27,7 +26,4 @@ Alice
 `this` is determined by the object before the dot (`another.show()`).
 
 ---
-
-
-</details>
 

@@ -101,7 +101,7 @@ ChipInput
 
 ### **React implementation**
 
-```javascript
+```jsx
 
 import React, { useState } from "react";
 import "./ChipInput.css";
@@ -678,7 +678,7 @@ const canSave =
   );
 ```
 
-```javascript
+```jsx
 <button
   disabled={!canSave}
   onClick={handleSave}

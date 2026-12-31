@@ -169,7 +169,7 @@ The safe lazy initialization pattern for `useRef` avoids calling an expensive co
 
 Passing a function call directly into `useRef(...)` causes JavaScript to evaluate that expression on **every single render** (and twice per render in Strict Mode), even though React discards the result after the initial mount:
 
-```javascript
+```jsx
 function VideoPlayer() {
   // ❌ Bad: new HeavyPlayer() runs on EVERY render, and twice on mount in Strict Mode!
   const playerRef = useRef(new HeavyPlayer());
@@ -183,7 +183,7 @@ function VideoPlayer() {
 
 Instead of passing the instance directly, initialize the ref with `null` and populate `ref.current` lazily on first access:
 
-```javascript
+```jsx
 import { useRef } from 'react';
 
 function VideoPlayer() {
@@ -222,7 +222,7 @@ During a Strict Mode double-render on initial mount, React executes your compone
 
 If your lazily initialized value can legitimately evaluate to `null` or `undefined` (for example, a DOM lookup or a nullable cache entry), checking `=== null` would re-run the initializer every render. Use a module-scoped `Symbol` sentinel instead:
 
-```javascript
+```jsx
 import { useRef } from 'react';
 
 const UNINITIALIZED = Symbol('uninitialized');

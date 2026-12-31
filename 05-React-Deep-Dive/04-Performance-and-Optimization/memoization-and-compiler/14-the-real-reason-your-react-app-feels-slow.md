@@ -20,7 +20,7 @@ Splitting a component improves maintainability, but it doesn't guarantee fewer r
 
 For example:
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
 
@@ -59,7 +59,7 @@ Avoid unnecessarily lifting state to a high-level component.
 
 **Less optimal:**
 
-```javascript
+```jsx
 function Dashboard() {
   const [search, setSearch] = useState("");
 
@@ -78,7 +78,7 @@ Every search update causes `Dashboard` to render.
 
 **Improved state ownership:**
 
-```javascript
+```jsx
 function SearchInput() {
   const [search, setSearch] = useState("");
 
@@ -100,7 +100,7 @@ If the table also needs the search value, keep it in the nearest common owner or
 
 Example:
 
-```javascript
+```jsx
 const filteredTransactions = useMemo(() => {
   return transactions.filter((tx) => tx.description.includes(search));
 }, [transactions, search]);
@@ -229,7 +229,7 @@ The key senior-level principle is:
 
 Consider:
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
 
@@ -293,7 +293,7 @@ Although the contents are identical, the references differ.
 
 **Fix:**
 
-```javascript
+```jsx
 function Parent() {
   const user = useMemo(
     () => ({
@@ -308,7 +308,7 @@ function Parent() {
 
 ### **Case 2: New function reference**
 
-```javascript
+```jsx
 <Child onClick={() => console.log("clicked")} />
 ```
 
@@ -316,7 +316,7 @@ The function is recreated on each parent render.
 
 **Fix:**
 
-```javascript
+```jsx
 const handleClick = useCallback(() => {
   console.log("clicked");
 }, []);
@@ -326,7 +326,7 @@ return <Child onClick={handleClick} />;
 
 ### **Case 3: Context update**
 
-```javascript
+```jsx
 const Child = React.memo(() => {
   const theme = useContext(ThemeContext);
 
@@ -338,7 +338,7 @@ If the consumed context changes, `Child` can render even though it is memoized.
 
 ### **Case 4: Child's own state changes**
 
-```javascript
+```jsx
 const Child = React.memo(function Child() {
   const [count, setCount] = useState(0);
 
@@ -362,7 +362,7 @@ Its own state updates still trigger rendering.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -385,7 +385,7 @@ Here, memoizing the function provides little benefit because the button itself i
 
 ### **When should you use it?**
 
-```javascript
+```jsx
 const UserList = React.memo(function UserList({ users, onSelect }) {
   return users.map((user) => (
     <button key={user.id} onClick={() => onSelect(user.id)}>
@@ -443,7 +443,7 @@ The browser performs style calculation, layout, paint and compositing as needed.
 
 ### **Example**
 
-```javascript
+```jsx
 function Dashboard() {
   console.log("Render phase");
 

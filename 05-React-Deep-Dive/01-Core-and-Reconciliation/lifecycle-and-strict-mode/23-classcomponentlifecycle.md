@@ -4,7 +4,7 @@ The **component lifecycle** refers to the stages a React class component goes th
 
 ### The Three Phases of a Component Lifecycle
 
-```
+```text
 [ Mounting ] ---> [ Updating ] ---> [ Unmounting ]
 
 ```
@@ -386,7 +386,7 @@ There are three improvements I would make.
 
 Your code:
 
-```javascript
+```jsx
 <button
   onClick={() =>
     this.setState({ count: this.state.count + 1 })
@@ -398,7 +398,7 @@ Your code:
 
 Better:
 
-```javascript
+```jsx
 <button
   onClick={() =>
     this.setState(prevState => ({
@@ -454,7 +454,7 @@ Do not interpret every repeated lifecycle log as a production bug.
 
 Here is a cleaner version of your example.
 
-```javascript
+```jsx
 import React, { Component } from "react";
 
 class LifecycleDemo extends Component {
@@ -622,7 +622,7 @@ Suppose a user types a document and the application automatically saves it after
 
 A class implementation might look like this:
 
-```javascript
+```jsx
 class DraftEditor extends React.Component {
   state = {
     content: ""

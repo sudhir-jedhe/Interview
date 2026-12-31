@@ -8,7 +8,7 @@ Instead of trying to sync state between sibling components directly, you move (l
 
 Imagine a temperature converter with two input boxes: **Celsius** and **Fahrenheit**. If each input keeps its own local state, they will quickly get out of sync.
 
-```
+```text
 ❌ BAD: Each sibling holds local state independently (Unsynced)
 
           ┌───────────────────────┐
@@ -29,7 +29,7 @@ Imagine a temperature converter with two input boxes: **Celsius** and **Fahrenhe
 
 Move the `temperature` and `scale` state up into the parent component.
 
-```
+```text
 ✅ GOOD: State lives in the shared parent and flows down as props
 
           ┌────────────────────────────────┐

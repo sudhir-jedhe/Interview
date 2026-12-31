@@ -51,3 +51,4 @@ console.log(result);
 let arr = [1, 2, 3, , 4];
 let newArr = arr.flat();
 console.log(newArr);
+```

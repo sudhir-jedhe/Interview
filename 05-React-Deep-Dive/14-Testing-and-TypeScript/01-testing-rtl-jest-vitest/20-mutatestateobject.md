@@ -93,7 +93,7 @@ export default function ArrayOfObjectsExample() {
     ...
 }
 
-```js
+```jsx
 import React from 'react'
 import { getRandomEmoji } from './utilities.js'
 
@@ -156,7 +156,7 @@ export function getRandomEmoji() {
 
 ```
 
-```html
+```jsx
 import React from 'react'
 
 // Don't rename the "App" component 
@@ -213,7 +213,7 @@ function App() {
 export default App
 ```
 
-```js
+```jsx
 import React from 'react'
 
 // Don't rename the "App" component 
@@ -261,7 +261,7 @@ export default App;
 
 ```
 
-```js
+```jsx
 import React from 'react'
 
 // Don't rename the "getRandomNumbers" component 

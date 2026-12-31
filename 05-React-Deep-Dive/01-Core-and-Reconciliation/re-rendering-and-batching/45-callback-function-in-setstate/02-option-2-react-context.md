@@ -1,6 +1,6 @@
 ### **Option 2: React Context**
 
-```javascript
+```jsx
 const BookingContext = createContext(null);
 
 function BookingProvider({ children }) {

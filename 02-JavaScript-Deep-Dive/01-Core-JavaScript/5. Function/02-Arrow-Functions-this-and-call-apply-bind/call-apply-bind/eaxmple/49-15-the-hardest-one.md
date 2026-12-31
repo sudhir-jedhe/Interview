@@ -20,17 +20,13 @@ const obj = {
 obj.show()()();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
 undefined
 undefined
 ```
-
-
-</details>
 
 ### Explanation
 

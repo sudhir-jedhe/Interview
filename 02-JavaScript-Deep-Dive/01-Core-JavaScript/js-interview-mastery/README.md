@@ -6,7 +6,7 @@ This repo is meant to be the **one place you review before an interview.**
 
 ## Structure — every topic is a folder of folders
 
-```
+```text
 <topic>/
   README.md          — index for this topic
   from-your-notes/    — your original standalone notes that matched this topic, copied in as-is (only present where applicable)

@@ -28,8 +28,7 @@ console.log(original[2]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -43,9 +42,6 @@ console.log(original[2]);
 1. Both `[...original]` and `Array.from(original)` create **shallow copies** of the array.
 2. Top-level primitive values (`1` and `4`) are copied by value. Mutating `copy1[0] = 100` or `copy2[2] = 400` does not affect `original[0]` or `original[2]`.
 3. However, nested objects/arrays (`[2, 3]`) are copied **by reference**. Modifying `copy1[1][0] = 99` mutates the nested array in memory, so `original[1][0]` becomes `99`.
-
-
-</details>
 
 ---
 
@@ -64,8 +60,7 @@ console.log(result);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [1, 10, 100000, 25, 5]
@@ -79,9 +74,6 @@ console.log(result);
 2. `numbers` is mutated in place to `[1, 10, 100000, 25, 5]`.
 3. `.map(x => x * 2)` produces `[2, 20, 200000, 50, 10]`.
 4. `.filter(x => x > 50)` strictly checks for values **greater than 50**, returning `[200000, 50]`. (Note: `50` is not strictly greater than `50`).
-
-
-</details>
 
 ---
 
@@ -108,8 +100,7 @@ console.log(countForOf);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -126,9 +117,6 @@ console.log(countForOf);
 * `map()` preserves sparse array structure, returning transformed elements at valid indexes while keeping empty slots as holes.
 
 1. ES6 iterative protocol constructs like `for...of` and `Array.from()` treat empty slots as `undefined` rather than skipping them. The loop runs for all indices from `0` through `5`, making `countForOf` equal to `6`.
-
-
-</details>
 
 ---
 
@@ -149,8 +137,7 @@ console.log(items);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ["a", "b"]
@@ -166,9 +153,6 @@ undefined
 2. Setting `items.length = 5` expands the array by creating sparse empty slots (not `undefined` values). Accessing `items[3]` returns `undefined`, but index `'3'` does not exist as an own property.
 3. `Object.keys(items)` returns only indices that exist as own properties: `["0", "1"]`.
 4. `items.push("e")` appends `"e"` at the current length index (`5`), resulting in index 2, 3, and 4 remaining sparse empty slots.
-
-
-</details>
 
 ---
 
@@ -202,8 +186,7 @@ console.log(emptySum);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 { A: 40, B: 20 }
@@ -217,6 +200,4 @@ console.log(emptySum);
 1. In the first `reduce`, `{}` is passed as the `initialValue`. On each iteration, the accumulator object `acc` is mutated by setting keys dynamically and returned for the next iteration.
 2. In the second `reduce`, no `initialValue` is provided. The array's **first element (`10`) becomes the initial accumulator**, and iteration starts at index `1` (`20`). `10 + 20 + 30 = 60`.
 3. **Crucial Rule:** Calling `.reduce()` on an empty array **without** an `initialValue` throws a `TypeError: Reduce of empty array with no initial value`. Because `0` was provided as the initial value in `emptySum`, it safely returns `0`.
-
-</details>
 

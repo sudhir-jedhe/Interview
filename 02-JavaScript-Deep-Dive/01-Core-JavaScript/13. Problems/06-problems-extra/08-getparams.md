@@ -45,8 +45,7 @@ console.log(getParams(url)); // Output: { algorithm: "array", datastructure: "li
 5. **`decodeURIComponent(pair[1])`:** The `decodeURIComponent` function is used to decode any encoded values, such as `%20` (space) or `%10` (tab).
 6. **Return value:** The function returns an object (`vars`) where the keys are the parameter names, and the values are their respective decoded values.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -54,9 +53,6 @@ console.log(getParams(url)); // Output: { algorithm: "array", datastructure: "li
   datastructure: "linked\tlist"
 }
 ```
-
-
-</details>
 
 ### Example with Edge Cases
 

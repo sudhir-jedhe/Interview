@@ -4,7 +4,7 @@
 
 Write a Node.js script that uses `process.nextTick`, `setImmediate`, and `setTimeout` such that the console output is **guaranteed** to be, in order:
 
-```
+```text
 sync
 nextTick
 immediate
@@ -41,7 +41,7 @@ setTimeout(() => console.log('timeout'), 10); // delay long enough to lose the r
 
 **Output (guaranteed):**
 
-```
+```text
 sync
 nextTick
 immediate

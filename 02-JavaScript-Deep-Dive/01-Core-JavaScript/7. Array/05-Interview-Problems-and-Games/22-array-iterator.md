@@ -579,8 +579,7 @@ const employees = [
 ];
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 {
@@ -597,9 +596,6 @@ const employees = [
     ]
 }
 ```
-
-
-</details>
 
 ### **Approach 1: Using reduce()**
 
@@ -729,15 +725,11 @@ This is closely related to question 4, but here the focus is understanding recur
 const arr = [1, [2, [3, 4], 5], [6, 7]];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5, 6, 7]
 ```
-
-
-</details>
 
 ### **Approach 1: Recursive function with accumulator**
 

@@ -13,7 +13,7 @@ The **Performance Monitor** displays live, real-time system metrics—including 
 * **DOM Nodes:** Total number of active nodes in memory (useful for detecting detached nodes).
 * **JS Event Listeners:** Total attached event handlers.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────┐
 │ Performance Monitor                                     │
 ├─────────────────────────────────────────────────────────┤

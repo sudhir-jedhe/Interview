@@ -2,8 +2,7 @@
 
 ## **1. Have you used any CSS preprocessors?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes, I have worked with CSS preprocessors such as **SASS (Syntactically Awesome Style Sheets)**.
 
@@ -45,9 +44,6 @@ $primary-color: blue;
 ```
 
 If the primary color changes, we update it in one place.
-
-
-</details>
 
 ## **2. What are the advantages of SASS over CSS?**
 
@@ -286,7 +282,7 @@ $primary-color: #2563eb;
 
 Use it in React:
 
-```javascript
+```jsx
 import "./Button.scss";
 
 function Button() {
@@ -708,7 +704,7 @@ Because both use the global `.button` class, styles can conflict depending on th
 
 React component:
 
-```javascript
+```jsx
 import styles from "./Header.module.css";
 
 function Header() {
@@ -751,7 +747,7 @@ $primary-color: blue;
 
 React:
 
-```javascript
+```jsx
 import styles from "./Header.module.scss";
 
 function Header() {

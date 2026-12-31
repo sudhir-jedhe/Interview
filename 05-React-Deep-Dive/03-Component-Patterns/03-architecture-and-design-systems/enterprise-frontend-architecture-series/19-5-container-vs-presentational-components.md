@@ -11,7 +11,7 @@ It separates:
 
 A presentational component receives data through props and displays it.
 
-```
+```jsx
 function EmployeeList({ employees, onSelect }) {
   return (
     <ul>
@@ -40,7 +40,7 @@ Responsibilities:
 
 A container handles data and passes it to the presentational component.
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function EmployeeContainer() {
@@ -101,7 +101,7 @@ function EmployeeContainer() {
 
 [promleeblog.com](https://www.promleeblog.com/blog/post/250-9-react-design-principle?utm_source=chatgpt.com)
 
-```
+```text
 EmployeeContainer
        |
        | Data + Callbacks
@@ -137,7 +137,7 @@ Modern React encourages composition and custom hooks. A component can handle dat
 
 For example:
 
-```
+```jsx
 function EmployeeListContainer() {
   const { employees, loading } = useEmployees();
 

@@ -8,7 +8,7 @@ Whether you configure source maps as **external** (separate `.map` files), **inl
 
 ### The Internal Processing Pipeline
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │ compilation.hooks.processAssets                              │
 │ Stage: PROCESS_ASSETS_STAGE_DEVTOOLING                       │

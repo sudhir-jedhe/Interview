@@ -9,7 +9,7 @@ An end-to-end frontend system design addresses both incoming and outgoing frame 
 
 ## 1. System Design Architecture for Frame Protection
 
-```
+```text
                                 INBOUND PROTECTION
                     (Preventing others from framing YOUR app)
                                        │
@@ -234,7 +234,7 @@ This architecture guarantees that untrusted micro-frontends (e.g., third-party p
 
 ## 1. System Architecture Diagram
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                             HOST APPLICATION                                │
 │                                                                             │

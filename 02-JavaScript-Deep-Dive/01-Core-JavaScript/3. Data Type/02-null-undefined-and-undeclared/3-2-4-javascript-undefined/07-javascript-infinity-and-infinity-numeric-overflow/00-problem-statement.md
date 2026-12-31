@@ -16,7 +16,7 @@ JavaScript provides three important special numeric values:
 | `-Infinity` | Negative infinity          |
 | `NaN`       | Not a valid numeric result |
 
-```
+```js
 console.log(typeof Infinity);  // "number"
 console.log(typeof -Infinity); // "number"
 console.log(typeof NaN);       // "number"
@@ -26,7 +26,7 @@ These are not separate JavaScript data types. All three belong to the `Number` t
 
 ### **Basic examples**
 
-```
+```js
 console.log(10 / 0);   // Infinity
 console.log(-10 / 0);  // -Infinity
 console.log(10 / -0);  // -Infinity
@@ -41,7 +41,7 @@ console.log(0 / 0);    // NaN
 
 ### **A. Division by zero**
 
-```
+```js
 console.log(100 / 0);   // Infinity
 console.log(-100 / 0);  // -Infinity
 
@@ -61,7 +61,7 @@ JavaScript uses IEEE 754 double-precision floating-point numbers for its standar
 
 When a calculation exceeds the largest representable finite Number, the result can become `Infinity` or `-Infinity`.
 
-```
+```js
 console.log(Number.MAX_VALUE);
 // Approximately 1.7976931348623157e+308
 
@@ -76,7 +76,7 @@ This is called **numeric overflow**.
 
 ### **C. Mathematical operations**
 
-```
+```js
 console.log(Math.pow(10, 309));
 // Infinity
 
@@ -105,7 +105,7 @@ These two constants are frequently confused in JavaScript interviews.
 
 ### **Example 1: **`Number.MAX_VALUE`
 
-```
+```js
 console.log(Number.MAX_VALUE);
 // 1.7976931348623157e+308
 
@@ -120,7 +120,7 @@ Adding `1` does not change the result because `1` is too small to affect this en
 
 ### **Example 2: **`Number.MAX_SAFE_INTEGER`
 
-```
+```js
 console.log(Number.MAX_SAFE_INTEGER);
 // 9007199254740991
 
@@ -137,7 +137,7 @@ This means integer precision is no longer guaranteed beyond the safe integer ran
 
 ### **Checking safe integers**
 
-```
+```js
 console.log(Number.isSafeInteger(100));
 // true
 
@@ -161,7 +161,7 @@ console.log(Number.isInteger(9007199254740992));
 
 JavaScript supports arithmetic operations involving infinity.
 
-```
+```js
 console.log(Infinity + 100);
 // Infinity
 
@@ -180,7 +180,7 @@ console.log(-Infinity * 10);
 
 ### **Important edge cases**
 
-```
+```js
 console.log(Infinity + Infinity);
 // Infinity
 
@@ -206,7 +206,7 @@ Because subtracting two infinite values does not produce a uniquely defined fini
 
 ### **Comparison behavior**
 
-```
+```js
 console.log(Infinity > 1000000);
 // true
 
@@ -233,7 +233,7 @@ JavaScript provides useful Number methods.
 
 Checks whether a value is a finite Number.
 
-```
+```js
 console.log(Number.isFinite(100));
 // true
 
@@ -256,7 +256,7 @@ It does not perform type coercion.
 
 The global function converts the value to a Number before checking.
 
-```
+```js
 console.log(isFinite(100));
 // true
 
@@ -289,7 +289,7 @@ console.log(isFinite(Infinity));
 
 ### **C. **`Number.isNaN()`** vs **`Number.isFinite()`
 
-```
+```js
 console.log(Number.isNaN(NaN));
 // true
 
@@ -315,7 +315,7 @@ Some decimal fractions cannot be represented exactly in binary.
 
 For example:
 
-```
+```js
 console.log(0.1 + 0.2);
 // 0.30000000000000004
 
@@ -331,7 +331,7 @@ When they are added, the result is slightly different from the exact decimal val
 
 ### **Another example**
 
-```
+```js
 console.log(0.3 - 0.2);
 // 0.09999999999999998
 

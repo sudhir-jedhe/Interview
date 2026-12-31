@@ -52,3 +52,4 @@ var v = [1, 2, 3, 0, 2];
 console.log(maximumProfit(v));
 
 // This code is contributed by Tapesh(tapeshdua420)
+```

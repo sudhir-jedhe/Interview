@@ -14,7 +14,7 @@ The attribute name comes first.
 The value is enclosed in quotes (either single or double quotes are acceptable, but double quotes are most common).
 For example:
 
-```js
+```html
 <img src="image.jpg" alt="A beautiful image">
 ```
 
@@ -29,7 +29,7 @@ Below are some of the most commonly used HTML attributes:
 **Purpose** The id attribute uniquely identifies an HTML element within the document.
 Usage: Used for styling, linking to specific parts of a page, or referencing elements in JavaScript.
 
-```js
+```html
 <div id="main-container">Welcome to my site</div>
 ```
 
@@ -37,7 +37,7 @@ Usage: Used for styling, linking to specific parts of a page, or referencing ele
 **Purpose** The class attribute is used to assign one or more class names to an HTML element. It allows you to style multiple elements with the same class in CSS or target them in JavaScript.
 Usage: Can be used for styling, JavaScript functions, or grouping similar elements.
 
-```js
+```html
 <p class="highlighted-text">This is a highlighted paragraph.</p>
 ```
 
@@ -45,7 +45,7 @@ Usage: Can be used for styling, JavaScript functions, or grouping similar elemen
 **Purpose** The href attribute specifies the destination URL for an anchor (`<a>`) element.
 Usage: Used for links.
 
-```js
+```html
 <a href="https://www.example.com">Visit our website</a>
 ```
 
@@ -53,7 +53,7 @@ Usage: Used for links.
 **Purpose** The src attribute specifies the source of an external file, such as an image, video, or script.
 Usage: Commonly used in `<img>`, `<script>`, and `<video>` tags.
 
-```js
+```html
 <img src="logo.png" alt="Logo">
 ```
 
@@ -61,7 +61,7 @@ Usage: Commonly used in `<img>`, `<script>`, and `<video>` tags.
 **Purpose** The alt attribute provides alternative text for an image, which is shown if the image fails to load or is used by screen readers for accessibility purposes.
 Usage: Used in `<img>` elements to improve accessibility.
 
-```js
+```html
 <img src="image.jpg" alt="Description of the image">
 ```
 
@@ -69,7 +69,7 @@ Usage: Used in `<img>` elements to improve accessibility.
 **Purpose** The style attribute allows inline CSS to be applied to an element.
 Usage: Used for quick styling of individual elements directly in the HTML.
 
-```js
+```html
 <p style="color: red; font-size: 20px;">This text is red and large.</p>
 ```
 
@@ -77,7 +77,7 @@ Usage: Used for quick styling of individual elements directly in the HTML.
 **Purpose** The name attribute specifies the name of an HTML element. It is commonly used in forms to identify the element's value when submitting data to a server.
 Usage: Used in form elements like `<input>`, `<select>`, `<textarea>`, etc.
 
-```js
+```html
 <input type="text" name="username" placeholder="Enter your username">
 ```
 
@@ -85,7 +85,7 @@ Usage: Used in form elements like `<input>`, `<select>`, `<textarea>`, etc.
 **Purpose** The value attribute specifies the value of an input element or option in a form.
 Usage: Used for form elements like `<input>, <button>, <option>`, etc.
 
-```js
+```html
 <input type="radio" name="gender" value="male"> Male
 <input type="radio" name="gender" value="female"> Female
 ```
@@ -94,7 +94,7 @@ Usage: Used for form elements like `<input>, <button>, <option>`, etc.
 **Purpose** The target attribute specifies where to open a linked document. It is often used with the `<a>` tag.
 Usage: Common values include \_blank (open in a new tab) and \_self (default, open in the same tab).
 
-```js
+```html
 <a href="https://www.example.com" target="_blank">
   Open in new tab
 </a>
@@ -104,7 +104,7 @@ Usage: Common values include \_blank (open in a new tab) and \_self (default, op
 **Purpose** The type attribute specifies the type of an input element or a button.
 Usage: Common with`<input>, <button>, <form>`, etc.
 
-```js
+```html
 <input type="email" name="user-email" placeholder="Enter your email">
 <button type="submit">Submit</button>
 ```
@@ -113,7 +113,7 @@ Usage: Common with`<input>, <button>, <form>`, etc.
 **Purpose** The placeholder attribute provides a hint or a short description of the expected value in an input field.
 Usage: Often used with form elements like `<input> and <textarea>`.
 
-```js
+```html
 <input type="text" placeholder="Enter your name">
 ```
 
@@ -121,7 +121,7 @@ Usage: Often used with form elements like `<input> and <textarea>`.
 **Purpose** The disabled attribute disables an input element, preventing user interaction.
 Usage: Can be used on form elements, buttons, and other interactive components.
 
-```js
+```html
 <button disabled>Can't click this</button>
 ```
 
@@ -129,7 +129,7 @@ Usage: Can be used on form elements, buttons, and other interactive components.
 **Purpose**: The checked attribute specifies that a checkbox or radio button should be pre-selected when the page loads.
 Usage: Used with <`input type="checkbox"> or <input type="radio">`.
 
-```js
+```html
 <input type="checkbox" checked> I agree to the terms
 ```
 
@@ -137,7 +137,7 @@ Usage: Used with <`input type="checkbox"> or <input type="radio">`.
 **Purpose** The maxlength attribute specifies the maximum number of characters allowed in an input field.
 Usage: Used in text-based input fields to limit the number of characters a user can enter.
 
-```js
+```html
 <input type="text" maxlength="10" placeholder="Max 10 characters">
 ```
 
@@ -145,7 +145,7 @@ Usage: Used in text-based input fields to limit the number of characters a user 
 **Purpose** The lang attribute specifies the language of the content in an HTML document or element.
 Usage: Useful for improving accessibility and for search engines to understand the language of your content.
 
-```js
+```html
 <html lang="en">
   <body>
     <p>This page is in English.</p>
@@ -165,7 +165,7 @@ There are also several global attributes that can be used on almost any HTML ele
 **aria-\***: Attributes used to improve accessibility for screen readers (e.g., aria-label, aria-hidden).
 Example of using data-\*:
 
-```js
+```html
 <button data-id="123" data-name="submit-button">
   Click Me
 </button>

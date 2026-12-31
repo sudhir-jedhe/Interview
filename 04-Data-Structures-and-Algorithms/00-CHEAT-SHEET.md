@@ -8,12 +8,12 @@
 
 | Structure | Access | Search | Insert | Delete | Typical Use |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Array** | $O(1)$ | $O(n)$ | $O(n)$ *(push $O(1)$)* | $O(n)$ | Contiguous storage, stacks |
-| **Hash Map / Set** | — | $O(1)$ avg | $O(1)$ avg | $O(1)$ avg | Caching, frequency count, dedup |
-| **Linked List** | $O(n)$ | $O(n)$ | $O(1)$ at head | $O(1)$ w/ ref | LRU cache, queues |
-| **Binary Heap** | Peek $O(1)$ | $O(n)$ | $O(\log n)$ | $O(\log n)$ | Top-K, Dijkstra, schedulers |
-| **BST (balanced)** | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | $O(\log n)$ | Ordered lookups, range queries |
-| **Trie** | $O(L)$ | $O(L)$ | $O(L)$ | $O(L)$ | Autocomplete, prefix matching |
+| **Array** | `O(1)` | `O(n)` | `O(n)` *(push `O(1)`)* | `O(n)` | Contiguous storage, stacks |
+| **Hash Map / Set** | — | `O(1)` avg | `O(1)` avg | `O(1)` avg | Caching, frequency count, dedup |
+| **Linked List** | `O(n)` | `O(n)` | `O(1)` at head | `O(1)` w/ ref | LRU cache, queues |
+| **Binary Heap** | Peek `O(1)` | `O(n)` | `O(log n)` | `O(log n)` | Top-K, Dijkstra, schedulers |
+| **BST (balanced)** | `O(log n)` | `O(log n)` | `O(log n)` | `O(log n)` | Ordered lookups, range queries |
+| **Trie** | `O(L)` | `O(L)` | `O(L)` | `O(L)` | Autocomplete, prefix matching |
 
 ---
 
@@ -46,20 +46,21 @@
 
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
-### Q1. When is QuickSort's worst case $O(n^2)$, and which algorithm guarantees $O(n \log n)$ worst-case?
-<details><summary>Show Answer</summary>
+### Q1. When is QuickSort's worst case `O(n^2)`, and which algorithm guarantees `O(n log n)` worst-case?
 
-QuickSort degrades to $O(n^2)$ on already-sorted inputs with a bad pivot (first/last element). **Merge Sort** and **Heap Sort** guarantee $O(n \log n)$ worst-case (Merge Sort is stable, uses $O(n)$ extra space).
-</details>
+> **Answer:**
+
+QuickSort degrades to `O(n^2)` on already-sorted inputs with a bad pivot (first/last element). **Merge Sort** and **Heap Sort** guarantee `O(n log n)` worst-case (Merge Sort is stable, uses `O(n)` extra space).
 
 ### Q2. In JavaScript, why is `arr.shift()` risky inside a BFS loop?
-<details><summary>Show Answer</summary>
 
-`Array.prototype.shift()` is **$O(n)$** because it re-indexes all remaining elements. Use a head index pointer (`const node = q[head++]`) for true $O(1)$ dequeue.
-</details>
+> **Answer:**
+
+`Array.prototype.shift()` is **`O(n)`** because it re-indexes all remaining elements. Use a head index pointer (`const node = q[head++]`) for true `O(1)` dequeue.
 
 ### Q3. What distinguishes Memoization from Tabulation in Dynamic Programming?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 **Memoization** is top-down (recursion + cache, computes only needed states). **Tabulation** is bottom-up (iterative table, avoids call-stack overflow and often allows space compression).
-</details>
+

@@ -1,4 +1,4 @@
-```js
+```jsx
 // This is a React Quiz from BFE.dev 
 
 import * as React from 'react'
@@ -43,8 +43,7 @@ const root = createRoot(document.getElementById('root'));
 root.render(<App/>)
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "App"
@@ -59,9 +58,6 @@ root.render(<App/>)
 "D"
 
 ```
-
-
-</details>
 
 ---
 

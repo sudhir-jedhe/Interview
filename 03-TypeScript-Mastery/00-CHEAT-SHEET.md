@@ -54,19 +54,20 @@ type Getters<T> = {
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Why does `type` work better than `interface` for unions, and when is `interface` preferred?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `type` handles unions, tuples, intersections, conditional/mapped types. `interface` supports **declaration merging** (`declare module`) and slightly faster compiler caching for large object hierarchies.
-</details>
 
 ### Q2. What does `T extends U ? X : Y` do when `T` is a union `A | B`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 It **distributes** over naked type parameters: `(A extends U ? X : Y) | (B extends U ? X : Y)`. Wrap in a tuple `[T] extends [U]` to disable distribution.
-</details>
 
 ### Q3. What is the difference between `satisfies` and a type annotation `: Type`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `: Type` **widens** the variable to `Type` (losing literal keys). `satisfies Type` **validates** compatibility while preserving the narrowest inferred literal type.
-</details>
+

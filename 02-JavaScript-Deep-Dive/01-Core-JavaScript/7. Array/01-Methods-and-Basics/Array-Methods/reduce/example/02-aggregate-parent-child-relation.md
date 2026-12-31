@@ -64,7 +64,6 @@ const getKey = (obj, key) => {
   }
 };
 
-
 Input:
 // map after aggregation
 const map = {
@@ -185,8 +184,7 @@ const data = [
 
 ***
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -214,11 +212,7 @@ const data = [
 
 ***
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function buildTree(data) {
@@ -250,9 +244,6 @@ console.log(buildTree(data));
 
 ***
 
-
-</details>
-
 # Example 2: Aggregate Child Sales into Parent
 
 ### Input
@@ -282,8 +273,7 @@ const categories = [
 
 ***
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 [
@@ -298,11 +288,7 @@ Parent gets total from children.
 
 ***
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function aggregateSales(data) {
@@ -328,9 +314,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 # Example 3: Employee → Manager Aggregation
 
@@ -380,8 +363,7 @@ const result = employees.reduce(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -390,9 +372,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # React Example
 
@@ -530,8 +509,7 @@ console.log(tree);
 
 ***
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -567,9 +545,6 @@ Electronics
 ```
 
 ***
-
-
-</details>
 
 # 2. Flatten Hierarchical Parent-Child Data
 
@@ -628,8 +603,7 @@ const flattened =
 console.log(flattened);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -663,9 +637,6 @@ console.log(flattened);
 
 ***
 
-
-</details>
-
 # 3. Flatten While Preserving Parent Information
 
 Useful for tables and reporting.
@@ -695,8 +666,7 @@ function flattenTree(nodes) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -729,9 +699,6 @@ function flattenTree(nodes) {
 ```
 
 ***
-
-
-</details>
 
 # React Example: Display Aggregated Tree Data
 

@@ -390,8 +390,7 @@ Promise.resolve().then(() => {
 console.log("4");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -400,9 +399,6 @@ console.log("4");
 2
 
 ```
-
-
-</details>
 
 ### Step-by-Step Execution
 
@@ -441,8 +437,7 @@ foo();
 console.log("8");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -455,9 +450,6 @@ console.log("8");
 4
 
 ```
-
-
-</details>
 
 ### Step-by-Step Execution
 
@@ -504,8 +496,7 @@ Promise.resolve().then(() => {
 setTimeout(() => console.log("Timeout 2"), 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Promise 1
@@ -515,9 +506,6 @@ Timeout 1
 Timeout 2
 
 ```
-
-
-</details>
 
 ### Step-by-Step Execution
 
@@ -557,8 +545,7 @@ Promise.resolve().then(() => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Top-level Promise
@@ -567,9 +554,6 @@ Promise inside Timeout
 Timeout 2
 
 ```
-
-
-</details>
 
 ### Step-by-Step Execution
 

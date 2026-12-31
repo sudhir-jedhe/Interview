@@ -2,8 +2,7 @@
 
 ## **1. Why does Fetch resolve for HTTP 500 while Axios rejects?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Fetch rejects only when a network-level error occurs, such as a network failure or an invalid request URL. It does not automatically reject for HTTP error status codes like 400, 401, 404, or 500.
 
@@ -33,13 +32,9 @@ Your customer API returns HTTP 500. Without checking `response.ok`, your applica
 
 **Senior-level point:** Always centralize HTTP status validation in your API client rather than repeating it in every component.
 
-
-</details>
-
 ## **2. What happens if **`response.json()`** is called twice?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Fetch response bodies are streams. Once the body is consumed, it cannot be consumed again.
 
@@ -78,13 +73,9 @@ const data2 = await clonedResponse.json();
 
 **Senior-level point:** Avoid unnecessary response cloning because it can increase memory usage.
 
-
-</details>
-
 ## **3. Why can't we directly make the **`useEffect`** callback async?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An async function always returns a Promise.
 
@@ -132,13 +123,9 @@ useEffect(() => {
 
 **Senior-level point:** Keep the effect callback synchronous and define the asynchronous operation inside it.
 
-
-</details>
-
 ## **4. What happens if the dependency array is omitted?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The effect executes after every committed render.
 
@@ -172,13 +159,9 @@ useEffect(() => {
 
 **Senior-level point:** Include every reactive value used by the effect in its dependency array. Don't use an empty array simply to suppress dependency warnings.
 
-
-</details>
-
 ## **5. How does React Strict Mode expose duplicate API calls?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In React 18 and later, Strict Mode performs an additional effect setup and cleanup cycle in development to identify unsafe side effects.
 
@@ -234,13 +217,9 @@ Your application loads customer information when the dashboard opens. Strict Mod
 
 **Senior-level point:** Do not disable Strict Mode just to hide duplicate requests. Design effects to tolerate setup and cleanup correctly. Also remember that aborting a request does not guarantee that the server never received it.
 
-
-</details>
-
 ## **6. What happens if the API returns 204 No Content?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 HTTP 204 means the request succeeded, but the server returned no response body.
 
@@ -276,13 +255,9 @@ A user deletes a customer record. The backend returns 204 because there is no da
 
 Your React application should update the UI without trying to parse a nonexistent response body.
 
-
-</details>
-
 ## **7. How do you handle an empty array versus a null response?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An empty array and null represent different situations.
 
@@ -319,13 +294,9 @@ function CustomerList({ customers }) {
 
 **Senior-level point:** Distinguish between loading, successful empty results, missing data, and API errors.
 
-
-</details>
-
 ## **8. Why should API response data be validated?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Never assume that an API always returns the expected structure.
 
@@ -384,13 +355,9 @@ async function getCustomer() {
 
 **Senior-level point:** Validate untrusted API responses at the application boundary, especially when handling financial, customer, or critical business data.
 
-
-</details>
-
 ## **9. What is the difference between AbortError and a network error?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 | AbortError                                           | Network error                                                      |
 | ---------------------------------------------------- | ------------------------------------------------------------------ |
@@ -427,13 +394,9 @@ try {
 
 **Senior-level point:** Do not treat intentional cancellation as a user-facing API failure.
 
-
-</details>
-
 ## **10. Can useState updates be batched after an asynchronous API response?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. React 18 introduced automatic batching for updates from asynchronous operations, including Promise callbacks, timers, and native event handlers when using the modern root API.
 
@@ -469,7 +432,4 @@ setCount(prev => prev + 1);
 ```
 
 **Senior-level point:** Batching reduces unnecessary renders, but it does not make state updates synchronous.
-
-
-</details>
 

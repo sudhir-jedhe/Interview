@@ -98,7 +98,7 @@ export const store = createStore(userReducer, applyMiddleware(thunk));
 
 ### 3. React Component (`UserDirectoryOldRedux.jsx`)
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import { store, fetchUsers } from './store';

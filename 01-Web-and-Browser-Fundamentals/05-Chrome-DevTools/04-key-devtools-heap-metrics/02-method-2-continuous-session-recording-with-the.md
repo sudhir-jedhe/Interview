@@ -11,7 +11,7 @@ If you need to correlate JS Heap growth with specific user events, network calls
 5. Periodically click the **Collect Garbage** (trash can icon) in DevTools to force GC passes.
 6. Click **Stop** to end the recording.
 
-```
+```text
 Top Config Bar: [ 🔘 Record ] [ 🧹 Collect Garbage ]  ☑️ Memory  ☑️ Screenshots
 
 ```
@@ -20,7 +20,7 @@ Top Config Bar: [ 🔘 Record ] [ 🧹 Collect Garbage ]  ☑️ Memory  ☑️ 
 
 The recording generates a **JS Heap timeline chart** below the main flamechart:
 
-```
+```text
 JS Heap Line Chart:
   ▲
   │     /|    /|    /|    /|    <-- Sawtooth pattern (Healthy GC)

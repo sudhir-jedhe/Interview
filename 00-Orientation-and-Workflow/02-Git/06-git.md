@@ -6,8 +6,7 @@ Git branching, pull requests, merge conflicts, and branching strategies are repe
 
 # 1. What is Git?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Git is a distributed version control system used to:
 
@@ -20,9 +19,6 @@ Git is a distributed version control system used to:
 ```
 
 ***
-
-
-</details>
 
 # 2. Difference Between Git and GitHub
 
@@ -1336,8 +1332,7 @@ These are the types of **real-world Git scenarios** commonly asked in interviews
 
 > You raise a PR and Git shows merge conflicts. What would you do?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 1. Pull latest changes from main
@@ -1367,17 +1362,13 @@ git rebase main
 
 ***
 
-
-</details>
-
 # Scenario 2: Accidentally Committed to Main Branch
 
 ### Question
 
 > You accidentally committed code directly to main.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 If not pushed:
 
@@ -1403,17 +1394,13 @@ Avoid rewriting shared history.
 
 ***
 
-
-</details>
-
 # Scenario 3: Need One Commit from Another Branch
 
 ### Question
 
 > You only need one bug-fix commit from another branch.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use:
 
@@ -1433,17 +1420,13 @@ Use cherry-pick.
 
 ***
 
-
-</details>
-
 # Scenario 4: Production Bug Found
 
 ### Question
 
 > Production application is down. What Git strategy would you follow?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 1. Create hotfix branch
@@ -1461,17 +1444,13 @@ git checkout -b hotfix/payment-bug
 
 ***
 
-
-</details>
-
 # Scenario 5: Wrong Branch Development
 
 ### Question
 
 > Worked 4 hours on the wrong branch.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Save work:
 
@@ -1493,17 +1472,13 @@ git stash pop
 
 ***
 
-
-</details>
-
 # Scenario 6: Recover Deleted Commit
 
 ### Question
 
 > You accidentally deleted commits using hard reset.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use:
 
@@ -1533,17 +1508,13 @@ git reset --hard HEAD@{2}
 
 ***
 
-
-</details>
-
 # Scenario 7: Two Developers Changed Same File
 
 ### Question
 
 > Another developer modified the same component. Merge conflict occurs.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Review both changes
@@ -1569,17 +1540,13 @@ without understanding impact.
 
 ***
 
-
-</details>
-
 # Scenario 8: Feature Branch Behind Main
 
 ### Question
 
 > Your feature branch is two weeks old.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Synchronise frequently.
 
@@ -1604,17 +1571,13 @@ Easier integration
 
 ***
 
-
-</details>
-
 # Scenario 9: PR Has 50 Small Commits
 
 ### Question
 
 > Before merge, how do you clean commit history?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Interactive rebase:
 
@@ -1638,17 +1601,13 @@ Clean commit history
 
 ***
 
-
-</details>
-
 # Scenario 10: Find Bug Introduction Commit
 
 ### Question
 
 > Application worked yesterday but fails today. How do you find the bad commit?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use:
 
@@ -1668,17 +1627,13 @@ Git performs binary search through commits.
 
 ***
 
-
-</details>
-
 # Scenario 11: CI Build Failing After Merge
 
 ### Question
 
 > Code merged successfully but build fails.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Check pipeline logs
@@ -1700,17 +1655,13 @@ git revert commit-id
 
 ***
 
-
-</details>
-
 # Scenario 12: Multiple Developers on Same Feature
 
 ### Question
 
 > Five developers are working on the same feature.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Recommended:
 
@@ -1728,17 +1679,13 @@ Avoid direct commits to main.
 
 ***
 
-
-</details>
-
 # Scenario 13: Keep Branch Updated
 
 ### Question
 
 > How do you avoid large merge conflicts?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Pull frequently
@@ -1756,17 +1703,13 @@ This aligns with internal guidance recommending feature isolation and regular in
 
 ***
 
-
-</details>
-
 # Scenario 14: PR Review Comment Requests Changes
 
 ### Question
 
 > Reviewer asks for changes after PR creation.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Update feature branch
@@ -1782,9 +1725,6 @@ git push
 ```
 
 ***
-
-
-</details>
 
 # Most Asked Git Scenario Questions
 
@@ -2068,8 +2008,7 @@ This API-gateway + JWT validation model appears in several interview examples. [
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ### HTTPS
 
@@ -2108,9 +2047,6 @@ Reject duplicates.
 Replay-risk mitigation using short-lived tokens and token identifiers is discussed in interview content. [\[Diksha Sha...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/11-Feb/Diksha%20Shaw_00002450_AI_Inteview_Evaluation.pdf?web=1), [\[Kumar Sake...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HiTech-SLF%20AI-interview%20reports/Kumar%20Saket_00002154_AI_Inteview_Evaluation.pdf?web=1)
 
 ***
-
-
-</details>
 
 # Scenario 6: Secret Key Leaked
 
@@ -2162,8 +2098,7 @@ Key rotation and secure secret storage are specifically mentioned in interview e
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Store sessions:
 
@@ -2191,9 +2126,6 @@ Only Mobile Refresh Token
 Laptop remains active.
 
 ***
-
-
-</details>
 
 # Scenario 8: Admin vs User Access
 
@@ -2282,8 +2214,7 @@ Force Logout
 
 > What validations should happen before accepting JWT?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 1. Signature Validation
@@ -2306,9 +2237,6 @@ Force Logout
 JWT validation using issuer, audience, signature, expiration, claims and roles is repeatedly mentioned in enterprise interview material. [\[Siddhi Ahi...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HiTech-SLF%20AI-interview%20reports/Siddhi%20Ahire_00002425_AI_Inteview_Evaluation.pdf?web=1), [\[Diksha Sha...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/11-Feb/Diksha%20Shaw_00002450_AI_Inteview_Evaluation.pdf?web=1), [\[Jitendra K...Evaluation \| PDF\]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/Masterclass%203/Java/Jitendra%20Kumar%20Singh_Java_AI_Inteview_Evaluation.pdf?web=1)
 
 ***
-
-
-</details>
 
 # Senior-Level JWT Interview Answer
 

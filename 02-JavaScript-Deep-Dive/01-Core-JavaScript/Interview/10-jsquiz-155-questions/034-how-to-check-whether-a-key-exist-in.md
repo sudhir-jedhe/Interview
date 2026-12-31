@@ -2,7 +2,7 @@
 
 ## Question 33. How to check whether a key exist in a JavaScript object or not
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Let say we have `person` object with property **name** and **age**
 
@@ -41,6 +41,4 @@ console.log(person.hasOwnProperty("toString")); // print false
 console.log(person.hasOwnProperty("name")); // print true
 console.log(person.hasOwnProperty("salary")); // print false
 ```
-
-</details>
 

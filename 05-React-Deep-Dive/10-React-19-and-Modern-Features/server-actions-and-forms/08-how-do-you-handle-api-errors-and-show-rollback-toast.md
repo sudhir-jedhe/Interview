@@ -4,7 +4,7 @@ When an async Action fails in React 19, `useOptimistic` automatically discards t
 
 ### Recommended Architecture
 
-```
+```text
 [ User Submits Form ] 
          │
          ├── 1. `setOptimistic(newItem)` ──► Instant UI update (0ms)

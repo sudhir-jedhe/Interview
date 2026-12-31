@@ -11,7 +11,7 @@ var person = (new User("xyz")["location"] = "USA");
 console.log(person);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output of above code would be `"USA"`. Here `new User("xyz")` creates a brand new object and created property `location` on that and `USA` has been assigned to object property location and that has been referenced by the person.
 
@@ -30,6 +30,4 @@ var foo = new User("xyz");
 foo["location"] = "USA";
 // the console will show you that the result of this is "USA"
 ```
-
-</details>
 

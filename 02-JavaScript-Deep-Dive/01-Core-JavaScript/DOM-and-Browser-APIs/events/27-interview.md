@@ -8,7 +8,7 @@ When an event (like a click, keypress, or hover) occurs on a DOM element, it doe
 
 According to the official W3C DOM standard, every event flows through the following sequential phases:
 
-```
+```text
                   ┌───────────────────────────────┐
                   │            DOCUMENT           │
                   └───────────────┬───────────────┘

@@ -134,8 +134,7 @@ console.log(direction()); // North
 console.log(direction()); // East
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 North
@@ -145,9 +144,6 @@ West
 North
 East
 ```
-
-
-</details>
 
 ## **4. Step-by-Step Explanation**
 

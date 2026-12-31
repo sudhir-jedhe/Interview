@@ -10,3 +10,4 @@ function gfg() {
 
 // 6 digit
 // Math.random()).substring(2, 8)
+```

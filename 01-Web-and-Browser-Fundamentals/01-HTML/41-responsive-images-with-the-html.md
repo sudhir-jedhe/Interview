@@ -12,7 +12,7 @@ The `<picture>` element allows the browser to select an appropriate image based 
 
 **React example:**
 
-```javascript
+```jsx
 function HeroSection() {
   return (
     <section className="hero">
@@ -97,7 +97,7 @@ hero-desktop.png
 
 You can also implement this using CSS background images.
 
-```javascript
+```jsx
 function HeroSection() {
   return (
     <section className="hero-banner">
@@ -295,7 +295,7 @@ The design team provides:
 
 React implementation:
 
-```javascript
+```jsx
 function HeroBanner() {
   return (
     <section className="hero">
@@ -385,8 +385,7 @@ I use srcset for resolution optimization and picture for art direction or format
 
 **Interviewer:** If you already have CSS media queries, why do you need `srcset` or `<picture>`?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CSS media queries mainly control presentation and layout. The picture element and srcset provide browser-native image source selection.
 
@@ -398,6 +397,4 @@ They help the browser choose an appropriate image resource rather than simply re
 - `<picture>` = Different image sources, crops or formats.
 - `sizes` = Expected rendered image width.
 - CSS media queries = Responsive styling.
-
-</details>
 

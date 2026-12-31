@@ -2,8 +2,7 @@
 
 ## **1. What are the main features of Node.js that make it suitable for backend development?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js is an open-source JavaScript runtime built on Google's V8 engine. It allows developers to execute JavaScript outside the browser, primarily for backend applications.
 
@@ -70,9 +69,6 @@ Node.js is not automatically faster than Java, .NET or other backend technologie
 
 **Answer:** The main JavaScript thread cannot process other JavaScript callbacks during that time. Other requests may experience increased latency. I would profile the operation and consider worker threads, a separate processing service, or breaking the work into smaller batches.
 
-
-</details>
-
 ## **2. How does Node.js handle asynchronous operations?**
 
 Node.js uses an event-driven, non-blocking I/O model supported by the event loop and Libuv.
@@ -89,8 +85,7 @@ setTimeout(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -99,9 +94,6 @@ Timer completed
 ```
 
 The timer callback is scheduled for later. Node.js does not stop executing the remaining synchronous JavaScript while waiting.
-
-
-</details>
 
 ### **How asynchronous execution works**
 

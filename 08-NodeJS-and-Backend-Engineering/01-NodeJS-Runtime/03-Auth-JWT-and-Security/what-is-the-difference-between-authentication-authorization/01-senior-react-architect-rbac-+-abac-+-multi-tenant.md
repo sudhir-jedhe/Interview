@@ -427,7 +427,7 @@ After login, an API can return:
 
 ### **Step 1: Create an authorization context**
 
-```javascript
+```jsx
 import {
   createContext,
   useContext

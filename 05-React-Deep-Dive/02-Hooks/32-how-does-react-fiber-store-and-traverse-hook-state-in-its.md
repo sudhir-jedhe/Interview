@@ -45,7 +45,7 @@ function UserProfile() {
 
 Fiber constructs and maintains the chain:
 
-```
+```text
 FiberNode (UserProfile)
   │
   └── .memoizedState
@@ -65,7 +65,7 @@ FiberNode (UserProfile)
 
 React swaps its internal hook dispatcher (`ReactCurrentDispatcher.current`) depending on whether the component is mounting or updating.
 
-```
+```text
                   Component Renders
                           │
           Is currentFiber === null ?
@@ -134,7 +134,7 @@ Because hooks rely strictly on **pointer advancement (`currentHook = currentHook
 * **Conditional Hook Call:**
 If a hook inside an `if` statement is skipped on update, the list offset shifts by 1.
 
-```
+```text
 Mount:   [Hook 1: useState] -> [Hook 2: useEffect (Conditional)] -> [Hook 3: useState]
 Update:  [Hook 1: useState] -> [Hook 3's code runs, but reads Hook 2's slot!]
 

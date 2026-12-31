@@ -12,7 +12,7 @@ show.call(null, [1, 2, 3]);
 
 Output:
 
-```
+```text
 [[1, 2, 3]]
 ```
 
@@ -24,7 +24,7 @@ show.call(null, ...[1, 2, 3]);
 
 Output:
 
-```
+```text
 [1, 2, 3]
 ```
 

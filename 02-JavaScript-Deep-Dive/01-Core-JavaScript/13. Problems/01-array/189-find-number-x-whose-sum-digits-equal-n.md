@@ -101,3 +101,4 @@ function findNumberWithDigitSum(N) {
 
 const N = 100000001; // Choose a desired digit sum
 console.log(findNumberWithDigitSum(N)); // Find the smallest number with that digit sum and output it
+```

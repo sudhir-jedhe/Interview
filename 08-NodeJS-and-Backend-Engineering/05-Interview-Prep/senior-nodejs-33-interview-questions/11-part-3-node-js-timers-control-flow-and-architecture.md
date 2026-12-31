@@ -2,8 +2,7 @@
 
 ## **11. What are some commonly used timing features of Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js provides several timer functions to schedule execution of callbacks.
 
@@ -15,9 +14,6 @@ The commonly used timing features are:
 4. `clearTimeout()`
 5. `clearInterval()`
 6. `clearImmediate()`
-
-
-</details>
 
 ### **1. **`setTimeout()`
 
@@ -173,8 +169,7 @@ This demonstrates the timer concept, but for a production banking system I would
 
 ## **12. Explain the steps of how Control Flow controls function calls.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Control flow refers to the order in which functions and statements execute in an application.
 
@@ -187,9 +182,6 @@ Control flow determines:
 - Which functions execute in parallel.
 - How errors are handled.
 - When the final result is returned.
-
-
-</details>
 
 ### **Common control-flow approaches**
 
@@ -401,15 +393,11 @@ Output:
 
 ## **13. How is Node.js better than other frameworks most popularly used?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js is not itself a web framework; it is a JavaScript runtime environment. It is often compared with backend platforms such as Java Spring Boot, ASP.NET Core and Python frameworks.
 
 Node.js has several advantages for particular workloads, but it is not universally better.
-
-
-</details>
 
 ### **Advantages of Node.js**
 
@@ -533,8 +521,7 @@ I wouldn't say Node.js is universally better than other backend technologies. I 
 
 ## **14. How do you manage packages in your Node.js project?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js uses npm (Node Package Manager) by default to install, manage and maintain dependencies.
 
@@ -543,9 +530,6 @@ Other popular package managers include:
 - npm
 - Yarn
 - pnpm
-
-
-</details>
 
 ### **1. Initialize a project**
 
@@ -680,15 +664,11 @@ I use a lockfile, review dependency updates, scan for vulnerabilities, avoid unn
 
 ## **15. What is Node.js and how does it work?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js is an open-source, cross-platform JavaScript runtime environment that allows developers to execute JavaScript outside the browser.
 
 It uses Google's V8 JavaScript engine and Libuv to support event-driven, non-blocking I/O.
-
-
-</details>
 
 ### **Main components of Node.js**
 

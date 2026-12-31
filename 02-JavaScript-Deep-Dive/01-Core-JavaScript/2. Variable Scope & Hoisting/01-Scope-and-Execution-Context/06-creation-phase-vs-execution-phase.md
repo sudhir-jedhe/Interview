@@ -153,7 +153,7 @@ In particular, don't assume that every `var` is stored in a separate object from
 
 Consider this example:
 
-```
+```js
 console.log(foo); // [Function: foo]
 
 var foo = 100;
@@ -184,7 +184,7 @@ Your explanation is correct in principle, but the distinction between declaratio
 
 ### **Duplicate lexical declarations**
 
-```
+```js
 let user = "A";
 
 let user = "B"; // SyntaxError
@@ -194,7 +194,7 @@ This is an early syntax error. The script cannot be evaluated normally.
 
 ### `let`** and **`var`** collision in the same scope**
 
-```
+```js
 let amount = 100;
 
 var amount = 200; // SyntaxError
@@ -204,7 +204,7 @@ The declarations conflict in the same scope.
 
 ### `var`** redeclaration**
 
-```
+```js
 var amount = 100;
 var amount = 200;
 
@@ -215,7 +215,7 @@ Redeclaring a `var` binding in the same applicable scope is generally allowed.
 
 ### **Function and **`var`** with the same name**
 
-```
+```js
 function calculate() {
   return "function";
 }
@@ -229,7 +229,7 @@ The `var` declaration does not erase the function binding.
 
 However, if you assign a value, that assignment can replace it:
 
-```
+```js
 function calculate() {
   return "function";
 }
@@ -241,7 +241,7 @@ console.log(calculate); // 500
 
 ## **5. Understanding the TDZ with a real example**
 
-```
+```js
 {
   console.log(user); // ReferenceError
 
@@ -269,7 +269,7 @@ At declaration
 
 ### **Why **`let x;`** becomes **`undefined`
 
-```
+```js
 {
   // console.log(x); // ReferenceError
 
@@ -283,13 +283,13 @@ A `let` declaration without an initializer initializes its binding to `undefined
 
 A `const` declaration, in contrast, requires an initializer:
 
-```
+```js
 const x; // SyntaxError
 ```
 
 ### **Why **`typeof`** can throw**
 
-```
+```js
 console.log(typeof missingVariable); // "undefined"
 
 console.log(typeof user); // ReferenceError
@@ -307,7 +307,7 @@ This is one of the most important examples for understanding closures.
 
 ### **With **`var`
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -324,7 +324,7 @@ There is one shared `i` binding for the loop's containing function or global sco
 
 ### **With **`let`
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -369,7 +369,7 @@ More precisely, the loop's lexical binding is initialized for the first iteratio
 
 ### **A. Function parameters are initialized before the function body executes**
 
-```
+```js
 function greet(name) {
   console.log(name);
   var message = "Hello";
@@ -384,7 +384,7 @@ Parameters are established as part of function environment setup. The function b
 
 Be careful with default parameters:
 
-```
+```js
 function calculate(a = 10, b = a + 5) {
   console.log(a, b);
 }
@@ -394,7 +394,7 @@ calculate(); // 10 15
 
 Default parameter initializers have their own environment behavior and can reference earlier parameters, but not later parameters before initialization.
 
-```
+```js
 function calculate(a = b, b = 20) {
   return a;
 }
@@ -406,7 +406,7 @@ calculate(); // ReferenceError
 
 The `this` value depends on the execution context and function type.
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -429,7 +429,7 @@ user.arrowFunction();   // Depends on the surrounding lexical this
 
 ### **C. Function expressions are initialized during execution**
 
-```
+```js
 console.log(typeof sayHello); // "undefined"
 
 var sayHello = function () {
@@ -441,7 +441,7 @@ console.log(sayHello()); // "Hello"
 
 Compare with:
 
-```
+```js
 console.log(sayHello()); // ReferenceError
 
 const sayHello = function () {
@@ -451,7 +451,7 @@ const sayHello = function () {
 
 And a function declaration:
 
-```
+```js
 console.log(sayHello()); // "Hello"
 
 function sayHello() {
@@ -481,7 +481,7 @@ These concepts matter when debugging closures, callbacks, and stale values in Re
 
 Consider this example:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -507,7 +507,7 @@ The interval callback closes over the `count` value from the render in which the
 
 One solution for an interval that needs the latest state is a functional state update:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {

@@ -51,14 +51,11 @@ console.log(finalValue);
    - `initialValue = "learnersbucket"` is processed through the sequence of functions defined in `arr`.
    - After applying all functions, the final result is stored in `finalValue`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "Hello TEKCUBSRENAEL"
 ```
 
 This code successfully pipes the transformations together, resulting in the desired string `"Hello TEKCUBSRENAEL"`.
-
-</details>
 

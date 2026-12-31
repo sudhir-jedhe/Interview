@@ -8,7 +8,7 @@ console.log(typeof obj.toString);
 
 **Answer:**
 
-```
+```text
 undefined
 function
 ```

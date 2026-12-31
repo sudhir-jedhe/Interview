@@ -1,4 +1,4 @@
-```js
+```tsx
 import { useReducer } from "react";
 import { useState } from "react";
 import { useCallback, useState } from "react";

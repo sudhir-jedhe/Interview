@@ -47,14 +47,11 @@ const initialValue = 0;
 console.log(customReduce(nums, reducer, initialValue)); // Output: 15
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 15
 ```
 
 The `customReduce` function works similarly to JavaScript's native `reduce` method, summing the elements of the array and producing the final result of `15`.
-
-</details>
 

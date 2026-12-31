@@ -2,7 +2,7 @@
 
 ### **Solution 1: Add dependencies**
 
-```
+```js
 const handleClick = useCallback(() => {
   console.log(count);
 }, [count]);

@@ -15,3 +15,4 @@ export const sortStrings = (array) => {
 
   return newArray;
 };
+```

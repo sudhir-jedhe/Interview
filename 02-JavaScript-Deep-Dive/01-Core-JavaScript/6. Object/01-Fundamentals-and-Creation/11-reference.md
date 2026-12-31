@@ -48,15 +48,11 @@ This line involves **logical OR** (`||`) and immediately calls the result. Let's
 
    - Since you're likely running this in a modern JavaScript environment (with **strict mode** enabled by default in ES6 modules or class methods), `this` will be `undefined`, which means `this.msg` will result in an error, because `undefined` has no property `msg`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 1. `BFE` (from `obj.foo()`)
 2. `BFE` (from `obj.foo()`)
 3. `TypeError: Cannot read property 'msg' of undefined` (because `this` is `undefined` when `obj.foo` is called as a regular function).
-
-
-</details>
 
 ### Fixing the `this` context in the third call
 
@@ -352,15 +348,12 @@ console.log(m());
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 `1`
 `TypeError: Cannot read properties of undefined (reading 'count')` (Class bodies run in implicit strict mode)
 
 `incrementField` is initialized per instance as an arrow function bound to the created instance. `incrementMethod` is on the prototype and loses context when stored detached.
-
-
-</details>
 
 ---
 
@@ -580,12 +573,10 @@ console.log(obj.runIndirect());
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 `10`
 `undefined`
 
 Direct `eval()` retains access to the surrounding lexical scope and current `this` binding. Indirect `eval()` calls run in the global execution context, setting `this` to global/undefined.
-
-</details>
 

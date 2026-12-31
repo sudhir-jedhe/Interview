@@ -32,7 +32,7 @@ Default binding occurs when a regular function is called without an explicit rec
 
 ### **Example 1: Non-strict mode**
 
-```
+```js
 function showThis() {
   console.log(this);
 }
@@ -46,7 +46,7 @@ In Node.js, the global object is `globalThis`, although CommonJS module context 
 
 ### **Example 2: Strict mode**
 
-```
+```js
 "use strict";
 
 function showThis() {
@@ -62,7 +62,7 @@ In strict mode, default binding does not substitute the global object.
 
 ### **Example 3: Accessing a property**
 
-```
+```js
 "use strict";
 
 function getName() {
@@ -92,7 +92,7 @@ Implicit binding occurs when a regular function is invoked as an object method.
 
 ### **Example 1: Basic object method**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -110,7 +110,7 @@ Here, `this` refers to the object before the final property access: `user`.
 
 ### **Example 2: Different calling objects**
 
-```
+```js
 const user1 = {
   name: "Alex",
   greet() {
@@ -131,7 +131,7 @@ The function is the same, but the invocation receiver changes.
 
 ### **Example 3: Nested objects**
 
-```
+```js
 const company = {
   name: "ABC",
 
@@ -153,7 +153,7 @@ company.department.getName();
 
 ### **Example 4: Method borrowing**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -179,7 +179,7 @@ The function does not permanently belong to the object where it was originally d
 
 For:
 
-```
+```text
 obj1.obj2.method();
 ```
 
@@ -191,7 +191,7 @@ Explicit binding means deliberately setting `this` using `call()`, `apply()`, or
 
 ### **Example 1: **`call()`
 
-```
+```js
 function greet(city, country) {
   console.log(`${this.name} lives in ${city}, ${country}`);
 }
@@ -209,7 +209,7 @@ greet.call(user, "Pune", "India");
 
 ### **Example 2: **`apply()`
 
-```
+```js
 function greet(city, country) {
   console.log(`${this.name} lives in ${city}, ${country}`);
 }
@@ -227,7 +227,7 @@ greet.apply(user, ["Pune", "India"]);
 
 ### **Example 3: **`bind()`
 
-```
+```js
 function greet(city) {
   console.log(`${this.name} lives in ${city}`);
 }
@@ -247,7 +247,7 @@ boundGreet();
 
 ### **Example 4: Explicit binding overrides implicit binding**
 
-```
+```js
 const user1 = {
   name: "Alex",
 
@@ -269,7 +269,7 @@ Although the function is accessed through `user1`, explicit binding sets `this` 
 
 ### **Example 5: Repeated bind**
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -295,7 +295,7 @@ When a regular constructor function is invoked with `new`, JavaScript creates a 
 
 ### **Example 1: Basic constructor**
 
-```
+```js
 function Employee(name, role) {
   this.name = name;
   this.role = role;
@@ -319,7 +319,7 @@ Conceptually, `new Employee(...)` performs these operations:
 
 ### **Example 2: Constructor overriding explicit binding**
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -337,7 +337,7 @@ This syntax does not work because `new` cannot be applied directly to the result
 
 Use this instead:
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -357,7 +357,7 @@ console.log(existingUser.name);
 
 ### **Example 3: **`new`** with a bound function**
 
-```
+```js
 function Employee(name, role) {
   this.name = name;
   this.role = role;
@@ -385,7 +385,7 @@ console.log(company.name);
 
 ### **Example 4: Constructor returns an object**
 
-```
+```js
 function Employee() {
   this.name = "Alex";
 
@@ -404,7 +404,7 @@ A constructor that explicitly returns an object returns that object instead of t
 
 But if it returns a primitive:
 
-```
+```js
 function Employee() {
   this.name = "Alex";
   return 100;
@@ -424,7 +424,7 @@ Arrow functions do not have their own `this`. They inherit it from their surroun
 
 ### **Example 1: Arrow function at module top level**
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -440,7 +440,7 @@ In an ES module, the top-level `this` is `undefined`. The arrow function keeps t
 
 ### **Example 2: Arrow function inside an object method**
 
-```
+```js
 const employee = {
   name: "Alex",
 
@@ -462,7 +462,7 @@ The arrow inherits `this` from `getDetails()`, where `this` refers to `employee`
 
 ### **Example 3: Arrow function inside a regular function**
 
-```
+```js
 function Employee(name) {
   this.name = name;
 
@@ -484,7 +484,7 @@ The arrow captures `this` from the constructor invocation.
 
 ### **Example 4: Arrow function cannot be constructor**
 
-```
+```js
 const Employee = (name) => {
   this.name = name;
 };
@@ -526,7 +526,7 @@ This is a useful mnemonic, not a universal ordering for every JavaScript callabl
 
 ### **Example: **`new`** beats bound **`this`
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -548,7 +548,7 @@ The last line throws a `TypeError`, because `new BoundUser.call(...)` attempts t
 
 The correct test is:
 
-```
+```js
 const user = new BoundUser();
 
 console.log(user.name);
@@ -560,7 +560,7 @@ console.log(user1.name);
 
 ### **Example: Correct **`new`** versus bound **`this`** comparison**
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -584,7 +584,7 @@ These are the questions that often distinguish a developer who knows the definit
 
 ## **Scenario 1: Losing implicit binding**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -607,7 +607,7 @@ Why? Assigning the method to a variable loses the object receiver.
 
 Solution:
 
-```
+```js
 const greetFunction = user.greet.bind(user);
 
 greetFunction();
@@ -616,7 +616,7 @@ greetFunction();
 
 ## **Scenario 2: Nested method invocation**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -634,7 +634,7 @@ user.details.greet();
 
 Output:
 
-```
+```text
 John
 ```
 
@@ -642,7 +642,7 @@ The immediate receiver is `user.details`.
 
 ## **Scenario 3: Function passed as callback**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -658,13 +658,13 @@ The callback loses its implicit receiver.
 
 Solution:
 
-```
+```js
 setTimeout(user.greet.bind(user), 1000);
 ```
 
 Or:
 
-```
+```js
 setTimeout(() => user.greet(), 1000);
 ```
 
@@ -672,7 +672,7 @@ The second version invokes the method through `user`, preserving implicit bindin
 
 ## **Scenario 4: Explicit binding beats implicit binding**
 
-```
+```js
 const user1 = {
   name: "Alex",
 
@@ -690,7 +690,7 @@ user1.greet.call(user2);
 
 Output:
 
-```
+```text
 John
 ```
 
@@ -698,7 +698,7 @@ Explicit binding takes precedence over implicit binding.
 
 ## **Scenario 5: **`bind()`** versus **`call()`
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -713,7 +713,7 @@ boundGreet.call(user2);
 
 Output:
 
-```
+```text
 Alex
 ```
 
@@ -721,7 +721,7 @@ Alex
 
 ## **Scenario 6: **`new`** versus **`call()`
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -743,7 +743,7 @@ The constructor call creates a new instance. It does not use `user1`.
 
 ## **Scenario 7: Arrow function inside an object method**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -761,7 +761,7 @@ user.greet();
 
 Output:
 
-```
+```text
 Alex
 ```
 
@@ -769,7 +769,7 @@ The arrow inherits `this` from `greet()`.
 
 ## **Scenario 8: Regular function inside an arrow**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -791,7 +791,7 @@ In strict mode, `this` is `undefined` and accessing `this.name` throws a `TypeEr
 
 ## **Scenario 9: Arrow function with explicit binding**
 
-```
+```js
 const user1 = {
   name: "Alex"
 };
@@ -813,7 +813,7 @@ arrow.call(user2);
 
 Output:
 
-```
+```text
 Alex
 ```
 
@@ -821,7 +821,7 @@ The arrow captures `this` from the `createArrow.call(user1)` invocation.
 
 ## **Scenario 10: Constructor returns another object**
 
-```
+```js
 function User() {
   this.name = "Alex";
 
@@ -844,7 +844,7 @@ A constructor explicitly returning an object replaces the newly created instance
 
 ## **A. Class methods are strict**
 
-```
+```js
 class User {
   constructor(name) {
     this.name = name;
@@ -866,7 +866,7 @@ This throws a `TypeError` because class bodies are always strict mode, and the d
 
 Fix:
 
-```
+```js
 const greet = user.greet.bind(user);
 
 greet();
@@ -875,7 +875,7 @@ greet();
 
 ## **B. Class arrow properties preserve instance context**
 
-```
+```js
 class User {
   constructor(name) {
     this.name = name;
@@ -900,7 +900,7 @@ Note that this is an instance field, not a method on `User.prototype`. Each inst
 
 ## **C. **`super`** and arrow functions**
 
-```
+```js
 class Parent {
   greet() {
     console.log("Parent");
@@ -925,7 +925,7 @@ Arrow functions can use `super` lexically inherited from the surrounding method.
 
 ## **D. DOM event handlers**
 
-```
+```js
 const button = document.querySelector("#submit");
 
 const user = {

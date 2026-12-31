@@ -22,7 +22,7 @@ swapNumbers(10, 15);
 
 **Output**:
 
-```
+```text
 Before swapping a = 10 and b = 15
 After swapping a = 15 and b = 10
 ```

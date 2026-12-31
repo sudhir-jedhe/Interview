@@ -878,7 +878,7 @@ console.log(numbers);
 
 ### **React example**
 
-```javascript
+```jsx
 import { useState } from 'react';
 
 function ProductList() {

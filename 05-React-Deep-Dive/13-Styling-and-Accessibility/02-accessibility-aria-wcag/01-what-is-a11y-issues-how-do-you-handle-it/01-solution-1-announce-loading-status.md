@@ -1,6 +1,6 @@
 ### **Solution 1: Announce loading status**
 
-```javascript
+```html
 <div role="status" aria-live="polite">
   {loading ? "Loading transactions..." : ""}
 </div>

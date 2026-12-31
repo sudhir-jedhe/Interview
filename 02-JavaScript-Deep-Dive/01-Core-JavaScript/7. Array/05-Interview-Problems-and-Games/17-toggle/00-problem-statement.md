@@ -35,8 +35,7 @@ console.log(myToggle());  // Output: 'Option A'
 console.log(myToggle());  // Output: 'Option B'
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 'Option A'
@@ -45,9 +44,6 @@ console.log(myToggle());  // Output: 'Option B'
 'Option A'
 'Option B'
 ```
-
-
-</details>
 
 ### Explanation
 

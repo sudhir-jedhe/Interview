@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2619: **Array Prototype La
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -23,9 +22,6 @@ Array.prototype.last = function() {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

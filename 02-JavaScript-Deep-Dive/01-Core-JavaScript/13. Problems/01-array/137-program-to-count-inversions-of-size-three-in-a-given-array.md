@@ -67,3 +67,4 @@ let n = arr.length;
 document.write("Inversion count : " + getInvCount(arr, n));
 
 // This code is contributed by avanitrachhadiya2155
+```

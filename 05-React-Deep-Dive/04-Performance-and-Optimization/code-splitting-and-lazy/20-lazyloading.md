@@ -14,7 +14,7 @@
 // classnames: This helps us to use CSS classes as javascript objects, we just have to name our CSS file as filename.module.css.
 // lodash: Set of helpful utility function.
 
-```js
+```jsx
 import React, { Component } from "react";
 import styles from "./index.module.css";
 import { debounce } from "lodash";

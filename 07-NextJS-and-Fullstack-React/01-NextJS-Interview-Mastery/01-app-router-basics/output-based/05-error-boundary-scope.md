@@ -1,6 +1,6 @@
 # Output: Does the Whole App Crash?
 
-```
+```text
 app/
   layout.tsx
   dashboard/

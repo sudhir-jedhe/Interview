@@ -34,7 +34,6 @@ function getCached(key) {
 
 ## 3. Self-Check Question
 ### Q1. Why should you never rely on `FinalizationRegistry` to close DB connections or file handles?
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Garbage collection timing is unpredictable and not guaranteed before process exit. Use deterministic cleanup (`try/finally`, `AbortController`, or ES `using` / `await using` Explicit Resource Management).
-</details>

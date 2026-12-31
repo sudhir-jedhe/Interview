@@ -70,7 +70,7 @@ Both **State** and **Props** hold data that determines what a component renders,
 
 ## Visualizing Props vs. State
 
-```
+```jsx
 ┌─────────────────────────────────────────────────────────────┐
 │ PARENT COMPONENT                                            │
 │   const [theme, setTheme] = useState('dark');  <-- State    │

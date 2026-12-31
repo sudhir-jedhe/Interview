@@ -36,7 +36,7 @@ h1 {
 
 CSS layout algorithms define how elements position and distribute space around each other.
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │ 1. Normal Flow (Block & Inline)                          │
 │    Elements stack vertically or flow horizontally.       │
@@ -149,7 +149,7 @@ Imagine building a **Product Card** component that needs to render in two places
 1. Inside a wide **Main Content Grid** (where it should lay out *horizontally*).
 2. Inside a narrow **Sidebar Widget** (where it should lay out *vertically*).
 
-```
+```text
    ┌─────────────────────────────────────────────────────────────┐
    │ VIEWPORT: 1200px Wide Screen                                │
    │                                                             │

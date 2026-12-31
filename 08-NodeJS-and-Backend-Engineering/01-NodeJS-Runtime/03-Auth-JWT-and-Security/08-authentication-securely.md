@@ -126,7 +126,7 @@ npm install axios
 
 Update the `App.js` file:
 
-```javascript
+```jsx
 // src/App.js
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -204,7 +204,7 @@ app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 3. **Environment Variables**:
    - Create a `.env` file in the back-end:
 
-     ```
+     ```text
      JWT_SECRET=your_secret_key
      NODE_ENV=development
      ```

@@ -6,7 +6,7 @@ Because JavaScript is **single-threaded** (it has only one Call Stack and execut
 
 Here is the exact order of execution, ranked from **highest priority to lowest priority**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 1. Synchronous Code Execution (Call Stack)                   │
 └──────────────────────────────┬──────────────────────────────┘
@@ -144,7 +144,7 @@ Because JavaScript is **single-threaded** (it has only one Call Stack and execut
 
 Here is the exact order of execution, ranked from **highest priority to lowest priority**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 1. Synchronous Code Execution (Call Stack)                   │
 └──────────────────────────────┬──────────────────────────────┘

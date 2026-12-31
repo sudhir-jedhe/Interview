@@ -8,25 +8,25 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-Frontend-System-Design](01-Frontend-System-Design/) | 566 | 441 | 78% |
-| [02-Distributed-System-Design](02-Distributed-System-Design/) | 38 | 17 | 45% |
-| [03-LLD](03-LLD/) | 4 | 1 | 25% |
-| [05-Archives](05-Archives/) | 1 | 0 | 0% |
+| [01-Frontend-System-Design](01-Frontend-System-Design/README.md) | 566 | 441 | 78% |
+| [02-Distributed-System-Design](02-Distributed-System-Design/README.md) | 38 | 17 | 45% |
+| [03-LLD](03-LLD/README.md) | 4 | 1 | 25% |
+| [05-Archives](05-Archives/README.md) | 1 | 0 | 0% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 72 | System Design & Scalability — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 73 | System Design & Scalability — Quick Cheat Sheet |
 | `01-Frontend-System-Design` | [00-CHEAT-SHEET.md](01-Frontend-System-Design/00-CHEAT-SHEET.md) | — | 15 | Frontend System Design Deep Dive — Quick Cheat Sheet |
 | `01-Frontend-System-Design` | [01-what-is-rendering-as-a-user-in-react-testing-library.md](01-Frontend-System-Design/01-what-is-rendering-as-a-user-in-react-testing-library.md) | ✅ | 104 | 1. What is "Rendering as a User" in React Testing Library? |
 | `01-Frontend-System-Design` | [02-what-is-the-difference-between-internationalization-and.md](01-Frontend-System-Design/02-what-is-the-difference-between-internationalization-and.md) | ✅ | 92 | 1. Internationalization (i18n) |
-| `01-Frontend-System-Design` | [03-what-is-critical-rendering-path.md](01-Frontend-System-Design/03-what-is-critical-rendering-path.md) | ✅ | 158 | What is Critical Rendering Path (CRP)? |
+| `01-Frontend-System-Design` | [03-what-is-critical-rendering-path.md](01-Frontend-System-Design/03-what-is-critical-rendering-path.md) | ✅ | 155 | What is Critical Rendering Path (CRP)? |
 | `01-Frontend-System-Design` | [04-what-is-real-dom-versus-virtual-dom-in-front-end-system.md](01-Frontend-System-Design/04-what-is-real-dom-versus-virtual-dom-in-front-end-system.md) | ✅ | 115 | 1. What is the Real DOM? |
-| `01-Frontend-System-Design` | [05-what-are-some-common-methods-for-deploying-react.md](01-Frontend-System-Design/05-what-are-some-common-methods-for-deploying-react.md) | ✅ | 251 | 1. Static hosting |
+| `01-Frontend-System-Design` | [05-what-are-some-common-methods-for-deploying-react.md](01-Frontend-System-Design/05-what-are-some-common-methods-for-deploying-react.md) | ✅ | 252 | 1. Static hosting |
 | `01-Frontend-System-Design` | [06-what-is-a-cdn.md](01-Frontend-System-Design/06-what-is-a-cdn.md) | ✅ | 220 | What is a CDN? |
 | `01-Frontend-System-Design` | [07-what-is-a-reflow-and-a-repaint-what-is-the-difference.md](01-Frontend-System-Design/07-what-is-a-reflow-and-a-repaint-what-is-the-difference.md) | ✅ | 467 | 1. What is a Reflow? |
-| `01-Frontend-System-Design` | [08-what-is-a-canonical-url.md](01-Frontend-System-Design/08-what-is-a-canonical-url.md) | ✅ | 816 | Why Duplicate URLs Happen |
+| `01-Frontend-System-Design` | [08-what-is-a-canonical-url.md](01-Frontend-System-Design/08-what-is-a-canonical-url.md) | ✅ | 812 | Why Duplicate URLs Happen |
 | `01-Frontend-System-Design` | [09-fsd.md](01-Frontend-System-Design/09-fsd.md) | — | 12 | Foundation — Browser internals, HTTP/2/3, DNS, CORS, JWT, OAuth, Web Storage |
 | `01-Frontend-System-Design` | [10-env.md](01-Frontend-System-Design/10-env.md) | ✅ | 77 | 1. Create environment files |
 | `01-Frontend-System-Design` | [11-concept.md](01-Frontend-System-Design/11-concept.md) | — | 54 | concept |
@@ -48,12 +48,12 @@
 | `01-Frontend-System-Design` | [27-virtualization-techniques.md](01-Frontend-System-Design/27-virtualization-techniques.md) | ✅ | 142 | Virtualization Techniques in Front-End System Design: Loading New Data, Creating Virtual P |
 | `01-Frontend-System-Design` | [28-which-styling-approach-would-you-recommend-and-why.md](01-Frontend-System-Design/28-which-styling-approach-would-you-recommend-and-why.md) | ✅ | 227 | 1. Why choose CSS variables? |
 | `01-Frontend-System-Design` | [29-why-is-it-essential-to-have-a-well-defined-project.md](01-Frontend-System-Design/29-why-is-it-essential-to-have-a-well-defined-project.md) | ✅ | 214 | 1. Better code organization |
-| `01-Frontend-System-Design` | [30-how-does-sass-enhance-the-styling-capabilities-in-react.md](01-Frontend-System-Design/30-how-does-sass-enhance-the-styling-capabilities-in-react.md) | ✅ | 313 | How does Sass enhance the styling capabilities in React? |
+| `01-Frontend-System-Design` | [30-how-does-sass-enhance-the-styling-capabilities-in-react.md](01-Frontend-System-Design/30-how-does-sass-enhance-the-styling-capabilities-in-react.md) | ✅ | 309 | How does Sass enhance the styling capabilities in React? |
 | `01-Frontend-System-Design` | [31-cross-browser-compability.md](01-Frontend-System-Design/31-cross-browser-compability.md) | ✅ | 155 | 1. Minimize Reflows and Repaints |
 | `01-Frontend-System-Design` | [32-code-quality.md](01-Frontend-System-Design/32-code-quality.md) | ✅ | 145 | How to Implement Static Code Analysis in Your Project |
 | `01-Frontend-System-Design` | [33-how-do-you-ensure-code-consistency-and-enforce-coding.md](01-Frontend-System-Design/33-how-do-you-ensure-code-consistency-and-enforce-coding.md) | ✅ | 326 | 1. Use ESLint for coding standards |
 | `01-Frontend-System-Design` | [34-lazy-load-translation-files.md](01-Frontend-System-Design/34-lazy-load-translation-files.md) | ✅ | 295 | 1. Lazy load translation files |
-| `01-Frontend-System-Design` | [35-webvital.md](01-Frontend-System-Design/35-webvital.md) | ✅ | 610 | Web Vitals: The Performance Metrics |
+| `01-Frontend-System-Design` | [35-webvital.md](01-Frontend-System-Design/35-webvital.md) | ✅ | 534 | Web Vitals: The Performance Metrics |
 | `01-Frontend-System-Design` | [36-your-react-application-is-experiencing-slow-loading-times.md](01-Frontend-System-Design/36-your-react-application-is-experiencing-slow-loading-times.md) | ✅ | 296 | 1. Identify where the loading delay occurs |
 | `01-Frontend-System-Design` | [37-browser-rendering-pipeline.md](01-Frontend-System-Design/37-browser-rendering-pipeline.md) | ✅ | 192 | 1. High-Level Pipeline Overview |
 | `01-Frontend-System-Design` | [38-how-do-you-prevent-expensive-reflows-and-repaints.md](01-Frontend-System-Design/38-how-do-you-prevent-expensive-reflows-and-repaints.md) | ✅ | 325 | How do you prevent expensive reflows and repaints? |
@@ -61,12 +61,12 @@
 | `01-Frontend-System-Design` | [01-option-1-configuring-vite.md](01-Frontend-System-Design/39-minification-vs-compression/01-option-1-configuring-vite.md) | ✅ | 56 | Option 1: Configuring Vite |
 | `01-Frontend-System-Design` | [02-option-2-configuring-webpack-v5.md](01-Frontend-System-Design/39-minification-vs-compression/02-option-2-configuring-webpack-v5.md) | ✅ | 113 | Option 2: Configuring Webpack (v5) |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/39-minification-vs-compression/README.md) | — | 11 | 39-minification-vs-compression — Multiple Solutions (2 Approaches) |
-| `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/40-styling-and-css-in-js/00-problem-statement.md) | ✅ | 116 | React Performance Optimization – Styling and CSS-in-JS |
+| `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/40-styling-and-css-in-js/00-problem-statement.md) | ✅ | 112 | React Performance Optimization – Styling and CSS-in-JS |
 | `01-Frontend-System-Design` | [01-solution-1-use-predefined-variants.md](01-Frontend-System-Design/40-styling-and-css-in-js/01-solution-1-use-predefined-variants.md) | ✅ | 17 | Solution 1: Use predefined variants |
 | `01-Frontend-System-Design` | [02-solution-2-use-css-classes-for-simple.md](01-Frontend-System-Design/40-styling-and-css-in-js/02-solution-2-use-css-classes-for-simple.md) | ✅ | 195 | Solution 2: Use CSS classes for simple state changes |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/40-styling-and-css-in-js/README.md) | — | 11 | 40-styling-and-css-in-js — Multiple Solutions (2 Approaches) |
 | `01-Frontend-System-Design` | [41-in-a-large-scale-react-project-how-can-you-handle.md](01-Frontend-System-Design/41-in-a-large-scale-react-project-how-can-you-handle.md) | ✅ | 376 | 1. Follow feature-based architecture |
-| `01-Frontend-System-Design` | [42-scope-and-closure-in-js.md](01-Frontend-System-Design/42-scope-and-closure-in-js.md) | ✅ | 538 | Scope and Closure in JavaScript |
+| `01-Frontend-System-Design` | [42-scope-and-closure-in-js.md](01-Frontend-System-Design/42-scope-and-closure-in-js.md) | ✅ | 522 | Scope and Closure in JavaScript |
 | `01-Frontend-System-Design` | [43-prioritybased-modal.md](01-Frontend-System-Design/43-prioritybased-modal.md) | ✅ | 698 | Problem |
 | `01-Frontend-System-Design` | [44-web-vital-matrices.md](01-Frontend-System-Design/44-web-vital-matrices.md) | ✅ | 369 | 1. Core Web Vitals Target Benchmarks |
 | `01-Frontend-System-Design` | [45-image-sprites.md](01-Frontend-System-Design/45-image-sprites.md) | ✅ | 421 | 1. Why do we use Image Sprites? |
@@ -77,23 +77,23 @@
 | `01-Frontend-System-Design` | [50-http-requests.md](01-Frontend-System-Design/50-http-requests.md) | ✅ | 602 | HTTP request headers and Network Waterfall |
 | `01-Frontend-System-Design` | [51-formatting-contexts.md](01-Frontend-System-Design/51-formatting-contexts.md) | ✅ | 399 | 1. Why Formatting Contexts Matter in Front-End System Design |
 | `01-Frontend-System-Design` | [52-css-box-model.md](01-Frontend-System-Design/52-css-box-model.md) | ✅ | 455 | 1. Anatomy of the Box Model |
-| `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/53-how-do-you-manage-form-data-in-controlled-components/00-problem-statement.md) | ✅ | 780 | How do you manage form data in controlled components in React? |
+| `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/53-how-do-you-manage-form-data-in-controlled-components/00-problem-statement.md) | ✅ | 748 | How do you manage form data in controlled components in React? |
 | `01-Frontend-System-Design` | [01-approach-1-debouncing-using-settimeout.md](01-Frontend-System-Design/53-how-do-you-manage-form-data-in-controlled-components/01-approach-1-debouncing-using-settimeout.md) | ✅ | 52 | Approach 1: Debouncing using setTimeout |
 | `01-Frontend-System-Design` | [02-approach-2-debouncing-abortcontroller.md](01-Frontend-System-Design/53-how-do-you-manage-form-data-in-controlled-components/02-approach-2-debouncing-abortcontroller.md) | ✅ | 79 | Approach 2: Debouncing + AbortController |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/53-how-do-you-manage-form-data-in-controlled-components/README.md) | — | 11 | 53-how-do-you-manage-form-data-in-controlled-components — Multiple Solutions (2 Approaches |
 | `01-Frontend-System-Design` | [54-design-a-state-management-strategy.md](01-Frontend-System-Design/54-design-a-state-management-strategy.md) | ✅ | 603 | 1. The Four Categories of Front-End State |
 | `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/55-css-modules/00-problem-statement.md) | ✅ | 334 | How does it work? |
 | `01-Frontend-System-Design` | [01-approach-1-conditional-class-names.md](01-Frontend-System-Design/55-css-modules/01-approach-1-conditional-class-names.md) | ✅ | 42 | Approach 1: Conditional class names |
-| `01-Frontend-System-Design` | [02-approach-2-dynamic-styling-using-css-variables.md](01-Frontend-System-Design/55-css-modules/02-approach-2-dynamic-styling-using-css-variables.md) | ✅ | 546 | Approach 2: Dynamic styling using CSS variables |
+| `01-Frontend-System-Design` | [02-approach-2-dynamic-styling-using-css-variables.md](01-Frontend-System-Design/55-css-modules/02-approach-2-dynamic-styling-using-css-variables.md) | ✅ | 526 | Approach 2: Dynamic styling using CSS variables |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/55-css-modules/README.md) | — | 11 | 55-css-modules — Multiple Solutions (2 Approaches) |
-| `01-Frontend-System-Design` | [56-how-does-server-side-rendering-ssr-affect-accessibility.md](01-Frontend-System-Design/56-how-does-server-side-rendering-ssr-affect-accessibility.md) | ✅ | 946 | How does Server-Side Rendering (SSR) affect accessibility in React applications? |
+| `01-Frontend-System-Design` | [56-how-does-server-side-rendering-ssr-affect-accessibility.md](01-Frontend-System-Design/56-how-does-server-side-rendering-ssr-affect-accessibility.md) | ✅ | 914 | How does Server-Side Rendering (SSR) affect accessibility in React applications? |
 | `01-Frontend-System-Design` | [57-page-request-cycle-browser-rendering-process.md](01-Frontend-System-Design/57-page-request-cycle-browser-rendering-process.md) | ✅ | 956 | 1. Complete Page Request Cycle |
 | `01-Frontend-System-Design` | [58-html-and-css-parsing.md](01-Frontend-System-Design/58-html-and-css-parsing.md) | ✅ | 498 | 1. Overview of the Pipelines |
-| `01-Frontend-System-Design` | [59-microfront-end.md](01-Frontend-System-Design/59-microfront-end.md) | ✅ | 1,009 | Micro Frontends – Senior React Developer Interview Preparation |
+| `01-Frontend-System-Design` | [59-microfront-end.md](01-Frontend-System-Design/59-microfront-end.md) | ✅ | 1,001 | Micro Frontends – Senior React Developer Interview Preparation |
 | `01-Frontend-System-Design` | [60-building-a-reusable-design-system.md](01-Frontend-System-Design/60-building-a-reusable-design-system.md) | ✅ | 704 | 1. Project Directory Structure |
-| `01-Frontend-System-Design` | [61-solid-principles-in-react-js.md](01-Frontend-System-Design/61-solid-principles-in-react-js.md) | ✅ | 1,196 | SOLID Principles in React JS – Senior Developer Interview |
-| `01-Frontend-System-Design` | [62-cdn.md](01-Frontend-System-Design/62-cdn.md) | ✅ | 1,176 | Image CDNs and Delivery Infrastructure |
-| `01-Frontend-System-Design` | [63-what-strategies-would-you-employ-to-ensure-efficient.md](01-Frontend-System-Design/63-what-strategies-would-you-employ-to-ensure-efficient.md) | ✅ | 1,113 | 1. Optimize the React production build |
+| `01-Frontend-System-Design` | [61-solid-principles-in-react-js.md](01-Frontend-System-Design/61-solid-principles-in-react-js.md) | ✅ | 1,168 | SOLID Principles in React JS – Senior Developer Interview |
+| `01-Frontend-System-Design` | [62-cdn.md](01-Frontend-System-Design/62-cdn.md) | ✅ | 1,136 | Image CDNs and Delivery Infrastructure |
+| `01-Frontend-System-Design` | [63-what-strategies-would-you-employ-to-ensure-efficient.md](01-Frontend-System-Design/63-what-strategies-would-you-employ-to-ensure-efficient.md) | ✅ | 1,085 | 1. Optimize the React production build |
 | `01-Frontend-System-Design` | [64-swiggy.md](01-Frontend-System-Design/64-swiggy.md) | ✅ | 1,542 | Senior React Developer Interview – Complete Coding & System Design Solutions |
 | `01-Frontend-System-Design` | [65-web-workers-service-workers.md](01-Frontend-System-Design/65-web-workers-service-workers.md) | ✅ | 1,270 | 1. Web Workers |
 | `01-Frontend-System-Design` | [66-scenario.md](01-Frontend-System-Design/66-scenario.md) | — | 742 | 1. Your frontend app serves millions of users worldwide. What is the best way to deliver c |
@@ -101,21 +101,21 @@
 | `01-Frontend-System-Design` | [68-dom-api.md](01-Frontend-System-Design/68-dom-api.md) | ✅ | 2,307 | 1. DOM Architecture & Critical API Foundations |
 | `01-Frontend-System-Design` | [69-continuous-deployment-in-a-react-application.md](01-Frontend-System-Design/69-continuous-deployment-in-a-react-application.md) | ✅ | 1,285 | Continuous Deployment in a React Application – Senior-Level Interview Answer |
 | `01-Frontend-System-Design` | [70-what-is-the-purpose-of-using-a-production-build-when.md](01-Frontend-System-Design/70-what-is-the-purpose-of-using-a-production-build-when.md) | ✅ | 109 | 1. Why do we use a production build? |
-| `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/71-how-do-async-patterns-scale-await-work-how-do-you-handle/00-problem-statement.md) | ✅ | 115 | How do async/await work in JavaScript? How do you handle errors? |
+| `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/71-how-do-async-patterns-scale-await-work-how-do-you-handle/00-problem-statement.md) | ✅ | 111 | How do async/await work in JavaScript? How do you handle errors? |
 | `01-Frontend-System-Design` | [01-approach-1-try-catch.md](01-Frontend-System-Design/71-how-do-async-patterns-scale-await-work-how-do-you-handle/01-approach-1-try-catch.md) | ✅ | 27 | Approach 1: try/catch |
 | `01-Frontend-System-Design` | [02-approach-2-promise-catch.md](01-Frontend-System-Design/71-how-do-async-patterns-scale-await-work-how-do-you-handle/02-approach-2-promise-catch.md) | ✅ | 21 | Approach 2: Promise.catch() |
 | `01-Frontend-System-Design` | [03-approach-3-handle-errors-at-the-calling.md](01-Frontend-System-Design/71-how-do-async-patterns-scale-await-work-how-do-you-handle/03-approach-3-handle-errors-at-the-calling.md) | ✅ | 254 | Approach 3: Handle errors at the calling function |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/71-how-do-async-patterns-scale-await-work-how-do-you-handle/README.md) | — | 12 | 71-how-do-async-patterns-scale-await-work-how-do-you-handle — Multiple Solutions (3 Approa |
 | `01-Frontend-System-Design` | [72-web-apis-for-complex-ui-patterns.md](01-Frontend-System-Design/72-web-apis-for-complex-ui-patterns.md) | ✅ | 1,100 | 1. Intersection Observer API & Infinite Scroll Architecture |
 | `01-Frontend-System-Design` | [73-frontend-performance.md](01-Frontend-System-Design/73-frontend-performance.md) | ✅ | 157 | Frontend Performance Fundamentals |
-| `01-Frontend-System-Design` | [74-css-images-and-rendering-optimization.md](01-Frontend-System-Design/74-css-images-and-rendering-optimization.md) | ✅ | 113 | CSS Images and Rendering Optimization Techniques in Front-End System Design |
+| `01-Frontend-System-Design` | [74-css-images-and-rendering-optimization.md](01-Frontend-System-Design/74-css-images-and-rendering-optimization.md) | ✅ | 109 | CSS Images and Rendering Optimization Techniques in Front-End System Design |
 | `01-Frontend-System-Design` | [75-describe-how-react-developer-tools-can-assist-in.md](01-Frontend-System-Design/75-describe-how-react-developer-tools-can-assist-in.md) | ✅ | 110 | 1. Profiler – Identify unnecessary re-renders |
-| `01-Frontend-System-Design` | [76-in-memory-filesystem-library.md](01-Frontend-System-Design/76-in-memory-filesystem-library.md) | ✅ | 161 | Key Observations |
+| `01-Frontend-System-Design` | [76-in-memory-filesystem-library.md](01-Frontend-System-Design/76-in-memory-filesystem-library.md) | ✅ | 157 | Key Observations |
 | `01-Frontend-System-Design` | [77-explain-how-react-fiber-works-including-concurrent.md](01-Frontend-System-Design/77-explain-how-react-fiber-works-including-concurrent.md) | ✅ | 144 | 1. The Core Architecture: Stack vs. Fiber |
 | `01-Frontend-System-Design` | [78-how-can-you-optimize-performance-when-using-css-in-js.md](01-Frontend-System-Design/78-how-can-you-optimize-performance-when-using-css-in-js.md) | ✅ | 259 | 1. Define styled components outside React components |
 | `01-Frontend-System-Design` | [79-optimising-web-performance-for-low-powered-devices.md](01-Frontend-System-Design/79-optimising-web-performance-for-low-powered-devices.md) | ✅ | 944 | 1. Client-Side Device & Network Signals |
-| `01-Frontend-System-Design` | [80-how-can-you-optimize-the-performance-of-internationalized.md](01-Frontend-System-Design/80-how-can-you-optimize-the-performance-of-internationalized.md) | ✅ | 1,503 | 1. Dynamically load translation files |
-| `01-Frontend-System-Design` | [81-frontend-architecture-at-scale-for-large-organizations.md](01-Frontend-System-Design/81-frontend-architecture-at-scale-for-large-organizations.md) | ✅ | 2,022 | 1. The eight pillars of frontend architecture |
+| `01-Frontend-System-Design` | [80-how-can-you-optimize-the-performance-of-internationalized.md](01-Frontend-System-Design/80-how-can-you-optimize-the-performance-of-internationalized.md) | ✅ | 1,467 | 1. Dynamically load translation files |
+| `01-Frontend-System-Design` | [81-frontend-architecture-at-scale-for-large-organizations.md](01-Frontend-System-Design/81-frontend-architecture-at-scale-for-large-organizations.md) | ✅ | 1,938 | 1. The eight pillars of frontend architecture |
 | `01-Frontend-System-Design` | [82-interview.md](01-Frontend-System-Design/82-interview.md) | — | 66 | interview |
 | `01-Frontend-System-Design` | [01-what-is-web-accessibility.md](01-Frontend-System-Design/Accessibility/01-what-is-web-accessibility.md) | ✅ | 91 | The Four Principles: POUR Framework |
 | `01-Frontend-System-Design` | [02-what-are-the-principles-of-accessibility.md](01-Frontend-System-Design/Accessibility/02-what-are-the-principles-of-accessibility.md) | ✅ | 85 | The 4 Principles of Accessibility (POUR) |
@@ -136,7 +136,7 @@
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/COMMUNICATION/README.md) | — | 15 | COMMUNICATION |
 | `01-Frontend-System-Design` | [01-core-architecture.md](01-Frontend-System-Design/Component%20Architecture/01-core-architecture.md) | ✅ | 699 | 1. Core Architectural Paradigms |
 | `01-Frontend-System-Design` | [01-http-caching.md](01-Frontend-System-Design/Database%20and%20Caching/01-http-caching.md) | ✅ | 134 | 1. How HTTP Caching Works (The Core Mechanics) |
-| `01-Frontend-System-Design` | [02-indexed-db.md](01-Frontend-System-Design/Database%20and%20Caching/02-indexed-db.md) | ✅ | 250 | 1. What is IndexedDB? |
+| `01-Frontend-System-Design` | [02-indexed-db.md](01-Frontend-System-Design/Database%20and%20Caching/02-indexed-db.md) | ✅ | 238 | 1. What is IndexedDB? |
 | `01-Frontend-System-Design` | [03-database-normalization.md](01-Frontend-System-Design/Database%20and%20Caching/03-database-normalization.md) | ✅ | 178 | 1. The Core Normalization Forms (1NF to 3NF) |
 | `01-Frontend-System-Design` | [04-service-worker-caching.md](01-Frontend-System-Design/Database%20and%20Caching/04-service-worker-caching.md) | ✅ | 171 | 1. How Service Worker Caching Works (The Proxy Model) |
 | `01-Frontend-System-Design` | [05-api-caching.md](01-Frontend-System-Design/Database%20and%20Caching/05-api-caching.md) | ✅ | 235 | 1. API Caching Strategies at a Glance |
@@ -144,7 +144,7 @@
 | `01-Frontend-System-Design` | [07-cookies.md](01-Frontend-System-Design/Database%20and%20Caching/07-cookies.md) | ✅ | 370 | 1. Cookie Attributes & Security Configuration |
 | `01-Frontend-System-Design` | [08-session-scoped-data.md](01-Frontend-System-Design/Database%20and%20Caching/08-session-scoped-data.md) | ✅ | 393 | The Temporary Storage Options in React |
 | `01-Frontend-System-Design` | [09-browser-local-storage-techniques.md](01-Frontend-System-Design/Database%20and%20Caching/09-browser-local-storage-techniques.md) | ✅ | 695 | 1. Local Storage Techniques in the Browser |
-| `01-Frontend-System-Design` | [10-caching-in-javascript-senior-developer-interview.md](01-Frontend-System-Design/Database%20and%20Caching/10-caching-in-javascript-senior-developer-interview.md) | ✅ | 142 | Caching in JavaScript – Senior Developer Interview |
+| `01-Frontend-System-Design` | [10-caching-in-javascript-senior-developer-interview.md](01-Frontend-System-Design/Database%20and%20Caching/10-caching-in-javascript-senior-developer-interview.md) | ✅ | 143 | Caching in JavaScript – Senior Developer Interview |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/Database%20and%20Caching/README.md) | — | 20 | Database and Caching |
 | `01-Frontend-System-Design` | [01-core-pillar-components-of-front-end-hld.md](01-Frontend-System-Design/HLD/01-core-pillar-components-of-front-end-hld.md) | ✅ | 141 | 1. Core Pillar Components of Front-End HLD |
 | `01-Frontend-System-Design` | [02-designing-a-web-based-email-client-like-gmail.md](01-Frontend-System-Design/HLD/02-designing-a-web-based-email-client-like-gmail.md) | ✅ | 153 | 1. High-Level System Architecture |
@@ -227,7 +227,7 @@
 | `01-Frontend-System-Design` | [03-rest-apis.md](01-Frontend-System-Design/Networking/03-rest-apis.md) | ✅ | 101 | Principles of REST APIs: Building Robust and Scalable Web Application Interfaces |
 | `01-Frontend-System-Design` | [01-service-worker.md](01-Frontend-System-Design/Offline%20Support/01-service-worker.md) | ✅ | 575 | 1. What is Offline Support in Frontend System Design? |
 | `01-Frontend-System-Design` | [02-pwa.md](01-Frontend-System-Design/Offline%20Support/02-pwa.md) | ✅ | 1,094 | 1. Core Architecture |
-| `01-Frontend-System-Design` | [01-core-web-vitals.md](01-Frontend-System-Design/Performance/01-core-web-vitals.md) | ✅ | 411 | 1. The Core Web Vitals Explained |
+| `01-Frontend-System-Design` | [01-core-web-vitals.md](01-Frontend-System-Design/Performance/01-core-web-vitals.md) | ✅ | 388 | 1. The Core Web Vitals Explained |
 | `01-Frontend-System-Design` | [02-load-time-optimization-alt.md](01-Frontend-System-Design/Performance/02-load-time-optimization-alt.md) | ✅ | 172 | 1. Load-Time Optimization |
 | `01-Frontend-System-Design` | [03-network-asset-delivery-optimization.md](01-Frontend-System-Design/Performance/03-network-asset-delivery-optimization.md) | ✅ | 195 | 1. Network & Asset Delivery Optimization |
 | `01-Frontend-System-Design` | [01-the-build-optimization-pipeline.md](01-Frontend-System-Design/Performance/Build%20Optimization/01-the-build-optimization-pipeline.md) | ✅ | 533 | The Build Optimization Pipeline |
@@ -257,9 +257,9 @@
 | `01-Frontend-System-Design` | [02-option-2-use-dnd-kit-production-best.md](01-Frontend-System-Design/React-System-Design/10-sortable-todo-list-with-drag-drop/02-option-2-use-dnd-kit-production-best.md) | ✅ | 62 | Option 2: Use dnd-kit (Production Best Practice) |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/React-System-Design/10-sortable-todo-list-with-drag-drop/README.md) | — | 11 | 10-sortable-todo-list-with-drag-drop — Multiple Solutions (2 Approaches) |
 | `01-Frontend-System-Design` | [00-problem-statement.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/00-problem-statement.md) | ✅ | 25 | Sum of All Resolved Promises |
-| `01-Frontend-System-Design` | [01-approach-1-using-promise-all.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/01-approach-1-using-promise-all.md) | ✅ | 92 | Approach 1: Using Promise.all() |
-| `01-Frontend-System-Design` | [02-approach-2-ignore-failed-promises.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/02-approach-2-ignore-failed-promises.md) | ✅ | 61 | Approach 2: Ignore Failed Promises |
-| `01-Frontend-System-Design` | [03-approach-3-sequential-processing.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/03-approach-3-sequential-processing.md) | ✅ | 811 | Approach 3: Sequential Processing |
+| `01-Frontend-System-Design` | [01-approach-1-using-promise-all.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/01-approach-1-using-promise-all.md) | ✅ | 88 | Approach 1: Using Promise.all() |
+| `01-Frontend-System-Design` | [02-approach-2-ignore-failed-promises.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/02-approach-2-ignore-failed-promises.md) | ✅ | 57 | Approach 2: Ignore Failed Promises |
+| `01-Frontend-System-Design` | [03-approach-3-sequential-processing.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/03-approach-3-sequential-processing.md) | ✅ | 791 | Approach 3: Sequential Processing |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/React-System-Design/11-sumofresolvedpromised/README.md) | — | 12 | 11-sumofresolvedpromised — Multiple Solutions (3 Approaches) |
 | `01-Frontend-System-Design` | [12-snakbarnotification.md](01-Frontend-System-Design/React-System-Design/12-snakbarnotification.md) | ✅ | 1,036 | Stacked Snack Bar in React |
 | `01-Frontend-System-Design` | [13-file-tree-view-in-react.md](01-Frontend-System-Design/React-System-Design/13-file-tree-view-in-react.md) | ✅ | 1,036 | File Tree View in React |
@@ -309,7 +309,7 @@
 | `01-Frontend-System-Design` | [21-senior-react-interview-answer.md](01-Frontend-System-Design/React-System-Design/accordion-group-in-react/21-senior-react-interview-answer.md) | — | 4 | Senior React Interview Answer |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/React-System-Design/accordion-group-in-react/README.md) | — | 29 | Accordion Group in React |
 | `01-Frontend-System-Design` | [01-asyncengine.md](01-Frontend-System-Design/React-System-Design/AsyncCallbackEngine/01-asyncengine.md) | ✅ | 1,095 | Implement an Engine That Processes Async Callbacks |
-| `01-Frontend-System-Design` | [01-clearalltimeouts.md](01-Frontend-System-Design/React-System-Design/clearAllTimeout/01-clearalltimeouts.md) | ✅ | 1,145 | Implement clearAllTimeout() in JavaScript |
+| `01-Frontend-System-Design` | [01-clearalltimeouts.md](01-Frontend-System-Design/React-System-Design/clearAllTimeout/01-clearalltimeouts.md) | ✅ | 1,141 | Implement clearAllTimeout() in JavaScript |
 | `01-Frontend-System-Design` | [49-2-24-advanced-react-system-design-interview.md](01-Frontend-System-Design/React-System-Design/enterprise-scenarios-1-to-7/49-2-24-advanced-react-system-design-interview.md) | — | 49 | 2.24 – Advanced React System Design Interview Scenarios |
 | `01-Frontend-System-Design` | [50-scenario-1-design-an-enterprise-banking-dashboard.md](01-Frontend-System-Design/React-System-Design/enterprise-scenarios-1-to-7/50-scenario-1-design-an-enterprise-banking-dashboard.md) | ✅ | 185 | Scenario 1: Design an Enterprise Banking Dashboard |
 | `01-Frontend-System-Design` | [51-scenario-2-design-an-e-commerce-platform.md](01-Frontend-System-Design/React-System-Design/enterprise-scenarios-1-to-7/51-scenario-2-design-an-e-commerce-platform.md) | ✅ | 200 | Scenario 2: Design an E-commerce Platform |
@@ -367,7 +367,7 @@
 | `01-Frontend-System-Design` | [40-performance-techniques-for-interviews.md](01-Frontend-System-Design/React-System-Design/imagegalary/40-performance-techniques-for-interviews.md) | ✅ | 25 | Performance Techniques for Interviews |
 | `01-Frontend-System-Design` | [41-senior-react-interview-answer.md](01-Frontend-System-Design/React-System-Design/imagegalary/41-senior-react-interview-answer.md) | — | 4 | Senior React Interview Answer |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/React-System-Design/imagegalary/README.md) | — | 49 | ImageGalary |
-| `01-Frontend-System-Design` | [01-infinite-scroll.md](01-Frontend-System-Design/React-System-Design/infinite%20scroll%20with%20cursor/01-infinite-scroll.md) | ✅ | 4,686 | Below is an interview-ready system design + complete React JS code for a custom hook for i |
+| `01-Frontend-System-Design` | [01-infinite-scroll.md](01-Frontend-System-Design/React-System-Design/infinite%20scroll%20with%20cursor/01-infinite-scroll.md) | ✅ | 4,670 | Below is an interview-ready system design + complete React JS code for a custom hook for i |
 | `01-Frontend-System-Design` | [01-implement-list-virtualization-with-vanilla.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/01-implement-list-virtualization-with-vanilla.md) | — | 13 | Implement List Virtualization with Vanilla JavaScript |
 | `01-Frontend-System-Design` | [02-problem.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/02-problem.md) | ✅ | 32 | Problem |
 | `01-Frontend-System-Design` | [03-virtualization-concept.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/03-virtualization-concept.md) | ✅ | 38 | Virtualization Concept |
@@ -387,9 +387,9 @@
 | `01-Frontend-System-Design` | [17-advanced-list-virtualization-in-vanilla-javascript.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/17-advanced-list-virtualization-in-vanilla-javascript.md) | — | 11 | Advanced List Virtualization in Vanilla JavaScript |
 | `01-Frontend-System-Design` | [18-1-dynamic-item-heights.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/18-1-dynamic-item-heights.md) | ✅ | 123 | 1. Dynamic Item Heights |
 | `01-Frontend-System-Design` | [19-dynamic-height-rendering.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/19-dynamic-height-rendering.md) | ✅ | 21 | Dynamic Height Rendering |
-| `01-Frontend-System-Design` | [20-2-virtualization-+-search-filtering.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/20-2-virtualization-+-search-filtering.md) | ✅ | 112 | 2. Virtualization + Search Filtering |
-| `01-Frontend-System-Design` | [21-3-infinite-scroll-+-virtualization.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/21-3-infinite-scroll-+-virtualization.md) | ✅ | 89 | 3. Infinite Scroll + Virtualization |
-| `01-Frontend-System-Design` | [22-combine-infinite-scroll-+-virtualization.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/22-combine-infinite-scroll-+-virtualization.md) | ✅ | 68 | Combine Infinite Scroll + Virtualization |
+| `01-Frontend-System-Design` | [20-2-virtualization-+-search-filtering.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/20-2-virtualization-%2B-search-filtering.md) | ✅ | 112 | 2. Virtualization + Search Filtering |
+| `01-Frontend-System-Design` | [21-3-infinite-scroll-+-virtualization.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/21-3-infinite-scroll-%2B-virtualization.md) | ✅ | 89 | 3. Infinite Scroll + Virtualization |
+| `01-Frontend-System-Design` | [22-combine-infinite-scroll-+-virtualization.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/22-combine-infinite-scroll-%2B-virtualization.md) | ✅ | 68 | Combine Infinite Scroll + Virtualization |
 | `01-Frontend-System-Design` | [23-complexity-analysis.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/23-complexity-analysis.md) | ✅ | 31 | Complexity Analysis |
 | `01-Frontend-System-Design` | [24-senior-frontend-interview-answer.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/24-senior-frontend-interview-answer.md) | — | 4 | Senior Frontend Interview Answer |
 | `01-Frontend-System-Design` | [README.md](01-Frontend-System-Design/React-System-Design/listvirtulaization/README.md) | — | 32 | listVirtulaization |
@@ -502,14 +502,14 @@
 | `01-Frontend-System-Design` | [26-2-4-documentation.md](01-Frontend-System-Design/React-System-Design/styling/26-2-4-documentation.md) | — | 35 | 2.4 Documentation |
 | `01-Frontend-System-Design` | [27-2-5-testing.md](01-Frontend-System-Design/React-System-Design/styling/27-2-5-testing.md) | — | 23 | 2.5 Testing |
 | `01-Frontend-System-Design` | [28-2-6-governance.md](01-Frontend-System-Design/React-System-Design/styling/28-2-6-governance.md) | — | 21 | 2.6 Governance |
-| `01-Frontend-System-Design` | [29-2-7-versioning-+-distribution.md](01-Frontend-System-Design/React-System-Design/styling/29-2-7-versioning-+-distribution.md) | — | 21 | 2.7 Versioning + Distribution |
+| `01-Frontend-System-Design` | [29-2-7-versioning-+-distribution.md](01-Frontend-System-Design/React-System-Design/styling/29-2-7-versioning-%2B-distribution.md) | — | 21 | 2.7 Versioning + Distribution |
 | `01-Frontend-System-Design` | [30-2-8-cross-team-collaboration.md](01-Frontend-System-Design/React-System-Design/styling/30-2-8-cross-team-collaboration.md) | — | 23 | 2.8 Cross-Team Collaboration |
 | `01-Frontend-System-Design` | [31-2-9-architecture-diagram.md](01-Frontend-System-Design/React-System-Design/styling/31-2-9-architecture-diagram.md) | ✅ | 21 | 2.9 Architecture Diagram |
 | `01-Frontend-System-Design` | [32-2-10-real-world-examples.md](01-Frontend-System-Design/React-System-Design/styling/32-2-10-real-world-examples.md) | — | 31 | 2.10 Real-World Examples |
 | `01-Frontend-System-Design` | [33-3-combining-everything.md](01-Frontend-System-Design/React-System-Design/styling/33-3-combining-everything.md) | — | 19 | 3. Combining Everything |
 | `01-Frontend-System-Design` | [34-4-senior-react-interview-answer.md](01-Frontend-System-Design/React-System-Design/styling/34-4-senior-react-interview-answer.md) | — | 5 | 4. Senior React Interview Answer |
 | `01-Frontend-System-Design` | [35-advanced-react-frontend-architecture-deep-dive.md](01-Frontend-System-Design/React-System-Design/styling/35-advanced-react-frontend-architecture-deep-dive.md) | ✅ | 41 | Advanced React & Frontend Architecture Deep Dive |
-| `01-Frontend-System-Design` | [36-1-accessible-react-forms-complete-code-+-deep.md](01-Frontend-System-Design/React-System-Design/styling/36-1-accessible-react-forms-complete-code-+-deep.md) | ✅ | 368 | 1. Accessible React Forms — Complete Code + Deep Explanation |
+| `01-Frontend-System-Design` | [36-1-accessible-react-forms-complete-code-+-deep.md](01-Frontend-System-Design/React-System-Design/styling/36-1-accessible-react-forms-complete-code-%2B-deep.md) | ✅ | 368 | 1. Accessible React Forms — Complete Code + Deep Explanation |
 | `01-Frontend-System-Design` | [37-2-design-system-versioning-strategies.md](01-Frontend-System-Design/React-System-Design/styling/37-2-design-system-versioning-strategies.md) | ✅ | 239 | 2. Design System Versioning Strategies |
 | `01-Frontend-System-Design` | [38-3-automated-accessibility-testing-tools.md](01-Frontend-System-Design/React-System-Design/styling/38-3-automated-accessibility-testing-tools.md) | ✅ | 252 | 3. Automated Accessibility Testing Tools |
 | `01-Frontend-System-Design` | [39-4-combining-everything-real-world-enterprise-setup.md](01-Frontend-System-Design/React-System-Design/styling/39-4-combining-everything-real-world-enterprise-setup.md) | — | 28 | 4. Combining Everything — Real-World Enterprise Setup |
@@ -520,22 +520,22 @@
 | `01-Frontend-System-Design` | [02-1-cross-site-scripting-xss.md](01-Frontend-System-Design/React-System-Design/web-security/02-1-cross-site-scripting-xss.md) | ✅ | 95 | 1. Cross-Site Scripting (XSS) |
 | `01-Frontend-System-Design` | [03-2-cross-site-request-forgery-csrf.md](01-Frontend-System-Design/React-System-Design/web-security/03-2-cross-site-request-forgery-csrf.md) | ✅ | 55 | 2. Cross-Site Request Forgery (CSRF) |
 | `01-Frontend-System-Design` | [04-3-xml-external-entity-xxe.md](01-Frontend-System-Design/React-System-Design/web-security/04-3-xml-external-entity-xxe.md) | ✅ | 42 | 3. XML External Entity (XXE) |
-| `01-Frontend-System-Design` | [05-4-authentication-+-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/05-4-authentication-+-best-practices.md) | — | 61 | 4. Authentication + Best Practices |
-| `01-Frontend-System-Design` | [06-5-authorization-+-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/06-5-authorization-+-best-practices.md) | ✅ | 69 | 5. Authorization + Best Practices |
+| `01-Frontend-System-Design` | [05-4-authentication-+-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/05-4-authentication-%2B-best-practices.md) | — | 61 | 4. Authentication + Best Practices |
+| `01-Frontend-System-Design` | [06-5-authorization-+-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/06-5-authorization-%2B-best-practices.md) | ✅ | 69 | 5. Authorization + Best Practices |
 | `01-Frontend-System-Design` | [07-6-denial-of-service-dos-ddos.md](01-Frontend-System-Design/React-System-Design/web-security/07-6-denial-of-service-dos-ddos.md) | — | 55 | 6. Denial of Service (DoS / DDoS) |
 | `01-Frontend-System-Design` | [08-7-cors-attack.md](01-Frontend-System-Design/React-System-Design/web-security/08-7-cors-attack.md) | ✅ | 51 | 7. CORS Attack |
 | `01-Frontend-System-Design` | [09-8-cross-frame-scripting-xfs.md](01-Frontend-System-Design/React-System-Design/web-security/09-8-cross-frame-scripting-xfs.md) | ✅ | 38 | 8. Cross-Frame Scripting (XFS) |
 | `01-Frontend-System-Design` | [10-9-keeping-the-web-safe-and-secure.md](01-Frontend-System-Design/React-System-Design/web-security/10-9-keeping-the-web-safe-and-secure.md) | — | 63 | 9. Keeping the Web Safe and Secure |
-| `01-Frontend-System-Design` | [11-10-csp-directives-+-secure-implementation.md](01-Frontend-System-Design/React-System-Design/web-security/11-10-csp-directives-+-secure-implementation.md) | ✅ | 59 | 10. CSP Directives + Secure Implementation |
+| `01-Frontend-System-Design` | [11-10-csp-directives-+-secure-implementation.md](01-Frontend-System-Design/React-System-Design/web-security/11-10-csp-directives-%2B-secure-implementation.md) | ✅ | 59 | 10. CSP Directives + Secure Implementation |
 | `01-Frontend-System-Design` | [12-11-prototype-pollution-attacks.md](01-Frontend-System-Design/React-System-Design/web-security/12-11-prototype-pollution-attacks.md) | ✅ | 48 | 11. Prototype Pollution Attacks |
 | `01-Frontend-System-Design` | [13-12-server-side-request-forgery-ssrf.md](01-Frontend-System-Design/React-System-Design/web-security/13-12-server-side-request-forgery-ssrf.md) | ✅ | 39 | 12. Server-Side Request Forgery (SSRF) |
-| `01-Frontend-System-Design` | [14-13-session-management-+-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/14-13-session-management-+-best-practices.md) | ✅ | 66 | 13. Session Management + Best Practices |
+| `01-Frontend-System-Design` | [14-13-session-management-+-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/14-13-session-management-%2B-best-practices.md) | ✅ | 66 | 13. Session Management + Best Practices |
 | `01-Frontend-System-Design` | [15-14-code-injection.md](01-Frontend-System-Design/React-System-Design/web-security/15-14-code-injection.md) | ✅ | 62 | 14. Code Injection |
 | `01-Frontend-System-Design` | [16-15-combining-all-security-layers.md](01-Frontend-System-Design/React-System-Design/web-security/16-15-combining-all-security-layers.md) | ✅ | 39 | 15. Combining All Security Layers |
 | `01-Frontend-System-Design` | [17-16-senior-react-frontend-interview-answer.md](01-Frontend-System-Design/React-System-Design/web-security/17-16-senior-react-frontend-interview-answer.md) | — | 5 | 16. Senior React / Frontend Interview Answer |
 | `01-Frontend-System-Design` | [18-advanced-web-security-deep-dive.md](01-Frontend-System-Design/React-System-Design/web-security/18-advanced-web-security-deep-dive.md) | ✅ | 40 | Advanced Web Security Deep Dive |
 | `01-Frontend-System-Design` | [19-1-session-management-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/19-1-session-management-best-practices.md) | ✅ | 294 | 1. Session Management Best Practices |
-| `01-Frontend-System-Design` | [20-2-csp-directives-complete-deep-dive-+-examples.md](01-Frontend-System-Design/React-System-Design/web-security/20-2-csp-directives-complete-deep-dive-+-examples.md) | ✅ | 316 | 2. CSP Directives — Complete Deep Dive + Examples |
+| `01-Frontend-System-Design` | [20-2-csp-directives-complete-deep-dive-+-examples.md](01-Frontend-System-Design/React-System-Design/web-security/20-2-csp-directives-complete-deep-dive-%2B-examples.md) | ✅ | 316 | 2. CSP Directives — Complete Deep Dive + Examples |
 | `01-Frontend-System-Design` | [21-3-xss-prevention-techniques-complete-deep-dive.md](01-Frontend-System-Design/React-System-Design/web-security/21-3-xss-prevention-techniques-complete-deep-dive.md) | ✅ | 327 | 3. XSS Prevention Techniques — Complete Deep Dive |
 | `01-Frontend-System-Design` | [22-4-combining-all-best-practices.md](01-Frontend-System-Design/React-System-Design/web-security/22-4-combining-all-best-practices.md) | ✅ | 36 | 4. Combining All Best Practices |
 | `01-Frontend-System-Design` | [23-5-senior-engineer-interview-answer.md](01-Frontend-System-Design/React-System-Design/web-security/23-5-senior-engineer-interview-answer.md) | — | 4 | 5. Senior Engineer Interview Answer |
@@ -604,7 +604,7 @@
 | `02-Distributed-System-Design` | [15-global-top-progress-bar.md](02-Distributed-System-Design/15-global-top-progress-bar.md) | ✅ | 623 | Core Architecture & State Machine |
 | `02-Distributed-System-Design` | [16-design-a-distributed-rate-limiter-service-using-redis-and.md](02-Distributed-System-Design/16-design-a-distributed-rate-limiter-service-using-redis-and.md) | ✅ | 436 | 1. System Requirements & Goals |
 | `02-Distributed-System-Design` | [17-todo-app.md](02-Distributed-System-Design/17-todo-app.md) | ✅ | 634 | 1. Data Model & State Schema |
-| `02-Distributed-System-Design` | [18-tatkal-booking-system-design.md](02-Distributed-System-Design/18-tatkal-booking-system-design.md) | ✅ | 1,062 | Tatkal Booking System Design – Complete Architecture |
+| `02-Distributed-System-Design` | [18-tatkal-booking-system-design.md](02-Distributed-System-Design/18-tatkal-booking-system-design.md) | ✅ | 1,030 | Tatkal Booking System Design – Complete Architecture |
 | `02-Distributed-System-Design` | [19-material-design-3-m3-sliders.md](02-Distributed-System-Design/19-material-design-3-m3-sliders.md) | ✅ | 797 | Complete Implementation (React + CSS/Tailwind) |
 | `02-Distributed-System-Design` | [20-problemlist.md](02-Distributed-System-Design/20-problemlist.md) | — | 148 | problemList |
 | `02-Distributed-System-Design` | [21-compare-the-token-bucket-and-sliding-window-counter.md](02-Distributed-System-Design/21-compare-the-token-bucket-and-sliding-window-counter.md) | ✅ | 134 | Key Difference at a Glance |

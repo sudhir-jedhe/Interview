@@ -161,7 +161,7 @@ apiClient.interceptors.response.use(
 
 ### Request Execution Flow
 
-```
+```text
 Page Load / Multiple Concurrent Calls
   ├── Request A (401 Expired) ──> isRefreshing = true  ──> Calls /auth/refresh
   ├── Request B (401 Expired) ──> isRefreshing = true  ──> Pushed to failedQueue[]

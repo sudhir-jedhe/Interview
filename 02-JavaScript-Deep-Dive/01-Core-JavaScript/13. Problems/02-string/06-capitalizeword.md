@@ -12,3 +12,4 @@ export const capitaliseWord = (word) => {
 capitaliseWord("hello"); // Output: 'Hello'
 capitaliseWord("mom"); // Output: 'Mom'
 capitaliseWord("dAD"); // Output: 'DAD'
+```

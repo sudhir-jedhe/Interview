@@ -13,7 +13,7 @@ console.log('sync done');
 
 **Answer:**
 
-```
+```text
 sync done
 timeout 0
 after await 0

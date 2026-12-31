@@ -8,7 +8,7 @@ Web Workers solve this by offloading CPU-intensive tasks to background worker th
 
 ### Main Thread vs. Web Worker Thread
 
-```
+```text
 [ Main UI Thread ] ──▶ User Clicks ──▶ Animations / Rendering ──▶ Fast INP (Smooth)
                                │ (postMessage)
                                ▼

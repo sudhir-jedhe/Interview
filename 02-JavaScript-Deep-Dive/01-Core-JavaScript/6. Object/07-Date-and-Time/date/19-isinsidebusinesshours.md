@@ -6,13 +6,9 @@ Your approach to checking if a given date is within business hours (Monday to Fr
 
 - The function `isInsideBusinessHours` references `isWeekyday(weekday)`, but the correct function name is `isWeekday`. This is a simple typo that will cause the code to fail.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Correct the typo `isWeekyday` to `isWeekday`.
-
-
-</details>
 
 ### Full Fixed Code
 

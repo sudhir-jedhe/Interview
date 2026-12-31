@@ -4,7 +4,7 @@ In React 18 and 19, **Streaming Server-Side Rendering (SSR)** and **Selective Hy
 
 ### The Evolution: Traditional SSR vs. Modern Streaming
 
-```
+```text
 Traditional SSR (React ≤17):
 [Fetch ALL Data] ──▶ [Generate ALL HTML] ──▶ [Download ALL JS] ──▶ [Hydrate ALL DOM Nodes]
 (Slow API blocks FCP)                       (Huge bundle blocks TTI) (Single long blocking task)
@@ -92,7 +92,7 @@ In React 17, wrapping a component with `React.lazy` prevented server-side render
 
 If a user interacts with a part of the page that has not yet hydrated, React automatically reprioritizes the hydration queue.
 
-```
+```text
 Standard Queue:     [ Hydrate Nav ] ──▶ [ Hydrate Sidebar ] ──▶ [ Hydrate Comments ]
                                              ▲
                                              │ User clicks "Like" button inside Comments

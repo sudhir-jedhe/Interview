@@ -11,9 +11,7 @@ var output = (function (x) {
 console.log(output);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The code above will output `0` as output. `delete` operator is used to delete a property from an object. Here `x` is not an object, it's a **local variable**. `delete` operator doesn't affect local variables.
-
-</details>
 

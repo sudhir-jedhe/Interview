@@ -138,7 +138,7 @@ export function CommentList({ comments, addCommentAction }: { comments: string[]
 
 When building complex forms in React 19, you will often combine all three:
 
-```
+```text
                   ┌──────────────────────────────────────────────┐
                   │                <form>                        │
                   │                                              │

@@ -23,8 +23,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ""
@@ -33,9 +32,6 @@ true
 ```
 
 ***
-
-
-</details>
 
 ### After User Unchecks
 

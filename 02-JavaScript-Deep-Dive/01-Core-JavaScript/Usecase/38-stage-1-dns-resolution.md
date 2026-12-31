@@ -52,7 +52,7 @@ The request is sent to fetch the webpage payload:
 
 The browser engine converts raw HTML bytes into pixels on screen:
 
-```
+```text
 HTML Bytes ──► DOM Tree ─────────┐
                                  ├──► Render Tree ──► Layout ──► Paint ──► Composite ──► Pixels
 CSS Bytes  ──► CSSOM (Blocking) ─┘     (Visible only)  (Sizes)   (Pixels)  (GPU Layers)
@@ -184,7 +184,7 @@ Animating properties like `transform` or `opacity` skips **Layout** and **Paint*
 
 ## Summary Pipeline Cheat Sheet
 
-```
+```text
 [ HTML Bytes ] ──► DOM Tree ────────┐
                                      ├──► [ Render Tree ] ──► [ Layout ] ──► [ Paint ] ──► [ Composite ] ──► Screen
 [ CSS Bytes  ] ──► CSSOM Tree ──────┘

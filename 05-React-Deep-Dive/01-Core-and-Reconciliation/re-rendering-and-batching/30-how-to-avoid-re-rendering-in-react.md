@@ -99,8 +99,7 @@ function Parent() {
 
 - **Problem**: The anonymous function inside the `onClick` prop is re-created on every render, which could cause unnecessary re-renders for the `Child` component.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Instead, define the function outside the JSX:
 
@@ -115,9 +114,6 @@ function Parent() {
 ```
 
 This ensures that the same function reference is passed as a prop to the `Child` component.
-
-
-</details>
 
 ### 5. **Properly Using `key` Prop in Lists**
 

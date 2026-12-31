@@ -75,7 +75,7 @@ The combination of **`browserslist`**, **`@babel/preset-env`**, and **`core-js`*
 
 ### How the Pipeline Coordinates
 
-```
+```text
 .browserslistrc (Targets)
         │
         ▼

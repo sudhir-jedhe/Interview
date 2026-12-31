@@ -39,8 +39,7 @@ queueMicrotask(() => console.log('2. Microtask'));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1. Synchronous execution
@@ -52,9 +51,6 @@ queueMicrotask(() => console.log('2. Microtask'));
 ```
 
 ---
-
-
-</details>
 
 ### Dynamic Control with `TaskController` & `TaskSignal`
 

@@ -138,7 +138,7 @@ Instead:
 - JSX renders the grid.
 - Conditional classes highlight squares.
 
-```javascript
+```jsx
 
 import React, { useMemo, useState } from "react";
 import "./ChessGrid.css";

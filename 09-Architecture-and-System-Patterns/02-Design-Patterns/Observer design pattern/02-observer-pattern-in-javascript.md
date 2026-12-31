@@ -709,13 +709,9 @@ in large systems.
 
 ## Q1. What is Observer Pattern?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A behavioural pattern where objects subscribe to changes and are notified automatically when the subject's state changes.
-
-
-</details>
 
 ***
 
@@ -1242,13 +1238,9 @@ User Logged In
 
 ### Q1. Why is `unsubscribe()` important?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 To prevent memory leaks and unnecessary re-renders when a component is unmounted.
-
-
-</details>
 
 ***
 

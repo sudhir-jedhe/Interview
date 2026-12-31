@@ -25,8 +25,7 @@ console.log('E');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -43,9 +42,6 @@ D
 2. The function passed into the `new Promise` constructor (the executor) runs **synchronously**. So `B` and `C` are logged immediately. Calling `resolve()` merely queues the `.then` callback in the Microtask Queue.
 3. `E` is logged synchronously.
 4. The synchronous execution finishes, so the Event Loop checks the Microtask Queue and executes the `.then` callback, logging `D`.
-
-
-</details>
 
 ---
 
@@ -72,8 +68,7 @@ console.log('6');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -95,9 +90,6 @@ This is the ultimate Event Loop test.
 5. `6` logs synchronously.
 6. The Call Stack is empty. The Event Loop processes the **Microtask Queue** (FIFO: First In, First Out). It logs `3` (from `processData`), then logs `5`.
 7. Finally, it processes the **Macrotask Queue**, logging `4`.
-
-
-</details>
 
 ---
 
@@ -121,8 +113,7 @@ Promise.reject('Error 1')
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Error 1
@@ -138,9 +129,6 @@ Error 3
 3. **Key insight:** Returning a normal value from a `.catch` block implicitly wraps it in a **resolved** Promise. It does *not* stay rejected.
 4. The next `.then` receives `'Success 2'` and logs it. It then throws an error.
 5. The thrown error triggers the final `.catch`, which logs `Error 3`.
-
-
-</details>
 
 ---
 
@@ -159,8 +147,7 @@ Promise.all([p1, p2, p3])
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Rejected: B
@@ -169,9 +156,6 @@ Rejected: B
 
 **Explanation:**
 `Promise.all` waits for all promises to resolve, **but** it fails fast. If even *one* promise rejects, the entire `Promise.all` immediately rejects with that error reason, regardless of the state of the other promises. Since `p2` rejects immediately, the `.catch` block executes right away.
-
-
-</details>
 
 ---
 
@@ -189,8 +173,7 @@ console.log(result);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Promise { 'Hello World' } 
@@ -200,9 +183,6 @@ Promise { 'Hello World' }
 
 **Explanation:**
 Even though we are just returning a string, the `async` keyword forces the function to automatically wrap the return value in a resolved Promise. To get the actual string value, you must use `.then(res => console.log(res))` or `await greet()`.
-
-
-</details>
 
 ---
 
@@ -226,8 +206,7 @@ run();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 timer: 2000ms (approximate)
@@ -237,6 +216,4 @@ timer: 2000ms (approximate)
 **Explanation:**
 When you use `await` sequentially, the second operation cannot start until the first one finishes. The first `delay` takes 1 second, and *then* the second `delay` takes 1 second, totaling ~2 seconds.
 *(Bonus interview point: If the operations are independent, `await Promise.all([delay(1000), delay(1000)])` should be used instead, which would take only 1 second total).*
-
-</details>
 

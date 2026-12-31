@@ -258,7 +258,7 @@ Suppose your landing page has a large hero image.
 
 Potential improvements:
 
-```javascript
+```html
 <img
   src="/hero.webp"
   alt="Product dashboard"
@@ -286,7 +286,7 @@ CLS measures unexpected visual movement of page content.
 
 Example:
 
-```javascript
+```jsx
 function ProductCard() {
   return (
     <div className="product">

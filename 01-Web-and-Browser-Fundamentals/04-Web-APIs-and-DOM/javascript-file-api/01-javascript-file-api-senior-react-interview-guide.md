@@ -177,7 +177,7 @@ URL.revokeObjectURL(imageUrl);
 
 Never trust only the HTML `accept` attribute.
 
-```javascript
+```html
 <input type="file" accept="image/png,image/jpeg" />
 ```
 

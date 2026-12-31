@@ -1,6 +1,6 @@
 ### **Approach 3: Using **`bind()`
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(
     console.log.bind(null, i),
@@ -9,10 +9,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
@@ -20,16 +19,13 @@ for (var i = 0; i < 3; i++) {
 
 `bind()` creates a new function with the current argument value preconfigured.
 
-
-</details>
-
 ## **5. ES5 IIFE vs. ES6 **`let`
 
 Modern JavaScript provides a simpler solution.
 
 **ES5 approach:**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   (function (j) {
     setTimeout(function () {
@@ -41,7 +37,7 @@ for (var i = 0; i < 3; i++) {
 
 **ES6 approach:**
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -76,7 +72,7 @@ No. It creates its own function execution context. It can still access outer var
 
 Consider:
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   (function () {
     setTimeout(function () {
@@ -88,7 +84,7 @@ for (var i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 3
 3
 3
@@ -104,7 +100,7 @@ Not necessarily. An IIFE creates a function execution context, but a closure is 
 
 Yes, in modern JavaScript:
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   ((j) => {
     setTimeout(() => console.log(j), 100);
@@ -126,7 +122,7 @@ Yes, but less frequently. It can still be useful for isolated initialization, mo
 
 Imagine rendering a list of account actions in an older JavaScript implementation.
 
-```
+```js
 var accounts = ["Savings", "Current", "Investment"];
 
 for (var i = 0; i < accounts.length; i++) {
@@ -146,7 +142,7 @@ Without the IIFE, if the callback referred to `accounts[i]`, it could access an 
 
 In modern React, we would generally avoid manually attaching DOM listeners and use event handlers directly:
 
-```
+```jsx
 function AccountList() {
   const accounts = ["Savings", "Current", "Investment"];
 

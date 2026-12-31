@@ -35,14 +35,14 @@ This is a simplified view. BigInt has special handling, and mixing BigInt with N
 
 ### **A. Number + Number**
 
-```
+```js
 console.log(10 + 20);
 // 30
 ```
 
 ### **B. String + Number**
 
-```
+```js
 console.log("10" + 20);
 // "1020"
 ```
@@ -51,7 +51,7 @@ Because one primitive operand is a string, concatenation occurs.
 
 ### **C. Number + String**
 
-```
+```js
 console.log(10 + "20");
 // "1020"
 ```
@@ -60,7 +60,7 @@ Operand order does not change the fact that concatenation occurs.
 
 ### **D. Boolean + Number**
 
-```
+```js
 console.log(true + 10);
 // 11
 
@@ -72,7 +72,7 @@ Booleans convert to numbers.
 
 ### **E. Null + Number**
 
-```
+```js
 console.log(null + 10);
 // 10
 ```
@@ -81,7 +81,7 @@ console.log(null + 10);
 
 ### **F. Undefined + Number**
 
-```
+```js
 console.log(undefined + 10);
 // NaN
 ```
@@ -90,7 +90,7 @@ console.log(undefined + 10);
 
 ### **G. Array + Number**
 
-```
+```js
 console.log([] + 10);
 // "10"
 
@@ -105,7 +105,7 @@ The arrays convert to strings first.
 
 ### **H. Object + Number**
 
-```
+```js
 console.log({} + 10);
 // "[object Object]10"
 ```

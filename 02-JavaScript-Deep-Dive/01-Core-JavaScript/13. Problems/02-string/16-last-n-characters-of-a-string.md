@@ -31,3 +31,4 @@ function getCharacter(str, n) {
 let str = "Hello Geeks!";
 let n = 6;
 console.log(getCharacter(str, n));
+```

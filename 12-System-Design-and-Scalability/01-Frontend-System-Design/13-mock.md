@@ -4,7 +4,7 @@ This allows us to test loading, success, and error states independently of the b
 
 ### **1. Component implementation**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
 

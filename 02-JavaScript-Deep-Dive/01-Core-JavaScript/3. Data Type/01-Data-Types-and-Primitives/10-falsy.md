@@ -74,7 +74,7 @@ JavaScript has exactly **8 falsy values**.
 | undefined    | `Boolean(undefined)` | false          |
 | NaN          | `Boolean(NaN)`       | false          |
 
-```
+```js
 console.log(Boolean(false));     // false
 console.log(Boolean(0));         // false
 console.log(Boolean(-0));        // false
@@ -92,7 +92,7 @@ The double NOT operator converts any value into its Boolean equivalent.
 - First `!` converts the value to Boolean and reverses it.
 - Second `!` reverses it again.
 
-```
+```js
 console.log(!"");   // true
 console.log(!!"");  // false
 
@@ -107,7 +107,7 @@ console.log(!![]);  // true
 
 **1. Empty string**
 
-```
+```text
 !!""
 ```
 
@@ -117,7 +117,7 @@ Empty strings are falsy.
 
 **2. Empty object**
 
-```
+```text
 !!{}
 ```
 
@@ -127,7 +127,7 @@ Objects are truthy, even when empty.
 
 **3. Empty array**
 
-```
+```text
 !![]
 ```
 
@@ -139,7 +139,7 @@ Arrays are truthy, even when empty.
 
 Predict the output of these expressions.
 
-```
+```js
 console.log(!!"0");        // true
 console.log(!!"false");    // true
 console.log(!!" ");        // true
@@ -165,7 +165,7 @@ console.log(!![0]);        // true
 | `!!value`        | Converts to Boolean equivalent | true                 |
 | `Boolean(value)` | Converts to Boolean equivalent | true                 |
 
-```
+```js
 const value = "React";
 
 console.log(!value);        // false
@@ -177,7 +177,7 @@ console.log(Boolean(value)); // true
 
 ### **Scenario 1: Conditional rendering**
 
-```
+```js
 function UserProfile({ user }) {
   return (
     <div>
@@ -193,7 +193,7 @@ Here, the heading is rendered only when `user` is truthy.
 
 A common mistake is assuming an empty array is falsy.
 
-```
+```js
 function UserList({ users }) {
   return (
     <div>
@@ -207,7 +207,7 @@ Even when `users` is `[]`, the message is displayed because an empty array is tr
 
 **Better approach:**
 
-```
+```js
 function UserList({ users }) {
   return (
     <div>
@@ -222,7 +222,7 @@ function UserList({ users }) {
 
 ### **Scenario 3: Checking API response**
 
-```
+```js
 const response = {
   status: 200,
   data: [],
@@ -237,7 +237,7 @@ if (response.data.length > 0) {
 
 Output:
 
-```
+```text
 No data available
 ```
 
@@ -245,7 +245,7 @@ No data available
 
 Consider an investment amount of zero.
 
-```
+```js
 const investmentAmount = 0;
 
 if (investmentAmount) {
@@ -257,13 +257,13 @@ if (investmentAmount) {
 
 Output:
 
-```
+```text
 No investment
 ```
 
 However, zero might be a valid investment amount. If you only want to check whether the value exists, use:
 
-```
+```js
 if (investmentAmount !== null &&
     investmentAmount !== undefined) {
   console.log("Investment amount:", investmentAmount);
@@ -278,8 +278,7 @@ if (investmentAmount !== null &&
 
 1\. How many falsy values exist in JavaScript?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Exactly eight.
 
@@ -367,9 +366,6 @@ false.
 
 Because zero can be a valid business value.
 
-
-</details>
-
 ## **8. Final interview takeaway**
 
 Remember these important points:
@@ -408,7 +404,7 @@ JavaScript has exactly eight standard falsy values:
 | `undefined` | Missing or uninitialized value |
 | `NaN`       | Not a Number                   |
 
-```
+```js
 console.log(Boolean(false));     // false
 console.log(Boolean(0));         // false
 console.log(Boolean(-0));        // false
@@ -423,7 +419,7 @@ console.log(Boolean(NaN));       // false
 
 Every JavaScript value that is not falsy is truthy.
 
-```
+```js
 console.log(Boolean("Hello")); // true
 console.log(Boolean("0"));     // true
 console.log(Boolean("false")); // true
@@ -436,7 +432,7 @@ console.log(Boolean(function () {})); // true
 
 **Important interview point:** Empty arrays and empty objects are truthy.
 
-```
+```js
 if ([]) {
   console.log("Array is truthy");
 }
@@ -448,7 +444,7 @@ if ({}) {
 
 Output:
 
-```
+```text
 Array is truthy
 Object is truthy
 ```
@@ -461,13 +457,13 @@ It returns the **first falsy operand** it encounters. If all operands are truthy
 
 Syntax:
 
-```
+```text
 expression1 && expression2
 ```
 
 ### **Example 1: Both conditions are true**
 
-```
+```js
 const age = 25;
 const hasLicense = true;
 
@@ -478,7 +474,7 @@ console.log(canDrive); // true
 
 ### **Example 2: First condition is false**
 
-```
+```js
 const result = 0 && "Hello";
 
 console.log(result); // 0
@@ -488,7 +484,7 @@ JavaScript stops evaluating because `0` is falsy.
 
 ### **Example 3: Both operands are truthy**
 
-```
+```js
 const result = "Hello" && "World";
 
 console.log(result); // World
@@ -513,7 +509,7 @@ Since both values are truthy, the last operand is returned.
 
 JavaScript does not evaluate the second operand when the first operand is falsy.
 
-```
+```js
 const user = null;
 
 const result = user && user.name;
@@ -527,7 +523,7 @@ console.log(result); // null
 
 Suppose an application displays a dashboard only when the user is authenticated.
 
-```
+```js
 function Dashboard({ isAuthenticated }) {
   return (
     <div>
@@ -543,7 +539,7 @@ If false, React renders nothing for that expression.
 
 **Important React pitfall:**
 
-```
+```jsx
 function ProductList({ products }) {
   return (
     <div>
@@ -557,7 +553,7 @@ If `products.length` is `0`, React renders `0` on the screen.
 
 Better approach:
 
-```
+```jsx
 function ProductList({ products }) {
   return (
     <div>
@@ -579,13 +575,13 @@ It returns the **first truthy operand** it encounters. If all operands are falsy
 
 Syntax:
 
-```
+```text
 expression1 || expression2
 ```
 
 ### **Example 1: First operand is truthy**
 
-```
+```js
 const result = "Hello" || "World";
 
 console.log(result); // Hello
@@ -595,7 +591,7 @@ JavaScript stops evaluating after finding the first truthy value.
 
 ### **Example 2: First operand is falsy**
 
-```
+```js
 const result = "" || "Default Value";
 
 console.log(result); // Default Value
@@ -603,7 +599,7 @@ console.log(result); // Default Value
 
 ### **Example 3: Multiple operands**
 
-```
+```js
 const result = null || undefined || "" || "React";
 
 console.log(result); // React
@@ -626,7 +622,7 @@ console.log(result); // React
 
 Suppose an API returns a user's display name, but sometimes the name is empty.
 
-```
+```js
 const user = {
   name: "",
 };
@@ -640,7 +636,7 @@ This is useful when you want to replace any falsy value with a default.
 
 **But there is an important problem with **`||`**.**
 
-```
+```js
 const accountBalance = 0;
 
 const balance = accountBalance || 1000;
@@ -665,13 +661,13 @@ Unlike `||`, it does not treat `0`, `false`, or `""` as missing values.
 
 Syntax:
 
-```
+```text
 expression1 ?? expression2
 ```
 
 ### **Example 1: Null value**
 
-```
+```js
 const username = null;
 
 const result = username ?? "Guest";
@@ -681,7 +677,7 @@ console.log(result); // Guest
 
 ### **Example 2: Undefined value**
 
-```
+```js
 const username = undefined;
 
 const result = username ?? "Guest";
@@ -691,7 +687,7 @@ console.log(result); // Guest
 
 ### **Example 3: Zero value**
 
-```
+```js
 const accountBalance = 0;
 
 const balance = accountBalance ?? 1000;
@@ -703,7 +699,7 @@ Zero is preserved because it is not null or undefined.
 
 ### **Example 4: False value**
 
-```
+```js
 const isActive = false;
 
 const result = isActive ?? true;
@@ -713,7 +709,7 @@ console.log(result); // false
 
 ### **Example 5: Empty string**
 
-```
+```js
 const username = "";
 
 const result = username ?? "Guest";
@@ -747,7 +743,7 @@ This is one of the most important JavaScript interview concepts.
 
 ### **Comparison with practical examples**
 
-```
+```js
 console.log(0 && 100);  // 0
 console.log(0 || 100);  // 100
 console.log(0 ?? 100);  // 0
@@ -789,7 +785,7 @@ For the expression `0 && 100`, `0 || 100`, and `0 ?? 100` respectively.
 
 An API returns user information. Sometimes the name is missing.
 
-```
+```js
 function UserProfile({ user }) {
   const displayName = user?.name ?? "Guest";
 
@@ -808,7 +804,7 @@ Why use `??`?
 
 In a banking application, zero is a valid balance.
 
-```
+```js
 function AccountBalance({ account }) {
   const balance = account?.balance ?? 0;
 
@@ -825,7 +821,7 @@ Using `||` here could incorrectly replace a valid zero balance.
 
 ### **Scenario 3: Show a button only when permission exists**
 
-```
+```js
 function UserActions({ permissions }) {
   return (
     <div>
@@ -845,7 +841,7 @@ function UserActions({ permissions }) {
 
 ### **Scenario 4: Default pagination configuration**
 
-```
+```js
 const apiResponse = {
   page: 0,
   pageSize: 20,
@@ -862,7 +858,7 @@ The page value `0` is preserved by `??`.
 
 ### **Scenario 5: Fallback configuration**
 
-```
+```js
 const config = {
   retryCount: 0,
   timeout: null,
@@ -884,7 +880,7 @@ This is a reliable way to apply defaults while preserving intentionally supplied
 
 ### **Rule 1: **`&&`** has higher precedence than **`||`
 
-```
+```js
 const result = true || false && false;
 
 console.log(result); // true
@@ -892,7 +888,7 @@ console.log(result); // true
 
 This is evaluated as:
 
-```
+```js
 const result = true || (false && false);
 ```
 
@@ -904,25 +900,25 @@ JavaScript does not allow unparenthesized mixing of nullish coalescing with logi
 
 Incorrect:
 
-```
+```js
 const result = null || undefined ?? "Default";
 ```
 
 Correct:
 
-```
+```js
 const result = (null || undefined) ?? "Default";
 ```
 
 Or:
 
-```
+```js
 const result = null || (undefined ?? "Default");
 ```
 
 ### **Rule 3: Logical operators return operands, not necessarily Booleans**
 
-```
+```js
 const result1 = "React" && 100;
 const result2 = "" || "JavaScript";
 const result3 = null ?? "Default";
@@ -934,7 +930,7 @@ console.log(result3); // Default
 
 If you need a Boolean result, use `Boolean()` or `!!`.
 
-```
+```js
 const isValid = !!("React" && 100);
 
 console.log(isValid); // true
@@ -946,7 +942,7 @@ Short-circuiting means JavaScript stops evaluating an expression when the result
 
 ### **Example with **`&&`
 
-```
+```js
 function checkPermission() {
   console.log("Permission checked");
   return true;
@@ -966,7 +962,7 @@ The function is not called because the first operand is falsy.
 
 ### **Example with **`||`
 
-```
+```js
 function getDefaultUser() {
   console.log("Default user loaded");
   return "Guest";
@@ -981,7 +977,7 @@ console.log(result);
 
 Output:
 
-```
+```text
 Sudhir
 ```
 
@@ -989,7 +985,7 @@ The fallback function is not called because the username is truthy.
 
 ### **Example with **`??`
 
-```
+```js
 function getDefaultBalance() {
   console.log("Default balance loaded");
   return 0;
@@ -1004,7 +1000,7 @@ console.log(result);
 
 Output:
 
-```
+```text
 500
 ```
 

@@ -14,17 +14,13 @@ const obj = {
 obj.print();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined 1
 undefined 2
 undefined 3
 ```
-
-
-</details>
 
 ### Fix
 

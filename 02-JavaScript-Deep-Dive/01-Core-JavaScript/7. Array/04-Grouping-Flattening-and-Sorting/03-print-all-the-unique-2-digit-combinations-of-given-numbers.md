@@ -51,12 +51,11 @@ combinations([1, 2, 3, 4, 5]);
 2. **Nested loops**: The outer loop iterates over the elements of the array, and the inner loop finds the combination pairs by starting from the next element (i.e., `i + 1`) to avoid repeating pairs.
 3. **Printing pairs**: The `console.log` statement prints each unique pair of numbers.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 For input `[1, 2, 3]`, the output will be:
 
-```
+```text
 1 2
 1 3
 2 3
@@ -64,7 +63,7 @@ For input `[1, 2, 3]`, the output will be:
 
 For input `[1, 2, 3, 4, 5]`, the output will be:
 
-```
+```text
 1 2
 1 3
 1 4
@@ -78,6 +77,4 @@ For input `[1, 2, 3, 4, 5]`, the output will be:
 ```
 
 This solution guarantees that all unique pairs are printed, without repetitions.
-
-</details>
 

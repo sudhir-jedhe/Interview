@@ -1684,8 +1684,6 @@ A concise answer you can use:
 **My recommended learning sequence:** First implement the React + Node.js GitHub Actions pipeline locally, then Dockerize the API, then publish to ECR, and finally deploy to ECS and S3/CloudFront. This gives you a complete project to discuss in senior full-stack interviews.
 
 
-
-
 Can you explain how a CI/CD pipeline works w
 
 

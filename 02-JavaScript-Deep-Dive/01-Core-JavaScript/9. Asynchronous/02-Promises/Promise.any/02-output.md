@@ -48,3 +48,4 @@ any([test1, test2, test3]).then(function (value) {
 
 Output:
 ["one","two","three"]
+```

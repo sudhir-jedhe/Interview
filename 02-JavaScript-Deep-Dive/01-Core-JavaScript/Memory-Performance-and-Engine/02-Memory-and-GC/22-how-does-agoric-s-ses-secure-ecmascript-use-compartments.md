@@ -13,7 +13,7 @@ Instead of isolating code via heavy operating-system processes or WebAssembly ru
 
 ### The SES Sandboxing Architecture
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        Hardened JS Environment                         │
 ├────────────────────────────────────────────────────────────────────────┤

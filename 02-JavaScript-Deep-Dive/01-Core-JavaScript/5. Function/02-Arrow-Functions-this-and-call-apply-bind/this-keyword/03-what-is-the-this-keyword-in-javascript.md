@@ -154,7 +154,7 @@ When called with `new`, `this` refers to the newly created object.
 
 In React class components, `this` refers to the component instance.
 
-```javascript
+```jsx
 class User extends React.Component {
   constructor(props) {
     super(props);

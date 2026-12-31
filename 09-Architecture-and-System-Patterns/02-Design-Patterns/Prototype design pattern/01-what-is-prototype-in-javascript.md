@@ -624,13 +624,9 @@ Clones an existing object.
 
 ### Q1. What is Prototype Pattern?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A creational pattern that creates new objects by cloning existing prototype objects.
-
-
-</details>
 
 ***
 

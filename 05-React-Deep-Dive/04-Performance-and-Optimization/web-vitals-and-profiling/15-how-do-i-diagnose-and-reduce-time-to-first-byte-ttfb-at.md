@@ -127,7 +127,7 @@ app.get('/', (req, res) => {
 
 ### Summary Checklist: TTFB Optimization Matrix
 
-```
+```text
 [Incoming User Request]
          │
          ├──► DNS & TLS ──────────► Enable Anycast DNS, HTTP/3, TLS 1.3, TLS Session Resumption

@@ -6,7 +6,7 @@ It covers seat map grid selection, real-time seat locking (to prevent two users 
 
 ### System Architecture & Workflow
 
-```
+```text
                         ┌──────────────────────────┐
                         │   React Frontend (Vite)  │
                         └─────────────┬────────────┘

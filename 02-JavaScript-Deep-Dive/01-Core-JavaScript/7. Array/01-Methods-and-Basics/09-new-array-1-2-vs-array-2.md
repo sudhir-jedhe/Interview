@@ -22,17 +22,13 @@ const arr = new Array(1, 2);
 console.log(arr);  // [1, 2]
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 [1, 2]
 ```
 
 ---
-
-
-</details>
 
 ### 2. `Array(2)`
 
@@ -53,15 +49,11 @@ const arr = Array(2);
 console.log(arr);  // [ <2 empty slots> ]
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 [ <2 empty slots> ]
 ```
-
-
-</details>
 
 ### Key Difference
 

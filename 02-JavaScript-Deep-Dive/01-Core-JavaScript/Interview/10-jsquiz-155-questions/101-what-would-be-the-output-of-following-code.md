@@ -21,9 +21,7 @@ console.log(userInfo.userName);
 3. 12345678 undefined
 4. undefined undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 12345678 undefined
-
-</details>
 

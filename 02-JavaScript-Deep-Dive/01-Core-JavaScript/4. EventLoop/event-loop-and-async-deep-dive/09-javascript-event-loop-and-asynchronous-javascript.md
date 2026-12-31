@@ -51,7 +51,7 @@ The Call Stack executes JavaScript functions using the Last-In, First-Out (LIFO)
 
 Example:
 
-```
+```js
 function first() {
   console.log("First");
 
@@ -75,7 +75,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 First
 Second
 Third
@@ -84,7 +84,7 @@ End
 
 Execution:
 
-```
+```text
 Global Execution Context
        |
        v
@@ -131,7 +131,7 @@ The browser manages the underlying operations and schedules callbacks or other a
 
 ### **Example: **`setTimeout()`
 
-```
+```js
 console.log("Start");
 
 setTimeout(() => {
@@ -143,7 +143,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Timer callback
@@ -151,7 +151,7 @@ Timer callback
 
 Execution:
 
-```
+```js
 1. Execute console.log("Start")
 2. Register the timer
 3. Continue executing synchronous code
@@ -175,7 +175,7 @@ The timer does not block JavaScript execution.
 
 ### **Synchronous example**
 
-```
+```js
 console.log("A");
 
 console.log("B");
@@ -185,7 +185,7 @@ console.log("C");
 
 Output:
 
-```
+```text
 A
 B
 C
@@ -193,7 +193,7 @@ C
 
 ### **Asynchronous example**
 
-```
+```js
 console.log("A");
 
 setTimeout(() => {
@@ -205,7 +205,7 @@ console.log("C");
 
 Output:
 
-```
+```text
 A
 C
 B
@@ -229,7 +229,7 @@ Examples of operations that schedule tasks include:
 
 ### **Example**
 
-```
+```js
 console.log("Start");
 
 setTimeout(() => {
@@ -245,7 +245,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Timer 1
@@ -270,7 +270,7 @@ Microtasks are generally processed after the current JavaScript task finishes an
 
 ### **Example**
 
-```
+```js
 console.log("Start");
 
 setTimeout(() => {
@@ -286,7 +286,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Promise
@@ -333,7 +333,7 @@ A Promise can settle only once.
 
 ### **Example**
 
-```
+```js
 const promise = new Promise((resolve, reject) => {
   console.log("Promise executor");
 
@@ -349,7 +349,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Promise executor
 End
 Success
@@ -365,7 +365,7 @@ Why?
 
 ### **Promise chaining**
 
-```
+```js
 Promise.resolve()
   .then(() => {
     console.log("First");
@@ -382,7 +382,7 @@ console.log("Third");
 
 Output:
 
-```
+```text
 Third
 First
 Hello
@@ -395,7 +395,7 @@ Each `.then()` creates a new Promise. The next reaction becomes eligible after t
 
 This is a common senior JavaScript interview question.
 
-```
+```js
 console.log("Start");
 
 setTimeout(() => {
@@ -415,7 +415,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Promise 1
@@ -439,7 +439,7 @@ The `async` and `await` keywords provide a cleaner way to write Promise-based as
 
 An `async` function always returns a Promise.
 
-```
+```js
 async function getUser() {
   return "John";
 }
@@ -453,7 +453,7 @@ The returned value is fulfilled through a Promise.
 
 Conceptually:
 
-```
+```js
 function getUser() {
   return Promise.resolve("John");
 }
@@ -467,7 +467,7 @@ The `await` keyword pauses the execution of the async function until the awaited
 
 It does not block the entire JavaScript thread.
 
-```
+```js
 async function getData() {
   console.log("Start");
 
@@ -485,7 +485,7 @@ console.log("Outside");
 
 Output:
 
-```
+```text
 Start
 Outside
 Data received
@@ -510,7 +510,7 @@ Both approaches use Promises. `async/await` is syntax that makes asynchronous co
 
 ### **Using **`.then()`
 
-```
+```js
 function getUser() {
   return fetch("/api/user")
     .then(response => {
@@ -532,7 +532,7 @@ function getUser() {
 
 ### **Using **`async/await`
 
-```
+```js
 async function getUser() {
   try {
     const response = await fetch("/api/user");
@@ -566,7 +566,7 @@ async function getUser() {
 
 Consider this frequently asked interview question:
 
-```
+```js
 console.log("1");
 
 setTimeout(() => {
@@ -592,7 +592,7 @@ console.log("6");
 
 Expected output
 
-```
+```text
 1
 4
 6
@@ -626,7 +626,7 @@ A common interview trap is assuming that only one microtask runs before the next
 
 In reality, the microtask queue is drained until empty at the microtask checkpoint. Microtasks added by other microtasks can also execute before the next task.
 
-```
+```js
 console.log("Start");
 
 Promise.resolve().then(() => {
@@ -650,7 +650,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Promise 1
@@ -671,7 +671,7 @@ Why?
 
 If microtasks keep scheduling more microtasks, the browser may not get an opportunity to render or process other tasks.
 
-```
+```js
 function repeatMicrotask() {
   queueMicrotask(repeatMicrotask);
 }
@@ -703,7 +703,7 @@ A simplified rendering pipeline includes:
 
 A simplified browser sequence is:
 
-```
+```text
 Execute a task
       |
       v
@@ -723,7 +723,7 @@ This is a simplified model. The browser decides when rendering opportunities occ
 
 ### **Example: Promise blocks rendering**
 
-```
+```js
 console.log("Start");
 
 Promise.resolve().then(() => {
@@ -759,7 +759,7 @@ For CPU-intensive work, consider:
 
 Example using a timer to split work:
 
-```
+```js
 function processItems(items, index = 0) {
   const batchSize = 100;
 
@@ -787,7 +787,7 @@ This gives the browser opportunities to process other tasks between batches. For
 
 It is useful for visual updates and animations.
 
-```
+```js
 function animate() {
   console.log("Animation frame");
 
@@ -811,7 +811,7 @@ The callback is normally invoked in sync with the browser's rendering cycle, rat
 
 ### **Practical animation example**
 
-```
+```js
 let startTime;
 
 function animate(timestamp) {
@@ -839,7 +839,7 @@ This creates a time-based animation progression rather than assuming a fixed num
 
 Both schedule callbacks, but they use different scheduling mechanisms.
 
-```
+```js
 console.log("Start");
 
 queueMicrotask(() => {
@@ -855,7 +855,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Microtask
@@ -876,7 +876,7 @@ The `fetch()` API is asynchronous.
 
 The browser handles the network operation, and the Promise returned by `fetch()` is fulfilled or rejected when the operation reaches the relevant completion state.
 
-```
+```js
 console.log("Start");
 
 fetch("/api/users")
@@ -893,7 +893,7 @@ console.log("End");
 
 Typical output order:
 
-```
+```text
 Start
 End
 Users: [...]
@@ -909,7 +909,7 @@ Understanding the Event Loop is important for React developers because React app
 
 ### **Scenario 1: API call and UI update**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -970,7 +970,7 @@ React's scheduling and batching behavior is more sophisticated than a simple one
 
 ### **Scenario 2: Why does **`setTimeout()`** not guarantee React rendering?**
 
-```
+```jsx
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -998,7 +998,7 @@ The timer callback is a separate task, but the exact relationship between React'
 
 ### **Scenario 3: Heavy calculation blocks React UI**
 
-```
+```jsx
 function Dashboard() {
   function handleClick() {
     const start = performance.now();
@@ -1028,7 +1028,7 @@ While this calculation runs on the main thread:
 
 React provides `useTransition()` to mark certain state updates as non-urgent.
 
-```
+```jsx
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -1099,7 +1099,7 @@ Node.js also processes Promise microtasks and `process.nextTick()` callbacks acc
 
 ### **Node.js example**
 
-```
+```js
 console.log("Start");
 
 process.nextTick(() => {
@@ -1123,7 +1123,7 @@ console.log("End");
 
 A common output in a typical Node.js CommonJS execution is:
 
-```
+```text
 Start
 End
 Next Tick

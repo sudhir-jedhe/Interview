@@ -8,7 +8,7 @@ It is a special numeric value in JavaScript that represents an invalid or undefi
 
 Although its name says "Not-a-Number", `NaN` belongs to the JavaScript `Number` type.
 
-```
+```js
 console.log(typeof NaN); // "number"
 
 console.log(10 / "hello"); // NaN
@@ -24,7 +24,7 @@ console.log(Math.sqrt(-1)); // NaN
 4. Arithmetic operations involving `NaN` generally produce `NaN`.
 5. `Number.isNaN()` is the recommended way to check for `NaN`.
 
-```
+```js
 console.log(typeof NaN);       // "number"
 console.log(NaN === NaN);      // false
 console.log(Boolean(NaN));     // false
@@ -39,7 +39,7 @@ There are several common situations.
 
 ### **2.1 Invalid numeric conversion**
 
-```
+```js
 console.log(Number("hello")); // NaN
 console.log(Number("abc123")); // NaN
 console.log(Number(undefined)); // NaN
@@ -49,7 +49,7 @@ JavaScript cannot convert these values into valid numbers.
 
 ### **2.2 Invalid mathematical operations**
 
-```
+```js
 console.log(0 / 0);       // NaN
 console.log(Infinity / Infinity); // NaN
 console.log(Math.sqrt(-1)); // NaN
@@ -57,7 +57,7 @@ console.log(Math.sqrt(-1)); // NaN
 
 ### **2.3 Arithmetic with an existing **`NaN`
 
-```
+```js
 const value = NaN;
 
 console.log(value + 10); // NaN
@@ -68,14 +68,14 @@ console.log(value / 2);  // NaN
 
 ### **2.4 Invalid string parsing**
 
-```
+```js
 console.log(parseInt("hello")); // NaN
 console.log(parseFloat("hello")); // NaN
 ```
 
 ### **2.5 Undefined arithmetic**
 
-```
+```js
 console.log(undefined + 10); // NaN
 console.log(undefined - 5);  // NaN
 console.log(undefined * 2);  // NaN
@@ -83,7 +83,7 @@ console.log(undefined * 2);  // NaN
 
 **Important:** Not every unusual numeric operation produces `NaN`.
 
-```
+```js
 console.log(10 / 0);  // Infinity
 console.log(-10 / 0); // -Infinity
 console.log(10 / -0); // -Infinity
@@ -93,7 +93,7 @@ console.log(10 / -0); // -Infinity
 
 This is a frequently asked JavaScript interview question.
 
-```
+```js
 console.log(NaN === NaN); // false
 console.log(NaN == NaN);  // false
 ```
@@ -104,13 +104,13 @@ This behavior follows the IEEE 754 floating-point standard used by JavaScript nu
 
 To check whether a value is `NaN`, use:
 
-```
+```js
 console.log(Number.isNaN(NaN)); // true
 ```
 
 Another option is:
 
-```
+```js
 console.log(Object.is(NaN, NaN)); // true
 ```
 
@@ -126,7 +126,7 @@ JavaScript provides two commonly used functions to check for `NaN`.
 
 The global `isNaN()` function first converts the supplied value to a number and then checks whether the result is `NaN`.
 
-```
+```js
 console.log(isNaN(NaN));        // true
 console.log(isNaN("hello"));    // true
 console.log(isNaN("123"));      // false
@@ -156,7 +156,7 @@ The global function checks whether a value *would become* `NaN` after numeric co
 
 It does not perform type coercion.
 
-```
+```js
 console.log(Number.isNaN(NaN));        // true
 console.log(Number.isNaN("hello"));    // false
 console.log(Number.isNaN("123"));      // false
@@ -181,7 +181,7 @@ console.log(Number.isNaN(""));         // false
 
 ### **Practical example**
 
-```
+```js
 const userInput = "hello";
 
 console.log(isNaN(userInput));       // true
@@ -211,7 +211,7 @@ A finite number is a number that is neither:
 
 `Number.isFinite()` checks whether the supplied value is a finite number without converting its type.
 
-```
+```js
 console.log(Number.isFinite(100));       // true
 console.log(Number.isFinite(10.5));      // true
 console.log(Number.isFinite(0));         // true
@@ -228,7 +228,7 @@ console.log(Number.isFinite(null));      // false
 
 Global `isFinite()` converts its argument to a number before checking whether the result is finite.
 
-```
+```js
 console.log(isFinite(100));       // true
 console.log(isFinite("100"));     // true
 console.log(isFinite(null));      // true
@@ -273,7 +273,7 @@ Understanding numeric coercion helps explain why unexpected `NaN` values appear.
 
 `Number()` explicitly converts a value into a number where possible.
 
-```
+```js
 console.log(Number("100"));      // 100
 console.log(Number("10.5"));     // 10.5
 console.log(Number(""));         // 0
@@ -292,7 +292,7 @@ console.log(Number("hello"));    // NaN
 
 `parseInt()` parses an integer from the beginning of a string.
 
-```
+```js
 console.log(parseInt("100"));       // 100
 console.log(parseInt("100.50"));    // 100
 console.log(parseInt("100px"));     // 100
@@ -303,7 +303,7 @@ console.log(parseInt("hello100"));  // NaN
 
 `parseFloat()` parses a floating-point number from the beginning of a string.
 
-```
+```js
 console.log(parseFloat("100.50"));    // 100.5
 console.log(parseFloat("100.75px"));  // 100.75
 console.log(parseFloat("hello100"));  // NaN
@@ -325,7 +325,7 @@ console.log(parseFloat("hello100"));  // NaN
 
 For integer parsing, specify the radix when appropriate:
 
-```
+```js
 console.log(parseInt("101", 2)); // 5
 console.log(parseInt("FF", 16)); // 255
 console.log(parseInt("25", 10)); // 25
@@ -335,7 +335,7 @@ console.log(parseInt("25", 10)); // 25
 
 ### **7.1 NaN is falsy**
 
-```
+```js
 if (NaN) {
   console.log("True");
 } else {
@@ -347,7 +347,7 @@ if (NaN) {
 
 However, don't use a truthiness check to validate numbers.
 
-```
+```js
 const amount = 0;
 
 if (!amount) {
@@ -359,7 +359,7 @@ This incorrectly treats a valid zero amount as invalid.
 
 Instead:
 
-```
+```js
 if (Number.isNaN(amount)) {
   console.log("Invalid number");
 }
@@ -367,7 +367,7 @@ if (Number.isNaN(amount)) {
 
 ### **7.2 NaN with logical operators**
 
-```
+```js
 console.log(NaN || 100); // 100
 console.log(NaN ?? 100); // NaN
 ```
@@ -379,7 +379,7 @@ Why?
 
 ### **7.3 NaN with comparisons**
 
-```
+```js
 console.log(NaN > 10);  // false
 console.log(NaN < 10);  // false
 console.log(NaN >= 10); // false
@@ -390,7 +390,7 @@ console.log(NaN === NaN); // false
 
 ### **7.4 NaN with Math methods**
 
-```
+```js
 console.log(Math.max(10, 20, NaN)); // NaN
 console.log(Math.min(10, 20, NaN)); // NaN
 
@@ -404,7 +404,7 @@ A single invalid numeric input can propagate through an entire calculation.
 
 JavaScript has two numeric types: `Number` and `BigInt`.
 
-```
+```js
 console.log(typeof 100);  // "number"
 console.log(typeof 100n); // "bigint"
 ```
@@ -413,7 +413,7 @@ console.log(typeof 100n); // "bigint"
 
 Mixing BigInt and Number in arithmetic is generally not allowed.
 
-```
+```js
 console.log(10n + 5);
 // TypeError: Cannot mix BigInt and other types
 ```
@@ -424,7 +424,7 @@ console.log(10n + 5);
 
 Suppose a banking API returns:
 
-```
+```js
 const account = {
   balance: "15000"
 };
@@ -440,7 +440,7 @@ The `+` operator performs string concatenation because one operand is a string.
 
 Solution:
 
-```
+```js
 const total = Number(account.balance) + 500;
 
 console.log(total); // 15500
@@ -450,7 +450,7 @@ Always validate API data before performing calculations.
 
 ### **Scenario 2: API returns an invalid number**
 
-```
+```js
 const transaction = {
   amount: "invalid"
 };
@@ -462,7 +462,7 @@ console.log(total); // NaN
 
 Safe implementation:
 
-```
+```js
 function calculateTotal(amount, additionalAmount) {
   const parsedAmount = Number(amount);
 
@@ -482,7 +482,7 @@ For production code, validate both operands and apply domain-specific rules, suc
 
 A common React issue occurs when developers convert an empty input field to a number.
 
-```
+```jsx
 import { useState } from "react";
 
 function AmountInput() {
@@ -508,7 +508,7 @@ function AmountInput() {
 
 Potential problem:
 
-```
+```text
 Number(""); // 0
 ```
 
@@ -516,7 +516,7 @@ If the user clears the input, the application silently converts the empty field 
 
 A better approach is to keep the input as a string and validate when needed.
 
-```
+```jsx
 import { useState } from "react";
 
 function AmountInput() {
@@ -548,7 +548,7 @@ function AmountInput() {
 
 ### **Scenario 4: Division by zero**
 
-```
+```js
 function calculatePercentage(value, total) {
   return (value / total) * 100;
 }
@@ -559,7 +559,7 @@ console.log(calculatePercentage(0, 0));  // NaN
 
 A safe implementation:
 
-```
+```js
 function calculatePercentage(value, total) {
   if (
     !Number.isFinite(value) ||
@@ -580,7 +580,7 @@ Notice that the function returns `null` to indicate that a percentage cannot be 
 
 ### **Scenario 5: Sorting numbers incorrectly**
 
-```
+```js
 const values = [10, 5, 100, 25];
 
 values.sort();
@@ -593,7 +593,7 @@ By default, `sort()` compares string representations.
 
 Correct numeric sorting:
 
-```
+```js
 const values = [10, 5, 100, 25];
 
 values.sort((a, b) => a - b);
@@ -608,7 +608,7 @@ If the input array may contain invalid values, validate or normalize it before s
 
 In enterprise React applications, it is useful to centralize numeric validation.
 
-```
+```js
 function validateNumber(value) {
   if (value === null || value === undefined || value === "") {
     return {

@@ -455,8 +455,7 @@ function MatrixTable() {
 export default MatrixTable;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 +---+---+---+
@@ -467,9 +466,6 @@ export default MatrixTable;
 ```
 
 ***
-
-
-</details>
 
 # Example 3: Using Your `construct2DArray` Function
 

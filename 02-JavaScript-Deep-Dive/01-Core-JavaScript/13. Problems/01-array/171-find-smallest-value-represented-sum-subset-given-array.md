@@ -85,3 +85,4 @@ console.log(smallestPositiveInteger(arr3));
 
 const arr4 = [1, 1, 3, 4];
 console.log(smallestPositiveInteger(arr4));
+```

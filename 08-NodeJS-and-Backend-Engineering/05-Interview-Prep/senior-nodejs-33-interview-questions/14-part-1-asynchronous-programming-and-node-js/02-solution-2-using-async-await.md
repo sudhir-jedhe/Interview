@@ -39,15 +39,11 @@ No. `async/await` is syntax built on Promises. When execution reaches an `await`
 
 ## **2. Explain the concept of Stub in Node.js.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A stub is a testing technique where we replace a real function, API or dependency with a controlled implementation that returns predefined data.
 
 Stubs are commonly used in unit testing to isolate the function being tested.
-
-
-</details>
 
 ### **Real-world scenario**
 
@@ -173,8 +169,7 @@ Output:
 
 ## **3. Describe the exit codes of Node.js.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An exit code is a numeric value returned when a Node.js process terminates.
 
@@ -184,9 +179,6 @@ Conventionally:
 
 - `0` means successful execution.
 - A non-zero exit code indicates an error or abnormal termination.
-
-
-</details>
 
 ### **Common Node.js exit codes**
 
@@ -265,15 +257,11 @@ The CI/CD pipeline then identifies the build as failed and prevents deployment.
 
 ## **4. Why does Node.js use Google's V8 engine?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js uses Google's V8 JavaScript engine because V8 is a high-performance JavaScript engine that compiles and executes JavaScript.
 
 V8 was originally developed for the Google Chrome browser.
-
-
-</details>
 
 ### **What does V8 do?**
 

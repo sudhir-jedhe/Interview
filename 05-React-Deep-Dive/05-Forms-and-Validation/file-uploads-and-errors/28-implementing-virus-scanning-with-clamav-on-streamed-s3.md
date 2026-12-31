@@ -6,7 +6,7 @@ Connecting **Node.js WebStreams / `Readable` streams** directly to a **ClamAV da
 
 ### Architecture & Data Flow
 
-```
+```text
 [Browser / Client Stream]
           │ (HTTP Chunked POST)
           ▼

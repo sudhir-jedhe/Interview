@@ -186,7 +186,7 @@ For senior developer interviews, the most important concept is **stacking contex
 
 Consider this example:
 
-```
+```css
 
 .parent-one {
   position: relative;
@@ -250,7 +250,7 @@ Yes. It works on positioned elements and also on flex and grid items.
 
 For example:
 
-```
+```css
 
 .flex-container {
   display: flex;
@@ -300,7 +300,7 @@ Yes. Negative values place elements behind other stacking levels within the rele
 
 Yes. Any non-none `transform` creates a stacking context.
 
-```
+```css
 
 .parent {
   transform: translateX(10px);
@@ -331,7 +331,7 @@ An element's `z-index` works within its own document and stacking contexts. It c
 
 I would define centralized z-index design tokens instead of assigning arbitrary values across components.
 
-```
+```text
 
 :root {
   --z-base: 0;
@@ -351,7 +351,7 @@ This improves consistency and maintainability.
 
 It creates a new stacking context without requiring positioning.
 
-```
+```text
 
 .card {
   isolation: isolate;
@@ -402,7 +402,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 1: Make a modal appear above the page**
 
-```
+```css
 
 .modal-overlay {
   position: fixed;
@@ -424,7 +424,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 2: Keep the header above page content**
 
-```
+```css
 
 .header {
   position: sticky;
@@ -437,7 +437,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 3: Display a dropdown above the card**
 
-```
+```css
 
 .dropdown-wrapper {
   position: relative;
@@ -454,7 +454,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 4: Create a tooltip above a button**
 
-```
+```css
 
 .tooltip-wrapper {
   position: relative;
@@ -472,7 +472,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 5: Prevent child stacking issues**
 
-```
+```css
 
 .card {
   position: relative;
@@ -489,7 +489,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 6: Create a layering system**
 
-```
+```text
 
 :root {
   --z-dropdown: 100;
@@ -503,7 +503,7 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 ### **Challenge 7: Place an image overlay over a card**
 
-```
+```css
 
 .card {
   position: relative;
@@ -543,91 +543,63 @@ For example, dropdowns, tooltips and modals can be rendered into a dedicated ove
 
 **Question:** You set `z-index: 9999` on a modal, but it still appears behind a dashboard header. How would you solve it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would inspect the modal's ancestor stacking contexts rather than increasing the z-index repeatedly. If the modal is inside a transformed or lower-level parent, I would render it using `createPortal` into a dedicated overlay root.
-
-
-</details>
 
 ### **Scenario 2: Dropdown is hidden inside a scrollable container**
 
 **Question:** A dropdown opens correctly but gets clipped inside a table with `overflow: auto`. How would you fix it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would first check the overflow and containing block behavior. If the dropdown needs to extend outside the table, I would use a portal or an overlay positioning solution rather than relying on a higher z-index.
-
-
-</details>
 
 ### **Scenario 3: Tooltip appears behind another card**
 
 **Question:** Your tooltip has `z-index: 9999`, but another card covers it. Why?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The tooltip may be constrained by its parent stacking context. I would inspect ancestor properties and consider rendering the tooltip in a shared overlay layer.
-
-
-</details>
 
 ### **Scenario 4: Multiple modals and dropdowns overlap incorrectly**
 
 **Question:** How would you standardize layering across an enterprise React application?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create centralized design tokens for dropdowns, sticky elements, tooltips, modals and notifications. I would also define overlay ownership and portal conventions so that every team follows the same layering architecture.
-
-
-</details>
 
 ### **Scenario 5: A transformed parent breaks a fixed modal**
 
 **Question:** A modal with `position: fixed` scrolls with its parent unexpectedly. What could be the cause?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A transformed ancestor may have established the containing block for the fixed element. I would inspect ancestor transforms and move the modal into a portal mounted outside that ancestor.
-
-
-</details>
 
 ### **Scenario 6: A negative z-index makes content disappear**
 
 **Question:** A decorative background with `z-index: -1` disappears behind the page. How would you fix it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create a local stacking context using `isolation: isolate` on the component and position the decorative element within that context. I would also verify that it remains behind the content without becoming inaccessible or obscuring interactions.
-
-
-</details>
 
 ### **Scenario 7: Production overlay issue**
 
 **Question:** A payment confirmation modal works locally but appears behind a navigation panel in production. How would you investigate?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would compare computed styles across environments, inspect stacking contexts, check CSS bundles and identify unexpected transforms or opacity rules. Then I would correct the layering at the shared overlay architecture level and add a regression test.
-
-
-</details>
 
 ## **6. React implementation – Modal using Portal**
 
 For a senior React interview, this is one of the most valuable practical examples.
 
-```
+```jsx
 
 import { createPortal } from "react-dom";
 
@@ -654,7 +626,7 @@ export default Modal;
 
 ```
 
-```
+```css
 
 .modal-overlay {
   position: fixed;

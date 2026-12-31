@@ -110,7 +110,7 @@ const mapStateToProps = (state, ownProps) => {
 
 A common directory structure is:
 
-```
+```text
 src/
   ├── actions/
   ├── reducers/

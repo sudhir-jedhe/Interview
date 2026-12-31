@@ -55,7 +55,7 @@ React provides the `useEffect` hook to synchronize a component with external sys
 
 **Example: Fetching API data**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile() {
@@ -198,7 +198,7 @@ However, it causes React to schedule another render.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -228,7 +228,7 @@ Here:
 
 Example:
 
-```javascript
+```jsx
 function Dashboard() {
   useEffect(() => {
     console.log("Effect executed");
@@ -292,7 +292,7 @@ Technically, JavaScript allows you to write a `fetch()` call inside a component 
 
 Example of incorrect implementation:
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -314,7 +314,7 @@ function Users() {
 
 **Correct implementation:**
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -374,7 +374,7 @@ useEffect(() => {
 
 Suppose you need to measure a tooltip's height and position it correctly before the browser displays it.
 
-```javascript
+```jsx
 import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {

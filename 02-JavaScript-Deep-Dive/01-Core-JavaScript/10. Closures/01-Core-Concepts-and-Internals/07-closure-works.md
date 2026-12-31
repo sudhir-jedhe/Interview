@@ -105,7 +105,7 @@ In standard function execution without closures, local variables and execution c
 
 When closures exist, variables cannot simply live on the stack because their lifetime may exceed the function's execution frame. V8 resolves this during **early parsing** via **Scope Analysis**.
 
-```
+```js
             [ V8 Parser: Pre-parsing / AST ]
                            │
              Does any inner function capture 
@@ -146,7 +146,7 @@ function makeCounter() {
 
 When nested closures capture variables across multiple levels of hierarchy, V8 chains `Context` objects together via an internal `previous` pointer:
 
-```
+```text
 [ Global Context ] 
        ▲
        │ (previous pointer)

@@ -23,7 +23,7 @@ This is the simplest and most common approach.
 
 **Button.jsx**
 
-```javascript
+```jsx
 import "./Button.css";
 
 function Button() {
@@ -96,7 +96,7 @@ CSS Modules provide locally scoped CSS class names.
 
 **Button.jsx**
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -184,7 +184,7 @@ $primary-color: blue;
 
 **Button.jsx**
 
-```javascript
+```jsx
 import "./Button.scss";
 
 function Button() {
@@ -208,7 +208,7 @@ Tailwind is a utility-first CSS framework.
 
 Instead of creating separate CSS classes, we apply utility classes directly to JSX.
 
-```javascript
+```jsx
 function Button() {
   return (
     <button className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700">
@@ -281,7 +281,7 @@ CSS Modules use locally scoped CSS class names. The build tool generates unique 
 }
 ```
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -377,7 +377,7 @@ body {
 
 **ThemeContext.jsx**
 
-```javascript
+```jsx
 import {
   createContext,
   useContext,
@@ -409,7 +409,7 @@ export const useTheme = () => useContext(ThemeContext);
 
 **ThemeToggle.jsx**
 
-```javascript
+```jsx
 import { useTheme } from "./ThemeContext";
 
 function ThemeToggle() {
@@ -427,7 +427,7 @@ export default ThemeToggle;
 
 ### **Approach 2: Styled Components ThemeProvider**
 
-```javascript
+```jsx
 import styled, { ThemeProvider } from "styled-components";
 
 const lightTheme = {
@@ -497,7 +497,7 @@ Both components may unexpectedly receive the same styles.
 
 **1. Use CSS Modules**
 
-```javascript
+```jsx
 import styles from "./Login.module.css";
 
 <button className={styles.button}>
@@ -627,7 +627,7 @@ Example:
 }
 ```
 
-```javascript
+```jsx
 import styles from "./Header.module.css";
 
 function Header() {
@@ -836,7 +836,7 @@ React does not provide a special responsive styling mechanism. We generally use 
 
 ### **Approach 3: Responsive design using Tailwind CSS**
 
-```javascript
+```jsx
 function Dashboard() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -958,7 +958,7 @@ For example: `@company/design-tokens`
 
 For example: `@company/ui-components`
 
-```javascript
+```jsx
 import "./button.css";
 
 export function Button({ children, variant = "primary" }) {
@@ -1236,7 +1236,7 @@ Use:
 }
 ```
 
-```javascript
+```jsx
 import styles from "./Payment.module.css";
 
 function Payment() {
@@ -1475,7 +1475,7 @@ I would implement a **centralized design-token-based theming architecture**.
 }
 ```
 
-```javascript
+```jsx
 function Button({ children }) {
   return (
     <button className="primary-button">
@@ -1508,7 +1508,7 @@ const tenantConfig = {
 
 ### **Step 4: Apply the theme dynamically**
 
-```javascript
+```jsx
 function App({ tenantId }) {
   const config = tenantConfig[tenantId];
 
@@ -1656,7 +1656,7 @@ Before:
 }
 ```
 
-```javascript
+```jsx
 import "./Button.scss";
 
 function Button() {
@@ -1679,7 +1679,7 @@ Rename the file to `Button.module.scss`.
 
 Update the component:
 
-```javascript
+```jsx
 import styles from "./Button.module.scss";
 
 function Button() {
@@ -1695,7 +1695,7 @@ function Button() {
 
 Legacy code:
 
-```javascript
+```jsx
 <button className={disabled ? "button disabled" : "button"}>
   Submit
 </button>
@@ -1703,7 +1703,7 @@ Legacy code:
 
 CSS Modules:
 
-```javascript
+```jsx
 <button
   className={`${styles.button} ${
     disabled ? styles.disabled : ""
@@ -1715,7 +1715,7 @@ CSS Modules:
 
 For complex conditions, use a class utility such as `clsx`.
 
-```javascript
+```jsx
 import clsx from "clsx";
 
 <button

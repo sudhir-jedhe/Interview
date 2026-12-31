@@ -38,19 +38,15 @@ console.log("Employee=> ", employee); // employee also gets affected
 console.log("New Employee=> ", newEmployee); // newEmployee is updated as well
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```js
 Employee=>  { eid: 'E102', ename: 'Sagar', eaddress: 'New York', salary: 50000, getName: [Getter], setName: [Setter] }
 New Employee=>  { eid: 'E102', ename: 'Sagar', eaddress: 'New York', salary: 50000, getName: [Getter], setName: [Setter] }
 ---------After modification----------
 Employee=>  { eid: 'E102', ename: 'Beck', eaddress: 'New York', salary: 50000, getName: [Getter], setName: [Setter] }
 New Employee=>  { eid: 'E102', ename: 'Beck', eaddress: 'New York', salary: 50000, getName: [Getter], setName: [Setter] }
 ```
-
-
-</details>
 
 #### Explanation
 
@@ -83,10 +79,9 @@ console.log("Employee=> ", employee); // employee is not affected
 console.log("New Employee=> ", newEmployee); // newEmployee is updated
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```js
 =========Deep Copy========
 Employee=>  { eid: 'E102', ename: 'Jack', eaddress: 'New York', salary: 50000 }
 New Employee=>  { eid: 'E102', ename: 'Jack', eaddress: 'New York', salary: 50000 }
@@ -94,9 +89,6 @@ New Employee=>  { eid: 'E102', ename: 'Jack', eaddress: 'New York', salary: 5000
 Employee=>  { eid: 'E102', ename: 'Jack', eaddress: 'New York', salary: 50000 }
 New Employee=>  { eid: 'E102', ename: 'Beck', eaddress: 'New York', salary: 70000 }
 ```
-
-
-</details>
 
 #### Explanation
 
@@ -130,10 +122,9 @@ console.log("Employee=> ", employee); // Original object is unaffected
 console.log("New Employee=> ", newEmployee); // Nested object is updated in newEmployee
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```js
 =========Deep Copy with Nested Objects========
 Employee=>  { eid: 'E102', ename: 'Jack', address: { city: 'New York', state: 'NY' }, salary: 50000 }
 New Employee=>  { eid: 'E102', ename: 'Jack', address: { city: 'New York', state: 'NY' }, salary: 50000 }
@@ -141,9 +132,6 @@ New Employee=>  { eid: 'E102', ename: 'Jack', address: { city: 'New York', state
 Employee=>  { eid: 'E102', ename: 'Jack', address: { city: 'New York', state: 'NY' }, salary: 50000 }
 New Employee=>  { eid: 'E102', ename: 'Jack', address: { city: 'San Francisco', state: 'NY' }, salary: 50000 }
 ```
-
-
-</details>
 
 #### Explanation
 
@@ -166,16 +154,12 @@ console.log("Original Array: ", arr); // Array is affected
 console.log("Shallow Copy: ", shallowCopy); // Shallow copy is affected
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Original Array:  [ 1, 2, [ 99, 4 ] ]
 Shallow Copy:  [ 1, 2, [ 99, 4 ] ]
 ```
-
-
-</details>
 
 #### Deep Copy with Arrays
 
@@ -190,16 +174,12 @@ console.log("Original Array: ", arr); // Original array is unaffected
 console.log("Deep Copy: ", deepCopy); // Deep copy is affected
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Original Array:  [ 1, 2, [ 3, 4 ] ]
 Deep Copy:  [ 1, 2, [ 99, 4 ] ]
 ```
-
-
-</details>
 
 #### Explanation
 

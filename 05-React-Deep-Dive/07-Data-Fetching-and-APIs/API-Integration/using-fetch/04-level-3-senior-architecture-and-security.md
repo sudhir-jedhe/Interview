@@ -17,8 +17,7 @@ Every request needs:
 
 You don't want to repeat this logic in every component.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Unlike Axios, Fetch does not provide built-in request and response interceptors.
 
@@ -107,9 +106,6 @@ const result = await apiClient("/customers", {
 * Handle different response content types.
 
 **Important security note:** For production browser authentication, prefer secure HttpOnly cookies when the architecture supports them. Avoid storing sensitive authentication tokens in localStorage.
-
-
-</details>
 
 ## **22. How would you handle simultaneous 401 responses using a single token-refresh request?**
 
@@ -379,8 +375,7 @@ The API takes three seconds to respond.
 
 You don't want the user to wait three seconds before seeing the updated name.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Optimistic updates immediately update the UI before the server confirms the operation.
 
@@ -388,7 +383,7 @@ If the API fails, restore the previous state.
 
 **Implementation:**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function CustomerProfile() {
@@ -458,9 +453,6 @@ Use mutation identifiers, version checks, or a query-cache rollback strategy.
 
 TanStack Query provides `onMutate`, `onError`, `onSuccess`, and `onSettled` for implementing this pattern.
 
-
-</details>
-
 ## **26. How would you handle browser refresh while a mutation is pending?**
 
 **Scenario:**
@@ -475,8 +467,7 @@ What happens?
 
 The React component state disappears, and the client might lose track of the pending mutation.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Do not rely on React component state as the source of truth for financial transactions.
 
@@ -538,9 +529,6 @@ For critical mutations, implement:
 
 Browser refresh must never cause a second debit.
 
-
-</details>
-
 ## **27. How would you prevent duplicate POST requests?**
 
 **Scenario:**
@@ -551,14 +539,13 @@ The browser sends multiple POST requests.
 
 You must prevent duplicate transactions.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use multiple layers of protection.
 
 **Frontend protection:**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function PaymentForm() {
@@ -636,9 +623,6 @@ Frontend button disabling is a UX improvement, not a guarantee.
 
 True duplicate prevention must happen on the backend, ideally with database-level uniqueness and payment-provider idempotency.
 
-
-</details>
-
 ## **28. How would you implement CSRF protection with cookie-based authentication?**
 
 **Scenario:**
@@ -649,13 +633,9 @@ A malicious website attempts to submit a request to your banking API using the u
 
 This is a Cross-Site Request Forgery (CSRF) attack.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use multiple security mechanisms.
-
-
-</details>
 
 **1. Configure secure cookies**
 
@@ -728,8 +708,7 @@ The logs accidentally contain:
 
 This creates a serious security risk.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Implement centralized error sanitization.
 
@@ -799,9 +778,6 @@ try {
 
 Prefer an allowlist of safe logging fields rather than attempting to identify every possible sensitive field using a denylist.
 
-
-</details>
-
 ## **30. How would you migrate this implementation to TanStack Query or Redux Toolkit Query?**
 
 **Scenario:**
@@ -823,13 +799,9 @@ Maintaining all this custom logic has become difficult.
 
 You want to migrate to a dedicated server-state management library.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would evaluate TanStack Query and Redux Toolkit Query based on the existing application architecture.
-
-
-</details>
 
 ### **Option A: TanStack Query**
 
@@ -913,7 +885,7 @@ function CustomerProfile() {
 
 **Step 4: Implement mutation and cache invalidation**
 
-```javascript
+```jsx
 import {
   useMutation,
   useQueryClient

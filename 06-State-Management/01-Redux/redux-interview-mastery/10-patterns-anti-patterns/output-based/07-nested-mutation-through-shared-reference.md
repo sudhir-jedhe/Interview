@@ -32,7 +32,7 @@ console.log('state0.byId === state1.byId:', state0.byId === state1.byId);
 
 **Answer:**
 
-```
+```text
 previousSnapshot.byId.t1.assignee: Grace
 state1.byId.t1.assignee: Grace
 state0 === state1: false

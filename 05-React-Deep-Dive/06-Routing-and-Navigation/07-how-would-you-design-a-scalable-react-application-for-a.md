@@ -99,7 +99,7 @@ export function Can({ permission, children, fallback = null }: CanProps) {
 
 Mixing server data and client state causes massive overhead and unnecessary re-renders across multi-page apps.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │                      State Layer                       │
 ├──────────────────────────┬─────────────────────────────┤

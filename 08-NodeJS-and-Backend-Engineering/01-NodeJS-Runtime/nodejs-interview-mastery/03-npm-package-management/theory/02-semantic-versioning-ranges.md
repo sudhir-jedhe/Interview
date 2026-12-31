@@ -2,7 +2,7 @@
 
 Given a declared version `1.2.3` (major.minor.patch):
 
-```
+```text
 ^1.2.3   -> >=1.2.3 <2.0.0   (allows minor + patch upgrades, not major)
 ~1.2.3   -> >=1.2.3 <1.3.0   (allows only patch upgrades)
 1.2.3    -> exactly 1.2.3    (no upgrades at all)

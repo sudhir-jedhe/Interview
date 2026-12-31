@@ -39,7 +39,7 @@ If filtering and rendering are expensive, typing may feel slow.
 
 You can make the input update urgent and the result-list update non-urgent.
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function ProductSearch({ products }) {
@@ -92,7 +92,7 @@ Batching means React groups multiple state updates together so that it can proce
 
 Consider:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -162,7 +162,7 @@ This reduces unnecessary rendering work.
 
 ### **Important: State updates are not immediately visible**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -243,7 +243,7 @@ With the modern root API, React automatically batches updates from more sources,
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("John");
@@ -292,7 +292,7 @@ Sometimes, an external API or browser operation requires the DOM to be updated i
 
 ### **Example without **`flushSync`
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function App() {
@@ -317,7 +317,7 @@ The console may still show the previous DOM value because React has not committe
 
 ### **Example with **`flushSync`
 
-```javascript
+```jsx
 import { useState } from "react";
 import { flushSync } from "react-dom";
 
@@ -384,7 +384,7 @@ Suppose a dashboard has:
 
 The user should be able to type without waiting for the entire list to update.
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function CustomerDashboard({ customers }) {
@@ -538,7 +538,7 @@ It returns a value that may temporarily lag behind the latest value while React 
 
 ### **Example: Search without **`useDeferredValue`
 
-```javascript
+```jsx
 function ProductSearch({ products }) {
   const [search, setSearch] = useState("");
 
@@ -565,7 +565,7 @@ If the list is expensive to render, typing may feel sluggish.
 
 ### **Improved example using **`useDeferredValue`
 
-```javascript
+```jsx
 import { useState, useDeferredValue, memo } from "react";
 
 const ProductList = memo(function ProductList({ products, search }) {
@@ -712,8 +712,7 @@ queueMicrotask(() => {
 console.log("5. End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1. Start
@@ -730,9 +729,6 @@ Why?
 3. The timer callback runs as a later task.
 
 Microtasks are processed until the microtask queue is empty before the event loop proceeds to another task. Browser rendering may happen between tasks when the browser has a rendering opportunity.
-
-
-</details>
 
 ### **Example: Why **`setTimeout(0)`** does not execute immediately**
 
@@ -760,7 +756,7 @@ Timer
 
 Consider:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 

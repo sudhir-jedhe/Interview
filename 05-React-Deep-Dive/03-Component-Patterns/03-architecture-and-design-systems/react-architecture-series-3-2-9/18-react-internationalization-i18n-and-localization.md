@@ -25,7 +25,7 @@ A scalable i18n architecture should support all these requirements without dupli
 
 For example:
 
-```
+```text
 English:  Welcome to your account
 German:   Willkommen in Ihrem Konto
 French:   Bienvenue sur votre compte
@@ -89,7 +89,7 @@ Therefore, enterprise applications should distinguish language from locale where
 
 ### **Language vs locale**
 
-```
+```js
 const language = "en";
 const locale = "en-IN";
 ```
@@ -100,7 +100,7 @@ A locale can also include script or numbering-system information.
 
 For example:
 
-```
+```js
 const locale = "ar-EG";
 ```
 
@@ -108,7 +108,7 @@ const locale = "ar-EG";
 
 A simple application could store translated text in JavaScript objects.
 
-```
+```js
 const translations = {
   en: {
     welcome: "Welcome"
@@ -134,13 +134,13 @@ A popular solution is i18next with react-i18next.
 
 Install:
 
-```
+```bash
 npm install i18next react-i18next
 ```
 
 For dynamically loaded translation files, install the HTTP backend:
 
-```
+```bash
 npm install i18next-http-backend
 ```
 
@@ -155,7 +155,7 @@ A typical enterprise project can organize translations by language and feature.
 
 ### **Folder structure**
 
-```
+```text
 src/
 │
 ├── app/
@@ -191,7 +191,7 @@ src/
 
 `src/i18n/locales/en/common.json`
 
-```
+```json
 {
   "appName": "Banking Application",
   "welcome": "Welcome",
@@ -206,7 +206,7 @@ src/
 
 `src/i18n/locales/fr/common.json`
 
-```
+```json
 {
   "appName": "Application bancaire",
   "welcome": "Bienvenue",
@@ -221,7 +221,7 @@ src/
 
 `src/i18n/locales/de/common.json`
 
-```
+```json
 {
   "appName": "Bankanwendung",
   "welcome": "Willkommen",
@@ -234,7 +234,7 @@ src/
 
 ### **i18n configuration**
 
-```
+```js
 // src/i18n/i18n.js
 
 import i18n from "i18next";
@@ -280,7 +280,7 @@ export default i18n;
 
 Import the configuration once, before rendering the application.
 
-```
+```jsx
 // main.jsx
 
 import React from "react";
@@ -305,7 +305,7 @@ ReactDOM.createRoot(
 
 Use the `useTranslation()` hook.
 
-```
+```js
 import { useTranslation } from "react-i18next";
 
 function DashboardPage() {
@@ -327,13 +327,13 @@ The same component works with different languages.
 
 Instead of writing:
 
-```
+```html
 <h1>Welcome to your dashboard</h1>
 ```
 
 Write:
 
-```
+```html
 <h1>{t("dashboard.welcome")}</h1>
 ```
 
@@ -345,7 +345,7 @@ Interpolation inserts dynamic values into translated messages.
 
 Translation:
 
-```
+```json
 {
   "welcomeUser": "Welcome, {{name}}"
 }
@@ -353,7 +353,7 @@ Translation:
 
 React:
 
-```
+```text
 const { t } = useTranslation();
 
 return <h2>{t("welcomeUser", { name: "Sudhir" })}</h2>;
@@ -361,7 +361,7 @@ return <h2>{t("welcomeUser", { name: "Sudhir" })}</h2>;
 
 Output:
 
-```
+```text
 Welcome, Sudhir
 ```
 
@@ -377,13 +377,13 @@ Do not build translated sentences by concatenating fragments. Word order and gra
 
 **Prefer:**
 
-```
+```text
 t("payment.success", { amount: formattedAmount })
 ```
 
 **Avoid:**
 
-```
+```text
 t("payment.successPrefix") + formattedAmount + t("payment.successSuffix")
 ```
 
@@ -393,7 +393,7 @@ Enterprise applications should allow users to change their preferred language wi
 
 Use `i18n.changeLanguage()`.
 
-```
+```jsx
 import { useTranslation } from "react-i18next";
 
 function LanguageSwitcher() {
@@ -422,7 +422,7 @@ When the language changes, components using `useTranslation()` update automatica
 
 For a simple SPA, you can configure `i18next` to use browser local storage.
 
-```
+```js
 import LanguageDetector from "i18next-browser-languagedetector";
 
 i18n
@@ -440,7 +440,7 @@ i18n
 
 Install:
 
-```
+```bash
 npm install i18next-browser-languagedetector
 ```
 
@@ -463,7 +463,7 @@ Use namespaces to divide translations by feature.
 
 Example:
 
-```
+```text
 locales/
 │
 ├── en/
@@ -483,7 +483,7 @@ locales/
 
 ### **Example: payments.json**
 
-```
+```json
 {
   "title": "Payments",
   "create": "Create Payment",
@@ -495,7 +495,7 @@ locales/
 
 ### **Using a namespace**
 
-```
+```js
 import { useTranslation } from "react-i18next";
 
 function PaymentsPage() {
@@ -515,7 +515,7 @@ function PaymentsPage() {
 
 ### **Multiple namespaces**
 
-```
+```jsx
 const { t } = useTranslation([
   "common",
   "payments"
@@ -545,7 +545,7 @@ Different languages have different pluralization rules.
 
 For example:
 
-```
+```text
 1 transaction
 2 transactions
 5 transactions
@@ -557,7 +557,7 @@ Use i18next pluralization support.
 
 ### **Translation JSON**
 
-```
+```json
 {
   "transaction_one": "{{count}} transaction",
   "transaction_other": "{{count}} transactions"
@@ -566,7 +566,7 @@ Use i18next pluralization support.
 
 ### **React component**
 
-```
+```js
 import { useTranslation } from "react-i18next";
 
 function TransactionCount({ count }) {
@@ -582,7 +582,7 @@ function TransactionCount({ count }) {
 
 Example:
 
-```
+```jsx
 <TransactionCount count={1} />
 
 <TransactionCount count={5} />
@@ -590,7 +590,7 @@ Example:
 
 Output:
 
-```
+```text
 1 transaction
 5 transactions
 ```
@@ -605,7 +605,7 @@ For example, Arabic has several plural categories. You should use the plural for
 
 A translation resource can use:
 
-```
+```json
 {
   "message_zero": "No transactions",
   "message_one": "{{count}} transaction",
@@ -613,7 +613,7 @@ A translation resource can use:
 }
 ```
 
-```
+```text
 t("message", { count: 0 });
 ```
 
@@ -637,7 +637,7 @@ Avoid manually constructing date strings.
 
 Use JavaScript's `Intl.DateTimeFormat`.
 
-```
+```js
 const date = new Date("2026-12-22T10:30:00Z");
 
 const formattedDate = new Intl.DateTimeFormat(
@@ -654,13 +654,13 @@ console.log(formattedDate);
 
 Possible output:
 
-```
+```text
 22 Dec 2026
 ```
 
 ### **Reusable date formatter**
 
-```
+```js
 export function formatDate(
   value,
   locale = "en-IN",
@@ -685,7 +685,7 @@ export function formatDate(
 
 Usage:
 
-```
+```js
 function TransactionDate({ date, locale }) {
   return (
     <span>
@@ -697,7 +697,7 @@ function TransactionDate({ date, locale }) {
 
 ### **Date-time formatting**
 
-```
+```js
 const formatter = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeStyle: "short",
@@ -734,7 +734,7 @@ Use `Intl.NumberFormat`.
 
 ### **Currency formatter**
 
-```
+```js
 export function formatCurrency(
   amount,
   locale = "en-IN",
@@ -749,7 +749,7 @@ export function formatCurrency(
 
 Usage:
 
-```
+```text
 formatCurrency(100000, "en-IN", "INR");
 
 formatCurrency(1000, "en-US", "USD");
@@ -759,7 +759,7 @@ formatCurrency(1000, "de-DE", "EUR");
 
 ### **React example**
 
-```
+```js
 function AccountBalance({ balance, locale, currency }) {
   const formattedBalance = new Intl.NumberFormat(locale, {
     style: "currency",
@@ -772,7 +772,7 @@ function AccountBalance({ balance, locale, currency }) {
 
 ### **Number formatting**
 
-```
+```js
 const formatter = new Intl.NumberFormat("en-IN");
 
 formatter.format(12345678);
@@ -780,13 +780,13 @@ formatter.format(12345678);
 
 Output:
 
-```
+```text
 1,23,45,678
 ```
 
 ### **Percentage formatting**
 
-```
+```js
 const formatter = new Intl.NumberFormat("en-IN", {
   style: "percent",
   maximumFractionDigits: 2
@@ -797,7 +797,7 @@ formatter.format(0.125);
 
 Output:
 
-```
+```text
 12.5%
 ```
 
@@ -844,7 +844,7 @@ Navigation and text flow from right to left.
 
 ### **A. Set the document direction**
 
-```
+```js
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -872,7 +872,7 @@ Avoid hardcoding left and right positions.
 
 **Less suitable:**
 
-```
+```text
 .card {
   margin-left: 20px;
   padding-right: 16px;
@@ -882,7 +882,7 @@ Avoid hardcoding left and right positions.
 
 **Better:**
 
-```
+```text
 .card {
   margin-inline-start: 20px;
   padding-inline-end: 16px;
@@ -915,7 +915,7 @@ Examples:
 
 Use HTML directionality tools such as:
 
-```
+```text
 <bdi>{accountNumber}</bdi>
 ```
 
@@ -945,13 +945,13 @@ Instead, load translations only when a feature or language is required.
 
 Install:
 
-```
+```bash
 npm install i18next-http-backend
 ```
 
 Configure:
 
-```
+```js
 import i18n from "i18next";
 import Backend from "i18next-http-backend";
 import { initReactI18next } from "react-i18next";
@@ -984,7 +984,7 @@ export default i18n;
 
 Place translation files in the public directory:
 
-```
+```text
 public/
 └── locales/
     ├── en/
@@ -1005,7 +1005,7 @@ public/
 
 ### **B. Load a namespace when a feature is opened**
 
-```
+```js
 import { useTranslation } from "react-i18next";
 
 function PaymentsPage() {
@@ -1028,7 +1028,7 @@ With Suspense enabled, `react-i18next` can suspend rendering while required tran
 
 ### **C. Add a fallback UI**
 
-```
+```jsx
 import { Suspense } from "react";
 
 function App() {
@@ -1058,7 +1058,7 @@ What should the application display?
 
 A fallback language prevents missing translations from becoming undefined or empty content.
 
-```
+```text
 i18n.init({
   fallbackLng: "en",
   supportedLngs: ["en", "fr", "de"],
@@ -1068,7 +1068,7 @@ i18n.init({
 
 Example:
 
-```
+```json
 {
   "welcome": "Willkommen"
 }
@@ -1087,7 +1087,7 @@ If `dashboard.title` is missing in German, i18next can resolve it through the co
 
 Example:
 
-```
+```text
 t("paymentStatus", {
   defaultValue: "Payment Status"
 });
@@ -1097,7 +1097,7 @@ t("paymentStatus", {
 
 During development, missing translation keys should be visible.
 
-```
+```text
 i18n.init({
   debug: import.meta.env.DEV,
   saveMissing: false
@@ -1126,13 +1126,13 @@ Do not hardcode validation messages in English inside the validation schema.
 
 Install:
 
-```
+```bash
 npm install zod
 ```
 
 Create a schema that returns validation codes rather than fixed translated text.
 
-```
+```js
 import { z } from "zod";
 
 export const paymentSchema = z.object({
@@ -1148,7 +1148,7 @@ export const paymentSchema = z.object({
 
 Translate the error when rendering:
 
-```
+```js
 import { useTranslation } from "react-i18next";
 
 function ValidationMessage({ error }) {
@@ -1162,7 +1162,7 @@ function ValidationMessage({ error }) {
 
 Translation file:
 
-```
+```json
 {
   "validation": {
     "beneficiaryRequired": "Please select a beneficiary",
@@ -1183,7 +1183,7 @@ A better approach is to:
 
 For server validation errors, prefer stable backend error codes such as:
 
-```
+```json
 {
   "code": "INSUFFICIENT_FUNDS",
   "message": "Insufficient balance"
@@ -1192,7 +1192,7 @@ For server validation errors, prefer stable backend error codes such as:
 
 The frontend can map the code to a localized message:
 
-```
+```js
 const message = t(`errors.${error.code}`, {
   defaultValue: t("errors.generic")
 });
@@ -1208,19 +1208,19 @@ These are separate responsibilities.
 
 For example:
 
-```
+```text
 t("welcome")
 ```
 
 translates text.
 
-```
+```text
 new Intl.DateTimeFormat(locale).format(date)
 ```
 
 formats a date.
 
-```
+```text
 new Intl.NumberFormat(locale, {
   style: "currency",
   currency
@@ -1233,7 +1233,7 @@ A clean architecture provides reusable formatting utilities.
 
 ### **Suggested structure**
 
-```
+```text
 src/
 ├── i18n/
 │   ├── i18n.js
@@ -1256,7 +1256,7 @@ src/
 
 ### **Locale configuration**
 
-```
+```js
 export const localeConfig = {
   en: {
     locale: "en-US",
@@ -1290,7 +1290,7 @@ export const localeConfig = {
 
 Usage:
 
-```
+```js
 const config = localeConfig["en-IN"];
 
 const amount = new Intl.NumberFormat(config.locale, {
@@ -1369,7 +1369,7 @@ Important considerations:
 
 ### **A. Set the language attribute**
 
-```
+```html
 <html lang="en">
 ```
 
@@ -1377,13 +1377,13 @@ Update it dynamically when the selected language changes.
 
 ### **B. Set text direction**
 
-```
+```html
 <html lang="ar" dir="rtl">
 ```
 
 ### **C. Use accessible labels**
 
-```
+```text
 <label htmlFor="language">
   Select language
 </label>
@@ -1426,7 +1426,7 @@ Test language switching, formatting, pluralization, RTL layouts, missing transla
 
 A lightweight test can render a component with a test i18n instance.
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import i18next from "i18next";
@@ -1511,7 +1511,7 @@ Recommended strategies:
 
 Instead of creating a formatter repeatedly inside every component:
 
-```
+```js
 function AccountBalance({ amount }) {
   const formatter = new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -1524,7 +1524,7 @@ function AccountBalance({ amount }) {
 
 Create reusable formatter instances:
 
-```
+```js
 export const formatters = {
   inr: new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -1540,7 +1540,7 @@ export const formatters = {
 
 Usage:
 
-```
+```js
 function AccountBalance({ amount }) {
   return <p>{formatters.inr.format(amount)}</p>;
 }

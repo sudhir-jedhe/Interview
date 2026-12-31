@@ -119,7 +119,7 @@ Commit: React applies the minimal set of changes (if any) to the actual DOM.
 Example
 Here's a simple example to illustrate re-rendering:
 
-```js
+```jsx
 import React, { useState } from "react";
 
 function Counter() {
@@ -193,7 +193,7 @@ One important correction: React doesn't necessarily update the DOM during every 
 
 Consider:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -236,7 +236,7 @@ These three terms are often confused in interviews.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

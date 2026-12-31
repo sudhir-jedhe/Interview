@@ -6,7 +6,7 @@ Because virus scanning multi-megabyte/gigabyte files can take several seconds to
 
 ### End-to-End Architecture
 
-```
+```text
 [1. Client Browser]
       │
       ├── Requests Presigned PUT URL via Server Action

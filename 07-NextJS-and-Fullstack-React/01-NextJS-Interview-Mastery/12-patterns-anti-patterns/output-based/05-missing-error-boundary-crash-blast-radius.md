@@ -1,6 +1,6 @@
 # A single failing widget takes down the entire app shell. Why?
 
-```
+```jsx
 app/
   layout.tsx          <- renders <Sidebar /> and {children}
   dashboard/

@@ -13,3 +13,4 @@ export const getRandomColor = () => {
 getRandomColor(); // Output: "#000000"
 getRandomColor(); // Output: "#123422"
 getRandomColor(); // Output: "#f132ff"
+```

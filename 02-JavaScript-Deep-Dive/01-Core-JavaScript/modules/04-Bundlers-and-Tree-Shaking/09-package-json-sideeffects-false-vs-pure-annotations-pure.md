@@ -8,7 +8,7 @@ To combine and attach source maps in a custom plugin, you use **`SourceMapSource
 
 ### Core Classes from `webpack.sources`
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    webpack.sources Matrix                   │
 ├───────────────────┬─────────────────────────────────────────┤
@@ -107,7 +107,7 @@ module.exports = BannerAndWrapPlugin;
 
 When you add a `RawSource` (like a 4-line banner) before a `SourceMapSource`:
 
-```
+```js
 Line 1: /**                                ◄── RawSource (Unmapped)
 Line 2:  * Bundle: main.js                 ◄── RawSource (Unmapped)
 Line 3:  */                                ◄── RawSource (Unmapped)

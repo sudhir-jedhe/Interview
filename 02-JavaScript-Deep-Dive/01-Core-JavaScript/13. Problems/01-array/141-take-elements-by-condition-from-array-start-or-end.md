@@ -29,3 +29,4 @@ const takeRightWhile = (arr, fn) => {
 takeRightWhile([1, 2, 3, 4], n => n > 5); // []
 takeRightWhile([1, 2, 3, 4], n => n > 2); // [3, 4]
 takeRightWhile([1, 2, 3, 4], n => n > 0); // [1, 2, 3, 4]
+```

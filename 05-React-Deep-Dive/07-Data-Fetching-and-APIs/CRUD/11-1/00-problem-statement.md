@@ -2477,7 +2477,7 @@ Here is the reusable **`useUndoDelete`** custom hook extracted from `UrlSyncedCr
 
 ### 1. The Custom Hook (`useUndoDelete.js`)
 
-```javascript
+```jsx
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -2760,7 +2760,7 @@ Here is the updated **`useUndoDelete`** custom hook supporting **stacked, simult
 
 ### 1. Updated Custom Hook (`useUndoDelete.js`)
 
-```javascript
+```jsx
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
@@ -3061,7 +3061,7 @@ Here is the updated **`useUndoDelete`** hook with optional **`onFlush`** support
 
 ### 1. Updated `useUndoDelete.js`
 
-```javascript
+```jsx
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**

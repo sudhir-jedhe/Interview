@@ -109,7 +109,7 @@ In memory, every JavaScript `Number` occupies **64 bits**, divided into three di
 
 $$\text{64 Bits Total} = 1 \text{ Sign Bit} + 11 \text{ Exponent Bits} + 52 \text{ Mantissa Bits}$$
 
-```
+```text
    1 Bit         11 Bits                             52 Bits
 +---------+--------------------+--------------------------------------------------+
 |  Sign   |   Exponent (E)     |              Mantissa / Significand (M)          |

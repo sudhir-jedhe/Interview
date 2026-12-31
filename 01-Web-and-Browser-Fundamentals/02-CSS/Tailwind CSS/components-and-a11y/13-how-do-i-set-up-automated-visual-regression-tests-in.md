@@ -201,7 +201,7 @@ docker run --rm -v $(pwd):/work/ -w /work/ mcr.microsoft.com/playwright:v1.45.0-
 
 When a token introduces breaking changes, Playwright generates a 3-up image in `test-results/`:
 
-```
+```text
 ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
 │    Expected     │  │     Actual      │  │      Diff       │
 │  (Baseline PR)  │  │  (New Tokens)   │  │ (Red Highlights)│

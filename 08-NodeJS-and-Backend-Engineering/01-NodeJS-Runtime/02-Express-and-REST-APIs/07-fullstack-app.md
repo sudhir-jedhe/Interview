@@ -133,7 +133,7 @@ Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, b
 
 1. **Login Component (`components/Login.js`):**
 
-   ```javascript
+   ```jsx
    import React, { useState } from 'react';
    import axios from 'axios';
 

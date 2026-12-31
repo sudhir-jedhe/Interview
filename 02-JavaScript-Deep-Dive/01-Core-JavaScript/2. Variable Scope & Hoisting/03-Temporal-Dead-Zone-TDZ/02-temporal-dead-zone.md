@@ -287,7 +287,7 @@ Let's understand this from basic to senior-level interview scenarios.
 
 Consider:
 
-```
+```js
 {
   // TDZ starts for age
 
@@ -321,7 +321,7 @@ Binding initialized
 
 ## **2. TDZ with **`var`**, **`let`**, and **`const`
 
-```
+```js
 function example() {
   console.log(myVar);
   console.log(myLet);
@@ -352,7 +352,7 @@ Remember: `var` is function-scoped (or global-scoped in applicable script contex
 
 This is one of the most frequently asked JavaScript interview questions.
 
-```
+```js
 console.log(typeof unknownVariable);
 // "undefined"
 
@@ -375,7 +375,7 @@ Why?
 
 A closure does not automatically cause a TDZ error. The important factor is when the closure executes.
 
-```
+```js
 {
   const printName = () => {
     console.log(userName);
@@ -391,7 +391,7 @@ The function is created before `userName` is initialized, but it executes afterw
 
 Now consider:
 
-```
+```js
 {
   const printName = () => {
     console.log(userName);
@@ -411,7 +411,7 @@ The closure accesses `userName` while its binding is still uninitialized.
 
 This is a tricky interview scenario.
 
-```
+```js
 let balance = 5000;
 
 function calculateBalance() {
@@ -438,7 +438,7 @@ This is called **TDZ caused by lexical shadowing**.
 
 The TDZ can occur even when the declaration appears in the same statement.
 
-```
+```js
 let value = 10;
 
 {
@@ -450,7 +450,7 @@ let value = 10;
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'value' before initialization
 ```
 
@@ -458,7 +458,7 @@ The inner `value` shadows the outer `value`. Its initializer attempts to read th
 
 A similar example:
 
-```
+```js
 let count = 10;
 
 {
@@ -472,7 +472,7 @@ This also throws a `ReferenceError`.
 
 This is a useful senior-level edge case.
 
-```
+```js
 function calculate(a = b, b = 10) {
   return a + b;
 }
@@ -482,7 +482,7 @@ console.log(calculate());
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'b' before initialization
 ```
 
@@ -494,7 +494,7 @@ Why?
 
 Compare:
 
-```
+```js
 function calculate(a = 10, b = a) {
   return a + b;
 }
@@ -508,7 +508,7 @@ Here, `a` is initialized before `b` is evaluated.
 
 Class declarations also have TDZ behavior.
 
-```
+```js
 const user = new User();
 
 class User {
@@ -520,7 +520,7 @@ class User {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'User' before initialization
 ```
 
@@ -530,7 +530,7 @@ The class binding exists but remains uninitialized until execution reaches the c
 
 A `switch` statement has a shared lexical scope for its cases.
 
-```
+```js
 const option = 1;
 
 switch (option) {
@@ -546,7 +546,7 @@ switch (option) {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'message' before initialization
 ```
 
@@ -554,7 +554,7 @@ Even though the `let` declaration appears in another case, its binding belongs t
 
 **Solution:** Use separate blocks for cases.
 
-```
+```js
 const option = 1;
 
 switch (option) {
@@ -586,7 +586,7 @@ switch (option) {
 
 ### **Scenario A: Incorrect declaration order**
 
-```
+```js
 function AccountDetails() {
   console.log(accountName);
 
@@ -600,7 +600,7 @@ This component throws a `ReferenceError` during rendering.
 
 Correct approach:
 
-```
+```js
 function AccountDetails() {
   const accountName = "Savings Account";
 
@@ -612,7 +612,7 @@ function AccountDetails() {
 
 ### **Scenario B: TDZ with conditional logic**
 
-```
+```js
 function TransactionStatus({ status }) {
   if (status === "SUCCESS") {
     return <p>{message}</p>;
@@ -628,7 +628,7 @@ When `status` is `"SUCCESS"`, the component tries to access `message` before ini
 
 Correct approach:
 
-```
+```js
 function TransactionStatus({ status }) {
   const message = "Transaction completed";
 
@@ -642,7 +642,7 @@ function TransactionStatus({ status }) {
 
 ### **Scenario C: TDZ in hooks**
 
-```
+```jsx
 function UserProfile() {
   useEffect(() => {
     console.log(userId);
@@ -658,7 +658,7 @@ This example does **not** throw a TDZ error because `useEffect` schedules its ca
 
 However, this would throw:
 
-```
+```jsx
 function UserProfile() {
   console.log(userId);
 
@@ -688,7 +688,7 @@ Function declarations are generally initialized during scope instantiation, so t
 
 An arrow function itself does not create a TDZ. Its variable binding does if declared using `let` or `const`.
 
-```
+```js
 console.log(add); // ReferenceError
 
 const add = () => 10;
@@ -702,7 +702,7 @@ Yes, provided the closure executes after that variable has been initialized.
 
 Yes.
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   console.log(i);
 }

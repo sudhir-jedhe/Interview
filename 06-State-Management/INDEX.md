@@ -8,15 +8,15 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-Redux](01-Redux/) | 312 | 244 | 78% |
-| [02-Zustand](02-Zustand/) | 1 | 0 | 0% |
-| [03-Server-State-and-Context](03-Server-State-and-Context/) | 18 | 14 | 78% |
+| [01-Redux](01-Redux/README.md) | 312 | 244 | 78% |
+| [02-Zustand](02-Zustand/README.md) | 1 | 0 | 0% |
+| [03-Server-State-and-Context](03-Server-State-and-Context/README.md) | 18 | 14 | 78% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 60 | State Management & Data Flow — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 61 | State Management & Data Flow — Quick Cheat Sheet |
 | `01-Redux` | [00-CHEAT-SHEET.md](01-Redux/00-CHEAT-SHEET.md) | — | 11 | Redux Toolkit (RTK) & RTK Query — Quick Cheat Sheet |
 | `01-Redux` | [01-what-is-redux-and-its-principle.md](01-Redux/01-what-is-redux-and-its-principle.md) | ✅ | 75 | 1. Single Source of Truth |
 | `01-Redux` | [02-what-is-reducer-in-redux-and-how-it-works.md](01-Redux/02-what-is-reducer-in-redux-and-how-it-works.md) | ✅ | 260 | What is reducer in Redux and How It Works? |
@@ -325,7 +325,7 @@
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/README.md) | — | 25 | Redux Interview Mastery |
 | `01-Redux` | [SOURCE-MAP.md](01-Redux/redux-interview-mastery/SOURCE-MAP.md) | — | 17 | Source Map — js_polyfills/Redux → this repo |
 | `01-Redux` | [STUDY-PLAN.md](01-Redux/redux-interview-mastery/STUDY-PLAN.md) | — | 32 | Suggested Study Plan |
-| `01-Redux` | [00-problem-statement.md](01-Redux/Redux-RTK-Notes/01-interview/00-problem-statement.md) | ✅ | 636 | 1. Core Concepts & Architecture |
+| `01-Redux` | [00-problem-statement.md](01-Redux/Redux-RTK-Notes/01-interview/00-problem-statement.md) | ✅ | 584 | 1. Core Concepts & Architecture |
 | `01-Redux` | [01-option-1-using-createlistenermiddleware-recommended-mode.md](01-Redux/Redux-RTK-Notes/01-interview/01-option-1-using-createlistenermiddleware-recommended-mode.md) | ✅ | 64 | Option 1: Using createListenerMiddleware (Recommended Modern RTK) |
 | `01-Redux` | [02-option-2-traditional-custom-redux-middleware.md](01-Redux/Redux-RTK-Notes/01-interview/02-option-2-traditional-custom-redux-middleware.md) | ✅ | 1,555 | Option 2: Traditional Custom Redux Middleware |
 | `01-Redux` | [README.md](01-Redux/Redux-RTK-Notes/01-interview/README.md) | — | 11 | 01-interview — Multiple Solutions (2 Approaches) |

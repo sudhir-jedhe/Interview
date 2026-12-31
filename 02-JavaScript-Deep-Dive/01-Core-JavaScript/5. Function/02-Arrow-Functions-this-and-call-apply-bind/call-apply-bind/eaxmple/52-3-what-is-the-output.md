@@ -11,8 +11,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -21,9 +20,6 @@ ReferenceError
 **Reason:** The inner `a` shadows the outer `a` but is in the TDZ until initialized.
 
 ---
-
-
-</details>
 
 # 4. What is the output?
 
@@ -34,17 +30,13 @@ ReferenceError
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
 
 ---
-
-
-</details>
 
 # 5. What is the output?
 
@@ -55,17 +47,13 @@ ReferenceError
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
 ```
 
 ---
-
-
-</details>
 
 # 6. What is the output?
 
@@ -75,8 +63,7 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -85,7 +72,4 @@ for (var i = 0; i < 3; i++) {
 ```
 
 ---
-
-
-</details>
 

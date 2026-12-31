@@ -53,3 +53,4 @@ export const camelise = (obj) => {
 function camelCase(str) {
   return str.replace(/_([a-z])/g, (match, letter) => letter.toUpperCase());
 }
+```

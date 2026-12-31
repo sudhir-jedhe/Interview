@@ -357,7 +357,7 @@ Both provide an accessible name, but they work differently.
 
 `aria-label`**:** Provides the accessible name directly as a string.
 
-```javascript
+```html
 <button aria-label="Close dialog">
   <span aria-hidden="true">×</span>
 </button>
@@ -365,7 +365,7 @@ Both provide an accessible name, but they work differently.
 
 `aria-labelledby`**:** References another element whose text provides the accessible name.
 
-```javascript
+```html
 <h2 id="account-heading">Account Details</h2>
 
 <section aria-labelledby="account-heading">
@@ -571,7 +571,7 @@ function AccountDropdown() {
 
 **Incorrect approach:**
 
-```javascript
+```jsx
 <div role="button" onClick={handleSubmit}>
   Submit
 </div>
@@ -579,7 +579,7 @@ function AccountDropdown() {
 
 **Better approach:**
 
-```javascript
+```jsx
 <button type="button" onClick={handleSubmit}>
   Submit
 </button>
@@ -1499,8 +1499,7 @@ For a production sortable table, expose the sort state on the relevant column he
 
 [unit.co](https://www.unit.co/docs/api/accounts/deposit-accounts/apis/?utm_source=chatgpt.com)
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 1. Provide a descriptive chart title.
 2. Provide axis labels and units.
@@ -1550,9 +1549,6 @@ The chart's accessible name and text summary provide an overview, while the tabl
 
 For complex interactive charts, use an accessible chart library or implement appropriate keyboard navigation and accessible data alternatives.
 
-
-</details>
-
 ### **C. Accessible dynamic forms**
 
 **Real-world scenario:** A loan application form displays different fields depending on the selected loan type.
@@ -1565,8 +1561,7 @@ Common problems:
 - Focus disappears after validation.
 - Changing a selection removes previously entered information unexpectedly.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```typescript
 function LoanAmountField() {
@@ -1621,9 +1616,6 @@ For a full form, also implement:
 - Clear and understandable correction instructions.
 - Preservation of entered values where possible.
 - Appropriate announcements for newly displayed sections.
-
-
-</details>
 
 ### **Summary: What to check for each component**
 

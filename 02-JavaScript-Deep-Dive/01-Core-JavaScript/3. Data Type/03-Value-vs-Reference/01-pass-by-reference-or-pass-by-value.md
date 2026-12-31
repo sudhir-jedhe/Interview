@@ -95,27 +95,27 @@ Let’s visualize the process to clarify:
 
 1. **Before Calling `myFunc`:**
 
-   ```
+   ```text
    myObj ---> { a: 1 }
    ```
 
 2. **Inside `myFunc`:**
 
-   ```
+   ```js
    obj ---> { a: 1 }  // 'obj' is a copy of the reference passed to the function
    obj.a++             // 'obj' now points to { a: 2 }
    ```
 
 3. **After Calling `myFunc`:**
 
-   ```
+   ```text
    myObj ---> { a: 2 }
    otherObj ---> { a: 2 }  // 'otherObj' points to the same object
    ```
 
 4. **Reassigning `myObj`:**
 
-   ```
+   ```text
    myObj ---> { a: 4, b: 0 }  // 'myObj' now points to a new object
    otherObj ---> { a: 2 }      // 'otherObj' still points to the original object
    ```

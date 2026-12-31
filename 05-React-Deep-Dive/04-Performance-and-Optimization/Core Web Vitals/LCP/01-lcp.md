@@ -34,7 +34,7 @@ LCP duration is composed of four distinct operational phases:
 
 $$\text{LCP} = \text{TTFB} + \text{Resource Load Delay} + \text{Resource Load Duration} + \text{Element Render Delay}$$
 
-```
+```text
 |------------------------------------ LCP Total Time -----------------------------------|
 |--- TTFB ---|--- Resource Load Delay ---|--- Resource Load Duration ---|--- Render Delay ---|
 

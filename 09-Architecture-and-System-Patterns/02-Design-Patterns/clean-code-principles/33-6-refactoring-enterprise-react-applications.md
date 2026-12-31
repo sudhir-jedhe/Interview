@@ -50,7 +50,7 @@ Instead, refactor incrementally.
 
 ### **Before refactoring**
 
-```
+```jsx
 function EmployeeDashboard() {
   const [employees, setEmployees] = React.useState([]);
   const [loading, setLoading] = React.useState(false);
@@ -100,7 +100,7 @@ function EmployeeDashboard() {
 
 **1. API service**
 
-```
+```js
 // services/employeeService.js
 
 export async function getEmployees(signal) {
@@ -118,7 +118,7 @@ export async function getEmployees(signal) {
 
 **2. Custom hook**
 
-```
+```js
 // hooks/useEmployees.js
 
 import { useEffect, useState } from "react";
@@ -158,7 +158,7 @@ export function useEmployees() {
 
 **3. Employee search component**
 
-```
+```jsx
 function EmployeeSearch({ search, onSearchChange }) {
   return (
     <input
@@ -172,7 +172,7 @@ function EmployeeSearch({ search, onSearchChange }) {
 
 **4. Employee list component**
 
-```
+```js
 function EmployeeList({ employees }) {
   if (employees.length === 0) {
     return <p>No employees found</p>;
@@ -193,7 +193,7 @@ function EmployeeList({ employees }) {
 
 **5. Refactored dashboard**
 
-```
+```jsx
 import { useMemo, useState } from "react";
 import { useEmployees } from "../hooks/useEmployees";
 

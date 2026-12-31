@@ -65,7 +65,7 @@ Synthetic events in React are a wrapper around native DOM events that ensure con
 
 These events are wrapped in the SyntheticEvent object and expose the usual methods like preventDefault() and stopPropagation(). Since React 17, the root event listener is attached to the React root container (not document), which makes nested React trees work correctly together.
 
-```js
+```jsx
 function MyComponent() {
   const handleClick = (event) => {
     event.preventDefault();

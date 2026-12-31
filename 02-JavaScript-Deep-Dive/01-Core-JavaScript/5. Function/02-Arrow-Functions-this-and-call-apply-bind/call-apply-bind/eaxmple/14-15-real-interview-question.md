@@ -16,17 +16,13 @@ const bound = greet.bind(person);
 bound.call({ name: "Alice" }, "Delhi");
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 John Delhi
 ```
 
 Reason: `bind()` permanently binds `this`. `call()` cannot override it.
-
-
-</details>
 
 ---
 

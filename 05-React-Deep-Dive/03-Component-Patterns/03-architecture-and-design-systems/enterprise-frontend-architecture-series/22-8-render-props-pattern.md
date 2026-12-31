@@ -6,7 +6,7 @@ It separates reusable behavior from presentation.
 
 ## **8.1 Example: Mouse Position Tracking**
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function MouseTracker({ render }) {
@@ -42,7 +42,7 @@ function MouseTracker({ render }) {
 
 Usage:
 
-```
+```jsx
 function App() {
   return (
     <MouseTracker
@@ -62,7 +62,7 @@ The tracking logic is reusable while the caller controls the UI.
 
 Render Props can also use the `children` prop.
 
-```
+```js
 function DataProvider({ children }) {
   const user = {
     name: "John",
@@ -75,7 +75,7 @@ function DataProvider({ children }) {
 
 Usage:
 
-```
+```jsx
 <DataProvider>
   {user => (
     <h2>

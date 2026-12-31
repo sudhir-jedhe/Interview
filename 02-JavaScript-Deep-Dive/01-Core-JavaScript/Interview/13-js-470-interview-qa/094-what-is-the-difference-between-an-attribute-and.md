@@ -4,7 +4,7 @@
 
     Attributes are defined on the HTML markup whereas properties are defined on the DOM. For example, the below HTML element has 2 attributes type and value,
 
-    ```javascript
+    ```html
     <input type="text" value="Name:">
     ```
 

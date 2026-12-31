@@ -9,7 +9,7 @@ console.log(s1.toString());
 
 **Answer:**
 
-```
+```text
 false
 Symbol(id)
 ```

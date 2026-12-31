@@ -4,7 +4,7 @@ Authentication (who are you) and authorization (what are you allowed to do) are 
 
 ## Folder structure
 
-```
+```text
 11-middleware-auth/
   theory/          Core concepts, one focused file per topic
   snippets/         Standalone, runnable code snippets with explanations

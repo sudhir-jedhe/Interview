@@ -4,7 +4,7 @@
 
 You're given the following unstructured content outline for a documentation page. Convert it into proper HTML with a correct, continuous heading hierarchy (no skipped levels going down) and appropriate sectioning elements.
 
-```
+```text
 Page: "Deploying Your App"
 - Intro paragraph
 - Overview (with sub-points: "What You'll Need", "Estimated Time")

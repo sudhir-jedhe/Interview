@@ -6,7 +6,7 @@ It relies on a two-channel architecture: an **encrypted internet signaling chann
 
 ### Step-by-Step Architecture Flow
 
-```
+```text
  Desktop Browser                    Rendezvous Server                   Phone (Authenticator)
  (Client/Relying Party)               (Cloud Relay)                       (iOS / Android)
         │                                   │                                    │

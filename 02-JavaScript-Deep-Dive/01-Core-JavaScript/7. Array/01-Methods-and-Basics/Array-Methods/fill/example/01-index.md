@@ -53,7 +53,7 @@ console.log("Array filled with given values [ " + filledArray + " ]");
 
 ### **Output 1**
 
-```
+```text
 Given values array 1,2,3,4,5
 Array filled with given values [ 1,2,3,4,5 ]
 ```

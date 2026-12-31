@@ -7,7 +7,7 @@ console.log(mul(2)(3)(4)); // output : 24
 console.log(mul(4)(3)(4)); // output : 48
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 ```javascript
 function mul(x) {
@@ -30,6 +30,4 @@ In Javascript, a function defined inside another function has access to the oute
 - A function can be stored as a variable
 - A function can be passed as a parameter to another function
 - A function can be returned by another function
-
-</details>
 

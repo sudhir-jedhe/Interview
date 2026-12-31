@@ -108,8 +108,7 @@ console.log(numbers);
 console.log(newLength);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5, 6]
@@ -124,9 +123,6 @@ numbers.push(4, 5, 6);
 ```
 
 ***
-
-
-</details>
 
 # Interview-Style Polyfill
 
@@ -530,8 +526,7 @@ words.customPush(
 console.log(words);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -543,9 +538,6 @@ console.log(words);
 ```
 
 ***
-
-
-</details>
 
 # Comparison
 

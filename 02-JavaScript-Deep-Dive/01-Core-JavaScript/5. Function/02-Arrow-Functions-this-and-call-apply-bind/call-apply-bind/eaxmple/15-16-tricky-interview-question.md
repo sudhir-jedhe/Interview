@@ -12,17 +12,13 @@ const fn = test.bind(obj);
 fn.apply(window);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 {}
 ```
 
 Reason: `bind()` takes precedence over `apply()` for the `this` value.
-
-
-</details>
 
 ---
 

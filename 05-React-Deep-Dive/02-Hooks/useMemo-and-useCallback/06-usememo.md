@@ -106,7 +106,7 @@ Overusing `useMemo` introduces memory overhead and code complexity. Avoid using 
 
 ## Summary Checklist
 
-```
+```text
            Is the calculation noticeably slow (e.g., thousands of array items)?
                                        │
                       ┌────────────────┴────────────────┐

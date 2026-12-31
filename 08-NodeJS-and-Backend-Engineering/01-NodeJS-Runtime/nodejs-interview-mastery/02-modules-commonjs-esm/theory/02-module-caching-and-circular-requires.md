@@ -49,7 +49,7 @@ require('./a.cjs');
 
 **Output:**
 
-```
+```text
 a starting
 b starting
 in b, a.done is: false

@@ -188,7 +188,7 @@ export default function RequireAuth({ allowedRoles }) {
 
 ## Summary Flow of Events
 
-```
+```text
 User Navigates to /dashboard
            │
            ▼

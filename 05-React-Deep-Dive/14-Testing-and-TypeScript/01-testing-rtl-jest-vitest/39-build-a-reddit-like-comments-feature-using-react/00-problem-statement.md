@@ -206,8 +206,7 @@ Let's work through the **8 senior-level edge cases** as interview questions with
 
 **Problem:** The UI may display an outdated vote.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 * Assign a monotonically increasing request version to each comment.
 * Update the UI optimistically.
@@ -249,9 +248,6 @@ async function updateVote(commentId, vote) {
 ```
 
 **Senior-level consideration:** This prevents stale responses from updating the UI, but doesn't guarantee the server processes writes in the intended order. For production, use a server-side vote record with a transaction, version, or other concurrency-control strategy.
-
-
-</details>
 
 # **2. User deletes a comment while another user replies**
 
@@ -309,7 +305,7 @@ Backend responsibilities:
 
 Example:
 
-```javascript
+```jsx
 function CommentReplies({ commentId, children }) {
   const [visibleCount, setVisibleCount] = useState(20);
 
@@ -395,7 +391,7 @@ async function handleReplySubmit(text) {
 
 Disable the button:
 
-```javascript
+```html
 <button disabled={isSubmitting}>
   {isSubmitting ? "Submitting..." : "Reply"}
 </button>
@@ -507,7 +503,7 @@ Hiding the delete button in React is not security.
 
 **Frontend:**
 
-```javascript
+```jsx
 {currentUser.role === "MOD" && (
   <button onClick={handleDelete}>
     Delete comment
@@ -1115,7 +1111,7 @@ function refreshRanking() {
 
 Show a notification:
 
-```javascript
+```jsx
 {hasNewRanking && (
   <button onClick={refreshRanking}>
     New comment rankings available
@@ -1207,7 +1203,7 @@ Here, `openDraftDatabase()` represents an IndexedDB wrapper, for example using t
 
 ### **React integration**
 
-```javascript
+```jsx
 function ReplyEditor({ postId, parentId }) {
   const [text, setText] = useState("");
 

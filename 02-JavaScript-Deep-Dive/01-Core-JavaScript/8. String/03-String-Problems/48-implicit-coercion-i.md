@@ -187,7 +187,7 @@ Unlike strict equality (`===`), which returns `false` if types differ, `==` atte
 
 When JavaScript evaluates `x == y`, it executes the algorithm defined in the ECMAScript specification in the following exact sequence:
 
-```
+```text
             Are Types identical?
                 /         \
             YES             NO
@@ -444,7 +444,7 @@ Different built-in objects override these methods differently:
 
 ### Summary Checklist
 
-```
+```text
                       Is Symbol.toPrimitive present?
                               /          \
                             YES           NO

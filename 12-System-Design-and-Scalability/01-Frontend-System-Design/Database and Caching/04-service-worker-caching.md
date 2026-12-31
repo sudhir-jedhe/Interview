@@ -10,7 +10,7 @@ A **Service Worker** is an event-driven JavaScript file that runs in a **separat
 
 Unlike standard HTTP browser caching (which relies entirely on server response headers like `Cache-Control`), Service Worker caching gives front-end engineers **programmatic, code-driven control** over how assets are fetched, stored, and retrieved.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    SERVICE WORKER ARCHITECTURAL PATTERN                     │
 │                                                                             │

@@ -10,7 +10,7 @@ var foo = function bar() {
 typeof bar();
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output will be `Reference Error`. To fix the bug we can try to rewrite the code a little bit:
 
@@ -45,6 +45,4 @@ var foo = function bar() {
 // foo is visible here
 // bar is undefined here
 ```
-
-</details>
 

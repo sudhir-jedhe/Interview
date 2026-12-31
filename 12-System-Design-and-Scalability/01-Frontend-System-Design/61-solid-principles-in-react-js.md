@@ -46,7 +46,7 @@ Let's understand each principle with practical React examples.
 
 One component handles API calls, data processing, form validation and UI rendering.
 
-```javascript
+```jsx
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -154,7 +154,7 @@ Whenever a new payment type is introduced, we modify the existing component.
 
 ### **Better approach – Composition**
 
-```javascript
+```jsx
 function PaymentButton({ children, onClick }) {
   return (
     <button onClick={onClick}>
@@ -166,7 +166,7 @@ function PaymentButton({ children, onClick }) {
 
 Usage:
 
-```javascript
+```jsx
 function PaymentOptions() {
   return (
     <>
@@ -202,7 +202,7 @@ In React, this principle is useful when designing interchangeable components tha
 
 Suppose we have a reusable payment button.
 
-```javascript
+```jsx
 function PaymentButton({ onPay, disabled }) {
   return (
     <button
@@ -314,7 +314,7 @@ In React, this can be implemented through dependency injection, Context provider
 
 The component directly depends on a specific API implementation.
 
-```javascript
+```jsx
 function UserProfile() {
   useEffect(() => {
     fetch("/api/users")
@@ -330,7 +330,7 @@ Changing the API implementation or mocking it for testing becomes harder.
 
 ### **Better approach – Dependency injection**
 
-```javascript
+```jsx
 function UserProfile({ userService }) {
   const [users, setUsers] = useState([]);
 
@@ -465,8 +465,7 @@ Let's use a banking application with Authentication, Accounts, Payments and Inve
 
 ## **1. How do you implement SOLID principles in functional React components?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 SOLID principles can be applied to functional React components by separating responsibilities, reducing dependencies and creating reusable components.
 
@@ -479,14 +478,11 @@ I implement them using:
 - React Context for dependency injection.
 - Small, focused component props.
 
-
-</details>
-
 ### **Example: Banking application**
 
 **Bad approach – Everything in one component**
 
-```javascript
+```jsx
 function PaymentDashboard() {
   const [payments, setPayments] = useState([]);
 
@@ -586,17 +582,13 @@ This example demonstrates SRP, OCP, ISP and DIP concepts.
 
 ## **2. Is SRP applicable to React components and custom hooks?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. Single Responsibility Principle is highly applicable to both React components and custom hooks.
 
 The principle says:
 
 **A component or hook should have one primary responsibility and one reason to change.**
-
-
-</details>
 
 ### **A. SRP in React components**
 
@@ -681,16 +673,12 @@ The goal is cohesive responsibilities, not maximum fragmentation.
 
 ## **3. What is the difference between SOLID and DRY principles?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 SOLID and DRY are software design principles, but they solve different problems.
 
 - SOLID focuses on designing maintainable, extensible and loosely coupled software.
 - DRY focuses on avoiding unnecessary duplication of knowledge or logic.
-
-
-</details>
 
 ### **Comparison**
 
@@ -763,21 +751,17 @@ For example, two components might look similar today but represent different bus
 
 ## **4. How does component composition help implement OCP?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Open/Closed Principle means components should be open for extension but closed for modification.
 
 React composition helps implement this principle by allowing functionality to be extended through props, children, slots and reusable components.
 
-
-</details>
-
 ### **Example: Reusable payment card**
 
 Instead of continuously modifying one component for every payment type, we can create a reusable container.
 
-```javascript
+```jsx
 function PaymentCard({ title, children }) {
   return (
     <div className="payment-card">
@@ -857,15 +841,11 @@ The common card component remains unchanged when we introduce a new payment meth
 
 ## **5. How can Dependency Injection be implemented using React Context?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Dependency Injection means providing dependencies from outside rather than creating or tightly coupling them inside a component.
 
 React Context can be used to inject services, API clients, configuration and other dependencies.
-
-
-</details>
 
 ### **Scenario**
 
@@ -893,7 +873,7 @@ export default accountService;
 
 ### **Step 2: Create a Context**
 
-```javascript
+```jsx
 import { createContext, useContext } from "react";
 
 const AccountServiceContext = createContext(null);
@@ -922,7 +902,7 @@ export function useAccountService() {
 
 ### **Step 3: Inject the dependency**
 
-```javascript
+```jsx
 function AccountDashboard() {
   const accountService = useAccountService();
 
@@ -987,17 +967,13 @@ We can provide this mock instead of the real service in tests.
 
 ## **6. Can a React component violate multiple SOLID principles?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. A single React component can violate multiple SOLID principles simultaneously.
 
-
-</details>
-
 ### **Example: Bad component**
 
-```javascript
+```jsx
 function PaymentDashboard({ type }) {
   const [payments, setPayments] = useState([]);
 
@@ -1068,8 +1044,7 @@ Now:
 
 ## **7. How do SOLID principles help when designing micro-frontends?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 SOLID principles help establish clear boundaries, reduce coupling and improve independent development and deployment of micro-frontends.
 
@@ -1079,9 +1054,6 @@ Consider a banking application with four micro-frontends:
 - Accounts.
 - Payments.
 - Investments.
-
-
-</details>
 
 ### **A. Single Responsibility Principle**
 

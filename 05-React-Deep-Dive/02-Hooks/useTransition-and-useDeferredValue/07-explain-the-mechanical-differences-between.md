@@ -4,7 +4,7 @@ While both `useTransition` and `useDeferredValue` lower rendering priority using
 
 ### Core Mechanics Comparison
 
-```
+```js
 ┌────────────────────────────────────────────────────────┐
 │ useTransition: State-Setter Producer                   │
 │                                                        │

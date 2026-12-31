@@ -44,8 +44,7 @@ console.log(dog);
 - **`Dog` class**: Inherits from `Animal` using the `extends` keyword. The constructor calls the parent class constructor with `super(legs)` to initialize the `legs` property.
 - **`Cat` class**: Inherits from `Animal`, but overrides the `sound()` method to produce a different sound (`'Meow Meow'`).
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Cat { legs: 4 }
@@ -54,9 +53,6 @@ Dog { legs: 4 }
 
 - `cat` is an instance of `Cat` with 4 legs.
 - `dog` is an instance of `Dog` with 4 legs.
-
-
-</details>
 
 #### Key Concepts
 
@@ -122,8 +118,7 @@ console.log(emp2);
   - `set displayName` is a setter to update the `name` property.
 - **Static Method (`parseJson`)**: `parseJson()` is a static method, which means it can be called on the `Employee` class itself, not on an instance.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Employee { name: 'Sudhir', skills: 'React JS' }
@@ -135,9 +130,6 @@ Employee { name: 'sager', skills: ['oracle', 'PLSQL'] }
 - `emp.displayName()` works because it's an instance method.
 - `Employee.displayName()` throws an error because `displayName` is not a static method and thus cannot be accessed directly from the class.
 - `Employee.parseJson()` correctly parses the JSON string and creates a new `Employee` object.
-
-
-</details>
 
 #### Key Concepts
 
@@ -171,8 +163,7 @@ class Evals() {}
   - In JavaScript, **classes are not hoisted** like function declarations. Even though the class definition comes before its instantiation (`let em = new Evals();`), JavaScript does not allow accessing or instantiating the class until the declaration is fully evaluated.
   - Thus, the line `let em = new Evals();` will throw an error because `Evals` is not defined at the point of execution.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Uncaught ReferenceError: h is not a function
@@ -184,9 +175,6 @@ Uncaught SyntaxError: Unexpected token ')'
 
 - **First error**: Calling `h()` before it's defined throws a `ReferenceError`.
 - **Second error**: The class `Evals()` is defined incorrectly with parentheses (`()`). The correct syntax for class definitions does not include parentheses after the class name.
-
-
-</details>
 
 #### Key Concepts
 

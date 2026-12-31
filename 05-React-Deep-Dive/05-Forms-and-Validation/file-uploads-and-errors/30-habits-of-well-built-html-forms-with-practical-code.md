@@ -278,7 +278,7 @@ In React, you should understand two approaches:
 
 ### **Example A: Controlled form**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function RegistrationForm() {
@@ -384,7 +384,7 @@ export default RegistrationForm;
 
 For simpler forms, you don't always need separate state for every input.
 
-```javascript
+```jsx
 function RegistrationForm() {
   function handleSubmit(event) {
     event.preventDefault();
@@ -448,7 +448,7 @@ These are the types of questions I would expect in a senior frontend interview.
 
 **Answer:** Use the semantic HTML `form` element and an `onSubmit` handler. Don't depend exclusively on the button's `onClick`.
 
-```javascript
+```jsx
 <form onSubmit={handleSubmit}>
   <input name="email" type="email" />
   <button type="submit">Submit</button>

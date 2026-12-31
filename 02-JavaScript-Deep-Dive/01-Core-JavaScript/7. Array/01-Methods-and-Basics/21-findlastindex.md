@@ -44,15 +44,11 @@ console.log(lastIndex); // Output: 4
 - **Step 3**: The last occurrence of `3` is at index `4`.
 - **Step 4**: The function returns the index `4`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 4
 ```
-
-
-</details>
 
 ### Comparison with Built-in `findLastIndex`
 

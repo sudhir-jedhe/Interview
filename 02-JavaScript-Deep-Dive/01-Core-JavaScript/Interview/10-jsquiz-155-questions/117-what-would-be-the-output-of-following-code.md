@@ -22,9 +22,7 @@ console.log(mul(2)(3).sum(4));
 3. Reference Error
 4. 10, 6
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 6, 10
-
-</details>
 

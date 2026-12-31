@@ -12,7 +12,7 @@ React provides tools such as `useTransition` and `useDeferredValue`.
 
 ## **Example: useTransition**
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function SearchProducts({ products }) {

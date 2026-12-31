@@ -125,7 +125,7 @@ npm run typecheck
 * ❌ **NEVER** edit existing migration SQL files inside `prisma/migrations/` if they have already been committed.
 * ⚠️ If a migration warns of **data loss** (e.g., dropping a column), pause and ask the developer for explicit confirmation before proceeding.
 
-```
+```jsx
 
 ---
 

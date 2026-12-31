@@ -635,13 +635,9 @@ Virtual Scrolling
 
 ## Q1: What is Iterator Pattern?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Provides sequential access to collection elements without exposing internal details.
-
-
-</details>
 
 ***
 
@@ -834,17 +830,13 @@ const counter =
 console.log(counter.next());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { value: 1, done: false }
 ```
 
 ***
-
-
-</details>
 
 ## Generator
 
@@ -864,17 +856,13 @@ const gen = counter();
 console.log(gen.next());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { value: 1, done: false }
 ```
 
 ***
-
-
-</details>
 
 # Comparison
 
@@ -938,13 +926,9 @@ Virtual Lists
 
 ### Q1: What is the Iterator Pattern?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A behavioural design pattern that provides sequential access to items in a collection without exposing its internal structure.
-
-
-</details>
 
 ***
 
@@ -1905,13 +1889,9 @@ Complex Forms
 
 ### Q1: Why would you pause a generator?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 To preserve execution state and continue later without restarting the function.
-
-
-</details>
 
 ***
 
@@ -2344,13 +2324,9 @@ Done
 
 ### Q1. Why use `useRef` with generators?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because generators maintain internal execution state. `useRef` preserves the generator instance across React re-renders.
-
-
-</details>
 
 ***
 

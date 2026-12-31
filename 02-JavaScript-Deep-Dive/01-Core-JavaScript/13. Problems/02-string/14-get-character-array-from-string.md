@@ -34,3 +34,4 @@ for (const s1 of s) {
   a.push(s1);
 }
 console.log(a);
+```

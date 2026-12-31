@@ -137,7 +137,7 @@ function FeedSkeleton() {
 
 ### Retry Lifecycle Flow
 
-```
+```text
 [1. Promise Rejects] ──▶ `use(promise)` throws ──▶ ErrorBoundary renders `ErrorFallback`
                                                                 │
                                                                 ▼ (User clicks "Retry")

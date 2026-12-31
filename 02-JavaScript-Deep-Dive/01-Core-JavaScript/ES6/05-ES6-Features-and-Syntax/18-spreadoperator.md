@@ -30,7 +30,7 @@ console.log(spreadArr);
 
 #### **Output:**
 
-```
+```text
 [1, 2, 3, 4, 5, 6]
 ["a", "b", "c", "d", "e", "f"]
 ```
@@ -61,7 +61,7 @@ console.log(spreadArr2);
 
 #### **Output:**
 
-```
+```text
 [1, 2, 3, 4] // baseArr2
 [1, 2, 3, 4] // baseArr
 
@@ -87,7 +87,7 @@ console.log(Math.min(...baseArr)); // Correct
 
 #### **Output:**
 
-```
+```text
 NaN // Incorrect, because baseArr is passed as a single array argument
 2   // Correct, because the array elements are spread into individual arguments
 ```
@@ -114,7 +114,7 @@ console.log(newObj);
 
 #### **Output:**
 
-```
+```text
 { name: "Ram", country: "India" }
 ```
 
@@ -142,7 +142,7 @@ add(23, 45, 67, 56);
 
 #### **Output:**
 
-```
+```text
 3   // 1 + 2
 191  // 23 + 45 + 67 + 56
 ```
@@ -164,7 +164,7 @@ const baseArr = [...plainObj]; // This will throw an error
 
 #### **Error:**
 
-```
+```text
 Uncaught TypeError: plainObj is not iterable
 ```
 

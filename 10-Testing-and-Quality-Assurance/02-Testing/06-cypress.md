@@ -4,21 +4,17 @@ When preparing for an interview on **Cypress** and **React component end-to-end 
 
 ### 1. **What is Cypress, and how does it work with React?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Cypress is an end-to-end testing framework built for modern web applications. It allows developers to write and execute tests for applications running in the browser. Cypress is designed to test everything from the UI to API layers by simulating user interactions.
 
 - **Working with React**: Cypress interacts with the DOM of the React components like a user would. It waits for the component's lifecycle events (like mounting and rendering) and runs assertions on elements after ensuring they are available. Cypress works well with React as it can be used to test the entire lifecycle of React components and ensure that they behave as expected when rendered.
 
-
-</details>
-
 ---
 
 ### 2. **Why should we use Cypress for testing React applications instead of other testing tools like Selenium?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - **Speed**: Cypress runs tests directly inside the browser, providing faster test execution compared to Selenium.
 - **Real-time Browser Interaction**: Cypress can easily interact with a real browser window and supports asynchronous testing.
@@ -27,15 +23,11 @@ Cypress is an end-to-end testing framework built for modern web applications. It
 - **Automatic Waiting**: Cypress automatically waits for elements to be ready before performing actions, reducing the need for `wait()` calls or manually checking for the element's availability.
 - **Easier Setup**: Cypress provides a more straightforward setup and comes with an easy-to-understand dashboard for monitoring tests.
 
-
-</details>
-
 ---
 
 ### 3. **What are the key differences between unit testing and end-to-end testing, and how would Cypress help with E2E testing in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - **Unit Testing**: Unit testing focuses on testing individual functions, methods, or components in isolation to verify that each part works as expected. In React, this can be achieved using Jest or React Testing Library.
 - **End-to-End Testing**: E2E testing verifies that the entire application works as expected when interacting with the user interface, simulating real-world usage, like navigating through pages, clicking buttons, and submitting forms.
@@ -48,14 +40,11 @@ Cypress allows you to:
 - Validate DOM updates, API requests, and responses during interactions.
 - Test dynamic behaviors in React, like conditional rendering and state updates.
 
-
-</details>
-
 ---
 
 ### 4. **How do you handle asynchronous code in Cypress when testing React components?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Cypress handles asynchronous code by waiting for elements to be available before executing the next commands. It automatically waits for assertions and actions like clicking, typing, or loading to complete before moving on. This behavior removes the need for manual `setTimeout` or `wait()` calls in most cases.
 
@@ -68,14 +57,11 @@ Cypress handles asynchronous code by waiting for elements to be available before
 
   In this case, Cypress waits for the `.user-profile` to be populated with the expected content before asserting.
 
-
-</details>
-
 ---
 
 ### 5. **How would you test a form submission in React using Cypress?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 To test form submissions, you would simulate user actions like typing into input fields and clicking the submit button, and then verify the result (form submission or response from the server). Cypress can test React forms by interacting with the form elements.
 
@@ -96,14 +82,11 @@ it("submits a form with valid data", () => {
 
 In this example, Cypress interacts with the form fields and button, then checks that the URL is updated after the submission, simulating a successful login.
 
-
-</details>
-
 ---
 
 ### 6. **How can you test the state changes in React components using Cypress?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 You can test React component state changes indirectly by verifying the DOM updates, which are a result of state changes. If a button click or form submission causes a state change (e.g., showing or hiding an element), you can assert that the component re-renders correctly.
 
@@ -123,14 +106,11 @@ it("toggles the visibility of a section", () => {
 
 This ensures that the state change, which controls the visibility of elements, works as expected in the React app.
 
-
-</details>
-
 ---
 
 ### 7. **What are fixtures in Cypress, and how do you use them to mock API requests in React component tests?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Fixtures in Cypress are used to provide mock data to simulate API responses or static data required for testing. They allow you to mock network responses for API requests in your React components.
 
@@ -161,14 +141,11 @@ Fixtures in Cypress are used to provide mock data to simulate API responses or s
 
 In this example, the API call to `/api/user` is intercepted and replaced with data from the fixture, ensuring that the component behaves as expected without needing a real backend.
 
-
-</details>
-
 ---
 
 ### 8. **What is `cy.wait()` in Cypress, and when should it be used?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `cy.wait()` is used to pause the execution of the test for a specific amount of time or until an alias for a network request has been resolved. It’s typically used when you want to ensure that certain conditions are met (like waiting for an API call to finish or waiting for an element to appear).
 
@@ -185,14 +162,11 @@ it("waits for an API response", () => {
 });
 ```
 
-
-</details>
-
 ---
 
 ### 9. **How would you handle testing React components with dynamic content that changes based on user interaction in Cypress?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 For dynamic content, Cypress can wait for elements to be updated in the DOM after user interactions. You can use **`cy.get()`** to target elements and **`should()`** to assert the updated state or content.
 
@@ -208,14 +182,11 @@ it("updates the list of items after adding a new item", () => {
 
 Here, after clicking the "add item" button, Cypress waits for the `.item-list` to reflect the change.
 
-
-</details>
-
 ---
 
 ### 10. **How do you ensure Cypress tests are fast and reliable in a React application?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 To ensure Cypress tests are fast and reliable:
 
@@ -223,9 +194,6 @@ To ensure Cypress tests are fast and reliable:
 2. **Mock API Responses**: Use fixtures or `cy.intercept()` to mock network requests, reducing reliance on external services.
 3. **Test in Isolation**: Keep tests isolated by using the correct setup and teardown (e.g., clearing local storage or resetting the state).
 4. **Optimize Selectors**: Use unique selectors (e.g., `data-cy` attributes) to minimize ambiguity and improve test reliability.
-
-
-</details>
 
 ---
 

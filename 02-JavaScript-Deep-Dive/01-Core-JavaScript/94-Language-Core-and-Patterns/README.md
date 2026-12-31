@@ -55,7 +55,7 @@ flowchart LR
 8. [08-group-todos-by-user.md](data-structures-and-objects/08-group-todos-by-user.md)
 9. [09-map-vs-filter.md](data-structures-and-objects/09-map-vs-filter.md)
 10. [10-how-do-i-perform-multi-level-recursive-grouping-of-todos.md](data-structures-and-objects/10-how-do-i-perform-multi-level-recursive-grouping-of-todos.md)
-- *…plus 5 more files inside [data-structures-and-objects/](data-structures-and-objects/)*
+- *…plus 5 more files inside [data-structures-and-objects/](data-structures-and-objects/README.md)*
 
 ### Lesson 3 — design-patterns-and-oop
 - **Folder Guide:** [design-patterns-and-oop/README.md](design-patterns-and-oop/README.md)
@@ -82,7 +82,7 @@ flowchart LR
 8. [08-compare-javascript-s-three-error-chaining-mechanisms.md](error-handling/08-compare-javascript-s-three-error-chaining-mechanisms.md)
 9. [09-difference-between-throw-and-try-catch.md](error-handling/09-difference-between-throw-and-try-catch.md)
 10. [10-exception-handling-and-logging.md](error-handling/10-exception-handling-and-logging.md)
-- *…plus 1 more files inside [error-handling/](error-handling/)*
+- *…plus 1 more files inside [error-handling/](error-handling/README.md)*
 
 ### Lesson 5 — language-syntax-and-operators
 - **Folder Guide:** [language-syntax-and-operators/README.md](language-syntax-and-operators/README.md)

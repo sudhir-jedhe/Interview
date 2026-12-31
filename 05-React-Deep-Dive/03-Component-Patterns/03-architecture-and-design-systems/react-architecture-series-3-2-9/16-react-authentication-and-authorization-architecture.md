@@ -79,7 +79,7 @@ A JWT often contains information such as:
 
 A signed JWT typically contains three parts:
 
-```
+```text
 xxxxx.yyyyy.zzzzz
   |      |     |
 Header Payload Signature
@@ -89,7 +89,7 @@ Header Payload Signature
 
 Example decoded header:
 
-```
+```json
 {
   "alg": "RS256",
   "typ": "JWT"
@@ -98,7 +98,7 @@ Example decoded header:
 
 Example payload:
 
-```
+```json
 {
   "sub": "user-123",
   "name": "John",
@@ -134,7 +134,7 @@ Example claims:
 
 Example request:
 
-```
+```text
 GET /api/accounts
 Authorization: Bearer <access_token>
 ```
@@ -210,7 +210,7 @@ PKCE protects the authorization-code exchange against code interception.
 
 Conceptually:
 
-```
+```text
 React Application
       |
       | Generate code_verifier
@@ -252,7 +252,7 @@ An access token represents authorization to access a resource.
 
 Example:
 
-```
+```json
 {
   "sub": "customer-123",
   "scope": "accounts:read payments:create",
@@ -269,7 +269,7 @@ An access token usually has a shorter lifetime. A refresh token can be used to o
 
 Example:
 
-```
+```text
 Access token expires
        |
        v
@@ -293,7 +293,7 @@ An ID token is an OIDC token that communicates authentication information to the
 
 Example claims:
 
-```
+```json
 {
   "iss": "https://identity.example.com",
   "sub": "customer-123",
@@ -339,7 +339,7 @@ There are two common architectures.
 
 For sensitive enterprise applications, a BFF is often a strong choice.
 
-```
+```text
 React Browser
      |
      | HttpOnly session cookie
@@ -396,7 +396,7 @@ For example:
 
 ### **AuthContext example**
 
-```
+```jsx
 import {
   createContext,
   useContext,
@@ -495,7 +495,7 @@ Example:
 
 ### **ProtectedRoute component**
 
-```
+```jsx
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
@@ -525,7 +525,7 @@ export default ProtectedRoute;
 
 ### **Route configuration**
 
-```
+```jsx
 import { Routes, Route } from "react-router-dom";
 
 function AppRoutes() {
@@ -547,7 +547,7 @@ function AppRoutes() {
 
 If the user originally requested `/accounts`, redirect them there after successful login instead of always sending them to the dashboard.
 
-```
+```jsx
 import { useLocation, useNavigate } from "react-router-dom";
 
 function LoginPage() {
@@ -593,7 +593,7 @@ Example:
 
 A simple role-based configuration:
 
-```
+```js
 const rolePermissions = {
   CUSTOMER: [
     "accounts:read",
@@ -619,7 +619,7 @@ const rolePermissions = {
 
 Create a permission helper:
 
-```
+```js
 function hasPermission(user, permission) {
   return user?.permissions?.includes(permission) ?? false;
 }
@@ -627,7 +627,7 @@ function hasPermission(user, permission) {
 
 Usage:
 
-```
+```js
 function PaymentButton() {
   const { user } = useAuth();
 
@@ -654,7 +654,7 @@ A bank manager can approve a transaction only if:
 - The transaction amount is below the manager's approval limit.
 - The transaction is in a pending state.
 
-```
+```js
 function canApproveTransaction(user, transaction) {
   return (
     user?.role === "MANAGER" &&
@@ -685,7 +685,7 @@ For reusable enterprise components, authorization checks should not be repeated 
 
 Create a permission-based component.
 
-```
+```js
 function Can({ permission, user, children, fallback = null }) {
   const allowed = user?.permissions?.includes(permission);
 
@@ -695,7 +695,7 @@ function Can({ permission, user, children, fallback = null }) {
 
 Usage:
 
-```
+```jsx
 function TransactionPage() {
   const { user } = useAuth();
 
@@ -721,7 +721,7 @@ function TransactionPage() {
 
 ### **Suggested permission architecture**
 
-```
+```text
 src/
 ├── auth/
 │   ├── AuthProvider.jsx
@@ -756,13 +756,13 @@ In a browser-based token architecture, an Axios interceptor can attach the curre
 
 Install:
 
-```
+```bash
 npm install axios
 ```
 
 ### **Centralized Axios client**
 
-```
+```js
 import axios from "axios";
 
 export const apiClient = axios.create({
@@ -773,7 +773,7 @@ export const apiClient = axios.create({
 
 ### **In-memory access token store**
 
-```
+```js
 let accessToken = null;
 
 export const tokenStore = {
@@ -793,7 +793,7 @@ export const tokenStore = {
 
 ### **Request interceptor**
 
-```
+```js
 import { apiClient } from "./apiClient";
 import { tokenStore } from "./tokenStore";
 
@@ -812,7 +812,7 @@ Now all requests made through `apiClient` can include the access token.
 
 Example:
 
-```
+```js
 const response = await apiClient.get("/accounts");
 ```
 
@@ -828,7 +828,7 @@ The application should ideally renew the session without forcing the customer to
 
 ### **Basic refresh flow**
 
-```
+```text
 React Application
        |
        v
@@ -859,7 +859,7 @@ In refresh-token rotation, the authorization server issues a new refresh token w
 
 Example:
 
-```
+```text
 Initial login
     |
     v
@@ -914,7 +914,7 @@ This can create refresh-token rotation races.
 
 The solution is a **single-flight refresh mechanism**: only one refresh operation runs at a time, and other failed requests wait for its result.
 
-```
+```js
 import { apiClient } from "./apiClient";
 import { tokenStore } from "./tokenStore";
 
@@ -946,7 +946,7 @@ The refresh endpoint in this example uses a cookie-based refresh credential. It 
 
 ### **Response interceptor**
 
-```
+```js
 apiClient.interceptors.response.use(
   (response) => response,
 
@@ -1042,7 +1042,7 @@ For high-value banking operations, you may require step-up authentication before
 
 ### **Logout implementation**
 
-```
+```js
 async function logout() {
   try {
     await fetch("/api/logout", {
@@ -1111,7 +1111,7 @@ Protection:
 
 ### **Cookie configuration example**
 
-```
+```text
 Set-Cookie: __Host-session=<opaque-session-id>;
             Secure;
             HttpOnly;
@@ -1151,7 +1151,7 @@ Typical factors:
 
 ### **Example banking login**
 
-```
+```text
 Enter username and password
           |
           v
@@ -1201,7 +1201,7 @@ A secure application should handle different authentication and authorization er
 
 ### **Centralized API error handling**
 
-```
+```js
 function handleAuthError(error) {
   const status = error.response?.status;
 
@@ -1236,7 +1236,7 @@ Authentication needs more than ordinary component testing.
 
 ### **Example: Protected route test**
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./AuthContext";
@@ -1289,7 +1289,7 @@ This test assumes the session endpoint returns 401 and is mocked accordingly.
 
 ## **18. Recommended enterprise folder structure**
 
-```
+```text
 src/
 ├── app/
 │   ├── App.jsx
@@ -1362,7 +1362,7 @@ Consider a banking application with customer, manager, and administrator users.
 
 ### **Authentication flow**
 
-```
+```text
 Customer opens application
           |
           v
@@ -1388,7 +1388,7 @@ Banking dashboard
 
 Suppose a customer attempts to transfer money.
 
-```
+```text
 Customer clicks Transfer
           |
           v

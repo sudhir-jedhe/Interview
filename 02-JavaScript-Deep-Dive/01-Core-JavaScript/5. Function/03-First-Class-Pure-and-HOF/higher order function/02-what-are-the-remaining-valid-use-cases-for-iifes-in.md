@@ -297,7 +297,7 @@ useEffect(async () => {
 
 Correct approach using an async IIFE:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {

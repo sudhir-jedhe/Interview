@@ -17,6 +17,8 @@ Always set: **`HttpOnly`** (blocks JS `document.cookie`), **`Secure`** (HTTPS on
 
 ## 3. Self-Check
 ### Q1. Why is storing JWTs in `HttpOnly` cookies safer than `localStorage`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 Any XSS vulnerability can immediately read `localStorage.getItem("token")`. `HttpOnly` cookies are invisible to JavaScript—pair with `SameSite` + CSRF tokens for full defense.
-</details>
+

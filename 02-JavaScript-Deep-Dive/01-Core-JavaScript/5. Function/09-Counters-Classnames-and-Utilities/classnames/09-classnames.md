@@ -476,7 +476,7 @@ The `WeakSet` in the improved implementation prevents that.
 
 Suppose you are developing a reusable button component with multiple states.
 
-```javascript
+```jsx
 function Button({
   primary,
   disabled,
@@ -502,7 +502,7 @@ function Button({
 
 Usage:
 
-```javascript
+```html
 <Button primary disabled={false} loading>
   Submit
 </Button>

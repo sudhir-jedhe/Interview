@@ -1268,7 +1268,7 @@ The arrow function inherits `this` from `start()`. Since `start()` is invoked as
 
 ### **A. Functional component event handlers**
 
-```javascript
+```jsx
 function App() {
   const handleClick = () => {
     console.log("Button clicked");
@@ -1282,7 +1282,7 @@ Arrow functions provide concise syntax for event handlers.
 
 ### **B. Passing parameters to event handlers**
 
-```javascript
+```jsx
 function DeleteButton({ id, onDelete }) {
   return (
     <button onClick={() => onDelete(id)}>
@@ -1365,7 +1365,7 @@ Before class-field arrow functions, developers commonly used `bind(this)`.
 
 ### **Traditional method with binding**
 
-```javascript
+```jsx
 class App extends React.Component {
   constructor(props) {
     super(props);
@@ -1389,7 +1389,7 @@ class App extends React.Component {
 
 ### **Class-field arrow function**
 
-```javascript
+```jsx
 class App extends React.Component {
   handleClick = () => {
     console.log(this);

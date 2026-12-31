@@ -18,7 +18,7 @@ Implement a photo feed at `/feed` where clicking a photo thumbnail opens it in a
 
 ## Starter shape
 
-```
+```text
 app/
   feed/
     layout.tsx

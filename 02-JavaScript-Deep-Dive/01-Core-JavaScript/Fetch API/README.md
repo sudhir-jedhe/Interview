@@ -57,7 +57,7 @@ flowchart LR
 - **Subfolders:** [APIBatchRequester/](03-Caching-Batching-and-Merging/APIBatchRequester/) · [MemoizeApi/](03-Caching-Batching-and-Merging/MemoizeApi/) · [cached-api-call-with-expiry-time/](03-Caching-Batching-and-Merging/cached-api-call-with-expiry-time/) · [fetchAllApis_Api_Confirmation/](03-Caching-Batching-and-Merging/fetchAllApis_Api_Confirmation/) · [getAPIWithMerging/](03-Caching-Batching-and-Merging/getAPIWithMerging/) · [mergeSameApi/](03-Caching-Batching-and-Merging/mergeSameApi/) · [optimizeApi/](03-Caching-Batching-and-Merging/optimizeApi/)
 
 ### Lesson 4 — 04-Retry-RateLimit-and-Pagination
-- **Subfolders:** [prioritybasedapi/](04-Retry-RateLimit-and-Pagination/prioritybasedapi/) · [rateLimit/](04-Retry-RateLimit-and-Pagination/rateLimit/) · [retryApiCall/](04-Retry-RateLimit-and-Pagination/retryApiCall/)
+- **Subfolders:** [prioritybasedapi/](04-Retry-RateLimit-and-Pagination/prioritybasedapi/README.md) · [rateLimit/](04-Retry-RateLimit-and-Pagination/rateLimit/) · [retryApiCall/](04-Retry-RateLimit-and-Pagination/retryApiCall/)
 
 ### Lesson 5 — 05-Browser-Tabs-and-URL-Helpers
 - **Subfolders:** [redirect/](05-Browser-Tabs-and-URL-Helpers/redirect/) · [reload-page/](05-Browser-Tabs-and-URL-Helpers/reload-page/) · [share-data-between-multiple-browser-windows/](05-Browser-Tabs-and-URL-Helpers/share-data-between-multiple-browser-windows/) · [url-Modification/](05-Browser-Tabs-and-URL-Helpers/url-Modification/)

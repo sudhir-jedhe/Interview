@@ -167,7 +167,7 @@ Before profiling, understand the four most frequent culprits:
 
 The **3-Snapshot Technique** is the gold standard for pinpointing leaks.
 
-```
+```text
 Snapshot 1 (Base State) ──► Action (e.g., Open Modal) ──► Snapshot 2 ──► Undo Action (Close Modal) ──► Snapshot 3
 
 ```

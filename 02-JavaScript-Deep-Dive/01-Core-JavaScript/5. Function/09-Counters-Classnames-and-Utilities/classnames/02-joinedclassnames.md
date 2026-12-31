@@ -4,7 +4,7 @@ Both of the examples you've provided implement a function called `classNames` th
 
 ### **First Implementation (joinClassNames)**
 
-```javascript
+```jsx
 function joinClassNames(...classNames) {
   // Flatten the classNames array into a single array of strings.
   const flattenedClassNames = classNames.flat();

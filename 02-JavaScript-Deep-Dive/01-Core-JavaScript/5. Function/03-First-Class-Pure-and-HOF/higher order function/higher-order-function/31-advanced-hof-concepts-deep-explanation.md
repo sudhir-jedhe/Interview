@@ -349,7 +349,7 @@ controller.abort();
 
 ### **React real-world example**
 
-```javascript
+```jsx
 import { useEffect, useMemo } from "react";
 
 function SearchBox() {

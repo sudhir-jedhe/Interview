@@ -794,7 +794,7 @@ To support backend idempotency safely, your frontend code must generate and pass
 
 Modern browsers provide a native cryptographic utility to generate unique identifiers (`crypto.randomUUID()`) on the fly. You can attach this key to a custom request header so the server can safely deduplicate accidental retries.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 export default function CheckoutButton() {

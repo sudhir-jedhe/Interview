@@ -6,7 +6,7 @@ Companion repo to `js-interview-mastery` and `react-interview-mastery`, but buil
 
 Instead of 6 flat files per topic, each topic here is its own mini-repo:
 
-```
+```text
 <topic>/
   README.md          — index for this topic
   theory/             — concept explanations, one focused file per sub-concept

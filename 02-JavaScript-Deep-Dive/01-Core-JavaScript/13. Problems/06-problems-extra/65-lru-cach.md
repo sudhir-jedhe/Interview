@@ -1002,7 +1002,7 @@ To achieve $\mathcal{O}(1)$ execution:
 2. **`freqToList` Map**: `frequency` $\to$ `DoublyLinkedList`. Stores all nodes with that frequency in LRU order.
 3. **`minFreq` Tracker**: An integer tracking the current lowest frequency in the cache.
 
-```
+```text
 keyToNode: Map { key -> Node(key, val, freq) }
 
 freqToList: Map {
@@ -1459,7 +1459,7 @@ In a production Node.js environment, the real-world performance differences and 
 
 While both algorithms can be written to achieve theoretical $\mathcal{O}(1)$ time complexity, **LRU significantly outperforms LFU in real-world Node.js operations per second (ops/sec)**.
 
-```
+```text
     Throughput (Operations / Second)
 
   LRU: [========================================] ~10M–15M ops/sec
@@ -1483,7 +1483,7 @@ While both algorithms can be written to achieve theoretical $\mathcal{O}(1)$ tim
 
 In Node.js, V8 manages memory through generational garbage collection (Young/Old Generation). LFU places a significantly heavier burden on the V8 GC.
 
-```
+```text
        Memory Consumption Per Cache Entry
 
   LRU: [==========] ~120 - 180 Bytes / Entry

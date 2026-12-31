@@ -71,3 +71,4 @@ let arr = ["abc", "abb", "acc"];
 let T = "abc";
 let N = arr.length;
 document.write(checkIfPossible(N, arr, T));
+```

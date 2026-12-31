@@ -4,7 +4,7 @@ Common pitfalls when doing data fetching in React include not handling loading a
 **Not handling loading and error states**
 When fetching data, it's crucial to manage the different states of the request: loading, success, and error. Failing to do so can lead to a poor user experience.
 
-```js
+```jsx
 import { useEffect, useState } from "react";
 
 function MyComponent() {
@@ -91,7 +91,7 @@ In development with <StrictMode>, React intentionally mounts, unmounts, and remo
 **Fetching data during render**
 Calling fetch directly in the render body kicks off a new request on every render. If the response then triggers setState, you get an infinite re-render loop. Note that fetch().then() returns a Promise, not the resolved value — JSON.stringify(promise) will not give you what you expect.
 
-```js
+```jsx
 // Incorrect — fetch runs every render
 function MyComponent() {
   const [data, setData] = useState(null);
@@ -229,7 +229,7 @@ The request may continue unnecessarily.
 
 Use `AbortController`:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {
@@ -311,7 +311,7 @@ Without protection, the old user data can overwrite the new user data.
 
 Your AbortController example is a good solution for ordinary fetch requests, but a request ID provides an additional safeguard.
 
-```javascript
+```jsx
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
   const requestIdRef = useRef(0);
@@ -420,7 +420,7 @@ For mutations such as creating an order or making a payment, trigger the operati
 
 Incorrect:
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -444,7 +444,7 @@ This can cause repeated requests and rendering loops.
 
 Correct approach for a simple client-side fetch:
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -603,7 +603,7 @@ For larger applications, consider a dedicated data-fetching library.
 
 Example using TanStack Query:
 
-```javascript
+```jsx
 import { useQuery } from "@tanstack/react-query";
 
 function Users() {
@@ -810,7 +810,7 @@ Use server-side operation IDs, idempotency, and status reconciliation.
 
 This combines several concepts: debouncing, cancellation, stale-response protection, and loading state.
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function SearchUsers() {

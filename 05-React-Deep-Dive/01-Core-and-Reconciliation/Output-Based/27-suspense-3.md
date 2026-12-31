@@ -1,4 +1,4 @@
-```js
+```jsx
 // This is a React Quiz from BFE.dev 
 
 import * as React from 'react'

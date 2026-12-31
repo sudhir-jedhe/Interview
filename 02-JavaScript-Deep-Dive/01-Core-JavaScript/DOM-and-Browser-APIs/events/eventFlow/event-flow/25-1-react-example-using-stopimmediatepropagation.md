@@ -78,8 +78,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 First
@@ -99,7 +98,4 @@ stopImmediatePropagation()
 stops all remaining handlers on the same element.
 
 ***
-
-
-</details>
 

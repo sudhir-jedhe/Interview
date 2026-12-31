@@ -62,7 +62,7 @@ export const store = createStore(userReducer, applyMiddleware(thunk));
 
 ### 2. React Component (`UserListOldThunk.jsx`)
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import { store, fetchUsers } from './store';

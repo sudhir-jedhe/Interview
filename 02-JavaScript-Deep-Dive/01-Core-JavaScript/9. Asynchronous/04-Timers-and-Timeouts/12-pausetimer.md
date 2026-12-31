@@ -28,19 +28,15 @@ Your code is implementing a simple timer function with the ability to start and 
 2. `timerObj.startTimer()` starts the timer, and every second it logs the current count (`10, 20, 30, 40, 50`).
 3. After 6 seconds (`setTimeout`), `timerObj.stopTimer()` is called, stopping the timer.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 20
 30
 40
 50
 ```
-
-
-</details>
 
 ### Full Code
 

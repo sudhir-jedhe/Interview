@@ -130,7 +130,7 @@ c.x = 1;
 
 Both paradigms solve code reuse, but they structure relationships and memory allocations differently.
 
-```
+```text
 Prototype Delegation ("Is-A" / Delegates-To)
 [ Instance ] ----[[Prototype]]----> [ Prototype Object ]
   (state)                             (shared methods)

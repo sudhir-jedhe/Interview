@@ -2,7 +2,7 @@
 
 A route group is a folder whose name is wrapped in parentheses — `(marketing)`, `(app)`, `(auth)`. Next.js treats the parentheses as a signal to **omit that segment from the URL entirely** while still using the folder for organization, shared layouts, and code colocation.
 
-```
+```text
 app/
   (marketing)/
     layout.tsx        (marketing chrome: nav, footer, promo banner)

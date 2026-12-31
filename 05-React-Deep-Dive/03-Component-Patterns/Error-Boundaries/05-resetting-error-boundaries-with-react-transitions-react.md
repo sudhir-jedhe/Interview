@@ -65,7 +65,7 @@ export function ProfileSection({ initialPromise }: { initialPromise: Promise<Use
 
 In React 19, error logging is overhauled. Instead of relying on `window.onerror` hacks or dealing with React's automatic duplicate `console.error` logs, `createRoot` and `hydrateRoot` provide centralized error callback hooks: **`onCaughtError`**, **`onUncaughtError`**, and **`onRecoverableError`**.
 
-```
+```text
                            [Error Thrown in Component Tree]
                                           │
                    ┌──────────────────────┴──────────────────────┐

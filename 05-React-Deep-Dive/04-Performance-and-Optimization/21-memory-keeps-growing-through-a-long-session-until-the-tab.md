@@ -99,7 +99,7 @@ Here is how to interpret the Chrome DevTools **Retainers Tree** to trace leaks b
 5. Select **Snapshot 2** and change the view dropdown at the top from *Summary* to **Comparison** (comparing against *Snapshot 1*).
 6. In the **Class filter**, type `Detached`:
 
-```
+```text
 Class Filter: Detached
 Constructor                  # Alloc   # Freed   # Delta   Size Delta
 ▼ Detached HTMLDivElement    142       0         +142      +1.2 MB
@@ -119,7 +119,7 @@ The Retainers tree works **from the bottom up**:
 * **Middle lines:** The chain of references holding it in memory.
 * **Bottom line:** The **GC Root** (usually `Window`, a module closure, or an active event listener) that refuses to let it go.
 
-```
+```text
 Retainers Panel
 Object                                               Distance   Shallow Size   Retained Size
 ▼ Detached HTMLDivElement @183921                    7          120 B          1.2 MB
@@ -149,7 +149,7 @@ Object                                               Distance   Shallow Size   R
 
 #### 1. The Missing Library `.destroy()` Pattern
 
-```
+```text
 Retainers Tree:
 ▼ Detached HTMLCanvasElement @829101
   ▼ canvas in Chart @391021
@@ -175,7 +175,7 @@ useEffect(() => {
 
 #### 2. The Shared Closure Trap (`[[Scopes]]`)
 
-```
+```text
 Retainers Tree:
 ▼ Detached HTMLDivElement @501921
   ▼ rootElement in Context @401921
@@ -202,7 +202,7 @@ useEffect(() => {
 
 #### 3. Global Store / Observer Leaks
 
-```
+```text
 Retainers Tree:
 ▼ Detached HTMLDivElement @910291
   ▼ target in IntersectionObserverEntry @819201

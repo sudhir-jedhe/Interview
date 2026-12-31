@@ -252,7 +252,7 @@ BEM is a naming methodology that organizes CSS classes into three parts.
 
 **Naming structure:**
 
-```
+```text
 .block {}
 .block__element {}
 .block--modifier {}
@@ -260,7 +260,7 @@ BEM is a naming methodology that organizes CSS classes into three parts.
 
 **Example:**
 
-```
+```css
 /* Block */
 .button {
   padding: 10px 20px;
@@ -284,7 +284,7 @@ BEM is a naming methodology that organizes CSS classes into three parts.
 
 **React implementation:**
 
-```
+```jsx
 function Button({ variant = "primary", disabled, children }) {
   const className = [
     "button",
@@ -326,7 +326,7 @@ SMACSS organizes CSS according to the responsibility of each style.
 
 **Example:**
 
-```
+```css
 /* Base */
 body {
   font-family: Arial, sans-serif;
@@ -376,7 +376,7 @@ Its two main principles are:
 
 **Example:**
 
-```
+```css
 /* Structure */
 .media {
   display: flex;
@@ -403,7 +403,7 @@ Its two main principles are:
 
 **React implementation:**
 
-```
+```jsx
 function UserProfile({ name, image, theme = "primary" }) {
   return (
     <div className={`media skin-${theme}`}>
@@ -463,7 +463,7 @@ Organize from broad foundational styles toward specific component and utility st
 
 **Example:**
 
-```
+```text
 /* Settings */
 :root {
   --primary-color: #2563eb;
@@ -511,7 +511,7 @@ Instead of creating a separate CSS class for every component, developers combine
 
 **Example:**
 
-```
+```html
 <div class="flex items-center gap-4 rounded-lg p-4">
   <h2 class="text-lg font-bold">Account Summary</h2>
 </div>
@@ -521,7 +521,7 @@ With Tailwind CSS, these utility classes are already provided by the framework.
 
 **React example:**
 
-```
+```jsx
 function AccountSummary() {
   return (
     <div className="flex items-center gap-4 rounded-lg p-4 shadow">
@@ -594,8 +594,7 @@ It makes the styling understandable and reduces unnecessary selector nesting and
 
 ### **Q3. Can BEM completely prevent CSS conflicts?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. BEM reduces naming conflicts through a predictable naming structure, but it does not completely prevent CSS conflicts.
 
@@ -609,13 +608,9 @@ Conflicts can still occur through:
 
 I combine BEM with CSS Modules when stronger component-level isolation is required.
 
-
-</details>
-
 ### **Q4. What is the difference between BEM and OOCSS?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 BEM is primarily a naming methodology, while OOCSS is a CSS architecture approach based on reusable objects and separation of structure from appearance.
 
@@ -623,13 +618,9 @@ BEM helps identify component relationships, whereas OOCSS helps reduce duplicati
 
 They can be used together.
 
-
-</details>
-
 ### **Q5. What is the difference between SMACSS and ITCSS?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 SMACSS categorizes CSS based on responsibility, such as base, layout, module, state, and theme.
 
@@ -637,17 +628,13 @@ ITCSS organizes styles from general to specific, controlling how styles are intr
 
 SMACSS focuses on classification, while ITCSS focuses on architecture and ordering.
 
-
-</details>
-
 ### **Q6. How do you handle theming with BEM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use BEM modifiers or CSS custom properties to handle component variations.
 
-```
+```css
 .button {
   background: var(--button-bg);
   color: var(--button-text);
@@ -666,17 +653,13 @@ I use BEM modifiers or CSS custom properties to handle component variations.
 
 This allows the same component structure to support different visual themes.
 
-
-</details>
-
 ### **Q7. How do you combine BEM with CSS Modules?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use CSS Modules to scope class names locally and BEM-style naming to communicate the component structure.
 
-```
+```text
 .card {}
 
 .card__title {}
@@ -688,17 +671,13 @@ I use CSS Modules to scope class names locally and BEM-style naming to communica
 
 CSS Modules handles isolation, while BEM improves readability.
 
-
-</details>
-
 ### **Q8. How do you manage responsive styles using BEM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I keep the BEM class names unchanged and use media queries or container queries to adjust the component layout.
 
-```
+```css
 .card {
   display: grid;
   grid-template-columns: 1fr;
@@ -713,19 +692,15 @@ I keep the BEM class names unchanged and use media queries or container queries 
 
 Responsive behavior should not require creating separate class names for every screen size.
 
-
-</details>
-
 ### **Q9. How do you avoid high CSS specificity in BEM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I avoid deeply nested selectors and prefer single-class selectors.
 
 For example, instead of:
 
-```
+```css
 .dashboard .account .card .card__title {
   color: blue;
 }
@@ -733,16 +708,13 @@ For example, instead of:
 
 I prefer:
 
-```
+```css
 .card__title {
   color: blue;
 }
 ```
 
 This makes overrides predictable and reduces specificity conflicts.
-
-
-</details>
 
 ### **Q10. Would you choose BEM, Styled Components, or Tailwind CSS for an enterprise React application?**
 
@@ -758,24 +730,19 @@ For a large enterprise application, I would evaluate maintainability, bundle siz
 
 ### **Q11. How do you maintain naming consistency across multiple teams?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I establish shared CSS guidelines, reusable design tokens, naming conventions, and component documentation.
 
 I also use code reviews, linting, and Storybook to ensure components follow the same styling standards.
 
-
-</details>
-
 ### **Q12. How do you handle component states using CSS naming conventions?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use explicit state classes such as:
 
-```
+```css
 .button.is-loading {
   opacity: 0.6;
 }
@@ -791,13 +758,9 @@ I use explicit state classes such as:
 
 For actual disabled form controls, I also use the native `disabled` attribute rather than relying only on a CSS class.
 
-
-</details>
-
 ### **Q13. What are the disadvantages of BEM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 BEM class names can become lengthy, especially in deeply structured components.
 
@@ -805,13 +768,9 @@ It also requires discipline from the team to maintain naming consistency.
 
 I address this through reusable React components, CSS Modules, and clear naming guidelines.
 
-
-</details>
-
 ### **Q14. How would you migrate a legacy CSS application to BEM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would avoid rewriting the entire stylesheet at once.
 
@@ -825,13 +784,9 @@ My approach would be:
 6. Add visual regression tests.
 7. Remove obsolete legacy styles after validation.
 
-
-</details>
-
 ### **Q15. How do you prevent global CSS from affecting reusable React components?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I prefer CSS Modules, scoped styles, and carefully controlled global styles.
 
@@ -839,13 +794,9 @@ I also avoid broad selectors such as `div`, `button`, or `.container` when styli
 
 Global styles should mainly handle resets, typography, tokens, and application-wide defaults.
 
-
-</details>
-
 ### **Q16. Can you combine BEM and Tailwind CSS?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. They can complement each other.
 
@@ -853,13 +804,9 @@ I might use BEM for the main component structure and Tailwind utilities for spac
 
 However, I would establish clear team guidelines to avoid maintaining two competing styling systems unnecessarily.
 
-
-</details>
-
 ### **Q17. How do you manage CSS naming for a shared design system?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I define naming conventions for component blocks, elements, modifiers, and state classes.
 
@@ -867,13 +814,9 @@ I also centralize design tokens and provide reusable components through a shared
 
 The objective is to ensure consistency across applications and teams.
 
-
-</details>
-
 ### **Q18. What is the difference between a BEM modifier and a state class?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A BEM modifier typically represents a component variation, such as `.button--primary`.
 
@@ -881,17 +824,13 @@ A state class represents a temporary or interactive condition, such as `.is-load
 
 Both can be useful, but the team should define a consistent convention.
 
-
-</details>
-
 ### **Q19. How do you handle naming conventions with dynamic React components?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use controlled variants rather than constructing arbitrary class names from user-provided values.
 
-```
+```jsx
 const variants = {
   primary: "button--primary",
   secondary: "button--secondary",
@@ -911,20 +850,13 @@ function Button({ variant = "primary", children }) {
 
 This keeps the supported component variants predictable.
 
-
-</details>
-
 ### **Q20. How do you ensure CSS naming conventions remain maintainable over time?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I establish clear guidelines, encourage reusable components, avoid duplicate styles, and regularly review CSS architecture.
 
 I also use automated linting and visual regression testing to catch unintended styling changes.
-
-
-</details>
 
 # **5. Practical CSS Coding Challenges**
 
@@ -932,17 +864,16 @@ I also use automated linting and visual regression testing to catch unintended s
 
 **Question:** Convert the following CSS into BEM naming.
 
-```
+```text
 .card {}
 .title {}
 .description {}
 .primary {}
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 .card {}
 
 .card__title {}
@@ -952,17 +883,13 @@ I also use automated linting and visual regression testing to catch unintended s
 .card--primary {}
 ```
 
-
-</details>
-
 ### **Challenge 2: Create a reusable Button component**
 
 **Question:** Create a React Button with primary, secondary, and danger variants.
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```jsx
 const buttonVariants = {
   primary: "button--primary",
   secondary: "button--secondary",
@@ -980,17 +907,13 @@ function Button({ variant = "primary", children }) {
 }
 ```
 
-
-</details>
-
 ### **Challenge 3: Separate structure and skin**
 
 **Question:** Create a reusable card that supports different visual themes.
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```css
 .card {
   padding: 20px;
   border-radius: 8px;
@@ -1007,17 +930,13 @@ function Button({ variant = "primary", children }) {
 }
 ```
 
-
-</details>
-
 ### **Challenge 4: Create state-based classes**
 
 **Question:** Create CSS for loading, active, and disabled states.
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```css
 .button.is-loading {
   opacity: 0.6;
 }
@@ -1031,17 +950,13 @@ function Button({ variant = "primary", children }) {
 }
 ```
 
-
-</details>
-
 ### **Challenge 5: Implement a dark theme**
 
 **Question:** Create a reusable theme using CSS variables.
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```css
 :root {
   --background: white;
   --text-color: #222;
@@ -1058,15 +973,11 @@ function Button({ variant = "primary", children }) {
 }
 ```
 
-
-</details>
-
 ### **Challenge 6: Organize CSS using ITCSS**
 
 **Question:** Where would you place reset styles, design tokens, buttons, and utility classes?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 | CSS responsibility       | ITCSS layer |
 | ------------------------ | ----------- |
@@ -1078,17 +989,13 @@ function Button({ variant = "primary", children }) {
 | Buttons and cards        | Components  |
 | Text alignment utilities | Trumps      |
 
-
-</details>
-
 ### **Challenge 7: Create a reusable utility class**
 
 **Question:** Create utility classes for spacing and text alignment.
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```css
 .u-mt-16 {
   margin-top: 16px;
 }
@@ -1102,20 +1009,13 @@ function Button({ variant = "primary", children }) {
 }
 ```
 
-
-</details>
-
 ### **Challenge 8: Refactor duplicate CSS**
 
 **Question:** Two components have identical layout styles. How would you reduce duplication?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would extract their shared layout into a reusable CSS object or shared component class, then keep component-specific appearance separate.
-
-
-</details>
 
 # **6. Real-World React Developer Scenarios**
 
@@ -1175,7 +1075,7 @@ I would run a small proof of concept before making an architectural decision.
 
 I would use a base component class and explicit modifiers.
 
-```
+```text
 .button {}
 
 .button--primary {}

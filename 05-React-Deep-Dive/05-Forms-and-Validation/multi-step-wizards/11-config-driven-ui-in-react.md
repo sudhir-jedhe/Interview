@@ -53,7 +53,7 @@ const formConfig = [
 
 ### **Step 2: Create a reusable dynamic renderer**
 
-```javascript
+```jsx
 function DynamicForm({ config, values, onChange }) {
   return (
     <form>
@@ -108,7 +108,7 @@ function DynamicForm({ config, values, onChange }) {
 
 ### **Step 3: Use it in the parent component**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function EmployeeForm() {
@@ -194,8 +194,7 @@ These questions are especially relevant when building enterprise applications su
 
 ## **1. What is config-driven UI, and why would you use it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Config-driven UI is a design pattern in which the UI is generated dynamically using configuration data, usually JSON, rather than hardcoding every component in JSX.
 
@@ -261,20 +260,13 @@ const config = [
 
 In an insurance application, different insurance products require different customer information. Instead of creating separate React forms for every insurance product, we can generate the forms from product-specific JSON configurations.
 
-
-</details>
-
 ## **2. How do you render different components based on JSON configuration?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create a component registry that maps configuration types to reusable React components.
 
 This avoids writing a large number of `if/else` conditions or switch statements inside the main renderer.
-
-
-</details>
 
 ### **Step 1: Define configuration**
 
@@ -337,7 +329,7 @@ const componentRegistry = {
 
 ### **Step 4: Dynamic renderer**
 
-```javascript
+```jsx
 function DynamicRenderer({ fields, values, onChange }) {
   return (
     <>
@@ -373,15 +365,11 @@ For production, handle checkbox values as booleans, support custom event adapter
 
 ## **3. How do you handle conditional fields?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Conditional fields are displayed based on another field's value or a business rule.
 
 For example, if the user selects `India` as the country, display the State dropdown. If the user selects `USA`, display the State/Province field with different options.
-
-
-</details>
 
 ### **Configuration**
 
@@ -470,17 +458,13 @@ The correct choice depends on business requirements and data privacy rules.
 
 ## **4. How do you implement dependent dropdowns?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Dependent dropdowns are dropdowns in which the options of one field depend on the selected value of another field.
 
 Example:
 
 \- Country → State → City.
-
-
-</details>
 
 ### **Configuration**
 
@@ -515,7 +499,7 @@ const config = {
 
 ### **React implementation**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function LocationForm() {
@@ -606,13 +590,9 @@ For example, changing the country from India to USA must clear the previously se
 
 ## **5. How do you handle dynamic validation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Dynamic validation means validation rules are generated from configuration rather than being hardcoded inside each component.
-
-
-</details>
 
 ### **Configuration**
 
@@ -718,15 +698,11 @@ The validation rules can change depending on the selected product.
 
 ## **6. How do you manage nested form configurations?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Nested configurations are useful when forms contain sections, groups, and repeating fields.
 
 Example: Employee registration with personal details, address, and employment details.
-
-
-</details>
 
 ### **Nested configuration**
 
@@ -816,15 +792,11 @@ Each section can have its own nested configuration.
 
 ## **7. How do you handle API-driven configuration?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In API-driven UI, the backend sends the UI configuration, and the React application renders the components dynamically.
 
 This is especially useful when different customers, products, or user roles need different forms.
-
-
-</details>
 
 ### **Example API response**
 
@@ -851,7 +823,7 @@ This is especially useful when different customers, products, or user roles need
 
 ### **React implementation**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function DynamicForm() {
@@ -911,8 +883,7 @@ function DynamicForm() {
 
 ## **8. How do you prevent unnecessary re-renders?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In config-driven applications, unnecessary rendering can happen when configuration objects, callback functions, or derived values are recreated on every render.
 
@@ -925,14 +896,11 @@ I would optimize using:
 - State isolation
 - Component-level subscriptions where appropriate
 
-
-</details>
-
 ### **Example**
 
 **Without optimization:**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -956,7 +924,7 @@ Here, a new configuration array is created every time the parent renders.
 
 **Optimized version:**
 
-```javascript
+```jsx
 import { memo, useMemo, useState } from "react";
 
 const DynamicForm = memo(function DynamicForm({ config }) {
@@ -995,8 +963,7 @@ Now the config reference remains stable, allowing `React.memo` to skip unnecessa
 
 ## **9. How do you handle permissions and role-based UI?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Role-based UI means displaying or hiding components depending on the permissions assigned to the logged-in user.
 
@@ -1005,9 +972,6 @@ For example:
 - Admin: Can create, edit, and delete.
 - Manager: Can view and approve.
 - Employee: Can view their own information.
-
-
-</details>
 
 ### **Configuration**
 
@@ -1076,13 +1040,9 @@ Always enforce authorization on the backend for every protected operation and re
 
 ## **10. How would you design a reusable config-driven form engine?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For a large enterprise application, I would separate the form engine into independent layers instead of putting everything into a single component.
-
-
-</details>
 
 ### **Proposed architecture**
 

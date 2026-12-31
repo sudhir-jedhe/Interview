@@ -2,8 +2,7 @@
 
 ### Q1. What are First-Class Functions?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Functions can be:
 
@@ -14,15 +13,11 @@ Functions can be:
 ✅ Stored in arrays/objects
 ```
 
-
-</details>
-
 ***
 
 ### Q2. What is a Higher-Order Function?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A function that:
 
@@ -31,9 +26,6 @@ Receives a function
 OR
 Returns a function
 ```
-
-
-</details>
 
 ***
 

@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[Poker/](Poker/)
+[Poker/](Poker/README.md)
 
 ## Study Sequence
 

@@ -4,7 +4,7 @@
 
 Browsers prioritize resource downloads based on type and viewport relevance using an internal **Resource Fetch Priority** heuristic:
 
-```
+```html
 Critical CSS in <head>  -->  Synchronous JS in <head>  -->  Visible <img> in Viewport  -->  <script defer>  -->  Off-screen <img> (lazy)
 
 ```

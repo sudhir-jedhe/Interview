@@ -287,7 +287,7 @@ Here, the next execution is scheduled only after the previous Promise settles.
 
 Imagine a dashboard that refreshes account information periodically.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -766,7 +766,7 @@ There are two cancellation mechanisms:
 
 Use `useEffect()` cleanup.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Timer() {

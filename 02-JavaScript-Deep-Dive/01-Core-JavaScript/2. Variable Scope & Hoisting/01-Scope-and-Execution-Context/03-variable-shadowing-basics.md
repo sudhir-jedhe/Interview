@@ -102,7 +102,7 @@ function greet(user) {
 
 When evaluating an identifier, the engine walks up the scope chain:
 
-```
+```text
 [ Current Block Scope ]  ──► Found? ──► Use value & STOP.
           │ (Not found)
           ▼
@@ -126,7 +126,7 @@ This concept is important for senior React developers because it affects nested 
 
 ## **1. Basic variable shadowing**
 
-```
+```js
 const name = "Global Alice";
 
 function showUser() {
@@ -172,7 +172,7 @@ This is one of the most frequently asked JavaScript interview topics.
 
 Example:
 
-```
+```js
 var status = "Active";
 
 {
@@ -190,7 +190,7 @@ The inner `let` belongs to a separate block scope, so there is no declaration co
 
 Illegal shadowing occurs when declarations conflict within the same applicable declaration environment.
 
-```
+```js
 let count = 10;
 
 {
@@ -207,7 +207,7 @@ let count = 10;
 
 Another example:
 
-```
+```js
 function calculate() {
   let value = 100;
 
@@ -227,7 +227,7 @@ Function parameters are bindings within the function's parameter environment.
 
 You can shadow a parameter inside a nested block:
 
-```
+```js
 function calculate(total) {
   if (true) {
     let total = 50;
@@ -243,7 +243,7 @@ calculate(100);
 
 But redeclaring the parameter with `let` in the same function body is illegal:
 
-```
+```js
 function greet(user) {
   let user = "Alice"; // SyntaxError
 }
@@ -289,7 +289,7 @@ These terms are often confused in interviews.
 
 Example of reassignment:
 
-```
+```js
 let count = 10;
 
 count = 20;
@@ -299,7 +299,7 @@ console.log(count); // 20
 
 Example of shadowing:
 
-```
+```js
 let count = 10;
 
 function display() {
@@ -315,7 +315,7 @@ console.log(count); // 10
 
 ### **Scenario 1: Shadowing in a React component**
 
-```
+```jsx
 function UserProfile() {
   const user = "Admin";
 
@@ -340,7 +340,7 @@ The `user` variable inside `displayUser` shadows the component-level `user` vari
 
 ### **Scenario 2: Shadowing in array callbacks**
 
-```
+```js
 const users = [
   { name: "John" },
   { name: "David" }
@@ -363,7 +363,7 @@ The callback's `name` declaration shadows the outer `name` only within the callb
 
 Consider this React example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -396,7 +396,7 @@ The local `count` shadows the React state variable inside `handleClick`.
 
 A clearer version:
 
-```
+```js
 function handleClick() {
   const temporaryCount = 100;
 
@@ -465,8 +465,7 @@ function test() {\
 test();\
 console.log(value);
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 20, then 10. The function-local variable shadows the outer variable.
 
@@ -530,9 +529,6 @@ outer()();
 20\. The returned function closes over the outer function's count binding.
 
 Hide answer
-
-
-</details>
 
 ## **9. Quick revision**
 

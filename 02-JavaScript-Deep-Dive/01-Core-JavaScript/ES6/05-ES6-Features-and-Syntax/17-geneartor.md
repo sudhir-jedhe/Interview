@@ -32,10 +32,9 @@ console.log([...gen()]);
 - The `finally` block will execute when the generator exits. First, it yields `5`, and then it returns `6`.
 - After the `return 6` statement in the `finally` block, the generator stops and doesn't yield further, ignoring the `yield 7` after `return 6`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 [1, 2, 5]
 ```
 
@@ -44,9 +43,6 @@ console.log([...gen()]);
 - The `finally` block is executed after the `return` in the `try` block.
 - A `return` in the generator stops further execution and yields the value from the return.
 - Even after a `return` in `finally`, no further yields are processed.
-
-
-</details>
 
 ---
 
@@ -77,10 +73,9 @@ obj.return();
 - `obj.next()` then returns `{ value: 2, done: false }` and pauses at `yield 2`.
 - `obj.return()` is then called, which triggers the `finally` block. `console.log(4)` is printed from the `finally` block, and the generator finishes without yielding any more values.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 4
@@ -90,9 +85,6 @@ obj.return();
 
 - Calling `return()` on a generator exits it immediately.
 - Any code in the `finally` block executes when `return()` is called.
-
-
-</details>
 
 ---
 
@@ -125,10 +117,9 @@ console.log(g.next().value); // undefined
 - The `finally` block then executes, and `yield 4` is returned.
 - The next `next()` call returns `undefined` because the generator has finished execution after the `return`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 6
@@ -140,9 +131,6 @@ undefined
 
 - Calling `return()` immediately halts the generator and can provide a return value.
 - Code after `return()` won't be executed unless it's in the `finally` block.
-
-
-</details>
 
 ---
 
@@ -167,10 +155,9 @@ console.log(genB().next().value);
 - `genB` uses `yield*` to delegate the yielding process to the array `[1, 2, 3]`, which means it will yield each value of the array individually.
 - `genA().next().value` returns the array `[1, 2, 3]`, while `genB().next().value` returns the first element `1` in the array.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 [1, 2, 3]
 1
 ```
@@ -178,9 +165,6 @@ console.log(genB().next().value);
 **Key Points:**
 
 - `yield*` allows one generator to delegate its yielding to another iterable, such as an array or another generator.
-
-
-</details>
 
 ---
 
@@ -203,10 +187,9 @@ console.log(generator.next(1).value); // undefined
 - When `generator.next(1)` is called, the value `1` is passed back to the generator, and the first `yield 100` is replaced by `2 * 1`, so the next value yielded is `2`.
 - The next `generator.next(1)` doesn't yield anything, so it returns `{ value: undefined, done: true }`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 100
 2
 undefined
@@ -216,9 +199,6 @@ undefined
 
 - `yield` can take an expression, and values can be passed back into the generator via `next(value)`.
 - The second `next()` call passes `1` back into the generator and continues execution.
-
-
-</details>
 
 ---
 

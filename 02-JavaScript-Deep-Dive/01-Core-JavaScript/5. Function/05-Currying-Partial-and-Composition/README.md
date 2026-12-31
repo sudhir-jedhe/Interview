@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[currying/](currying/)
+[currying/](currying/README.md)
 
 ## Study Sequence
 

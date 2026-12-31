@@ -34,7 +34,7 @@ fibonacciNumber(4);
 
 **Output**:
 
-```
+```text
 [CALLED] fibonacciNumber(4)
 [CALLED] fibonacciNumber(3)
 [CALLED] fibonacciNumber(2)
@@ -86,7 +86,7 @@ fibonacciNumber(4);
 
 **Output**:
 
-```
+```text
 [CALL] fibonacciNumber(4)
 [CALL] fibonacciNumber(3)
 [CALL] fibonacciNumber(2)
@@ -137,7 +137,7 @@ fibonacciNumber(4);
 
 **Output**:
 
-```
+```text
 [CALC] i = 0: r = 1, l = 0, s = 1
 [CALC] i = 1: r = 0, l = 1, s = 1
 [CALC] i = 2: r = 1, l = 1, s = 2

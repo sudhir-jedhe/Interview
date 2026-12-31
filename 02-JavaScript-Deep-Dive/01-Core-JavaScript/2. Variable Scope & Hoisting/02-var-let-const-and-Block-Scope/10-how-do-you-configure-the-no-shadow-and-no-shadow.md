@@ -150,7 +150,7 @@ Let's build a practical ESLint 9 Flat Config.
 
 Prevents an inner-scope variable from reusing the name of a variable in an outer scope.
 
-```
+```js
 const userName = "Sudhir";
 
 function getUser() {
@@ -184,7 +184,7 @@ This is legal JavaScript, but ESLint can flag it because it may be confusing or 
 
 Prevents declarations that use restricted names.
 
-```
+```js
 const undefined = "some value"; // Error
 const NaN = 100;                 // Error
 const Infinity = 500;            // Error
@@ -194,7 +194,7 @@ These names have special significance in JavaScript.
 
 For example:
 
-```
+```js
 console.log(undefined); // undefined
 console.log(NaN);       // NaN
 console.log(Infinity);  // Infinity
@@ -210,7 +210,7 @@ These concepts are related but are not the same.
 
 ### **Shadowing: same name in nested scopes**
 
-```
+```js
 const user = "Admin";
 
 function getUser() {
@@ -223,7 +223,7 @@ This is what `no-shadow` detects.
 
 ### **Redeclaration: same name in the same scope**
 
-```
+```js
 function getUser() {
   const user = "Admin";
   const user = "Customer"; // SyntaxError
@@ -234,7 +234,7 @@ This is a redeclaration problem, not a shadowing problem. ESLint has a separate 
 
 ### **Shadowing a built-in global**
 
-```
+```js
 function calculate() {
   const Array = "custom array"; // Potentially confusing
   return Array;
@@ -259,7 +259,7 @@ Your description groups several names together, but ESLint treats them different
 
 For example:
 
-```
+```js
 // no-shadow-restricted-names
 
 const undefined = 100; // Error
@@ -288,7 +288,7 @@ Pluggable JavaScript Linter+1
 
 For a modern ESLint 9 JavaScript + TypeScript project:
 
-```
+```text
 npm install --save-dev \
   eslint \
   @eslint/js \
@@ -307,7 +307,7 @@ typescript-eslint+1
 
 Create `eslint.config.mjs`:
 
-```
+```js
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import globals from 'globals';
@@ -422,7 +422,7 @@ This is where many configurations become confusing.
 
 TypeScript allows a type and a value to share a name in certain situations.
 
-```
+```ts
 type User = {
   id: number;
   name: string;
@@ -438,7 +438,7 @@ This is valid TypeScript because types and values occupy different namespaces.
 
 With:
 
-```
+```text
 ignoreTypeValueShadow: true
 ```
 
@@ -452,7 +452,7 @@ typescript-eslint+1
 
 ### **B. Function type parameter names**
 
-```
+```ts
 const userId = 100;
 
 type UserFetcher = (
@@ -464,7 +464,7 @@ The `userId` inside the function type is a parameter binding, not an ordinary ne
 
 With:
 
-```
+```text
 ignoreFunctionTypeParameterNameValueShadow: true
 ```
 
@@ -476,7 +476,7 @@ Your original explanation suggests that TypeScript-aware `no-shadow` prevents fa
 
 That needs qualification: the TypeScript rule understands enums, but it can intentionally report enum members that shadow outer variables.
 
-```
+```js
 const ACTIVE = 100;
 
 enum Status {
@@ -501,7 +501,7 @@ The `allow` option provides exceptions for specific names.
 
 For example:
 
-```
+```text
 '@typescript-eslint/no-shadow': [
   'error',
   {
@@ -519,7 +519,7 @@ This can be useful in a codebase with established naming conventions.
 
 However, I would avoid allowing too many generic names:
 
-```
+```text
 allow: [
   'item',
   'index',
@@ -534,7 +534,7 @@ Why?
 
 Consider:
 
-```
+```js
 const user = getAuthenticatedUser();
 
 function processOrder() {
@@ -552,7 +552,7 @@ If `user` is allowed, this potentially confusing shadowing is no longer reported
 
 For projects still using `.eslintrc.cjs`:
 
-```
+```js
 module.exports = {
   parser: '@typescript-eslint/parser',
 
@@ -593,7 +593,7 @@ I recommend a phased migration.
 
    Start with warning severity and identify existing shadowing patterns.
 
-   ```
+   ```text
    '@typescript-eslint/no-shadow': 'warn'
    ```
 
@@ -601,7 +601,7 @@ I recommend a phased migration.
 
    Enable errors for newly developed feature directories.
 
-   ```
+   ```text
    {
      files: ['src/features/new-module/**/*.{ts,tsx}'],
      rules: {
@@ -619,7 +619,7 @@ I recommend a phased migration.
 
 ### **Useful commands**
 
-```
+```text
 # Check TypeScript files
 npx eslint "src/**/*.{ts,tsx}"
 
@@ -636,7 +636,7 @@ Note: `no-shadow` generally requires manual renaming; do not expect `--fix` to r
 
 ### **Example 1: Shadowing React state**
 
-```
+```jsx
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -652,7 +652,7 @@ Here the function parameter `user` shadows the React state variable.
 
 A clearer implementation:
 
-```
+```jsx
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -670,7 +670,7 @@ function UserProfile() {
 
 ### **Example 2: Shadowing an API response**
 
-```
+```js
 const response = await fetch('/api/users');
 
 function processUsers(response) {
@@ -682,7 +682,7 @@ The parameter `response` shadows the outer response variable.
 
 Better:
 
-```
+```js
 const response = await fetch('/api/users');
 
 function processUsers(apiResponse) {
@@ -692,7 +692,7 @@ function processUsers(apiResponse) {
 
 ### **Example 3: Shadowing browser globals**
 
-```
+```js
 function navigate(history) {
   history.pushState({}, '', '/dashboard');
 }
@@ -702,7 +702,7 @@ Here the parameter `history` shadows the browser's global `history` object.
 
 A better name:
 
-```
+```js
 function navigate(routerHistory) {
   routerHistory.pushState({}, '', '/dashboard');
 }

@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2725: **Interval Cancellat
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -35,9 +34,6 @@ var cancellable = function(fn, args, t) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

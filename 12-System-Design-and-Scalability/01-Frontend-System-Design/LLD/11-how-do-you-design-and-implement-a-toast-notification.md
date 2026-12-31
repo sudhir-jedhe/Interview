@@ -357,7 +357,7 @@ Below is the production-ready implementation of the **Unmounted-State Deferral P
 
 ## 1. High-Level Lifecycle Flow
 
-```
+```text
 [Trigger Dismiss] ──> Set internal state `isExiting = true` 
                              │
                              ▼

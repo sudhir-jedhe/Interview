@@ -1,8 +1,7 @@
-```
+```text
 Given an array with two entries, parent and child relation, convert the array to a relation tree object (parent -> child -> grandchild) in JavaScript.
 
 // The input array will contain relations for many ancestries in random order, We must return the array of strings representing different relationships.
-
 
 Input:
 [
@@ -73,7 +72,6 @@ const ancestry = (arr) => {
     return convert(aggregatedMap);
   
   };
-
 
   Input:
 const arr = [
@@ -834,8 +832,7 @@ These questions build on the parent-child relationship problem. I'll explain eac
 
 ## **1. Why would you use **`Map`** instead of an object for relationships?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `Map` is useful when managing dynamic relationships because it provides direct key-value storage without inherited object properties.
 
@@ -889,13 +886,9 @@ console.log(managerMap.get(103)); // 101
 
 **Senior interview point:** `Map` is not automatically faster than an object in every situation. Choose based on key types, API requirements, and usage patterns.
 
-
-</details>
-
 ## **2. What is the difference between a tree and a directed graph?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A tree is a special type of graph.
 
@@ -907,9 +900,6 @@ A tree has additional restrictions:
 - Every non-root node has exactly one parent.
 - There are no cycles.
 - Every node is reachable from the root.
-
-
-</details>
 
 ### **Tree example**
 
@@ -973,8 +963,7 @@ Here:
 
 ## **3. How do you detect cycles in a graph?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For a directed graph, use DFS (Depth-First Search) with three node states:
 
@@ -983,9 +972,6 @@ For a directed graph, use DFS (Depth-First Search) with three node states:
 3. `2` – Completely processed.
 
 If DFS reaches a node that is already in state `1`, a cycle exists.
-
-
-</details>
 
 ### **Implementation**
 
@@ -1064,8 +1050,7 @@ Where V is the number of vertices and E is the number of edges.
 
 ## **4. How would you support multiple parents for one child?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A normal parent lookup stores one parent per child:
 
@@ -1076,9 +1061,6 @@ parentMap.set("lion", "cat");
 ```
 
 If a child has multiple parents, store an array of parents instead.
-
-
-</details>
 
 ### **Implementation**
 
@@ -1133,8 +1115,7 @@ const dependencies = new Map([
 
 ## **5. How would you avoid recursion stack overflow for deeply nested data?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript recursion consumes call stack space. If the hierarchy is very deep, recursive DFS can throw:
 
@@ -1143,9 +1124,6 @@ RangeError: Maximum call stack size exceeded
 ```
 
 Instead, use an explicit stack.
-
-
-</details>
 
 ### **Recursive approach**
 
@@ -1192,8 +1170,7 @@ The iterative version manages its own stack using an array, avoiding recursive c
 
 ## **6. How would you find the root node of a hierarchy?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A root node is a node that appears as a parent but never appears as a child.
 
@@ -1223,9 +1200,6 @@ cat, mammal, mammal, animal, animal, fish
 ```
 
 `animal` is the only node that appears as a parent but never as a child.
-
-
-</details>
 
 ### **Implementation**
 
@@ -1257,8 +1231,7 @@ console.log(findRoots(arr));
 
 ## **7. How would you find the Lowest Common Ancestor (LCA) of two nodes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The Lowest Common Ancestor is the deepest node that is an ancestor of both given nodes.
 
@@ -1279,9 +1252,6 @@ Examples:
 - LCA of `lion` and `cat` is `cat`.
 - LCA of `lion` and `dog` is `mammal`.
 - LCA of `lion` and `fish` is `animal`.
-
-
-</details>
 
 ### **Implementation using parent mapping**
 
@@ -1335,8 +1305,7 @@ console.log(
 
 ## **8. How would you return only leaf-node ancestry paths?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A leaf node is a node that does not have any children.
 
@@ -1367,9 +1336,6 @@ We should return only:
   "animal -> mammal -> dog"
 ]
 ```
-
-
-</details>
 
 ### **Implementation using DFS**
 
@@ -1421,8 +1387,7 @@ function leafPaths(arr) {
 
 ## **9. How would you construct a tree from unordered relationships?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The input order does not matter if we build a parent-to-children mapping first.
 
@@ -1437,9 +1402,6 @@ const arr = [
   ["mammal", "animal"]
 ];
 ```
-
-
-</details>
 
 ### **Step 1: Build parent-to-children mapping**
 
@@ -1518,8 +1480,7 @@ This works regardless of input ordering.
 
 ## **10. How would you optimize ancestry generation for 100,000 relationships?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 First, identify the performance bottleneck.
 
@@ -1532,9 +1493,6 @@ For 100,000 relationships, I would consider:
 5. Use iterative traversal for deep hierarchies.
 6. Cache ancestry paths if the hierarchy is queried repeatedly and is relatively stable.
 7. Use a Worker for expensive processing that would block the UI.
-
-
-</details>
 
 ### **Example: Cache ancestry paths**
 
@@ -1604,8 +1562,7 @@ Caching helps when the same ancestry paths are requested repeatedly, but cache i
 
 ## **11. How would you handle duplicate relationships?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Duplicate relationships should not create duplicate children.
 
@@ -1682,13 +1639,9 @@ function validateRelationships(arr) {
 
 **Senior interview point:** Duplicate detection and multiple-parent validation are two different requirements.
 
-
-</details>
-
 ## **12. How would you update a hierarchy when a parent changes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Suppose the current hierarchy is:
 
@@ -1725,9 +1678,6 @@ mammal
  /    \
 cat   lion
 ```
-
-
-</details>
 
 ### **Production-quality update**
 
@@ -1766,8 +1716,7 @@ updateParent(parentMap, "lion", "mammal");
 
 ## **13. How would you prevent infinite rendering in a recursive React component?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A recursive React component is valid, but it must have a termination condition.
 
@@ -1795,9 +1744,6 @@ function TreeNode({ node }) {
 ```
 
 The recursion stops when a node has no children.
-
-
-</details>
 
 ### **What can cause infinite recursion?**
 
@@ -1857,8 +1803,7 @@ function TreeNode({ node, ancestors = new Set() }) {
 
 ## **14. How would you preserve node identity when rendering duplicate category names?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Never use the category name as a unique identifier if duplicate names are possible.
 
@@ -1905,9 +1850,6 @@ React uses keys to identify elements between renders.
 
 For example, if a category is removed or reordered, stable IDs help React associate the correct component with the correct data.
 
-
-</details>
-
 ### **What if the API does not provide IDs?**
 
 Generate stable IDs during data normalization, or use a composite key based on stable identifiers from the source.
@@ -1941,8 +1883,7 @@ Avoid using array indexes as keys when items can be reordered, inserted, or dele
 
 ## **15. How would you represent relationships where a node can have multiple parents?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use an adjacency list where each node stores its children, or where each child stores multiple parents.
 
@@ -1957,9 +1898,6 @@ For example:
 ```
 
 C has two parents: A and B.
-
-
-</details>
 
 ### **Parent-to-children representation**
 
@@ -2095,8 +2033,7 @@ const graph = new Map([
 ]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 true
@@ -2109,9 +2046,6 @@ A -> B -> C -> D
 ^           |
 |___________|
 ```
-
-
-</details>
 
 ## **Approach: DFS with three states**
 
@@ -2395,8 +2329,7 @@ Remember:
 [child, parent]
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```json
 [
@@ -2415,9 +2348,6 @@ Remember:
   }
 ]
 ```
-
-
-</details>
 
 ## **Approach**
 

@@ -17,7 +17,7 @@ Consider a banking and wealth-management application.
 
 ## **12.1 Recommended Folder Structure**
 
-```
+```text
 banking-platform/
 |
 |-- public/
@@ -74,7 +74,7 @@ banking-platform/
 
 For a payment feature:
 
-```
+```text
 features/
 |
 |-- payments/
@@ -116,7 +116,7 @@ You do not have to implement every Clean Architecture layer in every feature. Ad
 
 A useful conceptual flow:
 
-```
+```text
 React Page
     |
     v
@@ -175,7 +175,7 @@ A server-state library can manage these concerns more effectively than manually 
 
 A scalable route setup can separate route definitions by feature.
 
-```
+```jsx
 import {
   createBrowserRouter
 } from "react-router-dom";
@@ -216,7 +216,7 @@ A feature should expose a clear public API.
 
 `features/payments/index.ts`
 
-```
+```bash
 export { default as PaymentsPage } from "./pages/PaymentsPage";
 
 export { usePayments } from "./hooks/usePayments";
@@ -226,13 +226,13 @@ Other features should avoid reaching into another feature's private internal fil
 
 Prefer:
 
-```
+```js
 import { usePayments } from "@/features/payments";
 ```
 
 Avoid:
 
-```
+```js
 import { usePayments } from "@/features/payments/hooks/internal/usePayments";
 ```
 

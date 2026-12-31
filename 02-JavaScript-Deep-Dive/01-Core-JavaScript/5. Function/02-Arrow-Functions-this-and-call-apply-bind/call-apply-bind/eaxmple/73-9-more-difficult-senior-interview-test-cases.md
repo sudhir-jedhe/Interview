@@ -4,7 +4,7 @@ Try predicting each output before running the code.
 
 ### **Test 1: Hole versus **`undefined`
 
-```
+```js
 const arr = [1, , undefined, 4];
 
 console.log(arr.map(x => x));
@@ -26,7 +26,7 @@ console.log(arr.flat());
 
 ### **Test 2: Inherited array index**
 
-```
+```js
 const prototype = {
   1: 100
 };
@@ -45,7 +45,7 @@ The `in` operator checks both own properties and inherited properties. Native ar
 
 ### **Test 3: Reduce without initial value and leading holes**
 
-```
+```js
 const arr = [, , 10, 20, 30];
 
 const result = arr.reduce((acc, value, index) => {
@@ -58,7 +58,7 @@ console.log(result);
 
 Output:
 
-```
+```text
 3
 4
 60
@@ -68,7 +68,7 @@ The first existing element (`10`) becomes the accumulator, so the callback start
 
 ### **Test 4: Flat with fractional depth**
 
-```
+```js
 const arr = [1, [2, [3, [4]]]];
 
 console.log(arr.flat(1.9));
@@ -79,7 +79,7 @@ The depth is converted to an integer by truncating the fractional part.
 
 ### **Test 5: Array-like object**
 
-```
+```js
 const arrayLike = {
   0: "React",
   1: "JavaScript",

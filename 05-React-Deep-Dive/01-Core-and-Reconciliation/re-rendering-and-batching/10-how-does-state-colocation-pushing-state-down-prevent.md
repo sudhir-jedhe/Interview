@@ -73,7 +73,7 @@ function Page() {
 
 **Why It Works Mechanically**
 
-```
+```text
 Before (Lifted High):
 [Page (State: isOpen)] ──▶ Triggers Re-render
    ├── [Modal] ──────────▶ Re-renders

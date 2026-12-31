@@ -28,8 +28,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Button
@@ -47,9 +46,6 @@ Output:
 Button
 Parent
 ```
-
-
-</details>
 
 ### What it Stops
 

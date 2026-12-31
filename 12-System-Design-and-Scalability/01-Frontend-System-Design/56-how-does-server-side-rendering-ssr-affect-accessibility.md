@@ -1,16 +1,12 @@
 # **How does Server-Side Rendering (SSR) affect accessibility in React applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Server-Side Rendering (SSR) can improve accessibility because it sends pre-rendered HTML from the server instead of requiring the browser to execute JavaScript before displaying the main content.
 
 In React, SSR can help screen readers, keyboard users and assistive technologies access meaningful page content earlier.
 
 However, SSR does not automatically make an application accessible. We still need semantic HTML, correct ARIA attributes, keyboard navigation, focus management and proper document structure.
-
-
-</details>
 
 ## **1. Improves accessibility for screen readers**
 
@@ -166,7 +162,7 @@ I would:
 
 Example:
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function Dashboard() {
@@ -288,15 +284,11 @@ Let's consider a banking application built with Next.js that contains account da
 
 ## **1. What is the difference between SSR and CSR from an accessibility perspective?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 SSR (Server-Side Rendering) and CSR (Client-Side Rendering) differ in how HTML is generated and delivered to the browser.
 
 From an accessibility perspective, the main difference is **when meaningful HTML content becomes available to assistive technologies**.
-
-
-</details>
 
 ### **SSR – Server-Side Rendering**
 
@@ -377,8 +369,7 @@ However, both approaches can provide accessible experiences when implemented cor
 
 ## **2. How does hydration affect keyboard accessibility?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Hydration is the process where React attaches event handlers and makes server-rendered HTML interactive.
 
@@ -386,14 +377,11 @@ Before hydration, the HTML may be visible, but React event handlers may not yet 
 
 This can affect keyboard interactions.
 
-
-</details>
-
 ### **Example**
 
 Consider a navigation button:
 
-```javascript
+```jsx
 function Navigation() {
   const [open, setOpen] = useState(false);
 
@@ -446,8 +434,7 @@ After hydration:
 
 ## **3. How would you manage focus during navigation in a Next.js application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a Next.js application, navigation can happen without a complete browser page reload.
 
@@ -460,9 +447,6 @@ I would implement:
 3. Focus management after navigation.
 4. Preservation of focus when opening and closing menus.
 5. Accessible loading and error announcements where appropriate.
-
-
-</details>
 
 ### **Example using Next.js App Router**
 
@@ -528,8 +512,7 @@ After navigation, I would move focus to the Payments page heading so the user un
 
 ## **4. Can screen readers access content before React hydration?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes.
 
@@ -566,9 +549,6 @@ The server sends HTML similar to:
 
 A browser's accessibility tree can expose this content to assistive technologies without waiting for React hydration.
 
-
-</details>
-
 ### **What works before hydration?**
 
 | Feature                            | Before hydration                  |
@@ -589,8 +569,7 @@ A browser's accessibility tree can expose this content to assistive technologies
 
 ## **5. How would you handle accessibility in dynamically rendered components?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Dynamic components include:
 
@@ -606,14 +585,11 @@ These components require special attention because content may appear, disappear
 
 I would focus on four areas.
 
-
-</details>
-
 ### **A. Accessible names and ARIA attributes**
 
 Example dropdown:
 
-```javascript
+```jsx
 function AccountDropdown() {
   const [open, setOpen] = useState(false);
 
@@ -663,7 +639,7 @@ I would prefer a tested accessible dialog implementation rather than manually im
 
 For example, when a payment is submitted:
 
-```javascript
+```jsx
 function PaymentStatus() {
   const [message, setMessage] = useState("");
 
@@ -713,15 +689,11 @@ function TransactionList({ loading, error, transactions }) {
 
 ## **6. How do you prevent hydration mismatches in SSR applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A hydration mismatch happens when the HTML generated on the server differs from the initial HTML React expects to render on the client.
 
 This can cause React warnings, unexpected DOM updates and potentially disrupted interactions.
-
-
-</details>
 
 ### **Common causes**
 
@@ -729,7 +701,7 @@ This can cause React warnings, unexpected DOM updates and potentially disrupted 
 
 Incorrect:
 
-```javascript
+```jsx
 function UserTheme() {
   const theme = localStorage.getItem("theme");
 
@@ -741,7 +713,7 @@ function UserTheme() {
 
 Better:
 
-```javascript
+```jsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -798,13 +770,9 @@ Ensure the initial client render uses the same data used to generate the server 
 
 ## **7. How would you test accessibility in a Next.js application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use a combination of automated tests, browser testing and manual assistive-technology testing.
-
-
-</details>
 
 ### **A. Lighthouse**
 

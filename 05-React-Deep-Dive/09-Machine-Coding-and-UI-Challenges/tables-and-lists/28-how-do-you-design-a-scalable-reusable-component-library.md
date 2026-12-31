@@ -6,7 +6,7 @@ Designing a scalable, reusable component library requires separating headless lo
 
 Map UI elements to a strict hierarchy to prevent leaky abstractions and cyclical dependencies:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │  Templates / Patterns (DashboardLayout, CheckoutFlow)       │
 ├─────────────────────────────────────────────────────────────┤
@@ -142,7 +142,7 @@ export type ButtonVariantProps = VariantProps<typeof buttonVariants>;
 
 Storybook serves as the component sandbox, living documentation, and automated test harness.
 
-```
+```text
 .storybook/
 ├── main.ts              # Framework config, addons (a11y, interactions, coverage)
 └── preview.ts           # Global decorators (ThemeProviders, CSS imports, MSW loaders)

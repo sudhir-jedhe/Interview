@@ -138,7 +138,7 @@ In addition to HTML streaming, React 18 uses **Selective Hydration**.
 
 If a page has multiple Suspense boundaries, React hydrates them independently as their JavaScript bundles arrive. If a user clicks on an un-hydrated section while another section is hydrating, **React pauses current hydration and prioritizes hydrating the component the user interacted with.**
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 Page Load with 2 Suspense Blocks             │
 └──────────────────────────────┬──────────────────────────────┘

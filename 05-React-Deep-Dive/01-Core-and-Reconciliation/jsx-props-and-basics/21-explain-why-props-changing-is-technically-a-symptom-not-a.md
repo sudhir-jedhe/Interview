@@ -6,7 +6,7 @@ In React, a component **never re-renders simply because its props changed**. Ins
 
 Props are just arguments passed to a function. In JavaScript, arguments cannot change themselves; a caller must invoke the function with new arguments.
 
-```
+```jsx
 [Actual Trigger]
 1. State update (`setState`), Context change, or Force update in Parent Component
        │
@@ -88,7 +88,7 @@ Let's understand it with a practical example.
 
 ## **1. What actually happens?**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Parent() {
@@ -144,7 +144,7 @@ Child executes with the new props.
 
 Consider:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -210,7 +210,7 @@ Every execution of the parent creates a new object reference. This matters when 
 
 Imagine this component:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 

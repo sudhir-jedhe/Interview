@@ -11,8 +11,7 @@ console.log(7 == 7 == 7 == 0);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 true
@@ -22,9 +21,6 @@ true
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 

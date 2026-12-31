@@ -14,7 +14,7 @@ try {
 
 **Answer:**
 
-```
+```text
 ReferenceError
 ```
 

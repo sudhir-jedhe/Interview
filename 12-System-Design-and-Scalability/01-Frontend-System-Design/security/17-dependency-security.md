@@ -6,7 +6,7 @@ Because front-end JavaScript bundles execute directly on the client side, a comp
 
 ## 1. Supply Chain Attack Vectors in Front-End Applications
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       SUPPLY CHAIN ATTACK VECTORS                           │
 │                                                                             │
@@ -26,7 +26,7 @@ Because front-end JavaScript bundles execute directly on the client side, a comp
 
 ## 2. Architectural Pillars for Third-Party Dependency Security
 
-```
+```text
                                 DEPENDENCY DEFENSE-IN-DEPTH
                                              │
     ┌────────────────────────────────────────┼────────────────────────────────────────┐

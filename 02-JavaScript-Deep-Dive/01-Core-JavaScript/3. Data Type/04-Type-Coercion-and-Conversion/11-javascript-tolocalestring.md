@@ -546,7 +546,7 @@ By default, it delegates to the object's `toString()` method. Built-in types can
 
 Use `Intl.NumberFormat` and `Intl.DateTimeFormat` to format the values consistently.
 
-```javascript
+```jsx
 import React, { useMemo } from "react";
 
 function TransactionList({ transactions, locale }) {

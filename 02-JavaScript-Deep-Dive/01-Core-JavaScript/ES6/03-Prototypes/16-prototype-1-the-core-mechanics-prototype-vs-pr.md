@@ -15,7 +15,7 @@ This is the actual internal link every object holds pointing to its parent proto
 * **`.prototype` Property:**
 This is a property that exists **only on functions** (regular functions and ES6 classes). It defines what `[[Prototype]]` will be assigned to any new instances created when that function is invoked with the `new` keyword.
 
-```
+```js
 ┌───────────────────────────┐                   ┌───────────────────────────────┐
 │   Constructor Function    │                   │   Constructor.prototype       │
 │   function User(name) {}  │ ────────────────► │   { constructor: User, ... }  │
@@ -38,7 +38,7 @@ This is a property that exists **only on functions** (regular functions and ES6 
 
 When you create an instance `alice` from a constructor `User`, V8 allocates memory structures as follows:
 
-```
+```text
 [ MEMORY HEAP ]
 
   1. Instance Object (alice)

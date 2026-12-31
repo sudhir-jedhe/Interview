@@ -15,7 +15,7 @@ Neither is universally better. The choice depends on state complexity, update pa
 
 ### **Context example**
 
-```javascript
+```jsx
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
@@ -84,7 +84,7 @@ For example:
 
 ### **Example: Lift state to common parent**
 
-```javascript
+```jsx
 function Dashboard() {
   const [selectedUser, setSelectedUser] = useState(null);
 
@@ -142,7 +142,7 @@ For deeply nested state, consider:
 
 ### **Example with useReducer**
 
-```javascript
+```jsx
 function reducer(state, action) {
   switch (action.type) {
     case "UPDATE_CITY":

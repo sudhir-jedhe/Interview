@@ -90,7 +90,7 @@ Execute searchAPI("React")
 
 ### **React example**
 
-```javascript
+```jsx
 import { useMemo, useEffect } from "react";
 
 function SearchBox() {

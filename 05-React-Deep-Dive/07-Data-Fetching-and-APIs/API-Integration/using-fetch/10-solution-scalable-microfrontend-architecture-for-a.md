@@ -170,7 +170,7 @@ Responsibilities:
 
 ### **Example authentication context**
 
-```javascript
+```jsx
 import {
   createContext,
   useContext
@@ -406,7 +406,7 @@ Possible strategies:
 
 Payments:
 
-```javascript
+```jsx
 import styles from "./Payments.module.css";
 
 function PaymentsApp() {

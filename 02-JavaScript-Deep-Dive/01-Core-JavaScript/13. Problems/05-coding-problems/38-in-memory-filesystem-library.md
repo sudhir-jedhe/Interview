@@ -133,8 +133,7 @@ console.log(JSON.stringify(dir.getRootDirectory(), null, 2));
 6. **getRootDirectory()**:
    - Returns the entire directory structure starting from the root.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -153,9 +152,6 @@ console.log(JSON.stringify(dir.getRootDirectory(), null, 2));
   }
 }
 ```
-
-
-</details>
 
 ### Explanation of Output
 

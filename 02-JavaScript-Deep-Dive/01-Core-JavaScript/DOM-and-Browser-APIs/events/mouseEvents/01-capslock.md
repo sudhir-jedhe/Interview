@@ -51,13 +51,13 @@ function enterInput(e) {
 
 - If **CapsLock is ON**, the `<p>` element will display:
 
-  ```
+  ```text
   CapsLock activated
   ```
 
 - If **CapsLock is OFF**, it will display:
 
-  ```
+  ```text
   CapsLock not activated
   ```
 

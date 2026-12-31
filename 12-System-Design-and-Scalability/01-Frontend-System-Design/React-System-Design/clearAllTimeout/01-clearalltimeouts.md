@@ -723,8 +723,7 @@ setTimeout(() => {
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```txt
 Heartbeat
@@ -742,9 +741,6 @@ All intervals stopped
 ```
 
 ---
-
-
-</details>
 
 # Combined Timer Manager (Interview Favourite)
 

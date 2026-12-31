@@ -4,7 +4,7 @@ Redux enforces a strict, one-way cycle for how data moves through an application
 
 ## The cycle
 
-```
+```text
 View (component) --dispatch(action)--> Store
 Store --calls--> Reducer(state, action) --returns--> newState
 Store --replaces state, notifies subscribers--> View re-renders

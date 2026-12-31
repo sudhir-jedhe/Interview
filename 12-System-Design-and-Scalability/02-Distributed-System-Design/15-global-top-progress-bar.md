@@ -6,7 +6,7 @@ A production-ready global top progress bar (similar to NProgress, YouTube, or Gi
 
 The lifecycle of the progress bar transitions across four distinct states:
 
-```
+```text
   [IDLE] 
      │ (1st request starts)
      ▼

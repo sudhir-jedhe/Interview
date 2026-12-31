@@ -15,7 +15,7 @@ Together, **Proxies trap operations**, while **Reflect forwards them cleanly**.
 
 Every trap available on a `Proxy` handler object (e.g., `get`, `set`, `deleteProperty`, `has`, `apply`) has an **identical 1-to-1 matching method** on the `Reflect` object with the exact same signature and parameters.
 
-```
+```text
        User Action (e.g. proxy.name = "Alice")
                         │
                         ▼
@@ -522,7 +522,7 @@ When you call `revoke()`:
 2. The internal `handler` object is unlinked.
 3. If no other parts of your app hold direct references to the original `target`, **the target object becomes eligible for Garbage Collection (GC)**—even if third-party code still holds onto the revoked `proxy` object.
 
-```
+```text
 BEFORE REVOCATION:
 Untrusted Component ──► [ Revocable Proxy ] ──(strong link)──► [ Target Object in Memory ]
 
@@ -560,7 +560,7 @@ As web applications have shifted from simple scripts to full operating environme
 
 Isolation mechanisms operate at different layers of the execution stack, offering varying trade-offs between security, performance, and communication overhead.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │                   ISOLATION SPECTRUM                   │
 ├───────────────────┬──────────────────┬─────────────────┤
@@ -617,7 +617,7 @@ While a standard web page has a single Global Realm, a **ShadowRealm** creates a
 
 ### How ShadowRealms Work Under the Hood
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │                       SAME THREAD                            │
 ├──────────────────────────────┬───────────────────────────────┤

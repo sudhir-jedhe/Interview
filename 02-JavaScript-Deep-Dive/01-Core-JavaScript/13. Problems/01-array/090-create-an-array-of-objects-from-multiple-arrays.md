@@ -60,3 +60,4 @@ for (let i = 0; i < no.length; i++) {
   };
   console.log(newArray);
 }
+```

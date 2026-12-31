@@ -21,7 +21,7 @@ React now has two trees in memory:
 1. **The Old Virtual DOM Tree:** Representing the UI currently drawn on screen.
 2. **The New Virtual DOM Tree:** Computed during the latest state change.
 
-```
+```text
        [ Old Virtual DOM Tree ]             [ New Virtual DOM Tree ]
                  │                                    │
                  └──────────────────┬─────────────────┘

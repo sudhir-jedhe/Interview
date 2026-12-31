@@ -868,7 +868,7 @@ The base URL is configured once and reused across API calls.
 
 ### **Example 3: React event handlers**
 
-```javascript
+```jsx
 function UserList({ users, onDelete }) {
   const handleDelete = userId => () => {
     onDelete(userId);

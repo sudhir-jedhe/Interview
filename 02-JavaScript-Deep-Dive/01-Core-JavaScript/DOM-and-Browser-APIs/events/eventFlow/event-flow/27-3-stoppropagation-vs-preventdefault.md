@@ -36,8 +36,7 @@ Stop Event Bubbling
 </div>
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Child
@@ -46,9 +45,6 @@ Child
 Parent never executes.
 
 ***
-
-
-</details>
 
 ## preventDefault()
 
@@ -74,8 +70,7 @@ Stop Browser Default Action
 </a>
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Navigation Blocked
@@ -84,7 +79,4 @@ Navigation Blocked
 Browser does not navigate.
 
 ***
-
-
-</details>
 

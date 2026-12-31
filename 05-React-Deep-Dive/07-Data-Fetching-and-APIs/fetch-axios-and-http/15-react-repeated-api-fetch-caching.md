@@ -8,7 +8,7 @@ Here is how to diagnose and fix this problem cleanly.
 
 If you call your API inside a `useEffect` without a dependency array, or if you update state inside the effect without controlling when it runs, React will re-render in an infinite loop:
 
-```
+```text
 [Render Component] ──► [Run useEffect] ──► [Fetch API] ──► [setState] ──► [Triggers Re-render] ──► (Loop Repeats)
 
 ```

@@ -64,7 +64,7 @@ Choosing between these units often depends on the design requirements, responsiv
 
 **Rem (Root em):** This unit is relative to the root element (usually the `<html>` tag) and is useful for creating responsive designs. One rem is equal to the font size of the root element. So if the font-size of the root element is set to 16px, then 1rem is equal to 16px. For example:
 
-```js
+```css
 html {
   font-size: 16px;
 }
@@ -76,7 +76,7 @@ h1 {
 
 **2. Em:** This unit is relative to the font size of the parent element and can be useful for creating scalable designs. For example:
 
-```js
+```css
 .parent {
   font-size: 16px;
 }
@@ -90,7 +90,7 @@ In this example, the font size of the child element is 0.8 times the font size o
 
 **3. Px (Pixel):** This unit is an absolute unit of measurement and is not relative to anything else. It is commonly used for fixed-size elements or elements that require exact measurements. For example:
 
-```js
+```css
 .element {
   font-size: 14px;
   margin-top: 20px;
@@ -124,7 +124,7 @@ This distinction is important in senior-level interviews.
 
 ### **A. Pixel (**`px`**)**
 
-```
+```css
 .button {
   font-size: 14px;
   padding: 10px 20px;
@@ -138,7 +138,7 @@ This distinction is important in senior-level interviews.
 
 ### **B. Em (**`em`**)**
 
-```
+```css
 .parent {
   font-size: 20px;
 }
@@ -156,7 +156,7 @@ Here:
 
 ### **C. Rem (**`rem`**)**
 
-```
+```css
 html {
   font-size: 16px;
 }
@@ -225,7 +225,7 @@ Changing the root font size changes all these `rem`-based dimensions.
 
 **Answer:** I use `clamp()` to create fluid typography and spacing with minimum and maximum limits.
 
-```
+```css
 .page-title {
   font-size: clamp(1.5rem, 3vw, 3rem);
 }
@@ -274,7 +274,7 @@ Formula:
 
 **Challenge 2: Identify nested em calculation**
 
-```
+```css
 .parent {
   font-size: 20px;
 }
@@ -296,7 +296,7 @@ Expected result:
 
 **Challenge 3: Create responsive typography**
 
-```
+```css
 .heading {
   font-size: clamp(1.5rem, 4vw, 3rem);
 }
@@ -306,7 +306,7 @@ Explain how the minimum, preferred, and maximum values work.
 
 **Challenge 4: Create a reusable button**
 
-```
+```css
 .button {
   font-size: 1rem;
   padding: 0.75em 1.25em;
@@ -326,8 +326,7 @@ The padding scales with the button's own font size, making the component reusabl
 
 **Question:** You are developing a shared React component library. How would you choose CSS units?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would establish a consistent design-token system:
 
@@ -338,56 +337,37 @@ I would establish a consistent design-token system:
 
 This keeps the component library consistent and maintainable.
 
-
-</details>
-
 ### **Scenario 2: Supporting accessibility**
 
 **Question:** A user increases the browser's default font size, but your application layout does not scale properly. How would you address it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would audit fixed pixel dimensions, especially typography, padding, heights, and widths. I would replace suitable fixed dimensions with rem-based values and flexible layout constraints. I would also test browser zoom and larger text settings to ensure content does not overlap or become inaccessible.
-
-
-</details>
 
 ### **Scenario 3: Nested components have unexpected font sizes**
 
 **Question:** Your nested React components have unexpectedly small text. What could be the reason?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 One possible reason is compounded `em` font sizing. I would inspect the computed styles in browser DevTools and identify where font sizes are being inherited and multiplied. For global typography, I would use rem to reduce unexpected compounding.
-
-
-</details>
 
 ### **Scenario 4: Responsive dashboard**
 
 **Question:** You are developing a financial dashboard with cards, tables, and headings. Which units would you use?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use rem for typography and consistent spacing, CSS Grid with `fr` for card layouts, percentages for fluid widths, and `clamp()` for responsive headings. For data tables, I would use appropriate minimum widths and horizontal scrolling rather than forcing all columns into fixed dimensions.
-
-
-</details>
 
 ### **Scenario 5: Button sizes should scale with text**
 
 **Question:** You have small, medium, and large buttons. How would you implement them?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use `em` for button padding because it scales with the button's font size. This keeps the proportions consistent across button variants.
-
-
-</details>
 
 ## **7. React implementation example**
 
@@ -395,7 +375,7 @@ A reusable button using CSS Modules and SCSS:
 
 **Button.jsx**
 
-```
+```jsx
 import styles from "./Button.module.scss";
 
 function Button({ size = "medium", children, onClick }) {
@@ -414,7 +394,7 @@ export default Button;
 
 **Button.module.scss**
 
-```
+```css
 .button {
   font-size: 1rem;
   padding: 0.75em 1.25em;

@@ -119,7 +119,7 @@ A **labeled statement** assigns an identifier (label) to a statement.
 
 Syntax:
 
-```
+```text
 labelName: statement;
 ```
 
@@ -134,7 +134,7 @@ A label can be attached to:
 
 Example:
 
-```
+```js
 outer: {
   console.log("Inside block");
 
@@ -148,7 +148,7 @@ console.log("Outside block");
 
 Output:
 
-```
+```text
 Inside block
 Outside block
 ```
@@ -161,7 +161,7 @@ The `break outer` exits the labeled block immediately.
 
 Normally, an unlabeled `break` exits only the innermost loop.
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   for (let j = 0; j < 3; j++) {
     if (i === 1 && j === 1) {
@@ -177,7 +177,7 @@ Here, `break` exits only the inner loop. The outer loop continues.
 
 ### **Solution: Use a label**
 
-```
+```js
 outerLoop: for (let i = 0; i < 3; i++) {
   for (let j = 0; j < 3; j++) {
     if (i === 1 && j === 1) {
@@ -191,7 +191,7 @@ outerLoop: for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0 0
 0 1
 0 2
@@ -216,7 +216,7 @@ One of the lesser-known JavaScript features is that `break` can exit a labeled s
 
 It does not have to be a loop or switch.
 
-```
+```js
 function validateUser(user) {
   let status = "pending";
 
@@ -264,7 +264,7 @@ Why is this useful?
 
 However, for simple validation, early returns are often more readable.
 
-```
+```js
 function validateUser(user) {
   if (!user) return "missing_user";
   if (!user.email) return "missing_email";
@@ -289,7 +289,7 @@ This is a very common interview question.
 
 ### **Example: **`continue outer`
 
-```
+```js
 outer: for (let i = 0; i < 3; i++) {
   for (let j = 0; j < 3; j++) {
     if (j === 1) {
@@ -303,7 +303,7 @@ outer: for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0 0
 1 0
 2 0
@@ -313,7 +313,7 @@ When `j === 1`, JavaScript skips the remaining inner-loop execution and continue
 
 **Important:** `continue` must target a loop label. This is invalid:
 
-```
+```text
 myBlock: {
   continue myBlock; // SyntaxError
 }
@@ -327,7 +327,7 @@ The block associated with the label creates the lexical environment.
 
 Example:
 
-```
+```js
 myBlock: {
   let name = "Sudhir";
   const age = 30;
@@ -349,7 +349,7 @@ The variables are no longer accessible through their block-scoped identifiers ou
 
 Consider:
 
-```
+```js
 let capturedFunction;
 
 myBlock: {
@@ -406,7 +406,7 @@ Instead:
 
 Yes, statements after an executed `break` are not executed.
 
-```
+```js
 block: {
   break block;
 
@@ -418,7 +418,7 @@ console.log("Finished");
 
 Output:
 
-```
+```text
 Finished
 ```
 
@@ -428,7 +428,7 @@ However, the lexical binding is established as part of block declaration instant
 
 If the binding were accessed before initialization, it would be in the Temporal Dead Zone.
 
-```
+```js
 block: {
   console.log(value); // ReferenceError
 
@@ -448,7 +448,7 @@ No.
 
 Labels are restricted to their own statement/function context.
 
-```
+```js
 outer: for (let i = 0; i < 3; i++) {
   function stopLoop() {
     break outer; // SyntaxError
@@ -464,7 +464,7 @@ The function body is a separate control-flow context. A `break` inside it cannot
 
 The same applies to arrow functions and callbacks.
 
-```
+```js
 outer: {
   [1, 2, 3].forEach((item) => {
     break outer; // SyntaxError
@@ -474,7 +474,7 @@ outer: {
 
 ### **Alternative: Use a regular loop**
 
-```
+```js
 outer: {
   for (const item of [1, 2, 3]) {
     if (item === 2) {
@@ -488,7 +488,7 @@ outer: {
 
 Output:
 
-```
+```text
 1
 ```
 
@@ -498,7 +498,7 @@ A `finally` block executes when control leaves a `try` statement through `break`
 
 Example:
 
-```
+```js
 outer: {
   try {
     console.log("Inside try");
@@ -514,7 +514,7 @@ console.log("After block");
 
 Output:
 
-```
+```text
 Inside try
 Finally executed
 After block
@@ -526,7 +526,7 @@ JavaScript processes the pending abrupt completion, executes the `finally` block
 
 ### **What if **`finally`** returns?**
 
-```
+```js
 function test() {
   outer: {
     try {
@@ -544,7 +544,7 @@ console.log(test());
 
 Output:
 
-```
+```text
 Returned from finally
 ```
 
@@ -556,7 +556,7 @@ The `return` in `finally` overrides the pending `break`.
 
 This is another important interview concept.
 
-```
+```js
 myLabel: {
   let count = 10;
   console.log(count);
@@ -567,7 +567,7 @@ The label `myLabel` does not behave like a variable.
 
 It is not accessible through `window`, `globalThis`, or normal variable lookup.
 
-```
+```js
 myLabel: {
   console.log("Hello");
 }
@@ -579,7 +579,7 @@ The label exists for control-flow resolution, not variable access.
 
 A label can have the same name as a variable:
 
-```
+```js
 const outer = 10;
 
 outer: {
@@ -598,7 +598,7 @@ Compare these examples.
 
 ### **A. Labeled block**
 
-```
+```js
 label: {
   console.log("Hello");
 }
@@ -608,7 +608,7 @@ This is a labeled block statement.
 
 ### **B. Object literal**
 
-```
+```js
 const obj = {
   label: {
     name: "John"
@@ -622,7 +622,7 @@ This is an object containing another object.
 
 ### **C. Labeled expression statement**
 
-```
+```js
 label: () => {
   console.log("Hello");
 };
@@ -632,7 +632,7 @@ This is a labeled expression statement. The arrow function is created, but it is
 
 To invoke it:
 
-```
+```js
 const handler = () => {
   console.log("Hello");
 };
@@ -646,7 +646,7 @@ Imagine searching a large transaction matrix for a particular transaction ID.
 
 Without labels, developers sometimes introduce extra boolean flags.
 
-```
+```js
 const transactions = [
   [101, 102, 103],
   [201, 999, 203],
@@ -674,7 +674,7 @@ console.log(found);
 
 Output:
 
-```
+```text
 {
   row: 1,
   col: 1,

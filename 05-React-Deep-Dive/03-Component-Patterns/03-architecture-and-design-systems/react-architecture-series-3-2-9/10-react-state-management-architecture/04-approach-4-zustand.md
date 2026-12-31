@@ -22,7 +22,7 @@ Consider an enterprise banking platform with these features:
 
 A possible architecture:
 
-```
+```text
 src/
 │
 ├── app/
@@ -116,7 +116,7 @@ Filters, pagination, selected report, search query
 
 ### **Provider composition example**
 
-```
+```jsx
 import { Provider } from "react-redux";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { store } from "./store";
@@ -152,7 +152,7 @@ Duplicating the full account object in multiple state locations can lead to inco
 
 ### **Non-normalized state**
 
-```
+```js
 const state = {
   accountSummary: [
     {
@@ -178,7 +178,7 @@ Both copies must be updated.
 
 ### **Normalized state**
 
-```
+```js
 const state = {
   accounts: {
     ids: ["A1"],
@@ -198,7 +198,7 @@ Now the account exists in one canonical location.
 
 Redux Toolkit provides `createEntityAdapter` to help manage normalized entity collections.
 
-```
+```js
 import {
   createEntityAdapter,
   createSlice
@@ -237,7 +237,7 @@ State management decisions directly affect rendering performance.
 
 Less efficient:
 
-```
+```js
 const state = useSelector((state) => state);
 ```
 
@@ -245,7 +245,7 @@ The component subscribes to the entire state object and can re-render for many u
 
 Better:
 
-```
+```js
 const balance = useSelector(
   (state) => state.account.balance
 );
@@ -255,7 +255,7 @@ Select only the required data.
 
 ### **Problem 2: Zustand selector**
 
-```
+```js
 const balance = useAccountStore(
   (state) => state.balance
 );

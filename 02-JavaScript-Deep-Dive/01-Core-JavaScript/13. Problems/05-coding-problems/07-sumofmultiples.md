@@ -47,7 +47,7 @@ If we combine all the unique numbers divisible by 3, 5, or 7:
 
 Now, let's calculate the sum:
 
-```
+```text
 3 + 5 + 6 + 7 + 9 + 10 + 12 + 14 + 15 + 18 + 20 = 98
 ```
 
@@ -62,7 +62,7 @@ console.log(sumOfMultiples(n)); // Output: 98
 
 This call will output:
 
-```
+```text
 98
 ```
 

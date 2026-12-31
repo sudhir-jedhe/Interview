@@ -21,7 +21,7 @@ Build an e-commerce application supporting:
 
 ### **Architecture**
 
-```
+```text
 EcommerceApplication
 │
 ├── HomePage
@@ -41,7 +41,7 @@ EcommerceApplication
 
 ## **2.2 Feature-based structure**
 
-```
+```text
 src/features/
 ├── products/
 │   ├── components/
@@ -61,13 +61,13 @@ src/features/
 
 A typical product API:
 
-```
+```text
 GET /api/products?page=1&pageSize=20&category=electronics
 ```
 
 React component:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 export default function ProductListing() {
@@ -138,7 +138,7 @@ The cart must support:
 
 Example reducer:
 
-```
+```js
 function cartReducer(state, action) {
   switch (action.type) {
     case "ADD_ITEM": {

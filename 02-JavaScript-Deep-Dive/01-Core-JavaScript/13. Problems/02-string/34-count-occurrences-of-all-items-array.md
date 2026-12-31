@@ -70,3 +70,4 @@ for (let ele of arr) {
 }
  
 console.log(count);
+```

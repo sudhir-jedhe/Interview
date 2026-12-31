@@ -16,7 +16,7 @@ const [state, setState] = useState(initialValue);
 
 ### **Example: Counter**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -47,7 +47,7 @@ setCount((prev) => prev + 1);
 
 For example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -128,7 +128,7 @@ In React StrictMode, development may run an additional setup-and-cleanup cycle t
 
 ### **Example 3: With dependencies**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function Counter() {
@@ -148,7 +148,7 @@ The effect runs after the initial render and whenever `count` changes.
 
 ### **Example 4: API call using useEffect**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function Users() {
@@ -270,7 +270,7 @@ If the effect has no dependency array and updates state on every execution, it c
 
 ### **Example: Infinite loop**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -323,7 +323,7 @@ There are three common cases:
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -361,7 +361,7 @@ Useful for:
 
 ### **Example: useLayoutEffect**
 
-```javascript
+```jsx
 import { useLayoutEffect, useRef } from "react";
 
 function Tooltip() {
@@ -592,7 +592,7 @@ If the older `react` response updates state last, the UI displays outdated resul
 
 ### **Solution 1: AbortController**
 
-```javascript
+```jsx
 function Search({ query }) {
   const [results, setResults] = useState([]);
 
@@ -687,7 +687,7 @@ A stale closure occurs when an effect or callback uses values captured from an o
 
 ### **Example**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -725,7 +725,7 @@ The effect is recreated whenever `count` changes.
 
 ### **Solution 2: Use useRef**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
   const countRef = useRef(count);
@@ -758,7 +758,7 @@ In fact, separating unrelated side effects often makes code easier to maintain.
 
 ### **Example**
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
   const [users, setUsers] = useState([]);

@@ -42,7 +42,7 @@ With `ModuleConcatenationPlugin`, Webpack analyzes the module graph to form **Co
 
 ### Internal Compilation Pipeline
 
-```
+```js
 1. Module Graph Analysis
    └─► Identify valid ES Modules and static import/export edges.
 

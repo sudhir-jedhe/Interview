@@ -43,8 +43,7 @@ const matrix = [
 ];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -71,9 +70,6 @@ becomes
 
 ***
 
-
-</details>
-
 # Method 1: Using `map()`
 
 ```javascript
@@ -91,8 +87,7 @@ const matrix = [
 console.log(transpose(matrix));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -103,9 +98,6 @@ console.log(transpose(matrix));
 ```
 
 ***
-
-
-</details>
 
 # Method 2: Nested Loops
 
@@ -364,8 +356,7 @@ Rows have different lengths.
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function transpose(matrix) {
@@ -403,9 +394,6 @@ console.log(transpose(matrix));
 
 ***
 
-
-</details>
-
 # Transpose Example with Nested Arrays
 
 ### Input
@@ -428,8 +416,7 @@ const transposed =
 console.log(transposed);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -455,9 +442,6 @@ JS       TS
 ```
 
 ***
-
-
-</details>
 
 # React Example: Original vs Transposed Matrix
 
@@ -614,8 +598,7 @@ const result = transpose(matrix);
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -635,9 +618,6 @@ Visual:
 
 ***
 
-
-</details>
-
 # 2. Filter Out `undefined` After Transpose
 
 Sometimes you don't want empty cells.
@@ -654,8 +634,7 @@ const cleaned = transposed.map(row =>
 console.log(cleaned);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -674,9 +653,6 @@ Visual:
 ```
 
 ***
-
-
-</details>
 
 ## Helper Function
 
@@ -854,8 +830,7 @@ Render:
 </tbody>
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 +---+---+---+
@@ -872,9 +847,6 @@ Render:
 ```
 
 ***
-
-
-</details>
 
 ## Interview Answer
 

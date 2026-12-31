@@ -113,3 +113,4 @@ let Vec = [1, 7, 15, 29, 11, 9];
 let sol = partition(Vec);
 
 console.log(sol);
+```

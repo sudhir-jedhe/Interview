@@ -4,7 +4,7 @@ Now let's connect the concepts.
 
 Suppose we have a parent with a counter and a product list.
 
-```javascript
+```jsx
 import React, {
   useState,
   useMemo,

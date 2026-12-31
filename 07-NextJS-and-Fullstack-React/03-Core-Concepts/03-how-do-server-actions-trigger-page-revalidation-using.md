@@ -6,7 +6,7 @@ When either function is called within a Server Action, Next.js clears the releva
 
 ### How the Single-Roundtrip Revalidation Cycle Works
 
-```
+```text
 [Client] ──▶ Calls Server Action (e.g. form submission)
                  │
 [Server] ──▶ 1. Performs mutation in Database

@@ -9,7 +9,7 @@ console.log(NaN === NaN);
 
 **Answer:**
 
-```
+```text
 a
 false
 ```

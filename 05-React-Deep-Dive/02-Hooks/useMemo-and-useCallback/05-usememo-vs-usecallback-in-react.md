@@ -33,7 +33,7 @@ const memoizedValue = useMemo(() => {
 
 #### **Example**
 
-```javascript
+```jsx
 import React, { useMemo } from 'react';
 
 const ExpensiveComponent = ({ num }) => {
@@ -85,7 +85,7 @@ const memoizedFunction = useCallback(() => {
 
 #### **Example**
 
-```javascript
+```jsx
 import React, { useState, useCallback } from 'react';
 
 const ChildComponent = React.memo(({ onClick }) => {
@@ -149,7 +149,7 @@ In this example:
 
 1. **Example of `useMemo` for Expensive Calculations**:
 
-```javascript
+```jsx
 import React, { useState, useMemo } from 'react';
 
 const ExpensiveCalculationComponent = ({ num }) => {
@@ -167,7 +167,7 @@ const ExpensiveCalculationComponent = ({ num }) => {
 
 1. **Example of `useCallback` to Prevent Re-renders**:
 
-```javascript
+```jsx
 import React, { useState, useCallback } from 'react';
 
 const Button = React.memo(({ onClick }) => {

@@ -267,7 +267,7 @@ Large images can significantly affect LCP and network performance.
 
 Example:
 
-```javascript
+```html
 <img
   src="/images/profile.webp"
   alt="Customer profile"

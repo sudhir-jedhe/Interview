@@ -5,7 +5,7 @@
 
 ## Sub-Modules
 
-- [specforge](specforge/) (`35` notes)
+- [specforge](specforge/README.md) (`35` notes)
 
 ## Recommended Sequential Study Order
 

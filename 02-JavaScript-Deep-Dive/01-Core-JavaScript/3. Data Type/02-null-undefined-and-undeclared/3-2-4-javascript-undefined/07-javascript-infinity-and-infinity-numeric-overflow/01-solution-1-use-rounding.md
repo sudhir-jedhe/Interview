@@ -2,7 +2,7 @@
 
 ### **Solution 1: Use rounding**
 
-```
+```js
 const result = 0.1 + 0.2;
 
 console.log(Number(result.toFixed(2)));

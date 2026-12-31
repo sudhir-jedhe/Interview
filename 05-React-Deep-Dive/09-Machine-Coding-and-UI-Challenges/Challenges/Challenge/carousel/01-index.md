@@ -286,7 +286,7 @@ The following implementation uses:
 - `useRef` for timer-related lifecycle management.
 - CSS transitions for image movement.
 
-```javascript
+```jsx
 
 import {
   useState,
@@ -808,7 +808,7 @@ Recommended techniques:
 
 Example:
 
-```javascript
+```jsx
 const ProductCard = React.memo(function ProductCard({
   product,
   isWishlisted,
@@ -1107,7 +1107,7 @@ The backend should provide a monotonically increasing version for each product o
 
 For product images:
 
-```javascript
+```html
 <img
   src={product.image}
   alt={product.name}

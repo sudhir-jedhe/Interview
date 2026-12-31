@@ -15,7 +15,7 @@ We'll implement each method, test tricky cases, identify common incorrect implem
 
 Example:
 
-```
+```js
 const numbers = [1, 2, 3, 4];
 
 const mapped = numbers.map(n => n * 2);

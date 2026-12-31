@@ -100,10 +100,9 @@ sub3.release();
 emitter.emit("event1", 3, 4);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 callback1 called with args: 1, 2
 callback1 called with args: 1, 2
 callback2 called with arg: hello
@@ -112,9 +111,6 @@ callback2 called with arg: hello
 This corrected implementation ensures proper functionality for subscribing, emitting, and unsubscribing events.
 
 *************
-
-
-</details>
 
 # **EventEmitter implementation (5.md) – Detailed explanation and senior-level review**
 
@@ -314,8 +310,7 @@ sub1.release();
 emitter.emit("event1");
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```plaintext
 Second
@@ -332,9 +327,6 @@ Why?
 5. This accidentally removes the new subscription collection.
 
 This is an important edge case.
-
-
-</details>
 
 ### **Edge case 3: Unsubscribing while emitting**
 

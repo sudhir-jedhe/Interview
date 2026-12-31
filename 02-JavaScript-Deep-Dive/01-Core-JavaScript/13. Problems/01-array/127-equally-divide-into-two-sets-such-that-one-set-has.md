@@ -49,3 +49,4 @@ function distribution(arr, n) {
 let arr = [1, 1, 2, 1, 3, 4];
 let n = arr.length;
 document.write(distribution(arr, n) + "</br>");
+```

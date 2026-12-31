@@ -8,7 +8,7 @@ A great design system relies on a solid architecture: **Token Abstraction (Data)
 
 Never hardcode values like `red` or `#FF0000` into your components. A robust design system uses a **3-tier token architecture** so you can re-theme, add dark mode, or rebrand without touching component code.
 
-```
+```text
   ┌─────────────────────────────────────────┐
   │ 1. Primitive / Brand Tokens             │  (Raw Values)
   │    --color-red-500: #ef4444;            │

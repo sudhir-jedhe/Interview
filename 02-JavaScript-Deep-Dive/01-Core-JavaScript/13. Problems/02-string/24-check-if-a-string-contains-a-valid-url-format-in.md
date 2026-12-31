@@ -38,3 +38,4 @@ function isValidURL(url) {
 console.log(isValidURL("https://www.geeksforgeeks.org/"));
 console.log(isValidURL("https://ide.geeksforgeeks.org/online-html-editor"));
 console.log(isValidURL("invalid-url"));
+```

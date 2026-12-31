@@ -65,7 +65,7 @@ console.log("Main program exiting");
 
 ### **Expected Output**
 
-```
+```text
 Main program started
 Main program exiting
 
@@ -451,7 +451,7 @@ Imagine an e-commerce application that loads:
 - Product recommendations — low priority.
 - Reviews — normal priority.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function ProductDetails() {

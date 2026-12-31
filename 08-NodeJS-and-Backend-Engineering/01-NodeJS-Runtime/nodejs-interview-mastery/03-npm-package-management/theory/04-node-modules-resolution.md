@@ -2,7 +2,7 @@
 
 When you `require('foo')` or `import 'foo'`, Node looks for a `node_modules/foo` directory starting in the current file's directory, then walks **up** the directory tree, checking each ancestor's `node_modules` until it reaches the filesystem root:
 
-```
+```text
 /project/src/routes/users.js requires 'express'
 -> /project/src/routes/node_modules/express?  (no)
 -> /project/src/node_modules/express?          (no)
@@ -15,7 +15,7 @@ This is why a single top-level `node_modules` at the project root satisfies requ
 
 When two packages need incompatible versions of the same dependency, npm nests a private copy inside the dependent package's own `node_modules` rather than forcing a single shared version at the root:
 
-```
+```js
 /project/node_modules/left-pad@1.0.0
 /project/packages/api/node_modules/left-pad@2.0.0
 /project/packages/api/src/index.js  -- require('left-pad')

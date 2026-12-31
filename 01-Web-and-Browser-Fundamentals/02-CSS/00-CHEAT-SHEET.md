@@ -16,6 +16,8 @@ Always set `*, *::before, *::after { box-sizing: border-box; }` so `padding` & `
 
 ## 3. Self-Check
 ### Q1. Why does `margin: auto` NOT vertically center in normal block flow, yet works in Flexbox/Grid?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 Normal block flow only distributes horizontal free space with `auto`. Flex & Grid formatting contexts distribute free space along **both** axes, so `margin: auto` centers cleanly!
-</details>
+

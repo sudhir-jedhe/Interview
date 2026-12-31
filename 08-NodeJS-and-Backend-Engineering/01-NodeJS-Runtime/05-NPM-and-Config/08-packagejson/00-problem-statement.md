@@ -495,8 +495,7 @@ require("./math");
 require("./math");
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node loads it once.
 
@@ -515,9 +514,6 @@ Performance Improvement
 ```
 
 ***
-
-
-</details>
 
 ## 22. How to Clear Module Cache?
 

@@ -8,7 +8,7 @@ Instead of immediately unmounting the current view and flashing a `<Suspense>` f
 
 Without `useTransition`, a standard state update (or router transition) is considered urgent:
 
-```
+```text
 [ User Clicks "Profile" Tab ] 
          │
          ▼
@@ -28,7 +28,7 @@ Without `useTransition`, a standard state update (or router transition) is consi
 
 When wrapped in `startTransition`, React delays committing the transition to the real DOM:
 
-```
+```text
 [ User Clicks "Profile" Tab inside startTransition ]
          │
          ▼

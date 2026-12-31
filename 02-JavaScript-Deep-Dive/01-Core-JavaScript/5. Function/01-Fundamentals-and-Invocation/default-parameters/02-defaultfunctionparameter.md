@@ -30,15 +30,11 @@ sum(null, 20);
 4. **Result**:  
    The result will be that `20` is logged to the console because `null + 20` evaluates to `20`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 20
 ```
-
-
-</details>
 
 ### Explanation
 

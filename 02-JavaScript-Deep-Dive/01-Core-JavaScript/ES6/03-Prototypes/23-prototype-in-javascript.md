@@ -228,8 +228,7 @@ Preferred for shared methods
 
 ## **1. What is prototypal inheritance?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Prototypal inheritance is a JavaScript mechanism that allows one object to inherit properties and methods from another object.
 
@@ -261,13 +260,9 @@ Here:
 
 **Real-world use case:** Multiple banking account objects can share common methods through a prototype instead of creating duplicate methods.
 
-
-</details>
-
 ## **2. What is the difference between **`prototype`** and **`__proto__`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both are related to inheritance, but they serve different purposes.
 
@@ -305,13 +300,9 @@ Object.getPrototypeOf(emp) === Employee.prototype;
 // true
 ```
 
-
-</details>
-
 ## **3. What is the prototype chain?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The prototype chain is the sequence of objects JavaScript searches when a requested property is not found on the original object.
 
@@ -358,13 +349,9 @@ null
 
 **Real-world use case:** An employee object can inherit common company information from a parent object and global object methods from `Object.prototype`.
 
-
-</details>
-
 ## **4. How does JavaScript resolve properties?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 When accessing a property, JavaScript follows these steps:
 
@@ -394,13 +381,9 @@ JavaScript finds `role` on the prototype object.
 
 **Senior-level point:** Property lookup and property assignment are different. Assigning a property generally creates or updates an own property rather than modifying the prototype's property.
 
-
-</details>
-
 ## **5. What happens when a property exists on both an object and its prototype?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The object's own property takes precedence over the inherited property. This is called **property shadowing**.
 
@@ -437,13 +420,9 @@ console.log(Object.hasOwn(employee, "role"));
 
 **Real-world scenario:** A banking application has a default user permission inherited from a role configuration, but a particular user has an overridden permission.
 
-
-</details>
-
 ## **6. How do ES6 classes use prototypes internally?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ES6 classes are syntactic sugar over JavaScript's prototype-based inheritance.
 
@@ -500,13 +479,9 @@ Here, `SavingsAccount.prototype` inherits from `BankAccount.prototype`.
 - Static methods are stored on the class constructor itself.
 - Class fields are generally created as own properties on each instance.
 
-
-</details>
-
 ## **7. What is the difference between **`Object.create()`** and **`new`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both can create objects with a prototype, but their behavior is different.
 
@@ -555,13 +530,9 @@ console.log(user.greet()); // Hello
 - `Object.create()` when you want direct control over the prototype.
 - `new` when you want to create instances using a constructor.
 
-
-</details>
-
 ## **8. Can we modify an object's prototype at runtime?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. JavaScript allows changing an object's prototype at runtime using `Object.setPrototypeOf()`.
 
@@ -602,13 +573,9 @@ const user = Object.create(admin);
 user.name = "John";
 ```
 
-
-</details>
-
 ## **9. What is prototype pollution, and how can you prevent it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Prototype pollution is a security vulnerability where an attacker manipulates an object's prototype, potentially adding or changing properties that affect other objects.
 
@@ -677,13 +644,9 @@ An attacker submits a malicious JSON payload to your banking application's user 
 
 A good answer should cover input validation, safe object merging, dangerous-key filtering, secure dependencies and backend validation.
 
-
-</details>
-
 ## **10. How do you check whether a property is an own property or inherited?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript provides multiple ways to check property ownership.
 
@@ -738,9 +701,6 @@ Important difference:
 | `in` operator      | Yes                 | Yes                       |
 
 **Interview tip:** Prefer `Object.hasOwn()` because it also works when the object has no prototype or overrides `hasOwnProperty`.
-
-
-</details>
 
 # **Quick senior-level revision**
 

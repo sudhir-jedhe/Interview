@@ -36,3 +36,4 @@ function myPromiseRace(promises) {
   myPromiseRace([promise1, promise2, promise3])
     .then((result) => console.log("Resolved:", result))
     .catch((error) => console.error("Rejected:", error));
+```

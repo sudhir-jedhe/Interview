@@ -2,7 +2,7 @@ Yes. **You can use multiple **`useEffect()`** hooks inside the same React compon
 
 ## **1. Example: Multiple useEffects**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserDashboard() {
@@ -123,7 +123,7 @@ Multiple effects can update the same state. React schedules those updates and pr
 
 ### **Example**
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -170,7 +170,7 @@ Because functional updates calculate from the latest queued state.
 
 Effects execute in declaration order within the same component.
 
-```javascript
+```jsx
 function App() {
   useEffect(() => {
     console.log("Effect 1");
@@ -260,7 +260,7 @@ Before paint
 
 ### **Example: Measuring element dimensions**
 
-```javascript
+```jsx
 function Tooltip() {
   const ref = useRef(null);
   const [height, setHeight] = useState(0);
@@ -350,7 +350,7 @@ Yes.
 
 Suppose both effects have changing dependencies:
 
-```javascript
+```jsx
 function App({ userId }) {
   useEffect(() => {
     console.log("Effect 1 setup");

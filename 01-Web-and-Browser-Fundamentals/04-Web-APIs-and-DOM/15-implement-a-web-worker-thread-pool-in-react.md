@@ -4,7 +4,7 @@ Building a **Web Worker Thread Pool** in React allows you to run multiple heavy 
 
 ### Core Architecture
 
-```
+```text
 [ React Component (dispatch tasks) ]
                 │
                 ▼

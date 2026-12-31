@@ -32,7 +32,7 @@ console.log(comments); // unchanged by this dispatch — is that a problem?
 
 **Answer:**
 
-```
+```text
 { byId: {}, allIds: [] }
 { byId: { c1: {...}, c2: {...} }, allIds: [ 'c1', 'c2' ] }
 ```

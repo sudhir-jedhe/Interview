@@ -121,7 +121,7 @@ Useful for expensive navigation and content updates.
 
 Defers the value used by an expensive subtree.
 
-```javascript
+```jsx
 const [search, setSearch] = useState("");
 
 const deferredSearch = useDeferredValue(search);

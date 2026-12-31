@@ -12,17 +12,13 @@ const clonedArray = [...originalArray];
 console.log(clonedArray);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5]
 ```
 
 ***
-
-
-</details>
 
 ## Verify It's a New Array
 

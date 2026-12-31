@@ -27,7 +27,7 @@ If all these responsibilities are implemented inside one React component, it bec
 
 ### **Example 1: Without SRP**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function AccountDashboard() {
@@ -124,7 +124,7 @@ AccountDashboard.jsx – UI rendering
 
 **1. API service**
 
-```
+```js
 // services/accountService.js
 
 export async function getAccount() {
@@ -140,7 +140,7 @@ export async function getAccount() {
 
 **2. Validation utility**
 
-```
+```js
 // utils/accountValidation.js
 
 export function isValidAccount(account) {
@@ -154,7 +154,7 @@ export function isValidAccount(account) {
 
 **3. Currency utility**
 
-```
+```js
 // utils/currency.js
 
 export function formatCurrency(amount) {
@@ -167,7 +167,7 @@ export function formatCurrency(amount) {
 
 **4. Custom hook**
 
-```
+```js
 // hooks/useAccount.js
 
 import { useEffect, useState } from "react";
@@ -217,7 +217,7 @@ export function useAccount() {
 
 **5. React component**
 
-```
+```js
 // components/AccountDashboard.jsx
 
 import { useAccount } from "../hooks/useAccount";

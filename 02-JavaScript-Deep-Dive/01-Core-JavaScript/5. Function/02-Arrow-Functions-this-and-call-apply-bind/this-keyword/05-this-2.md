@@ -51,15 +51,11 @@ console.log(a.dev); // Output will be "bigfrontend.dev"
 - In this case, `update` is now a regular method (non-arrow function) of object `a`.
 - Inside the method, `this` correctly refers to the object `a`, so calling `this.dev = name` updates `a.dev` as expected.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 bigfrontend.dev; // The 'dev' property of 'a' is updated successfully.
 ```
-
-
-</details>
 
 ### Summary
 

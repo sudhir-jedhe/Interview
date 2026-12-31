@@ -8,7 +8,7 @@ By preventing heavy background updates from locking the browser's main thread, t
 
 Without concurrent features, all React state updates are urgent and synchronous:
 
-```
+```text
 [ User Types 'a' ] ──> [ React Synchronously Renders 5,000 List Items (180ms) ] ──> [ Browser Paints ]
                              └── Main thread blocked: Cannot process next keystroke ──┘
 
@@ -26,7 +26,7 @@ When wrapped in `useTransition` or `useDeferredValue`, React:
 2. **Yields to the Browser:** If a user types or clicks while React is half-way through rendering the deferred tree, React pauses, yields control back to the browser to handle the new input immediately, and discards or restarts the stale render.
 3. **Paints Immediate Feedback First:** The input field reflects the typed character on the very next frame, keeping INP under the 200ms threshold.
 
-```
+```text
 [ User Types 'a' ] ──> [ Urgent: Update Input Value (2ms) ] ──────────> [ Browser Paints Instantly ]
                                │
                                └── [ Non-Urgent: Render List (Interruptible) ] ──> [ Paints when ready ]

@@ -17,8 +17,7 @@ sum(1)(2)(3)(); // 6
 sum(5)(10)(15)(20)(); // 50
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function sum(a) {
@@ -36,9 +35,6 @@ function sum(a) {
   return inner;
 }
 ```
-
-
-</details>
 
 ### Usage
 
@@ -130,8 +126,7 @@ Output:
 15
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function sum(...args) {
@@ -155,9 +150,6 @@ function sum(...args) {
   return inner;
 }
 ```
-
-
-</details>
 
 ### Usage
 
@@ -190,8 +182,7 @@ until conversion happens.
 console.log(sum(1)(2)(3)(4));
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function sum(a) {
@@ -207,9 +198,6 @@ function sum(a) {
   return inner;
 }
 ```
-
-
-</details>
 
 ### Usage
 

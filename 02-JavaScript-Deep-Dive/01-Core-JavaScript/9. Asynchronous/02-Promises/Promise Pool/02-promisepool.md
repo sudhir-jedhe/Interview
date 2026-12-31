@@ -203,3 +203,4 @@ const functions = [
 promisePool(functions, 1).then(result => {
   console.log(result);  // Output: [300, 700, 900]
 });
+```

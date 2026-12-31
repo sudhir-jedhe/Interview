@@ -1,16 +1,12 @@
 # **3. What is a Thread Pool, and which library handles it in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A thread pool is a group of reusable worker threads that execute certain operations outside the main JavaScript thread.
 
 Node.js uses **Libuv** to manage its thread pool.
 
 The thread pool helps Node.js perform certain operations asynchronously without blocking the main JavaScript thread.
-
-
-</details>
 
 ### **How does it work?**
 

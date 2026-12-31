@@ -19,3 +19,4 @@ function getNestedProperty(obj, path) {
 
   return currentObj;
 }
+```

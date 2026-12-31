@@ -4,8 +4,7 @@ To replace the **last occurrence** of a pattern in a string using JavaScript, th
 
 We need to replace only the **last occurrence** of a pattern (either a string or a regular expression) in a given string.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 We can break the solution down into the following steps:
 
@@ -17,9 +16,6 @@ We can break the solution down into the following steps:
    - If the match is found, we'll use `lastIndexOf` to find the last index of that match in the string.
 3. **Replace the last occurrence**:
    - Once we find the position of the last match, we can slice the string and insert the replacement at the correct position.
-
-
-</details>
 
 ### Full Code
 

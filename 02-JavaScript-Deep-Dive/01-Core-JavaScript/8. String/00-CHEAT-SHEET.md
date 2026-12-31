@@ -18,6 +18,8 @@ Strings in JavaScript are **immutable**: `s[0] = "X"` silently fails (or throws 
 ```js
 console.log("🚀".length, [..."🚀"].length);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `2 1` — JS strings use UTF-16 code units; emojis use surrogate pairs. Spreading `[...str]` iterates by Unicode code points!
-</details>
+

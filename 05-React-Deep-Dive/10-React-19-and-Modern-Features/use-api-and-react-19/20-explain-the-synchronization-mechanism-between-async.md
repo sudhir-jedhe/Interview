@@ -8,7 +8,7 @@ Unlike traditional asynchronous JavaScript—where `await` boundaries split code
 
 When an async transition function is executed, React divides its lifecycle into three distinct phases:
 
-```
+```text
 [ Async Action Initiated ]
        │
        ├── PHASE 1: Sync Setup Phase (Immediate DOM Commit)

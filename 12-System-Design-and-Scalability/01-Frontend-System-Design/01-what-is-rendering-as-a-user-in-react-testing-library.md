@@ -16,7 +16,7 @@ Instead of checking internal state or component methods, we verify what users ca
 
 Imagine a banking application with a login form.
 
-```javascript
+```jsx
 function Login() {
   const [username, setUsername] = React.useState("");
 

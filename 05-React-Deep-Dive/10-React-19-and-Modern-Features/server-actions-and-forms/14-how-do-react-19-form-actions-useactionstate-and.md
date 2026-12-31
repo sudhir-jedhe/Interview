@@ -6,7 +6,7 @@ By pairing native HTML `<form action={...}>` with **`useActionState`** (to manag
 
 ### Core Roles & Architecture
 
-```
+```text
 [ <form action={formAction}> ]  <── Powered by useActionState
          │
          ├── Tracks: [ state, formAction, isPending ]

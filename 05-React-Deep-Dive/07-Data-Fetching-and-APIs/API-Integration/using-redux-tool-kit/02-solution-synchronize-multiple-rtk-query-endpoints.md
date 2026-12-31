@@ -164,7 +164,7 @@ function TransactionDashboard({ customerId }) {
 
 ### **Step 3: Update the customer**
 
-```javascript
+```jsx
 function EditCustomer({ customerId }) {
   const [updateCustomer, { isLoading }] =
     useUpdateCustomerMutation();

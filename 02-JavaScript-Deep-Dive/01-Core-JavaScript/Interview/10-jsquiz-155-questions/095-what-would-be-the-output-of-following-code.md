@@ -16,9 +16,7 @@ console.log(myFunc());
 3. undefined
 4. ReferenceError: this.message is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined
-
-</details>
 

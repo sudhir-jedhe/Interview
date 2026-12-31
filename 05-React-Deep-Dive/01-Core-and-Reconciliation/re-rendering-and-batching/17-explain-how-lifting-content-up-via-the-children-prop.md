@@ -68,7 +68,7 @@ function App() {
 
 The key lies in **where the JSX transpilation occurs**:
 
-```
+```text
 [App Component Renders ONCE]
   ├── Evaluates JSX for ScrollContainer
   └── Evaluates JSX for HeavyContent ──▶ Object reference allocated: ElementRef_A

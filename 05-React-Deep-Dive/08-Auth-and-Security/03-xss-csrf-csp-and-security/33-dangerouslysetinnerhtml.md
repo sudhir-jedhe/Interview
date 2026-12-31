@@ -743,7 +743,7 @@ React manages updates based on changes to the `dangerouslySetInnerHTML` prop.
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [message, setMessage] = React.useState(
     "<p>Hello</p>"

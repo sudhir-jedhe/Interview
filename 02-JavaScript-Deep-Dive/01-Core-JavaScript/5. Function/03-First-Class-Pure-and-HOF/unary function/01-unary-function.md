@@ -745,7 +745,7 @@ Unary functions are frequently used as React callbacks.
 
 ### **Example 1: Event handler**
 
-```javascript
+```jsx
 function App() {
   const handleSelect = (id) => {
     console.log("Selected ID:", id);
@@ -876,8 +876,7 @@ Try these senior JavaScript interview questions.
 
 Use a single parameter and toUpperCase().
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 const toUpper = (value) => value.toUpperCase();\
 \
@@ -885,17 +884,13 @@ console.log(toUpper('react')); // REACT
 
 Hide solution
 
-
-</details>
-
 **2. Create a unary function that checks whether a number is positive.**
 
 **HINT**
 
 Use one parameter and a comparison operator.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 const isPositive = (number) => number > 0;\
 \
@@ -903,17 +898,13 @@ console.log(isPositive(10)); // true
 
 Hide solution
 
-
-</details>
-
 **3. Why does this produce unexpected output?**
 
 **HINT**
 
 Think about the arguments supplied by map() and the second parameter of parseInt().
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 const values = ['10', '10', '10'];\
 const result = values.map(value => parseInt(value, 10));\
@@ -922,17 +913,13 @@ console.log(result); // [10, 10, 10]
 
 Hide solution
 
-
-</details>
-
 **4. Convert this binary function into curried unary functions.**
 
 **HINT**
 
 Return another function from the first function.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 const add = (a) => (b) => a + b;\
 \
@@ -940,17 +927,13 @@ console.log(add(10)(20)); // 30
 
 Hide solution
 
-
-</details>
-
 **5. Create a unary callback to extract product names using map().**
 
 **HINT**
 
 Accept one product object and return its name.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 const getName = (product) => product.name;\
 \
@@ -958,9 +941,6 @@ const products = [{ name: 'Laptop' }, { name: 'Mobile' }];\
 console.log(products.map(getName)); // ['Laptop', 'Mobile']
 
 Hide solution
-
-
-</details>
 
 ## **12. Best senior interview answer**
 

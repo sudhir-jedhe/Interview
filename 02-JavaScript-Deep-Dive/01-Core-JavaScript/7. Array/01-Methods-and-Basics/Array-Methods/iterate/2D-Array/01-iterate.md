@@ -22,8 +22,7 @@ for (let i = 0; i < arr.length; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -36,9 +35,6 @@ for (let i = 0; i < arr.length; i++) {
 8
 9
 ```
-
-
-</details>
 
 ### Advantages
 
@@ -74,8 +70,7 @@ for (const rowArr of arr) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -88,9 +83,6 @@ for (const rowArr of arr) {
 8
 9
 ```
-
-
-</details>
 
 ### Advantages
 
@@ -124,8 +116,7 @@ arr.forEach(rowArr =>
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -138,9 +129,6 @@ arr.forEach(rowArr =>
 8
 9
 ```
-
-
-</details>
 
 ### Advantages
 
@@ -174,8 +162,7 @@ arr
   );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -190,9 +177,6 @@ arr
 ```
 
 ***
-
-
-</details>
 
 # 5. Using `flatMap()`
 

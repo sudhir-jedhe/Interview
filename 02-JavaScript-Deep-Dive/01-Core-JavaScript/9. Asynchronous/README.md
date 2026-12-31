@@ -52,7 +52,7 @@ flowchart LR
 8. [08-request-only-required.md](01-Callbacks-and-Fundamentals/08-request-only-required.md)
 9. [09-sequential-dependemcy.md](01-Callbacks-and-Fundamentals/09-sequential-dependemcy.md)
 10. [10-createpausablecounter.md](01-Callbacks-and-Fundamentals/10-createpausablecounter.md)
-- *…plus 19 more files inside [01-Callbacks-and-Fundamentals/](01-Callbacks-and-Fundamentals/)*
+- *…plus 19 more files inside [01-Callbacks-and-Fundamentals/](01-Callbacks-and-Fundamentals/README.md)*
 
 ### Lesson 2 — 02-Promises
 - **Folder Guide:** [02-Promises/README.md](02-Promises/README.md)
@@ -66,8 +66,8 @@ flowchart LR
 8. [08-promisee-executor.md](02-Promises/08-promisee-executor.md)
 9. [09-batch.md](02-Promises/09-batch.md)
 10. [10-promise-then-catch-order-matters.md](02-Promises/10-promise-then-catch-order-matters.md)
-- *…plus 55 more files inside [02-Promises/](02-Promises/)*
-- **Subfolders:** [17-how-do-you-limit-concurrent-executions-when-running-an/](02-Promises/17-how-do-you-limit-concurrent-executions-when-running-an/) · [AutoSuggestionBox/](02-Promises/AutoSuggestionBox/) · [ExecutionOrderDemo/](02-Promises/ExecutionOrderDemo/) · [How does async/](02-Promises/How%20does%20async/) · [Implement a Promise/](02-Promises/Implement%20a%20Promise/) · [Promise Chain/](02-Promises/Promise%20Chain/) · [Promise Pool/](02-Promises/Promise%20Pool/) · [Promise.Finally/](02-Promises/Promise.Finally/) *(+15 more)*
+- *…plus 55 more files inside [02-Promises/](02-Promises/README.md)*
+- **Subfolders:** [17-how-do-you-limit-concurrent-executions-when-running-an/](02-Promises/17-how-do-you-limit-concurrent-executions-when-running-an/README.md) · [AutoSuggestionBox/](02-Promises/AutoSuggestionBox/) · [ExecutionOrderDemo/](02-Promises/ExecutionOrderDemo/) · [How does async/](02-Promises/How%20does%20async/) · [Implement a Promise/](02-Promises/Implement%20a%20Promise/) · [Promise Chain/](02-Promises/Promise%20Chain/) · [Promise Pool/](02-Promises/Promise%20Pool/) · [Promise.Finally/](02-Promises/Promise.Finally/) *(+15 more)*
 
 ### Lesson 3 — 03-Async-Await
 - **Folder Guide:** [03-Async-Await/README.md](03-Async-Await/README.md)
@@ -81,8 +81,8 @@ flowchart LR
 8. [08-asyncfetch.md](03-Async-Await/08-asyncfetch.md)
 9. [09-handling-race-conditions-in-javascript.md](03-Async-Await/09-handling-race-conditions-in-javascript.md)
 10. [11-renameextensition.md](03-Async-Await/11-renameextensition.md)
-- *…plus 4 more files inside [03-Async-Await/](03-Async-Await/)*
-- **Subfolders:** [10-async-return/](03-Async-Await/10-async-return/) · [12-asyncsequence/](03-Async-Await/12-asyncsequence/) · [AsyncRequestQueue/](03-Async-Await/AsyncRequestQueue/) · [Dependent async tasks executor/](03-Async-Await/Dependent%20async%20tasks%20executor/) · [Execute N async tasks in a race condition/](03-Async-Await/Execute%20N%20async%20tasks%20in%20a%20race%20condition/) · [N Asyc Task in Series/](03-Async-Await/N%20Asyc%20Task%20in%20Series/) · [Output/](03-Async-Await/Output/) · [What is async/](03-Async-Await/What%20is%20async/) *(+8 more)*
+- *…plus 4 more files inside [03-Async-Await/](03-Async-Await/README.md)*
+- **Subfolders:** [10-async-return/](03-Async-Await/10-async-return/README.md) · [12-asyncsequence/](03-Async-Await/12-asyncsequence/README.md) · [AsyncRequestQueue/](03-Async-Await/AsyncRequestQueue/) · [Dependent async tasks executor/](03-Async-Await/Dependent%20async%20tasks%20executor/) · [Execute N async tasks in a race condition/](03-Async-Await/Execute%20N%20async%20tasks%20in%20a%20race%20condition/) · [N Asyc Task in Series/](03-Async-Await/N%20Asyc%20Task%20in%20Series/) · [Output/](03-Async-Await/Output/README.md) · [What is async/](03-Async-Await/What%20is%20async/) *(+8 more)*
 
 ### Lesson 4 — 04-Timers-and-Timeouts
 - **Folder Guide:** [04-Timers-and-Timeouts/README.md](04-Timers-and-Timeouts/README.md)
@@ -96,8 +96,8 @@ flowchart LR
 8. [09-1.md](04-Timers-and-Timeouts/09-1.md)
 9. [10-resumableinterval.md](04-Timers-and-Timeouts/10-resumableinterval.md)
 10. [11-settimeout.md](04-Timers-and-Timeouts/11-settimeout.md)
-- *…plus 5 more files inside [04-Timers-and-Timeouts/](04-Timers-and-Timeouts/)*
-- **Subfolders:** [02-print-numbers-from-10-to-1-with-a-delay-of-one-second/](04-Timers-and-Timeouts/02-print-numbers-from-10-to-1-with-a-delay-of-one-second/) · [14-create-an-interval/](04-Timers-and-Timeouts/14-create-an-interval/) · [15-clearalltimeout/](04-Timers-and-Timeouts/15-clearalltimeout/) · [Cancellable Interval/](04-Timers-and-Timeouts/Cancellable%20Interval/) · [RateLimit/](04-Timers-and-Timeouts/RateLimit/) · [asyncCodeBySetTimeOut/](04-Timers-and-Timeouts/asyncCodeBySetTimeOut/) · [clearIntervals/](04-Timers-and-Timeouts/clearIntervals/) · [clearTimeOuts/](04-Timers-and-Timeouts/clearTimeOuts/) *(+4 more)*
+- *…plus 5 more files inside [04-Timers-and-Timeouts/](04-Timers-and-Timeouts/README.md)*
+- **Subfolders:** [02-print-numbers-from-10-to-1-with-a-delay-of-one-second/](04-Timers-and-Timeouts/02-print-numbers-from-10-to-1-with-a-delay-of-one-second/README.md) · [14-create-an-interval/](04-Timers-and-Timeouts/14-create-an-interval/README.md) · [15-clearalltimeout/](04-Timers-and-Timeouts/15-clearalltimeout/README.md) · [Cancellable Interval/](04-Timers-and-Timeouts/Cancellable%20Interval/) · [RateLimit/](04-Timers-and-Timeouts/RateLimit/) · [asyncCodeBySetTimeOut/](04-Timers-and-Timeouts/asyncCodeBySetTimeOut/) · [clearIntervals/](04-Timers-and-Timeouts/clearIntervals/) · [clearTimeOuts/](04-Timers-and-Timeouts/clearTimeOuts/) *(+4 more)*
 
 ### Lesson 5 — 05-Scheduling-Caching-and-Abort
 - **Folder Guide:** [05-Scheduling-Caching-and-Abort/README.md](05-Scheduling-Caching-and-Abort/README.md)
@@ -111,8 +111,8 @@ flowchart LR
 8. [09-abortcontroller.md](05-Scheduling-Caching-and-Abort/09-abortcontroller.md)
 9. [11-lazychain.md](05-Scheduling-Caching-and-Abort/11-lazychain.md)
 10. [12-how-do-you-combine-es6-async-generators-with-cooperative.md](05-Scheduling-Caching-and-Abort/12-how-do-you-combine-es6-async-generators-with-cooperative.md)
-- *…plus 19 more files inside [05-Scheduling-Caching-and-Abort/](05-Scheduling-Caching-and-Abort/)*
-- **Subfolders:** [08-break-a-long-running-javascript-task-into-non-blocking/](05-Scheduling-Caching-and-Abort/08-break-a-long-running-javascript-task-into-non-blocking/) · [10-how-do-you-limit-concurrent-executions-to-a-specific/](05-Scheduling-Caching-and-Abort/10-how-do-you-limit-concurrent-executions-to-a-specific/) · [20-mockserver/](05-Scheduling-Caching-and-Abort/20-mockserver/) · [24-how-do-you-implement-an-lru-least-recently-used-cache/](05-Scheduling-Caching-and-Abort/24-how-do-you-implement-an-lru-least-recently-used-cache/)
+- *…plus 19 more files inside [05-Scheduling-Caching-and-Abort/](05-Scheduling-Caching-and-Abort/README.md)*
+- **Subfolders:** [08-break-a-long-running-javascript-task-into-non-blocking/](05-Scheduling-Caching-and-Abort/08-break-a-long-running-javascript-task-into-non-blocking/README.md) · [10-how-do-you-limit-concurrent-executions-to-a-specific/](05-Scheduling-Caching-and-Abort/10-how-do-you-limit-concurrent-executions-to-a-specific/README.md) · [20-mockserver/](05-Scheduling-Caching-and-Abort/20-mockserver/README.md) · [24-how-do-you-implement-an-lru-least-recently-used-cache/](05-Scheduling-Caching-and-Abort/24-how-do-you-implement-an-lru-least-recently-used-cache/README.md)
 
 ### Lesson 6 — 06-Quiz-and-PDFs
 1. [01-async-quiz.md](06-Quiz-and-PDFs/01-async-quiz.md)

@@ -19,8 +19,7 @@ console.log(typeof compute);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 function
@@ -38,9 +37,6 @@ string
 3. `function compute() {}` is skipped during execution (already hoisted).
 4. The final log outputs `'string'`.
 
-
-</details>
-
 ---
 
 ### Puzzle 2: TDZ Self-Reference Shadowing (`let` / `const`)
@@ -57,8 +53,7 @@ calculate();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError: Cannot access 'rate' before initialization
@@ -69,9 +64,6 @@ ReferenceError: Cannot access 'rate' before initialization
 
 * Even though `const rate = 0.18` exists in the outer module/global scope, declaring `const rate` inside `calculate()` registers a block-scoped `rate` binding in `calculate`'s `LexicalEnvironment` in an **`<uninitialized>`** state (the Temporal Dead Zone).
 * When evaluating the right-hand side (`rate + 0.02`), JavaScript resolves `rate` to the **inner** TDZ binding—never falling back to the outer `0.18`—and immediately throws a `ReferenceError`.
-
-
-</details>
 
 ---
 
@@ -96,8 +88,7 @@ const sayHey = () => {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Hello
@@ -111,9 +102,6 @@ TypeError: sayHi is not a function
 * **`sayHello` (Function Declaration):** Both the identifier and the function body are hoisted and initialized during the Creation Phase → logs `'Hello'`.
 * **`sayHi` (`var` Function Expression):** Only the variable `sayHi` is hoisted and initialized to `undefined`. Calling `undefined()` throws a **`TypeError`**.
 * **`sayHey` (`const` Arrow Function Expression):** Hoisted into the TDZ (`<uninitialized>`). Accessing it before its line throws a **`ReferenceError`**.
-
-
-</details>
 
 ---
 
@@ -130,8 +118,7 @@ console.log(typeof computeFact);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 function
@@ -145,9 +132,6 @@ undefined
 * In a **Named Function Expression**, the name `computeFact` is **not** hoisted into the enclosing outer scope—only `var factorial` is.
 * Instead, `computeFact` is bound inside a dedicated intermediate lexical scope visible **exclusively inside the function's own body** (useful for safe recursion even if `factorial` is later reassigned to `null`).
 * Outside the function, `typeof computeFact` safely evaluates to `'undefined'` (or throws `ReferenceError` if accessed directly without `typeof`).
-
-
-</details>
 
 ---
 
@@ -196,7 +180,7 @@ One important rule to remember:
 
 ### **Puzzle 6: **`var`** redeclaration vs. function declaration**
 
-```
+```js
 var message = "Hello";
 
 function message() {
@@ -209,7 +193,7 @@ console.log(message);
 
 Output
 
-```
+```text
 string
 Hello
 ```
@@ -222,7 +206,7 @@ Hello
 
 ### **Puzzle 7: **`let`** and **`var`** inside the same scope**
 
-```
+```js
 var count = 10;
 
 {
@@ -233,7 +217,7 @@ var count = 10;
 
 Output
 
-```
+```text
 ReferenceError: Cannot access 'count' before initialization
 ```
 
@@ -243,7 +227,7 @@ The inner `let count` creates a separate lexical binding. That binding shadows t
 
 ### **Puzzle 8: **`typeof`** and TDZ**
 
-```
+```js
 console.log(typeof username);
 
 let username = "Sudhir";
@@ -251,7 +235,7 @@ let username = "Sudhir";
 
 Output
 
-```
+```text
 ReferenceError: Cannot access 'username' before initialization
 ```
 
@@ -261,7 +245,7 @@ It only safely returns `"undefined"` for an undeclared identifier. It does not b
 
 ### **Puzzle 9: Function expression assigned to **`var`
 
-```
+```js
 console.log(getData);
 
 var getData = function () {
@@ -273,7 +257,7 @@ console.log(getData());
 
 Output
 
-```
+```text
 undefined
 Data loaded
 ```
@@ -286,7 +270,7 @@ Data loaded
 
 ### **Puzzle 10: Function declaration inside a block**
 
-```
+```js
 console.log(typeof greet);
 
 {
@@ -307,7 +291,7 @@ For predictable application code, avoid relying on block-level function declarat
 
 ### **Puzzle 11: **`const`** initialization order**
 
-```
+```js
 const first = second;
 const second = "React";
 
@@ -316,7 +300,7 @@ console.log(first);
 
 Output
 
-```
+```text
 ReferenceError: Cannot access 'second' before initialization
 ```
 
@@ -324,7 +308,7 @@ ReferenceError: Cannot access 'second' before initialization
 
 ### **Puzzle 12: Class expression vs. class declaration**
 
-```
+```js
 console.log(typeof Employee);
 
 var Employee = class {};
@@ -334,7 +318,7 @@ console.log(typeof Employee);
 
 Output
 
-```
+```text
 undefined
 function
 ```
@@ -347,7 +331,7 @@ function
 
 ### **Puzzle 13: Class declaration and static initialization**
 
-```
+```js
 class Account {
   static balance = Account.getBalance();
 
@@ -361,7 +345,7 @@ console.log(Account.balance);
 
 Output
 
-```
+```text
 5000
 ```
 
@@ -369,7 +353,7 @@ Output
 
 ### **Puzzle 14: Function declaration inside a function**
 
-```
+```js
 function test() {
   console.log(typeof calculate);
 
@@ -387,7 +371,7 @@ test();
 
 Output
 
-```
+```js
 function
 number
 ```
@@ -400,7 +384,7 @@ number
 
 ### **Puzzle 15: Parameter, **`var`**, and function declaration**
 
-```
+```js
 function demo(value) {
   console.log(value);
 
@@ -418,7 +402,7 @@ demo(10);
 
 Output
 
-```
+```js
 function value() {
   return 30;
 }
@@ -477,7 +461,7 @@ The `extends` expression tries to evaluate the superclass immediately. Accessing
 
 Consider a React component:
 
-```
+```js
 function UserProfile() {
   console.log(userName);
 
@@ -489,7 +473,7 @@ function UserProfile() {
 
 The console displays:
 
-```
+```text
 undefined
 ```
 
@@ -497,7 +481,7 @@ The component still renders the correct username because the assignment occurs b
 
 Now consider:
 
-```
+```js
 function UserProfile() {
   console.log(userName);
 

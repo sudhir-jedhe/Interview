@@ -8,7 +8,7 @@ Application developers rarely write `useInsertionEffect` directly—it is an inf
 
 `useInsertionEffect` slots in *before* `useLayoutEffect`:
 
-```
+```text
 [1. Render Phase]          ──▶ React calls components & builds Virtual DOM
                                       │
 [2. useInsertionEffect]    ──▶ Synchronous: Inject <style> rules into <head> (DOM not fully mutated yet)

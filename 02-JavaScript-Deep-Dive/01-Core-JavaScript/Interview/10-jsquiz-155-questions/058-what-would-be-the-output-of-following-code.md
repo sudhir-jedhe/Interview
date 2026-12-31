@@ -12,9 +12,7 @@ var employeeId = "19000";
 3. Type Error
 4. ReferenceError: employeeId is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined
-
-</details>
 

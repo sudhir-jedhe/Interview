@@ -54,7 +54,7 @@ export var Button = /* @__PURE__ */ (function () {
 
 ```
 
-```
+```text
 Is `Button` imported/used downstream?
      │
      ├─► YES ──► Keep the IIFE and bundle it normally.

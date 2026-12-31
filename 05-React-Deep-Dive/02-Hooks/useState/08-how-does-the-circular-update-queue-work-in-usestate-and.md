@@ -57,7 +57,7 @@ React wires the ring step-by-step:
 
 `u1.next` points to itself:
 
-```
+```text
 queue.pending ──► [ u1 ] ──┐
                     ▲      │
                     └──────┘
@@ -68,7 +68,7 @@ queue.pending ──► [ u1 ] ──┐
 
 `u2` is inserted after `u1`, and `queue.pending` moves to `u2`:
 
-```
+```text
                   ┌───────────────┐
                   ▼               │
 queue.pending ──► [ u2 ] ──► [ u1 ]
@@ -82,7 +82,7 @@ queue.pending ──► [ u2 ] ──► [ u1 ]
 
 `u3` is inserted between `u2` and `u1`:
 
-```
+```text
                   ┌───────────────────────────────┐
                   ▼                               │
 queue.pending ──► [ u3 ] ──► [ u1 ] ──► [ u2 ] ───┘
@@ -100,7 +100,7 @@ queue.pending ──► [ u3 ] ──► [ u1 ] ──► [ u2 ] ───┘
 
 When the component re-renders, `updateReducer()` (which powers both `useReducer` and `useState`) processes the queue:
 
-```
+```text
 [beginWork: updateReducer]
            │
            ▼

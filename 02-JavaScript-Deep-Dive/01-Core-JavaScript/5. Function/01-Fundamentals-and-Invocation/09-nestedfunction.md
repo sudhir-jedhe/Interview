@@ -21,8 +21,7 @@ const obj = {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 {
@@ -38,9 +37,6 @@ const obj = {
 ```
 
 ***
-
-
-</details>
 
 # Solution 1: Recursive DFS
 
@@ -115,8 +111,7 @@ const obj = {
 };
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function resolveFunctions(obj) {
@@ -141,9 +136,6 @@ function resolveFunctions(obj) {
   return obj;
 }
 ```
-
-
-</details>
 
 ### Usage
 

@@ -12,7 +12,7 @@ Imagine a React application that needs to communicate with a backend API.
 
 A component directly creates its API client:
 
-```
+```js
 function UserService() {
   const apiClient = new ApiClient();
 
@@ -35,7 +35,7 @@ Dependency Injection solves this problem.
 
 ### **Example 1: Without Dependency Injection**
 
-```
+```js
 class EmailService {
   sendEmail(message) {
     console.log("Sending email:", message);
@@ -63,7 +63,7 @@ This introduces tight coupling.
 
 ### **Example 2: With Dependency Injection**
 
-```
+```js
 class EmailService {
   sendEmail(message) {
     console.log("Sending email:", message);
@@ -111,7 +111,7 @@ Implements sendEmail()
 
 One of the simplest forms of dependency injection in React is passing dependencies through props.
 
-```
+```jsx
 function UserList({ userService }) {
   const [users, setUsers] = React.useState([]);
 
@@ -131,7 +131,7 @@ function UserList({ userService }) {
 
 Create the service:
 
-```
+```js
 // userService.js
 
 const userService = {
@@ -151,7 +151,7 @@ export default userService;
 
 Inject it into the component:
 
-```
+```jsx
 import UserList from "./UserList";
 import userService from "./userService";
 
@@ -166,7 +166,7 @@ export default App;
 
 Now we can pass a mock service instead of making a real API call.
 
-```
+```js
 const mockUserService = {
   async getUsers() {
     return [
@@ -177,7 +177,7 @@ const mockUserService = {
 };
 ```
 
-```
+```jsx
 function UserListTest() {
   return <UserList userService={mockUserService} />;
 }
@@ -189,7 +189,7 @@ The component does not need to know whether it is using a real API service or a 
 
 When multiple deeply nested components need the same dependency, Context can provide it.
 
-```
+```jsx
 import {
   createContext,
   useContext
@@ -218,7 +218,7 @@ export function useUserService() {
 
 Consume the injected service:
 
-```
+```js
 function UserProfile() {
   const userService = useUserService();
 
@@ -230,7 +230,7 @@ function UserProfile() {
 
 Provider usage:
 
-```
+```jsx
 <UserServiceProvider service={userService}>
   <UserProfile />
 </UserServiceProvider>

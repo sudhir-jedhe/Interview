@@ -52,3 +52,4 @@ const stringPermutations = str => {
 };
 
 stringPermutations('abc'); // ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']
+```

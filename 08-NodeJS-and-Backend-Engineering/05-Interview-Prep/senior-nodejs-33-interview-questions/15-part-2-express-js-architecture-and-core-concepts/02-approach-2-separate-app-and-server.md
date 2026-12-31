@@ -110,17 +110,13 @@ I separate the Express application from the server startup code. The app file co
 
 ## **6. Explain the Reactor Pattern in Node.js.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The Reactor Pattern is an event-driven design pattern used to handle multiple I/O operations efficiently.
 
 Instead of blocking the application while waiting for an I/O operation to complete, the application registers interest in an event and processes the corresponding callback when the operation is ready.
 
 Node.js uses this event-driven approach through its event loop and Libuv infrastructure.
-
-
-</details>
 
 ### **How does the Reactor Pattern work?**
 
@@ -190,8 +186,7 @@ The application does not block its JavaScript thread while waiting for the file 
 
 ## **7. What is Middleware in Express.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Middleware is a function that executes during the request-response lifecycle.
 
@@ -210,9 +205,6 @@ Middleware can:
 - Parse request bodies.
 - Handle errors.
 - Add information to the request object.
-
-
-</details>
 
 ### **Basic middleware syntax**
 

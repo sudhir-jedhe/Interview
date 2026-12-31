@@ -625,7 +625,7 @@ A designer wants multiple animations and large images on a dashboard. You notice
 
 Example:
 
-```javascript
+```html
 <img
   src="/images/dashboard.webp"
   alt="Dashboard overview"

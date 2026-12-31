@@ -8,18 +8,18 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-NodeJS-Runtime](01-NodeJS-Runtime/) | 839 | 628 | 75% |
-| [02-APIs-and-Protocols](02-APIs-and-Protocols/) | 39 | 29 | 74% |
-| [03-Databases](03-Databases/) | 5 | 2 | 40% |
-| [04-GraphQL](04-GraphQL/) | 1 | 0 | 0% |
-| [05-Interview-Prep](05-Interview-Prep/) | 223 | 175 | 78% |
-| [06-Architecture-and-Scaling](06-Architecture-and-Scaling/) | 13 | 7 | 54% |
+| [01-NodeJS-Runtime](01-NodeJS-Runtime/README.md) | 839 | 628 | 75% |
+| [02-APIs-and-Protocols](02-APIs-and-Protocols/README.md) | 39 | 29 | 74% |
+| [03-Databases](03-Databases/README.md) | 5 | 2 | 40% |
+| [04-GraphQL](04-GraphQL/README.md) | 1 | 0 | 0% |
+| [05-Interview-Prep](05-Interview-Prep/README.md) | 223 | 175 | 78% |
+| [06-Architecture-and-Scaling](06-Architecture-and-Scaling/README.md) | 13 | 7 | 54% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 75 | Node.js & Backend Engineering — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 76 | Node.js & Backend Engineering — Quick Cheat Sheet |
 | `01-NodeJS-Runtime` | [00-CHEAT-SHEET.md](01-NodeJS-Runtime/00-CHEAT-SHEET.md) | — | 12 | Node.js Runtime, Streams & Concurrency — Quick Cheat Sheet |
 | `01-NodeJS-Runtime` | [01-renameextension.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/01-renameextension.md) | ✅ | 42 | renameExtension |
 | `01-NodeJS-Runtime` | [02-blocking-vs-non-blocking-vs-async.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/02-blocking-vs-non-blocking-vs-async.md) | — | 21 | Blocking vs. Non-blocking vs. Async |
@@ -28,7 +28,7 @@
 | `01-NodeJS-Runtime` | [05-a-node-js-server-becomes-unresponsive-during-peak-traffic.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/05-a-node-js-server-becomes-unresponsive-during-peak-traffic.md) | ✅ | 91 | Phase 1: Triage & Immediate Isolation |
 | `01-NodeJS-Runtime` | [06-how-does-the-libuv-worker-thread-pool-uv-threadpool-size.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/06-how-does-the-libuv-worker-thread-pool-uv-threadpool-size.md) | ✅ | 139 | Operating System Non-Blocking I/O vs. Thread Pool |
 | `01-NodeJS-Runtime` | [07-libuv-thread-pool-vs-event-loop.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/07-libuv-thread-pool-vs-event-loop.md) | ✅ | 82 | Core Architectural Distinction |
-| `01-NodeJS-Runtime` | [08-explain-the-differences-between-the-node-js-event-loop.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/08-explain-the-differences-between-the-node-js-event-loop.md) | ✅ | 207 | 1. Architectural Difference Overview |
+| `01-NodeJS-Runtime` | [08-explain-the-differences-between-the-node-js-event-loop.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/08-explain-the-differences-between-the-node-js-event-loop.md) | ✅ | 204 | 1. Architectural Difference Overview |
 | `01-NodeJS-Runtime` | [09-how-do-you-identify-event-loop-blocking-in-production.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/09-how-do-you-identify-event-loop-blocking-in-production.md) | ✅ | 300 | 1. Programmatic Monitoring (In-Code Metrics) |
 | `01-NodeJS-Runtime` | [10-jwt.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/10-jwt.md) | ✅ | 201 | Structure of a JWT |
 | `01-NodeJS-Runtime` | [11-eventemitter.md](01-NodeJS-Runtime/01-Event-Loop-and-Core/11-eventemitter.md) | ✅ | 711 | Verbatim Code from the Image |
@@ -95,13 +95,13 @@
 | `01-NodeJS-Runtime` | [README.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/15-jwt-senior-interview-guide/README.md) | — | 12 | 15-jwt-senior-interview-guide — Multiple Solutions (3 Approaches) |
 | `01-NodeJS-Runtime` | [README.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/README.md) | — | 29 | Auth JWT and Security |
 | `01-NodeJS-Runtime` | [00-intro-preamble.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/00-intro-preamble.md) | ✅ | 343 | Difference Between Authentication and Authorization |
-| `01-NodeJS-Runtime` | [01-senior-react-architect-rbac-+-abac-+-multi-tenant.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/01-senior-react-architect-rbac-+-abac-+-multi-tenant.md) | ✅ | 798 | Senior React Architect: RBAC + ABAC + Multi-Tenant Authorization |
+| `01-NodeJS-Runtime` | [01-senior-react-architect-rbac-+-abac-+-multi-tenant.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/01-senior-react-architect-rbac-%2B-abac-%2B-multi-tenant.md) | ✅ | 798 | Senior React Architect: RBAC + ABAC + Multi-Tenant Authorization |
 | `01-NodeJS-Runtime` | [02-senior-react-architect-react-query-rtk-query-cache.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/02-senior-react-architect-react-query-rtk-query-cache.md) | ✅ | 708 | Senior React Architect: React Query / RTK Query Cache Management in Multi-Tenant Applicati |
 | `01-NodeJS-Runtime` | [03-senior-react-architect-bff-httponly-cookie-sessions.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/03-senior-react-architect-bff-httponly-cookie-sessions.md) | ✅ | 724 | Senior React Architect: BFF HttpOnly Cookie Sessions vs SPA Bearer Tokens |
 | `01-NodeJS-Runtime` | [04-race-condition-safe-tenant-switching-in-react.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/04-race-condition-safe-tenant-switching-in-react.md) | ✅ | 901 | Race-Condition-Safe Tenant Switching in React |
 | `01-NodeJS-Runtime` | [05-senior-react-architecture-tenant-synchronization.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/05-senior-react-architecture-tenant-synchronization.md) | ✅ | 748 | Senior React architecture: tenant synchronization across tabs and real-time connections |
 | `01-NodeJS-Runtime` | [README.md](01-NodeJS-Runtime/03-Auth-JWT-and-Security/what-is-the-difference-between-authentication-authorization/README.md) | — | 14 | What is the difference between, Authentication & Authorization |
-| `01-NodeJS-Runtime` | [01-one-endpoint-starts-receiving-10-000+-requests-per-second.md](01-NodeJS-Runtime/04-Performance-and-Scaling/01-one-endpoint-starts-receiving-10-000+-requests-per-second.md) | ✅ | 156 | 1. Immediate Offloading at the Edge (CDN / WAF) |
+| `01-NodeJS-Runtime` | [01-one-endpoint-starts-receiving-10-000+-requests-per-second.md](01-NodeJS-Runtime/04-Performance-and-Scaling/01-one-endpoint-starts-receiving-10-000%2B-requests-per-second.md) | ✅ | 156 | 1. Immediate Offloading at the Edge (CDN / WAF) |
 | `01-NodeJS-Runtime` | [01-package-lock-json.md](01-NodeJS-Runtime/05-NPM-and-Config/01-package-lock-json.md) | — | 23 | Package-lock.json |
 | `01-NodeJS-Runtime` | [02-npm-vs-npx-vs-yarn-vs-pnpm.md](01-NodeJS-Runtime/05-NPM-and-Config/02-npm-vs-npx-vs-yarn-vs-pnpm.md) | — | 25 | npm vs npx vs yarn vs pnpm |
 | `01-NodeJS-Runtime` | [03-env.md](01-NodeJS-Runtime/05-NPM-and-Config/03-env.md) | ✅ | 94 | 1. Why Use .env Files? (The Twelve-Factor App Pattern) |
@@ -109,7 +109,7 @@
 | `01-NodeJS-Runtime` | [05-npm-scripts.md](01-NodeJS-Runtime/05-NPM-and-Config/05-npm-scripts.md) | ✅ | 105 | 1. Anatomy of an npm Script |
 | `01-NodeJS-Runtime` | [06-packagejson1.md](01-NodeJS-Runtime/05-NPM-and-Config/06-packagejson1.md) | — | 96 | Core Concepts & Fundamentals |
 | `01-NodeJS-Runtime` | [07-package-json.md](01-NodeJS-Runtime/05-NPM-and-Config/07-package-json.md) | ✅ | 230 | Key Elements in package.json |
-| `01-NodeJS-Runtime` | [00-problem-statement.md](01-NodeJS-Runtime/05-NPM-and-Config/08-packagejson/00-problem-statement.md) | ✅ | 1,619 | package.json, npm & Node Modules – Interview Questions and Answers |
+| `01-NodeJS-Runtime` | [00-problem-statement.md](01-NodeJS-Runtime/05-NPM-and-Config/08-packagejson/00-problem-statement.md) | ✅ | 1,615 | package.json, npm & Node Modules – Interview Questions and Answers |
 | `01-NodeJS-Runtime` | [01-method-1-run-script-directly.md](01-NodeJS-Runtime/05-NPM-and-Config/08-packagejson/01-method-1-run-script-directly.md) | ✅ | 25 | Method 1: Run Script Directly |
 | `01-NodeJS-Runtime` | [02-method-2-enable-verbose-logging.md](01-NodeJS-Runtime/05-NPM-and-Config/08-packagejson/02-method-2-enable-verbose-logging.md) | ✅ | 17 | Method 2: Enable Verbose Logging |
 | `01-NodeJS-Runtime` | [03-method-3-add-debug-logs.md](01-NodeJS-Runtime/05-NPM-and-Config/08-packagejson/03-method-3-add-debug-logs.md) | ✅ | 23 | Method 3: Add Debug Logs |
@@ -272,8 +272,8 @@
 | `01-NodeJS-Runtime` | [099-explain-the-difference-between-setimmediate-and-settimeout-f.md](01-NodeJS-Runtime/06-Interview-Notes/01-nodejs-100-interview-qa/099-explain-the-difference-between-setimmediate-and-settimeout-f.md) | ✅ | 21 | 99. Explain the difference between setImmediate() and setTimeout(fn, 0) |
 | `01-NodeJS-Runtime` | [100-how-do-you-stay-updated-with-the-latest.md](01-NodeJS-Runtime/06-Interview-Notes/01-nodejs-100-interview-qa/100-how-do-you-stay-updated-with-the-latest.md) | — | 49 | 100. How do you stay updated with the latest trends and best practices in the Node.js comm |
 | `01-NodeJS-Runtime` | [README.md](01-NodeJS-Runtime/06-Interview-Notes/01-nodejs-100-interview-qa/README.md) | — | 109 | Node.js — 100 Interview Questions & Answers |
-| `01-NodeJS-Runtime` | [02-process-nexttick-vs-setimmediate.md](01-NodeJS-Runtime/06-Interview-Notes/02-process-nexttick-vs-setimmediate.md) | ✅ | 462 | 1. process.nextTick() vs setImmediate() |
-| `01-NodeJS-Runtime` | [03-interviewquestion.md](01-NodeJS-Runtime/06-Interview-Notes/03-interviewquestion.md) | ✅ | 1,284 | 1. What is Node.js? |
+| `01-NodeJS-Runtime` | [02-process-nexttick-vs-setimmediate.md](01-NodeJS-Runtime/06-Interview-Notes/02-process-nexttick-vs-setimmediate.md) | ✅ | 459 | 1. process.nextTick() vs setImmediate() |
+| `01-NodeJS-Runtime` | [03-interviewquestion.md](01-NodeJS-Runtime/06-Interview-Notes/03-interviewquestion.md) | ✅ | 1,276 | 1. What is Node.js? |
 | `01-NodeJS-Runtime` | [04-interview-quiz.md](01-NodeJS-Runtime/06-Interview-Notes/04-interview-quiz.md) | ✅ | 849 | JavaScript / Node.js |
 | `01-NodeJS-Runtime` | [00-problem-statement.md](01-NodeJS-Runtime/06-Interview-Notes/05-interview/00-problem-statement.md) | ✅ | 275 | 𝗗𝗮𝘁𝗮𝗯𝗮𝘀𝗲 6. Database connection pools are exhausted in production. How would you investiga |
 | `01-NodeJS-Runtime` | [01-approach-1-timeout.md](01-NodeJS-Runtime/06-Interview-Notes/05-interview/01-approach-1-timeout.md) | ✅ | 38 | Approach 1: Timeout |
@@ -880,16 +880,16 @@
 | `02-APIs-and-Protocols` | [19-api-services-copy.md](02-APIs-and-Protocols/19-api-services-copy.md) | ✅ | 465 | Project Structure |
 | `02-APIs-and-Protocols` | [20-how-i-design-apis-as-senior-developer-for.md](02-APIs-and-Protocols/20-how-i-design-apis-as-senior-developer-for.md) | ✅ | 619 | 1. Start with requirements, not endpoints |
 | `02-APIs-and-Protocols` | [21-production-ready-restful-api-node-js-express-postgres-pg.md](02-APIs-and-Protocols/21-production-ready-restful-api-node-js-express-postgres-pg.md) | ✅ | 469 | Production-Ready RESTful API: Node.js, Express, Postgres (pg), & JWT Authentication |
-| `02-APIs-and-Protocols` | [22-fetch.md](02-APIs-and-Protocols/22-fetch.md) | ✅ | 728 | 1. Syntax & Basic Usage |
+| `02-APIs-and-Protocols` | [22-fetch.md](02-APIs-and-Protocols/22-fetch.md) | ✅ | 715 | 1. Syntax & Basic Usage |
 | `02-APIs-and-Protocols` | [23-api-services.md](02-APIs-and-Protocols/23-api-services.md) | ✅ | 1,075 | React API Service with API Client Integration (Enterprise Pattern) |
-| `02-APIs-and-Protocols` | [24-node-js-api.md](02-APIs-and-Protocols/24-node-js-api.md) | ✅ | 1,898 | Node.js API Development – Senior Developer Interview Preparation |
+| `02-APIs-and-Protocols` | [24-node-js-api.md](02-APIs-and-Protocols/24-node-js-api.md) | ✅ | 1,842 | Node.js API Development – Senior Developer Interview Preparation |
 | `02-APIs-and-Protocols` | [00-problem-statement.md](02-APIs-and-Protocols/25-crud/00-problem-statement.md) | ✅ | 2,183 | Building a CRUD API with Node.js and MongoDB |
 | `02-APIs-and-Protocols` | [01-solution-1-validate-input-types.md](02-APIs-and-Protocols/25-crud/01-solution-1-validate-input-types.md) | ✅ | 22 | Solution 1: Validate input types |
 | `02-APIs-and-Protocols` | [02-solution-2-never-pass-arbitrary-objects-into.md](02-APIs-and-Protocols/25-crud/02-solution-2-never-pass-arbitrary-objects-into.md) | ✅ | 20 | Solution 2: Never pass arbitrary objects into queries |
 | `02-APIs-and-Protocols` | [03-solution-3-use-password-hashing.md](02-APIs-and-Protocols/25-crud/03-solution-3-use-password-hashing.md) | ✅ | 26 | Solution 3: Use password hashing |
 | `02-APIs-and-Protocols` | [04-solution-4-prevent-mass-assignment.md](02-APIs-and-Protocols/25-crud/04-solution-4-prevent-mass-assignment.md) | ✅ | 682 | Solution 4: Prevent mass assignment |
 | `02-APIs-and-Protocols` | [README.md](02-APIs-and-Protocols/25-crud/README.md) | — | 13 | 25-crud — Multiple Solutions (4 Approaches) |
-| `02-APIs-and-Protocols` | [26-api.md](02-APIs-and-Protocols/26-api.md) | ✅ | 3,766 | React API Integration Interview Questions (Senior/Architect Level) |
+| `02-APIs-and-Protocols` | [26-api.md](02-APIs-and-Protocols/26-api.md) | ✅ | 3,745 | React API Integration Interview Questions (Senior/Architect Level) |
 | `02-APIs-and-Protocols` | [27-problem.md](02-APIs-and-Protocols/27-problem.md) | ✅ | 171 | The Interview Scenario |
 | `02-APIs-and-Protocols` | [28-api-security.md](02-APIs-and-Protocols/28-api-security.md) | — | 60 | 1. Authentication vs. Authorization |
 | `02-APIs-and-Protocols` | [29-custom-in-memory-rate-limiter-middleware.md](02-APIs-and-Protocols/29-custom-in-memory-rate-limiter-middleware.md) | ✅ | 233 | 1. Custom In-Memory Rate Limiter Middleware |
@@ -1023,10 +1023,10 @@
 | `05-Interview-Prep` | [10-node-js-interview-questions-part-8.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/10-node-js-interview-questions-part-8.md) | ✅ | 933 | Node.js Interview Questions – Part 8 |
 | `05-Interview-Prep` | [11-node-js-interview-questions-part-9.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/11-node-js-interview-questions-part-9.md) | ✅ | 980 | Node.js Interview Questions – Part 9 |
 | `05-Interview-Prep` | [12-node-js-interview-questions-part-10.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/12-node-js-interview-questions-part-10.md) | ✅ | 992 | Node.js Interview Questions – Part 10 |
-| `05-Interview-Prep` | [13-node-js-interview-questions-part-11.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/13-node-js-interview-questions-part-11.md) | ✅ | 816 | Node.js Interview Questions – Part 11 |
+| `05-Interview-Prep` | [13-node-js-interview-questions-part-11.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/13-node-js-interview-questions-part-11.md) | ✅ | 808 | Node.js Interview Questions – Part 11 |
 | `05-Interview-Prep` | [14-important-senior-level-follow-up-questions.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/14-important-senior-level-follow-up-questions.md) | — | 16 | Important Senior-Level Follow-up Questions |
-| `05-Interview-Prep` | [15-practical-architecture-scenario.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/15-practical-architecture-scenario.md) | ✅ | 674 | Practical Architecture Scenario |
-| `05-Interview-Prep` | [16-node-js-interview-questions-part-13.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/16-node-js-interview-questions-part-13.md) | ✅ | 375 | Node.js Interview Questions – Part 13 |
+| `05-Interview-Prep` | [15-practical-architecture-scenario.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/15-practical-architecture-scenario.md) | ✅ | 670 | Practical Architecture Scenario |
+| `05-Interview-Prep` | [16-node-js-interview-questions-part-13.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/16-node-js-interview-questions-part-13.md) | ✅ | 370 | Node.js Interview Questions – Part 13 |
 | `05-Interview-Prep` | [17-quick-senior-level-revision.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/17-quick-senior-level-revision.md) | — | 24 | Quick Senior-Level Revision |
 | `05-Interview-Prep` | [18-node-js-interview-questions-part-13.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/18-node-js-interview-questions-part-13.md) | ✅ | 1,149 | Node.js Interview Questions – Part 13 |
 | `05-Interview-Prep` | [19-senior-level-interview-revision.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/19-senior-level-interview-revision.md) | — | 94 | Senior-level interview revision |
@@ -1075,59 +1075,59 @@
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/nodejs-15-foundational-interview-questions/README.md) | — | 65 | NodeJS-15-Foundational-Interview-Questions |
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/README.md) | — | 23 | Study Guide: 05-Interview-Prep |
 | `05-Interview-Prep` | [01-senior-node-js-interview-questions-detailed-answers.md](05-Interview-Prep/senior-nodejs-33-interview-questions/01-senior-node-js-interview-questions-detailed-answers.md) | — | 12 | Senior Node.js Interview Questions – Detailed Answers with Practical Code Examples |
-| `05-Interview-Prep` | [02-part-1-core-node-js-interview-questions-1-6.md](05-Interview-Prep/senior-nodejs-33-interview-questions/02-part-1-core-node-js-interview-questions-1-6.md) | ✅ | 535 | Part 1: Core Node.js Interview Questions (1–6) |
+| `05-Interview-Prep` | [02-part-1-core-node-js-interview-questions-1-6.md](05-Interview-Prep/senior-nodejs-33-interview-questions/02-part-1-core-node-js-interview-questions-1-6.md) | ✅ | 527 | Part 1: Core Node.js Interview Questions (1–6) |
 | `05-Interview-Prep` | [03-part-2-advanced-node-js-interview-questions-7-16.md](05-Interview-Prep/senior-nodejs-33-interview-questions/03-part-2-advanced-node-js-interview-questions-7-16.md) | ✅ | 1,056 | Part 2: Advanced Node.js Interview Questions (7–16) |
 | `05-Interview-Prep` | [04-part-3-real-world-node-js-scenario-questions-17-27.md](05-Interview-Prep/senior-nodejs-33-interview-questions/04-part-3-real-world-node-js-scenario-questions-17-27.md) | ✅ | 966 | Part 3: Real-World Node.js Scenario Questions (17–27) |
 | `05-Interview-Prep` | [05-part-4-behavioral-and-team-oriented-questions-28-33.md](05-Interview-Prep/senior-nodejs-33-interview-questions/05-part-4-behavioral-and-team-oriented-questions-28-33.md) | ✅ | 360 | Part 4: Behavioral and Team-Oriented Questions (28–33) |
 | `05-Interview-Prep` | [06-part-5-additional-senior-level-preparation.md](05-Interview-Prep/senior-nodejs-33-interview-questions/06-part-5-additional-senior-level-preparation.md) | — | 102 | Part 5: Additional Senior-Level Preparation |
 | `05-Interview-Prep` | [07-part-6-start-a-senior-node-js-mock-interview.md](05-Interview-Prep/senior-nodejs-33-interview-questions/07-part-6-start-a-senior-node-js-mock-interview.md) | — | 25 | Part 6: Start a Senior Node.js Mock Interview |
 | `05-Interview-Prep` | [08-node-js-interview-questions-15-important-questions.md](05-Interview-Prep/senior-nodejs-33-interview-questions/08-node-js-interview-questions-15-important-questions.md) | — | 12 | Node.js Interview Questions – 15 Important Questions with Detailed Answers and Code Exampl |
-| `05-Interview-Prep` | [09-part-1-javascript-and-node-js-fundamentals.md](05-Interview-Prep/senior-nodejs-33-interview-questions/09-part-1-javascript-and-node-js-fundamentals.md) | ✅ | 466 | Part 1: JavaScript and Node.js Fundamentals |
-| `05-Interview-Prep` | [10-part-2-node-js-core-concepts-5-10.md](05-Interview-Prep/senior-nodejs-33-interview-questions/10-part-2-node-js-core-concepts-5-10.md) | ✅ | 711 | Part 2: Node.js Core Concepts (5–10) |
-| `05-Interview-Prep` | [11-part-3-node-js-timers-control-flow-and-architecture.md](05-Interview-Prep/senior-nodejs-33-interview-questions/11-part-3-node-js-timers-control-flow-and-architecture.md) | ✅ | 827 | Part 3: Node.js Timers, Control Flow and Architecture (11–15) |
+| `05-Interview-Prep` | [09-part-1-javascript-and-node-js-fundamentals.md](05-Interview-Prep/senior-nodejs-33-interview-questions/09-part-1-javascript-and-node-js-fundamentals.md) | ✅ | 450 | Part 1: JavaScript and Node.js Fundamentals |
+| `05-Interview-Prep` | [10-part-2-node-js-core-concepts-5-10.md](05-Interview-Prep/senior-nodejs-33-interview-questions/10-part-2-node-js-core-concepts-5-10.md) | ✅ | 687 | Part 2: Node.js Core Concepts (5–10) |
+| `05-Interview-Prep` | [11-part-3-node-js-timers-control-flow-and-architecture.md](05-Interview-Prep/senior-nodejs-33-interview-questions/11-part-3-node-js-timers-control-flow-and-architecture.md) | ✅ | 807 | Part 3: Node.js Timers, Control Flow and Architecture (11–15) |
 | `05-Interview-Prep` | [12-part-4-important-follow-up-questions.md](05-Interview-Prep/senior-nodejs-33-interview-questions/12-part-4-important-follow-up-questions.md) | — | 55 | Part 4: Important Follow-up Questions |
 | `05-Interview-Prep` | [13-node-js-interview-questions-14-questions-with.md](05-Interview-Prep/senior-nodejs-33-interview-questions/13-node-js-interview-questions-14-questions-with.md) | — | 7 | Node.js Interview Questions – 14 Questions with Detailed Answers and Code Examples |
-| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/14-part-1-asynchronous-programming-and-node-js/00-problem-statement.md) | ✅ | 96 | Part 1: Asynchronous Programming and Node.js Internals |
+| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/14-part-1-asynchronous-programming-and-node-js/00-problem-statement.md) | ✅ | 92 | Part 1: Asynchronous Programming and Node.js Internals |
 | `05-Interview-Prep` | [01-solution-1-using-promises.md](05-Interview-Prep/senior-nodejs-33-interview-questions/14-part-1-asynchronous-programming-and-node-js/01-solution-1-using-promises.md) | ✅ | 12 | Solution 1: Using Promises |
-| `05-Interview-Prep` | [02-solution-2-using-async-await.md](05-Interview-Prep/senior-nodejs-33-interview-questions/14-part-1-asynchronous-programming-and-node-js/02-solution-2-using-async-await.md) | ✅ | 341 | Solution 2: Using async/await |
+| `05-Interview-Prep` | [02-solution-2-using-async-await.md](05-Interview-Prep/senior-nodejs-33-interview-questions/14-part-1-asynchronous-programming-and-node-js/02-solution-2-using-async-await.md) | ✅ | 329 | Solution 2: Using async/await |
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/senior-nodejs-33-interview-questions/14-part-1-asynchronous-programming-and-node-js/README.md) | — | 11 | 14-part-1-asynchronous-programming-and-node-js — Multiple Solutions (2 Approaches) |
-| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/15-part-2-express-js-architecture-and-core-concepts/00-problem-statement.md) | — | 22 | Part 2: Express.js Architecture and Core Concepts |
+| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/15-part-2-express-js-architecture-and-core-concepts/00-problem-statement.md) | — | 18 | Part 2: Express.js Architecture and Core Concepts |
 | `05-Interview-Prep` | [01-approach-1-without-separation.md](05-Interview-Prep/senior-nodejs-33-interview-questions/15-part-2-express-js-architecture-and-core-concepts/01-approach-1-without-separation.md) | ✅ | 27 | Approach 1: Without separation |
-| `05-Interview-Prep` | [02-approach-2-separate-app-and-server.md](05-Interview-Prep/senior-nodejs-33-interview-questions/15-part-2-express-js-architecture-and-core-concepts/02-approach-2-separate-app-and-server.md) | ✅ | 380 | Approach 2: Separate app and server |
+| `05-Interview-Prep` | [02-approach-2-separate-app-and-server.md](05-Interview-Prep/senior-nodejs-33-interview-questions/15-part-2-express-js-architecture-and-core-concepts/02-approach-2-separate-app-and-server.md) | ✅ | 372 | Approach 2: Separate app and server |
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/senior-nodejs-33-interview-questions/15-part-2-express-js-architecture-and-core-concepts/README.md) | — | 11 | 15-part-2-express-js-architecture-and-core-concepts — Multiple Solutions (2 Approaches) |
-| `05-Interview-Prep` | [16-part-3-buffers-streams-and-async-await.md](05-Interview-Prep/senior-nodejs-33-interview-questions/16-part-3-buffers-streams-and-async-await.md) | ✅ | 530 | Part 3: Buffers, Streams and Async/Await |
-| `05-Interview-Prep` | [17-part-4-event-loop-non-blocking-i-o-and-concurrency.md](05-Interview-Prep/senior-nodejs-33-interview-questions/17-part-4-event-loop-non-blocking-i-o-and-concurrency.md) | ✅ | 693 | Part 4: Event Loop, Non-Blocking I/O and Concurrency |
+| `05-Interview-Prep` | [16-part-3-buffers-streams-and-async-await.md](05-Interview-Prep/senior-nodejs-33-interview-questions/16-part-3-buffers-streams-and-async-await.md) | ✅ | 518 | Part 3: Buffers, Streams and Async/Await |
+| `05-Interview-Prep` | [17-part-4-event-loop-non-blocking-i-o-and-concurrency.md](05-Interview-Prep/senior-nodejs-33-interview-questions/17-part-4-event-loop-non-blocking-i-o-and-concurrency.md) | ✅ | 677 | Part 4: Event Loop, Non-Blocking I/O and Concurrency |
 | `05-Interview-Prep` | [18-part-5-important-senior-level-follow-up-questions.md](05-Interview-Prep/senior-nodejs-33-interview-questions/18-part-5-important-senior-level-follow-up-questions.md) | — | 52 | Part 5: Important Senior-Level Follow-up Questions |
 | `05-Interview-Prep` | [19-node-js-interview-questions-advanced-concepts-7.md](05-Interview-Prep/senior-nodejs-33-interview-questions/19-node-js-interview-questions-advanced-concepts-7.md) | — | 7 | Node.js Interview Questions – Advanced Concepts (7 Questions) |
-| `05-Interview-Prep` | [20-1-what-is-an-event-emitter-in-node-js.md](05-Interview-Prep/senior-nodejs-33-interview-questions/20-1-what-is-an-event-emitter-in-node-js.md) | ✅ | 227 | 1. What is an Event Emitter in Node.js? |
-| `05-Interview-Prep` | [21-2-how-can-you-enhance-node-js-performance-through.md](05-Interview-Prep/senior-nodejs-33-interview-questions/21-2-how-can-you-enhance-node-js-performance-through.md) | ✅ | 104 | 2. How can you enhance Node.js performance through clustering? |
+| `05-Interview-Prep` | [20-1-what-is-an-event-emitter-in-node-js.md](05-Interview-Prep/senior-nodejs-33-interview-questions/20-1-what-is-an-event-emitter-in-node-js.md) | ✅ | 223 | 1. What is an Event Emitter in Node.js? |
+| `05-Interview-Prep` | [21-2-how-can-you-enhance-node-js-performance-through.md](05-Interview-Prep/senior-nodejs-33-interview-questions/21-2-how-can-you-enhance-node-js-performance-through.md) | ✅ | 100 | 2. How can you enhance Node.js performance through clustering? |
 | `05-Interview-Prep` | [22-1.md](05-Interview-Prep/senior-nodejs-33-interview-questions/22-1.md) | — | 59 | Node.js application process |
-| `05-Interview-Prep` | [23-3-what-is-a-thread-pool-and-which-library-handles.md](05-Interview-Prep/senior-nodejs-33-interview-questions/23-3-what-is-a-thread-pool-and-which-library-handles.md) | ✅ | 106 | 3. What is a Thread Pool, and which library handles it in Node.js? |
-| `05-Interview-Prep` | [24-4-what-is-wasi-and-why-is-it-being-introduced.md](05-Interview-Prep/senior-nodejs-33-interview-questions/24-4-what-is-wasi-and-why-is-it-being-introduced.md) | ✅ | 107 | 4. What is WASI, and why is it being introduced? |
-| `05-Interview-Prep` | [25-5-how-are-worker-threads-different-from-clusters.md](05-Interview-Prep/senior-nodejs-33-interview-questions/25-5-how-are-worker-threads-different-from-clusters.md) | ✅ | 192 | 5. How are Worker Threads different from Clusters? |
-| `05-Interview-Prep` | [26-6-how-do-you-measure-the-duration-of-asynchronous.md](05-Interview-Prep/senior-nodejs-33-interview-questions/26-6-how-do-you-measure-the-duration-of-asynchronous.md) | ✅ | 209 | 6. How do you measure the duration of asynchronous operations? |
-| `05-Interview-Prep` | [27-7-how-do-you-measure-the-performance-of.md](05-Interview-Prep/senior-nodejs-33-interview-questions/27-7-how-do-you-measure-the-performance-of.md) | ✅ | 199 | 7. How do you measure the performance of asynchronous operations? |
+| `05-Interview-Prep` | [23-3-what-is-a-thread-pool-and-which-library-handles.md](05-Interview-Prep/senior-nodejs-33-interview-questions/23-3-what-is-a-thread-pool-and-which-library-handles.md) | ✅ | 102 | 3. What is a Thread Pool, and which library handles it in Node.js? |
+| `05-Interview-Prep` | [24-4-what-is-wasi-and-why-is-it-being-introduced.md](05-Interview-Prep/senior-nodejs-33-interview-questions/24-4-what-is-wasi-and-why-is-it-being-introduced.md) | ✅ | 103 | 4. What is WASI, and why is it being introduced? |
+| `05-Interview-Prep` | [25-5-how-are-worker-threads-different-from-clusters.md](05-Interview-Prep/senior-nodejs-33-interview-questions/25-5-how-are-worker-threads-different-from-clusters.md) | ✅ | 188 | 5. How are Worker Threads different from Clusters? |
+| `05-Interview-Prep` | [26-6-how-do-you-measure-the-duration-of-asynchronous.md](05-Interview-Prep/senior-nodejs-33-interview-questions/26-6-how-do-you-measure-the-duration-of-asynchronous.md) | ✅ | 205 | 6. How do you measure the duration of asynchronous operations? |
+| `05-Interview-Prep` | [27-7-how-do-you-measure-the-performance-of.md](05-Interview-Prep/senior-nodejs-33-interview-questions/27-7-how-do-you-measure-the-performance-of.md) | ✅ | 195 | 7. How do you measure the performance of asynchronous operations? |
 | `05-Interview-Prep` | [28-0-2.md](05-Interview-Prep/senior-nodejs-33-interview-questions/28-0-2.md) | — | 38 | 0.2% |
 | `05-Interview-Prep` | [29-part-7-quick-revision-important-differences.md](05-Interview-Prep/senior-nodejs-33-interview-questions/29-part-7-quick-revision-important-differences.md) | — | 41 | Part 7: Quick Revision – Important Differences |
-| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/00-problem-statement.md) | ✅ | 245 | Senior Node.js Interview Questions – API Design and Production Engineering |
+| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/00-problem-statement.md) | ✅ | 237 | Senior Node.js Interview Questions – API Design and Production Engineering |
 | `05-Interview-Prep` | [01-solution-1-use-asynchronous-apis.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/01-solution-1-use-asynchronous-apis.md) | ✅ | 35 | Solution 1: Use asynchronous APIs |
 | `05-Interview-Prep` | [02-solution-2-use-worker-threads-for-cpu.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/02-solution-2-use-worker-threads-for-cpu.md) | ✅ | 73 | Solution 2: Use Worker Threads for CPU-intensive work |
-| `05-Interview-Prep` | [03-solution-3-use-a-background-job-queue.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/03-solution-3-use-a-background-job-queue.md) | ✅ | 1,011 | Solution 3: Use a background job queue |
+| `05-Interview-Prep` | [03-solution-3-use-a-background-job-queue.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/03-solution-3-use-a-background-job-queue.md) | ✅ | 991 | Solution 3: Use a background job queue |
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/senior-nodejs-33-interview-questions/30-senior-node-js-interview-questions-api-design-and/README.md) | — | 12 | 30-senior-node-js-interview-questions-api-design-and — Multiple Solutions (3 Approaches) |
 | `05-Interview-Prep` | [31-final-revision-all-seven-questions.md](05-Interview-Prep/senior-nodejs-33-interview-questions/31-final-revision-all-seven-questions.md) | — | 41 | Final revision – All seven questions |
-| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/00-problem-statement.md) | ✅ | 1,023 | Senior Node.js Interview Questions – Express.js Production Architecture |
+| `05-Interview-Prep` | [00-problem-statement.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/00-problem-statement.md) | ✅ | 995 | Senior Node.js Interview Questions – Express.js Production Architecture |
 | `05-Interview-Prep` | [01-approach-1-express-rate-limiter.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/01-approach-1-express-rate-limiter.md) | ✅ | 34 | Approach 1: Express rate limiter |
 | `05-Interview-Prep` | [02-approach-2-different-limits-for-different-apis.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/02-approach-2-different-limits-for-different-apis.md) | ✅ | 23 | Approach 2: Different limits for different APIs |
-| `05-Interview-Prep` | [03-approach-3-distributed-rate-limiting-with-redis.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/03-approach-3-distributed-rate-limiting-with-redis.md) | ✅ | 368 | Approach 3: Distributed rate limiting with Redis |
+| `05-Interview-Prep` | [03-approach-3-distributed-rate-limiting-with-redis.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/03-approach-3-distributed-rate-limiting-with-redis.md) | ✅ | 360 | Approach 3: Distributed rate limiting with Redis |
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/senior-nodejs-33-interview-questions/32-senior-node-js-interview-questions-express-js/README.md) | — | 12 | 32-senior-node-js-interview-questions-express-js — Multiple Solutions (3 Approaches) |
 | `05-Interview-Prep` | [33-final-revision-9-express-js-interview-questions.md](05-Interview-Prep/senior-nodejs-33-interview-questions/33-final-revision-9-express-js-interview-questions.md) | — | 31 | Final revision – 9 Express.js interview questions |
-| `05-Interview-Prep` | [34-senior-node-js-interview-preparation-production.md](05-Interview-Prep/senior-nodejs-33-interview-questions/34-senior-node-js-interview-preparation-production.md) | ✅ | 551 | Senior Node.js Interview Preparation – Production & System Design |
-| `05-Interview-Prep` | [35-12.md](05-Interview-Prep/senior-nodejs-33-interview-questions/35-12.md) | ✅ | 1,222 | Common monitoring tools |
+| `05-Interview-Prep` | [34-senior-node-js-interview-preparation-production.md](05-Interview-Prep/senior-nodejs-33-interview-questions/34-senior-node-js-interview-preparation-production.md) | ✅ | 535 | Senior Node.js Interview Preparation – Production & System Design |
+| `05-Interview-Prep` | [35-12.md](05-Interview-Prep/senior-nodejs-33-interview-questions/35-12.md) | ✅ | 1,190 | Common monitoring tools |
 | `05-Interview-Prep` | [36-final-senior-level-revision-sheet.md](05-Interview-Prep/senior-nodejs-33-interview-questions/36-final-senior-level-revision-sheet.md) | — | 48 | Final senior-level revision sheet |
-| `05-Interview-Prep` | [37-senior-node-js-interview-preparation-production.md](05-Interview-Prep/senior-nodejs-33-interview-questions/37-senior-node-js-interview-preparation-production.md) | ✅ | 1,770 | Senior Node.js Interview Preparation – Production Troubleshooting |
+| `05-Interview-Prep` | [37-senior-node-js-interview-preparation-production.md](05-Interview-Prep/senior-nodejs-33-interview-questions/37-senior-node-js-interview-preparation-production.md) | ✅ | 1,722 | Senior Node.js Interview Preparation – Production Troubleshooting |
 | `05-Interview-Prep` | [38-final-revision-12-production-troubleshooting.md](05-Interview-Prep/senior-nodejs-33-interview-questions/38-final-revision-12-production-troubleshooting.md) | — | 31 | Final revision – 12 production troubleshooting questions |
 | `05-Interview-Prep` | [README.md](05-Interview-Prep/senior-nodejs-33-interview-questions/README.md) | — | 46 | Senior-NodeJS-33-Interview-Questions |
-| `06-Architecture-and-Scaling` | [01-cdn-content-delivery-network.md](06-Architecture-and-Scaling/01-cdn-content-delivery-network.md) | ✅ | 180 | CDN (Content Delivery Network) – Senior React / Node.js Interview Notes |
+| `06-Architecture-and-Scaling` | [01-cdn-content-delivery-network.md](06-Architecture-and-Scaling/01-cdn-content-delivery-network.md) | ✅ | 177 | CDN (Content Delivery Network) – Senior React / Node.js Interview Notes |
 | `06-Architecture-and-Scaling` | [02-caching.md](06-Architecture-and-Scaling/02-caching.md) | — | 310 | Caching |
 | `06-Architecture-and-Scaling` | [03-software-architect-mindmap.md](06-Architecture-and-Scaling/03-software-architect-mindmap.md) | — | 201 | Senior-Level Nuances (How This Maps to Modern Full-Stack Architecture) |
 | `06-Architecture-and-Scaling` | [04-factor-app.md](06-Architecture-and-Scaling/04-factor-app.md) | ✅ | 333 | How This Applies to a Typical React + Node.js Stack |

@@ -37,7 +37,7 @@ npm install --save react-phone-number-input
 
 #### 3. Implement the Component
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";

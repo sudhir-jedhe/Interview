@@ -95,7 +95,7 @@ In a real application, authenticate dashboard connections and authorize access t
 
 ### **4. React frontend example**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import { io } from "socket.io-client";
 

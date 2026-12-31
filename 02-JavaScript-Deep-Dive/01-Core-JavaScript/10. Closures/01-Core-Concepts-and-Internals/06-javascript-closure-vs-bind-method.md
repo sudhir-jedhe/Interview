@@ -177,7 +177,7 @@ boundArrow(); // Still uses lexical this
 
 Suppose we have a class component:
 
-```javascript
+```jsx
 class User extends React.Component {
   constructor(props) {
     super(props);

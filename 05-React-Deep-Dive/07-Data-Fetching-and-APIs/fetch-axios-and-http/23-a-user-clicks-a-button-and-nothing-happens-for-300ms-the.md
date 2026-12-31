@@ -251,7 +251,7 @@ If the API call hasn't even been invoked, investigate the click handler and its 
 
 Consider this implementation:
 
-```javascript
+```jsx
 function SubmitButton() {
   const handleSubmit = async () => {
     const token = await getFreshToken();

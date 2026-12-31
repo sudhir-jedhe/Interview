@@ -28,7 +28,6 @@ Verify in DevTools Console: `window.crossOriginIsolated === true`.
 
 ## 3. Self-Check Question
 ### Q1. Why can't you call `Atomics.wait()` on the browser's main UI thread?
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `Atomics.wait()` **synchronously blocks** the calling thread until notified—blocking the main thread would freeze the entire browser tab, so browsers throw a `TypeError`. Use it inside Workers, or use `Atomics.waitAsync()` on the main thread.
-</details>

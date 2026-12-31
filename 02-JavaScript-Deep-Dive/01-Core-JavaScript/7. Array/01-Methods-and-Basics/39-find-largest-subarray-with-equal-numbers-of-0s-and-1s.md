@@ -119,16 +119,12 @@ console.log(solution([0, 0, 1, 0, 0, 0, 1, 1]));  // Output: 6
 console.log(solution([0, 1, 1, 0, 1, 1, 1, 0]));  // Output: 4
 ```
 
-<details><summary>Show Expected Output</summary>
+> **Expected Output:**
 
-
-```
+```text
 6  // Longest subarray is [1, 0, 0, 0, 1, 1] (Length 6)
 4  // Longest subarray is [1, 0, 1, 0] (Length 4)
 ```
-
-
-</details>
 
 ### Conclusion
 

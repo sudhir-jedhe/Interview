@@ -1,6 +1,6 @@
 ## Why does the build fail?
 
-```
+```text
 app/
   dashboard/
     page.jsx     // renders the dashboard UI

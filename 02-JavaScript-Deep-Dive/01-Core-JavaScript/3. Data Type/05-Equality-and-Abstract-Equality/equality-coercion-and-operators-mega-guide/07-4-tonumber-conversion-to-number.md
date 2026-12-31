@@ -11,7 +11,7 @@ Developers commonly trigger numeric conversion through:
 
 ### **A. String to Number**
 
-```
+```js
 console.log(Number("100"));
 // 100
 
@@ -33,7 +33,7 @@ console.log(Number("10abc"));
 
 ### **B. Boolean to Number**
 
-```
+```js
 console.log(Number(true));
 // 1
 
@@ -43,7 +43,7 @@ console.log(Number(false));
 
 ### **C. Null and Undefined**
 
-```
+```js
 console.log(Number(null));
 // 0
 
@@ -55,7 +55,7 @@ console.log(Number(undefined));
 
 Arrays are first converted to primitives.
 
-```
+```js
 console.log(Number([]));
 // 0
 
@@ -80,7 +80,7 @@ Explanation:
 
 ### **E. Object to Number**
 
-```
+```js
 console.log(Number({}));
 // NaN
 
@@ -94,7 +94,7 @@ console.log(Number({
 
 ### **F. BigInt and Symbol**
 
-```
+```js
 console.log(Number(100n));
 // 100
 
@@ -107,7 +107,7 @@ Important distinction:
 * `Number(100n)` explicitly converts BigInt to Number.
 * Unary plus does not accept BigInt.
 
-```
+```js
 console.log(+100n);
 // TypeError
 ```

@@ -61,3 +61,4 @@ function addFrequencyToCharacter(s) {
 // Driver Code
 var str = "geeks";
 addFrequencyToCharacter(str.split(""));
+```

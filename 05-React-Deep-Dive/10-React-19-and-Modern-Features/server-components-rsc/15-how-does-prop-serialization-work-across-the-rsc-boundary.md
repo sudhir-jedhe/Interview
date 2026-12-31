@@ -8,7 +8,7 @@ Because Server Components run in Node.js/Edge environments while Client Componen
 
 Unlike standard `JSON.stringify`, React’s Flight serializer encodes a structured, streamed string format using special prefix identifiers:
 
-```
+```text
 [ Server Component ]
         │
         ▼  Serializes Props & Virtual DOM to Flight Stream

@@ -4,7 +4,7 @@ Node.js is built around asynchronous I/O, and getting error handling wrong in as
 
 ## Folder structure
 
-```
+```text
 10-async-error-handling/
   theory/          Core concepts, one focused file per topic
   snippets/         Standalone, runnable code snippets with explanations

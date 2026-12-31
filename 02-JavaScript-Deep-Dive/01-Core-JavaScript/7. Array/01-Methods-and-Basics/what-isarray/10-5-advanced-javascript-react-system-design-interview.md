@@ -346,7 +346,7 @@ function throttle(callback, delay) {
 
 ### **React example**
 
-```javascript
+```jsx
 import { useEffect, useMemo, useState } from 'react';
 
 function SearchBox() {
@@ -650,7 +650,7 @@ GET /api/customers?limit=50&cursor=abc123
 
 Example response:
 
-```javascript
+```json
 {
     "items": [
         {
@@ -698,7 +698,7 @@ Deduplicate by customer ID
 
 ### **Complete React implementation**
 
-```javascript
+```jsx
 import React, {
     useState,
     useEffect,

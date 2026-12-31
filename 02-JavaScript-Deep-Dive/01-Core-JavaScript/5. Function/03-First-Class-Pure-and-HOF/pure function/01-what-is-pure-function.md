@@ -777,13 +777,9 @@ function reducer(
 
 ### Q1. What is a Pure Function?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A function that always returns the same output for the same input and has no side effects.
-
-
-</details>
 
 ***
 
@@ -1160,7 +1156,7 @@ This is especially important for senior React developers.
 
 ### **Bad approach: Mutating state**
 
-```javascript
+```jsx
 function ProductList() {
   const [items, setItems] = useState([
     { id: 1, name: "Laptop" }
@@ -1192,7 +1188,7 @@ Problems:
 
 ### **Good approach: Immutable update**
 
-```javascript
+```jsx
 function ProductList() {
   const [items, setItems] = useState([
     { id: 1, name: "Laptop" }
@@ -1396,7 +1392,7 @@ This is a pure calculation.
 
 Inside React:
 
-```javascript
+```jsx
 function Cart({ items }) {
   const total = useMemo(() => {
     return calculateTotal(items);

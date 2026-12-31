@@ -14,7 +14,7 @@ JavaScript uses two linked protocols to handle iteration:
 * **`value`**: The current element in the sequence.
 * **`done`**: A boolean that is `false` while iterating and `true` once the sequence finishes.
 
-```
+```text
 ┌───────────────────────────────┐
 │       Iterable Object         │
 │  (e.g., Array, Set, Map)      │

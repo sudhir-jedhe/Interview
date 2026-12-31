@@ -2,7 +2,7 @@
 
 ## Question 26. What is IIFE (Immediately Invoked Function Expression) and how it can be useful?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 #### Definition
 
@@ -76,6 +76,4 @@ Variables and functions that you declare inside an IIFE are not visible to the o
 - Use it in closures, when you use closures in loops.
 - IIFE is the basis of in the module pattern in ES5
   code, it helps to prevent polluting the global scope and provide the module interface to the outside.
-
-</details>
 

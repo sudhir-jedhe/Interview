@@ -20,6 +20,8 @@
 ```js
 console.log(1 < 2 < 3, 3 > 2 > 1);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `true false` — Left-to-right: `(3 > 2) > 1` → `true > 1` → `1 > 1` → `false`!
-</details>
+

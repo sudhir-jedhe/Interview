@@ -369,7 +369,7 @@ While both **React JSX** and **`lit-html`** (the rendering engine behind Lit) en
 
 Both frameworks protect against Cross-Site Scripting (XSS) by default, but they achieve this through different compile-time and runtime guarantees.
 
-```
+```text
 React JSX (Compile-time transformation to JS objects)
 JSX Code  -->  React.createElement()  -->  Virtual DOM Tree  -->  Escape & Mount
 

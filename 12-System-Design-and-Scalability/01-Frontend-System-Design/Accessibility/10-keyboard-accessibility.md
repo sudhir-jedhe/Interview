@@ -680,7 +680,7 @@ root.render(
 
 Once initialized, start your local development server (`npm start` or `npm run dev`) and open the **Browser Developer Tools Console** (`F12` / `Cmd + Option + I`).
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │  DEVELOPER BROWSER CONSOLE OUTPUT                                            │
 │                                                                              │

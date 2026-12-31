@@ -51,3 +51,4 @@ const text = "Hello Geeks!";
 const charToCount = "H";
 
 console.log(countFrequency(text, charToCount));
+```

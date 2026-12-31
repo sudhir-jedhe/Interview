@@ -6,7 +6,7 @@ Both control search engine crawler behavior, but they operate at fundamentally d
 
 A single plain-text file at the site root (`https://example.com/robots.txt`) telling crawlers which **paths** they may or may not **crawl** (fetch) at all:
 
-```
+```text
 User-agent: *
 Disallow: /admin/
 Disallow: /cart/
@@ -36,7 +36,7 @@ Sitemap: https://example.com/sitemap.xml
 
 ## The classic trap: `robots.txt` blocking a page that also has `noindex`
 
-```
+```text
 # robots.txt
 Disallow: /old-promo/
 ```

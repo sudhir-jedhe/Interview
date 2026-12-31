@@ -5,8 +5,8 @@
 
 ## Sub-Modules
 
-- [Vite-Module-Federation](Vite-Module-Federation/) (`5` notes)
-- [micro-frontend-admin-portal-main](micro-frontend-admin-portal-main/) (`3` notes)
+- [Vite-Module-Federation](Vite-Module-Federation/README.md) (`5` notes)
+- [micro-frontend-admin-portal-main](micro-frontend-admin-portal-main/README.md) (`3` notes)
 - [react-microfrontends-frontend-system-design](react-microfrontends-frontend-system-design/) (`3` notes)
 
 ## Recommended Sequential Study Order

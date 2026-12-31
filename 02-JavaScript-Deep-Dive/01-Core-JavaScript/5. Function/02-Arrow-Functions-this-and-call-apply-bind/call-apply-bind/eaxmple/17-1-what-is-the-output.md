@@ -14,15 +14,11 @@ const bound = show.bind(obj);
 bound.call({ name: "Alice" });
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John
 ```
-
-
-</details>
 
 ### Why?
 

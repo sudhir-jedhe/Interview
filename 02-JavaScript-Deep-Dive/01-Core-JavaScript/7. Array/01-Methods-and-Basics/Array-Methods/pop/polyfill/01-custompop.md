@@ -56,8 +56,7 @@ console.log(removed);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
@@ -66,9 +65,6 @@ console.log(arr);
 ```
 
 ***
-
-
-</details>
 
 # Custom `pop()` Implementation
 
@@ -97,8 +93,7 @@ console.log(removed);
 console.log(numbers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 30
@@ -107,9 +102,6 @@ console.log(numbers);
 ```
 
 ***
-
-
-</details>
 
 # How It Works
 
@@ -342,16 +334,12 @@ console.log(removed);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
 []
 ```
-
-
-</details>
 
 ### Why?
 

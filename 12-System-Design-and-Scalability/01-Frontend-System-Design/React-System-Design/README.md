@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[AsyncCallbackEngine/](AsyncCallbackEngine/) · [Explain your Git workflow, CI/](Explain%20your%20Git%20workflow%2C%20CI/) · [Rendering Pattern/](Rendering%20Pattern/) · [Search with Autocomplete/](Search%20with%20Autocomplete/) · [TickTockToe/](TickTockToe/) · [accordion-group-in-react/](accordion-group-in-react/README.md) · [clearAllTimeout/](clearAllTimeout/) · [enterprise-scenarios-1-to-7/](enterprise-scenarios-1-to-7/README.md) · [imagegalary/](imagegalary/README.md) · [infinite scroll with cursor/](infinite%20scroll%20with%20cursor/) · [listvirtulaization/](listvirtulaization/README.md) · [nested comment/](nested%20comment/) · [optimization-technique/](optimization-technique/README.md) · [styling/](styling/README.md) · [web-security/](web-security/README.md)
+[AsyncCallbackEngine/](AsyncCallbackEngine/) · [Explain your Git workflow, CI/](Explain%20your%20Git%20workflow%2C%20CI/) · [Rendering Pattern/](Rendering%20Pattern/README.md) · [Search with Autocomplete/](Search%20with%20Autocomplete/) · [TickTockToe/](TickTockToe/) · [accordion-group-in-react/](accordion-group-in-react/README.md) · [clearAllTimeout/](clearAllTimeout/) · [enterprise-scenarios-1-to-7/](enterprise-scenarios-1-to-7/README.md) · [imagegalary/](imagegalary/README.md) · [infinite scroll with cursor/](infinite%20scroll%20with%20cursor/) · [listvirtulaization/](listvirtulaization/README.md) · [nested comment/](nested%20comment/) · [optimization-technique/](optimization-technique/README.md) · [styling/](styling/README.md) · [web-security/](web-security/README.md)
 
 ## Study Sequence
 

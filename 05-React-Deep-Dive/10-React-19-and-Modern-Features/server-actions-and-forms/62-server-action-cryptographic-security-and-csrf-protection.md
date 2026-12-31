@@ -12,7 +12,7 @@ When you write `'use server'` on an exported function or inside a component:
 * It replaces the function with an **Action Reference** containing a cryptographically derived hash ID (e.g., `7f8a9b2c3d4e5f...`).
 * The build system creates an internal server-side manifest mapping this action ID to the actual executable module code on the server.
 
-```
+```js
 [Build Phase]
   'use server' export function updateEmail() { ... }
          │

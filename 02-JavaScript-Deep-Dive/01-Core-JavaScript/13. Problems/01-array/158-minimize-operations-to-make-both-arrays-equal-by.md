@@ -63,3 +63,4 @@ let N = a.length;
 document.write(minOperations(a, b, N));
 
 // This code is contributed by Samim Hossain Mondal.
+```

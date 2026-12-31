@@ -480,7 +480,7 @@ This concept is particularly useful when working with React event handlers and c
 
 Consider:
 
-```javascript
+```jsx
 class UserProfile extends React.Component {
   constructor(props) {
     super(props);
@@ -528,7 +528,7 @@ handleClick = () => {
 
 **Solution 3: Bind when passing the callback**
 
-```javascript
+```jsx
 <button onClick={this.handleClick.bind(this)}>
   Show Name
 </button>

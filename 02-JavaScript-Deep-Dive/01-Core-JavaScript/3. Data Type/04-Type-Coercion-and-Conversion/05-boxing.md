@@ -21,15 +21,11 @@ console.log(length);
 
 4. **Garbage Collection**: After the value `length` is extracted, the **boxed `String` object** is discarded and garbage collected. The primitive string `"Sudhir"` is now treated as a primitive again.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 console.log(length);  // Output: 6
 ```
-
-
-</details>
 
 ### Boxing Behavior in Detail
 

@@ -14,7 +14,7 @@ console.log('after pushState, path:', location.pathname);
 
 **Answer:**
 
-```
+```text
 before pushState
 after pushState, path: /new-path
 ```

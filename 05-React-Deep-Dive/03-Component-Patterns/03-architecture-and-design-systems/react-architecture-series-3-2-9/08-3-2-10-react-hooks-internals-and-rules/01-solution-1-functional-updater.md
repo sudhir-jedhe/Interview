@@ -1,6 +1,6 @@
 ### **Solution 1: Functional updater**
 
-```
+```jsx
 function Timer() {
   const [count, setCount] = useState(0);
 

@@ -24,4 +24,4 @@ let arr2 = [4, 5, 6];
 let newArr = arr1.concat(arr2.
     filter((item) => arr1.indexOf(item) < 0));
 console.log(newArr);
-
+```

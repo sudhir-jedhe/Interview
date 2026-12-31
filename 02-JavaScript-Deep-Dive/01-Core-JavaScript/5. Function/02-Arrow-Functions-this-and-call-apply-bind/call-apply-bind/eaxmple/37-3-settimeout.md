@@ -14,15 +14,11 @@ const obj = {
 obj.show();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
 ```
-
-
-</details>
 
 ### Fix
 

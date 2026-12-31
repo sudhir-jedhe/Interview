@@ -90,7 +90,7 @@ export default Timer;
 
 When the timer is started, you will see the number of seconds increment every second.
 
-```
+```text
 Timer: 5 seconds
 
 [ Start ] [ Stop ] [ Reset ]

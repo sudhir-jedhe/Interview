@@ -20,7 +20,7 @@ Each method has different pricing logic.
 
 ### **Example 1: Without Strategy Pattern**
 
-```
+```js
 function calculateDelivery(type, amount) {
   if (type === "standard") {
     return amount + 50;
@@ -42,7 +42,7 @@ As more delivery options are added, the function becomes increasingly difficult 
 
 ### **Example 2: With Strategy Pattern**
 
-```
+```js
 const deliveryStrategies = {
   standard(amount) {
     return amount + 50;
@@ -70,7 +70,7 @@ function calculateDelivery(type, amount) {
 
 Usage:
 
-```
+```js
 console.log(calculateDelivery("standard", 1000));
 // 1050
 
@@ -85,7 +85,7 @@ console.log(calculateDelivery("sameDay", 1000));
 
 Suppose your checkout page supports multiple payment methods.
 
-```
+```js
 // paymentStrategies.js
 
 export const paymentStrategies = {
@@ -117,7 +117,7 @@ export const paymentStrategies = {
 
 React component:
 
-```
+```jsx
 import { useState } from "react";
 import { paymentStrategies } from "./paymentStrategies.js";
 

@@ -16,3 +16,4 @@ export const removeValues = (arr1, arr2) => {
   }
   return arr1;
 };
+```

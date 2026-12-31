@@ -520,7 +520,7 @@ For payment forms, the first approach is generally more usable. The user can ver
 
 ### **React implementation: Format while typing, mask on blur**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function formatCardNumber(value) {
@@ -661,7 +661,7 @@ The cursor must move according to the number of actual digits before it, not sim
 
 ### **React example**
 
-```javascript
+```jsx
 import React, { useRef, useState } from "react";
 
 function formatCard(value) {
@@ -1220,7 +1220,7 @@ On mobile devices, users should get a numeric keyboard rather than a general tex
 
 Use:
 
-```javascript
+```html
 <input
   type="text"
   inputMode="numeric"
@@ -1247,7 +1247,7 @@ Browsers and password managers may automatically populate payment details.
 
 Use the standard autocomplete attribute:
 
-```javascript
+```html
 <input
   type="text"
   name="cardNumber"
@@ -1295,7 +1295,7 @@ If you format the input after every intermediate event, you can interrupt the us
 
 ### **Example**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function CardInput() {
@@ -1388,7 +1388,7 @@ Hide sensitive digits while preserving the last four.
 
 ### **React implementation**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function formatCardNumber(rawValue) {

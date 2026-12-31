@@ -30,7 +30,7 @@ Let’s compare `useState` and `useReducer` for managing a counter:
 
 #### **Using `useState`**
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 const CounterWithUseState = () => {
@@ -55,7 +55,7 @@ Here, `useState` is used to manage the `count` state. The `increment` and `decre
 
 #### **Using `useReducer`**
 
-```javascript
+```jsx
 import React, { useReducer } from 'react';
 
 // Reducer function
@@ -125,7 +125,7 @@ For example, in large forms, managing state through a `useReducer` with actions 
 
 Here’s an example of using `useReducer` to manage a form with multiple fields and actions.
 
-```javascript
+```jsx
 import React, { useReducer } from 'react';
 
 // Reducer function for form state

@@ -182,8 +182,7 @@ test();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 -> Network fetch #1 running...
@@ -194,9 +193,6 @@ Call 3 (Stale - Instant): { version: 1, timestamp: ... }
 Call 4 (After Revalidation): { version: 2, timestamp: ... }
 
 ```
-
-
-</details>
 
 ---
 

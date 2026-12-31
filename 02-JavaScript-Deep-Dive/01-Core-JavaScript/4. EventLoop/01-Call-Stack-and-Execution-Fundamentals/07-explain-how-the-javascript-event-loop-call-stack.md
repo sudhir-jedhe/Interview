@@ -51,7 +51,7 @@ A standard queue for heavier, discrete asynchronous tasks.
 
 The **Event Loop** is a continuous, single-threaded loop running inside the browser or Node.js runtime. Its job is to monitor the Call Stack and move tasks from the queues onto the Call Stack when it is empty.
 
-```
+```text
        ┌────────────────────────────────────────────────────────┐
        │                       CALL STACK                       │
        └───────────────────────────▲────────────────────────────┘
@@ -201,8 +201,7 @@ console.log('End');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -221,9 +220,6 @@ B
 4. The `await` keyword pauses execution of `foo()` and schedules everything *below* the `await` line into the **Microtask Queue**.
 5. Control returns to the main thread $\rightarrow$ logs `'End'`.
 6. Call Stack becomes empty $\rightarrow$ Event Loop picks up microtask $\rightarrow$ logs `'B'`.
-
-
-</details>
 
 ---
 
@@ -290,8 +286,7 @@ function third() {
 first();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 First
@@ -313,9 +308,6 @@ Call Stack execution:
 ```
 
 **Interview point:** JavaScript runs synchronous code on the current execution thread. A long-running synchronous function blocks that thread, preventing other JavaScript callbacks and browser rendering work from progressing.
-
-
-</details>
 
 ### **B. Web APIs / Runtime APIs**
 
@@ -344,8 +336,7 @@ setTimeout(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -356,9 +347,6 @@ Timer completed
 The timer is managed by the host environment. When its delay expires, its callback becomes eligible to run as a task.
 
 Important: the callback is not pushed directly onto the Call Stack while other JavaScript is executing. It must wait until the runtime can schedule it.
-
-
-</details>
 
 ### **C. Microtask Queue**
 
@@ -389,8 +377,7 @@ queueMicrotask(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -430,9 +417,6 @@ Microtask 1
 Microtask 2
 Microtask 3
 ```
-
-
-</details>
 
 ### **D. Macrotask Queue (Task Queue)**
 
@@ -528,8 +512,7 @@ Promise.resolve()
 console.log("5: Sync");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1: Sync
@@ -555,9 +538,6 @@ console.log("5: Sync");
 | 10   | Execute timer callback                     | Prints `2: Macrotask`        |
 
 **Interview takeaway:** Promise chaining can create multiple microtasks. Each `.then()` callback executes as a separate Promise reaction job.
-
-
-</details>
 
 ## **4. Important differences: Microtasks vs Tasks**
 
@@ -628,8 +608,7 @@ foo();
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -652,9 +631,6 @@ B
 9. The microtask checkpoint resumes `foo()` and prints `B`.
 
 One important correction to your original note: `await` does not literally move the remaining code into a queue as a callback. The JavaScript runtime suspends the async function and schedules its continuation through Promise job machinery.
-
-
-</details>
 
 ## **6. requestAnimationFrame() — important correction**
 
@@ -722,7 +698,7 @@ Also, since Node.js 20, timer processing behavior changed with the libuv update.
 
 Consider a React page that fetches customer information and displays a loading state.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function CustomerProfile() {

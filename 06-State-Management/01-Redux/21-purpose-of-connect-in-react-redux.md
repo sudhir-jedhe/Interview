@@ -27,7 +27,7 @@ In return, `connect()` creates a higher-order component (HOC) that wraps the giv
 
 ### **Basic Syntax of `connect()`**
 
-```javascript
+```jsx
 import { connect } from "react-redux";
 
 const MyComponent = ({ value, increment }) => {
@@ -102,7 +102,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(MyComponent);
 
 For **class components**, `connect()` is essential to accessing the Redux state. It is used to map state to props and dispatch actions.
 
-```javascript
+```jsx
 // Using connect in a class component
 import React, { Component } from "react";
 import { connect } from "react-redux";
@@ -136,7 +136,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(Counter);
 
 In modern React, **functional components** and **hooks** are often used. You can use `useSelector` to get state and `useDispatch` to dispatch actions. However, `connect()` is still used if you prefer to avoid hooks or want to optimize re-renders (though hooks are now more common).
 
-```javascript
+```jsx
 // Using connect in a functional component (without hooks)
 import React from "react";
 import { connect } from "react-redux";

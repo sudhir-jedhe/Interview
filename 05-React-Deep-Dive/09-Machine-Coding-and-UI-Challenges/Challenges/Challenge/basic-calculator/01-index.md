@@ -186,7 +186,7 @@ Calculator
 
 For React, I recommend using a reducer because calculator operations involve multiple related state values.
 
-```javascript
+```jsx
 
 import React, { useReducer } from "react";
 

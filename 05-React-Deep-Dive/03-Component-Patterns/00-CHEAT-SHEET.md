@@ -15,6 +15,8 @@
 
 ## 2. Self-Check
 ### Q1. Do Error Boundaries catch errors inside event handlers or `async` callbacks?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 **No.** They only catch errors during rendering, lifecycle methods, and constructors of child components. Handle event/async errors with `try`/`catch`.
-</details>
+

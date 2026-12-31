@@ -9,8 +9,7 @@ In this case, where every element appears exactly three times except for one, wh
 1. Iterate over each bit (from 0 to 31 for a 32-bit number) and count how many times the bit is set across all numbers.
 2. If a bit appears a number of times that is not divisible by 3, it must belong to the unique number that appears only once.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function singleNumber(nums) {
@@ -34,9 +33,6 @@ console.log(singleNumber(nums1)); // Output: 3
 const nums2 = [0, 1, 0, 1, 0, 1, 99];
 console.log(singleNumber(nums2)); // Output: 99
 ```
-
-
-</details>
 
 ### **Explanation of the Above Code**
 

@@ -4,14 +4,14 @@ Operator precedence determines which operator is evaluated first when an express
 
 For example:
 
-```
+```js
 console.log(10 + 5 * 2);
 // 20
 ```
 
 Multiplication has higher precedence than addition.
 
-```
+```js
 console.log((10 + 5) * 2);
 // 30
 ```
@@ -46,35 +46,35 @@ Listed from higher precedence to lower precedence. This is a practical subset, n
 
 ### **Example 1: Arithmetic precedence**
 
-```
+```js
 console.log(10 + 20 * 3);
 // 70
 ```
 
 Multiplication happens first:
 
-```
+```text
 10 + 60;
 // 70
 ```
 
 ### **Example 2: Logical precedence**
 
-```
+```js
 console.log(true || false && false);
 // true
 ```
 
 `&&` has higher precedence than `||`.
 
-```
+```text
 true || (false && false);
 // true
 ```
 
 ### **Example 3: Comparison and logical operators**
 
-```
+```js
 const age = 25;
 const hasPermission = true;
 
@@ -88,14 +88,14 @@ Comparison happens before logical AND.
 
 Exponentiation is right-associative.
 
-```
+```js
 console.log(2 ** 3 ** 2);
 // 512
 ```
 
 Evaluation:
 
-```
+```text
 2 ** (3 ** 2);
 // 2 ** 9
 // 512
@@ -105,7 +105,7 @@ Evaluation:
 
 Assignment is right-associative.
 
-```
+```js
 let a, b, c;
 
 a = b = c = 10;
@@ -120,14 +120,14 @@ You cannot directly mix nullish coalescing with logical AND or OR without parent
 
 Incorrect:
 
-```
+```js
 const result = null ?? false || true;
 // SyntaxError
 ```
 
 Correct:
 
-```
+```js
 const result = (null ?? false) || true;
 
 console.log(result);
@@ -136,7 +136,7 @@ console.log(result);
 
 Or:
 
-```
+```js
 const result = null ?? (false || true);
 
 console.log(result);

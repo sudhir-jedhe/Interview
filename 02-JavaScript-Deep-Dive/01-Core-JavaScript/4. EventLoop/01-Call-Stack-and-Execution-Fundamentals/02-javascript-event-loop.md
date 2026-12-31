@@ -660,7 +660,7 @@ Remember: `startTransition` changes React update priority. It does not move CPU-
 
 ### **Scenario B: Why does this log the old state?**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 

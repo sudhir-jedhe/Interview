@@ -20,7 +20,7 @@
 
 For a SaaS application supporting millions of active users, adopt a **Monorepo architecture** (using Turborepo or Nx) managed as a **Modular Monolith** or **Microfrontends** (via Webpack Module Federation or Vite Federation) depending on team distribution.
 
-```
+```text
 apps/
 ├── web/                  # Core SaaS Web Application (Next.js / React)
 ├── admin/                # Internal Admin Portal
@@ -50,7 +50,7 @@ packages/
 
 ### Testing Matrix
 
-```
+```text
                  /  E2E (Playwright)  \           -> Core User Journeys
                 / Integration (RTL)    \          -> Feature Workflows & Hooks
                / Unit (Vitest/Jest)     \         -> Pure Business Logic & Utils
@@ -75,7 +75,7 @@ packages/
 
 Architecting an offline-first PWA requires treating the local storage as the primary source of truth for the UI and treating the network as an asynchronous synchronization channel.
 
-```
+```text
 [ UI Layer ] <---> [ Local Database (IndexedDB) ] <---> [ Sync Engine ] <---> [ Network / Backend ]
 
 ```
@@ -239,7 +239,7 @@ async function processLargeDataset(items: Array<any>) {
 
 Architectural decisions regarding data fetching location dictate the latency, freshness, infrastructure overhead, and security of a Next.js application.
 
-```
+```text
                                   [ User Request ]
                                          |
                             Does it require SEO / Pre-render?
@@ -318,7 +318,7 @@ Optimizing Core Web Vitals (LCP, CLS, INP) requires targeting the exact renderin
 
 Protecting modern client-side applications requires a defense-in-depth model across headers, code execution, storage, and build chains.
 
-```
+```text
 [ HTTP Headers / Policy Layer ] -> CSP, SameSite, X-Frame-Options
        |
 [ Storage & Token Management ] -> HttpOnly, Secure Cookies vs. Memory

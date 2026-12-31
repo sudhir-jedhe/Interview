@@ -6,7 +6,7 @@ Instead of waiting for every asynchronous database query or API call to complete
 
 ### End-to-End Coordination Flow
 
-```
+```text
 [ HTTP Request Arrives ]
         │
         ├── 1. Initial Flush (Immediate Shell)

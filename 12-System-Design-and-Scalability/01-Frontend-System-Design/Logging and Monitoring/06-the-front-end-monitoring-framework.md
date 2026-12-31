@@ -6,7 +6,7 @@ Because front-end applications run across thousands of untrusted user devices (v
 
 ## The Front-End Monitoring Framework
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                   FRONT-END LOGGING & MONITORING DOMAINS                    │
 │                                                                             │
@@ -172,7 +172,7 @@ export function reportWebVitals() {
 
 When an error occurs, knowing *only* the error message is often insufficient to reproduce the bug. Modern front-end monitoring tools capture **Breadcrumbs**—a chronological timeline of events leading up to the error:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         CHRONOLOGICAL BREADCRUMB TIMELINE                   │
 │                                                                             │

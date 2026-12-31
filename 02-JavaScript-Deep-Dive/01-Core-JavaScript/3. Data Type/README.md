@@ -55,7 +55,7 @@ flowchart LR
 8. [08-javascript-nan.md](01-Data-Types-and-Primitives/08-javascript-nan.md)
 9. [09-data-types.md](01-Data-Types-and-Primitives/09-data-types.md)
 10. [10-falsy.md](01-Data-Types-and-Primitives/10-falsy.md)
-- **Subfolders:** [3-2-javascript-primitives/](01-Data-Types-and-Primitives/3-2-javascript-primitives/)
+- **Subfolders:** [3-2-javascript-primitives/](01-Data-Types-and-Primitives/3-2-javascript-primitives/README.md)
 
 ### Lesson 2 — 02-null-undefined-and-undeclared
 - **Folder Guide:** [02-null-undefined-and-undeclared/README.md](02-null-undefined-and-undeclared/README.md)
@@ -69,13 +69,13 @@ flowchart LR
 8. [08-difference-between-undefined-and-undeclared.md](02-null-undefined-and-undeclared/08-difference-between-undefined-and-undeclared.md)
 9. [09-explain-the-difference-between-null-and-undefined.md](02-null-undefined-and-undeclared/09-explain-the-difference-between-null-and-undefined.md)
 10. [10-null-undefined.md](02-null-undefined-and-undeclared/10-null-undefined.md)
-- *…plus 2 more files inside [02-null-undefined-and-undeclared/](02-null-undefined-and-undeclared/)*
-- **Subfolders:** [3-2-4-javascript-undefined/](02-null-undefined-and-undeclared/3-2-4-javascript-undefined/) · [3-2-6-undefined-to-null/](02-null-undefined-and-undeclared/3-2-6-undefined-to-null/)
+- *…plus 2 more files inside [02-null-undefined-and-undeclared/](02-null-undefined-and-undeclared/README.md)*
+- **Subfolders:** [3-2-4-javascript-undefined/](02-null-undefined-and-undeclared/3-2-4-javascript-undefined/README.md) · [3-2-6-undefined-to-null/](02-null-undefined-and-undeclared/3-2-6-undefined-to-null/README.md)
 
 ### Lesson 3 — 03-Value-vs-Reference
 1. [01-pass-by-reference-or-pass-by-value.md](03-Value-vs-Reference/01-pass-by-reference-or-pass-by-value.md)
 2. [02-call-by-value-call-by-reference.md](03-Value-vs-Reference/02-call-by-value-call-by-reference.md)
-- **Subfolders:** [03-call-by-value-call-by-reference/](03-Value-vs-Reference/03-call-by-value-call-by-reference/)
+- **Subfolders:** [03-call-by-value-call-by-reference/](03-Value-vs-Reference/03-call-by-value-call-by-reference/README.md)
 
 ### Lesson 4 — 04-Type-Coercion-and-Conversion
 - **Folder Guide:** [04-Type-Coercion-and-Conversion/README.md](04-Type-Coercion-and-Conversion/README.md)
@@ -89,13 +89,13 @@ flowchart LR
 8. [08-javascript-type-conversion.md](04-Type-Coercion-and-Conversion/08-javascript-type-conversion.md)
 9. [09-coercion.md](04-Type-Coercion-and-Conversion/09-coercion.md)
 10. [10-javascript-tostring.md](04-Type-Coercion-and-Conversion/10-javascript-tostring.md)
-- *…plus 1 more files inside [04-Type-Coercion-and-Conversion/](04-Type-Coercion-and-Conversion/)*
+- *…plus 1 more files inside [04-Type-Coercion-and-Conversion/](04-Type-Coercion-and-Conversion/README.md)*
 
 ### Lesson 5 — 05-Equality-and-Abstract-Equality
 1. [01-is-true-then-why-howto-make-it-true.md](05-Equality-and-Abstract-Equality/01-is-true-then-why-howto-make-it-true.md)
 2. [02-equal.md](05-Equality-and-Abstract-Equality/02-equal.md)
 3. [04-explain-step-by-step-how-javascript-s-abstract-equality.md](05-Equality-and-Abstract-Equality/04-explain-step-by-step-how-javascript-s-abstract-equality.md)
-- **Subfolders:** [03-object-is/](05-Equality-and-Abstract-Equality/03-object-is/) · [equality-coercion-and-operators-mega-guide/](05-Equality-and-Abstract-Equality/equality-coercion-and-operators-mega-guide/)
+- **Subfolders:** [03-object-is/](05-Equality-and-Abstract-Equality/03-object-is/README.md) · [equality-coercion-and-operators-mega-guide/](05-Equality-and-Abstract-Equality/equality-coercion-and-operators-mega-guide/README.md)
 
 ### Lesson 6 — 06-Type-Checking-and-instanceof
 - **Folder Guide:** [06-Type-Checking-and-instanceof/README.md](06-Type-Checking-and-instanceof/README.md)

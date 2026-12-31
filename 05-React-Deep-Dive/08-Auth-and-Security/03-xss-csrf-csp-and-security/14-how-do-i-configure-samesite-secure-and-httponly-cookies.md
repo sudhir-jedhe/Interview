@@ -231,7 +231,7 @@ Browsers will reject `domain: ".localhost"`. When developing locally:
 * Leave `domain` as `undefined` / empty for `localhost`.
 * Alternatively, add custom local aliases to your `/etc/hosts` or `C:\Windows\System32\drivers\etc\hosts`:
 
-```
+```text
 127.0.0.1 app.localtest.me
 127.0.0.1 api.localtest.me
 

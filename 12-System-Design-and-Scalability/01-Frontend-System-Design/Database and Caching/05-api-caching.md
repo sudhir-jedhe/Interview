@@ -6,7 +6,7 @@ By caching API responses effectively, front-end applications achieve **sub-milli
 
 ## 1. API Caching Strategies at a Glance
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       FRONT-END API CACHING MATRIX                          │
 │                                                                             │

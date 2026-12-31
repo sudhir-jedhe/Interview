@@ -2,7 +2,7 @@
 
 A ref can retain mutable information without triggering rendering.
 
-```
+```jsx
 function Timer() {
   const [count, setCount] = useState(0);
   const countRef = useRef(count);
@@ -40,7 +40,7 @@ Dependency arrays tell React which reactive values an effect or memoized calcula
 
 ### **A. useEffect**
 
-```
+```js
 useEffect(() => {
   console.log("Effect executed");
 }, [count]);
@@ -52,7 +52,7 @@ When a dependency changes according to `Object.is`, React runs the previous clea
 
 ### **B. useMemo**
 
-```
+```js
 const filteredTransactions = useMemo(() => {
   return transactions.filter((transaction) =>
     transaction.status === selectedStatus
@@ -64,7 +64,7 @@ React can reuse the previous calculation result when dependencies remain equal.
 
 ### **C. useCallback**
 
-```
+```js
 const handleDelete = useCallback((id) => {
   setTransactions((previous) =>
     previous.filter((item) => item.id !== id)
@@ -89,7 +89,7 @@ For `useMemo` and `useCallback`, the same dependency comparison principle applie
 
 Consider:
 
-```
+```jsx
 function UserProfile() {
   const user = {
     name: "Sudhir"
@@ -107,7 +107,7 @@ Every render creates a new object.
 
 Even if the contents are identical:
 
-```
+```text
 { name: "Sudhir" } !== { name: "Sudhir" }
 ```
 
@@ -117,7 +117,7 @@ Therefore, the effect runs again after every commit of this component.
 
 A possible solution:
 
-```
+```jsx
 function UserProfile() {
   const user = useMemo(() => ({
     name: "Sudhir"
@@ -133,7 +133,7 @@ function UserProfile() {
 
 But do not add memoization automatically. If the object is only needed inside the effect, creating it inside the effect may be simpler.
 
-```
+```js
 useEffect(() => {
   const user = {
     name: "Sudhir"
@@ -149,7 +149,7 @@ useEffect(() => {
 
 Consider:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -177,7 +177,7 @@ The next render receives the updated state.
 
 ### **Correct way to inspect the updated value**
 
-```
+```js
 useEffect(() => {
   console.log("Updated count:", count);
 }, [count]);
@@ -200,7 +200,7 @@ This effect observes the state value after a render commits.
 
 Example:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -223,7 +223,7 @@ function Counter() {
 
 Conceptually, the ref object looks like:
 
-```
+```text
 {
   current: 0
 }
@@ -244,7 +244,7 @@ React preserves the ref object across renders.
 
 Store an interval ID:
 
-```
+```jsx
 function Timer() {
   const timerRef = useRef(null);
 
@@ -284,7 +284,7 @@ Custom Hooks allow you to reuse stateful logic between components.
 
 Example: API fetching.
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function useUsers() {
@@ -337,7 +337,7 @@ function useUsers() {
 
 Use it in a component:
 
-```
+```js
 function UserList() {
   const { users, loading, error } = useUsers();
 
@@ -357,7 +357,7 @@ function UserList() {
 
 Another component can reuse the same Hook:
 
-```
+```js
 function UserDashboard() {
   const { users, loading, error } = useUsers();
 
@@ -375,7 +375,7 @@ No. Each component calling `useUsers()` gets its own Hook state.
 
 For example:
 
-```
+```js
 function ComponentA() {
   const users = useUsers();
 
@@ -408,7 +408,7 @@ If you need shared server data, consider a shared data-fetching/cache solution s
 
 Consider:
 
-```
+```jsx
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -436,7 +436,7 @@ It calls its built-in Hooks as part of the calling component's render.
 
 Conceptually, React sees:
 
-```
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -460,7 +460,7 @@ This is why the Rules of Hooks apply to custom Hooks too.
 
 Incorrect:
 
-```
+```jsx
 function Dashboard({ isLoggedIn }) {
   if (isLoggedIn) {
     const [user, setUser] = useState(null);
@@ -472,7 +472,7 @@ function Dashboard({ isLoggedIn }) {
 
 Correct:
 
-```
+```jsx
 function Dashboard({ isLoggedIn }) {
   const [user, setUser] = useState(null);
 
@@ -488,7 +488,7 @@ function Dashboard({ isLoggedIn }) {
 
 Incorrect:
 
-```
+```js
 useEffect(() => {
   fetchUser(userId);
 }, []);
@@ -498,7 +498,7 @@ If `userId` changes, the effect will not synchronize with the new ID.
 
 Correct:
 
-```
+```js
 useEffect(() => {
   fetchUser(userId);
 }, [userId]);
@@ -510,7 +510,7 @@ In production, also handle request cancellation or stale responses.
 
 Incorrect:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -528,7 +528,7 @@ Update state in event handlers, effects, or other appropriate update logic.
 
 Incorrect:
 
-```
+```text
 const [user, setUser] = useState({
   name: "Sudhir",
   age: 30
@@ -543,7 +543,7 @@ This mutates the existing object and passes the same reference back to React.
 
 Correct:
 
-```
+```js
 setUser((previous) => ({
   ...previous,
   name: "Rahul"
@@ -602,7 +602,7 @@ How would you solve these issues?
 
 **1. Handle API requests using dependencies and cancellation.**
 
-```
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -639,7 +639,7 @@ Abort the previous request when the search value changes. For APIs or asynchrono
 
 **3. Avoid unnecessary table rendering.**
 
-```
+```js
 const TransactionTable = React.memo(function TransactionTable({
   transactions
 }) {
@@ -662,7 +662,7 @@ Also ensure that the `transactions` prop retains its reference when its data has
 
 **4. Fix stale interval state.**
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setRefreshCount((previous) => previous + 1);

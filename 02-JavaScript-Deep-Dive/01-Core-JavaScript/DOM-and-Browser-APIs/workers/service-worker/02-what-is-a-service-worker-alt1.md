@@ -143,7 +143,7 @@ Imagine you are building a web application (like a news dashboard, documentation
 
 Service workers act as a **client-side network proxy** running in a separate browser thread:
 
-```
+```text
 [ Browser / Page ]
        │
        ▼ (Fetch Request)

@@ -71,8 +71,7 @@ Here is the complete guide and solution for LeetCode #2635: **Apply Transform Ov
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -95,9 +94,6 @@ var map = function(arr, fn) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative In-Place / Fixed Array Approaches
 

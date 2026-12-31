@@ -2,7 +2,7 @@
 
 Use `AbortController` to cancel the previous API request when the component unmounts.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function CustomerForm({ customerId }) {

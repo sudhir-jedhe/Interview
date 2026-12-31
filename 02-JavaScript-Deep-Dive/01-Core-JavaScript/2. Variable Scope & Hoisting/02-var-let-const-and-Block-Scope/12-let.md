@@ -67,7 +67,7 @@ test();
 
 The lifecycle of a variable in JavaScript consists of three distinct steps: **Declaration (Registration)**, **Initialization**, and **Assignment**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. `var` Lifecycle                                          │
 │    • Declaration: Hoisted to top of scope                   │
@@ -622,7 +622,7 @@ For a senior React developer interview, understand `let` beyond its definition. 
 
 **Example:**
 
-```
+```js
 let username = "Sudhir";
 
 username = "Alex"; // Allowed
@@ -653,7 +653,7 @@ Examples include:
 
 **Example:**
 
-```
+```js
 let amount = 1000;
 
 if (true) {
@@ -674,7 +674,7 @@ console.log(amount); // 1000
 
 ### **Compare with **`var`
 
-```
+```js
 function test() {
   var amount = 1000;
 
@@ -701,7 +701,7 @@ This is one of the most frequently misunderstood JavaScript concepts.
 
 Consider:
 
-```
+```js
 let amount = 1000;
 
 function calculate() {
@@ -715,7 +715,7 @@ calculate();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'amount' before initialization
 ```
 
@@ -759,7 +759,7 @@ The TDZ is the period between entering a lexical scope and initializing a `let`,
 
 **Example:**
 
-```
+```js
 {
   console.log(typeof username);
 
@@ -769,7 +769,7 @@ The TDZ is the period between entering a lexical scope and initializing a `let`,
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'username' before initialization
 ```
 
@@ -777,7 +777,7 @@ Notice something interesting: even `typeof` throws an error here.
 
 ### `typeof`**: Undeclared variable vs TDZ**
 
-```
+```js
 console.log(typeof unknownVariable);
 // undefined
 
@@ -802,7 +802,7 @@ Because an undeclared identifier does not resolve to a lexical binding, whereas 
 
 Consider this code running as a classic browser script:
 
-```
+```js
 var firstName = "John";
 let lastName = "Smith";
 const age = 30;
@@ -828,7 +828,7 @@ These are different kinds of global environment bindings.
 
 You cannot redeclare a `let` variable in the same lexical scope.
 
-```
+```js
 let amount = 1000;
 
 let amount = 2000; // SyntaxError
@@ -836,7 +836,7 @@ let amount = 2000; // SyntaxError
 
 However, reassignment is allowed:
 
-```
+```js
 let amount = 1000;
 
 amount = 2000;
@@ -848,7 +848,7 @@ console.log(amount); // 2000
 
 Not in the same scope.
 
-```
+```js
 var price = 100;
 
 let price = 200; // SyntaxError
@@ -856,7 +856,7 @@ let price = 200; // SyntaxError
 
 However, nested scopes can shadow outer bindings:
 
-```
+```js
 let price = 100;
 
 {
@@ -885,7 +885,7 @@ A `switch` statement has one shared lexical scope for its cases.
 
 This creates a common redeclaration problem.
 
-```
+```js
 const action = "update";
 
 switch (action) {
@@ -903,7 +903,7 @@ Even though the declarations are in different cases, they belong to the same swi
 
 ### **Another problem: TDZ**
 
-```
+```js
 const action = "delete";
 
 switch (action) {
@@ -921,7 +921,7 @@ The switch block's `message` binding exists but has not been initialized because
 
 ### **Recommended solution: Wrap each case in braces**
 
-```
+```js
 const action = "update";
 
 switch (action) {
@@ -953,7 +953,7 @@ This is particularly important for JavaScript interviews.
 
 ### **Problem with **`var`
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -963,7 +963,7 @@ for (var i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 3
 3
 3
@@ -975,7 +975,7 @@ All three callbacks access the same function-scoped `i` binding. By the time the
 
 ### **Solution with **`let`
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -985,7 +985,7 @@ for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -1005,7 +1005,7 @@ The specification describes this behavior using the abstract operation `CreatePe
 
 ### **Tricky example: Can a closure modify its iteration variable?**
 
-```
+```js
 const callbacks = [];
 
 for (let i = 0; i < 3; i++) {
@@ -1029,7 +1029,7 @@ Each callback has its own iteration binding. Calling one callback repeatedly cha
 
 **Array destructuring:**
 
-```
+```js
 const result = ["John", 30, "Developer"];
 
 let [name, age, role] = result;
@@ -1041,7 +1041,7 @@ console.log(role); // Developer
 
 **Object destructuring:**
 
-```
+```js
 const user = {
   name: "John",
   age: 30
@@ -1054,7 +1054,7 @@ console.log(name, age);
 
 **Skipping array elements:**
 
-```
+```js
 const result = ["aaabcc", "aaa", "b", "cc"];
 
 let [, a, b, c] = result;
@@ -1081,7 +1081,7 @@ This is one of the most important comparison questions.
 
 ### **Important: **`const`** does not make objects immutable**
 
-```
+```js
 const user = {
   name: "John"
 };
@@ -1105,7 +1105,7 @@ In React, this is especially useful because most component variables and referen
 
 ### **Scenario 1: Managing API loading state**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function UserList() {
@@ -1151,7 +1151,7 @@ Here:
 
 ### **Scenario 2: Reassigning a local variable**
 
-```
+```js
 function calculateDiscount(price) {
   let finalPrice = price;
 
@@ -1167,7 +1167,7 @@ function calculateDiscount(price) {
 
 ### **Scenario 3: Why not use **`let`** for React state?**
 
-```
+```jsx
 function Counter() {
   let count = 0;
 
@@ -1188,7 +1188,7 @@ This changes the local variable but does not trigger a React re-render. Also, a 
 
 Correct approach:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {

@@ -24,10 +24,9 @@ setTimeout(func, 100);
 - A `setTimeout` with `0` milliseconds runs, and inside this, `func` is reassigned to log `2`.
 - The second `setTimeout` calls `func` after `100ms`, but by that time, `func` has already been reassigned to log `2`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 2
 ```
 
@@ -36,9 +35,6 @@ setTimeout(func, 100);
 - The first `setTimeout` is executed asynchronously, so `func` gets updated to log `2` before the second `setTimeout` is executed.
 
 ---
-
-
-</details>
 
 ### 2. **Second Snippet: Variable Scope with `let`**
 
@@ -58,10 +54,9 @@ for (let i = 0; i < 5; i++) {
 - `num` is updated in each loop iteration with `i`, and a `setTimeout` is used to log the value of `num`.
 - Since `let` has block scope, each iteration of the loop has its own separate scope, and `num` retains its correct value when the `setTimeout` fires.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 4
 ```
 
@@ -70,9 +65,6 @@ for (let i = 0; i < 5; i++) {
 - The `setTimeout` executes after the loop has finished running, so the final value of `num` (which is `4`) is logged.
 
 ---
-
-
-</details>
 
 ### 3. **Third Snippet: Ordering `setTimeout` with Different Delays**
 
@@ -95,10 +87,9 @@ setTimeout(() => {
 - `setTimeout` functions are asynchronous, and the timers are placed in the event queue in order.
 - Even though the delays are `2`, `1`, and `0`, the actual execution order depends on how the event loop processes the queued tasks.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
@@ -109,9 +100,6 @@ setTimeout(() => {
 - `setTimeout` with the shortest delay (0ms) executes first. The execution order is determined by the queue, where `setTimeout` calls are executed based on the event loop and the minimum delay being processed first.
 
 ---
-
-
-</details>
 
 ### 4. **Basic `setTimeout` with Delay**
 
@@ -125,10 +113,9 @@ setTimeout(function () {
 
 - This sets a delay of `1000ms` (1 second) and then logs the message.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 I will be visible after 1 sec delay
 ```
 
@@ -137,9 +124,6 @@ I will be visible after 1 sec delay
 - The `setTimeout` call simply delays the execution by 1000ms and then executes the provided function.
 
 ---
-
-
-</details>
 
 ### 5. **Calling a Function with `setTimeout` with Parameters**
 
@@ -167,10 +151,9 @@ setTimeout(greet, 2000, "Prashant", "Happy");
 - In the first example, we explicitly call `greet` within a function inside the `setTimeout`.
 - In the second example, we pass `greet` directly to `setTimeout`, followed by the parameters to be passed.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Prashant is Happy
 ```
 
@@ -179,9 +162,6 @@ Prashant is Happy
 - After the 2-second delay, the `greet` function is called with `'Prashant'` and `'Happy'` as parameters.
 
 ---
-
-
-</details>
 
 ### 6. **Handling `this` in `setTimeout`**
 
@@ -265,7 +245,7 @@ let clearMe = () => {
 
 **Output**:
 
-```
+```text
 I just started
 ```
 
@@ -292,10 +272,9 @@ increment(1);
 - This creates an interval-like behavior by recursively calling `setTimeout` every second.
 - This simulates the behavior of `setInterval` using `setTimeout`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 3
@@ -308,9 +287,6 @@ increment(1);
 - After each second, the `num` is logged and incremented, and the `increment` function is recursively called with the updated `num`.
 
 ---
-
-
-</details>
 
 ### **Summary:**
 

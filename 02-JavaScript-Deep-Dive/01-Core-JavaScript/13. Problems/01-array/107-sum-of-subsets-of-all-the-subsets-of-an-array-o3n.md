@@ -66,3 +66,4 @@ var ans = 0;
 var c = [];
 subsetGen(arr, 0, n, ans);
 document.write(ans);
+```

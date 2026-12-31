@@ -10,8 +10,7 @@ obj.name = "Alice";
 console.log(obj.name);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Alice
@@ -20,9 +19,6 @@ Alice
 `const` prevents reassignment of the variable, not mutation of the object.
 
 ---
-
-
-</details>
 
 # 9. What is the output?
 
@@ -34,8 +30,7 @@ const obj = {
 obj = {};
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 TypeError
@@ -44,9 +39,6 @@ TypeError
 You cannot reassign a `const` variable.
 
 ---
-
-
-</details>
 
 # 10. What is the output?
 
@@ -58,17 +50,13 @@ You cannot reassign a `const` variable.
 console.log(x);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
 ```
 
 ---
-
-
-</details>
 
 # 11. What is the output?
 
@@ -80,17 +68,13 @@ console.log(x);
 console.log(x);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
 
 ---
-
-
-</details>
 
 # 12. What is the output?
 
@@ -104,15 +88,11 @@ var a = 10;
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
 ```
 
 ---
-
-
-</details>
 

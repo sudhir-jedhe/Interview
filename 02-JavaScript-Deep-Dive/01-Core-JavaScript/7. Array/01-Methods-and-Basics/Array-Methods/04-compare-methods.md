@@ -733,8 +733,7 @@ Write a JavaScript function or expression using **chained `filter()` and `map()*
 
 ---
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 [
@@ -752,11 +751,7 @@ Give it a try! When you're ready, share your solution or ask for the answer to c
 
 Here is the complete solution using chained `filter()` and `map()`, followed by a breakdown of how each step works.
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const employees = [
@@ -781,11 +776,7 @@ console.log(bonusNotifications);
 
 ```
 
-
-</details>
-
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 [
@@ -796,9 +787,6 @@ console.log(bonusNotifications);
 ```
 
 ---
-
-
-</details>
 
 ### Step-by-Step Breakdown
 

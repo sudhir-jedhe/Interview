@@ -1028,7 +1028,7 @@ That complete architectural stack is the gold standard for enterprise React appl
 
 To help round out your interview prep or implementation references, here is a quick summary cheat sheet showing how each layer handles its core responsibility:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                      React Components                       │
 │      (Focus purely on UI rendering, loading, & errors)      │

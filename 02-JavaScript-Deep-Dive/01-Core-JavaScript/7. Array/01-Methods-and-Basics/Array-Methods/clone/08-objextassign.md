@@ -269,16 +269,12 @@ console.log(user.address.city);
 console.log(clonedUser.address.city);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Mumbai
 Mumbai
 ```
-
-
-</details>
 
 ### Why?
 
@@ -324,8 +320,7 @@ console.log(user.address.city);
 console.log(clonedUser.address.city);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Pune
@@ -335,9 +330,6 @@ Mumbai
 Now both objects are independent.
 
 ***
-
-
-</details>
 
 # Multiple Nested Levels
 

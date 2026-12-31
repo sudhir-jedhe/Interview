@@ -78,7 +78,7 @@ In this example:
 
 JSX allows you to nest elements, just like in regular HTML:
 
-```javascript
+```jsx
 import React from 'react';
 
 const App = () => {
@@ -806,17 +806,13 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Welcome
 ```
 
 ***
-
-
-</details>
 
 ## 2. Logical AND (`&&`)
 
@@ -836,17 +832,13 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Offer Available
 ```
 
 ***
-
-
-</details>
 
 ## 3. Conditional Component Rendering
 

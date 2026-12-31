@@ -81,155 +81,95 @@ console.log(findNextEvent(events, 200));
 
 **1. What is the difference between upper bound and lower bound?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Lower bound finds the first element >= x. Upper bound finds the first element > x.
 
-
-</details>
-
 **2. Why do we initialize right to arr.length instead of arr.length - 1?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 We use a half-open interval [left, right). This allows arr.length to represent the valid insertion position when every element is <= x.
 
-
-</details>
-
 **3. Why do we use left < right instead of left <= right?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The half-open interval becomes empty when left === right. At that point, left is the insertion position.
 
-
-</details>
-
 **4. What happens when duplicate values exist?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Upper bound skips every duplicate equal to x and returns the index immediately after the last occurrence.
 
-
-</details>
-
 **5. How do you count occurrences of a number?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Subtract lowerBound(arr, x) from upperBound(arr, x).
 
-
-</details>
-
 **6. What if the array is not sorted?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Binary search is not valid. Sort a copy first, or use linear search if original order matters.
 
-
-</details>
-
 **7. Can upper bound return arr.length?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. It returns arr.length when no element is strictly greater than x.
 
-
-</details>
-
 **8. What is the space complexity?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 O(1) auxiliary space for the iterative implementation.
 
-
-</details>
-
 **9. How would you find the first element greater than or equal to x?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Implement lower bound by changing the comparison to arr[mid] < x.
 
-
-</details>
-
 **10. How would you find the last element less than or equal to x?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Calculate upperBound(arr, x) - 1. Check that the resulting index is non-negative.
 
-
-</details>
-
 **11. How would you search objects by timestamp?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use the same algorithm but compare arr[mid].timestamp with the target timestamp. Ensure the array is sorted by timestamp.
 
-
-</details>
-
 **12. Can binary search work on descending arrays?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes, but the comparison directions must be reversed to match the descending order.
 
-
-</details>
-
 **13. Why is binary search O(log n)?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Each iteration reduces the remaining search interval to approximately half its previous size.
 
-
-</details>
-
 **14. How would you avoid integer overflow in other languages?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Calculate mid as left + floor((right - left) / 2), rather than (left + right) / 2.
 
-
-</details>
-
 **15. How would you test the implementation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Test empty arrays, all duplicates, values below and above the range, exact matches, missing values, and single-element arrays.
 
 Hide all answers
-
-
-</details>
 
 ## **6. Complexity summary**
 

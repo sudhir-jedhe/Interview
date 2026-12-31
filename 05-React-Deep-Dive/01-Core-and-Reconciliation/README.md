@@ -5,16 +5,16 @@
 
 ## Sub-Modules
 
-- [Output-Based](Output-Based/) (`32` notes)
+- [Output-Based](Output-Based/README.md) (`32` notes)
 - [React-Reconciliation](React-Reconciliation/) (`1` notes)
 - [Rendering-Patterns](Rendering-Patterns/) (`1` notes)
 - [assets](assets/) (`0` notes)
-- [events-and-syntheticevent](events-and-syntheticevent/) (`5` notes)
-- [fiber-and-reconciliation](fiber-and-reconciliation/) (`51` notes)
-- [jsx-props-and-basics](jsx-props-and-basics/) (`30` notes)
-- [lifecycle-and-strict-mode](lifecycle-and-strict-mode/) (`24` notes)
-- [re-rendering-and-batching](re-rendering-and-batching/) (`51` notes)
-- [suspense-and-concurrent](suspense-and-concurrent/) (`10` notes)
+- [events-and-syntheticevent](events-and-syntheticevent/README.md) (`5` notes)
+- [fiber-and-reconciliation](fiber-and-reconciliation/README.md) (`51` notes)
+- [jsx-props-and-basics](jsx-props-and-basics/README.md) (`30` notes)
+- [lifecycle-and-strict-mode](lifecycle-and-strict-mode/README.md) (`24` notes)
+- [re-rendering-and-batching](re-rendering-and-batching/README.md) (`51` notes)
+- [suspense-and-concurrent](suspense-and-concurrent/README.md) (`10` notes)
 
 ## Recommended Sequential Study Order
 

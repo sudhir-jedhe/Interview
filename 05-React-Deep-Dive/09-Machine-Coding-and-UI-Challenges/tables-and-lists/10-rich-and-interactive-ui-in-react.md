@@ -53,7 +53,7 @@ View investment detailsIllustrative dashboard showing charts, interactive filter
 
 **A. Dynamic interaction**
 
-```javascript
+```jsx
 function ToggleDetails() {
   const [show, setShow] = useState(false);
 

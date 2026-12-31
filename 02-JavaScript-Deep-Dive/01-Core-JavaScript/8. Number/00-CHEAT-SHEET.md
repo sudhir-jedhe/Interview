@@ -13,6 +13,8 @@
 ```js
 console.log(typeof NaN, Number.isNaN("abc"), isNaN("abc"));
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `"number" false true` — Global `isNaN` coerces to number first; `Number.isNaN` does not.
-</details>
+

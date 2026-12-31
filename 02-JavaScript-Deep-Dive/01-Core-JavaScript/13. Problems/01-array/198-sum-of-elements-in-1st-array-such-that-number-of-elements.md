@@ -131,3 +131,4 @@ let n = arr2.length;
 console.log(findSumofEle(arr1, m, arr2, n));
 
 // This code is contributed by phasing17
+```

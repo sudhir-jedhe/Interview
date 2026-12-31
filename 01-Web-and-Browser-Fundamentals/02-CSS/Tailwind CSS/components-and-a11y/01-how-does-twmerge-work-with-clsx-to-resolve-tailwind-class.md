@@ -92,7 +92,7 @@ cn("hover:bg-blue-500 md:text-sm", "hover:bg-red-500 md:text-lg");
 
 ### Execution Order Summary
 
-```
+```text
 Inputs: ["px-4 py-2", isError && "border-red-500", ["text-sm", false], "p-6"]
                            │
                            ▼

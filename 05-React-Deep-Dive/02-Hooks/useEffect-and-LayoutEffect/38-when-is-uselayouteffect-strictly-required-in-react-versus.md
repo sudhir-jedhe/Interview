@@ -7,7 +7,7 @@
 
 ### The Execution Timeline
 
-```
+```text
 [React Render Phase] (Computes Virtual DOM)
         │
         ▼
@@ -87,7 +87,7 @@ When integrating with imperative animation engines (like GSAP or canvas contexts
 
 ### Strict Decision Matrix
 
-```
+```text
 Do you need to read the DOM (getBoundingClientRect, offsetHeight, scrollTop) 
 AND immediately update the DOM/state based on that measurement?
    │

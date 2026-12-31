@@ -64,7 +64,7 @@ user.name = "John"; // Allowed
 
 Incorrect approach:
 
-```javascript
+```jsx
 function UserProfile({ user }) {
   const updateCity = () => {
     user.address.city = "Mumbai";
@@ -82,7 +82,7 @@ This mutates the original object received through props.
 
 Correct approach using immutable updates:
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function UserProfile() {

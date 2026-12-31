@@ -10,8 +10,7 @@ const clonedArray = originalArray.slice();
 console.log(clonedArray);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5]
@@ -29,9 +28,6 @@ const copy4 = [].concat(arr);
 All create a **new outer array**.
 
 ***
-
-
-</details>
 
 ## Using `slice(start, end)`
 

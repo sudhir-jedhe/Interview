@@ -51,7 +51,7 @@ Here's how the calculation would go:
 
 So, the output would be:
 
-```
+```text
 -200
 ```
 
@@ -85,7 +85,7 @@ Here's the step-by-step calculation:
 
 So, the output for this example will be:
 
-```
+```text
 -90
 ```
 

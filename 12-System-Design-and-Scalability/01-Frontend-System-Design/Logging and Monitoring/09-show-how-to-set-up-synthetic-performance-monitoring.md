@@ -6,7 +6,7 @@ Using **Playwright**, you can capture real browser timing metrics—including Go
 
 ## 1. Architecture of a Playwright Synthetic Monitor
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                 SYNTHETIC PERFORMANCE MONITORING FLOW                       │
 │                                                                             │

@@ -4,8 +4,7 @@ To implement a deep clone function that works for JavaScript objects containing 
 
 Here’s how we can implement `deepClone`:
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function deepClone(value) {
@@ -48,9 +47,6 @@ console.log(obj2.foo[0].bar); // 'bax'
 console.log(clonedObj2.foo[0].bar); // Should still be 'baz'.
 ```
 
-
-</details>
-
 ### Explanation
 
 1. **Base Case for Primitives**: If the `value` is `null` or not an object (i.e., a primitive value like `string`, `number`, `boolean`), it is returned directly. This ensures that the function doesn't attempt to recursively deep clone primitive types.
@@ -69,8 +65,7 @@ console.log(clonedObj2.foo[0].bar); // Should still be 'baz'.
 2. **Array Cloning**:
    - `obj2` contains an array with a nested object. We modify the array's nested object's property in the original, and the cloned object should not be affected.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 'guest'   // Output for clonedObj1.user.role
@@ -78,9 +73,6 @@ console.log(clonedObj2.foo[0].bar); // Should still be 'baz'.
 'bax'     // Output for obj2.foo[0].bar
 'baz'     // Output for clonedObj2.foo[0].bar
 ```
-
-
-</details>
 
 ### Notes
 

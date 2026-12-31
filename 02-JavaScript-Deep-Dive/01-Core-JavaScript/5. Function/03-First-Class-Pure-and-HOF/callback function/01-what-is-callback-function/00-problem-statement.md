@@ -48,7 +48,7 @@ secondFunction(); // Call second function
 
 **Output**:
 
-```
+```js
 Second function called
 First function called
 ```

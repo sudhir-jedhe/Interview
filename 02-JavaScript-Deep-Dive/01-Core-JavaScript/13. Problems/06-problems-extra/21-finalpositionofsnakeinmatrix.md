@@ -43,8 +43,7 @@ Then, for each command:
 2. Iterate through the `commands` array and adjust the position of the snake based on the command.
 3. After processing all commands, compute the final position using the formula above.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```typescript
 function finalPositionOfSnake(n: number, commands: string[]): number {
@@ -69,9 +68,6 @@ function finalPositionOfSnake(n: number, commands: string[]): number {
 }
 ```
 
-
-</details>
-
 ### Explanation
 
 1. **Initialization**: The snake starts at the top-left corner `(0, 0)`, so both `x` and `y` are initialized to `0`.
@@ -94,7 +90,7 @@ console.log(finalPositionOfSnake(n, commands)); // Output: 3
 
 - The grid looks like this:
 
-```
+```text
 0 1
 2 3
 ```
@@ -115,7 +111,7 @@ console.log(finalPositionOfSnake(n, commands)); // Output: 1
 
 - The grid looks like this:
 
-```
+```text
 0 1 2
 3 4 5
 6 7 8

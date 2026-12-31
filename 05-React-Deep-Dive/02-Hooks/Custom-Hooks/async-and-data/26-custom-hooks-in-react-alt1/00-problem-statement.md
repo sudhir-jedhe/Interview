@@ -134,7 +134,7 @@ export default useForm;
 
 #### **Using the Custom Hook in a Component**
 
-```javascript
+```jsx
 import React from "react";
 import useForm from "./useForm";
 
@@ -392,7 +392,7 @@ export default useForm;
 
 ### **Using the improved Hook**
 
-```javascript
+```jsx
 function MyForm() {
   const {
     values,

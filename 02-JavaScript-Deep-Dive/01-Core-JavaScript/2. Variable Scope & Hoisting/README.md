@@ -26,9 +26,9 @@ flowchart LR
 | :-: | :--- | :---: | :--- | :---: |
 | **0** | **1-Page Cheat Sheet** | ⚡ Quick Ref | All tables, diagrams & 5 output traps | [Open](00-CHEAT-SHEET.md) |
 | **1** | **Scope & Execution Context** *(10 notes)* | 🟢 → 🔴 | Where can variables be accessed & how does V8 run them? | [Lesson 1 →](01-Scope-and-Execution-Context/README.md) |
-| **2** | **`var`, `let`, `const` & Block Scope** *(15 notes)* | 🟢 → 🟡 | Why did ES6 add `let`/`const` & per-iteration loop bindings? | [Lesson 2 →](02-var-let-const-and-Block-Scope/) |
-| **3** | **Temporal Dead Zone (TDZ)** *(5 notes)* | 🟡 Intermediate | Why does reading `let`/`const` early throw `ReferenceError`? | [Lesson 3 →](03-Temporal-Dead-Zone-TDZ/) |
-| **4** | **Hoisting Mechanics** *(5 notes + worked examples)* | 🟡 → 🟠 | How do `var`, functions, classes & `if`-blocks hoist? | [Lesson 4 →](04-Hoisting-Mechanics/) |
+| **2** | **`var`, `let`, `const` & Block Scope** *(15 notes)* | 🟢 → 🟡 | Why did ES6 add `let`/`const` & per-iteration loop bindings? | [Lesson 2 →](02-var-let-const-and-Block-Scope/README.md) |
+| **3** | **Temporal Dead Zone (TDZ)** *(5 notes)* | 🟡 Intermediate | Why does reading `let`/`const` early throw `ReferenceError`? | [Lesson 3 →](03-Temporal-Dead-Zone-TDZ/README.md) |
+| **4** | **Hoisting Mechanics** *(5 notes + worked examples)* | 🟡 → 🟠 | How do `var`, functions, classes & `if`-blocks hoist? | [Lesson 4 →](04-Hoisting-Mechanics/README.md) |
 | **5** | **Mutability & Property Descriptors** *(4 notes)* | 🟠 Advanced | Why can you mutate a `const` object, and how do you lock it? | [Lesson 5 →](05-Mutability-and-Property-Descriptors/) |
 | **6** | **Statements & Resource Management** *(3 notes)* | 🔴 Senior | How do labels, Completion Records & `using` work? | [Lesson 6 →](06-Statements-and-Resource-Management/) |
 | **7** | **Module Scope & IIFE** *(2 focused units)* | 🟡 Intermediate | How do ES Modules & IIFEs keep globals clean? | [Lesson 7 →](07-Module-Scope-and-IIFE/) |

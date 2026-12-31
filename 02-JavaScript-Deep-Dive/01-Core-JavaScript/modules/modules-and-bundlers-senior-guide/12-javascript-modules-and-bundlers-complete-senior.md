@@ -48,7 +48,7 @@ Modern JavaScript supports native modules through **ES Modules (ESM)**.
 
 ### **Example: Without modules**
 
-```
+```js
 // app.js
 
 const employeeName = "John";
@@ -66,7 +66,7 @@ Everything is written in one file, making large applications difficult to mainta
 
 Project structure:
 
-```
+```text
 src/
 |
 |-- employee.js
@@ -76,7 +76,7 @@ src/
 
 `employee.js`
 
-```
+```js
 export const employeeName = "John";
 
 export function getEmployee() {
@@ -86,7 +86,7 @@ export function getEmployee() {
 
 `app.js`
 
-```
+```js
 import {
   employeeName,
   getEmployee
@@ -126,7 +126,7 @@ ES Modules are supported natively by modern browsers and Node.js.
 
 A module can export multiple values using named exports.
 
-```
+```js
 // employee.js
 
 export const name = "John";
@@ -143,7 +143,7 @@ export function getEmployee() {
 
 Import:
 
-```
+```js
 import {
   name,
   age,
@@ -157,7 +157,7 @@ console.log(getEmployee());
 
 You can also rename imports:
 
-```
+```text
 import {
   getEmployee as fetchEmployee
 } from "./employee.js";
@@ -169,7 +169,7 @@ fetchEmployee();
 
 A module can have one default export.
 
-```
+```js
 // employee.js
 
 export default function getEmployee() {
@@ -182,7 +182,7 @@ export default function getEmployee() {
 
 Import:
 
-```
+```js
 import getEmployee from "./employee.js";
 
 console.log(getEmployee());
@@ -201,7 +201,7 @@ Unlike named imports, the local name for a default import can be chosen by the i
 
 Example:
 
-```
+```js
 // employee.js
 
 export const employeeName = "John";
@@ -215,7 +215,7 @@ export default function Employee() {
 }
 ```
 
-```
+```text
 import Employee, {
   employeeName,
   getEmployee
@@ -226,7 +226,7 @@ import Employee, {
 
 You can export functionality imported from other modules.
 
-```
+```text
 // employee/index.js
 
 export { default as Employee } from "./Employee.js";
@@ -241,7 +241,7 @@ export { useEmployee } from "./useEmployee.js";
 
 Consumers can import from a single entry point:
 
-```
+```text
 import {
   Employee,
   getEmployee,
@@ -261,7 +261,7 @@ ES Modules support both static and dynamic imports.
 
 Static imports are declared at the top level of a module.
 
-```
+```js
 import { getEmployee } from "./employee.js";
 
 getEmployee();
@@ -281,13 +281,13 @@ Dynamic imports load modules when required.
 
 Syntax:
 
-```
+```text
 import("./employee.js");
 ```
 
 Dynamic import returns a Promise.
 
-```
+```js
 async function loadEmployee() {
   const module = await import("./employee.js");
 
@@ -329,7 +329,7 @@ It uses:
 
 ### **4.1 Exporting using CommonJS**
 
-```
+```js
 // employee.js
 
 const employeeName = "John";
@@ -346,7 +346,7 @@ module.exports = {
 
 ### **4.2 Importing using CommonJS**
 
-```
+```js
 // app.js
 
 const employee = require("./employee");
@@ -357,7 +357,7 @@ console.log(employee.getEmployee());
 
 You can also export a single function:
 
-```
+```js
 // calculator.js
 
 function add(a, b) {
@@ -369,7 +369,7 @@ module.exports = add;
 
 Import:
 
-```
+```js
 const add = require("./calculator");
 
 console.log(add(10, 20));
@@ -379,7 +379,7 @@ console.log(add(10, 20));
 
 Both are related to the same initial export object.
 
-```
+```text
 exports.getEmployee = function () {
   return "John";
 };
@@ -389,7 +389,7 @@ This works because `exports` initially references `module.exports`.
 
 However:
 
-```
+```text
 exports = function () {
   return "John";
 };
@@ -399,7 +399,7 @@ This only reassigns the local `exports` variable. It does not replace `module.ex
 
 Correct replacement:
 
-```
+```js
 module.exports = function () {
   return "John";
 };
@@ -411,7 +411,7 @@ Node.js resolves and loads a module, executes its module wrapper, and returns it
 
 Simplified conceptual example:
 
-```
+```js
 const employee = require("./employee");
 const employeeAgain = require("./employee");
 
@@ -420,7 +420,7 @@ console.log(employee === employeeAgain);
 
 For the same resolved module and cache entry, this generally prints:
 
-```
+```text
 true
 ```
 
@@ -448,7 +448,7 @@ This is an important Node.js and senior React interview topic.
 
 ESM:
 
-```
+```js
 import { add } from "./calculator.js";
 
 console.log(add(10, 20));
@@ -456,7 +456,7 @@ console.log(add(10, 20));
 
 CommonJS:
 
-```
+```js
 const { add } = require("./calculator.js");
 
 console.log(add(10, 20));
@@ -466,7 +466,7 @@ console.log(add(10, 20));
 
 Consider:
 
-```
+```js
 // counter.js
 
 export let count = 0;
@@ -476,7 +476,7 @@ export function increment() {
 }
 ```
 
-```
+```js
 // app.js
 
 import { count, increment } from "./counter.js";
@@ -492,7 +492,7 @@ The imported binding reflects the updated exported value.
 
 An imported binding cannot be reassigned by the importing module.
 
-```
+```js
 import { count } from "./counter.js";
 
 count = 10; // TypeError / invalid assignment to import binding
@@ -506,7 +506,7 @@ Browsers support ES Modules natively.
 
 Example HTML:
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -530,7 +530,7 @@ Important characteristics:
 
 ### **Difference between classic script and module script**
 
-```
+```html
 <script src="app.js"></script>
 
 <script type="module" src="app.js"></script>
@@ -575,7 +575,7 @@ A bundler typically performs several tasks:
 
 ### **Example project structure**
 
-```
+```text
 my-react-app/
 |
 |-- src/
@@ -601,7 +601,7 @@ A bundler analyzes the imports and builds a dependency graph.
 
 Example:
 
-```
+```text
 main.jsx
    |
    v
@@ -628,7 +628,7 @@ It is particularly effective with ES Modules because their import/export relatio
 
 `math.js`
 
-```
+```js
 export function add(a, b) {
   return a + b;
 }
@@ -648,7 +648,7 @@ export function divide(a, b) {
 
 `app.js`
 
-```
+```js
 import { add } from "./math.js";
 
 console.log(add(10, 20));
@@ -688,7 +688,7 @@ A side effect is behavior that occurs when a module is evaluated, beyond simply 
 
 Example:
 
-```
+```js
 // analytics.js
 
 console.log("Analytics initialized");
@@ -708,7 +708,7 @@ A bundler must not casually remove behavior that changes application execution.
 
 Some libraries use this configuration:
 
-```
+```json
 {
   "sideEffects": false
 }
@@ -718,7 +718,7 @@ It tells compatible bundlers that package modules can generally be treated as fr
 
 If CSS or specific initialization files have side effects, specify them:
 
-```
+```json
 {
   "sideEffects": [
     "*.css",
@@ -749,7 +749,7 @@ This helps reduce the amount of JavaScript needed for the initial page load.
 
 ### **Without Code Splitting**
 
-```
+```text
 Application
     |
     v
@@ -766,7 +766,7 @@ The browser may need to download a large bundle even when the user visits only t
 
 ### **With Code Splitting**
 
-```
+```text
 Initial Bundle
     |
     +-- App
@@ -791,7 +791,7 @@ The application can load additional chunks when required.
 
 React provides `lazy()` for lazy-loading components.
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 
 const Reports = lazy(() => import("./Reports"));
@@ -815,7 +815,7 @@ The `Reports` component is loaded when React attempts to render it.
 
 In enterprise applications, route-based code splitting is a common optimization.
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
@@ -850,7 +850,7 @@ Now the reports and settings modules can be loaded on demand.
 
 You can also split large components that are used only in particular situations.
 
-```
+```jsx
 import { lazy, Suspense, useState } from "react";
 
 const Chart = lazy(() => import("./Chart"));
@@ -923,7 +923,7 @@ Main concepts:
 
 Install dependencies:
 
-```
+```bash
 npm install --save-dev webpack webpack-cli webpack-dev-server
 npm install --save-dev babel-loader @babel/core @babel/preset-env @babel/preset-react
 npm install react react-dom
@@ -931,7 +931,7 @@ npm install react react-dom
 
 Create `webpack.config.js`:
 
-```
+```js
 const path = require("path");
 
 module.exports = {
@@ -967,7 +967,7 @@ Create Babel configuration:
 
 `.babelrc`
 
-```
+```json
 {
   "presets": [
     "@babel/preset-env",
@@ -978,7 +978,7 @@ Create Babel configuration:
 
 Package scripts:
 
-```
+```json
 {
   "scripts": {
     "build": "webpack",
@@ -1006,7 +1006,7 @@ Loaders are applied in reverse order in a loader chain.
 
 Example:
 
-```
+```text
 {
   test: /\.scss$/,
   use: [
@@ -1019,7 +1019,7 @@ Example:
 
 Processing conceptually happens from right to left:
 
-```
+```text
 SCSS
   |
   v
@@ -1098,7 +1098,7 @@ Modern Vite uses Rolldown for its bundling pipeline in current versions; older V
 
 ### **11.2 Create React Application with Vite**
 
-```
+```bash
 npm create vite@latest my-react-app -- --template react
 
 cd my-react-app
@@ -1110,19 +1110,19 @@ npm run dev
 
 ### **11.3 Common Vite Commands**
 
-```
+```bash
 npm run dev
 ```
 
 Starts the development server.
 
-```
+```bash
 npm run build
 ```
 
 Creates the production build.
 
-```
+```bash
 npm run preview
 ```
 
@@ -1132,7 +1132,7 @@ Serves the production build locally for testing.
 
 `vite.config.js`
 
-```
+```js
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -1174,7 +1174,7 @@ It is commonly used by development tools such as Vite and Webpack.
 
 ### **Without HMR**
 
-```
+```text
 Change component
       |
       v
@@ -1189,7 +1189,7 @@ Some UI state may be lost
 
 ### **With HMR**
 
-```
+```text
 Change component
       |
       v
@@ -1209,7 +1209,7 @@ Application continues
 
 Suppose you have:
 
-```
+```js
 function Welcome() {
   return <h1>Hello React</h1>;
 }
@@ -1219,7 +1219,7 @@ export default Welcome;
 
 Change it to:
 
-```
+```js
 function Welcome() {
   return <h1>Hello Enterprise React</h1>;
 }
@@ -1269,7 +1269,7 @@ The host is the application that consumes functionality from remote applications
 
 Example:
 
-```
+```text
 banking-shell/
 |
 |-- src/
@@ -1284,7 +1284,7 @@ The remote application exposes functionality that other applications can consume
 
 Example:
 
-```
+```text
 payment-app/
 |
 |-- src/
@@ -1295,7 +1295,7 @@ payment-app/
 
 ### **13.3 Remote Webpack Configuration**
 
-```
+```js
 const ModuleFederationPlugin =
   require("webpack/lib/container/ModuleFederationPlugin");
 
@@ -1339,7 +1339,7 @@ This exposes `PaymentDashboard` through the remote application's federation entr
 
 ### **13.4 Host Webpack Configuration**
 
-```
+```js
 const ModuleFederationPlugin =
   require("webpack/lib/container/ModuleFederationPlugin");
 
@@ -1375,7 +1375,7 @@ module.exports = {
 
 ### **13.5 Consuming the Remote Component**
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 
 const PaymentDashboard = lazy(
@@ -1455,7 +1455,7 @@ Let's understand a complete enterprise React build pipeline.
 
 ### **Development structure**
 
-```
+```text
 react-enterprise-app/
 |
 |-- src/
@@ -1513,7 +1513,7 @@ A transformation tool converts JSX into JavaScript that React can execute.
 
 Example JSX:
 
-```
+```js
 function Welcome() {
   return <h1>Hello World</h1>;
 }
@@ -1521,7 +1521,7 @@ function Welcome() {
 
 Conceptually transformed using the modern JSX runtime:
 
-```
+```js
 import { jsx as _jsx } from "react/jsx-runtime";
 
 function Welcome() {
@@ -1537,7 +1537,7 @@ This is illustrative output. Exact generated code depends on the compiler and co
 
 Example:
 
-```
+```ts
 interface Employee {
   id: number;
   name: string;
@@ -1553,7 +1553,7 @@ The type annotations and interface are removed during TypeScript transformation.
 
 Resulting JavaScript:
 
-```
+```js
 const employee = {
   id: 1,
   name: "John"
@@ -1568,7 +1568,7 @@ Minification reduces the size of JavaScript and CSS output.
 
 Before:
 
-```
+```js
 function calculateTotal(price, quantity) {
   const total = price * quantity;
 
@@ -1578,7 +1578,7 @@ function calculateTotal(price, quantity) {
 
 After a possible minification:
 
-```
+```js
 function calculateTotal(a,b){return a*b}
 ```
 
@@ -1590,7 +1590,7 @@ Production bundlers commonly generate filenames containing content hashes.
 
 Example:
 
-```
+```text
 dist/
 |
 |-- index.html
@@ -1613,7 +1613,7 @@ Benefits:
 
 Typical production caching:
 
-```
+```text
 Cache-Control: public, max-age=31536000, immutable
 ```
 
@@ -1627,7 +1627,7 @@ The HTML document should usually have a shorter cache lifetime or revalidation p
 
 Lazy-load routes and large components.
 
-```
+```js
 const Reports = lazy(() => import("./Reports"));
 ```
 
@@ -1637,7 +1637,7 @@ This reduces the initial JavaScript requirement.
 
 Import only what is needed and use packages that expose analyzable ESM.
 
-```
+```js
 import { debounce } from "lodash-es";
 ```
 
@@ -1684,7 +1684,7 @@ Look for:
 
 Potentially expensive:
 
-```
+```js
 import _ from "lodash";
 
 const result = _.debounce(handleSearch, 300);
@@ -1692,7 +1692,7 @@ const result = _.debounce(handleSearch, 300);
 
 More targeted:
 
-```
+```js
 import debounce from "lodash/debounce";
 
 const result = debounce(handleSearch, 300);
@@ -1700,7 +1700,7 @@ const result = debounce(handleSearch, 300);
 
 Or use an ESM-compatible package entry where available:
 
-```
+```js
 import { debounce } from "lodash-es";
 ```
 
@@ -1719,7 +1719,7 @@ These techniques can improve loading behavior when used appropriately.
 
 Example:
 
-```
+```html
 <link
   rel="preload"
   href="/assets/hero-image.webp"
@@ -1729,7 +1729,7 @@ Example:
 
 Example module preload:
 
-```
+```html
 <link
   rel="modulepreload"
   href="/assets/main.js"

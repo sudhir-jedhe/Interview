@@ -1552,7 +1552,7 @@ console.log(formatCurrency(amount, "en-IN", "INR"));
 
 Keep locale in React state or application-level settings.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function CurrencyDisplay({ amount, currency }) {
@@ -1614,7 +1614,7 @@ For frequently rendered components, we can optimize this.
 
 ### **Solution 1: **`useMemo()`
 
-```javascript
+```jsx
 import { useMemo } from "react";
 
 function AccountBalance({ amount, currency, locale }) {
@@ -1640,7 +1640,7 @@ Now:
 
 ### **Solution 2: Extract a reusable formatter hook**
 
-```javascript
+```jsx
 import { useMemo } from "react";
 
 function useCurrencyFormatter(locale, currency) {
@@ -1824,7 +1824,7 @@ This illustrates the reusable formatter design, but production-grade internation
 
 ### **React component**
 
-```javascript
+```jsx
 function TransactionAmount({ transaction, locale }) {
   const formatter = useMemo(
     () => createCurrencyFormatter(locale, transaction.currency),

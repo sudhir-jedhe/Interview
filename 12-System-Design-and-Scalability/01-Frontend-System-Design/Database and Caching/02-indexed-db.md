@@ -2,7 +2,7 @@
 
 **IndexedDB** is a low-level, transactional, object-oriented database built directly into modern web browsers. Unlike `localStorage` or `sessionStorage`—which are limited to $\approx 5\text{MB}$ of string-only key-value data and execute **synchronously** (blocking the JavaScript main thread)—IndexedDB is designed specifically for **large-scale, structured data**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                        WEB STORAGE SPECTRUM IN BROWSERS                     │
 │                                                                             │
@@ -37,13 +37,9 @@ Here is how IndexedDB handles large-scale structured data across three real-worl
 
 An e-commerce application has a catalog of 50,000 products with images, categories, and prices. Fetching this data over the network every time a user navigates between views causes slow load times and fails completely when offline.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Cache the full product catalog inside an IndexedDB Object Store using **Dexie.js**, indexed by `category` and `price`.
-
-
-</details>
 
 #### Code Example (`src/db/productCatalogDb.ts`)
 
@@ -99,13 +95,9 @@ export async function getInexpensiveElectronics(maxPrice: number) {
 
 Users filling out complex enterprise forms (e.g., field inspection reports, medical charts, or long support tickets) need to save their work continuously. If the network drops, submitted forms must be queued locally and automatically retried when internet connectivity returns.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Store pending mutation requests in an IndexedDB `sync_queue` table and replay them when the browser emits the `online` event.
-
-
-</details>
 
 #### Code Example (`src/db/syncQueue.ts`)
 
@@ -181,13 +173,9 @@ window.addEventListener('online', processSyncQueue);
 
 An e-learning or podcast application needs to let users download media files (audio tracks or videos) for offline listening. Storing binary Blobs in `localStorage` requires converting them to Base64 strings, inflating file size by $\approx 33\%$ and exceeding storage limits.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 IndexedDB handles raw binary `Blob` and `File` objects natively without Base64 conversion overhead.
-
-
-</details>
 
 #### Code Example (`src/db/mediaStorage.ts`)
 

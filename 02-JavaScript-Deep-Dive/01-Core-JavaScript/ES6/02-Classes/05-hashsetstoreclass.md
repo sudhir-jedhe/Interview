@@ -21,8 +21,6 @@ const Store = function () {
   };
 };
 
-
-
 Input:
 const store = new Store();
 store.set('a', 10);
@@ -93,10 +91,9 @@ console.log(store.has('e')); // Output: false
 7. **`store.has('e')`**:
    - The method checks if the key `'e'` exists in the `list`. Since `'e'` does not exist, it returns `false`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 20
 true
 undefined
@@ -104,6 +101,4 @@ false
 ```
 
 This works exactly as expected! The `set`, `get`, and `has` methods handle the store operations effectively.
-
-</details>
 

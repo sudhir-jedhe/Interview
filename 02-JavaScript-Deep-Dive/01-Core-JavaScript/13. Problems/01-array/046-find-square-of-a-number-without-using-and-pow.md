@@ -47,3 +47,4 @@ function square(n){
       return (square(x) << 2);
     }
   }
+```

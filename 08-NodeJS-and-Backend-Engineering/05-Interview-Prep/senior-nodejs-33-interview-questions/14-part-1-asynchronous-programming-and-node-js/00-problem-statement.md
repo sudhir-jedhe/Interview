@@ -2,15 +2,11 @@
 
 ## **1. What do you understand by Callback Hell?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Callback Hell is a situation where multiple asynchronous operations are nested inside one another, making code difficult to read, maintain and debug.
 
 It is also called the **Pyramid of Doom** because the code becomes deeply nested.
-
-
-</details>
 
 ### **Example: Callback Hell**
 

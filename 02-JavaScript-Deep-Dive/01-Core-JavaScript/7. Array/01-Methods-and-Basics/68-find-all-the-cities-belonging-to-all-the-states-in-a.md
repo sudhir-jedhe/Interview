@@ -13,8 +13,7 @@ Here is the solution to solve this using modern JavaScript, `async/await`, and `
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 async function getAllCities(country) {
@@ -34,9 +33,6 @@ async function getAllCities(country) {
 ```
 
 ---
-
-
-</details>
 
 ### Step-by-Step Breakdown
 
@@ -225,7 +221,7 @@ getCities("WA")        → 300ms
 
  The flow is:
 
-```
+```text
                 getStates()
                     │
                   100ms

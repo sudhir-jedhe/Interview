@@ -123,7 +123,7 @@ console.log(add(2, 3));
 
 During the build phase (before any code runs), the bundler constructs an **Abstract Syntax Tree (AST)** for every file and maps the exact dependency graph:
 
-```
+```text
 [app.js] ---> requests { add } from [math.js]
               UNUSED exports: [ subtract, multiply ]
 

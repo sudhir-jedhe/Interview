@@ -522,7 +522,7 @@ Limits execution frequency to a time interval.
 
 In React, you can implement debouncing with `useEffect`.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function useDebounce(value, delay) {

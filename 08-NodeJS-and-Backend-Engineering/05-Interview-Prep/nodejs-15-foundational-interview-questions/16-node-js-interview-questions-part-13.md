@@ -106,8 +106,7 @@ One developer commits code that contains ESLint errors and failing unit tests.
 
 How would you prevent it from reaching production?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Configure Git hooks for early local validation.
 - Run ESLint and tests in CI.
@@ -124,9 +123,6 @@ How would you prevent it from reaching production?
 | Code is automatically prepared for release        | Successful changes are automatically released |
 | Production deployment may require manual approval | Production deployment is automated            |
 | Human approval is part of release process         | No routine manual production approval         |
-
-
-</details>
 
 ## **14. How can you optimize Docker images for Node.js?**
 
@@ -179,7 +175,6 @@ RUN npm ci
 COPY . .
 
 RUN npm run build
-
 
 # Stage 2: Production
 FROM node:22-alpine AS production

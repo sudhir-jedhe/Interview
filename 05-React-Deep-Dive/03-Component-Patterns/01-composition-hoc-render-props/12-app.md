@@ -56,16 +56,12 @@ export default App;
 - If `type` is not provided, it defaults to `div`.
 - No `if-else` or `switch` is used to conditionally render different elements.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 - When `type="h1"`, it renders `<h1>This is a heading 1</h1>`.
 - When `type="span"`, it renders `<span>This is a span</span>`.
 - When `type="div"`, it renders `<div>This is a div</div>`.
 - When no `type` is provided, it defaults to `<div>Default to div</div>`.
-
-
-</details>
 
 ### Why This Works
 
@@ -168,17 +164,13 @@ function App() {
 export default App;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 - When `type="h1"`, it renders `<h1>This is a heading 1</h1>`.
 - When `type="span"`, it renders `<span>This is a span</span>`.
 - When `type="div"`, it renders `<div>This is a div</div>`.
 - When `type="p"`, it renders `<p>This is a paragraph</p>`.
 - When no `type` is provided, it defaults to `<div>Default to div</div>`.
-
-
-</details>
 
 ### Why Use `if-else` or `switch`?
 

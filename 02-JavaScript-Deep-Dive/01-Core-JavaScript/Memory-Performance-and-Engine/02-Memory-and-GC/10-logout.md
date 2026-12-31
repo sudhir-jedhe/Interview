@@ -47,7 +47,7 @@ export const useCrossTabLogout = () => {
 
 When the user actually clicks the "Logout" button in their current tab, you need to update `localStorage` to notify the other tabs, clear the Redux state, and redirect.
 
-```javascript
+```jsx
 // components/Navbar.js
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";

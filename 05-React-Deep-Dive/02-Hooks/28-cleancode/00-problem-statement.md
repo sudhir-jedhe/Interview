@@ -596,7 +596,7 @@ export function useUserProfile() {
 
 ### **C. UI component**
 
-```javascript
+```jsx
 // UserProfile.jsx
 
 export default function UserProfile() {
@@ -710,7 +710,7 @@ A custom hook shares logic, not rendering boundaries.
 
 ### **Example**
 
-```javascript
+```jsx
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -741,7 +741,7 @@ Extracting `useCounter()` doesn't isolate the state update.
 
 **Option 1: Move state closer to its consumer.**
 
-```javascript
+```jsx
 function Counter() {
   const { count, setCount } = useCounter();
 
@@ -770,7 +770,7 @@ Now a counter update doesn't cause `Parent` or its sibling `Child` to render.
 
 Example:
 
-```javascript
+```jsx
 function useCounter() {
   const [count, setCount] = useState(0);
 

@@ -127,3 +127,4 @@ Output:
 
 //Tail (Prev nodes)
 50 <- 40 <- 30 <- 20 <-10
+```

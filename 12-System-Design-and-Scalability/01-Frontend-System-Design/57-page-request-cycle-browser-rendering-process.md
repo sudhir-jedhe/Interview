@@ -427,7 +427,7 @@ The browser responds to these changes:
 
 ### **Real-world React example**
 
-```javascript
+```jsx
 function Dashboard() {
   const [show, setShow] = useState(false);
 

@@ -5,7 +5,7 @@
 
 ## Sub-Modules
 
-- [Complete-MERN](Complete-MERN/) (`1` notes)
+- [Complete-MERN](Complete-MERN/README.md) (`1` notes)
 - [langchain-crash-course](langchain-crash-course/) (`0` notes)
 - [mern-ecommerce-2026](mern-ecommerce-2026/) (`1` notes)
 

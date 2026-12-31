@@ -105,7 +105,7 @@ Under the hood, these edge cases follow the strict **Abstract Equality Compariso
 
 This is one of the most infamous expressions in JavaScript. It looks like a value is equal to its own negation, but evaluating it step-by-step according to the spec reveals why it returns `true`.
 
-```
+```text
            [] == ![]
                │
                ▼  Step 1: Evaluate `![]` (Logical NOT)

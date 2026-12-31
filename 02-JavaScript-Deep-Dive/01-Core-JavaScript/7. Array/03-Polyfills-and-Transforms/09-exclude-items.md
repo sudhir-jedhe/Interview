@@ -13,18 +13,13 @@ const items = [1, 2, 3, 4, 5];
 const exclude = [2, 4];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 [1, 3, 5]
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function excludeItems(items, exclude) {
@@ -39,9 +34,6 @@ console.log(
   excludeItems([1, 2, 3, 4, 5], [2, 4])
 );
 ```
-
-
-</details>
 
 ### Complexity
 
@@ -71,8 +63,7 @@ const users = [
 const excludedIds = [2];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 [
@@ -81,11 +72,7 @@ const excludedIds = [2];
 ]
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function excludeUsers(users, ids) {
@@ -98,9 +85,6 @@ function excludeUsers(users, ids) {
 ```
 
 ***
-
-
-</details>
 
 # Problem 3: Exclude Multiple Properties
 
@@ -122,8 +106,7 @@ Exclude:
 ]
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function excludeItems(items, excludes) {
@@ -135,9 +118,6 @@ function excludeItems(items, excludes) {
   );
 }
 ```
-
-
-</details>
 
 ### Usage
 
@@ -187,8 +167,7 @@ const excludes = [
 ];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 []
@@ -196,11 +175,7 @@ const excludes = [
 
 ***
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function excludeItems(items, excludes) {
@@ -232,9 +207,6 @@ function excludeItems(items, excludes) {
 ```
 
 ***
-
-
-</details>
 
 # Optimized Solution
 

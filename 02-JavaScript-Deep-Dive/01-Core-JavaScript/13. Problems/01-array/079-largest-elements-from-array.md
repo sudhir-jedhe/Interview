@@ -58,3 +58,4 @@ function findLargest3() {
 
   console.log(arr.slice(0, 3));
 }
+```

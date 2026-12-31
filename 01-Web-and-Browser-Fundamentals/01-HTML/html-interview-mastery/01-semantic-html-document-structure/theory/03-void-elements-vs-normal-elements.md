@@ -6,7 +6,7 @@ A **void element** is an element that can never have children and therefore has 
 
 **The full list of HTML void elements:**
 
-```
+```text
 area, base, br, col, embed, hr, img, input, link, meta, param, source, track, wbr
 ```
 

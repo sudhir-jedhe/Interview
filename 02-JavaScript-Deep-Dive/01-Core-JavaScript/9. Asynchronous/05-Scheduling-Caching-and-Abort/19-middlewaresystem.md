@@ -308,8 +308,7 @@ app.go({}, (err) => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Step 1: Added user
@@ -321,9 +320,6 @@ Final Done: Execution complete!
 ```
 
 ---
-
-
-</details>
 
 ### Supporting Async / Promises (Optional Extension)
 

@@ -10,7 +10,7 @@ Here is how **Rollup/Vite** and **Webpack** analyze, warn about, and package cir
 
 During the build analysis phase, bundlers parse entry files into Abstract Syntax Trees (ASTs), extract `import`/`export` statements, and construct a **Directed Dependency Graph**.
 
-```
+```text
 [Module A] ──imports──► [Module B] ──imports──► [Module C]
      ▲                                                │
      └────────────────────imports─────────────────────┘
@@ -118,7 +118,7 @@ export { a, b, getB };
 
 Even though bundlers successfully output valid bundle files, circular dependencies frequently fail at runtime with `ReferenceError: Cannot access 'X' before initialization` or `TypeError: undefined is not a function`.
 
-```
+```text
 Topological Chunk Ordering:
 1. Module A Top-level evaluated ──► Requires const `b` (TDZ Error: `b` is uninitialized!)
 2. Module B Top-level evaluated ──► Defines const `b`

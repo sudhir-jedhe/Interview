@@ -582,8 +582,7 @@ Multiple components using the same query key can share cached data.
 
 **Q5. How do you prevent duplicate API calls?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * Use query deduplication through TanStack Query.
 * Debounce search inputs.
@@ -591,9 +590,6 @@ Multiple components using the same query key can share cached data.
 * Use a shared cache.
 * Prevent repeated user submissions.
 * Use an in-flight request registry where appropriate.
-
-
-</details>
 
 **Q6. How would you implement pagination and infinite scrolling?**
 
@@ -647,17 +643,13 @@ const mutation = useMutation({
 
 **Q8. How do you handle an expired authentication token?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Detect HTTP 401.
 2. Attempt to refresh the access token.
 3. Queue other failed requests while refreshing.
 4. Retry original requests with the new token.
 5. If refresh fails, clear authentication and redirect to login.
-
-
-</details>
 
 **Q9. How do you prevent duplicate records when retrying failed POST requests?**
 
@@ -679,8 +671,7 @@ The backend must store and enforce the key. Repeated requests with the same key 
 
 **Q10. How do you handle 100 dashboard widgets making API calls simultaneously?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * Use API aggregation where appropriate.
 * Cache shared API responses.
@@ -692,15 +683,11 @@ The backend must store and enforce the key. Repeated requests with the same key 
 * Use virtualization for large lists.
 * Use WebSockets for appropriate real-time updates.
 
-
-</details>
-
 ### **B. Advanced React debugging scenarios**
 
 **Q11. Your API is returning HTTP 200, but the React component displays empty data. How do you debug it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * Inspect the Network response.
 * Verify the response structure.
@@ -709,13 +696,9 @@ The backend must store and enforce the key. Repeated requests with the same key 
 * Check rendering conditions.
 * Inspect console errors.
 
-
-</details>
-
 **Q12. Your application fires duplicate requests only in production. How do you investigate?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * Inspect the Network Initiator column.
 * Check whether multiple components request the same resource.
@@ -723,9 +706,6 @@ The backend must store and enforce the key. Repeated requests with the same key 
 * Check retry configurations.
 * Inspect service workers.
 * Check whether multiple application instances are mounted.
-
-
-</details>
 
 **Q13. Your search API is slow, and users keep typing. How do you optimize it?**
 
@@ -784,8 +764,7 @@ useEffect(() => {
 
 **Q17. Your React application has hundreds of API requests during initial loading. How would you optimize it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * Identify critical versus non-critical data.
 * Fetch independent resources in parallel.
@@ -794,9 +773,6 @@ useEffect(() => {
 * Cache common responses.
 * Avoid component-level duplicate fetching.
 * Use server-side fetching where appropriate.
-
-
-</details>
 
 **Q18. A user clicks Save multiple times, creating duplicate records. How do you prevent this?**
 
@@ -820,8 +796,7 @@ async function handleSave() {
 
 **Q19. Your production API fails intermittently with 502 and 503 errors. What strategy would you implement?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * Retry transient server errors.
 * Use exponential backoff with jitter.
@@ -829,9 +804,6 @@ async function handleSave() {
 * Limit retry attempts.
 * Add monitoring and logging.
 * Avoid automatically retrying non-idempotent mutations without backend protection.
-
-
-</details>
 
 **Q20. Your React application displays incorrect user information after quickly switching between accounts. How do you fix it?**
 
@@ -976,7 +948,7 @@ Difference:
 
 Example component:
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 import axios from "axios";

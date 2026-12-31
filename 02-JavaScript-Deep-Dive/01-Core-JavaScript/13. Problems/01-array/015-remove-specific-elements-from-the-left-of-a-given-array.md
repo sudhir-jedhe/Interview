@@ -17,3 +17,4 @@ function fun(n) {
     document.getElementById("gfg").innerHTML =  
     "[" + arr + "]"; 
   }
+```

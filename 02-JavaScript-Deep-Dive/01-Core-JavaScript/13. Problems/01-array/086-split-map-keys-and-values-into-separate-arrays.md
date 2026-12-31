@@ -67,3 +67,4 @@ for (const [key, value] of map) {
 
 console.log(keys);
 console.log(values);
+```

@@ -1,6 +1,6 @@
 # Does this project build?
 
-```
+```text
 app/
   [category]/
     page.tsx

@@ -32,3 +32,4 @@ let index = 11;
 let character = str.slice(index, index + 1);
 
 console.log(character);
+```

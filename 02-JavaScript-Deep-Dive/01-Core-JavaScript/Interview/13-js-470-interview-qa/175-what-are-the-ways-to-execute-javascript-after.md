@@ -17,7 +17,7 @@
 
      1. **body onload:**
 
-     ```javascript
+     ```html
      <body onload="script();">
      ```
 

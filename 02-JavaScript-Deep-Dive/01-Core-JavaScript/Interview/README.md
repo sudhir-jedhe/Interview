@@ -50,7 +50,7 @@ flowchart LR
 8. [07-why-does-call-stack-overflow-happen.md](07-js-45-interview-qa/07-why-does-call-stack-overflow-happen.md)
 9. [08-why-are-closures-powerful-in-javascript.md](07-js-45-interview-qa/08-why-are-closures-powerful-in-javascript.md)
 10. [09-why-can-stale-closures-create-bugs.md](07-js-45-interview-qa/09-why-can-stale-closures-create-bugs.md)
-- *…plus 36 more files inside [07-js-45-interview-qa/](07-js-45-interview-qa/)*
+- *…plus 36 more files inside [07-js-45-interview-qa/](07-js-45-interview-qa/README.md)*
 
 ### Lesson 2 — 10-jsquiz-155-questions
 - **Folder Guide:** [10-jsquiz-155-questions/README.md](10-jsquiz-155-questions/README.md)
@@ -64,7 +64,7 @@ flowchart LR
 8. [007-how-to-check-if-an-object-is-an.md](10-jsquiz-155-questions/007-how-to-check-if-an-object-is-an.md)
 9. [008-what-will-be-the-output-of-the-following.md](10-jsquiz-155-questions/008-what-will-be-the-output-of-the-following.md)
 10. [009-what-will-be-the-output-of-the-following.md](10-jsquiz-155-questions/009-what-will-be-the-output-of-the-following.md)
-- *…plus 144 more files inside [10-jsquiz-155-questions/](10-jsquiz-155-questions/)*
+- *…plus 144 more files inside [10-jsquiz-155-questions/](10-jsquiz-155-questions/README.md)*
 
 ### Lesson 3 — 12-bfe-dev-300-problems
 - **Folder Guide:** [12-bfe-dev-300-problems/README.md](12-bfe-dev-300-problems/README.md)
@@ -78,7 +78,7 @@ flowchart LR
 8. [008-shuffle-an-array-fisher-yates-algorithm.md](12-bfe-dev-300-problems/008-shuffle-an-array-fisher-yates-algorithm.md)
 9. [009-decode-message-diagonal-matrix-traversal.md](12-bfe-dev-300-problems/009-decode-message-diagonal-matrix-traversal.md)
 10. [010-first-bad-version-binary-search.md](12-bfe-dev-300-problems/010-first-bad-version-binary-search.md)
-- *…plus 290 more files inside [12-bfe-dev-300-problems/](12-bfe-dev-300-problems/)*
+- *…plus 290 more files inside [12-bfe-dev-300-problems/](12-bfe-dev-300-problems/README.md)*
 
 ### Lesson 4 — 13-js-470-interview-qa
 - **Folder Guide:** [13-js-470-interview-qa/README.md](13-js-470-interview-qa/README.md)
@@ -92,7 +92,7 @@ flowchart LR
 8. [007-what-is-the-difference-between-slice-and-splice.md](13-js-470-interview-qa/007-what-is-the-difference-between-slice-and-splice.md)
 9. [008-how-do-you-compare-object-and-map.md](13-js-470-interview-qa/008-how-do-you-compare-object-and-map.md)
 10. [009-what-is-the-difference-between-and-operators.md](13-js-470-interview-qa/009-what-is-the-difference-between-and-operators.md)
-- *…plus 461 more files inside [13-js-470-interview-qa/](13-js-470-interview-qa/)*
+- *…plus 461 more files inside [13-js-470-interview-qa/](13-js-470-interview-qa/README.md)*
 
 ### Lesson 5 — career-and-guides
 - **Folder Guide:** [career-and-guides/README.md](career-and-guides/README.md)
@@ -106,7 +106,7 @@ flowchart LR
 8. [08-quirk-output.md](career-and-guides/08-quirk-output.md)
 9. [09-interview11.md](career-and-guides/09-interview11.md)
 10. [1793777251895.pdf](career-and-guides/1793777251895.pdf)
-- *…plus 1 more files inside [career-and-guides/](career-and-guides/)*
+- *…plus 1 more files inside [career-and-guides/](career-and-guides/README.md)*
 
 ### Chapter Notes
 1. [01-js-problems.md](01-js-problems.md)

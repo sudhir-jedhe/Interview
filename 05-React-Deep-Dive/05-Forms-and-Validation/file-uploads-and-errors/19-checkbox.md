@@ -1,4 +1,4 @@
-```js
+```jsx
 import React from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -219,7 +219,7 @@ The overall approach is good, especially separating checkbox behavior from styli
 
 Your current code:
 
-```javascript
+```jsx
 <input
   defaultChecked={defaultChecked}
   checked={value}
@@ -231,7 +231,7 @@ This mixes two different React input patterns.
 
 **Controlled checkbox:**
 
-```javascript
+```jsx
 <input
   type="checkbox"
   checked={checked}
@@ -243,7 +243,7 @@ React controls the checked state.
 
 **Uncontrolled checkbox:**
 
-```javascript
+```html
 <input
   type="checkbox"
   defaultChecked={defaultChecked}
@@ -268,7 +268,7 @@ This implementation supports:
 - Consistent `onChange` callback.
 - Native checkbox keyboard behavior.
 
-```javascript
+```jsx
 
 import React, {
   forwardRef,
@@ -518,7 +518,7 @@ This preserves native keyboard interaction while allowing custom visuals.
 
 ### **Controlled checkbox**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import Checkbox from "./Checkbox";
 
@@ -545,7 +545,7 @@ Here, the parent owns the checkbox state.
 
 ### **Uncontrolled checkbox**
 
-```javascript
+```jsx
 <Checkbox
   name="newsletter"
   option={{
@@ -579,7 +579,7 @@ Here, the component manages its own state.
 
 Consider:
 
-```javascript
+```html
 <input
   type="checkbox"
   value="React"
@@ -672,7 +672,7 @@ Expected behavior:
 
 The `indeterminate` property is a DOM property, so use a ref and an effect.
 
-```javascript
+```jsx
 import React, { useEffect, useRef } from "react";
 
 function SelectAllCheckbox({

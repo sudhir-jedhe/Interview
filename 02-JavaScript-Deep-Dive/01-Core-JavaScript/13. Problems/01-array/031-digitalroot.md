@@ -33,3 +33,4 @@ console.log(digitalRoot(257520643)); //7
 console.log(digitalRoot(5674)); // 4
 console.log(digitalRoot(493193)); // 2
 console.log(digitalRoot(34758)); // 9
+```

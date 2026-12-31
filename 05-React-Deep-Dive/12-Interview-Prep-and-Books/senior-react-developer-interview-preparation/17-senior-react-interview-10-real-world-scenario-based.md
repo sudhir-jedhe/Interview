@@ -32,7 +32,7 @@ Check:
 
 ### **Example: Unnecessary re-render**
 
-```javascript
+```jsx
 import React, { memo, useState } from "react";
 
 const Child = memo(({ user }) => {
@@ -60,7 +60,7 @@ Although `Child` is memoized, it renders again because `user` gets a new object 
 
 ### **Solution**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -120,7 +120,7 @@ React incorrectly overwrites Redux
 
 Cancel the previous request when a new request starts.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Search({ query }) {
@@ -223,7 +223,7 @@ contexts/
 
 Example:
 
-```javascript
+```jsx
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
@@ -241,7 +241,7 @@ function ThemeProvider({ children }) {
 
 For reducer-based state:
 
-```javascript
+```jsx
 const StateContext = createContext(null);
 const DispatchContext = createContext(null);
 
@@ -319,7 +319,7 @@ Illustrative dashboard with four of fifteen widgets.
 
 Error Boundaries catch rendering errors in descendant components.
 
-```javascript
+```jsx
 import React from "react";
 
 class WidgetErrorBoundary extends React.Component {
@@ -350,7 +350,7 @@ For a robust retry, reset the failed component's state or remount it using a ret
 
 ### **Step 2: Wrap widgets independently**
 
-```javascript
+```jsx
 function Dashboard() {
   return (
     <div className="dashboard">
@@ -476,7 +476,7 @@ A duplicate can still happen because:
 
 ### **Frontend: Prevent repeated clicks**
 
-```javascript
+```jsx
 function PaymentForm() {
   const [submitting, setSubmitting] = useState(false);
 
@@ -809,7 +809,7 @@ export default async function ProductPage() {
 
 ### **Client Component**
 
-```javascript
+```jsx
 // ProductDropdown.jsx
 
 "use client";

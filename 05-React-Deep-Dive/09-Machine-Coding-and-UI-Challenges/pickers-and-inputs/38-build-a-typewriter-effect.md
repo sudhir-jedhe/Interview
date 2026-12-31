@@ -207,7 +207,7 @@ This implementation fixes the timer lifecycle, handles empty inputs, supports re
 
 **Typewriter.jsx**
 
-```javascript
+```jsx
 
 import React, { useEffect, useState } from "react";
 import "./Typewriter.css";
@@ -858,7 +858,7 @@ export function useTypewriter({
 
 ## **3. Component using the custom hook**
 
-```javascript
+```jsx
 
 import React from "react";
 import { useTypewriter } from "./useTypewriter";
@@ -965,7 +965,7 @@ export default function Typewriter({
 
 ## **5. Usage example**
 
-```javascript
+```jsx
 
 import React, { useMemo } from "react";
 import Typewriter from "./Typewriter";

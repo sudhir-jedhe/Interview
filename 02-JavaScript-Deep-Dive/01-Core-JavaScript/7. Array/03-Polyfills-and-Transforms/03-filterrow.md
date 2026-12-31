@@ -32,8 +32,7 @@ const filteredRows = filterRows(data, (row) => row.age > 25);
 console.log(filteredRows);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 The output will be:
 
@@ -43,9 +42,6 @@ The output will be:
   { name: "Carol", age: 27 }
 ]
 ```
-
-
-</details>
 
 ### How it works
 

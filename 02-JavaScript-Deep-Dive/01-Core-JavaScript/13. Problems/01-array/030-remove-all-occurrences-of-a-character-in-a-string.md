@@ -28,3 +28,4 @@ let inputStr = "Geeks";
 let str2 = "e";
 let result = removeCharacter(inputStr, str2);
 console.log(result);
+```

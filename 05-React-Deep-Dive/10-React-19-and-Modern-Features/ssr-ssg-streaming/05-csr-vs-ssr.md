@@ -10,7 +10,7 @@ The core difference comes down to **where the HTML is generated**: in the user's
 
 In a traditional CSR application (e.g., standard React SPA built with Vite or Create React App):
 
-```
+```text
 1. Browser requests page ──► 2. Server returns bare index.html ──► 3. Browser downloads JS bundle
                                   ("<div id='root'></div>")                │
                                                                            ▼
@@ -26,7 +26,7 @@ In a traditional CSR application (e.g., standard React SPA built with Vite or Cr
 
 In an SSR application (e.g., Next.js, Remix, or a pure React 19 node server):
 
-```
+```text
 1. Browser requests page ──► 2. Server executes React, fetches ──► 3. Server sends fully-formed
                                 data & generates full HTML              HTML to browser
                                                                            │
@@ -56,7 +56,7 @@ In an SSR application (e.g., Next.js, Remix, or a pure React 19 node server):
 
 ## 3. When to Choose Which
 
-```
+```text
                   Does your app require public SEO or fast initial loading?
                                               │
                       ┌───────────────────────┴───────────────────────┐

@@ -13,7 +13,7 @@ store.dispatch({ type: 'counter/incremented' });
 
 Middleware inserts a **chain of functions between the call to `dispatch` and the reducer actually running**. Each middleware in the chain gets a chance to inspect, transform, delay, log, or even swallow an action before deciding whether to pass it further down the chain toward the reducer.
 
-```
+```text
 dispatch(action) -> middleware1 -> middleware2 -> middleware3 -> reducer
 ```
 

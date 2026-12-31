@@ -131,7 +131,7 @@ This version supports:
 - Stable keys.
 - Reset functionality.
 
-```javascript
+```jsx
 
 import React, { useState } from "react";
 
@@ -292,13 +292,13 @@ This avoids maintaining two sources of truth.
 
 Avoid:
 
-```javascript
+```html
 <tr key={index}>
 ```
 
 Prefer:
 
-```javascript
+```html
 <tr key={ball.id}>
 ```
 

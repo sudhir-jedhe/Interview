@@ -22,7 +22,7 @@ document.write(today); // Output the formatted date
 
 If today's date is January 3, 2025, the output will be:
 
-```
+```text
 01/03/2025
 ```
 

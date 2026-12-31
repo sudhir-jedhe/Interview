@@ -15,7 +15,7 @@ Implement a React hook `useQueryII` with shared query caching and request dedupl
 - **Output:** `{ data, error, isLoading, isFetching, refetch }`
 
 ### Solution (React / JS)
-```javascript
+```jsx
 import { useEffect, useState, useCallback } from 'react';
 
 const cache = new Map(); // key -> { data, error, timestamp }

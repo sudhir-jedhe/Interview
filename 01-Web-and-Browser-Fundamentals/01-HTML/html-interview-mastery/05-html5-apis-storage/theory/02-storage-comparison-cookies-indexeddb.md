@@ -29,7 +29,7 @@ This is the single most important practical difference and the one interviewers 
 
 A cookie marked `HttpOnly` is **invisible to JavaScript** — `document.cookie` simply won't include it. This means an XSS vulnerability that lets an attacker run arbitrary JS on your page still cannot read an `HttpOnly` cookie, whereas it *can* read anything in `localStorage` or `sessionStorage` (since Web Storage has no equivalent protection — it's fully readable by any script on the page). This is why many security guides recommend `HttpOnly` + `Secure` + `SameSite=Strict` cookies for session tokens over `localStorage`, despite `localStorage` being more convenient to use from JS.
 
-```
+```text
 Set-Cookie: session=abc123; HttpOnly; Secure; SameSite=Strict; Max-Age=3600
 ```
 

@@ -22,9 +22,7 @@ getDataFromServer("www.google.com").then(function (name) {
 3. Reference Error
 4. fn is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. John
-
-</details>
 

@@ -24,8 +24,7 @@ const endorsements = [
 ];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 An array of objects representing summarized skills:
 
@@ -38,9 +37,6 @@ An array of objects representing summarized skills:
 ```
 
 ---
-
-
-</details>
 
 ### JavaScript Implementation ($\mathcal{O}(n)$ Time Complexity)
 

@@ -200,7 +200,7 @@ For a real application:
 
 This version separates authentication state from authentication actions. That helps avoid unnecessary updates for components that only need the login/logout functions.
 
-```javascript
+```jsx
 
 import React, {
   createContext,
@@ -291,7 +291,7 @@ export function useAuthActions() {
 
 Example consumer:
 
-```javascript
+```jsx
 function UserProfile() {
   const { user, isLoading } = useAuthState();
   const { logout } = useAuthActions();

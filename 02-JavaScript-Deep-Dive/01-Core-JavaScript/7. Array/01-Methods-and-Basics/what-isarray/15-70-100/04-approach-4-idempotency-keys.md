@@ -124,7 +124,7 @@ export const PERMISSIONS = {
 
 ### **Step 3: Create an authentication context**
 
-```javascript
+```jsx
 import React, {
     createContext,
     useContext

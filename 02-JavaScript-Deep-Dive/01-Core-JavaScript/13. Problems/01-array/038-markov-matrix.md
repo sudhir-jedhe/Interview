@@ -52,3 +52,4 @@ let m = [
 // calls the function check()
 if (checkMarkov(m)) document.write(" yes ");
 else document.write(" no ");
+```

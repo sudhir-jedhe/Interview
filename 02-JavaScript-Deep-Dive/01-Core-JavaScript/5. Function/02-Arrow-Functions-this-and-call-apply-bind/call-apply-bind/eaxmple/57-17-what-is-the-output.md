@@ -14,8 +14,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -24,7 +23,4 @@ test();
 The inner `let` exists only inside the `if` block.
 
 ---
-
-
-</details>
 

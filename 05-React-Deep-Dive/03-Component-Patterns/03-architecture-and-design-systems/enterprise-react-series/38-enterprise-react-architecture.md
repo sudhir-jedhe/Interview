@@ -16,7 +16,7 @@ A feature-based architecture organizes code around business functionality rather
 
 ### **Traditional folder structure**
 
-```
+```text
 src/
 ├── components/
 ├── hooks/
@@ -33,7 +33,7 @@ For example, investment-related files might be spread across `components`, `hook
 
 ### **Feature-based folder structure**
 
-```
+```text
 src/
 ├── app/
 │   ├── App.jsx
@@ -142,7 +142,7 @@ REST APIs, HTTP client, storage, external integrations
 
 Displays investment information.
 
-```
+```jsx
 function InvestmentDashboard() {
   const { investments, loading, error } = useInvestments();
 
@@ -159,7 +159,7 @@ function InvestmentDashboard() {
 
 Coordinates the UI with the service.
 
-```
+```js
 import { useEffect, useState } from "react";
 import { getInvestments } from "../services/investmentService";
 
@@ -202,7 +202,7 @@ export function useInvestments() {
 
 Handles HTTP communication.
 
-```
+```js
 export async function getInvestments(signal) {
   const response = await fetch("/api/investments", { signal });
 
@@ -218,7 +218,7 @@ export async function getInvestments(signal) {
 
 Contains business rules independently of React.
 
-```
+```js
 export function calculateTotalInvestment(investments) {
   return investments.reduce(
     (total, investment) => total + investment.amount,
@@ -241,7 +241,7 @@ For example, the investment calculation should not depend on React, Redux, Axios
 
 ### **Clean Architecture structure**
 
-```
+```text
 src/
 ├── domain/
 │   ├── entities/
@@ -277,7 +277,7 @@ Suppose the business requirement is to calculate the total value of a customer's
 
 **Step 1: Define the domain use case**
 
-```
+```js
 // domain/useCases/CalculatePortfolioValue.js
 
 export function calculatePortfolioValue(investments) {
@@ -292,7 +292,7 @@ This function has no dependency on React or any API library.
 
 **Step 2: Define a repository contract**
 
-```
+```js
 // domain/repositories/InvestmentRepository.js
 
 export class InvestmentRepository {
@@ -306,7 +306,7 @@ This is a conceptual contract. In JavaScript, it can be represented by a class, 
 
 **Step 3: Implement the repository**
 
-```
+```js
 // infrastructure/repositories/InvestmentRepositoryImpl.js
 
 export class InvestmentRepositoryImpl {
@@ -327,7 +327,7 @@ export class InvestmentRepositoryImpl {
 
 **Step 4: Create an application use case**
 
-```
+```js
 // application/useCases/GetInvestments.js
 
 export function createGetInvestments(repository) {
@@ -339,7 +339,7 @@ export function createGetInvestments(repository) {
 
 **Step 5: Connect everything in the application composition root**
 
-```
+```js
 const investmentRepository =
   new InvestmentRepositoryImpl(apiClient);
 
@@ -367,7 +367,7 @@ However, enterprise-level reusability is not just about creating a component tha
 
 ### **Example: Reusable Button**
 
-```
+```jsx
 function Button({
   children,
   variant = "primary",
@@ -392,7 +392,7 @@ export default Button;
 
 Usage:
 
-```
+```jsx
 <Button onClick={handleSave}>
   Save Investment
 </Button>
@@ -404,7 +404,7 @@ Usage:
 
 ### **Example: Reusable DataTable**
 
-```
+```js
 function DataTable({ columns, data, getRowKey }) {
   return (
     <table>
@@ -436,7 +436,7 @@ function DataTable({ columns, data, getRowKey }) {
 
 Usage:
 
-```
+```jsx
 const columns = [
   { key: "name", label: "Investment Name" },
   { key: "amount", label: "Amount" },
@@ -483,7 +483,7 @@ They are particularly useful for:
 
 ### **Example: Custom API hook**
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function useApi(url) {
@@ -533,7 +533,7 @@ export default useApi;
 
 Usage:
 
-```
+```js
 function CustomerList() {
   const {
     data: customers,
@@ -568,7 +568,7 @@ function CustomerList() {
 
 Consider:
 
-```
+```js
 const first = useCounter();
 const second = useCounter();
 ```
@@ -585,7 +585,7 @@ A common mistake is putting API calls directly inside every component.
 
 ### **Without a service layer**
 
-```
+```js
 function CustomerList() {
   useEffect(() => {
     fetch("/api/customers")
@@ -601,7 +601,7 @@ This can lead to duplicated API logic, inconsistent error handling, and difficul
 
 **API client**
 
-```
+```js
 // infrastructure/api/apiClient.js
 
 const BASE_URL = "/api";
@@ -622,7 +622,7 @@ export async function apiGet(endpoint, signal) {
 
 **Feature service**
 
-```
+```js
 // features/customers/services/customerService.js
 
 import { apiGet } from "../../../../infrastructure/api/apiClient";
@@ -638,7 +638,7 @@ export function getCustomerById(id, signal) {
 
 **Custom hook**
 
-```
+```js
 import { useEffect, useState } from "react";
 import { getCustomers } from "../services/customerService";
 
@@ -707,7 +707,7 @@ Not every state belongs in Redux or Context. First identify the type of state an
 
 Use when state belongs to one component.
 
-```
+```jsx
 function InvestmentFilter() {
   const [status, setStatus] = useState("active");
 
@@ -727,7 +727,7 @@ function InvestmentFilter() {
 
 Use when multiple related state transitions are involved.
 
-```
+```jsx
 import { useReducer } from "react";
 
 const initialState = {
@@ -788,7 +788,7 @@ Context is useful for sharing values across a component tree without passing pro
 
 Example: theme or authenticated user information.
 
-```
+```jsx
 import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);
@@ -814,7 +814,7 @@ Context is not automatically a complete replacement for Redux. When a context va
 
 Use Redux Toolkit when an application needs centralized client-side state, predictable updates, middleware, debugging, or coordination across many features.
 
-```
+```js
 import { createSlice } from "@reduxjs/toolkit";
 
 const investmentSlice = createSlice({
@@ -858,7 +858,7 @@ It includes data fetched from APIs, along with concerns such as:
 
 For example, TanStack Query:
 
-```
+```js
 import { useQuery } from "@tanstack/react-query";
 
 function InvestmentList() {
@@ -971,7 +971,7 @@ Good architecture makes testing easier because responsibilities are separated.
 
 ### **Example: Test business logic**
 
-```
+```js
 import { describe, expect, it } from "vitest";
 import { calculatePortfolioValue } from "./CalculatePortfolioValue";
 

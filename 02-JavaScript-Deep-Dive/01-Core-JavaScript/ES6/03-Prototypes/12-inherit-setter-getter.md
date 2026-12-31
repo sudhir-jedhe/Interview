@@ -134,8 +134,7 @@ Now, let's look at the execution of the code step by step:
 
    - Since both `b` and `c` share the same global `val`, and `val` is `2` after the previous step, `b.foo` will also log `2`.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 0   // First log of b.foo (from the getter of A)
@@ -144,9 +143,6 @@ Now, let's look at the execution of the code step by step:
 2   // Second log of c.foo (after c.foo = 2, the setter of A)
 2   // Third log of b.foo (val is shared between b and c, so it is now 2)
 ```
-
-
-</details>
 
 ### Summary
 

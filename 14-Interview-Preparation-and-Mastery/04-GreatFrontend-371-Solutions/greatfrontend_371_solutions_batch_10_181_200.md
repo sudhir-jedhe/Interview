@@ -622,7 +622,7 @@ Build a two-player Connect Four game where players take turns dropping colored d
 
 ### Solution (React)
 
-```javascript
+```jsx
 import { useState } from 'react';
 
 const ROWS = 6;
@@ -728,7 +728,7 @@ Build a dice roller app where the user specifies the number of 6-sided dice (1â€
 
 ### Solution (React)
 
-```javascript
+```jsx
 import { useState } from 'react';
 
 export function DiceRoller() {

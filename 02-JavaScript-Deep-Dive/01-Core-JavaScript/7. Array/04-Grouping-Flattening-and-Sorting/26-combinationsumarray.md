@@ -50,8 +50,7 @@ const target = 7;
 console.log(combinationSum(arr, target));  // Output: [[2, 2, 3], [7]]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 For `arr = [2, 3, 6, 7]` and `target = 7`, the result is:
 
@@ -63,9 +62,6 @@ Explanation:
 
 - The combination `[2, 2, 3]` sums to `7`.
 - The combination `[7]` is another valid solution.
-
-
-</details>
 
 ### Version 2: **Backtracking with Full Range of Indices (Potential for Duplicates)**
 
@@ -111,8 +107,7 @@ const target = 8;
 console.log(combinationSum(arr, target));  // Output: [[2, 2, 2, 2], [2, 3, 3], [3, 5], [3, 2, 3], [5, 3], [3, 3, 2]]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 For `arr = [2, 3, 5]` and `target = 8`, the result is:
 
@@ -124,9 +119,6 @@ Explanation:
 
 - We get multiple permutations of the same combinations because of the unrestricted index loop (`i = 0` instead of `i = index`).
 - This creates duplicate combinations like `[3, 2, 3]`, `[3, 3, 2]`, `[5, 3]`, etc., which are essentially the same.
-
-
-</details>
 
 ### Key Differences
 

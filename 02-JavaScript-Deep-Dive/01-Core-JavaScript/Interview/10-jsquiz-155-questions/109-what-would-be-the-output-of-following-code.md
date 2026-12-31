@@ -15,9 +15,7 @@
 3. Window
 4. undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. Hello John
-
-</details>
 

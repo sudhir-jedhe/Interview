@@ -39,3 +39,4 @@ const replacementString = "Hello";
 let regex = new RegExp(searchString, "g");
 let replacedString = str.replace(regex, replacementString);
 console.log(replacedString);
+```

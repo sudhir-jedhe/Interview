@@ -1,4 +1,4 @@
-```js
+```jsx
 'infiniteLoopProtection:false'
 
 import * as React from "react";

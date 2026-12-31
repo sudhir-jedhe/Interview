@@ -8,7 +8,7 @@ In this architecture, independent MFE server services stream RSC payload chunks 
 
 The system consists of three main tiers:
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        SHELL CLIENT (Browser)                          │
 │  - React 19 Client Runtime (`react-dom/client`)                        │

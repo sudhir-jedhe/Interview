@@ -9,10 +9,8 @@ strB = "bye there!";
 console.log(strA);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output will be `'hi there'` because we're dealing with strings here. Strings are
 passed by value, that is, copied.
-
-</details>
 

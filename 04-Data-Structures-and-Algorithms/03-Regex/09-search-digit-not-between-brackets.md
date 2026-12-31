@@ -24,17 +24,13 @@ geek();
 - **`match()`**: The `match()` method is used to find all characters that match the pattern and return them as an array.
   - The string `"123456790"` contains the characters `5`, `6`, `7`, and `9` that are outside the range `0-4`. These characters are returned as an array: `["5", "6", "7", "9"]`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Found 4 matches: 5,6,7,9
 ```
 
 ---
-
-
-</details>
 
 #### **Code 2: Replacing characters that are **not** digits (using `[^0-9]`)**
 
@@ -59,15 +55,11 @@ geek();
 - **`replace()`**: The `replace()` method replaces all non-digit characters in the string with the specified replacement (`"#"`).
   - In the string `"128@$%"`, the characters `@`, `$`, and `%` are replaced with `"#"`, resulting in `"128###"`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Found 6 matches: 128###
 ```
-
-
-</details>
 
 ### **Summary of Behavior**
 

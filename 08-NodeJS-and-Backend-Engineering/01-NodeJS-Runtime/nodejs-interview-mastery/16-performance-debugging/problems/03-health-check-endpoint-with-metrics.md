@@ -66,7 +66,7 @@ app.get('/health', async (req, res) => {
 app.listen(3000, () => console.log('listening on :3000'));
 ```
 
-```
+```text
 // example response
 {
   "status": "ok",

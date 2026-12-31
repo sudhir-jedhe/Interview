@@ -94,7 +94,7 @@ I would:
 
 Example:
 
-```javascript
+```html
 <img
   src="/images/account-dashboard.webp"
   alt="Account dashboard"

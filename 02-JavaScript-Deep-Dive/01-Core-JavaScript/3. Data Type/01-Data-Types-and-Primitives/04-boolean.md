@@ -16,3 +16,4 @@ console.log(isIE8); // returns true or false
 console.log(navigator.userAgent.match(/MSIE 8.0/)); // returns either an Array or null
 
 // **Note:** The expression !! is not an operator, but it is just twice of ! operator.
+```

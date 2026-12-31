@@ -326,7 +326,7 @@ Variables store reusable values such as colors, spacing, font sizes, and breakpo
 
 **SCSS example:**
 
-```
+```css
 $primary-color: #3498db;
 $secondary-color: #2ecc71;
 $font-size: 16px;
@@ -350,7 +350,7 @@ In a financial dashboard, I would centralize colors, typography, and spacing so 
 
 Nesting allows you to write CSS selectors inside other selectors.
 
-```
+```css
 .navbar {
   display: flex;
 
@@ -382,7 +382,7 @@ Partials allow you to divide Sass code into smaller files.
 
 A partial typically starts with an underscore.
 
-```
+```text
 styles/
   _variables.scss
   _mixins.scss
@@ -398,14 +398,14 @@ Modern Sass recommends `@use` and `@forward` instead of the legacy `@import`.
 
 `_variables.scss`
 
-```
+```text
 $primary-color: #2563eb;
 $font-size: 16px;
 ```
 
 `main.scss`
 
-```
+```css
 @use "variables" as vars;
 
 body {
@@ -420,7 +420,7 @@ Mixins allow developers to define reusable CSS declarations and include them in 
 
 They can accept parameters.
 
-```
+```css
 @mixin flex-center($direction: row) {
   display: flex;
   flex-direction: $direction;
@@ -443,7 +443,7 @@ They can accept parameters.
 
 `@extend` allows one selector to share the rules of another selector.
 
-```
+```css
 .button {
   padding: 10px 15px;
   border-radius: 5px;
@@ -460,7 +460,7 @@ Sass combines selectors in the generated CSS.
 
 **Important:** Use `@extend` carefully. It can create unexpected selector combinations. Placeholder selectors are often safer for reusable base styles.
 
-```
+```css
 %button-base {
   padding: 10px 15px;
   border-radius: 5px;
@@ -481,7 +481,7 @@ Sass combines selectors in the generated CSS.
 
 Functions perform calculations and return values.
 
-```
+```js
 @function calculate-spacing($base) {
   @return $base * 2;
 }
@@ -501,7 +501,7 @@ Sass supports programming-style control structures.
 
 **Conditional statements:**
 
-```
+```css
 $theme: dark;
 
 @if $theme == dark {
@@ -519,7 +519,7 @@ $theme: dark;
 
 **For loop:**
 
-```
+```css
 @for $i from 1 through 5 {
   .margin-#{$i} {
     margin: $i * 4px;
@@ -529,7 +529,7 @@ $theme: dark;
 
 **Each loop:**
 
-```
+```css
 $sizes: small, medium, large;
 
 @each $size in $sizes {
@@ -543,7 +543,7 @@ $sizes: small, medium, large;
 
 Sass supports arithmetic operations.
 
-```
+```css
 .container {
   margin: 10px * 2;
   padding: 20px + 10px;
@@ -552,7 +552,7 @@ Sass supports arithmetic operations.
 
 For division, use the modern Sass math module:
 
-```
+```css
 @use "sass:math";
 
 .container {
@@ -566,7 +566,7 @@ This avoids ambiguity between mathematical division and CSS slash-separated valu
 
 Maps store key-value pairs, similar to objects in JavaScript.
 
-```
+```css
 $colors: (
   primary: #3498db,
   secondary: #2ecc71,
@@ -580,7 +580,7 @@ $colors: (
 
 Modern module syntax:
 
-```
+```text
 @use "sass:map";
 
 $primary: map.get($colors, primary);
@@ -592,7 +592,7 @@ $primary: map.get($colors, primary);
 
 Placeholder selectors start with `%` and are not generated independently in the compiled CSS.
 
-```
+```css
 %card-base {
   padding: 20px;
   border-radius: 8px;
@@ -621,7 +621,7 @@ Your notes include several features described as recent updates. Some are actual
 
 It provides namespacing and avoids unintentionally exposing every variable and mixin globally.
 
-```
+```css
 // _colors.scss
 $primary-color: #2563eb;
 
@@ -631,7 +631,7 @@ $primary-color: #2563eb;
 }
 ```
 
-```
+```text
 // main.scss
 @use "colors" as c;
 
@@ -646,7 +646,7 @@ $primary-color: #2563eb;
 
 It is useful for creating a public API for a shared styling library.
 
-```
+```text
 // _index.scss
 @forward "colors";
 @forward "buttons";
@@ -655,7 +655,7 @@ It is useful for creating a public API for a shared styling library.
 
 Another stylesheet can consume the shared API:
 
-```
+```text
 @use "index" as styles;
 
 .button {
@@ -667,7 +667,7 @@ Another stylesheet can consume the shared API:
 
 Sass variables are resolved during compilation, whereas CSS custom properties can change at runtime.
 
-```
+```text
 $primary-color: #2563eb;
 
 :root {
@@ -693,7 +693,7 @@ $primary-color: #2563eb;
 
 Maps and loops make it possible to generate multiple component styles from centralized configuration.
 
-```
+```css
 $button-colors: (
   primary: #2563eb,
   secondary: #64748b,
@@ -716,7 +716,7 @@ Sass functions can return lists or maps containing multiple values.
 
 This is not a newly introduced capability, but it is useful for returning related design values.
 
-```
+```js
 @function get-theme($theme) {
   @if $theme == dark {
     @return (
@@ -745,7 +745,7 @@ The `/` operator can be ambiguous in Sass because CSS also uses slash-separated 
 
 Use the Sass math module for explicit division.
 
-```
+```css
 @use "sass:math";
 
 $container-width: math.div(1200px, 3);
@@ -759,7 +759,7 @@ $container-width: math.div(1200px, 3);
 
 These directives help validate Sass code during compilation.
 
-```
+```text
 $spacing: -10px;
 
 @if $spacing < 0 {
@@ -775,7 +775,7 @@ Other directives:
 
 Example:
 
-```
+```text
 $primary-color: blue;
 
 @debug $primary-color;
@@ -790,7 +790,7 @@ Sass provides color functions for manipulating colors.
 
 The modern approach is to use the `sass:color` module.
 
-```
+```css
 @use "sass:color";
 
 $primary: #3498db;
@@ -813,7 +813,7 @@ Older global color functions such as `adjust-color()` and `mix()` have modern mo
 
 Sass supports native Boolean values:
 
-```
+```css
 $is-dark-theme: true;
 
 @if $is-dark-theme {
@@ -830,14 +830,14 @@ $is-dark-theme: true;
 
 Older Sass projects often use:
 
-```
+```text
 @import "variables";
 @import "buttons";
 ```
 
 Modern Sass recommends:
 
-```
+```text
 @use "variables";
 @use "buttons";
 ```
@@ -866,14 +866,14 @@ Also, Sass and SCSS are related but not identical:
 
 Example:
 
-```
+```css
 // SCSS
 .button {
   color: blue;
 }
 ```
 
-```
+```text
 // Indented Sass
 .button
   color: blue
@@ -893,8 +893,7 @@ For large applications, I prefer SCSS with CSS Modules because it provides both 
 
 ### **Q2. What is the difference between Sass and SCSS?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Sass is the preprocessor, and SCSS is one of its supported syntaxes.
 
@@ -902,31 +901,23 @@ SCSS follows CSS syntax using braces and semicolons, while indented Sass uses in
 
 I generally prefer SCSS in React projects because developers familiar with CSS can adopt it easily.
 
-
-</details>
-
 ### **Q3. What is the difference between Sass variables and CSS variables?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Sass variables are resolved during compilation, whereas CSS custom properties are available at runtime.
 
 For example, I use Sass variables for static design configuration and CSS custom properties when implementing dynamic themes.
 
-
-</details>
-
 ### **Q4. What is the difference between **`@mixin`** and **`@extend`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A mixin copies its generated declarations into the selector where it is included.
 
 `@extend` shares selector rules by combining selectors in the compiled CSS.
 
-```
+```css
 @mixin flex-center {
   display: flex;
   align-items: center;
@@ -946,13 +937,9 @@ A mixin copies its generated declarations into the selector where it is included
 
 I generally use mixins for reusable parameterized patterns and placeholders for carefully controlled shared declarations.
 
-
-</details>
-
 ### **Q5. What is the difference between **`@use`** and **`@import`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `@import` historically loaded Sass files into a shared global namespace, which could cause naming conflicts.
 
@@ -960,25 +947,17 @@ I generally use mixins for reusable parameterized patterns and placeholders for 
 
 I prefer `@use` because it makes dependencies explicit and improves maintainability.
 
-
-</details>
-
 ### **Q6. What is the purpose of **`@forward`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `@forward` exposes members from one or more Sass modules through a central entry file.
 
 It is useful when creating shared design-system packages because consumers can import a single public entry point instead of knowing every internal file.
 
-
-</details>
-
 ### **Q7. What is the difference between a mixin and a function?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A mixin generates CSS declarations or other Sass content and is included using `@include`.
 
@@ -986,17 +965,13 @@ A function calculates and returns a value.
 
 For example, I use a mixin for responsive layouts and a function for calculating spacing or color values.
 
-
-</details>
-
 ### **Q8. How do you implement responsive design using Sass?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I create reusable breakpoint variables and mixins.
 
-```
+```css
 $mobile: 576px;
 $tablet: 768px;
 $desktop: 1200px;
@@ -1018,13 +993,9 @@ $desktop: 1200px;
 
 This keeps responsive behavior consistent across components.
 
-
-</details>
-
 ### **Q9. What are Sass maps, and where would you use them?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Maps store key-value pairs.
 
@@ -1032,13 +1003,9 @@ I use them to centralize theme colors, breakpoints, typography scales, and compo
 
 They are especially useful when combined with `@each` to generate multiple utility or component classes.
 
-
-</details>
-
 ### **Q10. What is the difference between **`@for`**, **`@each`**, and **`@while`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - `@for` iterates over a numeric range.
 - `@each` iterates over lists or maps.
@@ -1046,13 +1013,9 @@ They are especially useful when combined with `@each` to generate multiple utili
 
 I generally prefer `@each` for generating styles from design-system maps and `@for` for numbered spacing or grid utilities.
 
-
-</details>
-
 ### **Q11. How do you avoid excessive nesting in Sass?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I keep nesting shallow and prefer component-level classes.
 
@@ -1060,19 +1023,15 @@ For example, instead of nesting five levels deep, I use BEM-style classes such a
 
 This helps avoid complicated selectors and specificity problems.
 
-
-</details>
-
 ### **Q12. How do you organize Sass files in a large React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I separate shared styles from component styles.
 
 A possible structure is:
 
-```
+```js
 src/
   styles/
     abstracts/
@@ -1099,17 +1058,13 @@ src/
 
 I use `@use` and `@forward` for shared Sass modules and CSS Modules for component isolation.
 
-
-</details>
-
 ### **Q13. How do you implement dark and light themes using Sass?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use Sass maps to organize theme values and CSS custom properties to apply them dynamically.
 
-```
+```text
 $light-theme: (
   background: white,
   text: #222
@@ -1138,13 +1093,9 @@ body {
 
 This gives us compile-time organization and runtime theme switching.
 
-
-</details>
-
 ### **Q14. Does Sass improve browser performance?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Sass itself does not automatically make an application faster.
 
@@ -1152,17 +1103,13 @@ It compiles into CSS, and the browser processes the resulting CSS.
 
 However, Sass can help developers organize styles and avoid duplication. Performance still depends on the generated CSS, selector complexity, stylesheet size, and rendering behavior.
 
-
-</details>
-
 ### **Q15. How do you use Sass with CSS Modules in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use `.module.scss` files to combine Sass features with local CSS class scoping.
 
-```
+```jsx
 import styles from "./Card.module.scss";
 
 function Card() {
@@ -1170,7 +1117,7 @@ function Card() {
 }
 ```
 
-```
+```css
 $spacing: 16px;
 
 .card {
@@ -1185,13 +1132,9 @@ $spacing: 16px;
 
 This provides reusable Sass functionality without relying on global component class names.
 
-
-</details>
-
 ### **Q16. What are the disadvantages of Sass?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Some disadvantages include:
 
@@ -1203,13 +1146,9 @@ Some disadvantages include:
 
 I use Sass where it provides real value rather than introducing it for every project.
 
-
-</details>
-
 ### **Q17. How do you migrate an old Sass project to the module system?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would first identify the existing `@import` dependencies and global variables.
 
@@ -1217,17 +1156,13 @@ Then I would migrate shared files to `@use` and `@forward`, introduce explicit n
 
 I would perform this incrementally to avoid breaking existing styling.
 
-
-</details>
-
 ### **Q18. How do you generate button variants using Sass maps?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I define a map containing variants and loop over it.
 
-```
+```css
 $variants: (
   primary: #2563eb,
   secondary: #64748b,
@@ -1244,13 +1179,9 @@ $variants: (
 
 This reduces repetitive styling and makes it easier to introduce new variants.
 
-
-</details>
-
 ### **Q19. How do you debug Sass compilation errors?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use Sass compiler output, `@debug`, `@warn`, and `@error` to identify problems.
 
@@ -1258,13 +1189,9 @@ I also verify module paths, variable namespaces, mixin arguments, and generated 
 
 For production builds, I ensure compilation errors fail the CI pipeline instead of allowing invalid styles to reach production.
 
-
-</details>
-
 ### **Q20. Would you choose Sass or Tailwind CSS for a new React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would evaluate the project requirements.
 
@@ -1274,19 +1201,15 @@ Tailwind is useful when the team prefers utility-first styling and rapid UI deve
 
 For an enterprise application, I would also consider design-system integration, developer experience, maintainability, and existing team expertise before deciding.
 
-
-</details>
-
 ## **5. Practical Sass Coding Challenges**
 
 ### **Challenge 1: Create reusable breakpoints**
 
 **Question:** Create a reusable mixin for mobile, tablet, and desktop breakpoints.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```css
 $breakpoints: (
   mobile: 576px,
   tablet: 768px,
@@ -1312,17 +1235,13 @@ $breakpoints: (
 }
 ```
 
-
-</details>
-
 ### **Challenge 2: Generate button variants using maps**
 
 **Question:** Generate primary, secondary, and danger button styles without repeating CSS.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```css
 $buttons: (
   primary: #2563eb,
   secondary: #64748b,
@@ -1338,17 +1257,13 @@ $buttons: (
 }
 ```
 
-
-</details>
-
 ### **Challenge 3: Create a spacing utility generator**
 
 **Question:** Generate margin and padding utility classes from 4px spacing increments.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```css
 @for $i from 1 through 5 {
   .u-mt-#{$i} {
     margin-top: $i * 4px;
@@ -1360,17 +1275,13 @@ $buttons: (
 }
 ```
 
-
-</details>
-
 ### **Challenge 4: Create a reusable flexbox mixin**
 
 **Question:** Create a mixin supporting different alignment and direction values.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```css
 @mixin flex-layout(
   $justify: center,
   $align: center,
@@ -1391,17 +1302,13 @@ $buttons: (
 }
 ```
 
-
-</details>
-
 ### **Challenge 5: Implement a dynamic theme**
 
 **Question:** Create light and dark themes using Sass maps.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```text
 $themes: (
   light: (
     background: white,
@@ -1426,17 +1333,13 @@ $themes: (
 }
 ```
 
-
-</details>
-
 ### **Challenge 6: Create a custom Sass function**
 
 **Question:** Create a function that converts a spacing unit into pixels.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```js
 @function spacing($unit) {
   @return $unit * 4px;
 }
@@ -1452,17 +1355,13 @@ Result:
 - Padding: 16px.
 - Margin: 8px.
 
-
-</details>
-
 ### **Challenge 7: Use placeholder selectors**
 
 **Question:** Create shared styles for multiple card components without duplicating declarations.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```css
 %card-base {
   padding: 20px;
   border-radius: 8px;
@@ -1480,17 +1379,13 @@ Result:
 }
 ```
 
-
-</details>
-
 ### **Challenge 8: Validate Sass configuration**
 
 **Question:** Prevent developers from using an unsupported button variant.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```js
 $button-colors: (
   primary: blue,
   secondary: gray,
@@ -1509,9 +1404,6 @@ $button-colors: (
   background-color: get-button-color(primary);
 }
 ```
-
-
-</details>
 
 ## **6. Real-World React Developer Scenarios**
 
@@ -1629,7 +1521,7 @@ Consider a financial dashboard with reusable components such as account cards, t
 
 A possible folder structure:
 
-```
+```js
 src/
   styles/
     abstracts/
@@ -1659,7 +1551,7 @@ src/
 
 **Shared Sass configuration:**
 
-```
+```text
 // _variables.scss
 
 $primary-color: #2563eb;
@@ -1673,7 +1565,7 @@ $spacing-lg: 24px;
 
 **Reusable mixin:**
 
-```
+```css
 // _mixins.scss
 
 @mixin card-container {
@@ -1686,7 +1578,7 @@ $spacing-lg: 24px;
 
 **Component styling:**
 
-```
+```css
 // AccountCard.module.scss
 
 @use "../../styles/abstracts/variables" as vars;
@@ -1715,7 +1607,7 @@ $spacing-lg: 24px;
 
 **React component:**
 
-```
+```jsx
 import styles from "./AccountCard.module.scss";
 
 function AccountCard({ title, balance, featured = false }) {

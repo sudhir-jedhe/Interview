@@ -47,3 +47,4 @@ function nextGreater(num) {
 // Driver code
 const num = "110011";
 console.log("Binary representation of next number =", nextGreater(num));
+```

@@ -770,7 +770,7 @@ Here is a comprehensive breakdown of how these two paradigms compare across arch
 
 ## 1. Architectural Difference
 
-```
+```html
 Runtime CSS-in-JS (styled-components)
   JS Execution in Browser ---> Evaluates Template Literals ---> Hashes CSS
                                ---> Generates <style> Tags  ---> Injects into DOM

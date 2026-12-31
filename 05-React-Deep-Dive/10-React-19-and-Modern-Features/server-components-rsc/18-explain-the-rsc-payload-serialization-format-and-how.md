@@ -107,7 +107,7 @@ Once the database query or API fetch finishes on the server, React pushes a new 
 
 ## 5. End-to-End Transport Pipeline
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │ SERVER                                                                 │
 │ 1. Executes Server Components (async/await, DB queries).               │

@@ -112,3 +112,4 @@ var arr = [
 
 // Function Call
 SpiralDiagonal(N, M, K, arr);
+```

@@ -17,9 +17,7 @@
 3. World
 4. [ 'W', 'o', 'r', 'l', 'd' ]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 'W', 'o', 'r', 'l', 'd' ]
-
-</details>
 

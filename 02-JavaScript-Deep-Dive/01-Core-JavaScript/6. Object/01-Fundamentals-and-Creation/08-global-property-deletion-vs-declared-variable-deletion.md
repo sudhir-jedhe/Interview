@@ -43,7 +43,7 @@ console.log(globalThis.y); // undefined
 
 ### Specification Mechanism: `CreateGlobalVarBinding` vs. `[[Set]]`
 
-```
+```js
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. `var x = 5;` (Global Declaration)                        │
 │    • Evaluated during Global Environment Record setup       │

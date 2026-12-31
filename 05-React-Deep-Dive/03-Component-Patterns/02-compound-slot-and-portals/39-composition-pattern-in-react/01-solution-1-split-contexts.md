@@ -9,7 +9,7 @@ const SetActiveTabContext = createContext(null);
 
 Provider:
 
-```javascript
+```jsx
 function TabsProvider({ children }) {
   const [activeTab, setActiveTab] = useState("profile");
 

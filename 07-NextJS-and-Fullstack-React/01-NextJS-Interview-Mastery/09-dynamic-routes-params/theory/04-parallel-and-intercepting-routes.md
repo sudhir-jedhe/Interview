@@ -6,7 +6,7 @@ These are the two most advanced routing primitives in the App Router. You won't 
 
 A folder prefixed with `@` defines a **named slot** that a layout can render independently of the main page content — think of it as multiple independently-routable sub-trees rendered side by side.
 
-```
+```text
 app/
   dashboard/
     layout.tsx
@@ -46,7 +46,7 @@ Each slot (`team`, `analytics`) is injected as a prop matching its folder name (
 
 A folder prefixed with `(.)`, `(..)`, `(..)(..)`, or `(...)` **intercepts** navigation to a matching route and renders it in the current layout context instead of doing a full route transition — but only when the navigation happens via client-side `<Link>`/`router.push` from within the app. A hard refresh or direct URL visit bypasses the interception and renders the actual target route normally.
 
-```
+```text
 app/
   feed/
     page.tsx

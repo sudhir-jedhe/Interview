@@ -14,7 +14,7 @@ logFn();
 
 **Answer:**
 
-```
+```text
 total items processed: 1000000
 ```
 

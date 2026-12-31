@@ -24,3 +24,4 @@ function add(n) {
   }
   
   // How to implement a chainable Add function to calculate the sum of numbers?
+```

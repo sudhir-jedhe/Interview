@@ -6,7 +6,7 @@ In this example, we’ll create a dropdown that displays a list of options and a
 
 ### 1. **CaseDropdown Component**
 
-```javascript
+```jsx
 import React, { useState, useEffect, useRef } from "react";
 
 // Custom CaseDropdown component
@@ -260,7 +260,7 @@ This implementation supports:
 - Empty options.
 - Stable option IDs.
 
-```javascript
+```jsx
 
 import React, {
   useState,
@@ -542,7 +542,7 @@ export default CaseDropdown;
 
 ### **Example usage**
 
-```javascript
+```jsx
 const options = [
   { value: "react", label: "React" },
   { value: "angular", label: "Angular" },

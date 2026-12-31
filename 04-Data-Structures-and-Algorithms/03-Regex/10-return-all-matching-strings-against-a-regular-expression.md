@@ -74,8 +74,7 @@ console.log(arr); // Output: ["GeeksforGeeks is computer science portal", "I am 
 
 6. **Fifth String**: `"I am a computer science Geek"` contains `'Gee'`, so it's added to the `arr`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -84,9 +83,6 @@ console.log(arr); // Output: ["GeeksforGeeks is computer science portal", "I am 
   "I am a computer science Geek",
 ];
 ```
-
-
-</details>
 
 ### Conclusion
 

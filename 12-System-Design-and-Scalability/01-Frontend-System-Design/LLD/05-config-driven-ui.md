@@ -16,7 +16,7 @@ In this pattern, the frontend acts as a **smart rendering engine**. It receives 
 
 To build a Config-Driven UI, you need three core building blocks:
 
-```
+```text
 +------------------+      +--------------------------+      +-------------------------+
 |  1. JSON Config  | ---> |  2. Component Registry   | ---> |   3. Renderer Engine    |
 | (Schema Payload) |      | (Mapping Type -> React)  |      | (Recursive Map & Render)|
@@ -576,7 +576,7 @@ Instead, you handle events by adopting an **Action-Dispatcher Pattern**—where 
 
 ## 1. High-Level Architecture: Declarative Action Dispatcher
 
-```
+```text
 +----------------------------+
 |        JSON Schema         |  <-- Action Descriptor: { "action": "SUBMIT_FORM", "endpoint": "/api/user" }
 +-------------+--------------+

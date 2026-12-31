@@ -32,3 +32,4 @@ let n = A.length;
 document.write(minSum(A, n));
 
 // This code is contributed by Mayank Tyagi
+```

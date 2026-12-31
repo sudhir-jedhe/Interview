@@ -187,7 +187,7 @@ Frequent state dispatches and non-memoized context values can cause the entire d
 * **Multiple Independent Dispatches**: Setting state for each API response separately (`setKPIs(...)`, `setCharts(...)`, `setAlerts(...)`) can trigger multiple render passes. Batch them or encapsulate them in separate widget subtrees.
 * **Object Reference Invalidation in Context**:
 
-```javascript
+```jsx
 // Triggers full-app re-render on every cycle:
 <DashboardContext.Provider value={{ data, filter, setFilter }}>
 

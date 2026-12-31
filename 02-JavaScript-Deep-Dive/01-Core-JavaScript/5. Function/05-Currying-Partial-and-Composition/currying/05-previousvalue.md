@@ -40,7 +40,7 @@ console.log(sum());  // 12
 
 ### **Output:**
 
-```
+```text
 5
 8
 12
@@ -246,7 +246,7 @@ console.log(counter()); // 13
 
 In React, however, if the accumulated value must appear in the UI, use `useState` rather than a closure variable:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function RunningTotal() {

@@ -4,7 +4,7 @@ A two-way synchronization pipeline ensures that when designers update tokens in 
 
 ### Pipeline Architecture
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        FIGMA (Tokens Studio)                           │
 │  Designers update tokens ──(Git Sync Provider)──> Commits to `tokens`  │

@@ -84,15 +84,11 @@ const nestedArray = [1, [2, 3], [4, [5, 6]], 7];
 7. **End of Loop**:
    - Now, there are no more arrays to flatten, and the loop finishes.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 console.log(nestedArray); // [1, 2, 3, 4, 5, 6, 7]
 ```
-
-
-</details>
 
 ### **Considerations**
 

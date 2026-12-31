@@ -5,23 +5,23 @@
 
 ## Sub-Modules
 
-- [Accessibility](Accessibility/) (`10` notes)
-- [COMMUNICATION](COMMUNICATION/) (`5` notes)
+- [Accessibility](Accessibility/README.md) (`10` notes)
+- [COMMUNICATION](COMMUNICATION/README.md) (`5` notes)
 - [Component Architecture](Component%20Architecture/) (`1` notes)
-- [Database and Caching](Database%20and%20Caching/) (`10` notes)
+- [Database and Caching](Database%20and%20Caching/README.md) (`10` notes)
 - [HLD](HLD/) (`2` notes)
-- [LLD](LLD/) (`12` notes)
-- [Logging and Monitoring](Logging%20and%20Monitoring/) (`9` notes)
+- [LLD](LLD/README.md) (`12` notes)
+- [Logging and Monitoring](Logging%20and%20Monitoring/README.md) (`9` notes)
 - [Networking](Networking/) (`3` notes)
 - [Offline Support](Offline%20Support/) (`2` notes)
 - [Performance](Performance/) (`8` notes)
 - [RADIO](RADIO/) (`4` notes)
-- [React-System-Design](React-System-Design/) (`48` notes)
+- [React-System-Design](React-System-Design/README.md) (`48` notes)
 - [Scalability & Folder Structure](Scalability%20%26%20Folder%20Structure/) (`3` notes)
 - [StateManagement](StateManagement/) (`2` notes)
-- [Testing](Testing/) (`10` notes)
+- [Testing](Testing/README.md) (`10` notes)
 - [assets](assets/) (`0` notes)
-- [security](security/) (`21` notes)
+- [security](security/README.md) (`21` notes)
 - [tree shaking](tree%20shaking/) (`1` notes)
 
 ## Recommended Sequential Study Order

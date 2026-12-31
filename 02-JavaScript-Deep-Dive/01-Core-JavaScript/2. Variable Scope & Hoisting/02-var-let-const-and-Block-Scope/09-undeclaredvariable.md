@@ -126,7 +126,7 @@ console.log(finalScore);
 
 Since `score` is not declared at the time `finalScore` is being calculated, you will get a **ReferenceError**:
 
-```
+```text
 ReferenceError: score is not defined
 ```
 
@@ -172,7 +172,7 @@ There are also a few technical inaccuracies in the supplied explanation that are
 
 ## **1. First version: Implicit global variables**
 
-```
+```js
 function test() {
   const a = b = c = "Sudhir";
 }
@@ -188,7 +188,7 @@ Non-strict mode only
 
 Expected output in a classic browser script running without strict mode:
 
-```
+```text
 undefined
 string
 string
@@ -198,7 +198,7 @@ string
 
 Consider this statement:
 
-```
+```js
 const a = b = c = "Sudhir";
 ```
 
@@ -206,7 +206,7 @@ JavaScript evaluates assignment expressions from right to left.
 
 Conceptually, it behaves like:
 
-```
+```js
 const a = (b = (c = "Sudhir"));
 ```
 
@@ -214,7 +214,7 @@ Execution:
 
 **Step 1:** Assign `"Sudhir"` to `c`.
 
-```
+```text
 c = "Sudhir";
 ```
 
@@ -222,7 +222,7 @@ Because `c` is undeclared, non-strict JavaScript creates a property on the globa
 
 **Step 2:** Assign the result to `b`.
 
-```
+```text
 b = "Sudhir";
 ```
 
@@ -230,7 +230,7 @@ Similarly, `b` becomes a property of the global object.
 
 **Step 3:** Assign the result to `a`.
 
-```
+```js
 const a = "Sudhir";
 ```
 
@@ -260,7 +260,7 @@ In this example, `a` is declared inside the function body, which is itself a blo
 
 ### **Why does **`typeof a`** return **`"undefined"`**?**
 
-```
+```js
 console.log(typeof a);
 ```
 
@@ -270,7 +270,7 @@ Here, `a` was declared inside `test()`, so there is no accessible global binding
 
 ### **Why do **`b`** and **`c`** return **`"string"`**?**
 
-```
+```js
 console.log(typeof b);
 console.log(typeof c);
 ```
@@ -279,21 +279,21 @@ In non-strict browser JavaScript, assigning to an unresolvable identifier create
 
 Therefore:
 
-```
+```js
 window.b; // "Sudhir"
 window.c; // "Sudhir"
 ```
 
 And:
 
-```
+```text
 typeof b; // "string"
 typeof c; // "string"
 ```
 
 ## **2. Second version: Explicit global variables using **`window`
 
-```
+```js
 function test() {
   const a = "Sudhir";
 
@@ -310,7 +310,7 @@ console.log(typeof c);
 
 Expected output in a browser:
 
-```
+```text
 undefined
 string
 string
@@ -320,7 +320,7 @@ string
 
 Here, we explicitly attach properties to the global `window` object.
 
-```
+```js
 window.b = "Sudhir";
 window.c = "Sudhir";
 ```
@@ -329,7 +329,7 @@ Unlike implicit global assignment, this does not depend on non-strict mode.
 
 In a browser:
 
-```
+```js
 console.log(window.b); // Sudhir
 console.log(window.c); // Sudhir
 ```
@@ -354,7 +354,7 @@ This is one of the most important interview questions.
 
 Consider:
 
-```
+```js
 "use strict";
 
 function test() {
@@ -366,7 +366,7 @@ test();
 
 Output:
 
-```
+```text
 ReferenceError: c is not defined
 ```
 
@@ -376,7 +376,7 @@ In strict mode, JavaScript does not allow assignment to an unresolved identifier
 
 Evaluation starts from the right:
 
-```
+```text
 c = "Sudhir";
 ```
 
@@ -408,7 +408,7 @@ Implicit global creation happens only under particular conditions, especially no
 
 Consider:
 
-```
+```js
 function test() {
   "use strict";
 
@@ -420,13 +420,13 @@ test();
 
 Output:
 
-```
+```text
 ReferenceError: message is not defined
 ```
 
 Similarly, an ES module is automatically strict:
 
-```
+```js
 // app.js
 
 function test() {
@@ -452,19 +452,19 @@ This is a very common JavaScript interview topic.
 
 ### **Example 1: Undeclared variable**
 
-```
+```js
 console.log(score);
 ```
 
 Output:
 
-```
+```text
 ReferenceError: score is not defined
 ```
 
 ### **Example 2: Declared but undefined**
 
-```
+```js
 let score;
 
 console.log(score);
@@ -473,14 +473,14 @@ console.log(typeof score);
 
 Output:
 
-```
+```text
 undefined
 undefined
 ```
 
 ### **Example 3: Null**
 
-```
+```js
 let score = null;
 
 console.log(score);
@@ -489,7 +489,7 @@ console.log(typeof score);
 
 Output:
 
-```
+```text
 null
 object
 ```
@@ -498,13 +498,13 @@ The `typeof null === "object"` result is a longstanding JavaScript behavior.
 
 ### **Important interview trap: **`typeof`
 
-```
+```js
 console.log(typeof unknownVariable);
 ```
 
 Output:
 
-```
+```text
 undefined
 ```
 
@@ -512,7 +512,7 @@ Normally, `typeof` on an undeclared identifier does not throw an error.
 
 But:
 
-```
+```js
 console.log(typeof score);
 
 let score = 100;
@@ -520,7 +520,7 @@ let score = 100;
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'score' before initialization
 ```
 
@@ -532,7 +532,7 @@ Why?
 
 Your supplied example:
 
-```
+```js
 var finalScore = 1 + score;
 
 score = 100;
@@ -542,7 +542,7 @@ console.log(finalScore);
 
 Output:
 
-```
+```text
 ReferenceError: score is not defined
 ```
 
@@ -554,7 +554,7 @@ Let's compare three scenarios.
 
 ### **Scenario A: **`score`** is completely undeclared**
 
-```
+```js
 var finalScore = 1 + score;
 
 score = 100;
@@ -564,7 +564,7 @@ console.log(finalScore);
 
 Output:
 
-```
+```text
 ReferenceError: score is not defined
 ```
 
@@ -574,7 +574,7 @@ The assignment `score = 100` is never reached.
 
 ### **Scenario B: **`score`** is declared using **`var`** later**
 
-```
+```js
 var finalScore = 1 + score;
 
 var score = 100;
@@ -584,7 +584,7 @@ console.log(finalScore);
 
 Output:
 
-```
+```text
 NaN
 ```
 
@@ -594,7 +594,7 @@ Why?
 
 The execution effectively behaves like:
 
-```
+```js
 var finalScore;
 var score;
 
@@ -606,7 +606,7 @@ console.log(finalScore);
 
 Since:
 
-```
+```text
 1 + undefined; // NaN
 ```
 
@@ -614,7 +614,7 @@ The final result is `NaN`.
 
 ### **Scenario C: **`score`** is declared before use**
 
-```
+```js
 var score = 100;
 
 var finalScore = 1 + score;
@@ -624,7 +624,7 @@ console.log(finalScore);
 
 Output:
 
-```
+```text
 101
 ```
 
@@ -647,7 +647,7 @@ That is not true.
 
 Consider a classic browser script:
 
-```
+```js
 var company = "ABC";
 
 let employee = "Sudhir";
@@ -661,7 +661,7 @@ console.log(window.role);
 
 Output:
 
-```
+```text
 ABC
 undefined
 undefined
@@ -699,7 +699,7 @@ This distinction matters when debugging global variables, browser scripts, and l
 
 For an identifier that might be undeclared:
 
-```
+```js
 if (typeof userName !== "undefined") {
   console.log(userName);
 }
@@ -711,13 +711,13 @@ However, it does not distinguish between an undeclared identifier and a declared
 
 For global object properties in a browser:
 
-```
+```js
 console.log("userName" in window);
 ```
 
 Or:
 
-```
+```js
 console.log(Object.hasOwn(window, "userName"));
 ```
 
@@ -727,7 +727,7 @@ These check properties of the global object, not all lexical bindings.
 
 Consider a React component:
 
-```
+```jsx
 function ProductList() {
   function calculateTotal() {
     total = 1000;
@@ -751,7 +751,7 @@ Modern React application code is generally executed in strict-mode contexts, inc
 
 ### **Correct approach 1: Local variable**
 
-```
+```jsx
 function ProductList() {
   function calculateTotal() {
     const total = 1000;
@@ -771,7 +771,7 @@ function ProductList() {
 
 If the total must appear in the UI:
 
-```
+```jsx
 import { useState } from "react";
 
 function ProductList() {

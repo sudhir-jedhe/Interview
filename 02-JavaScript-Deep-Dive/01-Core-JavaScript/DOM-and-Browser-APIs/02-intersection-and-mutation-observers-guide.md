@@ -47,7 +47,6 @@ mo.observe(document.body, { childList: true, subtree: true, attributes: false })
 
 ## 3. Self-Check Question
 ### Q1. Why should you avoid mutating the observed attribute unconditionally inside a `MutationObserver` callback?
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Every write triggers another mutation record and causes an infinite microtask loop. Always compare old vs. new value first (or temporarily `disconnect()` while writing).
-</details>

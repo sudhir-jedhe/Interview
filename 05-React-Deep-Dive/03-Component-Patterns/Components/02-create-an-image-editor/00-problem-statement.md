@@ -289,7 +289,7 @@ This component handles:
 - Export.
 - Download.
 
-```javascript
+```jsx
 import React, { useEffect, useRef, useState } from "react";
 
 import { useImageProcessor } from "./hooks/useImageProcessor";
@@ -1277,8 +1277,7 @@ const url = URL.createObjectURL(blob);
 
 If we repeatedly create Object URLs without releasing them, memory usage can grow.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const url = URL.createObjectURL(blob);
@@ -1320,9 +1319,6 @@ bitmap.close();
 ```
 
 **Interview point:** Clean up Object URLs, ImageBitmap instances, event listeners, and workers when they are no longer required.
-
-
-</details>
 
 ## **10. How would you implement undo/redo functionality?**
 
@@ -1432,7 +1428,7 @@ function handlePointerUp() {
 }
 ```
 
-```javascript
+```jsx
 <div
   className="crop-area"
   onPointerMove={handlePointerMove}
@@ -1724,7 +1720,7 @@ worker.onmessage = (event) => {
 
 Display progress:
 
-```javascript
+```html
 <progress value={progress} max="100" />
 
 <p>{progress}% completed</p>

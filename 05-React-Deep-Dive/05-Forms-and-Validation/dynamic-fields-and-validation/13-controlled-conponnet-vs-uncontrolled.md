@@ -15,7 +15,7 @@ A **controlled component** is a component where the **React state** is the **sin
 
 #### Example of Controlled Component
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function ControlledForm() {
@@ -74,7 +74,7 @@ An **uncontrolled component** is a component where the form data is **not contro
 
 #### Example of Uncontrolled Component
 
-```javascript
+```jsx
 import React, { useRef } from "react";
 
 function UncontrolledForm() {
@@ -197,7 +197,7 @@ Don't choose uncontrolled components purely because you assume they are faster.
 
 Example:
 
-```javascript
+```jsx
 // Controlled
 <input value={name} onChange={handleChange} />
 
@@ -213,7 +213,7 @@ Changing `defaultValue` after the input has mounted does not update its current 
 
 When a user types a search query, the UI updates based on the input.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function SearchBox() {
@@ -241,7 +241,7 @@ React needs the input value to update the search results and other UI elements.
 
 ## **Example 2: Uncontrolled component – Simple form submission**
 
-```javascript
+```jsx
 import React, { useRef } from "react";
 
 function LoginForm() {
@@ -303,7 +303,7 @@ This is an illustrative example; real authentication must use HTTPS, secure sess
 
 You don't necessarily need a separate ref for every input.
 
-```javascript
+```jsx
 function RegistrationForm() {
   function handleSubmit(e) {
     e.preventDefault();

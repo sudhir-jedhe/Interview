@@ -104,7 +104,7 @@ There are a few important senior-level details worth adding.
 
 ## **1. Improved Error Boundary implementation**
 
-```javascript
+```jsx
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -200,7 +200,7 @@ function handleClick() {
 
 The library react-error-boundary provides a convenient API for functional React applications.
 
-```javascript
+```jsx
 import {
   ErrorBoundary,
 } from "react-error-boundary";

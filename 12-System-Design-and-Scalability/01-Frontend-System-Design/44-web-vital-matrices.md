@@ -4,7 +4,7 @@ Auditing and optimizing Core Web Vitals (**LCP**, **INP**, and **CLS**) in a pro
 
 ## 1. Core Web Vitals Target Benchmarks
 
-```
+```text
    LCP (Loading)           INP (Interactivity)         CLS (Visual Stability)
 ┌──────────────────┐      ┌──────────────────┐       ┌──────────────────┐
 │  Good: ≤ 2.5s    │      │  Good: ≤ 200ms   │       │   Good: ≤ 0.1    │
@@ -66,7 +66,7 @@ LCP timing consists of four sub-parts:
 
 $$\text{LCP} = \text{TTFB} + \text{Resource Load Delay} + \text{Resource Load Duration} + \text{Element Render Delay}$$
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ Total LCP Time                                                              │
 ├───────────────┬──────────────────────┬───────────────────────┬──────────────┤
@@ -117,7 +117,7 @@ INP measures application responsiveness to user input (clicks, taps, keyboard en
 
 $$\text{INP} = \text{Input Delay} + \text{Processing Duration} + \text{Presentation Delay}$$
 
-```
+```text
 [User Click] ──► 1. Input Delay ──► 2. Event Handlers ──► 3. Presentation Delay ──► [Frame Painted]
                   (Main thread      (CPU Execution,       (Style, Layout,
                    blocked)          React Renders)        Compositing)
@@ -237,7 +237,7 @@ CLS measures visual stability by calculating unexpected layout shifts that occur
 
 ## 6. Continuous Production Monitoring Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                 CI/CD & Production Pipeline                 │
 └──────┬──────────────────────────────────────────────┬───────┘

@@ -132,7 +132,7 @@ npm install socket.io-client
 
 1. **Connect React App to WebSocket**:
 
-```javascript
+```jsx
 // WebhookListener.js (React component)
 
 import React, { useEffect, useState } from "react";
@@ -231,7 +231,7 @@ Because Webhooks require a public, always-available HTTP endpoint to receive inc
 
 To handle Webhooks in a React application, you set up a **Backend Server** (Node.js, Next.js API Routes, Express, AWS Lambda, etc.) to listen for the event, verify its authenticity, update your database, and then inform your React app.
 
-```
+```text
 [ External Service ] ──(1. Webhook POST)──► [ Backend Server / API Route ]
   (e.g., Stripe)                                     │
                                             (2. Process & Update DB)

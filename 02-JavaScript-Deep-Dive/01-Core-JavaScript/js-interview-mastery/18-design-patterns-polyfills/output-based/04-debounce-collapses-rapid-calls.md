@@ -20,7 +20,7 @@ setTimeout(() => console.log("final count:", count), 200);
 
 **Answer:**
 
-```
+```text
 ran, count = 1
 final count: 1
 ```

@@ -10,7 +10,7 @@ A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
 13 shift to C is P
 13 shift to D is Q
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 NOPQ
 
@@ -41,8 +41,6 @@ let ceaserCipher = (str) => {
     //return the output
     return decipher;
   }
-
-
 
   let caesarCipher => (str, key) {
     return str.toUpperCase().replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0)-65 + key ) % 26 + 65));
@@ -75,9 +73,6 @@ console.log(ceaserCipher('PRASHANTYADAV', 13));
 The Caesar Cipher is a classic encryption technique where each letter in the plaintext is shifted by a certain number (the key) to produce the ciphertext.
 
 Here's a breakdown of your code and some suggestions to fix or improve it:
-
-
-</details>
 
 ### Key Issues
 

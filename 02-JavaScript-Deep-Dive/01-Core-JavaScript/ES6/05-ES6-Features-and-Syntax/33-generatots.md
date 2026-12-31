@@ -16,7 +16,7 @@ When you invoke a generator function, its body **does not execute immediately**.
 4. Calling `.next()` again **resumes** execution directly from the line after the `yield` statement.
 5. When the generator reaches a `return` statement or the end of the function, it returns `{ value: RETURN_VALUE, done: true }`.
 
-```
+```text
            fn() Called
                 │
                 ▼
@@ -381,7 +381,7 @@ In standard async JavaScript (`async/await`), your function directly triggers ne
 
 In Redux-Saga, **the generator delegates execution control to the saga middleware**:
 
-```
+```text
  Generator Function            Saga Middleware              External API / Store
       │                               │                               │
       │ 1. yield call(fetchUser, 123) │                               │

@@ -6,8 +6,8 @@
 ## Sub-Modules
 
 - [EV-Vehicle-Battery-Tracking](EV-Vehicle-Battery-Tracking/) (`3` notes)
-- [config-driven-form-engine](config-driven-form-engine/) (`1` notes)
-- [spiro-admin](spiro-admin/) (`1` notes)
+- [config-driven-form-engine](config-driven-form-engine/README.md) (`1` notes)
+- [spiro-admin](spiro-admin/README.md) (`1` notes)
 
 ## Recommended Sequential Study Order
 

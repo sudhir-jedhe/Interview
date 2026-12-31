@@ -28,7 +28,7 @@ console.log(parseInt(obj1));  // Output?
 
 **Output**:
 
-```
+```text
 2
 100
 ```
@@ -63,7 +63,7 @@ console.log(parseInt(obj2));  // Output?
 
 **Output**:
 
-```
+```text
 201
 100
 ```
@@ -93,7 +93,7 @@ console.log(parseInt(obj3));  // Output?
 
 **Output**:
 
-```
+```text
 100
 101
 100
@@ -122,7 +122,7 @@ console.log(parseInt(obj4));  // Output?
 
 **Output**:
 
-```
+```text
 2
 1
 ```
@@ -150,7 +150,7 @@ console.log(parseInt(obj5));  // Output?
 
 **Output**:
 
-```
+```text
 2
 100
 ```
@@ -163,21 +163,21 @@ console.log(parseInt(obj5));  // Output?
 
 1. **Case 1**:
 
-   ```
+   ```text
    2
    100
    ```
 
 2. **Case 2**:
 
-   ```
+   ```text
    201
    100
    ```
 
 3. **Case 3**:
 
-   ```
+   ```text
    100
    101
    100
@@ -185,14 +185,14 @@ console.log(parseInt(obj5));  // Output?
 
 4. **Case 4**:
 
-   ```
+   ```text
    2
    1
    ```
 
 5. **Case 5**:
 
-   ```
+   ```text
    2
    100
    ```

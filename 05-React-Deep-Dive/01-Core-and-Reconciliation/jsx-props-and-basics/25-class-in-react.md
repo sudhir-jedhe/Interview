@@ -407,7 +407,7 @@ In React class components, it is traditionally used for:
 
 Example:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   constructor(props) {
     super(props);
@@ -482,7 +482,7 @@ In React class components, `this` refers to the component instance when methods 
 
 Consider:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   state = { count: 0 };
 
@@ -566,7 +566,7 @@ Class fields allow properties to be initialized directly inside a class without 
 
 Example:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   state = {
     count: 0
@@ -782,7 +782,7 @@ class UserList extends React.Component {
 
 Consider this code:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   state = {
     count: 0

@@ -16,7 +16,7 @@ JavaScript has different scope rules depending on the declaration keyword.
 
 ### **Example**
 
-```
+```js
 function example() {
   if (true) {
     var x = 10;
@@ -44,7 +44,7 @@ Because `var` declarations are scoped to the nearest function or script/module v
 
 ## **2. Hoisting and Temporal Dead Zone**
 
-```
+```js
 function testHoisting() {
   console.log(a);
   console.log(b);
@@ -60,7 +60,7 @@ testHoisting();
 
 Output:
 
-```
+```text
 undefined
 ReferenceError: Cannot access 'b' before initialization
 ```
@@ -69,7 +69,7 @@ The third `console.log()` never executes because the exception interrupts normal
 
 Conceptually, the function's declarations are established before execution:
 
-```
+```js
 function testHoisting() {
   var a;
   // b and c exist but are uninitialized
@@ -102,7 +102,7 @@ These are two different JavaScript operations.
 
 ### **Example**
 
-```
+```js
 var a = 10;
 var a = 20; // Allowed
 
@@ -124,7 +124,7 @@ Important distinction:
 
 ## **4. Initialization and reassignment**
 
-```
+```js
 var a;
 let b;
 
@@ -138,13 +138,13 @@ console.log(a, b);
 
 Output:
 
-```
+```text
 10 20
 ```
 
 A `const` declaration must include an initializer:
 
-```
+```js
 const user = "Developer";
 ```
 
@@ -154,7 +154,7 @@ But remember: `const` does not mean the referenced object is immutable.
 
 ### **Example 1: var vs let inside asynchronous loops**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log("var:", i), 0);
 }
@@ -166,7 +166,7 @@ for (let j = 0; j < 3; j++) {
 
 Output:
 
-```
+```text
 var: 3
 var: 3
 var: 3
@@ -186,7 +186,7 @@ This behavior is especially important when working with asynchronous callbacks, 
 
 ### **Alternative: Fixing var with a closure**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   ((value) => {
     setTimeout(() => console.log(value), 0);
@@ -196,7 +196,7 @@ for (var i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -206,7 +206,7 @@ Each invocation receives a separate parameter value.
 
 ### **Example 2: Shadowing**
 
-```
+```js
 var x = 10;
 let y = 20;
 
@@ -222,7 +222,7 @@ console.log(x, y);
 
 Output:
 
-```
+```text
 30 40
 30 20
 ```
@@ -237,7 +237,7 @@ Strictly speaking, the inner `var x` is not shadowing the outer `var x`; it is r
 
 ### **Example 3: TDZ inside a block**
 
-```
+```js
 {
   console.log(a);
   console.log(b);
@@ -249,7 +249,7 @@ Strictly speaking, the inner `var x` is not shadowing the outer `var x`; it is r
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'a' before initialization
 ```
 
@@ -259,7 +259,7 @@ A subtle point: although `var b` is function/script scoped, the declaration is e
 
 ### **Example 4: var inside a block**
 
-```
+```js
 function example() {
   if (true) {
     var a = 10;
@@ -277,7 +277,7 @@ example();
 
 Output:
 
-```
+```text
 10
 ReferenceError: b is not defined
 ```
@@ -288,7 +288,7 @@ This is a common interview question about function scope versus block scope.
 
 ### **Example 5: const with mutable objects**
 
-```
+```js
 const user = {
   name: "John",
 };
@@ -300,7 +300,7 @@ console.log(user);
 
 Output:
 
-```
+```text
 {
   name: "John",
   age: 30
@@ -309,7 +309,7 @@ Output:
 
 But:
 
-```
+```js
 const user = {
   name: "John",
 };
@@ -321,7 +321,7 @@ user = {
 
 Output:
 
-```
+```text
 TypeError: Assignment to constant variable
 ```
 
@@ -335,7 +335,7 @@ If you need to prevent changes to an object, consider `Object.freeze()` for shal
 
 Your example is correct:
 
-```
+```js
 for (const i = 0; i < 3; i++) {
   console.log(i);
 }
@@ -343,7 +343,7 @@ for (const i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 TypeError: Assignment to constant variable
 ```
@@ -352,7 +352,7 @@ The loop initializes `i` to `0`, executes the first iteration, then tries to inc
 
 But this works:
 
-```
+```js
 const users = ["John", "David", "Alex"];
 
 for (const user of users) {
@@ -362,7 +362,7 @@ for (const user of users) {
 
 Output:
 
-```
+```text
 John
 David
 Alex
@@ -372,7 +372,7 @@ Why? A `for...of` loop creates a fresh binding for each iteration. Each binding 
 
 ### **Example 7: let in closures**
 
-```
+```js
 function createFunctions() {
   const funcs = [];
 
@@ -392,7 +392,7 @@ functions[2]();
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -402,7 +402,7 @@ Each closure retains access to its own per-iteration `i` binding.
 
 ### **Example 8: var in closures**
 
-```
+```js
 function createFunctions() {
   const funcs = [];
 
@@ -422,7 +422,7 @@ functions[2]();
 
 Output:
 
-```
+```text
 3
 3
 3
@@ -434,7 +434,7 @@ All closures reference the same function-scoped `i`.
 
 ### **Example 9: TDZ with default function parameters**
 
-```
+```js
 function example(a = b, b = 10) {
   console.log(a, b);
 }
@@ -444,7 +444,7 @@ example();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'b' before initialization
 ```
 
@@ -459,7 +459,7 @@ Default parameters are evaluated from left to right.
 
 Compare:
 
-```
+```js
 function example(a = 10, b = a) {
   console.log(a, b);
 }
@@ -469,7 +469,7 @@ example();
 
 Output:
 
-```
+```text
 10 10
 ```
 
@@ -479,7 +479,7 @@ Here, `a` is initialized before the default initializer for `b` executes.
 
 Your original example:
 
-```
+```js
 var a = 10;
 let b = 20;
 const c = 30;
@@ -493,7 +493,7 @@ console.log(window.a, window.b, window.c);
 
 Output in a browser classic script:
 
-```
+```text
 40 50 60
 ```
 
@@ -503,7 +503,7 @@ There is an important correction here.
 
 To see the difference:
 
-```
+```js
 var a = 10;
 let b = 20;
 const c = 30;
@@ -518,7 +518,7 @@ console.log(window.a, window.b, window.c);
 
 Output:
 
-```
+```text
 40 20 30
 40 50 60
 ```
@@ -527,7 +527,7 @@ This assumes a browser classic script. ES modules have different top-level scope
 
 ### **Example 11: Variable leakage from loops**
 
-```
+```js
 for (var i = 0; i < 3; i++) {}
 
 console.log(i);
@@ -535,13 +535,13 @@ console.log(i);
 
 Output:
 
-```
+```text
 3
 ```
 
 With `let`:
 
-```
+```js
 for (let j = 0; j < 3; j++) {}
 
 console.log(j);
@@ -549,7 +549,7 @@ console.log(j);
 
 Output:
 
-```
+```text
 ReferenceError: j is not defined
 ```
 
@@ -557,7 +557,7 @@ ReferenceError: j is not defined
 
 ### **Example 12: Function expressions and hoisting**
 
-```
+```js
 console.log(foo);
 console.log(bar);
 
@@ -572,7 +572,7 @@ let bar = function () {
 
 Output:
 
-```
+```text
 undefined
 ReferenceError: Cannot access 'bar' before initialization
 ```
@@ -602,7 +602,7 @@ This is a particularly useful distinction:
 
 ### **Scenario A: Why does a React component prefer const?**
 
-```
+```js
 function ProductList({ products }) {
   const filteredProducts = products.filter(
     (product) => product.active
@@ -622,7 +622,7 @@ function ProductList({ products }) {
 
 ### **Scenario B: When should you use let?**
 
-```
+```js
 function calculateTotal(products) {
   let total = 0;
 
@@ -638,7 +638,7 @@ function calculateTotal(products) {
 
 ### **Scenario C: Does changing a let variable trigger a React re-render?**
 
-```
+```jsx
 function Counter() {
   let count = 0;
 
@@ -655,7 +655,7 @@ No. React does not track ordinary local variable changes.
 
 Use state instead:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {

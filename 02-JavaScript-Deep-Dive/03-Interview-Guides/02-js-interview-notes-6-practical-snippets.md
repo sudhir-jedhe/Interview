@@ -845,7 +845,7 @@ Common uses:
 - Store previous values.
 - Hold references to external objects.
 
-```javascript
+```jsx
 const inputRef = useRef(null);
 
 useEffect(() => {

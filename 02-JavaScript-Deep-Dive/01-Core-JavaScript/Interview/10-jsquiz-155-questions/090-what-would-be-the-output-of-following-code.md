@@ -23,11 +23,9 @@ console.log(funcA());
 3. Type Error
 4. ReferenceError: this is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. funcA Window {...}
     innerFunc1 Window {...}
     innerFunA11 Window {...}
-
-</details>
 

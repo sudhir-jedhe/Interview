@@ -22,7 +22,7 @@ Nothing here manages *state* — `value="dark"` is just a static prop. Context b
 
 ## Context + useReducer becomes "Redux-lite"
 
-```javascript
+```jsx
 const CartContext = React.createContext(null);
 
 function cartReducer(state, action) {

@@ -18,7 +18,7 @@ Modern engines (such as V8’s *Orinoco* GC subsystem) implement **Tri-color Mar
 * **Grey:** Discovered objects that are reachable, but whose referenced child pointers have not yet been evaluated.
 * **Black:** Fully processed objects. The object is reachable, and all its outgoing pointers have been traversed.
 
-```
+```text
        [ GC Roots ]
             │
             ▼
@@ -62,7 +62,7 @@ Marking the entire heap is too expensive to run frequently. Engines exploit the 
 
 The heap is physically segmented into two primary spaces:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                         HEAP MEMORY                         │
 ├──────────────────────────────┬──────────────────────────────┤
@@ -121,7 +121,7 @@ In HTML/browser specifications, event listeners, task queues, and rendering step
 
 A browser event loop turn follows this invariant sequence:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Dequeue and run ONE Task (Macrotask)                     │
 │    (e.g., User click event callback dispatch)               │
@@ -185,19 +185,15 @@ When a user physically clicks the button:
 
 * `console.log('Microtask 2')` runs.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Listener 1
 Microtask 1
 Listener 2
 Microtask 2
 
 ```
-
-
-</details>
 
 ---
 
@@ -240,10 +236,9 @@ console.log('Synchronous Script End');
 1. The synchronous script finishes, and the call stack empties.
 2. **Microtask Checkpoint executes:** Both microtasks are drained in order.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Listener 1
 Listener 2
 Synchronous Script End
@@ -252,16 +247,13 @@ Microtask 2
 
 ```
 
-
-</details>
-
 ---
 
 ### Integration with Rendering Frames (`requestAnimationFrame`)
 
 Browsers target display refresh intervals (e.g., 60Hz = ~16.6ms, 120Hz = ~8.3ms). A rendering update does **not** run after every task; it only occurs during a **Rendering Opportunity**:
 
-```
+```text
 [ Task 1 ] ──► [ Microtasks ]
      │
 [ Task 2 ] ──► [ Microtasks ]
@@ -304,7 +296,7 @@ Show how scheduler.yield() and cooperative multitasking prevent UI frame starvat
 
 The HTML specification dictates that once the JavaScript engine enters a microtask checkpoint, it drains the microtask queue **completely until empty**. If a microtask schedules another microtask (e.g., via recursive `Promise.resolve().then(...)` or `queueMicrotask`), the engine continues looping within that same checkpoint:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Current Task Ends                                        │
 └──────────────────────────────┬──────────────────────────────┘
@@ -344,7 +336,7 @@ Historically, breaking up synchronous work required yielding back to the macrota
 
 `scheduler.yield()` pauses the current execution, yields the main thread back to the browser's event loop to service pending work (such as handling a click, running a rendering frame, or processing high-priority network callbacks), and then **re-queues the remaining work directly at the front of the scheduler queue**.
 
-```
+```text
 Execution running Chunk 1
         │
         ▼

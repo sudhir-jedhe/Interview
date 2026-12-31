@@ -50,7 +50,7 @@ The breakpoint version has a visible, sudden size change exactly at 768px and 12
 
 A common formula pattern for fluid sizing between two explicit endpoints (e.g. "16px at 320px viewport width, up to 24px at 1280px viewport width") is a linear interpolation using `vw`:
 
-```
+```text
 slope = (maxSize - minSize) / (maxViewport - minViewport)
 intersection = minSize - slope * minViewport (in px, then converted to rem base)
 ```

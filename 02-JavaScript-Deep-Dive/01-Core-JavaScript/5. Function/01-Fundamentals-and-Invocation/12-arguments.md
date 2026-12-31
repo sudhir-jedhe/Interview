@@ -29,18 +29,14 @@ log(1, 2, 3);
 
 - After modifying the `arguments` object, the second `console.log(a, b, c, d)` will print `bfe 2 3 dev`. This is because `arguments` is an array-like object that is **not bound to the named parameters** (`a`, `b`, `c`, `d`). The changes made to `arguments` will not affect the actual values of `a`, `b`, `c`, and `d`, but they will reflect in the printed output since the function uses the `arguments` object.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1 2 3 undefined
 bfe 2 3 dev
 ```
 
 ---
-
-
-</details>
 
 ### 2. **Function `countArgs()`**
 
@@ -64,18 +60,14 @@ console.log(countArgs()); // 0
 
 - When calling `countArgs()`, no arguments are passed, so `arguments.length` is `0`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 4
 0
 ```
 
 ---
-
-
-</details>
 
 ### 3. **Function `getNumArgs()` Using the `arguments` Object**
 
@@ -91,18 +83,14 @@ console.log(getNumArgs()); // Output: 0
 - This function is similar to the `countArgs` function, but it's written as a regular function (not using the `...args` syntax).
 - It still relies on the `arguments` object to get the number of arguments passed to the function.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 0
 ```
 
 ---
-
-
-</details>
 
 ### 4. **Function `getNumArgs()` Using Rest Parameters (`...args`)**
 
@@ -119,18 +107,14 @@ console.log(getNumArgs()); // Output: 0
 - Rest parameters provide an array-like object, making it easier to work with the arguments without using the `arguments` object.
 - `args.length` gives the number of arguments passed to the function.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 0
 ```
 
 ---
-
-
-</details>
 
 ### Summary of Key Differences
 

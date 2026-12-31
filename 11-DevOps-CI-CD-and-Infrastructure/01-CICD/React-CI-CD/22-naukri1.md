@@ -220,7 +220,7 @@ I maintain authentication status and user permissions centrally using Redux Tool
 
 For example, the user state may contain:
 
-```
+```text
 {
   isAuthenticated: true,
   user: {
@@ -238,7 +238,7 @@ For example, the user state may contain:
 
 I implement protected routes using React Router.
 
-```
+```jsx
 import { Navigate, Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -265,7 +265,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
 
 Usage:
 
-```
+```jsx
 <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
   <Route path="/admin/users" element={<UserManagement />} />
 </Route>
@@ -281,7 +281,7 @@ On the Node.js side, I implement centralized authentication and authorization mi
 
 For example:
 
-```
+```js
 const authorize = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user) {
@@ -307,7 +307,7 @@ const authorize = (...allowedRoles) => {
 
 Usage:
 
-```
+```text
 router.get(
   "/admin/users",
   authenticate,

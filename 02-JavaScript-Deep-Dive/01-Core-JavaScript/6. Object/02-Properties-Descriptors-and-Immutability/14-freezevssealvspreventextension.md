@@ -384,7 +384,7 @@ console.log(user.getName());
 
 ```
 
-```
+```text
 undefined
 Alice
 
@@ -414,7 +414,7 @@ console.log(obj.id);
 
 ```
 
-```
+```text
 admin
 1
 
@@ -449,7 +449,7 @@ console.log(config.settings.notifications);
 
 ```
 
-```
+```text
 light
 undefined
 false
@@ -485,7 +485,7 @@ console.log(fn());
 
 ```
 
-```
+```text
 42
 undefined
 
@@ -523,7 +523,7 @@ console.log(obj.newProp);
 
 ```
 
-```
+```text
 updated
 undefined
 

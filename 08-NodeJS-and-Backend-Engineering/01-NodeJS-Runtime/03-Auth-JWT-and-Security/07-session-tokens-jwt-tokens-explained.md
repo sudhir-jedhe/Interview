@@ -6,7 +6,7 @@
 
 A session token is an opaque, random string (e.g., `sess_9f83a2...`) that contains no data on its own. It acts solely as a database lookup pointer.
 
-```
+```text
 Client                                      Server                            Database / Redis
   │                                           │                                      │
   ├── 1. POST /login (credentials) ──────────▶│                                      │
@@ -29,7 +29,7 @@ Client                                      Server                            Da
 
 A JWT is a cryptographically signed, self-contained JSON string containing user claims. It is split into three Base64URL-encoded parts: `Header.Payload.Signature`.
 
-```
+```text
 Client                                      Server
   │                                           │
   ├── 1. POST /login (credentials) ──────────▶│

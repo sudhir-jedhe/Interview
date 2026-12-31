@@ -66,8 +66,7 @@ console.log('2. Sync');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1. Sync
@@ -81,9 +80,6 @@ console.log('2. Sync');
 * **Macrotask (`4`)** waits until the next turn of the event loop.
 
 ---
-
-
-</details>
 
 ### When to Use Which?
 
@@ -153,8 +149,7 @@ Promise.resolve().then(() => {
 console.log("2. Sync End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1. Sync Start
@@ -172,9 +167,6 @@ Why?
 * The timer callback executes later when its timer is eligible and the runtime selects its task.
 
 Remember: `queueMicrotask()` and Promise callbacks do not have different priority from each other.
-
-
-</details>
 
 ## **3. Important correction — Does **`setTimeout(0)`** guarantee browser rendering?**
 
@@ -386,7 +378,7 @@ Better approaches:
 
 Example using React:
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function TransactionDashboard({ transactions }) {

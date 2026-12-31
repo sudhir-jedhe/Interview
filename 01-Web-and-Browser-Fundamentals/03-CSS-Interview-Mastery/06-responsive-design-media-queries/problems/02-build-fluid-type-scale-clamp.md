@@ -26,7 +26,7 @@ Build a full typographic scale (six sizes: `xs` through `xxl`) for a design syst
 
 For each token, compute a linear interpolation formula between the two (viewport, size) points using the standard fluid-typography slope formula, then express it as `clamp(min, preferred-vw-formula, max)`. The formula for the `vw` coefficient is:
 
-```
+```text
 slope = (maxSizePx - minSizePx) / (maxViewportPx - minViewportPx)
 vwCoefficient = slope * 100        (expressed as a vw value)
 remIntercept  = (minSizePx - slope * minViewportPx) / 16   (converted to rem, assuming 16px root)
@@ -36,7 +36,7 @@ remIntercept  = (minSizePx - slope * minViewportPx) / 16   (converted to rem, as
 
 Worked for `lg` (20px @ 320px → 24px @ 1440px) as an example:
 
-```
+```text
 slope = (24 - 20) / (1440 - 320) = 4 / 1120 ≈ 0.00357
 vwCoefficient = 0.00357 * 100 ≈ 0.357vw
 remIntercept = (20 - 0.00357 * 320) / 16 = (20 - 1.14) / 16 ≈ 1.179rem

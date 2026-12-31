@@ -590,13 +590,9 @@ No additional requests sent
 
 ## Q1: What problem does Circuit Breaker solve?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Prevents repeated requests to a failing service and avoids cascading system failures.
-
-
-</details>
 
 ***
 
@@ -956,13 +952,9 @@ instead of a completely broken page.
 
 ## Q1: What Problem Does Circuit Breaker Solve?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Prevents repeated calls to failing services and avoids cascading failures.
-
-
-</details>
 
 ***
 

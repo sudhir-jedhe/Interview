@@ -2,7 +2,7 @@
 
 ### **Approach 2: Passing arguments directly to **`setTimeout`
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(function (index) {
     console.log(index);
@@ -10,10 +10,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
@@ -22,7 +21,4 @@ for (var i = 0; i < 3; i++) {
 The third and subsequent arguments to `setTimeout` are passed to the callback when it executes.
 
 This is a convenient alternative, although callback argument support should be considered when targeting older environments or custom timer implementations.
-
-
-</details>
 

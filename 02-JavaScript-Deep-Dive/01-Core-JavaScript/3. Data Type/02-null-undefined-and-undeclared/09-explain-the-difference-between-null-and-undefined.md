@@ -28,7 +28,7 @@ One important correction: `null` is a primitive value, not actually an object. H
 
 When developers want to explicitly indicate that a variable currently has no value, they can assign `null`.
 
-```
+```js
 let user = null;
 
 console.log(user);
@@ -42,7 +42,7 @@ console.log(typeof user);
 
 Imagine an application where a user has not selected a profile image.
 
-```
+```js
 const employee = {
   name: "John",
   profileImage: null
@@ -55,7 +55,7 @@ Here, `null` explicitly indicates that no profile image is currently assigned.
 
 JavaScript assigns `undefined` to variables declared with `var` or `let` when no initial value is supplied.
 
-```
+```js
 let userName;
 
 console.log(userName);
@@ -69,7 +69,7 @@ Other common situations where JavaScript produces `undefined`:
 
 **Example 1: Missing object property**
 
-```
+```js
 const employee = {
   name: "John"
 };
@@ -80,7 +80,7 @@ console.log(employee.age);
 
 **Example 2: Function without a return statement**
 
-```
+```js
 function getUser() {
   const name = "John";
 }
@@ -91,7 +91,7 @@ console.log(getUser());
 
 **Example 3: Missing function argument**
 
-```
+```js
 function greet(name) {
   console.log(name);
 }
@@ -102,7 +102,7 @@ greet();
 
 **Example 4: Array element outside its available indexes**
 
-```
+```js
 const numbers = [10, 20, 30];
 
 console.log(numbers[5]);
@@ -111,7 +111,7 @@ console.log(numbers[5]);
 
 **Example 5: Explicitly returning undefined**
 
-```
+```js
 function getValue() {
   return undefined;
 }
@@ -140,7 +140,7 @@ console.log(getValue());
 
 JavaScript provides loose equality (`==`) and strict equality (`===`).
 
-```
+```js
 console.log(null == undefined);
 // true
 
@@ -157,7 +157,7 @@ Why?
 
 ### **B. Numeric conversion**
 
-```
+```js
 console.log(Number(null));
 // 0
 
@@ -167,7 +167,7 @@ console.log(Number(undefined));
 
 Using arithmetic:
 
-```
+```js
 console.log(null + 10);
 // 10
 
@@ -179,7 +179,7 @@ This difference is important when processing API data and performing calculation
 
 ### **C. Boolean conversion**
 
-```
+```js
 console.log(Boolean(null));
 // false
 
@@ -200,7 +200,7 @@ Other falsy values include:
 
 ### **D. Object property comparison**
 
-```
+```js
 const user = {
   name: "John",
   age: null
@@ -220,7 +220,7 @@ Here:
 
 You can distinguish these cases using `Object.hasOwn()`:
 
-```
+```js
 console.log(Object.hasOwn(user, "age"));
 // true
 
@@ -234,7 +234,7 @@ This distinction is useful when working with API responses and optional properti
 
 Consider the following example:
 
-```
+```js
 function getEmployee(employeeId) {
   if (employeeId === undefined) {
     console.log("Employee ID was not provided");
@@ -263,7 +263,7 @@ This distinction is particularly important when consuming REST APIs.
 
 Imagine the backend returns:
 
-```
+```json
 {
   "id": 101,
   "name": "John",
@@ -275,7 +275,7 @@ Here, `profileImage: null` indicates that the backend explicitly provides an emp
 
 React example:
 
-```
+```js
 function EmployeeProfile({ employee }) {
   return (
     <div>
@@ -298,7 +298,7 @@ However, if the API response does not contain the `profileImage` property, its v
 
 For defensive rendering, you can handle both:
 
-```
+```js
 function EmployeeProfile({ employee }) {
   const profileImage = employee.profileImage;
 
@@ -324,7 +324,7 @@ Both operators provide fallback values, but their behavior differs.
 
 ### **Using OR (**`||`**)**
 
-```
+```js
 const age = 0;
 
 const result = age || 18;
@@ -337,7 +337,7 @@ The OR operator uses the fallback for any falsy value.
 
 ### **Using Nullish Coalescing (**`??`**)**
 
-```
+```js
 const age = 0;
 
 const result = age ?? 18;
@@ -381,7 +381,7 @@ Their numeric conversion rules are different: `null` converts to zero, while `un
 
 Use `Object.hasOwn()`.
 
-```
+```js
 const user = {
   name: undefined
 };
@@ -396,7 +396,7 @@ Use `null` when you deliberately want to represent an empty or cleared value. Le
 
 ## **9. Quick Revision Code**
 
-```
+```js
 let a;
 let b = null;
 let c = 10;

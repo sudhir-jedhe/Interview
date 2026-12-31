@@ -157,7 +157,7 @@ describe('LoginForm', () => {
 
 A balanced testing suite follows three main layers:
 
-```
+```text
         ▲
        / \         E2E Tests (Playwright / Cypress)
       /   \        - Tests full user flows in real browsers.

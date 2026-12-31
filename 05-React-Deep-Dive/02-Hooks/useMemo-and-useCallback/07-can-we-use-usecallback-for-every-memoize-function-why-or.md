@@ -53,7 +53,7 @@ const memoizedFunction = useCallback(() => {
 
 Example without `useCallback`:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -81,7 +81,7 @@ Even though the function performs the same operation, its reference is different
 
 Consider:
 
-```javascript
+```jsx
 const Child = React.memo(({ onClick }) => {
   console.log("Child rendered");
 
@@ -97,7 +97,7 @@ Since the function reference changed, the child renders again.
 
 **Solution: useCallback**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -169,7 +169,7 @@ For a simple function, this bookkeeping may provide no meaningful benefit.
 
 Consider:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

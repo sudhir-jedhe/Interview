@@ -51,3 +51,4 @@ switch (num / num) {
     console.log("Zero");
     break;
 }
+```

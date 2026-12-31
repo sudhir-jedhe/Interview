@@ -30,7 +30,7 @@ geek();
   - The `match4` array contains 20 non-whitespace characters.
   - The result will be:
 
-    ```
+    ```text
     Found 20 matches: G,e,e,k,s,f,o,r,G,e,e,k,s,@,_,1,2,3,_,$
     ```
 
@@ -66,7 +66,7 @@ geek();
   - The `match4` array contains 9 non-whitespace characters.
   - The result will be:
 
-    ```
+    ```text
     Found 9 matches: G,e,e,k,y,@,1,2,8
     ```
 
@@ -89,13 +89,13 @@ geek();
 
 - For `"GeeksforGeeks @ _123_ $"`:
 
-  ```
+  ```text
   Found 20 matches: G,e,e,k,s,f,o,r,G,e,e,k,s,@,_,1,2,3,_,$
   ```
 
 - For `"Geeky@128"`:
 
-  ```
+  ```text
   Found 9 matches: G,e,e,k,y,@,1,2,8
   ```
 

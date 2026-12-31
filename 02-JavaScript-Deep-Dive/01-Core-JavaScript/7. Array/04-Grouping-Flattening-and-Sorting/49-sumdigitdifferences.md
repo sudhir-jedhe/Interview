@@ -24,7 +24,7 @@ This function takes two numbers `a` and `b` as arguments and computes the sum of
 
 For `a = 123` and `b = 321`, the digits of `a` are `[1, 2, 3]` and the digits of `b` are `[3, 2, 1]`. The sum of absolute differences is calculated as follows:
 
-```
+```text
 |1 - 3| + |2 - 2| + |3 - 1| = 2 + 0 + 2 = 4
 ```
 

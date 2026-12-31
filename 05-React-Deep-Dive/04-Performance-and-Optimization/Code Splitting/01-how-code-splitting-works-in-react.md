@@ -157,7 +157,7 @@ Code splitting is an optimization technique where bundlers (Vite, Rollup, webpac
 
 ### Core Mechanisms
 
-```
+```text
 Single Bundle Architecture:
 [ Vendor Libs + Router + Dashboard + Settings + Auth ] ──► main.js (2.8 MB) ──► Slow initial load
 

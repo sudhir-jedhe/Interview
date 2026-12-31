@@ -95,7 +95,7 @@ When using `preinit(..., { as: 'style', precedence: 'high' })`, React inserts th
 
 **Decision Guide: Which API Should You Use?**
 
-```
+```text
 Do you want to run/apply the resource immediately?
    │
    ├── YES ──▶ Is it an ES Module?

@@ -8,7 +8,7 @@ Think of it like **watering a freeze-dried plant**: the server sends the structu
 
 ### The Two-Step Lifecycle: SSR + Hydration
 
-```
+```text
 [1. Server] ──▶ Renders React components to static HTML string
                     │
                     ▼
@@ -41,7 +41,7 @@ Think of it like **watering a freeze-dried plant**: the server sends the structu
 
 A **Hydration Mismatch** occurs when the HTML generated on the server does **not** match the Virtual DOM structure produced during the client's initial render.
 
-```
+```text
 Server HTML:  <div>Hello Guest</div>
 Client VDOM:  <div>Hello Sudhir</div>
               └── ⚠️ Error: Text content does not match server-rendered HTML.

@@ -8,7 +8,7 @@ When a form is submitted using an Action (`<form action={...}>` or via `useActio
 
 When you submit an uncontrolled form using a Server Action:
 
-```
+```text
 [User submits <form action={serverAction}>]
        │
        ├── 1. React intercepts submit & captures FormData

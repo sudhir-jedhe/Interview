@@ -50,3 +50,4 @@ let m = [
 
 if (isDDM(m, n)) document.write("YES");
 else document.write("NO");
+```

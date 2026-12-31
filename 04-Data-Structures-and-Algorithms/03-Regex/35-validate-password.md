@@ -102,7 +102,7 @@ passwords.map((e) => checkStrength(e));
 
 ### **Expected Output**
 
-```
+```text
 u4thdkslfheogica Password is too lengthy
 G!2ks Password is too short
 GeeksforGeeks Password is Weak

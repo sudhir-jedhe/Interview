@@ -46,3 +46,4 @@ var arr = ["your", "you", "or", "yo"];
 document.write(minSubstr(arr));
 
 // This code is contributed by 29AjayKumar
+```

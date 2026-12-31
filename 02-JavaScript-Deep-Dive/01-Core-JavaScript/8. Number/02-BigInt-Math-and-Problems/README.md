@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[math/](math/)
+[math/](math/README.md)
 
 ## Study Sequence
 

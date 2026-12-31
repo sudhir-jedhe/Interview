@@ -54,8 +54,7 @@ clearAllTimeout();
 console.log("Discarded");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 start
@@ -64,9 +63,6 @@ Discarded
 ```
 
 In the above test case, the timers for "One", "Two", "Three", and "Four" are set to execute after different delays (4000ms, 5000ms, 6000ms, and 7000ms). However, since `clearAllTimeout()` is called before those timers expire, none of those messages will be logged, and "Discarded" is printed immediately after "Finished".
-
-
-</details>
 
 ### Conclusion
 
@@ -450,7 +446,7 @@ JavaScript executes callbacks on its event loop. Once a callback starts executin
 
 Imagine a component schedules multiple delayed actions.
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Notification() {
@@ -1094,7 +1090,7 @@ Global modifications can leak between tests and create unexpected behavior.
 
 Manage timers locally within the component that creates them.
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function SearchNotification() {

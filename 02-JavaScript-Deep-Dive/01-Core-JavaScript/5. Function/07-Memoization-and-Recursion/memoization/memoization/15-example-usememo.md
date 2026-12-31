@@ -47,8 +47,7 @@ to run repeatedly.
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```jsx
 const expensiveValue =
@@ -72,7 +71,4 @@ Count Change
 ```
 
 ***
-
-
-</details>
 

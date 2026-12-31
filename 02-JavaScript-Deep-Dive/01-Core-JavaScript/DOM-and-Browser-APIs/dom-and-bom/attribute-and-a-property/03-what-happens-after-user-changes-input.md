@@ -16,17 +16,13 @@ console.log(
 console.log(input.value);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Sudhir
 
 John
 ```
-
-
-</details>
 
 ### Why?
 

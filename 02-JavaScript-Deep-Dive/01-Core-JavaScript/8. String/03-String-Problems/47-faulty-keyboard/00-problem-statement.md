@@ -267,7 +267,7 @@ function smallestFromLeaf(root) {
 
 Consider a tree structured as:
 
-```
+```text
       2 (c)
      /   \
    1(b)   0(a)

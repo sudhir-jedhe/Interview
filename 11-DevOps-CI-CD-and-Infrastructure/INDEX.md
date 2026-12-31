@@ -8,23 +8,23 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 0 | 0% |
-| [01-CICD](01-CICD/) | 46 | 36 | 78% |
-| [02-Docker](02-Docker/) | 21 | 11 | 52% |
-| [03-Kubernetes](03-Kubernetes/) | 2 | 1 | 50% |
-| [04-Jenkins](04-Jenkins/) | 1 | 0 | 0% |
-| [05-Cloud](05-Cloud/) | 9 | 5 | 56% |
-| [06-Linux-and-Ansible](06-Linux-and-Ansible/) | 1 | 0 | 0% |
+| [01-CICD](01-CICD/README.md) | 46 | 36 | 78% |
+| [02-Docker](02-Docker/README.md) | 21 | 11 | 52% |
+| [03-Kubernetes](03-Kubernetes/README.md) | 2 | 1 | 50% |
+| [04-Jenkins](04-Jenkins/README.md) | 1 | 0 | 0% |
+| [05-Cloud](05-Cloud/README.md) | 9 | 5 | 56% |
+| [06-Linux-and-Ansible](06-Linux-and-Ansible/README.md) | 1 | 0 | 0% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | — | 66 | DevOps, CI/CD, Docker & Kubernetes — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | — | 67 | DevOps, CI/CD, Docker & Kubernetes — Quick Cheat Sheet |
 | `01-CICD` | [01-step-1-commit-pull-request.md](01-CICD/01-step-1-commit-pull-request.md) | — | 116 | 🔹 𝗦𝘁𝗲𝗽 𝟭: 𝗖𝗼𝗺𝗺𝗶𝘁 / 𝗣𝘂𝗹𝗹 𝗥𝗲𝗾𝘂𝗲𝘀𝘁 |
 | `01-CICD` | [02-github-actions.md](01-CICD/02-github-actions.md) | ✅ | 216 | 1. What is GitHub Actions? |
 | `01-CICD` | [03-how-do-you-set-up-semantic-release-in-ci-cd-to-automate.md](01-CICD/03-how-do-you-set-up-semantic-release-in-ci-cd-to-automate.md) | ✅ | 647 | How Semantic Release Maps Commits to SemVer |
 | `01-CICD` | [04-how-cicd-works.md](01-CICD/04-how-cicd-works.md) | ✅ | 1,095 | How a CI/CD pipeline works — real React application example |
-| `01-CICD` | [05-devops-cicd-deployment-iac-dora-metrics.md](01-CICD/05-devops-cicd-deployment-iac-dora-metrics.md) | ✅ | 1,692 | Part 8 — CI/CD and DevOps interview questions |
+| `01-CICD` | [05-devops-cicd-deployment-iac-dora-metrics.md](01-CICD/05-devops-cicd-deployment-iac-dora-metrics.md) | ✅ | 1,690 | Part 8 — CI/CD and DevOps interview questions |
 | `01-CICD` | [06-interview.md](01-CICD/06-interview.md) | — | 41 | interview |
 | `01-CICD` | [01-cd-pipeline.md](01-CICD/CI-Basics/01-cd-pipeline.md) | — | 20 | CD pipeline |
 | `01-CICD` | [02-cd.md](01-CICD/CI-Basics/02-cd.md) | — | 14 | 02-cd |
@@ -60,7 +60,7 @@
 | `01-CICD` | [26-show-a-step-by-step-guide-to-migrate-an-existing-react.md](01-CICD/React-CI-CD/26-show-a-step-by-step-guide-to-migrate-an-existing-react.md) | ✅ | 181 | Step 1: Remove CRA Dependencies |
 | `01-CICD` | [27-explain-how-to-handle-custom-hot-module-replacement-hmr.md](01-CICD/React-CI-CD/27-explain-how-to-handle-custom-hot-module-replacement-hmr.md) | ✅ | 145 | Anatomy of handleHotUpdate(ctx) |
 | `01-CICD` | [28-how-can-ci-cd-pipelines-preserve-old-webpack-or-vite.md](01-CICD/React-CI-CD/28-how-can-ci-cd-pipelines-preserve-old-webpack-or-vite.md) | ✅ | 123 | The Two-Stage Deployment Strategy |
-| `01-CICD` | [29-compare-lockfile-structures-and-resolution-algorithms.md](01-CICD/React-CI-CD/29-compare-lockfile-structures-and-resolution-algorithms.md) | ✅ | 588 | 1. Structural Comparison: node_modules Strategy |
+| `01-CICD` | [29-compare-lockfile-structures-and-resolution-algorithms.md](01-CICD/React-CI-CD/29-compare-lockfile-structures-and-resolution-algorithms.md) | ✅ | 584 | 1. Structural Comparison: node_modules Strategy |
 | `01-CICD` | [30-explain-how-to-integrate-automated-testing-pre-commit.md](01-CICD/React-CI-CD/30-explain-how-to-integrate-automated-testing-pre-commit.md) | ✅ | 178 | Architecture of AI Safety Guardrails |
 | `01-CICD` | [01-cd-pipeline-works-with-a-real-example.md](01-CICD/React-CI-CD/CI-CD-Explained/01-cd-pipeline-works-with-a-real-example.md) | ✅ | 2,981 | How CI/CD Works (From Code to Production) |
 | `01-CICD` | [01-cd-pipeline-commit-to-production.md](01-CICD/React-CI-CD/CI/01-cd-pipeline-commit-to-production.md) | ✅ | 928 | CI/CD Pipeline — Senior React + Node.js Developer Deep Dive |

@@ -235,7 +235,7 @@ Let's go through them with practical examples and interview questions.
 
 The Temporal Dead Zone is the period between entering a lexical scope and initializing a binding declared with `let`, `const`, or `class`.
 
-```
+```js
 {
   // TDZ starts for age
 
@@ -268,7 +268,7 @@ A `let` or `const` binding is created during scope setup but remains uninitializ
 
 Example:
 
-```
+```js
 console.log(a); // undefined
 console.log(b); // ReferenceError
 
@@ -282,14 +282,14 @@ let b = 20;
 
 Normally, `typeof` can safely check an undeclared identifier.
 
-```
+```js
 console.log(typeof unknownVariable);
 // "undefined"
 ```
 
 But:
 
-```
+```js
 console.log(typeof userName); // ReferenceError
 
 let userName = "Alex";
@@ -307,13 +307,13 @@ This is a common senior JavaScript interview question.
 
 One of the most important TDZ traps.
 
-```
+```js
 let a = a;
 ```
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'a' before initialization
 ```
 
@@ -327,7 +327,7 @@ Execution:
 
 Another example:
 
-```
+```js
 const count = count + 1;
 ```
 
@@ -337,7 +337,7 @@ This also throws a `ReferenceError`.
 
 ## **5. Edge case C: Default parameter TDZ**
 
-```
+```js
 function sum(a = b, b = 2) {
   return a + b;
 }
@@ -347,7 +347,7 @@ sum();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'b' before initialization
 ```
 
@@ -357,7 +357,7 @@ When JavaScript evaluates `a = b`, the parameter `b` has not yet been initialize
 
 Reverse the dependency:
 
-```
+```js
 function sum(a = 2, b = a) {
   return a + b;
 }
@@ -369,7 +369,7 @@ Here, `a` is initialized before JavaScript evaluates the default value of `b`.
 
 ### **Another tricky example**
 
-```
+```js
 let a = 100;
 
 function example(x = a) {
@@ -390,7 +390,7 @@ This distinction is frequently overlooked.
 
 The TDZ depends on execution order, not the physical location of the code.
 
-```
+```js
 function printMessage() {
   console.log(message);
 }
@@ -404,7 +404,7 @@ The function is defined before `message`, but called after initialization.
 
 Now change the execution order:
 
-```
+```js
 function printMessage() {
   console.log(message);
 }
@@ -420,7 +420,7 @@ The function accesses `message` while it is still in the TDZ.
 
 ## **7. Edge case E: Block shadowing**
 
-```
+```js
 let count = 10;
 
 function run() {
@@ -434,7 +434,7 @@ run();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'count' before initialization
 ```
 
@@ -446,7 +446,7 @@ JavaScript does not fall back to the outer binding when the inner binding is uni
 
 Class declarations have TDZ behavior similar to `let` and `const`.
 
-```
+```js
 const car = new Vehicle();
 
 class Vehicle {
@@ -458,13 +458,13 @@ class Vehicle {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'Vehicle' before initialization
 ```
 
 Compare with a function declaration:
 
-```
+```js
 const car = new Vehicle();
 
 function Vehicle() {
@@ -478,7 +478,7 @@ The function declaration is initialized during scope setup, whereas the class bi
 
 ### `typeof`** with classes**
 
-```
+```js
 console.log(typeof User); // ReferenceError
 
 class User {}
@@ -488,7 +488,7 @@ The class binding exists but is still uninitialized.
 
 ### **Class inheritance and TDZ**
 
-```
+```js
 class Parent {}
 
 class Child extends Parent {
@@ -508,7 +508,7 @@ The error is not caused by the `Child` class declaration being in its TDZ. It oc
 
 Correct implementation:
 
-```
+```js
 class Parent {}
 
 class Child extends Parent {
@@ -530,7 +530,7 @@ The `this` binding in a derived constructor becomes initialized through the succ
 
 ### **A. TDZ inside a conditional block**
 
-```
+```js
 let status = "SUCCESS";
 
 if (status === "SUCCESS") {
@@ -546,7 +546,7 @@ The inner lexical binding exists throughout the block, including before its decl
 
 ### **B. TDZ inside a switch statement**
 
-```
+```js
 const value = 1;
 
 switch (value) {
@@ -566,7 +566,7 @@ All cases share the switch statement's lexical scope.
 
 A common solution is to wrap individual cases in blocks.
 
-```
+```js
 const value = 1;
 
 switch (value) {
@@ -585,7 +585,7 @@ switch (value) {
 
 ### **C. TDZ with **`for`** loops**
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   console.log(i);
 }
@@ -601,7 +601,7 @@ However, the loop condition and update expression can access `i` because it is i
 
 ### **Scenario A: Accessing a variable before initialization during render**
 
-```
+```js
 function AccountSummary() {
   console.log(accountBalance);
 
@@ -615,7 +615,7 @@ This component throws a `ReferenceError` during rendering.
 
 Correct:
 
-```
+```js
 function AccountSummary() {
   const accountBalance = 50000;
 
@@ -627,7 +627,7 @@ function AccountSummary() {
 
 ### **Scenario B: TDZ with hooks and callbacks**
 
-```
+```jsx
 function UserProfile() {
   const logUser = () => {
     console.log(userId);
@@ -645,7 +645,7 @@ This works because `logUser` executes after `userId` is initialized.
 
 However:
 
-```
+```jsx
 function UserProfile() {
   const logUser = () => {
     console.log(userId);
@@ -663,7 +663,7 @@ This throws a `ReferenceError`.
 
 ### **Scenario C: TDZ and **`useEffect`
 
-```
+```jsx
 function UserProfile() {
   useEffect(() => {
     console.log(userId);

@@ -243,7 +243,7 @@ status.textContent = "Active";
 
 In React, the preferred approach is to update state:
 
-```javascript
+```jsx
 function CustomerStatus() {
   const [status, setStatus] = React.useState("Pending");
 

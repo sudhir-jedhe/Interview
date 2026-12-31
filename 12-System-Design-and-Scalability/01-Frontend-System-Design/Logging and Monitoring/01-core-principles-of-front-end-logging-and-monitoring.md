@@ -52,7 +52,7 @@ Combining **Synthetic Monitoring** (automated scripts running every 5–15 minut
 
 ## 2. Why Logging and Monitoring are Vital for System Health
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       THE OBSERVABILITY FEEDBACK LOOP                       │
 │                                                                             │

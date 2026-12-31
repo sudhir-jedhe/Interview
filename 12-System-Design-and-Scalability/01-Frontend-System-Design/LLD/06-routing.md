@@ -307,7 +307,7 @@ The goal is to ensure tokens are silently refreshed before or upon expiration wi
 
 ## 1. System Architecture & Lifecycle Flow
 
-```
+```text
   Route Navigation / Data Fetch Triggered
                     |
                     v
@@ -633,7 +633,7 @@ Here is a production-ready design using React, `BroadcastChannel`, and Axios.
 
 ## 1. System Architecture
 
-```
+```text
 +--------------------------+                      +--------------------------+
 |          TAB A           |                      |          TAB B           |
 |  (User clicks "Logout")  |                      |    (Passive View Tab)    |
@@ -872,7 +872,7 @@ To solve this, you can implement a **cross-tab single-flight refresh lock**. The
 
 ## 1. System Architecture & Lock Flow
 
-```
+```text
    TAB A (Acquires Lock)                         TAB B (Blocked on Lock)
              |                                             |
    Request Lock: 'auth_refresh'                  Request Lock: 'auth_refresh'

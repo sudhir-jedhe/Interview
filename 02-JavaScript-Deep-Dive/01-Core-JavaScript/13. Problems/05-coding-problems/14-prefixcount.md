@@ -49,15 +49,11 @@ console.log(prefixCount(words, pref)); // Output: 3
   - The words that start with `"ap"` are `"apple"`, `"apricot"`, and `"pineapple"`.
   - So, the output is `3`, because there are three words in the array that start with `"ap"`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 3;
 ```
-
-
-</details>
 
 ### Final Note
 

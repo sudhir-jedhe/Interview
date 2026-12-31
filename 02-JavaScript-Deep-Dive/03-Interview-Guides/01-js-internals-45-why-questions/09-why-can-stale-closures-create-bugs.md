@@ -8,7 +8,7 @@ In React, each render creates its own state and callback environment.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

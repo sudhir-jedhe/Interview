@@ -10,7 +10,7 @@ By turning raw client-side interactions into actionable insights, telemetry enab
 
 Modern telemetry architectures rely on the **MELT** framework adapted for browser environments:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       THE FRONT-END TELEMETRY PILLARS                       │
 │                                                                             │
@@ -37,7 +37,7 @@ Modern telemetry architectures rely on the **MELT** framework adapted for browse
 
 A robust front-end telemetry pipeline follows a five-stage lifecycle designed to minimize main-thread impact while maximizing data reliability:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    FRONT-END TELEMETRY PIPELINE STAGES                      │
 │                                                                             │

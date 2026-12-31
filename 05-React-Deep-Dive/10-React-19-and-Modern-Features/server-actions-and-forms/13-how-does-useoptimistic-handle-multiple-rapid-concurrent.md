@@ -8,7 +8,7 @@ Instead of treating each optimistic update in isolation, React acts as a reducer
 
 $$\text{Rendered Optimistic State} = \text{Base State} + \sum (\text{Active Pending Optimistic Updates})$$
 
-```
+```text
 [ Base State: Messages [1] ]
        │
        ├─► User submits "Hi" ──► Queue: [+"Hi"] ────────────► Renders: [1, "Hi"]

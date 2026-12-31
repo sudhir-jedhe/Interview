@@ -1144,8 +1144,7 @@ console.log(JSON.stringify(transformed, null, 2));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -1173,9 +1172,6 @@ console.log(JSON.stringify(transformed, null, 2));
 ```
 
 ---
-
-
-</details>
 
 ### Key Features of this Solution
 
@@ -1268,8 +1264,7 @@ console.log(JSON.stringify(apiReadyPayload, null, 2));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -1297,9 +1292,6 @@ console.log(JSON.stringify(apiReadyPayload, null, 2));
 ```
 
 ---
-
-
-</details>
 
 ### Universal Options: Bi-Directional Axios / Fetch Interceptor
 

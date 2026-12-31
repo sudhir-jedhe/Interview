@@ -106,7 +106,7 @@ Let's explore the tricky behaviors, real-world React examples, and senior-level 
 
 Consider this example:
 
-```
+```js
 function testScope() {
   if (true) {
     var message = "Hello JavaScript";
@@ -118,10 +118,9 @@ function testScope() {
 testScope();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hello JavaScript
 ```
 
@@ -133,7 +132,7 @@ Why?
 
 Compare with `let`:
 
-```
+```js
 function testScope() {
   if (true) {
     let message = "Hello JavaScript";
@@ -147,20 +146,17 @@ testScope();
 
 **Output:**
 
-```
+```text
 ReferenceError: message is not defined
 ```
 
 The `let` variable belongs only to the `if` block.
 
-
-</details>
-
 ## **2. Tricky block-scope examples**
 
 ### **Example 1: **`var`** inside a **`for`** loop**
 
-```
+```js
 function example() {
   for (var i = 0; i < 3; i++) {
     console.log("Inside:", i);
@@ -172,10 +168,9 @@ function example() {
 example();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Inside: 0
 Inside: 1
 Inside: 2
@@ -184,12 +179,9 @@ Outside: 3
 
 The loop does not create a separate scope for `var i`.
 
-
-</details>
-
 ### **Example 2: **`var`** inside a condition that never executes**
 
-```
+```js
 function test() {
   if (false) {
     var user = "Admin";
@@ -201,21 +193,17 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 ```
 
 The declaration is hoisted to the function scope, but its assignment never executes.
 
-
-</details>
-
 ### **Example 3: Nested blocks**
 
-```
+```js
 function test() {
   {
     {
@@ -229,21 +217,17 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 100
 ```
 
 Even multiple nested blocks do not restrict `var`.
 
-
-</details>
-
 ### **Example 4: Shadowing with **`let`
 
-```
+```js
 var role = "Guest";
 
 if (true) {
@@ -254,22 +238,18 @@ if (true) {
 console.log("Outside:", role);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Inside: Admin
 Outside: Guest
 ```
 
 The inner `let` creates a new lexical binding. It does not modify the outer variable.
 
-
-</details>
-
 ### **Example 5: **`var`** in a nested function**
 
-```
+```js
 function parent() {
   var username = "Sudhir";
 
@@ -284,22 +264,18 @@ function parent() {
 parent();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Sudhir
 ReferenceError: age is not defined
 ```
 
 A function creates its own scope. The parent cannot access variables declared inside its child function.
 
-
-</details>
-
 ## **3. The most important interview trap: **`var`** vs. **`let`** in asynchronous loops**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -307,10 +283,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 3
 3
@@ -325,7 +300,7 @@ Why?
 
 With `let`:
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -335,7 +310,7 @@ for (let i = 0; i < 3; i++) {
 
 **Output:**
 
-```
+```text
 0
 1
 2
@@ -343,14 +318,11 @@ for (let i = 0; i < 3; i++) {
 
 `let` creates a distinct per-iteration binding for the loop variable.
 
-
-</details>
-
 ### **How to solve the same problem using **`var`
 
 You can use an IIFE to capture the current value:
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   (function (currentIndex) {
     setTimeout(() => {
@@ -360,19 +332,15 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
 ```
 
 This works because each IIFE invocation creates a separate function execution context with its own `currentIndex`.
-
-
-</details>
 
 ## **4. **`var`** in different JavaScript environments**
 
@@ -387,7 +355,7 @@ Your notes mention `window` and `globalThis`. There is an important distinction.
 
 Example in a classic browser script:
 
-```
+```js
 var appName = "React";
 
 console.log(window.appName); // React
@@ -395,7 +363,7 @@ console.log(window.appName); // React
 
 But inside an ES module:
 
-```
+```js
 var appName = "React";
 
 console.log(globalThis.appName); // undefined
@@ -442,7 +410,7 @@ Because `let` creates a separate lexical binding for each iteration of a `for` l
 
 Yes, when the lexical declaration is in a nested block:
 
-```
+```js
 var value = 10;
 
 {
@@ -471,7 +439,7 @@ Because function scoping can cause accidental variable sharing, unexpected overw
 
 Imagine processing user permissions:
 
-```
+```js
 function processPermissions(response) {
   if (response.isAdmin) {
     var accessLevel = "FULL_ACCESS";
@@ -485,7 +453,7 @@ If `response.isAdmin` is false, `accessLevel` is still declared but remains `und
 
 A safer implementation:
 
-```
+```js
 function processPermissions(response) {
   const accessLevel = response.isAdmin
     ? "FULL_ACCESS"
@@ -501,7 +469,7 @@ This makes both possible outcomes explicit.
 
 Imagine generating multiple buttons:
 
-```
+```js
 function UserList() {
   const users = ["Amit", "Rahul", "Priya"];
 
@@ -519,7 +487,7 @@ The callbacks will log `undefined` because `i` reaches `users.length` before the
 
 A better React approach:
 
-```
+```jsx
 function UserList() {
   const users = ["Amit", "Rahul", "Priya"];
 
@@ -544,7 +512,7 @@ This uses the current item directly and avoids the shared loop-variable problem.
 
 Avoid:
 
-```
+```js
 function Dashboard() {
   var status = "Loading";
 
@@ -558,7 +526,7 @@ function Dashboard() {
 
 Prefer:
 
-```
+```js
 function Dashboard() {
   const status = "Loading";
 

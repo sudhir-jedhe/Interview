@@ -98,7 +98,7 @@ The application appears to the customer as one application, even though differen
 
 **Monolithic approach**
 
-```
+```text
 banking-app/
 ├── src/
 │   ├── accounts/
@@ -114,7 +114,7 @@ All features are part of one application and generally share the same release pr
 
 **Micro frontend approach**
 
-```
+```text
 banking-platform/
 │
 ├── shell-app/
@@ -174,13 +174,13 @@ There are several ways to combine independent frontend applications.
 
 A host application installs a shared package:
 
-```
+```bash
 npm install @company/accounts
 ```
 
 Then imports it:
 
-```
+```jsx
 import Accounts from "@company/accounts";
 
 function App() {
@@ -196,7 +196,7 @@ A host application loads a remote module while running.
 
 For example:
 
-```
+```text
 Host application
       |
       ├── Accounts remote
@@ -260,7 +260,7 @@ webpack+1
 
 Let's build a simplified example with two React applications:
 
-```
+```text
 banking-platform/
 │
 ├── shell/
@@ -285,7 +285,7 @@ Install Webpack 5 and the required React dependencies in the remote project. In 
 
 `payments/webpack.config.js`
 
-```
+```js
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 const { ModuleFederationPlugin } =
@@ -356,7 +356,7 @@ The development CORS setting above is illustrative. In production, allow only ap
 
 `payments/src/PaymentsApp.jsx`
 
-```
+```js
 import React from "react";
 
 function PaymentsApp() {
@@ -378,7 +378,7 @@ export default PaymentsApp;
 
 The remote exposes this component through:
 
-```
+```text
 exposes: {
   "./PaymentsApp": "./src/PaymentsApp"
 }
@@ -390,7 +390,7 @@ The exposed module can be imported by a host at runtime.
 
 `shell/webpack.config.js`
 
-```
+```js
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 const { ModuleFederationPlugin } =
@@ -443,7 +443,7 @@ module.exports = {
 
 The host declares the remote:
 
-```
+```text
 remotes: {
   payments:
     "payments@http://localhost:3002/remoteEntry.js"
@@ -458,7 +458,7 @@ Use `React.lazy()` and `Suspense`.
 
 `shell/src/App.jsx`
 
-```
+```jsx
 import React, { Suspense } from "react";
 
 const PaymentsApp = React.lazy(
@@ -484,7 +484,7 @@ Because the remote import is asynchronous, `Suspense` provides a loading fallbac
 
 For TypeScript projects, declare the federated module so the host can type-check its import:
 
-```
+```js
 declare module "payments/PaymentsApp" {
   import { ComponentType } from "react";
 
@@ -498,13 +498,13 @@ declare module "payments/PaymentsApp" {
 
 Start the remote and host independently:
 
-```
+```text
 # Terminal 1: Payments
 cd payments
 npm run start
 ```
 
-```
+```text
 # Terminal 2: Shell
 cd shell
 npm run start
@@ -532,7 +532,7 @@ Module federation+1
 
 For Vite, one current option is:
 
-```
+```bash
 npm install @module-federation/vite
 ```
 
@@ -540,7 +540,7 @@ Example configuration for a remote:
 
 `module-federation.config.ts`
 
-```
+```js
 import { createModuleFederationConfig } from "@module-federation/vite";
 
 export default createModuleFederationConfig({
@@ -566,7 +566,7 @@ export default createModuleFederationConfig({
 
 Register the plugin in Vite:
 
-```
+```js
 import { defineConfig } from "vite";
 import { federation } from "@module-federation/vite";
 
@@ -613,7 +613,7 @@ Module Federation allows applications to share dependencies through a runtime sh
 
 ### **Example shared configuration**
 
-```
+```text
 shared: {
   react: {
     singleton: true,
@@ -735,7 +735,7 @@ Each remote should own its business domain and expose a stable integration contr
 
 ### **Shell folder structure**
 
-```
+```text
 shell/
 │
 ├── src/
@@ -771,7 +771,7 @@ Routing is one of the most important integration decisions.
 
 Suppose a banking application has these URLs:
 
-```
+```text
 /dashboard
 /accounts
 /accounts/123
@@ -792,13 +792,13 @@ A practical architecture is:
 
 For example, the shell can use React Router:
 
-```
+```bash
 npm install react-router-dom
 ```
 
 The following example uses the familiar React Router v6/v7 DOM package import convention.
 
-```
+```jsx
 import React, { Suspense } from "react";
 
 import {
@@ -853,7 +853,7 @@ The `/*` allows the remote to handle its nested route paths.
 
 The Payments remote can define its own nested routes using the existing router context.
 
-```
+```jsx
 import {
   Routes,
   Route
@@ -916,7 +916,7 @@ Imagine the Payments team needs to release a new beneficiary feature.
 
 In a monolithic application:
 
-```
+```text
 Payments change
       |
       v
@@ -931,7 +931,7 @@ Deploy entire application
 
 In a micro frontend architecture:
 
-```
+```text
 Payments change
       |
       v
@@ -963,7 +963,7 @@ A common deployment strategy is to avoid relying on an uncontrolled mutable remo
 
 For example:
 
-```
+```text
 payments/
 ├── releases/
 │   ├── 1.0.0/
@@ -978,7 +978,7 @@ A remote registry or deployment manifest can identify which compatible release s
 
 Example manifest:
 
-```
+```json
 {
   "accounts": {
     "version": "2.1.0",
@@ -1038,7 +1038,7 @@ Custom events allow independent modules to communicate without importing each ot
 
 **Accounts remote:**
 
-```
+```jsx
 function AccountSelector() {
   const selectAccount = (accountId) => {
     window.dispatchEvent(
@@ -1062,7 +1062,7 @@ function AccountSelector() {
 
 **Payments remote:**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function PaymentsPage() {
@@ -1113,7 +1113,7 @@ A common state library can be shared across the host and remotes.
 
 For example, using Redux Toolkit:
 
-```
+```js
 const initialState = {
   selectedAccount: null
 };
@@ -1129,13 +1129,13 @@ The URL is often the simplest way to share navigation state.
 
 Example:
 
-```
+```text
 /payments?accountId=ACC-101
 ```
 
 Payments can read the query parameter:
 
-```
+```js
 import { useSearchParams } from "react-router-dom";
 
 function PaymentsPage() {
@@ -1195,7 +1195,7 @@ The shell needs to provide a consistent authenticated experience across:
 
 ### **Recommended architecture**
 
-```
+```text
 Customer
    |
    v
@@ -1231,7 +1231,7 @@ Secure application session
 
 ### **Example authentication context**
 
-```
+```jsx
 import {
   createContext,
   useContext
@@ -1286,7 +1286,7 @@ The shell should isolate failures where possible.
 
 ### **A. React Error Boundary**
 
-```
+```js
 import React from "react";
 
 class RemoteErrorBoundary extends React.Component {
@@ -1326,7 +1326,7 @@ export default RemoteErrorBoundary;
 
 ### **B. Wrap each remote independently**
 
-```
+```jsx
 <RemoteErrorBoundary>
   <Suspense fallback={<p>Loading accounts...</p>}>
     <AccountsApp />
@@ -1348,7 +1348,7 @@ A React Error Boundary catches rendering errors, but it does not catch errors fr
 
 Use an error-aware lazy loader:
 
-```
+```js
 import React from "react";
 
 function loadPaymentsRemote() {
@@ -1392,7 +1392,7 @@ This creates a risk of global CSS collisions.
 
 For example:
 
-```
+```css
 .button {
   background: red;
 }
@@ -1404,7 +1404,7 @@ If two remotes define `.button`, one can unintentionally affect the other.
 
 **A. CSS Modules**
 
-```
+```css
 /* Button.module.css */
 
 .button {
@@ -1412,7 +1412,7 @@ If two remotes define `.button`, one can unintentionally affect the other.
 }
 ```
 
-```
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -1430,7 +1430,7 @@ CSS Modules generate locally scoped class names.
 
 Use feature-specific prefixes:
 
-```
+```css
 .payments-button {
   background: blue;
 }
@@ -1446,7 +1446,7 @@ This is simpler but relies on naming discipline.
 
 Share a common token package:
 
-```
+```text
 :root {
   --brand-primary: #155eef;
   --surface-primary: #ffffff;
@@ -1501,7 +1501,7 @@ Potential issues:
 
 ### **Lazy-load remote applications**
 
-```
+```js
 const PaymentsApp = React.lazy(
   () => import("payments/PaymentsApp")
 );
@@ -1529,7 +1529,7 @@ Monitor:
 
 A useful production metric is:
 
-```
+```text
 Remote loading success rate =
 Successful remote loads / Total remote load attempts
 ```
@@ -1556,7 +1556,7 @@ Testing must cover both individual remotes and the integrated application.
 
 The Payments team should test its application without requiring the complete banking shell.
 
-```
+```text
 Payments remote tests
 ├── Payment form
 ├── Beneficiary selection
@@ -1569,7 +1569,7 @@ Payments remote tests
 
 Example user journey:
 
-```
+```text
 Login
   |
   v
@@ -1597,7 +1597,7 @@ A remote should provide a documented integration contract.
 
 For example:
 
-```
+```ts
 export interface PaymentsRemoteProps {
   customerId: string;
 
@@ -1627,7 +1627,7 @@ Instead, use a remote registry or deployment manifest.
 
 Example:
 
-```
+```json
 {
   "remotes": {
     "accounts": {
@@ -1678,7 +1678,7 @@ There are several architectural patterns for composing micro frontends.
 
 Each remote owns a complete route area.
 
-```
+```text
 /dashboard       → Shell
 /accounts/*      → Accounts remote
 /payments/*      → Payments remote
@@ -1700,7 +1700,7 @@ A remote exposes a smaller component rather than a complete page.
 
 Example:
 
-```
+```jsx
 function Dashboard() {
   return (
     <>
@@ -1729,7 +1729,7 @@ Each remote owns a complete application section and its internal navigation.
 
 Example:
 
-```
+```text
 Shell
   |
   ├── Accounts Application
@@ -1761,7 +1761,7 @@ These concepts are related but solve different problems.
 
 ### **Example architecture**
 
-```
+```text
 Enterprise Banking Platform
 │
 ├── Frontend
@@ -1836,7 +1836,7 @@ The engineering team should be able to identify:
 
 ### **Recommended monitoring architecture**
 
-```
+```text
 Application Shell
        |
        ├── Accounts telemetry
@@ -1874,7 +1874,7 @@ Avoid sending passwords, access tokens, account secrets, or sensitive personal d
 
 A practical organization could look like this:
 
-```
+```text
 banking-platform/
 │
 ├── apps/

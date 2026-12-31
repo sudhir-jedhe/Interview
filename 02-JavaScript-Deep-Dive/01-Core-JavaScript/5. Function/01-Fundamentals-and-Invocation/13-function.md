@@ -1820,8 +1820,7 @@ setTimeout(() => {
 
 ### Why do React developers prefer arrow functions?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Shorter syntax
@@ -1832,9 +1831,6 @@ Cleaner callbacks
 
 Better readability
 ```
-
-
-</details>
 
 ***
 

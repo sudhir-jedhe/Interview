@@ -1,6 +1,6 @@
 # Virtual Dom Demo 1
 
-```html
+```tsx
 'use client'
 
 import React, { useState, useEffect } from 'react'
@@ -141,7 +141,7 @@ Here are the issues in your Next.js / React component along with the fixed, full
 
 ### Corrected Code
 
-```js
+```tsx
 'use client'
 
 import React, { useState, useEffect } from 'react'

@@ -85,8 +85,7 @@ Promise.resolve()
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Promise 1
@@ -96,9 +95,6 @@ Timeout
 ```
 
 Even though the `setTimeout` delay was `0`, both chained `.then()` callbacks execute first because the Event Loop will not move to the Macrotask Queue until the Microtask Queue is completely empty.
-
-
-</details>
 
 ---
 

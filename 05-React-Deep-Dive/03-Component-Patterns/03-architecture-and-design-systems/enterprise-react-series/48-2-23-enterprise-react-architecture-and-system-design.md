@@ -53,7 +53,7 @@ The objective is to separate responsibilities so that individual features can ev
 
 In small React applications, developers sometimes organize files by technical type:
 
-```
+```text
 src/
 ├── components/
 ├── pages/
@@ -69,7 +69,7 @@ A feature-based structure groups files according to business functionality.
 
 ### **Recommended enterprise folder structure**
 
-```
+```text
 src/
 ├── app/
 │   ├── App.jsx
@@ -124,7 +124,7 @@ src/
 
 `features/portfolio/services/portfolioService.js`
 
-```
+```js
 export async function getPortfolio(signal) {
   const response = await fetch("/api/portfolio", { signal });
 
@@ -138,7 +138,7 @@ export async function getPortfolio(signal) {
 
 `features/portfolio/hooks/usePortfolio.js`
 
-```
+```js
 import { useEffect, useState } from "react";
 import { getPortfolio } from "../services/portfolioService";
 
@@ -179,7 +179,7 @@ export function usePortfolio() {
 
 `features/portfolio/pages/PortfolioPage.jsx`
 
-```
+```js
 import { usePortfolio } from "../hooks/usePortfolio";
 
 export default function PortfolioPage() {
@@ -228,7 +228,7 @@ Instead of maintaining three independent repositories, the organization can use 
 
 ### **Example monorepo structure**
 
-```
+```text
 enterprise-platform/
 │
 ├── apps/
@@ -264,7 +264,7 @@ enterprise-platform/
 
 `packages/ui-components/src/Button.jsx`
 
-```
+```jsx
 export function Button({ children, variant = "primary", onClick }) {
   return (
     <button
@@ -279,7 +279,7 @@ export function Button({ children, variant = "primary", onClick }) {
 
 Customer portal:
 
-```
+```jsx
 import { Button } from "@company/ui-components";
 
 export default function CustomerPage() {
@@ -289,7 +289,7 @@ export default function CustomerPage() {
 
 Admin portal:
 
-```
+```jsx
 import { Button } from "@company/ui-components";
 
 export default function AdminPage() {
@@ -359,7 +359,7 @@ Each team can develop and deploy its frontend independently, subject to agreed i
 
 ### **Micro frontend architecture**
 
-```
+```text
                  Main Application
                   (Shell / Host)
                         |
@@ -393,7 +393,7 @@ Each team can develop and deploy its frontend independently, subject to agreed i
 
 ### **Example: Shell application**
 
-```
+```jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import CustomerDashboard from "./CustomerDashboard";
 import InvestmentDashboard from "./InvestmentDashboard";
@@ -461,7 +461,7 @@ The remote exposes a React component.
 
 `webpack.config.js`:
 
-```
+```js
 const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
@@ -491,7 +491,7 @@ module.exports = {
 
 ### **Host configuration**
 
-```
+```js
 const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
@@ -521,7 +521,7 @@ module.exports = {
 
 ### **Consume remote component**
 
-```
+```jsx
 import React, { Suspense } from "react";
 
 const InvestmentDashboard = React.lazy(
@@ -606,13 +606,13 @@ Example: A transaction history with 500,000 records.
 
 Instead of loading everything:
 
-```
+```js
 const response = await fetch("/api/transactions");
 ```
 
 Use server-side pagination:
 
-```
+```js
 const response = await fetch(
   "/api/transactions?page=1&pageSize=50"
 );
@@ -679,7 +679,7 @@ Instead of implementing them independently, create a shared design system.
 
 ### **Design system architecture**
 
-```
+```text
 design-system/
 │
 ├── tokens/
@@ -706,7 +706,7 @@ design-system/
 
 ### **Design tokens**
 
-```
+```js
 export const colors = {
   primary: "#2563EB",
   secondary: "#64748B",
@@ -727,7 +727,7 @@ export const spacing = {
 
 ### **Reusable Button component**
 
-```
+```jsx
 import "./Button.css";
 
 export function Button({
@@ -750,7 +750,7 @@ export function Button({
 
 ### **CSS**
 
-```
+```css
 .button {
   padding: 12px 20px;
   border: none;
@@ -802,7 +802,7 @@ Instead of the React application communicating with many backend services direct
 
 ### **Without API Gateway**
 
-```
+```text
 React Application
        |
        ├── Customer Service
@@ -814,7 +814,7 @@ React Application
 
 ### **With API Gateway**
 
-```
+```text
 React Application
        |
        ▼
@@ -839,7 +839,7 @@ React Application
 
 ### **Example React API calls**
 
-```
+```js
 const customer = await fetch("/api/customers/101");
 
 const portfolio = await fetch("/api/portfolio/101");
@@ -882,7 +882,7 @@ Each may require different response shapes and data.
 
 React might need to call several services:
 
-```
+```js
 const [customer, accounts, portfolio, transactions] =
   await Promise.all([
     fetch("/api/customer"),
@@ -898,7 +898,7 @@ The frontend coordinates multiple calls and combines the results.
 
 The React application calls one endpoint:
 
-```
+```js
 const response = await fetch("/api/dashboard");
 
 const dashboard = await response.json();
@@ -908,7 +908,7 @@ The BFF calls the necessary backend services and returns a response tailored for
 
 Example response:
 
-```
+```json
 {
   "customer": {
     "name": "John"
@@ -943,7 +943,7 @@ Example response:
 
 They can coexist:
 
-```
+```text
 React Web ──► Web BFF ──┐
                         ├──► API Gateway ──► Backend Services
 Mobile App ─► Mobile BFF┘
@@ -997,7 +997,7 @@ Modern applications commonly use frameworks such as Next.js rather than manually
 
 A simplified React server rendering example:
 
-```
+```jsx
 import express from "express";
 import React from "react";
 import { renderToString } from "react-dom/server";
@@ -1033,7 +1033,7 @@ Hydration is the process by which React attaches client-side behavior to HTML th
 
 For a React application using server-rendered HTML:
 
-```
+```jsx
 import { hydrateRoot } from "react-dom/client";
 import App from "./App";
 
@@ -1116,7 +1116,7 @@ Example:
 
 `app/dashboard/page.jsx`
 
-```
+```jsx
 import PortfolioSummary from "./PortfolioSummary";
 
 export default async function DashboardPage() {
@@ -1141,7 +1141,7 @@ export default async function DashboardPage() {
 
 `app/dashboard/PortfolioSummary.jsx`
 
-```
+```jsx
 "use client";
 
 import { useState } from "react";
@@ -1201,7 +1201,7 @@ Filters, sorting, pagination, selected tab
 
 ### **Example: URL state**
 
-```
+```jsx
 import { useSearchParams } from "react-router-dom";
 
 function TransactionsPage() {
@@ -1230,7 +1230,7 @@ In an enterprise application, authentication should be centrally designed rather
 
 Example:
 
-```
+```text
                  Identity Provider
                         |
                         ▼
@@ -1291,7 +1291,7 @@ A monorepo can contain micro frontends.
 
 For example:
 
-```
+```text
 monorepo/
 ├── apps/
 │   ├── shell/

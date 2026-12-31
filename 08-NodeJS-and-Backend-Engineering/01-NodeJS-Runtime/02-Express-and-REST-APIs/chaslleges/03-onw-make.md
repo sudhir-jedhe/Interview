@@ -38,7 +38,7 @@ This means:
 
 A Makefile typically has the format:
 
-```
+```text
 target: dependencies
     commands
 ```

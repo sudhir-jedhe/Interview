@@ -26,7 +26,7 @@ myPromiseAll([
 
 **Answer:**
 
-```
+```text
 rejected: fail
 ```
 

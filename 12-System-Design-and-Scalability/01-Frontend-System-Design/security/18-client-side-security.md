@@ -4,7 +4,7 @@ In Front-End System Design, **Client-Side Security** focuses on protecting the a
 
 ## Client-Side Security Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          BROWSER EXECUTION ENVIRONMENT                       │
 │                                                                             │

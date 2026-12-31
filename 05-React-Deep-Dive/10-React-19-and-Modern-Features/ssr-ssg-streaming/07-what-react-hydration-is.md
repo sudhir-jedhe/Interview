@@ -15,7 +15,7 @@ Here's a simple example to illustrate the concept:
 
 **Server-side rendering:** The server generates the following HTML:
 
-```js
+```html
 <div id="root">
   <button>Click me</button>
 </div>
@@ -23,7 +23,7 @@ Here's a simple example to illustrate the concept:
 
 **Client-side hydration:** When the HTML is sent to the client, React hydrates it with the following code:
 
-```js
+```jsx
 import { hydrateRoot } from "react-dom/client";
 
 function App() {
@@ -61,7 +61,7 @@ function Page() {
 **Stable IDs across server and client**
 Generating IDs (e.g. for aria-labelledby or form htmlFor) with Math.random() or counters causes hydration mismatches because the server and client produce different values. Use the useId hook to get a stable, deterministic ID that matches on both sides.
 
-```js
+```jsx
 import { useId } from "react";
 
 function Field() {
@@ -78,7 +78,7 @@ function Field() {
 **Suppressing intentional mismatches**
 If a value is genuinely expected to differ between server and client (e.g. a timestamp or a value derived from window), add suppressHydrationWarning to silence the warning for that single element. Use it sparingly — it does not fix the mismatch, it only hides the warning.
 
-```js
+```html
 <time suppressHydrationWarning>{new Date().toISOString()}</time>
 ```
 

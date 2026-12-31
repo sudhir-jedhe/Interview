@@ -8,7 +8,7 @@ Here is a detailed breakdown of how the server and React client runtime process 
 
 On the server, every Server Action invocation is an independent, stateless HTTP POST request (an RPC call).
 
-```
+```text
 [ Client Browser ]
   │
   ├── 1. Dispatches Server Action A ──► [ Server Process Worker #1 ] ──► (Database Mutation A)
@@ -29,7 +29,7 @@ When a Server Action completes, it often calls framework cache invalidation func
 
 Instead of returning raw JSON, the server renders the updated Server Component subtree into an **RSC Payload stream** (Flight format) and sends it back to the client.
 
-```
+```text
 [ Action A Finishes ] ──► Server re-renders affected RSC subtree ──► Streams Payload A to Client
 [ Action B Finishes ] ──► Server re-renders affected RSC subtree ──► Streams Payload B to Client
 
@@ -54,7 +54,7 @@ If a user submits Form A and Form B concurrently:
 
 If Action B resolves *before* Action A:
 
-```
+```text
 Time ───►
 Client dispatches Action A ───────────────────────────────► Action A Resolves (Slow)
 Client dispatches Action B ─────────────► Action B Resolves (Fast)

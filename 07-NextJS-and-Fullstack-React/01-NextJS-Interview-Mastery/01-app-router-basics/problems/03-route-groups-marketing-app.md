@@ -10,7 +10,7 @@ Build a route structure where:
 
 ## Solution
 
-```
+```text
 app/
   (marketing)/
     layout.tsx

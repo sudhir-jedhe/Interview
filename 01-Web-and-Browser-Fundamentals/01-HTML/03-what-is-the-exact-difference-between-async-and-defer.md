@@ -4,7 +4,7 @@ The primary difference lies in **when the script executes** and **whether execut
 
 ### Visual Pipeline Comparison
 
-```
+```html
 1. Default (<script>)
 HTML Parsing:    [=== Pause ===]─────────►[=== Resume ===]
 Network (Fetch):               [=== Fetch ===]

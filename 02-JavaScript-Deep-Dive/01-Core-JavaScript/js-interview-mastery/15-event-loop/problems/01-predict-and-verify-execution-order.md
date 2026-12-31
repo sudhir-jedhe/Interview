@@ -33,7 +33,7 @@ console.log('8: script end');
 
 ## Predicted order
 
-```
+```text
 1: script start
 8: script end
 3: queueMicrotask

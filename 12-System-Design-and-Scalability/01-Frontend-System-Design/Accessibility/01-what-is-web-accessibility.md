@@ -8,7 +8,7 @@ It ensures that digital products do not create artificial barriers for individua
 
 The international foundation for web accessibility is governed by the **Web Content Accessibility Guidelines (WCAG)** created by the W3C. WCAG is built on four core principles known as **POUR**:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       THE POUR ACCESSIBILITY FRAMEWORK                      │
 │                                                                             │

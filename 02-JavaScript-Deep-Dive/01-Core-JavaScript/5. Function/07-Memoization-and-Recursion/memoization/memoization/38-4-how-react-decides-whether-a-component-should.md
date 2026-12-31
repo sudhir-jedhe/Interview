@@ -8,7 +8,7 @@ A component can render again for several reasons.
 
 ## **4.1 Its own state changes**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -34,7 +34,7 @@ If the current value is already `0`, React can bail out of the update.
 
 Consider:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -64,7 +64,7 @@ This is why developers sometimes use `React.memo`.
 
 ## **4.3 Props change**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -80,7 +80,7 @@ When `count` changes, the child receives new props and renders.
 
 ## **4.4 Context changes**
 
-```javascript
+```jsx
 const ThemeContext = createContext();
 
 function Child() {

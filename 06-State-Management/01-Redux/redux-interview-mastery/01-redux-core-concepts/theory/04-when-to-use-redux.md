@@ -10,7 +10,7 @@ Start every piece of state as local (`useState` or `useReducer` in the component
 - It doesn't need to survive the component unmounting.
 - It's derived entirely from props or other local state (compute it inline or with `useMemo`; don't store it at all).
 
-```javascript
+```jsx
 // Good: purely local UI state, no reason to touch Redux
 function SearchBox() {
   const [query, setQuery] = useState('');

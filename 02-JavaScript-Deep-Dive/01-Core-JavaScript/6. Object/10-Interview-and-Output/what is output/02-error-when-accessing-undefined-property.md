@@ -12,7 +12,7 @@ This code will throw an error because you're attempting to access `x` on a prope
 - `obj.someprop` will return `undefined` because `someprop` does not exist on the object `obj`. In JavaScript, if you try to access a property that doesn’t exist, the result is `undefined`.
 - When you attempt to access `obj.someprop.x`, you're essentially trying to access `x` on `undefined`, which leads to the error:
   
-  ```
+  ```text
   TypeError: Cannot read property 'x' of undefined
   ```
 

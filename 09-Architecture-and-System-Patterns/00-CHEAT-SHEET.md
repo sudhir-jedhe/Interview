@@ -44,19 +44,20 @@
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Why do modern React codebases favor **composition over inheritance**?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Deep inheritance hierarchies create rigid coupling. Composition (`children`, render props, custom hooks, HOCs) lets you combine independent behaviors flexibly without fragile base-class bugs.
-</details>
 
 ### Q2. In Micro-Frontends, what problem does **Webpack Module Federation** solve?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 It allows separately built & deployed apps to **dynamically load remote modules at runtime** while sharing singleton dependencies (like `react` and `react-dom`) so they aren't bundled twice.
-</details>
 
 ### Q3. When should you NOT split a monolith into microservices?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 When the team is small, domain boundaries aren't stable yet, or you lack automated CI/CD, distributed tracing, and contract testing. Start with a **modular monolith**!
-</details>
+

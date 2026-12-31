@@ -757,7 +757,7 @@ For a production application, a mature dialog primitive is usually preferable to
 
 ## **App.jsx**
 
-```javascript
+```jsx
 
 import { useRef, useState } from "react";
 import Modal from "./Modal";
@@ -791,7 +791,7 @@ export default function App() {
 
 ## **Modal.jsx**
 
-```javascript
+```jsx
 
 import { useEffect, useRef } from "react";
 

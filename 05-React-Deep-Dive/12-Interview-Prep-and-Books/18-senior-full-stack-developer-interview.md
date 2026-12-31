@@ -161,7 +161,7 @@ This means the request succeeded, but there are no records.
 
 ### **React implementation**
 
-```javascript
+```jsx
 function ProductList() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1287,7 +1287,7 @@ Important challenges:
 
 Use `useRef`.
 
-```javascript
+```jsx
 function User({ name }) {
   const previousName = useRef();
 
@@ -1676,7 +1676,7 @@ Important requirements:
 
 Example:
 
-```javascript
+```jsx
 <input
   role="combobox"
   aria-autocomplete="list"
@@ -2461,7 +2461,7 @@ Other Connected Clients
 
 ### **React example**
 
-```javascript
+```jsx
 function LiveUpdates() {
   const [messages, setMessages] = useState([]);
 

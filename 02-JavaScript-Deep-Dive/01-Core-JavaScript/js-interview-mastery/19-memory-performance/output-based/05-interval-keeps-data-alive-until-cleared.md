@@ -15,7 +15,7 @@ clearInterval(timerId);
 
 **Answer:**
 
-```
+```text
 1000
 1000
 ... (repeats every second until clearInterval runs)

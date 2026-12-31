@@ -1,6 +1,6 @@
 # Track 14 — Interview Preparation & Mastery
 
-> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md) · [Interview Command Center](00-INTERVIEW-HUB.md) · [Needs-Content Checklist](NEEDS_CONTENT.md)  
+> [Master README](../README.md) · [Searchable Index](INDEX.md) · [1-Page Cheat Sheet](00-CHEAT-SHEET.md) · [Interview Command Center](00-INTERVIEW-HUB.md) · [Top 100 Q&A](01-TOP-100-MUST-KNOW-INTERVIEW-QA.md) · [30-Day Sprint](02-30-DAY-INTERVIEW-SPRINT-PLAN.md) · [System Design & STAR](03-STAFF-SYSTEM-DESIGN-AND-BEHAVIORAL-PLAYBOOK.md) · [Needs-Content Checklist](NEEDS_CONTENT.md)  
 > Command center for final sprints: GreatFrontend 283/371, round guides, PDFs & gap checklist. (**61** markdown notes · **80%** with code examples)
 
 ---

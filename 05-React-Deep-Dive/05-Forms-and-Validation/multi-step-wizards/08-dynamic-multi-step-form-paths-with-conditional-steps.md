@@ -6,7 +6,7 @@ Rather than hardcoding index incrementation (`step + 1`), dynamic pathing dynami
 
 ### Step Graph Architecture
 
-```
+```text
                        ┌──▶ [Step: Business Details] ──┐
                        │                               │
 [Step: Account Type] ──┤                               ├──▶ [Step: Review & Submit]

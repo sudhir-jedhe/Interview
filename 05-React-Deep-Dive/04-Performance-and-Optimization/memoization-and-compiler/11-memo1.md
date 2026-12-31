@@ -16,7 +16,7 @@ const User = React.memo(function User({ name }) {
 
 Parent component:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -101,7 +101,7 @@ Because JavaScript creates new references when new functions and objects are cre
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -135,7 +135,7 @@ On every parent render:
 
 Every time the parent renders, the inline function gets a new identity.
 
-```javascript
+```jsx
 <Child onClick={() => console.log("Hello")} />
 ```
 
@@ -150,7 +150,7 @@ Object.is(first, second); // false
 
 ### **Solution: **`useCallback()`
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -188,7 +188,7 @@ A new object is created on every parent render.
 
 ### **Solution: **`useMemo()`
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -344,7 +344,7 @@ Let's understand the important cases.
 
 A component consuming Context can re-render when the provider's value changes, even if the component is wrapped in `React.memo()`.
 
-```javascript
+```jsx
 const ThemeContext = createContext("light");
 
 const Child = React.memo(function Child() {
@@ -358,7 +358,7 @@ const Child = React.memo(function Child() {
 
 Parent:
 
-```javascript
+```jsx
 function App() {
   const [theme, setTheme] = useState("light");
 
@@ -384,7 +384,7 @@ Because Context updates are independent of the normal props comparison performed
 
 Split Context by responsibility and update frequency. Alternatively, read Context in a small outer component and pass only the required values to a memoized child.
 
-```javascript
+```jsx
 function ThemeContainer() {
   const theme = useContext(ThemeContext);
 
@@ -400,7 +400,7 @@ const MemoizedChild = React.memo(function Child({ theme }) {
 
 The component re-renders.
 
-```javascript
+```jsx
 const Counter = React.memo(function Counter() {
   const [count, setCount] = useState(0);
 
@@ -472,13 +472,9 @@ function App() {\
   \</>;\
 }
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No, not because of the parent update. The name prop remains the same primitive value, so React can skip Child's render.
-
-
-</details>
 
 **Question 2. Does Child render when the parent passes an inline object?**
 
@@ -495,13 +491,9 @@ function App() {\
   \</>;\
 }
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. The object is recreated during every parent render, so its reference changes.
-
-
-</details>
 
 **Question 3. Does memo prevent a component's own state update?**
 
@@ -511,13 +503,9 @@ const Child = React.memo(() => {\
   return \<button onClick={() => setCount(c => c + 1)}>{count}\</button>;\
 });
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Updating Child's own state causes it to render.
-
-
-</details>
 
 **Question 4. Does memo prevent Context-triggered rendering?**
 
@@ -527,15 +515,11 @@ const Child = React.memo(() => {\
   return \<p>{theme}\</p>;\
 });
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. A change to the Context value consumed by Child can cause it to render.
 
 Reset questions
-
-
-</details>
 
 ## **Final interview summary**
 

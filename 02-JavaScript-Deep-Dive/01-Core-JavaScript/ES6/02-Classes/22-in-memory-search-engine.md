@@ -1,6 +1,6 @@
 # In Memory Search Engine
 
-```
+```js
 const searchEngine = new InMemorySearch();
 searchEngine.addDocuments(
   "Movies",
@@ -205,10 +205,9 @@ console.log(
      - `Black Panther` (9.0)
      - `Black Adam` (8.7)
 
-<details><summary>Show Expected Output</summary>
+> **Expected Output:**
 
-
-```javascript
+```json
 [
   {
     "name": "Black Panther",
@@ -222,9 +221,6 @@ console.log(
   }
 ]
 ```
-
-
-</details>
 
 ### Improvements & Considerations
 

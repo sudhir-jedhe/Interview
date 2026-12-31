@@ -4,8 +4,7 @@
 
 ## **1. How would you identify styling-related performance issues?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 First, I would profile the application to identify whether styling is actually contributing to the performance problem rather than immediately changing the styling library.
 
@@ -19,9 +18,6 @@ I would investigate the following areas:
 | Chrome Coverage         | Unused CSS and JavaScript                                   |
 | Bundle Analyzer         | CSS-in-JS library bundle size                               |
 | Network tab             | CSS and JavaScript loading time                             |
-
-
-</details>
 
 ### **Common performance problems**
 
@@ -43,7 +39,7 @@ However, excessive dynamic styling or incorrect component definitions can introd
 
 Avoid this pattern
 
-```javascript
+```jsx
 function UserProfile() {
   const [active, setActive] = useState(false);
 
@@ -71,7 +67,7 @@ function UserProfile() {
 
 Recommended approach
 
-```javascript
+```jsx
 import styled from "styled-components";
 
 const ProfileCard = styled.div`

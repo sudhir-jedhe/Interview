@@ -17,8 +17,7 @@ data[0]("Hey!");
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -26,9 +25,6 @@ data[0]("Hey!");
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 
@@ -50,8 +46,7 @@ Promise.resolve(() => {
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [Function (anonymous)]
@@ -61,9 +56,6 @@ Promise.resolve(() => {
 *(or the function definition string `() => { return "🍊"; }` depending on the environment)*
 
 ---
-
-
-</details>
 
 ### Why this happens
 
@@ -110,8 +102,7 @@ magicFn();
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [ 1, 4, 9 ]
@@ -120,9 +111,6 @@ ReferenceError: magicFn is not defined
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 

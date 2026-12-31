@@ -20,3 +20,4 @@ let reverseString = (str) => {
     //Return the reversed string
     return reversed;
  }
+```

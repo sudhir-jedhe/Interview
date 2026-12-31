@@ -51,19 +51,20 @@ State/Props Change
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Why must React Hooks never be called inside `if` statements or loops?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 React stores hook state as a **linked list on the Fiber node** indexed strictly by **call order**. Conditional hooks shift positions across renders and corrupt hook state.
-</details>
 
 ### Q2. Why is using array `index` as a `key` buggy for reorderable or filterable lists?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 When items are inserted/deleted/sorted, keys stay tied to positions instead of identities—causing React to preserve wrong DOM/component state (like input values or focus).
-</details>
 
 ### Q3. In React 18+, does `setState` batch inside `setTimeout` and `fetch().then()`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 **Yes — Automatic Batching** batches state updates inside promises, timeouts, and native event handlers. Use `flushSync()` only when an immediate DOM sync is required.
-</details>
+

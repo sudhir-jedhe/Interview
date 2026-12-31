@@ -20,7 +20,7 @@ We'll create two boxes (`box1` and `box2`). Students can be moved from `box1` to
 
 ### Complete Code Example in React
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 // Simulate the API calls using promises

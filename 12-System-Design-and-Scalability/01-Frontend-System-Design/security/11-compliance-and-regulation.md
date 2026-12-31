@@ -6,7 +6,7 @@ Because front-end applications handle user input, cookies, analytics, and render
 
 ## Front-End Compliance & Regulatory Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                            CLIENT (BROWSER / SPA)                           │
 │                                                                             │
@@ -199,7 +199,7 @@ Below is a production-ready, reusable React custom hook (`useInactivityTimeout`)
 
 ### 1. Inactivity Timeout Architecture
 
-```
+```text
 [ User Activity Listener ] ──(Resets Timer)──► ┌───────────────────────────────────┐
   - mousemove, keydown,                         │   Activity Timer (e.g., 14 mins)  │
   - click, scroll, touchstart                   └─────────────────┬─────────────────┘

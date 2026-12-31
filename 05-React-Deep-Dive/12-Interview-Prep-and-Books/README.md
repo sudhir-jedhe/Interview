@@ -6,7 +6,7 @@
 ## Sub-Modules
 
 - [Setup](Setup/) (`2` notes)
-- [react-interview-mastery](react-interview-mastery/) (`596` notes)
+- [react-interview-mastery](react-interview-mastery/README.md) (`596` notes)
 
 ## Recommended Sequential Study Order
 

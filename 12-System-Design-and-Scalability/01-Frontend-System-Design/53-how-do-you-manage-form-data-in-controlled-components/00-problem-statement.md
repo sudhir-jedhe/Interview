@@ -1,7 +1,6 @@
 # **How do you manage form data in controlled components in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In controlled components, form data is managed using React state.
 
@@ -9,12 +8,9 @@ The input value is controlled by React through the `value` prop, and whenever th
 
 React state becomes the single source of truth for the form data.
 
-
-</details>
-
 ## **1. Basic example using useState**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function LoginForm() {
@@ -199,8 +195,7 @@ These questions are commonly asked in senior React developer interviews, especia
 
 ## **1. Why do controlled components cause re-renders?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Controlled components use React state to manage input values.
 
@@ -210,7 +205,7 @@ Updating state triggers a re-render of the component that owns that state.
 
 **Example:**
 
-```javascript
+```jsx
 function LoginForm() {
   const [email, setEmail] = useState("");
 
@@ -249,18 +244,11 @@ Separating form sections and isolating state can reduce unnecessary rendering wo
 
 "Controlled components re-render because every input change updates React state. I optimize this by keeping state local, splitting complex forms into smaller components, and using memoization where profiling shows it helps. For large enterprise forms, I consider React Hook Form to reduce unnecessary re-renders."
 
-
-</details>
-
 ## **2. How do you optimize a form with 100+ controlled inputs?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For large forms, I focus on reducing unnecessary renders, optimizing validation, and managing form state efficiently.
-
-
-</details>
 
 ### **Recommended techniques**
 
@@ -276,7 +264,7 @@ For large forms, I focus on reducing unnecessary renders, optimizing validation,
 
 ### **Example using React Hook Form**
 
-```javascript
+```jsx
 import { useForm } from "react-hook-form";
 
 function LoanApplication() {
@@ -340,8 +328,7 @@ Each section can have its own component and validation logic while sharing the s
 
 ## **3. How do you handle dependent dropdowns in controlled forms?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Dependent dropdowns are dropdowns where the options of one field depend on the selected value of another field.
 
@@ -353,12 +340,9 @@ For example:
 
 When the parent dropdown changes, I reset the child dropdown and load the relevant options.
 
-
-</details>
-
 ### **Example: Country and State dropdown**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function LocationForm() {
@@ -441,8 +425,7 @@ If the user changes the bank, previously selected branch data must be reset.
 
 ## **4. How do you implement dynamic form fields?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Dynamic forms allow users to add or remove input fields at runtime.
 
@@ -450,12 +433,9 @@ For example, a user can add multiple beneficiaries, addresses, or educational qu
 
 In React, we can manage dynamic fields using arrays in state.
 
-
-</details>
-
 ### **Example using useState**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function BeneficiaryForm() {
@@ -535,7 +515,7 @@ function BeneficiaryForm() {
 
 For complex dynamic forms, `useFieldArray` is a useful approach.
 
-```javascript
+```jsx
 import { useForm, useFieldArray } from "react-hook-form";
 
 function BeneficiaryForm() {
@@ -599,8 +579,7 @@ function BeneficiaryForm() {
 
 ## **5. How do you manage form validation using React Hook Form?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React Hook Form provides built-in validation rules through the `register()` method.
 
@@ -612,12 +591,9 @@ It supports:
 - Custom validation.
 - Schema-based validation using libraries such as Zod and Yup.
 
-
-</details>
-
 ### **Example**
 
-```javascript
+```jsx
 import { useForm } from "react-hook-form";
 
 function RegistrationForm() {
@@ -711,8 +687,7 @@ const { register, handleSubmit } = useForm({
 
 ## **6. What is the difference between **`value`** and **`defaultValue`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both are used to provide initial or displayed values to form inputs, but their behavior is different.
 
@@ -723,12 +698,9 @@ Both are used to provide initial or displayed values to form inputs, but their b
 | Updates when React state changes                              | Does not update automatically when props change   |
 | Requires an `onChange` handler for editable controlled inputs | Does not require `onChange` to maintain its value |
 
-
-</details>
-
 ### **Using value – Controlled component**
 
-```javascript
+```jsx
 function NameInput() {
   const [name, setName] = useState("Sudhir");
 
@@ -767,13 +739,9 @@ Changing `defaultValue` does not automatically update the current value of an un
 
 ## **7. How do you prevent unnecessary API calls while typing?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 When users type in a search field, calling an API on every keystroke can create unnecessary network requests.
 
 I generally use **debouncing**, request cancellation, and caching.
-
-
-</details>
 

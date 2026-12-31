@@ -46,3 +46,4 @@ let N = arr.length;
 document.write(perfectSquare(arr, N));
 
 // This code is contributed by target_2
+```

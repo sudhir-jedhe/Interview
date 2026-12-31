@@ -273,7 +273,7 @@ Expected output:
 
 Consider this input:
 
-```javascript
+```json
 {
   "user.address.city": "Pune"
 }
@@ -332,7 +332,7 @@ Final structure:
 
 Consider:
 
-```javascript
+```json
 {
   "users.123.name": "Alex"
 }

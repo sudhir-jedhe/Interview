@@ -1167,7 +1167,7 @@ app.listen(5000);
 
 When configured correctly on the backend, the browser allows React to successfully parse the response:
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 export default function App() {

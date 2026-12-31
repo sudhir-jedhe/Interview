@@ -16,7 +16,7 @@ Rendering means React calls your components to determine what the UI should look
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -53,7 +53,7 @@ The Virtual DOM is a commonly used term for React's in-memory representation of 
 
 For example:
 
-```
+```js
 function UserProfile() {
   return (
     <div>
@@ -66,7 +66,7 @@ function UserProfile() {
 
 Conceptually, React works with an element description similar to:
 
-```
+```text
 {
   type: "div",
   props: {
@@ -105,13 +105,13 @@ React elements are lightweight descriptions of what should be rendered. React us
 
 Initially:
 
-```
+```html
 <h1>Count: 0</h1>
 ```
 
 After clicking:
 
-```
+```html
 <h1>Count: 1</h1>
 ```
 
@@ -143,7 +143,7 @@ Example:
 
 Previous UI:
 
-```
+```js
 function App() {
   return (
     <div>
@@ -156,7 +156,7 @@ function App() {
 
 Next UI:
 
-```
+```js
 function App() {
   return (
     <div>
@@ -175,7 +175,7 @@ React does not need to replace the entire DOM tree.
 
 **Rule 1: Different element types**
 
-```
+```html
 <div>
   <UserProfile />
 </div>
@@ -183,7 +183,7 @@ React does not need to replace the entire DOM tree.
 
 Changes to:
 
-```
+```html
 <section>
   <UserProfile />
 </section>
@@ -193,13 +193,13 @@ Because the root element type changes, React replaces the corresponding subtree.
 
 **Rule 2: Same element type**
 
-```
+```jsx
 <h1 className="title">Hello</h1>
 ```
 
 Changes to:
 
-```
+```jsx
 <h1 className="heading">Hello</h1>
 ```
 
@@ -207,13 +207,13 @@ React can preserve the DOM node and update the changed property.
 
 **Rule 3: Component type changes**
 
-```
+```jsx
 <UserProfile />
 ```
 
 Changes to:
 
-```
+```jsx
 <AdminProfile />
 ```
 
@@ -223,7 +223,7 @@ React treats these as different component types. The previous component is unmou
 
 Consider:
 
-```
+```js
 const users = [
   { id: 1, name: "Amit" },
   { id: 2, name: "Rahul" },
@@ -251,7 +251,7 @@ Avoid array indexes as keys when list items can be reordered, inserted, or delet
 
 Imagine this list:
 
-```
+```text
 Previous:
 Amit
 Rahul
@@ -302,7 +302,7 @@ A Fiber node contains information such as:
 
 Consider:
 
-```
+```jsx
 function App() {
   return (
     <div>
@@ -359,13 +359,9 @@ The two trees are not necessarily completely independent copies of every object.
 
 ### **Interview question: Why was Fiber introduced?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Fiber was introduced to make React rendering more flexible and schedulable. It allows React to divide work into units, prioritize updates, and support interruptible rendering. This is the foundation for React's concurrent rendering capabilities.
-
-
-</details>
 
 ## **5. React Render Phase vs Commit Phase**
 
@@ -388,7 +384,7 @@ During the render phase, React:
 
 Example:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -410,7 +406,7 @@ When the state changes, React calls the component again to calculate its next ou
 
 For example, avoid:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -423,7 +419,7 @@ function Counter() {
 
 Instead, use an effect:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -475,7 +471,7 @@ There are important effect timings to understand.
 
 A simplified sequence:
 
-```
+```text
 Trigger state update
        |
        v
@@ -506,7 +502,7 @@ This is a conceptual sequence. The exact scheduling of passive effects can vary.
 
 **useEffect:**
 
-```
+```js
 useEffect(() => {
   console.log("Effect executed");
 }, []);
@@ -522,7 +518,7 @@ Used for:
 
 **useLayoutEffect:**
 
-```
+```js
 useLayoutEffect(() => {
   const height = ref.current.getBoundingClientRect().height;
 
@@ -540,7 +536,7 @@ Batching means React groups multiple state updates so that it can process them t
 
 Consider:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("Sudhir");
@@ -568,7 +564,7 @@ In older React versions, updates inside React event handlers were batched, but u
 
 For example:
 
-```
+```js
 setTimeout(() => {
   setCount((c) => c + 1);
   setName("Rahul");
@@ -581,7 +577,7 @@ In React 17 and earlier, these updates generally caused separate renders unless 
 
 React 18 introduced automatic batching with the modern root API (`createRoot`).
 
-```
+```jsx
 import { createRoot } from "react-dom/client";
 
 createRoot(document.getElementById("root")).render(<App />);
@@ -597,7 +593,7 @@ Now updates can be batched in:
 
 Example:
 
-```
+```jsx
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("Sudhir");
@@ -625,7 +621,7 @@ With React 18+ and `createRoot`, these updates are automatically batched.
 
 Consider:
 
-```
+```js
 const handleClick = () => {
   setCount(count + 1);
   setCount(count + 1);
@@ -645,7 +641,7 @@ All three updates request the value `1`.
 
 ### **Correct approach**
 
-```
+```js
 const handleClick = () => {
   setCount((previous) => previous + 1);
   setCount((previous) => previous + 1);
@@ -661,7 +657,7 @@ Sometimes you may need React to synchronously flush pending updates.
 
 React provides `flushSync()`:
 
-```
+```js
 import { flushSync } from "react-dom";
 
 function handleClick() {
@@ -721,7 +717,7 @@ React can prioritize urgent work and yield or restart non-urgent render work whe
 
 Example:
 
-```
+```jsx
 import { useState, useTransition } from "react";
 
 function TransactionSearch({ transactions }) {
@@ -781,7 +777,7 @@ Note that `useTransition()` does not make the filtering computation faster or mo
 
 `useDeferredValue()` lets you defer updating a value used by an expensive part of the UI.
 
-```
+```jsx
 import { useState, useDeferredValue } from "react";
 
 function TransactionSearch({ transactions }) {
@@ -830,7 +826,7 @@ There are several reasons why a component may render again.
 
 ### **Reason 1: State changes**
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -848,7 +844,7 @@ When the state changes, React schedules a render.
 
 However, if you set the same state value according to `Object.is`, React can skip rendering the component in many cases.
 
-```
+```text
 setCount(0);
 ```
 
@@ -856,7 +852,7 @@ If the current count is already zero, React can bail out.
 
 ### **Reason 2: Parent component renders**
 
-```
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -882,7 +878,7 @@ When the parent renders, React normally evaluates the child component again as p
 
 To optimize the child:
 
-```
+```js
 const Child = React.memo(function Child() {
   console.log("Child rendered");
 
@@ -892,7 +888,7 @@ const Child = React.memo(function Child() {
 
 ### **Reason 3: Props change**
 
-```
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -912,7 +908,7 @@ When `count` changes, the child receives a different prop.
 
 ### **Reason 4: Context value changes**
 
-```
+```jsx
 const UserContext = createContext();
 
 function App() {
@@ -938,7 +934,7 @@ Consumers can re-render when the provider value changes according to `Object.is`
 
 You can stabilize the value:
 
-```
+```js
 const contextValue = useMemo(
   () => ({ user, setUser }),
   [user]
@@ -947,7 +943,7 @@ const contextValue = useMemo(
 
 Then:
 
-```
+```jsx
 <UserContext.Provider value={contextValue}>
   <UserProfile />
 </UserContext.Provider>
@@ -967,7 +963,7 @@ Changing component identity or its `key` can cause React to unmount the old comp
 
 Example:
 
-```
+```jsx
 function App() {
   const [userId, setUserId] = useState(1);
 
@@ -1007,7 +1003,7 @@ In development, React StrictMode performs additional checks to help identify bug
 
 Example:
 
-```
+```jsx
 import React, { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
@@ -1026,7 +1022,7 @@ StrictMode intentionally re-runs certain functions and lifecycle-related work to
 
 For example:
 
-```
+```js
 function App() {
   console.log("Component rendered");
 
@@ -1058,7 +1054,7 @@ Before Hooks, React developers commonly used class lifecycle methods.
 
 Example class component:
 
-```
+```js
 class UserProfile extends React.Component {
   componentDidMount() {
     console.log("Component mounted");
@@ -1080,7 +1076,7 @@ class UserProfile extends React.Component {
 
 Functional component:
 
-```
+```jsx
 function UserProfile() {
   useEffect(() => {
     console.log("Component mounted or effect synchronized");
@@ -1108,7 +1104,7 @@ Imagine a banking application with:
 
 Component structure:
 
-```
+```text
 BankingDashboard
 │
 ├── AccountSummary
@@ -1168,7 +1164,7 @@ Use React DevTools Profiler to investigate:
 
 You can also use the Profiler component:
 
-```
+```jsx
 import { Profiler } from "react";
 
 function onRender(

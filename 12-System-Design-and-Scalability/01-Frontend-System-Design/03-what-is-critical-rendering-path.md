@@ -137,8 +137,7 @@ These concepts are related but different.
 
 **Interviewer:** Your React application takes 5 seconds to display the dashboard. How would you investigate and optimize its initial rendering?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would follow these steps:
 
@@ -152,6 +151,4 @@ I would follow these steps:
 8. Measure FCP, LCP, and INP before and after optimization.
 
 **Important interview point:** Critical Rendering Path optimization focuses on getting meaningful content onto the screen as quickly as possible, not simply reducing React component re-renders.
-
-</details>
 

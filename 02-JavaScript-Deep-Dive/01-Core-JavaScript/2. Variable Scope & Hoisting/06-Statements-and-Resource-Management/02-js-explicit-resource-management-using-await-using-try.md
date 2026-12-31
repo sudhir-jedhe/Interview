@@ -176,7 +176,7 @@ Your explanation is fundamentally correct. The most important interview concept 
 
 Both are block-scoped and cannot be reassigned, but `using` additionally registers the resource for disposal.
 
-```
+```js
 function processPayment() {
   using transaction = acquireTransaction();
 
@@ -209,7 +209,7 @@ When the scope exits, JavaScript:
 
 For example:
 
-```
+```sql
 async function generateReport() {
   using file = openFile('report.csv');
   using lock = acquireMutex('report-generation');
@@ -235,7 +235,7 @@ This LIFO behavior is important when resources depend on each other. You general
 
 Consider this traditional example:
 
-```
+```js
 function processOrder() {
   try {
     throw new Error('Payment processing failed');
@@ -256,7 +256,7 @@ The cleanup error replaces the original payment error. The original error is los
 
 With Explicit Resource Management:
 
-```
+```ts
 class DatabaseConnection implements Disposable {
   [Symbol.dispose]() {
     throw new Error('Database cleanup failed');
@@ -298,7 +298,7 @@ The special benefit is error preservation when both the body and disposal produc
 
 Use `DisposableStack` when you need to register cleanup for APIs that do not implement `Symbol.dispose`.
 
-```
+```js
 function runTask() {
   using stack = new DisposableStack();
 
@@ -333,7 +333,7 @@ Use `AsyncDisposableStack` when at least one cleanup operation needs to be async
 
 A WebSocket connection is a resource that must be closed when no longer needed. In React, `useEffect` is usually the correct lifecycle mechanism:
 
-```
+```jsx
 import { useEffect, useState } from 'react';
 
 function LivePrices() {
@@ -359,7 +359,7 @@ function LivePrices() {
 
 ### **Scenario 2: Managing a database transaction**
 
-```
+```ts
 async function updateCustomer(customerId: string) {
   await using transaction = await database.beginTransaction();
 

@@ -179,7 +179,7 @@ function Users() {
 
 Fetch data when a user performs an action, such as clicking a button.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Users() {
@@ -339,7 +339,7 @@ Let's understand each with practical examples and interview-ready answers.
 
 ### **Incorrect approach**
 
-```javascript
+```jsx
 function Users() {
   const [count, setCount] = useState(0);
 
@@ -498,7 +498,7 @@ Without protection, the old `react` response could overwrite the latest `redux` 
 
 ### **Solution 1: AbortController + request ID**
 
-```javascript
+```jsx
 import { useRef, useState } from "react";
 
 function SearchUsers() {
@@ -632,7 +632,7 @@ There are three important outcomes:
 
 ### **Example: **`useEffect()`
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -673,7 +673,7 @@ One important distinction: `use()` is not a general replacement for `useEffect()
 
 ### **Incorrect approach**
 
-```javascript
+```jsx
 function Users() {
   const users = useMemo(() => {
     return fetch("/api/users").then((res) => res.json());
@@ -692,7 +692,7 @@ Problems:
 
 ### **Correct use of **`useMemo()`
 
-```javascript
+```jsx
 function Users({ users }) {
   const activeUsers = useMemo(() => {
     return users.filter((user) => user.active);
@@ -719,7 +719,7 @@ When using `useEffect()`, return a cleanup function.
 
 ### **Traditional approach**
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -860,7 +860,7 @@ There are two good approaches.
 
 ### **Approach 1: TanStack Query with **`enabled`
 
-```javascript
+```jsx
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 

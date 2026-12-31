@@ -27,7 +27,7 @@ forEachRight([1, 2, 3, 4], val => console.log(val));
 
 ### Example Output
 
-```
+```text
 4
 3
 2

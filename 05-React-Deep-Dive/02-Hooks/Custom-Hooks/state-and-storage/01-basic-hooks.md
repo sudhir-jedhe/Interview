@@ -877,7 +877,7 @@ export default Dashboard;
 | `useFormStatus`  | `react-dom` | Reading parent `<form>` submission status in reusable child components        | Must be called in a child *inside* the `<form>`               |
 | `use()`          | `react`     | Reading a Promise (with `<Suspense>`) or Context, including inside `if`/loops | Technically an API, not a Hook—exempt from top-level rule     |
 
-```
+```jsx
 
 <ElicitationsGroup message="To keep sharpening basic Hooks.md:">
   <Elicitation label="Add the effect execution order diagram" query="Write a concise markdown section explaining the exact execution order of useInsertionEffect, useLayoutEffect, browser paint, and useEffect with a clear timeline."/>

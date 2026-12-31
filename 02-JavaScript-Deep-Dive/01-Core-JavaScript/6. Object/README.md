@@ -67,8 +67,8 @@ flowchart LR
 8. [08-global-property-deletion-vs-declared-variable-deletion.md](01-Fundamentals-and-Creation/08-global-property-deletion-vs-declared-variable-deletion.md)
 9. [09-undefined-to-null.md](01-Fundamentals-and-Creation/09-undefined-to-null.md)
 10. [10-property.md](01-Fundamentals-and-Creation/10-property.md)
-- *…plus 9 more files inside [01-Fundamentals-and-Creation/](01-Fundamentals-and-Creation/)*
-- **Subfolders:** [14-remove-object-property/](01-Fundamentals-and-Creation/14-remove-object-property/)
+- *…plus 9 more files inside [01-Fundamentals-and-Creation/](01-Fundamentals-and-Creation/README.md)*
+- **Subfolders:** [14-remove-object-property/](01-Fundamentals-and-Creation/14-remove-object-property/README.md)
 
 ### Lesson 2 — 02-Properties-Descriptors-and-Immutability
 - **Folder Guide:** [02-Properties-Descriptors-and-Immutability/README.md](02-Properties-Descriptors-and-Immutability/README.md)
@@ -82,8 +82,8 @@ flowchart LR
 8. [09-property-enumerability.md](02-Properties-Descriptors-and-Immutability/09-property-enumerability.md)
 9. [10-explain-property-descriptors-in-javascript-value-writable.md](02-Properties-Descriptors-and-Immutability/10-explain-property-descriptors-in-javascript-value-writable.md)
 10. [11-object-seal-and-object-freeze-and-object-preventextension.md](02-Properties-Descriptors-and-Immutability/11-object-seal-and-object-freeze-and-object-preventextension.md)
-- *…plus 5 more files inside [02-Properties-Descriptors-and-Immutability/](02-Properties-Descriptors-and-Immutability/)*
-- **Subfolders:** [02-conditionallyaddproperty/](02-Properties-Descriptors-and-Immutability/02-conditionallyaddproperty/) · [12-default-values-for-object-properties/](02-Properties-Descriptors-and-Immutability/12-default-values-for-object-properties/) · [add properties to an object conditionally/](02-Properties-Descriptors-and-Immutability/add%20properties%20to%20an%20object%20conditionally/) · [immutabilityHelper/](02-Properties-Descriptors-and-Immutability/immutabilityHelper/)
+- *…plus 5 more files inside [02-Properties-Descriptors-and-Immutability/](02-Properties-Descriptors-and-Immutability/README.md)*
+- **Subfolders:** [02-conditionallyaddproperty/](02-Properties-Descriptors-and-Immutability/02-conditionallyaddproperty/README.md) · [12-default-values-for-object-properties/](02-Properties-Descriptors-and-Immutability/12-default-values-for-object-properties/README.md) · [add properties to an object conditionally/](02-Properties-Descriptors-and-Immutability/add%20properties%20to%20an%20object%20conditionally/) · [immutabilityHelper/](02-Properties-Descriptors-and-Immutability/immutabilityHelper/)
 
 ### Lesson 3 — 03-Lookup-Iteration-and-Keys
 - **Folder Guide:** [03-Lookup-Iteration-and-Keys/README.md](03-Lookup-Iteration-and-Keys/README.md)
@@ -97,7 +97,7 @@ flowchart LR
 8. [08-sortedkeys.md](03-Lookup-Iteration-and-Keys/08-sortedkeys.md)
 9. [09-object-has-value-or-key.md](03-Lookup-Iteration-and-Keys/09-object-has-value-or-key.md)
 10. [10-keystocamelcase.md](03-Lookup-Iteration-and-Keys/10-keystocamelcase.md)
-- *…plus 20 more files inside [03-Lookup-Iteration-and-Keys/](03-Lookup-Iteration-and-Keys/)*
+- *…plus 20 more files inside [03-Lookup-Iteration-and-Keys/](03-Lookup-Iteration-and-Keys/README.md)*
 
 ### Lesson 4 — 04-Flatten-Path-and-Nested-Transforms
 - **Folder Guide:** [04-Flatten-Path-and-Nested-Transforms/README.md](04-Flatten-Path-and-Nested-Transforms/README.md)
@@ -111,13 +111,13 @@ flowchart LR
 8. [08-lodash-omit.md](04-Flatten-Path-and-Nested-Transforms/08-lodash-omit.md)
 9. [09-validate-object-properties.md](04-Flatten-Path-and-Nested-Transforms/09-validate-object-properties.md)
 10. [10-pick.md](04-Flatten-Path-and-Nested-Transforms/10-pick.md)
-- *…plus 26 more files inside [04-Flatten-Path-and-Nested-Transforms/](04-Flatten-Path-and-Nested-Transforms/)*
+- *…plus 26 more files inside [04-Flatten-Path-and-Nested-Transforms/](04-Flatten-Path-and-Nested-Transforms/README.md)*
 - **Subfolders:** [combineArrayOfObject/](04-Flatten-Path-and-Nested-Transforms/combineArrayOfObject/) · [compact/](04-Flatten-Path-and-Nested-Transforms/compact/)
 
 ### Lesson 5 — 05-Deep-Clone-Merge-and-Equality
 1. [02-merge.md](05-Deep-Clone-Merge-and-Equality/02-merge.md)
 2. [03-compare.md](05-Deep-Clone-Merge-and-Equality/03-compare.md)
-- **Subfolders:** [01-isequal/](05-Deep-Clone-Merge-and-Equality/01-isequal/) · [deep-clone/](05-Deep-Clone-Merge-and-Equality/deep-clone/) · [deepEqual/](05-Deep-Clone-Merge-and-Equality/deepEqual/) · [deepMerge/](05-Deep-Clone-Merge-and-Equality/deepMerge/) · [difference/](05-Deep-Clone-Merge-and-Equality/difference/)
+- **Subfolders:** [01-isequal/](05-Deep-Clone-Merge-and-Equality/01-isequal/README.md) · [deep-clone/](05-Deep-Clone-Merge-and-Equality/deep-clone/README.md) · [deepEqual/](05-Deep-Clone-Merge-and-Equality/deepEqual/) · [deepMerge/](05-Deep-Clone-Merge-and-Equality/deepMerge/) · [difference/](05-Deep-Clone-Merge-and-Equality/difference/)
 
 ### Lesson 6 — 06-Maps-Sets-and-JSON
 - **Folder Guide:** [06-Maps-Sets-and-JSON/README.md](06-Maps-Sets-and-JSON/README.md)
@@ -127,10 +127,10 @@ flowchart LR
 4. [04-map-vs-weak-map.md](06-Maps-Sets-and-JSON/04-map-vs-weak-map.md)
 5. [05-convert-map-to-object.md](06-Maps-Sets-and-JSON/05-convert-map-to-object.md)
 6. [06-map-vs-object.md](06-Maps-Sets-and-JSON/06-map-vs-object.md)
-- **Subfolders:** [json/](06-Maps-Sets-and-JSON/json/) · [maps-and-sets/](06-Maps-Sets-and-JSON/maps-and-sets/)
+- **Subfolders:** [json/](06-Maps-Sets-and-JSON/json/README.md) · [maps-and-sets/](06-Maps-Sets-and-JSON/maps-and-sets/README.md)
 
 ### Lesson 7 — 07-Date-and-Time
-- **Subfolders:** [date/](07-Date-and-Time/date/)
+- **Subfolders:** [date/](07-Date-and-Time/date/README.md)
 
 ### Lesson 8 — 08-Destructuring-Chaining-and-Proxy
 - **Folder Guide:** [08-Destructuring-Chaining-and-Proxy/README.md](08-Destructuring-Chaining-and-Proxy/README.md)
@@ -139,7 +139,7 @@ flowchart LR
 3. [03-proxy.md](08-Destructuring-Chaining-and-Proxy/03-proxy.md)
 4. [05-what-are-the-performance-and-capability-differences.md](08-Destructuring-Chaining-and-Proxy/05-what-are-the-performance-and-capability-differences.md)
 5. [06-how-do-proxy-getownpropertydescriptor-and-defineproperty.md](08-Destructuring-Chaining-and-Proxy/06-how-do-proxy-getownpropertydescriptor-and-defineproperty.md)
-- **Subfolders:** [04-chaining/](08-Destructuring-Chaining-and-Proxy/04-chaining/) · [chaining/](08-Destructuring-Chaining-and-Proxy/chaining/) · [destructuring/](08-Destructuring-Chaining-and-Proxy/destructuring/) · [proxy/](08-Destructuring-Chaining-and-Proxy/proxy/)
+- **Subfolders:** [04-chaining/](08-Destructuring-Chaining-and-Proxy/04-chaining/README.md) · [chaining/](08-Destructuring-Chaining-and-Proxy/chaining/) · [destructuring/](08-Destructuring-Chaining-and-Proxy/destructuring/) · [proxy/](08-Destructuring-Chaining-and-Proxy/proxy/README.md)
 
 ### Lesson 9 — 09-TSX-Interactive-Demos
 1. [object-flattener.tsx](09-TSX-Interactive-Demos/object-flattener.tsx)
@@ -162,7 +162,7 @@ flowchart LR
 1. [02-3-2-7-javascript-shallow-clone-vs-deep-clone.md](clone-and-references-series/02-3-2-7-javascript-shallow-clone-vs-deep-clone.md)
 2. [03-2-5-correct.md](clone-and-references-series/03-2-5-correct.md)
 3. [05-4-6-correct.md](clone-and-references-series/05-4-6-correct.md)
-- **Subfolders:** [04-3-2-8-javascript-object-references-pass-by-value-vs/](clone-and-references-series/04-3-2-8-javascript-object-references-pass-by-value-vs/)
+- **Subfolders:** [04-3-2-8-javascript-object-references-pass-by-value-vs/](clone-and-references-series/04-3-2-8-javascript-object-references-pass-by-value-vs/README.md)
 
 ---
 

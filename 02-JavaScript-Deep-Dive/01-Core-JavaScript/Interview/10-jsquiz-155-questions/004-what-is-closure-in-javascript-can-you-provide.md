@@ -2,7 +2,7 @@
 
 ## Question 4. What is “closure” in javascript? Can you provide an example?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 A closure is a function defined inside another function (called parent function) and as such it has access to the variables declared and defined within its parent function's scope.
 
@@ -61,6 +61,4 @@ innerArg = 5;
 innerFuncVar = y;
 globalVar = abc;
 ```
-
-</details>
 

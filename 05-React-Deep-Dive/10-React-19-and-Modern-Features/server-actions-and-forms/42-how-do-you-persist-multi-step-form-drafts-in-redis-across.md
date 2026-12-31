@@ -6,7 +6,7 @@ Instead of relying solely on client memory or hidden form fields, the Server Act
 
 ### Architecture & Data Flow
 
-```
+```text
 [Initial Page Load / Refresh]
        │
        ├── Server Component reads `draft_session_id` from cookies

@@ -171,7 +171,7 @@ Default position
 - `z-index` does not apply to a normally positioned static element.
 - The element occupies its normal layout space.
 
-```
+```css
 .container {
   position: static;
 }
@@ -189,7 +189,7 @@ Keeps original space
 - Commonly used as the containing block for absolutely positioned children.
 - Can establish a stacking context when `z-index` is not `auto`.
 
-```
+```css
 .card {
   position: relative;
   top: 10px;
@@ -208,7 +208,7 @@ Removed from normal flow
 - If no suitable ancestor exists, it generally uses the initial containing block.
 - Does not reserve its original layout space.
 
-```
+```css
 .card {
   position: relative;
 }
@@ -231,7 +231,7 @@ Viewport-oriented positioning
 - Remains in the same screen position while scrolling.
 - Certain ancestor properties, such as `transform`, can establish a different containing block for fixed descendants.
 
-```
+```css
 .floating-button {
   position: fixed;
   right: 20px;
@@ -251,7 +251,7 @@ Scroll-dependent positioning
 - Requires a non-auto inset on the relevant axis.
 - Can fail to behave as expected when ancestor overflow or container dimensions interfere.
 
-```
+```css
 .header {
   position: sticky;
   top: 0;
@@ -285,7 +285,7 @@ Scroll-dependent positioning
 
 **Interview example:**
 
-```
+```css
 .parent {
   position: relative;
   width: 300px;
@@ -318,7 +318,7 @@ A containing block is the reference area used to calculate the position and dime
 
 For example:
 
-```
+```css
 .parent {
   position: relative;
   width: 400px;
@@ -348,7 +348,7 @@ Common stacking-context creators include:
 
 Example:
 
-```
+```css
 .modal {
   position: fixed;
   z-index: 1000;
@@ -368,58 +368,37 @@ Even though the tooltip has a higher `z-index`, it may appear behind the modal i
 
 ### **Q1. What is the difference between relative and absolute positioning?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Relative positioning moves an element from its original position while preserving its layout space. Absolute positioning removes the element from normal flow and positions it relative to its containing block. In React applications, I commonly use relative positioning on a parent and absolute positioning for badges, icons, and dropdown elements.
 
-
-</details>
-
 ### **Q2. Why do we use position relative on a parent?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It establishes a containing block for absolutely positioned descendants. This allows me to position child elements relative to the component instead of the entire page.
 
-
-</details>
-
 ### **Q3. Can we use z-index with position static?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Generally, no. A normally positioned static element does not use `z-index` for ordinary stacking. However, flex and grid items can use `z-index` even when their position is static.
 
-
-</details>
-
 ### **Q4. Why is my absolute element positioned relative to the body instead of its parent?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The parent might not establish the child's containing block. I would check whether the parent has `position: relative` or another property that establishes a containing block, such as `transform`.
 
-
-</details>
-
 ### **Q5. What is the difference between fixed and absolute positioning?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Absolute positioning uses its containing block as the reference, whereas fixed positioning is generally relative to the viewport. Both are removed from normal document flow. However, certain ancestor properties can change the containing block of a fixed element.
 
-
-</details>
-
 ### **Q6. Why is position sticky not working?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would check the following:
 
@@ -429,17 +408,13 @@ I would check the following:
 4. Whether its parent container is large enough.
 5. Whether the sticky element is constrained by the container's boundaries.
 
-
-</details>
-
 ### **Q7. Can sticky work inside a table?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. A common use case is a sticky table header.
 
-```
+```css
 .table-header th {
   position: sticky;
   top: 0;
@@ -450,138 +425,83 @@ Yes. A common use case is a sticky table header.
 
 For complex tables, I would also test horizontal scrolling and overlapping header cells.
 
-
-</details>
-
 ### **Q8. Does absolute positioning affect sibling elements?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes, indirectly. The absolutely positioned element is removed from normal flow, so siblings behave as if it does not occupy its original layout space. This can cause overlap if the layout does not account for it.
 
-
-</details>
-
 ### **Q9. Can we use position relative and z-index together?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. A positioned element with a non-auto `z-index` can establish a stacking context. I use this when controlling the layering of cards, menus, and overlays.
 
-
-</details>
-
 ### **Q10. What happens if both left and right are specified?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The browser resolves the horizontal positioning using the containing block, the element's width, and the applicable CSS direction rules. If the width is auto, the browser may stretch the element to satisfy both offsets.
 
-
-</details>
-
 ### **Q11. Can a fixed element move when scrolling?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Normally, it stays at the same viewport position. However, if an ancestor establishes a containing block for fixed descendants, for example through a transform, its behavior may be relative to that ancestor instead.
 
-
-</details>
-
 ### **Q12. Why does z-index not work even when I set 999999?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would inspect the stacking contexts of the element and its ancestors. A child cannot escape the stacking order of its parent stacking context simply by increasing its own z-index.
 
-
-</details>
-
 ### **Q13. How do you position a dropdown relative to an input field?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I place the input and dropdown inside a relatively positioned wrapper and use absolute positioning for the dropdown. I also handle keyboard navigation, focus management, and outside-click behavior.
 
-
-</details>
-
 ### **Q14. How do you implement a floating action button?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use fixed positioning with bottom and right offsets. I ensure it does not cover important content, remains keyboard accessible, and works correctly on smaller screens.
 
-
-</details>
-
 ### **Q15. When would you choose sticky instead of fixed?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I choose sticky when an element should participate in normal layout initially and remain visible after reaching a scroll threshold. For example, a filter bar should scroll naturally with the dashboard and then stick at the top while the user browses its content.
 
-
-</details>
-
 ### **Q16. Can a sticky element have z-index?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. Sticky elements establish stacking contexts, and I can use `z-index` to control how they overlap other elements.
 
-
-</details>
-
 ### **Q17. What is the impact of transform on fixed positioning?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A transformed ancestor can establish a containing block for fixed-position descendants. As a result, the fixed child may no longer be positioned relative to the viewport. This is a common reason for unexpected behavior in modal and overlay implementations.
 
-
-</details>
-
 ### **Q18. How would you implement a full-screen modal?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would generally use a fixed overlay covering the viewport, with a centered modal container. For production applications, I would also use a React portal to avoid unexpected clipping and stacking-context issues, along with focus trapping and accessible dialog semantics.
 
-
-</details>
-
 ### **Q19. Can absolute positioning be used for responsive layouts?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes, but I avoid using it for the primary page layout. I use Grid and Flexbox for structural layouts and absolute positioning for local overlays, icons, badges, and decorative elements.
 
-
-</details>
-
 ### **Q20. How would you debug an element that overlaps another element unexpectedly?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I inspect the element's computed position, containing block, dimensions, and stacking-context ancestors using browser DevTools. I then identify whether the issue is caused by positioning, overflow, z-index, or an ancestor transform.
-
-
-</details>
 
 ## **5. Practical CSS coding challenges**
 
@@ -589,7 +509,7 @@ I inspect the element's computed position, containing block, dimensions, and sta
 
 **Requirement:** Display a notification badge at the top-right corner of an icon.
 
-```
+```css
 .notification-wrapper {
   position: relative;
   display: inline-block;
@@ -611,7 +531,7 @@ I inspect the element's computed position, containing block, dimensions, and sta
 
 **Requirement:** Header should remain visible while scrolling.
 
-```
+```css
 .header {
   position: fixed;
   top: 0;
@@ -630,7 +550,7 @@ The content padding prevents the fixed header from covering the beginning of the
 
 ### **Challenge 3: Create a sticky table header**
 
-```
+```css
 .table-container {
   max-height: 400px;
   overflow-y: auto;
@@ -646,7 +566,7 @@ table thead th {
 
 ### **Challenge 4: Center a modal**
 
-```
+```css
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -667,7 +587,7 @@ table thead th {
 
 ### **Challenge 5: Create a tooltip**
 
-```
+```css
 .tooltip-wrapper {
   position: relative;
   display: inline-block;
@@ -690,7 +610,7 @@ table thead th {
 
 ### **Challenge 6: Create a floating action button**
 
-```
+```css
 .floating-action {
   position: fixed;
   right: 24px;
@@ -708,88 +628,63 @@ table thead th {
 
 **Question:** You need to display an unread notification count on a notification icon. How would you implement it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create a reusable notification component. The wrapper would use relative positioning, and the badge would use absolute positioning. The count would come from React state or API data.
 
 [Easy Alerts: Slack, Email, SMS - Real-time alerts in Slack, Email, SMS, and more. 120 templates | Shopify App Store](https://images.openai.com/static-rsc-4/KFT6cW9rXG-VOYDieTaOHN2mLHu4kaTVAyq9cyY-qyr_NJZThhzqqxjg2W8nspVi24e6kC4Eat3AKiYmQ3aCRTRLCiszn4CDLd71k3I7hrmY-vcUmFDNJHZ9yaNq-c3F_fV1RMOG2K0xLozX6y86nERwn8faXkdTxVh8v-xgsII?purpose=inline)
 
-
-</details>
-
 ### **Scenario 2: Sticky filter bar in a financial application**
 
 **Question:** A financial dashboard has multiple filters. The user should always see the filters while scrolling through transaction records. How would you implement it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use sticky positioning with `top: 0` and an appropriate z-index. I would verify the ancestor overflow behavior and make sure the filter bar remains within its intended scroll container.
 
 [Challenges with payments reconciliation](https://images.openai.com/static-rsc-4/-9uAZQ28-sgf4pES00S7gr1U80V3Yg7lV_Z9ga692KrPZUHc4Z_Yb1VdKKBpGCHMLxCfMJuIp_b0bly3kpic5vlgf31JFck74NM2ItuZM5ww0vLvCftuvjxTIE1rXqGcRex43ZcvGjuvrcAhVC-h56FnKhWRc8Pej_yTH_dVdIg?purpose=inline)
 
-
-</details>
-
 ### **Scenario 3: Dropdown menu gets clipped**
 
 **Question:** Your React dropdown is hidden behind a parent container with `overflow: hidden`. How would you solve it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would first inspect the containing block and overflow behavior. If the dropdown needs to extend beyond its parent, I would consider rendering it through a React portal. For more advanced dropdowns, I would use a positioning library that handles viewport boundaries, collision detection, and scrolling.
-
-
-</details>
 
 ### **Scenario 4: Modal appears behind the header**
 
 **Question:** You set `z-index: 99999` on your modal, but it still appears behind the header. What would you do?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would inspect the stacking contexts of the modal and header. If the modal is trapped inside a lower stacking context, increasing its z-index will not solve the problem. I would consider rendering the modal through a portal attached to the document body.
-
-
-</details>
 
 ### **Scenario 5: Fixed support button overlaps mobile content**
 
 **Question:** Your fixed support button overlaps important content on smaller screens. How would you fix it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use responsive offsets and account for mobile safe areas. I would also verify that the button does not cover important controls or keyboard-accessible content.
-
-
-</details>
 
 ### **Scenario 6: Sticky sidebar in a long page**
 
 **Question:** You need a sidebar to remain visible while the user scrolls through a long article or dashboard. What would you use?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use `position: sticky` with an appropriate top offset. I would ensure the parent has sufficient height and that no unexpected overflow ancestor interferes with the intended scroll behavior.
-
-
-</details>
 
 ### **Scenario 7: Multiple overlays in an enterprise application**
 
 **Question:** Your application has dropdowns, tooltips, modals, and notification panels. How would you manage their stacking order?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would establish a centralized z-index scale using design tokens. I would also define an overlay architecture and use portals for overlays that must escape component-level stacking contexts.
 
-```
+```text
 :root {
   --z-dropdown: 100;
   --z-sticky: 200;
@@ -802,14 +697,11 @@ I would establish a centralized z-index scale using design tokens. I would also 
 
 These values are a project convention, not browser-defined priorities.
 
-
-</details>
-
 ## **7. React implementation: Reusable notification component**
 
 **Notification.jsx**
 
-```
+```jsx
 import styles from "./Notification.module.css";
 
 function Notification({ count = 0 }) {
@@ -834,7 +726,7 @@ export default Notification;
 
 **Notification.module.css**
 
-```
+```css
 .notification {
   position: relative;
   border: none;

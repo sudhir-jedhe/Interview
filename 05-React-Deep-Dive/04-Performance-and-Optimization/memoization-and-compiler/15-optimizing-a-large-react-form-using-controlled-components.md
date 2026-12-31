@@ -34,7 +34,7 @@ const handleChange = (e) => {
 };
 ```
 
-```javascript
+```jsx
 <input
   name="name"
   value={formData.name}
@@ -77,7 +77,7 @@ Each section should manage or subscribe to only the data it needs.
 
 Example:
 
-```javascript
+```jsx
 function PersonalDetails({ formData, onChange }) {
   return (
     <>
@@ -101,7 +101,7 @@ function PersonalDetails({ formData, onChange }) {
 
 If a component receives the same props, React.memo can skip some parent-driven re-renders.
 
-```javascript
+```jsx
 import React from "react";
 
 const PersonalDetails = React.memo(function PersonalDetails({
@@ -131,7 +131,7 @@ const PersonalDetails = React.memo(function PersonalDetails({
 
 Parent:
 
-```javascript
+```jsx
 function Form() {
   const [formData, setFormData] = React.useState({
     name: "",
@@ -217,7 +217,7 @@ const validateEmail = (email) => {
 };
 ```
 
-```javascript
+```jsx
 function EmailInput() {
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState("");
@@ -273,7 +273,7 @@ function formReducer(state, action) {
 
 Usage:
 
-```javascript
+```jsx
 function FinancialForm() {
   const [formData, dispatch] = React.useReducer(
     formReducer,
@@ -308,7 +308,7 @@ It supports controlled components through `Controller`, while also providing an 
 
 Example:
 
-```javascript
+```jsx
 import {
   useForm,
   Controller
@@ -451,7 +451,7 @@ A controlled component is an input whose value is controlled by React state.
 
 Example:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function ControlledForm() {
@@ -483,7 +483,7 @@ An uncontrolled component stores its current value in the DOM rather than React 
 
 We access the value using a ref.
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function UncontrolledForm() {
@@ -531,7 +531,7 @@ For a complex financial planning form with dependent fields, conditional section
 
 Consider this example:
 
-```javascript
+```jsx
 function FinancialForm() {
   const [formData, setFormData] = React.useState({
     name: "",
@@ -651,7 +651,7 @@ const UserDetails = React.memo(function UserDetails({ name }) {
 
 Parent:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -681,7 +681,7 @@ A new object is created on each parent render.
 
 **2. New function references**
 
-```javascript
+```jsx
 <UserDetails onClick={() => console.log("Clicked")} />
 ```
 
@@ -697,7 +697,7 @@ If a context consumed by the component changes, it can re-render.
 
 ### **Solution: useCallback and useMemo**
 
-```javascript
+```jsx
 const handleClick = React.useCallback(() => {
   console.log("Clicked");
 }, []);
@@ -722,7 +722,7 @@ Instead of maintaining every input value in React state, RHF registers inputs an
 
 ### **Example without React Hook Form**
 
-```javascript
+```jsx
 function Form() {
   const [formData, setFormData] = React.useState({
     name: "",
@@ -748,7 +748,7 @@ Here, updating the form state triggers a render of the component owning that sta
 
 ### **Example with React Hook Form**
 
-```javascript
+```jsx
 import { useForm } from "react-hook-form";
 
 function Form() {
@@ -925,7 +925,7 @@ When the state changes:
 
 ### **Implementation using React Hook Form**
 
-```javascript
+```jsx
 import {
   useForm,
   useWatch
@@ -1038,7 +1038,7 @@ Instead:
 
 **Important implementation detail:** In the example above, `register()` and the custom `onChange` need to be composed carefully. A safer pattern is:
 
-```javascript
+```jsx
 const countryField = register("country");
 
 <select
@@ -1202,7 +1202,7 @@ Use `register()` for native inputs and `useFieldArray()` for dynamically added o
 
 Example:
 
-```javascript
+```jsx
 import {
   useForm,
   useFieldArray

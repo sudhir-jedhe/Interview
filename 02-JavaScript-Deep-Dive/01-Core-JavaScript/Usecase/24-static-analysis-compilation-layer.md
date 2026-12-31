@@ -32,7 +32,7 @@ Static analysis acts as the first, fastest defense line (sub-second execution).
 
 This is where you prevent AI-generated "spaghetti code" and monolithic files.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    AI Code Generation                       │
 └──────────────────────────────┬──────────────────────────────┘

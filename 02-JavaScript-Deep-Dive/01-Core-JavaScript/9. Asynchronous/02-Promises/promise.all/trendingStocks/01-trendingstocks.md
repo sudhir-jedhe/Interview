@@ -43,3 +43,4 @@ async function trendingStocks(n) {
 
 // Example usage:
 // trendingStocks(5).then(result => console.log(result)).catch(error => console.error(error));
+```

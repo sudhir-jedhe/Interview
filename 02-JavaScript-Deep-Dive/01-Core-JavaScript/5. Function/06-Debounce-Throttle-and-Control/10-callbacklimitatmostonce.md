@@ -396,7 +396,7 @@ function callbackAtMostOnce(callback) {
 
 **Example 1: Prevent duplicate initialization**
 
-```javascript
+```jsx
 function App() {
   const initialize = React.useMemo(
     () => callbackAtMostOnce(() => {
@@ -893,7 +893,7 @@ Note that this simple reset also works for asynchronous callbacks, but resetting
 
 A common approach is to use a state variable for the UI and a ref for an immediate synchronous guard.
 
-```javascript
+```jsx
 import { useRef, useState } from "react";
 
 function PaymentForm() {

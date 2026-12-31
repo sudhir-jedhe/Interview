@@ -71,8 +71,7 @@ for (let j = 0; j < 3; j++) {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 After approximately 100 milliseconds, the console will print:
 
@@ -87,9 +86,6 @@ let: 2
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 
@@ -125,8 +121,7 @@ console.log(a);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 2
@@ -136,9 +131,6 @@ console.log(a);
 ```
 
 The provided output is **accurate**. Here is the step-by-step breakdown of how JavaScript evaluates this code:
-
-
-</details>
 
 ---
 
@@ -326,7 +318,7 @@ switch (action) {
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 `SyntaxError: Identifier 'result' has already been declared`
 
@@ -344,9 +336,6 @@ case "A": {
 ```
 
 Here are **5 advanced, real-world JavaScript output scenarios** designed for Principal/Staff engineer level interviews. These combine multiple spec edge cases: **Function Hoisting Order vs `var**`, **TDZ in Function Parameter Default Scopes**, **Microtasks vs TDZ Errors**, **Class Field Initializers**, and **Destructuring Scope Evaluation**.
-
-
-</details>
 
 ---
 
@@ -370,8 +359,7 @@ console.log(typeof foo);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [Function: foo]
@@ -384,9 +372,6 @@ number
 1. **Inside `test()`:** Function declarations are hoisted **with their definition**, whereas `var` is hoisted as `undefined`. Function hoisting takes precedence. Therefore, inside `test()`, `foo` is initialized as the function `foo()` before any execution begins.
 2. Even though `return` appears before the `function foo() {}` declaration in code order, hoisting occurs at compile time! Thus, `console.log(foo)` prints `[Function: foo]`.
 3. **Outside `test()`:** The global variable `foo = 1` remains untouched by `test()`'s local function scope. `typeof foo` in the global scope outputs `"number"`.
-
-
-</details>
 
 ---
 
@@ -407,7 +392,7 @@ demo();
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 `ReferenceError: Cannot access 'a' before initialization`
 
@@ -416,9 +401,6 @@ demo();
 1. When a function has default parameters, JavaScript creates an **intermediate Parameter Scope** that sits between the Global Scope and the Function Body Scope.
 2. Parameter default evaluation executes sequentially: `a = a` evaluates `a` on the right-hand side to assign to parameter `a`. Because parameter `a` is defined in parameter scope using TDZ initialization rules, reading `a` before it finishes initializing throws a **`ReferenceError`**.
 3. Note: The code never even reaches the function body (`let a = 2`), failing instantly during parameter binding.
-
-
-</details>
 
 ---
 
@@ -443,8 +425,7 @@ console.log("End");
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -465,9 +446,6 @@ Timeout
 * **Promise 2 Callback:** Even though Promise 1 threw an unhandled error, microtask queue execution does **not** stop the Event Loop! Promise 2 was already enqueued, so it executes next and logs `"Promise 2"`.
 
 1. **Macrotask Queue Processing:** `setTimeout` callback executes last, logging `"Timeout"`.
-
-
-</details>
 
 ---
 
@@ -499,8 +477,7 @@ console.log(fn());
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Instance
@@ -514,9 +491,6 @@ TypeError: Cannot read properties of undefined (or Cannot read property 'getName
 2. `fn()` stores a reference to `p.test` and calls it as a standalone function call.
 3. Classes in JavaScript are **implicitly executed in Strict Mode** (`"use strict"`). In strict mode, standalone function invocations have `this = undefined` instead of `window`/`global`.
 4. Therefore, inside `fn()`, trying to evaluate `this.getName()` throws a `TypeError: Cannot read properties of undefined`.
-
-
-</details>
 
 ---
 
@@ -542,8 +516,7 @@ console.log(typeof i);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [10, 10, 10]
@@ -559,9 +532,6 @@ number
 4. `res.push(i)` pushes `10` in all 3 iterations.
 5. **Global `i`:** The loop variable `var i` in `for (var i = 0; i < 3; i++)` is in global scope. The IIFE hides the global `i` inside its body. After the loop terminates, global `i` equals `3`, so `typeof i` is `"number"`.
 Here are **5 advanced interview scenarios** focusing specifically on the interplay between **IIFEs (Immediately Invoked Function Expressions), closures, lexical scoping, and variable hoisting (`var`/`let`/`const`)**.
-
-
-</details>
 
 ---
 
@@ -582,8 +552,7 @@ console.log(x, y);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10 undefined
@@ -601,9 +570,6 @@ console.log(x, y);
 
 1. **Second `console.log(x, y)`:** Local `y` is assigned `30`, and local `x` is re-assigned `40`. Prints `40 30`.
 2. **Global `console.log(x, y)`:** Primitive values (`10`) are passed by value into functions. Mutating local `x` inside the IIFE did not affect global `x`. Furthermore, local `var y` was function-scoped to the IIFE. The outer variables remain `10 20`.
-
-
-</details>
 
 ---
 
@@ -634,8 +600,7 @@ console.log(counter.count);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -649,9 +614,6 @@ console.log(counter.count);
 1. **`counter.inc()`**: Calls `inc()`, which increments the closed-over variable `count` from `0` to `1` and returns `1`.
 2. **`getCount()`**: Assigning `counter.inc` to `getCount` extracts the `inc` function reference. When invoked as `getCount()`, does it lose its `count` state? **No!** Closure is bound to **where the function was defined**, not where or how it is invoked. `getCount()` increments the same closed-over `count` to `2` and returns `2`.
 3. **`counter.count`**: Reads the getter `get count()`, which accesses the shared `count` variable held in closure (`2`).
-
-
-</details>
 
 ---
 
@@ -672,8 +634,7 @@ console.log(result);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "function"
@@ -686,9 +647,6 @@ console.log(result);
 2. In non-strict mode, attempting to reassign `foo = 100` **fails silently** (in strict mode, it would throw a `TypeError`).
 3. During the first call `foo(true)`: `foo = 100` is ignored. It enters `if (flag)` and makes a recursive call `foo(false)`.
 4. During the recursive call `foo(false)`: `flag` is `false`. It returns `typeof foo`. Because `foo` is still the function itself, `typeof foo` evaluates to `"function"`.
-
-
-</details>
 
 ---
 
@@ -719,8 +677,7 @@ console.log(h2.getId());
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -738,9 +695,6 @@ console.log(h2.getId());
 4. **`const h2 = createHandlers()`**: `createHandlers()` is called a second time, incrementing the **same shared `id**` to `2`. `h2.getId()` returns `2`.
 5. **`h1.nextId()`**: `h1` calls `nextId()`, which increments the shared `id` to `3` and returns `3`.
 6. **`h2.getId()`**: Since `h1` and `h2` share the exact same `id` variable through the outer IIFE's closure, `h2.getId()` now reads `3`.
-
-
-</details>
 
 ---
 

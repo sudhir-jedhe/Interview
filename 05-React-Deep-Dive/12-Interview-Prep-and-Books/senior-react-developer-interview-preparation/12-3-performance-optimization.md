@@ -24,7 +24,7 @@ npm install @tanstack/react-virtual
 
 Implementation:
 
-```javascript
+```jsx
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -101,7 +101,7 @@ const UserCard = React.memo(function UserCard({ user }) {
 
 Parent:
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
 

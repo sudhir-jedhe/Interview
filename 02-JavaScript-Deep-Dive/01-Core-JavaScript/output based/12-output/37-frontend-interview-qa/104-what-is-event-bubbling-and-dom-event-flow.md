@@ -4,7 +4,7 @@
 
 The standard W3C event flow consists of **3 phases**:
 
-```
+```text
                  | |
   1. Capturing   | |  3. Bubbling
      Phase       | |     Phase

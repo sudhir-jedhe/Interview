@@ -44,7 +44,7 @@ When a parent component re-renders, JSX creates a new element object with a new 
 
 `React.memo` (internally tagged as `MemoComponent` or `SimpleMemoComponent`) overrides this default behavior:
 
-```
+```text
 [Parent Rendered] ──> newProps reference is different (new object)
                              │
                              ▼

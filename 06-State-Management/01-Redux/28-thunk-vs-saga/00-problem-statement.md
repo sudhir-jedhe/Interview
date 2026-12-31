@@ -443,7 +443,7 @@ export const performLongSync = createAsyncThunk(
 
 When you dispatch `performLongSync()`, RTK returns a promise with an `.abort()` method attached:
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { performLongSync } from './syncSlice';
@@ -670,7 +670,7 @@ unsubscribe();
 
 To tie a listener's lifecycle directly to a component's mount/unmount cycle, register the listener inside `useEffect` and return `unsubscribe` as the cleanup function:
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 import { listenerMiddleware } from '../app/listenerMiddleware';
 import { itemAddedToCart } from '../features/cart/cartSlice';
@@ -1026,7 +1026,7 @@ While RTK Query executes API requests based on query arguments passed into React
 
 Because RTK Query hooks automatically fetch whenever their input arguments change, you simply **debounce the state value passed into the hook** rather than writing a debounced thunk.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 import { useSearchProductsQuery } from './apiSlice';
 
@@ -1202,7 +1202,7 @@ updatePostTitle: builder.mutation({
 
 ## Step-by-Step Execution Flow
 
-```
+```text
 User triggers mutation hook
         │
         ▼
@@ -1325,7 +1325,7 @@ updatePostTitle: builder.mutation({
 
 ## Step-by-Step Execution Flow
 
-```
+```text
 User triggers mutation hook
         │
         ▼
@@ -1559,7 +1559,7 @@ You are not restricted to choosing just one approach for your entire application
 
 ## Decision Matrix Summary
 
-```
+```text
                        Is the UI change predictable on the client?
                                    │
                     ┌──────────────┴──────────────┐
@@ -1646,7 +1646,7 @@ export const { useGetCommentsByPostIdQuery, useAddCommentMutation } = commentApi
 
 ## Execution Flow Comparison
 
-```
+```text
 OPTIMISTIC UPDATE                        PESSIMISTIC UPDATE
 -----------------                        ------------------
 1. Dispatch updateQueryData()             1. Send Mutation Request
@@ -1803,7 +1803,7 @@ export const { useGetUserProfileQuery } = apiSlice;
 
 ## How It Works Step-by-Step
 
-```
+```text
        Outgoing API Request
                  │
                  ▼
@@ -1974,7 +1974,7 @@ export const { useGetUserProfileQuery } = apiSlice;
 
 ## How It Works Step-by-Step
 
-```
+```text
        Outgoing API Request
                  │
                  ▼

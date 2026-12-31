@@ -960,7 +960,7 @@ export function mapAsyncLimit<T, R>(
 
 ### 3. Execution Mechanics Comparison
 
-```
+```text
 Iterable: [A (300ms), B (50ms), C (50ms), D (50ms), E (50ms)] with size = 2
 
 Chunks Approach (Total: 400ms):

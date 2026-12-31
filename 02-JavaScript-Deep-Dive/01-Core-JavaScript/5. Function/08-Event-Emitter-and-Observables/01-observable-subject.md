@@ -205,8 +205,7 @@ subject.error("Something went wrong!");  // Both observers will handle the error
 subject.complete();  // Both observers will be notified of completion
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 Observer 1: 1
@@ -216,9 +215,6 @@ Observer 2 Error: Something went wrong!
 Observer 1 Complete
 Observer 2 Complete
 ```
-
-
-</details>
 
 ### Conclusion
 

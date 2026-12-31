@@ -211,8 +211,7 @@ try {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Unterminated string literal (1:15)
@@ -221,9 +220,6 @@ Unterminated string literal (1:15)
     |               ^^^^^^^^^^^^^
 
 ```
-
-
-</details>
 
 #### 2. Testing an Unterminated Block Comment
 
@@ -237,8 +233,7 @@ try {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Unterminated block comment (2:1)
@@ -247,9 +242,6 @@ Unterminated block comment (2:1)
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 ```
-
-
-</details>
 
 ### Why this approach is optimal
 

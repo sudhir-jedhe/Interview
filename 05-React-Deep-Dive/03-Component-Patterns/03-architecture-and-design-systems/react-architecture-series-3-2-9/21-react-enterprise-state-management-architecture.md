@@ -25,7 +25,7 @@ State is data that determines what a React application displays or how it behave
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -74,7 +74,7 @@ Examples:
 - Input value.
 - Expanded accordion.
 
-```
+```jsx
 function PaymentModal() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -176,7 +176,7 @@ Client state is owned and managed by the frontend application.
 
 Examples:
 
-```
+```js
 const selectedAccount = "ACC-101";
 
 const isPaymentModalOpen = true;
@@ -198,7 +198,7 @@ Server state is owned by the backend and synchronized with the frontend.
 
 Example:
 
-```
+```json
 {
   "accountId": "ACC-101",
   "accountName": "Savings Account",
@@ -288,7 +288,7 @@ This solves the problem known as prop drilling.
 
 Imagine the component hierarchy:
 
-```
+```text
 App
  └── Dashboard
       └── AccountLayout
@@ -300,7 +300,7 @@ Suppose `App` has the logged-in user information, but `UserProfile` needs it.
 
 Without Context, the user object may need to be passed through every intermediate component.
 
-```
+```jsx
 function App() {
   const user = {
     name: "Sudhir",
@@ -333,7 +333,7 @@ This becomes difficult to maintain as the component hierarchy grows.
 
 Create a Context:
 
-```
+```jsx
 import {
   createContext,
   useContext
@@ -369,7 +369,7 @@ function useUser() {
 
 Consume it from any descendant:
 
-```
+```js
 function UserProfile() {
   const user = useUser();
 
@@ -379,7 +379,7 @@ function UserProfile() {
 
 Wrap the application:
 
-```
+```jsx
 function App() {
   return (
     <UserProvider>
@@ -395,7 +395,7 @@ Now intermediate components do not need to pass the user object.
 
 Context can also distribute state and update functions.
 
-```
+```jsx
 import {
   createContext,
   useContext,
@@ -442,7 +442,7 @@ When the provider's value changes, components consuming that Context are schedul
 
 For example:
 
-```
+```text
 <UserContext.Provider
   value={{ user, setUser }}
 >
@@ -454,7 +454,7 @@ This creates a new object on every provider render. It can cause unnecessary Con
 
 One improvement is to memoize the value:
 
-```
+```js
 import { useMemo } from "react";
 
 const value = useMemo(
@@ -474,7 +474,7 @@ Avoid putting every application state into one giant Context.
 
 Instead:
 
-```
+```text
 providers/
 ├── AuthProvider.jsx
 ├── ThemeProvider.jsx
@@ -520,7 +520,7 @@ Traditional Redux typically requires separate action types, action creators and 
 
 For example:
 
-```
+```js
 const INCREMENT = "INCREMENT";
 
 function increment() {
@@ -544,7 +544,7 @@ Redux Toolkit reduces this boilerplate.
 
 ### **B. Redux Toolkit architecture**
 
-```
+```text
 Redux Store
     |
     ├── Auth Slice
@@ -562,7 +562,7 @@ Each slice owns a particular part of the application state.
 
 ### **C. Install Redux Toolkit**
 
-```
+```bash
 npm install @reduxjs/toolkit react-redux
 ```
 
@@ -570,7 +570,7 @@ npm install @reduxjs/toolkit react-redux
 
 `features/accounts/accountSlice.js`
 
-```
+```js
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
@@ -611,7 +611,7 @@ export default accountSlice.reducer;
 
 Notice this code:
 
-```
+```text
 state.selectedAccountId = action.payload;
 ```
 
@@ -623,7 +623,7 @@ However, Redux Toolkit uses Immer internally to produce an immutable state updat
 
 `app/store.js`
 
-```
+```js
 import { configureStore } from "@reduxjs/toolkit";
 
 import accountReducer from
@@ -642,7 +642,7 @@ export default store;
 
 `main.jsx`
 
-```
+```jsx
 import React from "react";
 import ReactDOM from "react-dom/client";
 
@@ -662,7 +662,7 @@ ReactDOM.createRoot(
 
 ### **G. Read state with **`useSelector`
 
-```
+```js
 import { useSelector } from "react-redux";
 
 function AccountSummary() {
@@ -678,7 +678,7 @@ function AccountSummary() {
 
 ### **H. Update state with **`useDispatch`
 
-```
+```jsx
 import { useDispatch } from "react-redux";
 
 import {
@@ -726,7 +726,7 @@ Read selected state and update UI
 
 Suppose the Accounts page needs to retrieve account information from a backend API.
 
-```
+```js
 import {
   createAsyncThunk,
   createSlice
@@ -791,7 +791,7 @@ const accountSlice = createSlice({
 
 Dispatch it from a component:
 
-```
+```jsx
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -836,7 +836,7 @@ It is useful for asynchronous workflows, but it does not automatically provide a
 
 Selectors provide a clean way to read derived data.
 
-```
+```js
 import { createSelector } from "@reduxjs/toolkit";
 
 const selectAccounts = (state) =>
@@ -855,7 +855,7 @@ export const selectTotalBalance = createSelector(
 
 Use it:
 
-```
+```js
 const totalBalance = useSelector(selectTotalBalance);
 ```
 
@@ -882,7 +882,7 @@ It provides:
 
 `services/accountApi.js`
 
-```
+```js
 import {
   createApi,
   fetchBaseQuery
@@ -936,7 +936,7 @@ export const {
 
 ### **B. Add API middleware and reducer**
 
-```
+```js
 import { configureStore } from "@reduxjs/toolkit";
 
 import { accountApi } from "./services/accountApi";
@@ -955,7 +955,7 @@ export const store = configureStore({
 
 ### **C. Consume the API hook**
 
-```
+```jsx
 import { useGetAccountsQuery } from "./accountApi";
 
 function AccountsPage() {
@@ -1014,7 +1014,7 @@ It provides a simple store without requiring Redux-style reducers, actions, and 
 
 ### **A. Install Zustand**
 
-```
+```bash
 npm install zustand
 ```
 
@@ -1022,7 +1022,7 @@ npm install zustand
 
 `stores/accountStore.js`
 
-```
+```js
 import { create } from "zustand";
 
 export const useAccountStore = create((set) => ({
@@ -1050,7 +1050,7 @@ export const useAccountStore = create((set) => ({
 
 ### **C. Consume the store**
 
-```
+```jsx
 import { useAccountStore } from "./accountStore";
 
 function AccountSelector() {
@@ -1080,7 +1080,7 @@ The selector allows a component to subscribe to the specific piece of state it n
 
 Zustand can also handle asynchronous actions.
 
-```
+```js
 import { create } from "zustand";
 
 export const useAccountStore = create((set) => ({
@@ -1119,7 +1119,7 @@ export const useAccountStore = create((set) => ({
 
 Consume it:
 
-```
+```jsx
 function AccountsPage() {
   const accounts = useAccountStore(
     (state) => state.accounts
@@ -1157,7 +1157,7 @@ This is possible, but for production server data, TanStack Query usually provide
 
 For larger applications, organize a store into slices.
 
-```
+```js
 const createAccountSlice = (set) => ({
   selectedAccountId: null,
 
@@ -1180,7 +1180,7 @@ const createNotificationSlice = (set) => ({
 
 Combine the slices:
 
-```
+```js
 import { create } from "zustand";
 
 export const useAppStore = create((...args) => ({
@@ -1193,7 +1193,7 @@ export const useAppStore = create((...args) => ({
 
 Zustand supports persistence middleware.
 
-```
+```js
 import { create } from "zustand";
 
 import { persist } from "zustand/middleware";
@@ -1245,7 +1245,7 @@ This is particularly useful in enterprise applications where multiple components
 
 Suppose three components need account information:
 
-```
+```text
 Dashboard
     |
     ├── AccountSummary
@@ -1269,7 +1269,7 @@ TanStack Query addresses these concerns.
 
 ### **B. Install TanStack Query**
 
-```
+```bash
 npm install @tanstack/react-query
 ```
 
@@ -1277,7 +1277,7 @@ npm install @tanstack/react-query
 
 `main.jsx`
 
-```
+```jsx
 import React from "react";
 import ReactDOM from "react-dom/client";
 
@@ -1321,7 +1321,7 @@ Note that stale data can remain available in the cache while a background refetc
 
 ### **D. Fetch data with **`useQuery`
 
-```
+```js
 import { useQuery } from "@tanstack/react-query";
 
 async function fetchAccounts({ signal }) {
@@ -1374,7 +1374,7 @@ function AccountsPage() {
 
 Query keys identify cached data.
 
-```
+```text
 ["accounts"]
 
 ["accounts", accountId]
@@ -1390,7 +1390,7 @@ These are different cache entries.
 
 For example:
 
-```
+```js
 const { data } = useQuery({
   queryKey: ["account", accountId],
 
@@ -1408,7 +1408,7 @@ When `accountId` changes, TanStack Query identifies the corresponding query cach
 
 Suppose the application first retrieves a customer ID and then retrieves the customer's accounts.
 
-```
+```js
 const { data: customer } = useQuery({
   queryKey: ["customer"],
 
@@ -1430,7 +1430,7 @@ The accounts request starts only after the customer ID is available.
 
 Suppose the user updates an account nickname.
 
-```
+```jsx
 import {
   useMutation,
   useQueryClient
@@ -1501,7 +1501,7 @@ function AccountEditor() {
 
 After updating server data, related queries may need to be refreshed.
 
-```
+```text
 queryClient.invalidateQueries({
   queryKey: ["accounts"]
 });
@@ -1511,7 +1511,7 @@ This marks matching cached queries as stale and normally triggers refetching for
 
 For example:
 
-```
+```text
 Update Account
       |
       v
@@ -1533,7 +1533,7 @@ An optimistic update changes the UI before the server confirms the operation.
 
 Example: adding a beneficiary to a list.
 
-```
+```js
 const mutation = useMutation({
   mutationFn: addBeneficiary,
 
@@ -1585,7 +1585,7 @@ With caching, multiple components can reuse a query result.
 
 ### **Example**
 
-```
+```text
 Dashboard
     |
     ├── AccountSummary
@@ -1623,7 +1623,7 @@ These are frequently asked interview questions.
 
 Suppose:
 
-```
+```js
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -1661,7 +1661,7 @@ These settings have different purposes.
 
 You can fetch data before the user opens a page.
 
-```
+```text
 await queryClient.prefetchQuery({
   queryKey: ["accounts"],
 
@@ -1684,7 +1684,7 @@ The payment may affect:
 
 A centralized invalidation strategy can update the relevant query data.
 
-```
+```text
 queryClient.invalidateQueries({
   queryKey: ["accounts"]
 });
@@ -1702,7 +1702,7 @@ For a large application, define query keys centrally instead of scattering strin
 
 Example:
 
-```
+```js
 export const queryKeys = {
   accounts: {
     all: ["accounts"],
@@ -1774,7 +1774,7 @@ Yes, but choose clear responsibilities.
 
 Example:
 
-```
+```text
 React Application
 │
 ├── Redux Toolkit
@@ -1806,7 +1806,7 @@ This is particularly important in large applications with accounts, customers, t
 
 Suppose the API returns:
 
-```
+```json
 {
   "accounts": [
     {
@@ -1837,7 +1837,7 @@ If the customer's name changes, multiple nested objects may need to be updated.
 
 Store entities by ID and keep relationships using IDs.
 
-```
+```js
 const state = {
   customers: {
     byId: {
@@ -1883,7 +1883,7 @@ const state = {
 
 Redux Toolkit provides `createEntityAdapter` to manage normalized entity collections.
 
-```
+```js
 import {
   createEntityAdapter,
   createSlice
@@ -1934,7 +1934,7 @@ export default accountsSlice.reducer;
 
 Generate selectors:
 
-```
+```js
 export const accountSelectors =
   accountsAdapter.getSelectors(
     (state) => state.accounts
@@ -1943,7 +1943,7 @@ export const accountSelectors =
 
 Use them:
 
-```
+```js
 const accounts = useSelector(
   accountSelectors.selectAll
 );
@@ -1971,7 +1971,7 @@ Cross-feature state is information needed by multiple application features.
 
 Consider a banking application:
 
-```
+```text
 Accounts Feature
        |
        | selectedAccountId
@@ -2000,7 +2000,7 @@ The selected account may be required by:
 
 One option is Redux Toolkit.
 
-```
+```js
 const initialState = {
   selectedAccountId: null
 };
@@ -2008,7 +2008,7 @@ const initialState = {
 
 The Accounts feature dispatches:
 
-```
+```text
 dispatch(
   setSelectedAccount("ACC-101")
 );
@@ -2016,7 +2016,7 @@ dispatch(
 
 The Payments feature reads:
 
-```
+```js
 const selectedAccountId = useSelector(
   (state) => state.accounts.selectedAccountId
 );
@@ -2037,7 +2037,7 @@ Why?
 
 For example:
 
-```
+```js
 const selectedAccountId = useSelector(
   (state) => state.accounts.selectedAccountId
 );
@@ -2072,7 +2072,7 @@ Instead, expose a public interface.
 
 Example:
 
-```
+```text
 features/
 │
 ├── accounts/
@@ -2096,7 +2096,7 @@ features/
 
 The Accounts feature can expose a public hook:
 
-```
+```text
 export {
   useSelectedAccount
 } from "./hooks/useSelectedAccount";
@@ -2110,7 +2110,7 @@ This connects directly with the previous Micro Frontend topic.
 
 Suppose the banking platform has separate frontend applications:
 
-```
+```text
 Application Shell
 │
 ├── Accounts MFE
@@ -2181,7 +2181,7 @@ However, persistence should be selective.
 
 Example:
 
-```
+```js
 const persistConfig = {
   key: "root",
   storage,
@@ -2232,7 +2232,7 @@ Without appropriate request handling, the old `ABC` result could overwrite the n
 
 ### **Using AbortController with fetch**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function TransactionSearch({ searchTerm }) {
@@ -2290,7 +2290,7 @@ function TransactionSearch({ searchTerm }) {
 
 TanStack Query provides an `AbortSignal` to the query function.
 
-```
+```js
 const { data } = useQuery({
   queryKey: ["transactions", searchTerm],
 
@@ -2347,7 +2347,7 @@ Accounts · Payments · Investments · Customers
 
 ### **Suggested folder structure**
 
-```
+```text
 src/
 │
 ├── app/

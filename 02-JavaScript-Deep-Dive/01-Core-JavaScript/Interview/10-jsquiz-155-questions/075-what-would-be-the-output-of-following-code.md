@@ -19,9 +19,7 @@
 3. foo foo
 4. bar foo
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. bar bar
-
-</details>
 

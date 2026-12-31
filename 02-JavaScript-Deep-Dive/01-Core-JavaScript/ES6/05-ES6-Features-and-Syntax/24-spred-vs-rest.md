@@ -189,14 +189,10 @@ const newObj = { ...obj };
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * **Scenario A:** Throws `TypeError: obj is not iterable`. Objects do not implement `Symbol.iterator` by default, so they cannot be spread into array literals or function arguments.
 * **Scenario B:** Works correctly, producing `{ a: 1, b: 2 }`. Object spread uses internal property enumeration (`[[Enumerate]]`), not the iterator protocol.
-
-
-</details>
 
 ---
 
@@ -213,8 +209,7 @@ console.log({ ...num });
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * `[ 'H', 'e', 'l', 'l', 'o' ]`
 * `{}` (empty object)
@@ -223,9 +218,6 @@ console.log({ ...num });
 
 * Strings are iterables, so spreading `str` into an array unpacks it into individual character strings.
 * Numbers, booleans, `null`, and `undefined` do not have enumerable own properties. Spreading them into an object silent-fails gracefully and returns an empty object without throwing an error.
-
-
-</details>
 
 ---
 
@@ -244,8 +236,7 @@ console.log(configB.theme);
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * `configA.theme` $\rightarrow$ `'dark'`
 * `configB.theme` $\rightarrow$ `'light'`
@@ -253,9 +244,6 @@ console.log(configB.theme);
 **Explanation:**
 
 When keys overlap in object spreading, **the last declared property wins**. In `configA`, `defaults.theme` overwrites `'light'`. In `configB`, `'light'` overwrites `defaults.theme`.
-
-
-</details>
 
 ---
 
@@ -275,14 +263,11 @@ const brokenSum = () => {
 
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Arrow functions **do not binding their own `arguments` object**. Calling `arguments` inside an arrow function will either reference an outer enclosing function's arguments or throw a `ReferenceError`.
 
 Rest parameters (`...args`) are the modern, idiomatic solution for handling variable numbers of arguments—especially in arrow functions.
-
-
-</details>
 
 ---
 
@@ -300,11 +285,9 @@ console.log(publicPerson);
 
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `publicPerson` will be `{ id: 101, name: 'Bob', role: 'Admin' }`.
 
 This pattern is widely used in React and Node.js to strip sensitive properties or omit unwanted props before passing props down the component tree.
-
-</details>
 

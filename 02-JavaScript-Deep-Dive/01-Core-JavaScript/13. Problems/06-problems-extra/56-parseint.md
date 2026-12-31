@@ -86,8 +86,7 @@ For each element in the array:
 - `parseInt("1", 3)` → base 3, so it parses `"1"` as base 3 (`1` in base 3 equals `1` in decimal).
 - **Result**: `[0, NaN, 1, 1]`
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 console.log(parseInt(" 1")); // 1
@@ -106,9 +105,6 @@ console.log(["0", "1"].map(parseInt)); // [0, NaN]
 console.log(["0", "1", "1"].map(parseInt)); // [0, NaN, 1]
 console.log(["0", "1", "1", "1"].map(parseInt)); // [0, NaN, 1, 1]
 ```
-
-
-</details>
 
 ### Summary
 

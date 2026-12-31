@@ -5,8 +5,8 @@
 
 ## Sub-Modules
 
-- [accessibility](accessibility/) (`16` notes)
-- [html-interview-mastery](html-interview-mastery/) (`237` notes)
+- [accessibility](accessibility/README.md) (`16` notes)
+- [html-interview-mastery](html-interview-mastery/README.md) (`237` notes)
 
 ## Recommended Sequential Study Order
 

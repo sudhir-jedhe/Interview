@@ -198,15 +198,11 @@ function maskify(cardNumber) {
 console.log(maskify("1234567890123456"));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "1############3456";
 ```
-
-
-</details>
 
 #### Input (shorter than 6 digits)
 
@@ -214,15 +210,11 @@ console.log(maskify("1234567890123456"));
 console.log(maskify("12345"));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "12345";
 ```
-
-
-</details>
 
 ### Key Improvements
 

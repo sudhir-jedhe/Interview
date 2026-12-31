@@ -16,15 +16,11 @@ console.log(a);
 - The line `a[0] = "c";` attempts to modify the first character of the string `a`, but this has no effect because strings are immutable.
 - The result of the code will be the **original string** `"bfe.dev"`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 bfe.dev;
 ```
-
-
-</details>
 
 ---
 
@@ -51,17 +47,13 @@ console.log(String.raw`BFE\n.${"dev"}`);
 - Normally, a template literal would interpret `\n` as a newline, and `"dev"` would be interpolated into the string. However, `String.raw` treats the string as a "raw" string and doesn't process escape sequences like `\n` as a newline.
 - Therefore, the string will include `\n` as part of the output rather than interpreting it as a newline.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 BFE\n.dev
 ```
 
 - `\n` is not interpreted as a newline, so the literal string `\n` is printed instead.
-
-
-</details>
 
 ---
 
@@ -75,17 +67,13 @@ console.log(String.raw({ raw: "BFE" }, "d", "e", "v"));
 - The arguments `"d"`, `"e"`, and `"v"` are passed to the template literal, which will be inserted in place of any placeholders.
 - Since there are no placeholders in the template literal, the string remains unchanged except for the interpolation, which concatenates `"d"`, `"e"`, and `"v"` to the string.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 BFEdev;
 ```
 
 - Since the `{ raw: "BFE" }` object does not include any placeholders, `String.raw` simply returns the concatenation of `"BFE"` with the string `"dev"`, producing `"BFEdev"`.
-
-
-</details>
 
 ---
 

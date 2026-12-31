@@ -6,7 +6,7 @@
 
 To understand reflow and repaint, look at how the browser translates code to pixels on screen:
 
-```
+```text
 HTML  ──▶  DOM Tree
                     ╲
                      ├──▶  Render Tree  ──▶  Reflow (Layout)  ──▶  Repaint (Paint)  ──▶  Composite
@@ -242,7 +242,7 @@ React has its own rendering process, but the browser still has to calculate layo
 
 For example:
 
-```javascript
+```jsx
 function Box() {
   const [width, setWidth] = useState(200);
 

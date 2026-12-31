@@ -103,7 +103,7 @@ console.log(counter2.value()); // 0.
 
 The output will be:
 
-```
+```text
 0
 2
 1

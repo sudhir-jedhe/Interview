@@ -15,6 +15,8 @@
 
 ## 3. Self-Check
 ### Q1. `<button>` vs `<a href>` — when do you use each?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 Use **`<a>`** for navigation (changes URL / opens page) and **`<button>`** for actions (submit, open modal, toggle state).
-</details>
+

@@ -179,7 +179,7 @@ The `box-sizing` property determines how the width and height of an element are 
 
 Here’s a visual breakdown of the Box Model (using `border-box` as an example):
 
-```
+```text
 +-----------------------------+
 |          Margin              |   <- Outside space (doesn't affect size)
 |   +---------------------+    |
@@ -462,17 +462,13 @@ It makes sizing more predictable across reusable components. For example, when b
 
 Calculate the total horizontal space occupied.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 With default `content-box`:
 
 \\[ 250 + 40 + 10 + 30 = 330px \\]
 
 Answer: 330px including margins.
-
-
-</details>
 
 ### **Challenge 2: Prevent horizontal overflow**
 

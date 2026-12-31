@@ -27,3 +27,4 @@ export const firstCharacter = (str) => {
 
   return null;
 };
+```

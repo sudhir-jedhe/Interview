@@ -7,7 +7,7 @@ console.log(document.cookie);
 
 **Answer:**
 
-```
+```text
 "" (or existing non-HttpOnly cookies, but NOT sessionId)
 ```
 

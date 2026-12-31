@@ -99,8 +99,7 @@ Here is the complete guide and solution for LeetCode #2727: **Is Object Empty** 
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -119,9 +118,6 @@ var isEmpty = function(obj) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

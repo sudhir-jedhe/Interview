@@ -1,6 +1,6 @@
 # Output: Build Error or Success?
 
-```
+```text
 app/
   (marketing)/
     pricing/

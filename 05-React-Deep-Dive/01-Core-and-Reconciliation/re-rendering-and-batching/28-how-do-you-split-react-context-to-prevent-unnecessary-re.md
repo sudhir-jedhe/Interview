@@ -93,7 +93,7 @@ A component that only triggers actions (e.g., a `<ThemeToggleButton/>`) consumes
 
 Avoid creating a monolithic "Global App Context". Divide your application domain into independent providers based on **how frequently** the data changes.
 
-```
+```text
                   ┌─────────────────────────────────────┐
                   │          <AppProvider>              │
                   └──────────────────┬──────────────────┘

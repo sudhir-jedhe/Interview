@@ -24,7 +24,7 @@ Understanding their differences is important for senior JavaScript interviews, b
 
 ### **Basic examples**
 
-```
+```js
 // Number
 const price = 99.99;
 const quantity = 10;

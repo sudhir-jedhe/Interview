@@ -181,7 +181,7 @@ By default, when a parent component renders again, React also evaluates its chil
 
 Example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -282,7 +282,7 @@ This is particularly important in large applications.
 
 Instead of keeping input state in a large parent:
 
-```javascript
+```jsx
 function Parent() {
   const [text, setText] = useState("");
 
@@ -301,7 +301,7 @@ function Parent() {
 
 Isolate the input state:
 
-```javascript
+```jsx
 function FormInput() {
   const [text, setText] = useState("");
 
@@ -331,7 +331,7 @@ This avoids unnecessary rendering work without requiring memoization.
 
 Your `children` example is correct, but let's understand why it works.
 
-```javascript
+```jsx
 function ScrollWrapper({ children }) {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -378,7 +378,7 @@ The live counter updates every second.
 
 Instead of placing the live counter state in the dashboard parent, isolate it:
 
-```javascript
+```jsx
 function Dashboard() {
   return (
     <>

@@ -4,7 +4,7 @@ Senior frontend interviews use deceptively simple tasks like a Dice Roller to ex
 
 ### The Anatomy of Senior-Level Slip-ups
 
-```
+```text
 1. Math Range Arithmetic:
    Math.random()               ──▶ [0, 1)
    Math.random() * 6           ──▶ [0, 6)

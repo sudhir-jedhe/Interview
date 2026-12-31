@@ -6,7 +6,7 @@ Design event-driven microservices with Redis
 
 While both patterns decouple producers from consumers, their architectural boundary is fundamentally different:
 
-```
+```text
 Observer Pattern (Direct Coupling)
 [ Subject ] ──────── (Notifies directly) ────────> [ Observer 1 ]
      │                                            [ Observer 2 ]
@@ -34,7 +34,7 @@ Pub/Sub Pattern (Indirect Coupling via Broker)
 
 Because `EventEmitter` retains references to its listener functions, forgetting to unregister them creates retained object graphs that cannot be garbage collected.
 
-```
+```text
 EventEmitter instance ──> internal `_events` array ──> listener closure ──> large retained scope/data
 
 ```
@@ -109,7 +109,7 @@ console.log(emitter.listenerCount("data"));
 
 In distributed backend architectures, Redis can serve as a lightweight event broker using either **Redis Pub/Sub** or **Redis Streams**.
 
-```
+```text
                            ┌───> [ Inventory Service ] (Subscriber)
 [ API Gateway / Order Service ] ──(PUBLISH 'order.created')──> [ Redis Broker ] ────┼───> [ Notification Service ] (Subscriber)
                                                                                   └───> [ Analytics Service ] (Subscriber)

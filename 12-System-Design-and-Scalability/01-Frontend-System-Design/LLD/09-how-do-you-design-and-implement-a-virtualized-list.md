@@ -6,7 +6,7 @@ Standard rendering of large datasets (e.g., 10,000+ items) creates thousands of 
 
 ## 1. High-Level Concept & Mathematics
 
-```
+```text
 +---------------------------------+  <-- Total Scroll Height (e.g., 10,000 items * 50px = 500,000px)
 |         Top Padding Spacer      |
 |     (scrollTop - bufferHeight)  |

@@ -47,7 +47,7 @@ Product managers and stakeholders evaluate trade-offs based on user outcomes and
 
 When a high-value feature and significant technical debt compete for the same engineering capacity:
 
-```
+```text
                             High Business Impact
                                      │
            ┌─────────────────────────┼─────────────────────────┐

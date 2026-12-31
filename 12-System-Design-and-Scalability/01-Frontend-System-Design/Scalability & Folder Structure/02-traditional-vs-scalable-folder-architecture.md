@@ -12,7 +12,7 @@ In front-end system design, scalability is defined by **how gracefully an applic
 
 In early-stage projects, developers organize files by file type (`/components`, `/hooks`, `/pages`). This works for small apps but breaks down rapidly as teams grow.
 
-```
+```text
 /src  ❌ DO NOT DO THIS FOR LARGE APPS
   /components
     Header.tsx
@@ -36,7 +36,7 @@ In early-stage projects, developers organize files by file type (`/components`, 
 
 Modular, domain-driven design co-locates everything a feature needs—UI, hooks, state, types, and tests—within an isolated domain directory.
 
-```
+```js
 /src
   /app                     --> Global Routing, Providers, Entry Layouts
   /assets                  --> Static media, global fonts
@@ -107,7 +107,7 @@ $$\text{Global Shared Layer (/components, /lib)} \longrightarrow \text{Domain Fe
 
 When a single application grows into multiple front-end products (e.g., Customer Web App, Admin Dashboard, Mobile Web, Marketing Site), transition from a single-app feature structure to a **Monorepo Strategy**.
 
-```
+```text
 /my-company-monorepo
   /apps
     /web-client            --> Main Customer App (Next.js / Vite)

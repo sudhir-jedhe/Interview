@@ -16,8 +16,7 @@ const fn2 = fn1.bind({
 fn2();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
@@ -26,7 +25,4 @@ John
 Only the first `bind()` affects `this`.
 
 ---
-
-
-</details>
 

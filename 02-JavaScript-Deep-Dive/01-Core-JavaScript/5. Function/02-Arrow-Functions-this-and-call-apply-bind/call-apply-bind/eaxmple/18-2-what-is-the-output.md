@@ -14,17 +14,13 @@ const fn = obj.getX;
 console.log(fn());
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 ```
 
 (in strict mode)
-
-
-</details>
 
 ### Why?
 

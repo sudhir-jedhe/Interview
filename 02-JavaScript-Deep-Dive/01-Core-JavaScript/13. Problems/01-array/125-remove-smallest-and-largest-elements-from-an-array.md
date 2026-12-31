@@ -60,3 +60,4 @@ function remove(arr) {
 const newArray = [10, 5, 4, 6, 8, 1, 3, 9, 2]; 
 const result = remove(newArray); 
 console.log(result);
+```

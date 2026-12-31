@@ -48,16 +48,12 @@ promiseFailure.then(
 );
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Success
 Failure
 ```
-
-
-</details>
 
 ### Key Concepts
 
@@ -96,7 +92,7 @@ timeoutPromise.then(() => {
 
 **Output (after 3 seconds):**
 
-```
+```text
 Task started
 Task completed
 ```
@@ -328,10 +324,9 @@ Promise.race(promiseArr)
   .catch(console.log); // This will print if the first promise rejects
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Rejected async3
 ```
 
@@ -342,9 +337,6 @@ Rejected async3
 - Even though `asyncFunc1()` and `asyncFunc2()` are still pending, `Promise.race()` returns the result of the first one to settle.
 
 ---
-
-
-</details>
 
 ### 12. Working of a Generator Function
 
@@ -367,10 +359,9 @@ const sum = it.next(5); // { value: 8, done: true }
 console.log(sum.value); // 8
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 8
 ```
 
@@ -381,9 +372,6 @@ console.log(sum.value); // 8
 - The second `it.next(5)` sends the value `5`, and the generator returns the sum of `3 + 5`.
 
 ---
-
-
-</details>
 
 ### 13. Generator Function Using Another Generator Function
 
@@ -409,10 +397,9 @@ for (let value of gen1()) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 3
@@ -425,9 +412,6 @@ for (let value of gen1()) {
 - After `gen2` finishes, `gen1` continues and yields `4`.
 
 ---
-
-
-</details>
 
 ### 14. Mocking a Promise Interface
 

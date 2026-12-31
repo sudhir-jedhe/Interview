@@ -6,7 +6,7 @@ You're looking to convert between a query string and an object in JavaScript, wh
 
 A query string is a part of a URL that starts after the `?` character and contains key-value pairs, separated by `&`. For example:
 
-```
+```text
 https://example.com?page=1&count=10&sort=desc
 ```
 
@@ -53,7 +53,7 @@ const params = { page: "1", count: "10", sort: "desc" };
 
 Into a string like this:
 
-```
+```text
 ?page=1&count=10&sort=desc
 ```
 

@@ -19,6 +19,8 @@
 ```js
 console.log(["1", "2", "3"].map(parseInt));
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `[1, NaN, NaN]` — `map` passes `(value, index)` so `parseInt("2", 1)` and `parseInt("3", 2)` use invalid radices! Use `.map(Number)`.
-</details>
+

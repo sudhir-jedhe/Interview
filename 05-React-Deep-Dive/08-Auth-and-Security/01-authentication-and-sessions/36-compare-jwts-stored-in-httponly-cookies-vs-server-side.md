@@ -676,8 +676,7 @@ An attacker obtains your JWT signing secret or private key.
 
 They may be able to generate forged tokens.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 1. Identify the compromised signing key.
 2. Stop signing tokens with that key.
@@ -704,9 +703,6 @@ The verifier selects an explicitly trusted public key based on the `kid`.
 For emergency key compromise, remove the compromised key from the trusted verification set. A normal planned rotation may temporarily support old and new verification keys, but a compromised key must not remain trusted merely for backward compatibility.
 
 **Senior-level point:** Key rotation and key compromise are different scenarios. Planned rotation can allow overlap; emergency compromise requires immediate rejection of the compromised key.
-
-
-</details>
 
 ## **5. An administrator removes a user's role. How quickly does it apply?**
 

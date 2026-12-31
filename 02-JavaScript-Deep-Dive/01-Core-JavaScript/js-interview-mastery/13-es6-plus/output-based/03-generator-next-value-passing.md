@@ -14,7 +14,7 @@ console.log(it.next(20));
 
 **Answer:**
 
-```
+```text
 { value: 1, done: false }
 { value: 11, done: false }
 { value: 30, done: true }

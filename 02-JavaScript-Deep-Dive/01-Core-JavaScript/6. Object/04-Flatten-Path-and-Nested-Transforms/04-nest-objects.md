@@ -44,8 +44,7 @@ console.log(JSON.stringify(nestedComments, null, 2));
 
 3. The **`nestedComments`** is the result of calling the `nest` function on the `comments` array, which produces a hierarchical structure.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 When you run this code, the following nested structure will be logged to the console:
 
@@ -81,9 +80,6 @@ When you run this code, the following nested structure will be logged to the con
   }
 ]
 ```
-
-
-</details>
 
 ### Key Points
 

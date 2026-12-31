@@ -42,8 +42,7 @@ const result = Object.fromEntries(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -53,9 +52,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # 2. Using `reduce()`
 
@@ -86,8 +82,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -97,9 +92,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 # 3. Remove False from Array
 
@@ -119,8 +111,7 @@ const result = arr.filter(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -131,9 +122,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # 4. Recursive Removal (Nested Objects)
 
@@ -153,8 +141,7 @@ const data = {
 };
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function removeFalse(obj) {
@@ -183,11 +170,7 @@ function removeFalse(obj) {
 }
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -201,9 +184,6 @@ function removeFalse(obj) {
 ```
 
 ***
-
-
-</details>
 
 # 5. Remove All Falsy Values
 
@@ -235,8 +215,7 @@ const result = Object.fromEntries(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -247,9 +226,6 @@ console.log(result);
 ⚠️ This removes more than just `false`.
 
 ***
-
-
-</details>
 
 # 6. React Example
 
@@ -271,8 +247,7 @@ const payload = Object.fromEntries(
 console.log(payload);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -282,9 +257,6 @@ console.log(payload);
 ```
 
 ***
-
-
-</details>
 
 # Interview Comparison
 

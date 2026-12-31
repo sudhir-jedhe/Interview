@@ -6,7 +6,7 @@ Achieving secure HTTP communication requires controls at the **Transport Layer (
 
 ## 1. Architectural Pillars of Secure HTTP Communication
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                            CLIENT (BROWSER / SPA)                           │
 │                                                                             │

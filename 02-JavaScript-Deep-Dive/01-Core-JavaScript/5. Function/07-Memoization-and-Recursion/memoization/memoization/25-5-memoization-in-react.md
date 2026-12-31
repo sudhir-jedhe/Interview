@@ -37,7 +37,7 @@ Without `useMemo`, filtering and sorting run again on every parent render.
 
 ### **Without useMemo**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function ProductDashboard({ products }) {
@@ -76,7 +76,7 @@ Typing into the notes input causes the component to render again and repeats the
 
 ### **With useMemo**
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function ProductDashboard({ products }) {
@@ -132,7 +132,7 @@ Consider a parent passing an event handler to a child.
 
 Without `useCallback`:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -165,7 +165,7 @@ console.log(first === second); // false
 
 ### **With useCallback**
 
-```javascript
+```jsx
 import { useCallback, useState } from "react";
 
 function Parent() {
@@ -199,7 +199,7 @@ Also, `useCallback` does not automatically prevent a child from rendering. It is
 
 `React.memo` is a higher-order component that creates a memoized version of a component.
 
-```javascript
+```jsx
 import React from "react";
 
 const Child = React.memo(({ onClick }) => {
@@ -215,7 +215,7 @@ const Child = React.memo(({ onClick }) => {
 
 Parent:
 
-```javascript
+```jsx
 import { useCallback, useState } from "react";
 
 function Parent() {
@@ -260,7 +260,7 @@ A new object is created every render. Therefore, the props are not shallowly equ
 
 A better approach:
 
-```javascript
+```jsx
 const user = useMemo(() => ({
   name: "John"
 }), []);

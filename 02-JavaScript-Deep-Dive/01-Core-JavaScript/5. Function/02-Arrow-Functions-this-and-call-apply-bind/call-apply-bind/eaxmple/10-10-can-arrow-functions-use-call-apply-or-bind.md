@@ -18,7 +18,7 @@ obj.arrow.call({ name: "Alice" });
 
 Output:
 
-```
+```text
 Global
 ```
 

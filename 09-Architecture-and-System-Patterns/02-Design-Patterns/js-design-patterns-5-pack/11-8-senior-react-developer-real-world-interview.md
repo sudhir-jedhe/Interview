@@ -22,15 +22,11 @@
 
 ### **Q6. What is the difference between Factory and Strategy?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Factory focuses on object creation. Strategy focuses on selecting interchangeable algorithms or behaviors.
 
 For example, a payment factory creates a UPI or card payment handler, while the Strategy Pattern defines how each payment handler processes a payment.
-
-
-</details>
 
 ### **Q7. Can we combine Factory and Strategy?**
 
@@ -38,11 +34,7 @@ For example, a payment factory creates a UPI or card payment handler, while the 
 
 ### **Q8. Which design patterns have you used in React applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I have used factory-style component registries for dynamic dashboard widgets, strategy-based implementations for configurable business rules, observer-style subscriptions for shared state updates, and dependency injection through props and Context for reusable services.
-
-
-</details>
 

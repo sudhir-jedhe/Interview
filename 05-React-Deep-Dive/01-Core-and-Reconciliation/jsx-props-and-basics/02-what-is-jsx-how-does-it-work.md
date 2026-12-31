@@ -8,7 +8,7 @@
 
 JSX undergoes a two-step lifecycle: build-time compilation into plain JavaScript function calls, followed by runtime evaluation into in-memory Virtual DOM objects.
 
-```
+```text
        [JSX Code]
   <div className="card">
     <h1>Hello</h1>

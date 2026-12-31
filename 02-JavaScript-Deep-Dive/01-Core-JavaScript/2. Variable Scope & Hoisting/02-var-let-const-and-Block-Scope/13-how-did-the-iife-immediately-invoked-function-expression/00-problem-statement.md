@@ -43,7 +43,7 @@ for (var i = 0; i < 3; i++) {
 
 Each iteration invokes the outer IIFE immediately, producing an isolated lexical environment record that gets captured by the inner timer callback:
 
-```
+```js
 [ Global / Outer Scope: var i = 3 ]
        │
        ├─► IIFE Scope 0: [ j = 0 ] ◄── Captured by Closure 0 (logs 0)
@@ -117,7 +117,7 @@ The key concept:
 
 Consider this ES5 code:
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(function () {
     console.log(i);
@@ -125,10 +125,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 3
 3
@@ -142,12 +141,9 @@ Why?
 4. By then, `i` has become `3`.
 5. Every callback reads the current value of the same binding.
 
-
-</details>
-
 ## **2. Solution: Using an IIFE**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   (function (j) {
     setTimeout(function () {
@@ -157,23 +153,19 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
 ```
 
-
-</details>
-
 ### **How does it work?**
 
 Let's break down this syntax:
 
-```
+```text
 (function (j) {
   // Function body
 })(i);

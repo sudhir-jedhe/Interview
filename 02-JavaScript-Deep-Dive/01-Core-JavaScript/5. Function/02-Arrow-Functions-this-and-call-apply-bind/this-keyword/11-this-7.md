@@ -133,8 +133,7 @@ console.log((obj.c = obj.b)());
 
 ---
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 1; // obj.b() as a method of obj (this refers to obj)
@@ -144,9 +143,6 @@ undefined; // (3, obj["b"])() - obj.b is called without a context (this refers t
 1; // obj.b() as a method of obj (this refers to obj)
 1; // (obj.c = obj.b)() - obj.b is called as a method of obj (this refers to obj)
 ```
-
-
-</details>
 
 ### Summary
 

@@ -8,7 +8,7 @@ Together, they directly reduce **Network Transfer Time**, decrease **Time to Fir
 
 While both techniques make files smaller, they operate at different stages of the build and delivery pipeline:
 
-```
+```js
 [ Unminified Source Code ]
            │
            ▼
@@ -100,7 +100,7 @@ Once files are minified, they are compressed using **lossless stream compression
 * Uses a **120 KB built-in static dictionary** containing common web strings (`<html>`, `display: flex`, `querySelector`, `document`).
 * **Performance Gain:** Brotli yields **15% to 25% smaller file sizes** for JavaScript and CSS compared to Gzip at equivalent levels.
 
-```
+```text
                            COMPRESSION RATIO COMPARISON
 
    Uncompressed JS       [====================================]  100% (400 KB)
@@ -123,7 +123,7 @@ Compressing large bundles on-the-fly on every HTTP request consumes significant 
 * Generate pre-compressed `.js.br` and `.js.gz` files alongside minified assets during your build process.
 * Configure Nginx or Cloudflare to serve pre-compressed Brotli files using `brotli_static on;`.
 
-```
+```text
 # Example Nginx Static Brotli Configuration
 location ~* \.(js|css|svg|json)$ {
     brotli_static on; # Serves .br file directly if present

@@ -60,8 +60,7 @@ console.log(4);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -74,9 +73,6 @@ timeout
 ```
 
 ---
-
-
-</details>
 
 ### Step-by-Step Event Loop Walkthrough
 
@@ -137,8 +133,7 @@ console.log(4);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -151,9 +146,6 @@ timeout
 ```
 
 ---
-
-
-</details>
 
 ### Where the Microtask Boundaries Are Placed
 

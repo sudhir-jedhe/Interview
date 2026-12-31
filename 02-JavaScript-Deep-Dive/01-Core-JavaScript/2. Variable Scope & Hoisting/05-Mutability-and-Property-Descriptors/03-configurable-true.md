@@ -91,7 +91,7 @@ Your notes explain the main concept correctly. Let's explore the property descri
 
 Example:
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "role", {
@@ -112,7 +112,7 @@ This is an important interview distinction.
 
 **Using an object literal:**
 
-```
+```js
 const user = {
   name: "Sudhir"
 };
@@ -124,7 +124,7 @@ console.log(
 
 Output:
 
-```
+```text
 {
   value: "Sudhir",
   writable: true,
@@ -135,7 +135,7 @@ Output:
 
 **Using **`Object.defineProperty()`**:**
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "name", {
@@ -149,7 +149,7 @@ console.log(
 
 Output:
 
-```
+```text
 {
   value: "Sudhir",
   writable: false,
@@ -164,7 +164,7 @@ Output:
 
 ### **A. Deleting a property**
 
-```
+```js
 const account = {};
 
 Object.defineProperty(account, "accountId", {
@@ -180,7 +180,7 @@ The property can be deleted because `configurable` is true.
 
 ### **B. Changing descriptor attributes**
 
-```
+```js
 const account = {};
 
 Object.defineProperty(account, "accountId", {
@@ -212,7 +212,7 @@ JavaScript supports two main property types:
 
 With `configurable: true`, you can convert one type into the other.
 
-```
+```js
 const product = {};
 
 Object.defineProperty(product, "price", {
@@ -238,7 +238,7 @@ Notice that the old `writable` attribute no longer applies. Accessor properties 
 
 Let's examine the restrictions.
 
-```
+```js
 "use strict";
 
 const user = {};
@@ -253,13 +253,13 @@ Object.defineProperty(user, "role", {
 
 **Attempt 1: Delete the property**
 
-```
+```text
 delete user.role; // TypeError
 ```
 
 **Attempt 2: Change enumerable**
 
-```
+```text
 Object.defineProperty(user, "role", {
   enumerable: false
 }); // TypeError
@@ -267,7 +267,7 @@ Object.defineProperty(user, "role", {
 
 **Attempt 3: Change the property value**
 
-```
+```js
 user.role = "customer";
 
 console.log(user.role); // customer
@@ -277,7 +277,7 @@ This works because `writable` is still true.
 
 **Attempt 4: Convert data property into accessor property**
 
-```
+```text
 Object.defineProperty(user, "role", {
   get() {
     return "customer";
@@ -293,7 +293,7 @@ This is a particularly interesting senior-level interview question.
 
 Even when `configurable` is false, JavaScript allows a writable data property to transition from `writable: true` to `writable: false`.
 
-```
+```js
 const account = {};
 
 Object.defineProperty(account, "balance", {
@@ -312,7 +312,7 @@ console.log(account.balance); // 5000
 
 But reversing it is not allowed:
 
-```
+```text
 Object.defineProperty(account, "balance", {
   writable: true
 }); // TypeError
@@ -332,7 +332,7 @@ These three attributes serve different purposes.
 
 Example demonstrating all three:
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -361,7 +361,7 @@ There are still JavaScript rules governing valid descriptors.
 
 For example, changing a property from a data property to an accessor property is allowed when configurable is true, but you cannot specify both `value` and `get` in the same descriptor.
 
-```
+```js
 const obj = {};
 
 Object.defineProperty(obj, "name", {
@@ -392,7 +392,7 @@ A descriptor cannot simultaneously define a data value and an accessor getter/se
 
 Example:
 
-```
+```js
 const account = {
   balance: 5000
 };
@@ -415,7 +415,7 @@ The existing `balance` property cannot be deleted or reconfigured, but its value
 
 Imagine a financial application where the API version should not accidentally be changed after initialization.
 
-```
+```js
 const applicationConfig = {
   environment: "production"
 };
@@ -440,7 +440,7 @@ This is useful for preventing accidental changes to application metadata. It is 
 
 Consider:
 
-```
+```jsx
 import { useState } from "react";
 
 function Account() {
@@ -465,7 +465,7 @@ This mutates the existing state object and passes the same reference back to Rea
 
 A better implementation:
 
-```
+```js
 function updateBalance() {
   setAccount(previous => ({
     ...previous,
@@ -510,7 +510,7 @@ No. It only restricts the specific property. Use `Object.preventExtensions()` or
 
 Use:
 
-```
+```text
 Object.getOwnPropertyDescriptor(obj, "propertyName");
 ```
 
@@ -642,13 +642,13 @@ All three are important when working with property descriptors, immutability, Ja
 
 **Syntax:**
 
-```
+```text
 Object.defineProperty(object, propertyName, descriptor);
 ```
 
 Example:
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -684,7 +684,7 @@ Remember:
 
 ### **Example: Updating an existing property**
 
-```
+```js
 const account = {
   balance: 5000
 };
@@ -700,7 +700,7 @@ When updating an existing property, omitted descriptor attributes retain their c
 
 This distinction is important:
 
-```
+```js
 const account = {};
 
 Object.defineProperty(account, "balance", {
@@ -714,7 +714,7 @@ console.log(
 
 Output:
 
-```
+```text
 {
   value: 5000,
   writable: false,
@@ -729,7 +729,7 @@ Output:
 
 **Syntax:**
 
-```
+```text
 Object.defineProperties(object, {
   property1: descriptor1,
   property2: descriptor2
@@ -738,7 +738,7 @@ Object.defineProperties(object, {
 
 Example:
 
-```
+```js
 const account = {};
 
 Object.defineProperties(account, {
@@ -780,7 +780,7 @@ Suppose you are creating an account object with:
 * Account type: Read-only.
 * Internal metadata: Non-enumerable.
 
-```
+```js
 const account = {};
 
 Object.defineProperties(account, {
@@ -832,13 +832,13 @@ This method retrieves the descriptor of a specific own property.
 
 **Syntax:**
 
-```
+```text
 Object.getOwnPropertyDescriptor(object, propertyName);
 ```
 
 Example:
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "name", {
@@ -856,7 +856,7 @@ console.log(descriptor);
 
 Output:
 
-```
+```text
 {
   value: "Sudhir",
   writable: false,
@@ -869,7 +869,7 @@ It returns a new descriptor object containing the property's descriptor informat
 
 ### **Example: Checking whether a property is writable**
 
-```
+```js
 const account = {
   balance: 5000
 };
@@ -886,7 +886,7 @@ if (descriptor.writable) {
 
 Output:
 
-```
+```text
 Balance can be modified
 ```
 
@@ -894,7 +894,7 @@ Balance can be modified
 
 `Object.getOwnPropertyDescriptor()` only checks an object's own properties. It does not return inherited property descriptors.
 
-```
+```js
 const parent = {
   role: "admin"
 };
@@ -910,7 +910,7 @@ console.log(child.role); // admin
 
 To inspect the inherited descriptor:
 
-```
+```js
 console.log(
   Object.getOwnPropertyDescriptor(parent, "role")
 );
@@ -940,7 +940,7 @@ Let's combine all three methods in one real-world example.
 
 **Requirement:** Create a financial account object, protect its account ID, allow balance changes, and inspect its property descriptors.
 
-```
+```js
 const account = {};
 
 Object.defineProperties(account, {
@@ -994,7 +994,7 @@ Another important use case is controlling access to a property.
 
 For example, instead of allowing direct balance modification, expose a getter and setter with validation.
 
-```
+```js
 const account = {
   _balance: 5000
 };
@@ -1044,7 +1044,7 @@ These methods often appear in senior JavaScript interviews.
 
 ### **Example: Inspecting all descriptors**
 
-```
+```js
 const user = {
   name: "Sudhir",
   age: 30
@@ -1064,7 +1064,7 @@ This retrieves descriptors for `name`, `age`, and `id`, including the non-enumer
 
 ### `Object.defineProperty()`** vs **`Reflect.defineProperty()`
 
-```
+```js
 const user = {};
 
 const result = Reflect.defineProperty(user, "id", {
@@ -1264,7 +1264,7 @@ Interview-ready response:
 
 ## **Quick revision cheat sheet**
 
-```
+```text
 // Define one property
 Object.defineProperty(obj, "id", {
   value: 101,

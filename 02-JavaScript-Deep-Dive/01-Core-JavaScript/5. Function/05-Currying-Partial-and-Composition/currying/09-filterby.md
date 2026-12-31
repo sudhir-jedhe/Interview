@@ -388,7 +388,7 @@ const employeesNamedJohn =
 
 In React:
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function EmployeeDashboard({ employees }) {

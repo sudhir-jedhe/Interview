@@ -62,7 +62,7 @@ flowchart LR
 8. [08-symbols-vs-private-class-fields-in-js.md](02-Classes/08-symbols-vs-private-class-fields-in-js.md)
 9. [09-backbone-model-class.md](02-Classes/09-backbone-model-class.md)
 10. [10-how-do-private-methods-private-getters-setters-and.md](02-Classes/10-how-do-private-methods-private-getters-setters-and.md)
-- *…plus 12 more files inside [02-Classes/](02-Classes/)*
+- *…plus 12 more files inside [02-Classes/](02-Classes/README.md)*
 
 ### Lesson 3 — 03-Prototypes
 - **Folder Guide:** [03-Prototypes/README.md](03-Prototypes/README.md)
@@ -76,13 +76,13 @@ flowchart LR
 8. [08-overridesetter.md](03-Prototypes/08-overridesetter.md)
 9. [09-whats-protype.md](03-Prototypes/09-whats-protype.md)
 10. [10-string-prototype-trim.md](03-Prototypes/10-string-prototype-trim.md)
-- *…plus 14 more files inside [03-Prototypes/](03-Prototypes/)*
-- **Subfolders:** [11-await-does-not-work-as-expected-inside-array-prototype/](03-Prototypes/11-await-does-not-work-as-expected-inside-array-prototype/) · [22-object-create/](03-Prototypes/22-object-create/) · [New folder/](03-Prototypes/New%20folder/) · [difference/](03-Prototypes/difference/)
+- *…plus 14 more files inside [03-Prototypes/](03-Prototypes/README.md)*
+- **Subfolders:** [11-await-does-not-work-as-expected-inside-array-prototype/](03-Prototypes/11-await-does-not-work-as-expected-inside-array-prototype/README.md) · [22-object-create/](03-Prototypes/22-object-create/README.md) · [New folder/](03-Prototypes/New%20folder/) · [difference/](03-Prototypes/difference/)
 
 ### Lesson 4 — 04-Symbols-and-Decorators
 1. [01-symbol.md](04-Symbols-and-Decorators/01-symbol.md)
 2. [02-decorator.md](04-Symbols-and-Decorators/02-decorator.md)
-- **Subfolders:** [Symbol/](04-Symbols-and-Decorators/Symbol/)
+- **Subfolders:** [Symbol/](04-Symbols-and-Decorators/Symbol/README.md)
 
 ### Lesson 5 — 05-ES6-Features-and-Syntax
 - **Folder Guide:** [05-ES6-Features-and-Syntax/README.md](05-ES6-Features-and-Syntax/README.md)
@@ -96,7 +96,7 @@ flowchart LR
 8. [08-iterable.md](05-ES6-Features-and-Syntax/08-iterable.md)
 9. [09-export.md](05-ES6-Features-and-Syntax/09-export.md)
 10. [10-for-of-for-in.md](05-ES6-Features-and-Syntax/10-for-of-for-in.md)
-- *…plus 27 more files inside [05-ES6-Features-and-Syntax/](05-ES6-Features-and-Syntax/)*
+- *…plus 27 more files inside [05-ES6-Features-and-Syntax/](05-ES6-Features-and-Syntax/README.md)*
 
 ---
 

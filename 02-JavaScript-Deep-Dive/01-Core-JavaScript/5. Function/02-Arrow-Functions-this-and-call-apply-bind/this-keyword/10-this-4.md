@@ -45,7 +45,7 @@ console.log(a + this.a); // "21"
 
 ### Output of the first IIFE
 
-```
+```text
 NaN
 21
 ```
@@ -95,15 +95,14 @@ console.log(name + this.name); // "21"
 
 ### Output of the second IIFE
 
-```
+```text
 NaN
 21
 ```
 
 ---
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 NaN;
@@ -111,9 +110,6 @@ NaN;
 NaN;
 21;
 ```
-
-
-</details>
 
 ### Summary
 

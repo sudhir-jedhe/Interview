@@ -31,8 +31,7 @@ console.log(parsedObject);
 - **`URLSearchParams(queryString)`**: This built-in object parses the query string and provides easy access to the parameters.
 - **`for...of` loop**: Iterates over all key-value pairs (`[key, value]`) from the `URLSearchParams` object, adding them to the `result` object.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -41,9 +40,6 @@ console.log(parsedObject);
   "city": "New York"
 }
 ```
-
-
-</details>
 
 #### Pros
 
@@ -90,8 +86,7 @@ console.log(params); // { foo: "bar", baz: "qux" }
 - **`.split("=")`**: Splits each key-value pair by the `=` character to separate keys and values.
 - **Populating the `params` object**: Iterates through the array of key-value pairs and adds them to the `params` object.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -99,9 +94,6 @@ console.log(params); // { foo: "bar", baz: "qux" }
   "baz": "qux"
 }
 ```
-
-
-</details>
 
 #### Pros
 

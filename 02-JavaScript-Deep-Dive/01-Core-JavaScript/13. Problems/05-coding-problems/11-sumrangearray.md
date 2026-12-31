@@ -14,13 +14,13 @@ Given an array `nums`, the **prefix sum array** `prefixSum` is an array where ea
 
 For example, given the array:
 
-```
+```text
 nums = [-2, 0, 3, -5, 2, -1]
 ```
 
 The prefix sum array will look like this:
 
-```
+```text
 prefixSum = [0, -2, -2, 1, -4, -2, -3]
 ```
 

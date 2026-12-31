@@ -1205,8 +1205,7 @@ console.log(result.errors);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 [
@@ -1220,9 +1219,6 @@ console.log(result.errors);
 ```
 
 ---
-
-
-</details>
 
 ### Capabilities Provided
 

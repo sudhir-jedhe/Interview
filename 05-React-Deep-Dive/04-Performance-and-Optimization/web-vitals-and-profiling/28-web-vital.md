@@ -725,7 +725,7 @@ export default function ImageProcessor() {
 
 ### Memory Lifecycle Comparison
 
-```
+```text
 STANDARD COPYING (No Transferables)
 Main Thread: [ 100 MB Buffer ] ──(Clones Memory)──► Worker Thread: [ 100 MB Buffer ]
 Total RAM Allocated: 200 MB

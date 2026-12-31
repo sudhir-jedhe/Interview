@@ -59,15 +59,11 @@ const filteredNumbers = arr1.multiFilter((e) => typeof e === "number");
 console.log(JSON.stringify(filteredNumbers));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 [[1,[2,[3]]]]
 ```
-
-
-</details>
 
 ---
 
@@ -81,15 +77,11 @@ const filteredStrings = arr2.multiFilter((e) => typeof e === "string");
 console.log(JSON.stringify(filteredStrings));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 [[[["foo"]],"bar"]]
 ```
-
-
-</details>
 
 ### **Explanation**
 

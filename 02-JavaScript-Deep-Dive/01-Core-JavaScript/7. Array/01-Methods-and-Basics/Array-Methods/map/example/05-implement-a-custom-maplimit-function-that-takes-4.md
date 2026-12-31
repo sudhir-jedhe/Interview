@@ -32,7 +32,6 @@ function mapLimit(inputs, limit, iterateeFn, callback) {
     executeMap(inputs, limit, iterateeFn).then(results => callback(results));
   }
 
-
   async function executeMap(inputs, limit, iterateeFn) {
     let results = [];
     let i = 0;
@@ -202,8 +201,7 @@ mapLimit(
 );
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 [1, 4, 9, 16, 25]
@@ -212,9 +210,6 @@ mapLimit(
 Only **2 async operations run simultaneously**.
 
 ***
-
-
-</details>
 
 # Solution
 
@@ -497,8 +492,7 @@ async function fetchUser(id) {
 })();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -513,9 +507,6 @@ async function fetchUser(id) {
 Only **2 requests run concurrently**.
 
 ***
-
-
-</details>
 
 # Error Handling in `mapLimit`
 
@@ -1207,8 +1198,7 @@ const result = await mapLimit(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1223,9 +1213,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # 2. `mapLimit()` with Progress Reporting
 
@@ -1510,8 +1497,7 @@ Here is the complete guide and solution for LeetCode #2721: **Execute Asynchrono
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -1551,9 +1537,6 @@ var promiseAll = function(functions) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

@@ -180,12 +180,11 @@ vDocument.appendChild(body);                    // Appends body to the root (htm
 vDocument.render();                             // Renders the final structure
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 After calling `vDocument.render()`, the expected output will be:
 
-```
+```html
 <html>
     <body>
         <div>
@@ -200,9 +199,6 @@ After calling `vDocument.render()`, the expected output will be:
     </body>
 </html>
 ```
-
-
-</details>
 
 ### Explanation
 

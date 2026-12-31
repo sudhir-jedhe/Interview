@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2629: **Function Compositi
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -30,9 +29,6 @@ var compose = function(functions) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 
@@ -111,8 +107,7 @@ Here is the complete guide and solution for LeetCode #2626: **Array Reduce Trans
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -136,9 +131,6 @@ var reduce = function(nums, fn, init) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

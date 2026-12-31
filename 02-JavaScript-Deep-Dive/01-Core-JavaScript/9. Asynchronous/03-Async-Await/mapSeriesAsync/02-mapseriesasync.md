@@ -120,10 +120,9 @@ numPromise1
   .catch(() => console.log("no success"));
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 2
 4
 6
@@ -134,9 +133,6 @@ success: [2, 4, 6, 8, 10]
 
 - Each number is printed after a delay of 2 seconds.
 - After all items are processed, the promise resolves with the array `[2, 4, 6, 8, 10]`.
-
-
-</details>
 
 ---
 
@@ -162,10 +158,9 @@ numPromise2
   .catch(() => console.log("no success"));
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 2
 4
 6
@@ -175,9 +170,6 @@ no success
 
 - Numbers are processed sequentially, but when the number `8` is reached (from doubling `4`), the callback is called with an error, causing the entire process to fail.
 - The promise is rejected, and "no success" is logged.
-
-
-</details>
 
 ---
 

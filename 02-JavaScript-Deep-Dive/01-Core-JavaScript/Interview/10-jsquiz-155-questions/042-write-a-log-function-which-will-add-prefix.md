@@ -4,7 +4,7 @@
 
 For example, If you log `console.log("Some message")` then output should be **(your message) Some message**
 
- <details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Logging error message or some informative message is always required when you dealing with client side JavaScript using console.log method. Some time you want to add some prefix to identify message generated log from your application hence you would like to prefix your app name in every console.log.
 
@@ -28,6 +28,4 @@ function appLog() {
 appLog("Some error message");
 //output of above console: 'your app name Some error message'
 ```
-
-</details>
 

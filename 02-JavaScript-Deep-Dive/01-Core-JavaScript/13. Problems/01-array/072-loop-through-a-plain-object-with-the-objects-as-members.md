@@ -56,3 +56,4 @@ const person = {
 Object.values(person).forEach((obj) => {
   console.log("name :" + obj.name, "age :" + obj.age);
 });
+```

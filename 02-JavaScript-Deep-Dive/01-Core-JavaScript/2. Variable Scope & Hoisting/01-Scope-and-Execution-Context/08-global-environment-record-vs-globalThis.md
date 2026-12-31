@@ -10,7 +10,7 @@ The **Global Object** is a physical JavaScript object with properties, while the
 
 In ECMAScript, the **Global Environment Record** is a composite record containing two sub-records:
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        Global Environment Record                       │
 ├────────────────────────────────────────────────────────────────────────┤

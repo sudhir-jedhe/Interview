@@ -1070,7 +1070,7 @@ Here is how I architect the state management and data layer.
 
 Mixing UI state with server data leads to stale UI, race conditions, and massive re-render storms. I separate them into two distinct operational layers:
 
-```
+```text
                           ┌────────────────────────────────────────────────────────┐
                           │                   React Application                    │
                           └───────────────────────────┬────────────────────────────┘
@@ -1109,7 +1109,7 @@ Mixing UI state with server data leads to stale UI, race conditions, and massive
 
 To support live collaboration (e.g., User A moves a Kanban card, User B sees it move instantly without refreshing), I use a **Hybrid Real-Time Architecture**:
 
-```
+```text
                        ┌──────────────────────────────────────────────┐
                        │           Real-Time Data Engine              │
                        └──────┬────────────────────────────────┬──────┘
@@ -1181,7 +1181,7 @@ For enterprise-grade UX, interactions like dragging a card must feel instantaneo
 
 When a user updates an item (e.g., changes a card's priority or moves it across columns), we execute an **Optimistic Mutation Pipeline**:
 
-```
+```text
 [User Action] ──► Cancel Active Queries ──► Snapshot Previous Cache ──► Mutate Cache Optimistically (0ms)
                                                                                   │
                                             ┌─────────────────────────────────────┴─────────────────────────────────────┐

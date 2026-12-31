@@ -34,7 +34,6 @@ Modifying the observed element's own size synchronously inside the callback trig
 
 ## 4. Self-Check Question
 ### Q1. Why can a sidebar collapsing break a chart that only listens to `window.resize`?
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 The browser viewport width never changed—only the chart container's width changed. `ResizeObserver` fires whenever the observed **element box** changes size.
-</details>

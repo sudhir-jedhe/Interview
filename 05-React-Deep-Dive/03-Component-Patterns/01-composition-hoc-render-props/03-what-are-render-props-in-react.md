@@ -749,7 +749,7 @@ The function can receive internal state, calculated values, or event handlers.
 
 For example:
 
-```javascript
+```jsx
 
 function MouseTracker({ render }) {
   const [position, setPosition] = useState({
@@ -893,7 +893,7 @@ It matters when:
 
 You can stabilize the function with `useCallback`:
 
-```javascript
+```jsx
 const renderPosition = useCallback(
   (position) => <Display position={position} />,
   []
@@ -955,7 +955,7 @@ This is an important correction.
 
 For example, Radix Dialog commonly uses:
 
-```javascript
+```html
 <Dialog.Root>
   <Dialog.Trigger>Open</Dialog.Trigger>
   <Dialog.Content>
@@ -1064,7 +1064,7 @@ Your migration approach is correct, with one important principle:
 
 **Extract the underlying logic first, then let different APIs consume it.**
 
-```javascript
+```jsx
 
 function useMousePosition() {
   const [position, setPosition] = useState({
@@ -1120,7 +1120,7 @@ Here are practical examples that are useful in senior interviews.
 
 One particularly useful case is a reusable autocomplete component:
 
-```javascript
+```jsx
 <Autocomplete
   items={users}
   renderItem={(user, isSelected) => (

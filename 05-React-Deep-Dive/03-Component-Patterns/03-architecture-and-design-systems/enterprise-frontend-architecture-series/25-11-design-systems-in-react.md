@@ -54,7 +54,7 @@ Design tokens store reusable design values.
 
 Example:
 
-```
+```css
 :root {
   /* Colors */
   --color-primary: #155eef;
@@ -80,7 +80,7 @@ Example:
 
 Usage:
 
-```
+```css
 .primary-button {
   background: var(--color-primary);
   padding: var(--spacing-sm) var(--spacing-md);
@@ -93,7 +93,7 @@ Usage:
 
 Button:
 
-```
+```jsx
 function Button({
   variant = "primary",
   children,
@@ -114,7 +114,7 @@ function Button({
 
 Usage:
 
-```
+```html
 <Button variant="primary">
   Save
 </Button>
@@ -136,7 +136,7 @@ Storybook is a tool for developing, documenting, and testing UI components indep
 
 Example stories:
 
-```
+```js
 import Button from "./Button";
 
 export default {

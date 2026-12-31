@@ -57,18 +57,14 @@ for (let item of myList) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 First
 Second
 Third
 Last
 ```
-
-
-</details>
 
 ### 2. **SpecialList Class Example**
 
@@ -120,8 +116,7 @@ for (let item of myList.values()) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 // First loop: Logs all items in the array
@@ -135,9 +130,6 @@ for (let item of myList.values()) {
 'dolor sit amet'
 'adipiscing elit'
 ```
-
-
-</details>
 
 ### Key Takeaways
 

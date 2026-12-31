@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[CHECKOUT sTEPPER/](CHECKOUT%20sTEPPER/) · [Counter/](Counter/) · [CustomTimePicker/](CustomTimePicker/) · [DatePicker/](DatePicker/) · [Dropdown/](Dropdown/) · [FolderToggle/](FolderToggle/) · [ImageCarousel/](ImageCarousel/) · [Job Portal Form/](Job%20Portal%20Form/) · [LoadingIndicator/](LoadingIndicator/) · [Login App/](Login%20App/) · [PhoneInput/](PhoneInput/) · [Stepper/](Stepper/) · [Table Component/](Table%20Component/) · [Timer/](Timer/) · [Todolist/](Todolist/) · [Virtuliazed/](Virtuliazed/) · [chessBoard/](chessBoard/) · [pixelArtGrid/](pixelArtGrid/) · [useDocVisible/](useDocVisible/)
+[CHECKOUT sTEPPER/](CHECKOUT%20sTEPPER/) · [Counter/](Counter/README.md) · [CustomTimePicker/](CustomTimePicker/) · [DatePicker/](DatePicker/) · [Dropdown/](Dropdown/) · [FolderToggle/](FolderToggle/) · [ImageCarousel/](ImageCarousel/) · [Job Portal Form/](Job%20Portal%20Form/) · [LoadingIndicator/](LoadingIndicator/) · [Login App/](Login%20App/) · [PhoneInput/](PhoneInput/) · [Stepper/](Stepper/) · [Table Component/](Table%20Component/) · [Timer/](Timer/) · [Todolist/](Todolist/README.md) · [Virtuliazed/](Virtuliazed/) · [chessBoard/](chessBoard/) · [pixelArtGrid/](pixelArtGrid/) · [useDocVisible/](useDocVisible/)
 
 ## Study Sequence
 

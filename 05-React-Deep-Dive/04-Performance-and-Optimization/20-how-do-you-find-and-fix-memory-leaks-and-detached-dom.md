@@ -36,7 +36,7 @@ To reliably catch leaks caused by user interactions (e.g., opening and closing a
 3. Sort by **# Delta** (Allocated count minus Deleted count) or **Size Delta**.
 4. If objects created in Step 4 are still alive in Snapshot 3, their `# Delta` will be positive ($>0$).
 
-```
+```text
 [Snapshot 1 (Base)] ──▶ Open Modal ──▶ [Snapshot 2] ──▶ Close Modal + GC ──▶ [Snapshot 3]
                                                                                    │
                                                   (Compare Snapshot 3 to 1) ◀──────┘

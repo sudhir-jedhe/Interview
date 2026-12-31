@@ -24,15 +24,11 @@ function myGeeks() {
 myGeeks();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [ 'dsa', 'webtechnologies', 'geeksforgeeks', 'gfg' ]
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -63,15 +59,11 @@ function lengthFunction() {
 lengthFunction();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [ 14, 3, 7 ]
 ```
-
-
-</details>
 
 ### Explanation
 

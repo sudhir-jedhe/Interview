@@ -183,8 +183,7 @@ Here is the complete guide and solution for LeetCode #2622: **Cache With Time Li
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 var TimeLimitedCache = function() {
@@ -239,9 +238,6 @@ TimeLimitedCache.prototype.count = function() {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation: ES6 `class` Syntax
 

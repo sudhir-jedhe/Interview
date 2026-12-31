@@ -60,3 +60,4 @@ let n = arr.length;
 document.write(findSum(arr, n));
 
 // This code is contributed by Mayank Tyagi
+```

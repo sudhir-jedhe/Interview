@@ -86,3 +86,4 @@ console.log(`max: ${SM.max()}`, `min: ${SM.min()}`);
 
 Output:
 "max: 77" "min: 3"
+```

@@ -23,7 +23,7 @@ When the outer function is invoked:
 * The closed-over variables are placed directly inside this Heap Context, rather than in the CPU stack frame registers.
 * The outer function’s stack frame stores a simple pointer to this heap-allocated `Context`.
 
-```
+```text
 CALL STACK (Popped when done)                  V8 HEAP (Persistent)
 ┌─────────────────────────────┐        ┌───────────────────────────────┐
 │ outer() Stack Frame         │        │ Context Object                │

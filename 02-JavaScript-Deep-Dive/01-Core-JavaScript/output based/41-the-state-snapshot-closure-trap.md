@@ -27,8 +27,7 @@ function Counter() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Count is: 0
@@ -36,9 +35,6 @@ Count is: 0
 ```
 
 * **Explanation:** State variables in React behave like constant snapshots for any given render. When `handleClick` is invoked, `count` is `0` in that render's closure. `setCount` queues an update for the *next* render, but the `setTimeout` callback forms a closure over the *current* render's variables. Therefore, it logs `0`, even though the UI will have updated to `1`.
-
-
-</details>
 
 ---
 
@@ -64,8 +60,7 @@ function Profile() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Profile Rendered (Logged on initial mount only)
@@ -73,9 +68,6 @@ Profile Rendered (Logged on initial mount only)
 ```
 
 * **Explanation:** When the button is clicked, nothing is logged, and the UI does **not** update. React uses `Object.is()` to compare the old state and the new state to determine if a re-render is needed. Because we mutated the `user` object directly and passed the exact same memory reference back to `setUser`, React evaluates `user === user` as `true` and bails out of the render entirely. *(Fix: `setUser({ ...user, age: 26 })`)*.
-
-
-</details>
 
 ---
 
@@ -104,8 +96,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 App Rendered (Once on mount)
@@ -114,9 +105,6 @@ App Rendered (Once after click)
 ```
 
 * **Explanation:** In React 17, `setTimeout` or Promises broke state batching, resulting in two separate re-renders. However, **React 18 introduced Automatic Batching**. No matter where state updates happen (inside native DOM events, timeouts, or promises), React will batch them together. It updates both `a` and `b` and triggers only a single re-render.
-
-
-</details>
 
 ---
 
@@ -141,8 +129,7 @@ function Tracker() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Rendered: 1
@@ -151,9 +138,6 @@ Rendered: 2
 ```
 
 * **Explanation:** In development mode, React's Strict Mode intentionally double-invokes function component bodies, state updaters, and render phases. This is designed to expose side effects hidden in the render phase. Because `renderCount` is an external variable mutated during rendering (which is a bad practice / impure function), Strict Mode successfully exposes it by incrementing it twice. (In production, it only logs once).
-
-
-</details>
 
 ---
 
@@ -179,8 +163,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Heavy Calculation (On Mount)
@@ -190,9 +173,6 @@ Heavy Calculation (On Click)
 
 * **Explanation:** `useState(calculateInitial())` is an eager initialization. The JavaScript engine executes `calculateInitial()` on **every single render** to evaluate the argument passed to `useState`, even though React ignores the result after the initial mount.
 *(Fix: Pass a function reference instead: `useState(calculateInitial)` or `useState(() => calculateInitial())`. This is called Lazy Initialization, and it only runs on mount).*
-
-
-</details>
 
 ---
 
@@ -221,8 +201,7 @@ function Lifecycle() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Render phase: 0
@@ -240,9 +219,6 @@ Effect run: 1
 2. State changes to `1`. The component re-renders with `count=1`.
 3. **Crucial rule:** Before applying the *new* effect, React runs the *cleanup* function from the previous render. Because it's a closure, the cleanup function remembers `count=0`.
 4. Finally, the new effect runs with `count=1`.
-
-
-</details>
 
 ---
 
@@ -273,8 +249,7 @@ function Counter() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Ref value: 1
@@ -282,9 +257,6 @@ Ref value: 1
 ```
 
 * **Explanation:** The console correctly logs the incremented value (`1`), but the UI will remain stuck at `UI Count: 0`. "Component Rendered" will **not** log again. Mutating a `useRef`'s `.current` property changes the value in memory synchronously, but it does **not** trigger a React re-render.
-
-
-</details>
 
 ---
 
@@ -310,8 +282,7 @@ function Game() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Score: 3
@@ -324,6 +295,4 @@ Score: 3
 2. `setScore(0 + 2)`
 3. `setScore(0 + 3)`
 React batches these updates and applies the last one, effectively overwriting the previous setter calls. *(Fix: If you need them to stack, use the updater function: `setScore(prev => prev + 3)`).*
-
-</details>
 

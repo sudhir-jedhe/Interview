@@ -2,7 +2,7 @@ In React, data normally flows from Parent → Child using props. To send data fr
 
 A recent React bootcamp discussion in your enterprise content specifically mentions component communication patterns such as parent-to-child and child-to-parent communication.
 
-```js
+```jsx
 Method 1: Parent Callback Function (Most Common)
 Parent Component
 import { useState } from "react";
@@ -82,7 +82,7 @@ Example: Input Box
 
 A common interview question.
 
-```js
+```jsx
 // Parent
 function Parent() {
   const [name, setName] = useState("");
@@ -134,7 +134,7 @@ Sudhir
 Method 3: Child Sends Form Data
 // Child
 
-```js
+```jsx
 function Child({ onSubmit }) {
   const [email, setEmail] = useState("");
 
@@ -168,7 +168,7 @@ email: "<sudhir@test.com>"
 Method 4: Child Triggering Parent Action
 // Parent
 
-```js
+```jsx
 function Parent() {
   const openModal = () => {
     console.log("Modal Opened");
@@ -298,7 +298,7 @@ Both children need access to the same value.
 
 ✅ Move the state to the parent.
 
-```js
+```jsx
 Before (Wrong)
 function ChildA() {
 const [count] = useState(0);
@@ -383,7 +383,7 @@ Callback props are the most common way to send data from a child back to a paren
 
 // Parent Component
 
-```js
+```jsx
 import { useState } from "react";
 import Child from "./Child";
 
@@ -460,7 +460,7 @@ This pattern is commonly used for child-to-parent communication and component in
 Real Interview Example – Search Box
 Parent
 
-```js
+```jsx
 function Parent() {
   const [searchText, setSearchText] = useState("");
 
@@ -528,7 +528,7 @@ function Child({ user }) {
 
 Your callback approach is correct.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Parent() {
@@ -588,7 +588,7 @@ Displays count
 
 Improved implementation:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -662,7 +662,7 @@ However, they have different responsibilities.
 
 Sometimes a parent needs to invoke a specific action inside a child, such as focusing an input or resetting a form.
 
-```javascript
+```jsx
 import {
   forwardRef,
   useImperativeHandle,
@@ -734,7 +734,7 @@ The parent owns the shared state and passes:
 - Data to the component that displays it.
 - A callback to the component that updates it.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Parent() {
@@ -776,7 +776,7 @@ The cart state can live in their common parent or a shared cart store.
 
 This creates a clear component API and keeps the parent's state implementation private.
 
-```javascript
+```jsx
 function Parent() {
   const [user, setUser] = useState({
     name: "Alex",
@@ -831,7 +831,7 @@ You would need to pass `theme` through components that don't actually use it.
 
 With Context:
 
-```javascript
+```jsx
 import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext(null);
@@ -888,7 +888,7 @@ If the parent creates a new function on every render, the callback reference cha
 
 Problem:
 
-```javascript
+```jsx
 const Child = React.memo(function Child({ onClick }) {
   console.log("Child rendered");
 
@@ -918,7 +918,7 @@ Every parent render creates a new `handleClick` function.
 
 Solution:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -1003,7 +1003,7 @@ Examples:
 
 Example:
 
-```javascript
+```jsx
 import {
   forwardRef,
   useImperativeHandle,
@@ -1062,7 +1062,7 @@ function Parent() {
 
 Example:
 
-```javascript
+```jsx
 function Child({ name }) {
   const [localName, setLocalName] = useState(name);
 
@@ -1094,7 +1094,7 @@ function Child({ name }) {
 
 **Solution B: Synchronize local state intentionally.**
 
-```javascript
+```jsx
 function Child({ name }) {
   const [localName, setLocalName] = useState(name);
 
@@ -1141,7 +1141,7 @@ Possible approaches:
 
 Example using Zustand:
 
-```javascript
+```jsx
 import { create } from "zustand";
 
 const useNotificationStore = create((set) => ({
@@ -1213,7 +1213,7 @@ For server data such as transactions fetched from APIs, consider TanStack Query 
 
 Problem:
 
-```javascript
+```jsx
 function Child({ user }) {
   const updateName = () => {
     user.name = "John"; // Avoid mutation
@@ -1233,7 +1233,7 @@ Why is this problematic?
 
 Correct approach:
 
-```javascript
+```jsx
 function Parent() {
   const [user, setUser] = useState({
     name: "Alex",

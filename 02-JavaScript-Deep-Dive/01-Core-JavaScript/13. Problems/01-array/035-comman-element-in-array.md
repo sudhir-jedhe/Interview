@@ -30,3 +30,4 @@ let result = arr1.filter((val) => arr2.includes(val));
 
 // Print the result on console
 console.log(result);
+```

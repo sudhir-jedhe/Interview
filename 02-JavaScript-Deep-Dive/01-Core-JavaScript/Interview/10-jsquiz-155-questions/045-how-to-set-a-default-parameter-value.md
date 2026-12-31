@@ -2,7 +2,7 @@
 
 ## Question 44 . How to set a default parameter value ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 If you are coming from python/c# you might be using default value for function parameter incase value(formal parameter) has not been passed. For instance :
 
@@ -90,6 +90,4 @@ sentEmail(
   "Yahoo Mail",
 );
 ```
-
-</details>
 

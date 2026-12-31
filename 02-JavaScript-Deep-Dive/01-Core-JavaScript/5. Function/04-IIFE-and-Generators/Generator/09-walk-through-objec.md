@@ -869,8 +869,7 @@ const obj = {
 console.log([...walkThrough(obj)]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -889,9 +888,6 @@ Number.isFinite(value)
 ```
 
 **Complexity:** O(n) traversal time, excluding path-copying costs.
-
-
-</details>
 
 ## **2. Return paths as dot-separated strings**
 
@@ -946,8 +942,7 @@ const obj = {
 console.log([...walkThrough(obj)]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -970,9 +965,6 @@ const obj = {
 Both `["user.name"]` and `["user", "name"]` become `"user.name"`.
 
 For production utilities, retaining the path array or using an escaped path format is safer.
-
-
-</details>
 
 ## **3. Include empty objects and arrays as leaf values**
 
@@ -1050,8 +1042,7 @@ const obj = {
 console.log([...walkThrough(obj)]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1073,9 +1064,6 @@ if (keys.length === 0) {
 If the nested object has no enumerable own string properties, it is treated as a leaf.
 
 **Important:** This definition is based on `Object.keys()`. An object containing only symbol or non-enumerable properties will also be treated as empty by this version.
-
-
-</details>
 
 ## **4. Support symbol-keyed properties**
 
@@ -1133,8 +1121,7 @@ const obj = {
 console.log([...walkThrough(obj)]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1159,9 +1146,6 @@ Notice that the symbol remains a symbol in the returned path.
 We use the property descriptor to skip non-enumerable properties.
 
 **Senior interview point:** `Reflect.ownKeys()` retrieves keys, but it does not automatically mean every property should be traversed. Decide whether non-enumerable properties should be included.
-
-
-</details>
 
 ## **5. Implement breadth-first traversal (BFS) instead of DFS**
 
@@ -1268,8 +1252,7 @@ const obj = {
 console.log([...walkThroughBFS(obj)]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1279,9 +1262,6 @@ console.log([...walkThroughBFS(obj)]);
   [["b", "z"], 30]
 ]
 ```
-
-
-</details>
 
 ### **BFS execution walkthrough**
 

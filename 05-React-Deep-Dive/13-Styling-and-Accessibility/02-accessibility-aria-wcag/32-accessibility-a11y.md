@@ -52,7 +52,7 @@ Consider these two implementations.
 
 **Bad:**
 
-```javascript
+```jsx
 <div className="button" onClick={submit}>
   Submit
 </div>
@@ -60,7 +60,7 @@ Consider these two implementations.
 
 **Good:**
 
-```javascript
+```jsx
 <button type="button" onClick={submit}>
   Submit
 </button>
@@ -109,7 +109,7 @@ There are three common situations.
 
 **Informative image:**
 
-```javascript
+```html
 <img
   src="/sales-chart.png"
   alt="Sales increased from 100 units in 2023 to 180 units in 2024"
@@ -118,13 +118,13 @@ There are three common situations.
 
 **Decorative image:**
 
-```javascript
+```html
 <img src="/decoration.png" alt="" />
 ```
 
 **Functional image:**
 
-```javascript
+```html
 <button aria-label="Close dialog">
   <img src="/close.svg" alt="" />
 </button>
@@ -191,7 +191,7 @@ Avoid using positive `tabIndex` values:
 
 Consider a login form.
 
-```javascript
+```jsx
 function LoginForm() {
   const [email, setEmail] = React.useState("");
   const [error, setError] = React.useState("");
@@ -266,7 +266,7 @@ It does not automatically implement keyboard behavior.
 
 ### **Example: Accessible expandable menu**
 
-```javascript
+```jsx
 function Menu() {
   const [open, setOpen] = React.useState(false);
 
@@ -326,7 +326,7 @@ Requirements:
 
 A native HTML `<dialog>` can provide useful behavior.
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function AccessibleDialog({ open, onClose }) {

@@ -78,7 +78,7 @@ function calculate(a: Order, b: number): number {
 
 It is common to confuse **Static/Dynamic** (when types are checked) with **Strong/Weak** (how strictly type conversions are enforced):
 
-```
+```text
                      STATIC                        DYNAMIC
           ┌───────────────────────────┬───────────────────────────┐
           │                           │                           │

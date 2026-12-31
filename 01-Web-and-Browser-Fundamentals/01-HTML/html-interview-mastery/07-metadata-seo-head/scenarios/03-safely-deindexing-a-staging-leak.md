@@ -18,7 +18,7 @@ Applied site-wide on `staging.example.com` (e.g., via a middleware/template appl
 
 **Step 3 — once confirmed fully deindexed, THEN add a `robots.txt` block (or, better, actual authentication) to prevent future crawling:**
 
-```
+```text
 # staging.example.com/robots.txt
 User-agent: *
 Disallow: /

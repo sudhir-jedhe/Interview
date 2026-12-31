@@ -2,8 +2,7 @@
 
 ## **1. What is a First-Class Function in JavaScript?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In JavaScript, functions are called **first-class citizens** because they can be treated like any other value.
 
@@ -13,9 +12,6 @@ A function can be:
 2. Passed as an argument to another function.
 3. Returned from another function.
 4. Stored inside an object or array.
-
-
-</details>
 
 ### **Example 1: Assigning a function to a variable**
 
@@ -106,13 +102,9 @@ The callback function is passed as an argument.
 
 ## **2. What tools can be used to assure consistent code style?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a Node.js project, I use tools such as ESLint, Prettier and EditorConfig to maintain consistent code quality and formatting across the development team.
-
-
-</details>
 
 ### **1. ESLint**
 
@@ -258,13 +250,9 @@ I would configure:
 
 ## **3. What is the purpose of **`module.exports`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `module.exports` is used in the CommonJS module system to expose functions, objects, classes or values from one Node.js file so they can be imported by another file using `require()`.
-
-
-</details>
 
 ### **Example**
 
@@ -375,16 +363,12 @@ Generally, no. CommonJS modules are cached after their first successful load, so
 
 ## **4. List down the two arguments that **`async.queue()`** takes as input.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The `async.queue()` function from the `async` npm package takes two main arguments:
 
 1. `worker`: The function that processes each task.
 2. `concurrency`: The maximum number of tasks processed simultaneously.
-
-
-</details>
 
 ### **Syntax**
 

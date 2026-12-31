@@ -15,7 +15,7 @@ child.click();
 
 **Answer:**
 
-```
+```text
 parent capture
 child
 parent bubble

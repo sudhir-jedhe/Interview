@@ -180,7 +180,7 @@ export default MyComponent;
 
 If you forget to call `super(props)` in a React class component constructor, you will get the following error:
 
-```
+```text
 TypeError: Cannot read property 'props' of undefined
 ```
 

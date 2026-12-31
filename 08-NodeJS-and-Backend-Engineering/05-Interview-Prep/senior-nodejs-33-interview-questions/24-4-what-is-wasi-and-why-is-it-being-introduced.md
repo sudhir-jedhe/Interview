@@ -1,7 +1,6 @@
 # **4. What is WASI, and why is it being introduced?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 WASI stands for **WebAssembly System Interface**.
 
@@ -10,9 +9,6 @@ It is a standard interface that allows WebAssembly (Wasm) applications to intera
 WebAssembly is a portable binary instruction format that allows code compiled from languages such as C, C++ and Rust to execute in compatible runtimes.
 
 WASI helps provide a standardized way for WebAssembly applications to access system resources.
-
-
-</details>
 
 ### **Why was WASI introduced?**
 

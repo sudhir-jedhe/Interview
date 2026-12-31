@@ -8,7 +8,7 @@ Here is a comprehensive compilation of **Redux and Redux Toolkit (RTK)** intervi
 
 #### Q1: What is Redux, and what are its Three Core Principles?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Redux is a predictable state container for JavaScript apps based on the Flux architecture. Its three guiding principles are:
 
@@ -16,12 +16,9 @@ Redux is a predictable state container for JavaScript apps based on the Flux arc
 2. **State is Read-Only:** The only way to change the state is to emit (dispatch) an **Action** (a plain JavaScript object describing what happened).
 3. **Changes are Made with Pure Functions:** To specify how the state tree is transformed by actions, you write pure functions called **Reducers**.
 
-
-</details>
-
 #### Q2: How does the Redux Data Flow work?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Redux follows a strict **Unidirectional Data Flow**:
 
@@ -39,16 +36,13 @@ Redux follows a strict **Unidirectional Data Flow**:
 4. **State Calculation:** The reducer computes the _next_ state immutably and returns it.
 5. **UI Rerender:** The store notifies subscriber components (via `useSelector`), triggering UI updates where state changed.
 
-
-</details>
-
 ---
 
 ### 2. Redux vs. Redux Toolkit (RTK)
 
 #### Q3: Why was Redux Toolkit (RTK) introduced, and how does it differ from "Classic Redux"?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Classic Redux was heavily criticized for boilerplate code, complex setup, and requiring too many external packages (e.g., `redux-thunk`, `immer`, `redux-devtools-extension`).
 
@@ -61,19 +55,13 @@ RTK is the official, opinionated standard way to write Redux logic today.
 | **Immutability**       | Manual object spreading (`...state`)                                       | Uses **Immer** internally; allows writing direct mutable syntax (`state.value += 1`) |
 | **Async Logic**        | Requires manually adding `redux-thunk` or `redux-saga`                     | Native `createAsyncThunk` and **RTK Query**                                          |
 
-
-</details>
-
 #### Q4: How does Immer work inside Redux Toolkit slices?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Inside RTK's `createSlice`, **Immer** wraps state modifications in a `Proxy`. This allows developers to write code that looks like direct mutation (e.g., `state.todos.push(newTodo)` or `state.user.name = 'John'`). Immer tracks these operations and produces a fresh, immutable state object behind the scenes.
 
 _Note: You must either mutate the existing draft state OR return a new state object—never both in the same reducer._
-
-
-</details>
 
 ---
 
@@ -81,7 +69,7 @@ _Note: You must either mutate the existing draft state OR return a new state obj
 
 #### Q5: What is Redux Middleware, and what are its common use cases?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Middleware provides a third-party extension point between dispatching an action and the moment it reaches the reducer. It intercepts actions to perform side effects.
 
@@ -92,12 +80,9 @@ Middleware provides a third-party extension point between dispatching an action 
 - Routing/Navigation triggers.
 - Persisting state to `localStorage`.
 
-
-</details>
-
 #### Q6: How does `createAsyncThunk` handle lifecycle states?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `createAsyncThunk` generates a thunk action creator that dispatches three action types automatically based on a returned Promise:
 
@@ -107,16 +92,13 @@ Middleware provides a third-party extension point between dispatching an action 
 
 These are handled inside a slice's **`extraReducers`** builder callback.
 
-
-</details>
-
 ---
 
 ### 4. Performance & Selectors
 
 #### Q7: What are Selectors and how does `createSelector` (Reselect) optimize performance?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Selectors are functions used to extract or derive specific pieces of state from the store.
 
@@ -137,16 +119,13 @@ export const selectCompletedTodos = createSelector(
 );
 ```
 
-
-</details>
-
 ---
 
 ### 5. Advanced & RTK Query
 
 #### Q8: What is RTK Query, and how does it differ from standard Redux thunks?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 **RTK Query** is an advanced data-fetching and caching tool built into Redux Toolkit. While `createAsyncThunk` requires you to manually manage loading states, error states, and storage reducers for every endpoint, RTK Query automates the entire network layer.
 
@@ -156,9 +135,6 @@ export const selectCompletedTodos = createSelector(
 - **De-duplication:** Prevents duplicate network requests for the same data across multiple components.
 - **Normalized Caching & Invalidation:** Uses "Tags" (`providesTags` / `invalidatesTags`) to automatically refetch data when mutations occur.
 - **Auto-generated Hooks:** Generates custom React hooks (e.g., `useGetUsersQuery()`, `useUpdateUserMutation()`).
-
-
-</details>
 
 ---
 
@@ -179,7 +155,7 @@ Here is a comprehensive compilation of **Redux and Redux Toolkit (RTK)** intervi
 
 #### Q1: What is Redux, and what are its Three Core Principles?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Redux is a predictable state container for JavaScript apps based on the Flux architecture. Its three guiding principles are:
 
@@ -187,12 +163,9 @@ Redux is a predictable state container for JavaScript apps based on the Flux arc
 2. **State is Read-Only:** The only way to change the state is to emit (dispatch) an **Action** (a plain JavaScript object describing what happened).
 3. **Changes are Made with Pure Functions:** To specify how the state tree is transformed by actions, you write pure functions called **Reducers**.
 
-
-</details>
-
 #### Q2: How does the Redux Data Flow work?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Redux follows a strict **Unidirectional Data Flow**:
 
@@ -210,16 +183,13 @@ Redux follows a strict **Unidirectional Data Flow**:
 4. **State Calculation:** The reducer computes the _next_ state immutably and returns it.
 5. **UI Rerender:** The store notifies subscriber components (via `useSelector`), triggering UI updates where state changed.
 
-
-</details>
-
 ---
 
 ### 2. Redux vs. Redux Toolkit (RTK)
 
 #### Q3: Why was Redux Toolkit (RTK) introduced, and how does it differ from "Classic Redux"?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Classic Redux was heavily criticized for boilerplate code, complex setup, and requiring too many external packages (e.g., `redux-thunk`, `immer`, `redux-devtools-extension`).
 
@@ -232,19 +202,13 @@ RTK is the official, opinionated standard way to write Redux logic today.
 | **Immutability**       | Manual object spreading (`...state`)                                       | Uses **Immer** internally; allows writing direct mutable syntax (`state.value += 1`) |
 | **Async Logic**        | Requires manually adding `redux-thunk` or `redux-saga`                     | Native `createAsyncThunk` and **RTK Query**                                          |
 
-
-</details>
-
 #### Q4: How does Immer work inside Redux Toolkit slices?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Inside RTK's `createSlice`, **Immer** wraps state modifications in a `Proxy`. This allows developers to write code that looks like direct mutation (e.g., `state.todos.push(newTodo)` or `state.user.name = 'John'`). Immer tracks these operations and produces a fresh, immutable state object behind the scenes.
 
 _Note: You must either mutate the existing draft state OR return a new state object—never both in the same reducer._
-
-
-</details>
 
 ---
 
@@ -252,7 +216,7 @@ _Note: You must either mutate the existing draft state OR return a new state obj
 
 #### Q5: What is Redux Middleware, and what are its common use cases?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Middleware provides a third-party extension point between dispatching an action and the moment it reaches the reducer. It intercepts actions to perform side effects.
 
@@ -263,12 +227,9 @@ Middleware provides a third-party extension point between dispatching an action 
 - Routing/Navigation triggers.
 - Persisting state to `localStorage`.
 
-
-</details>
-
 #### Q6: How does `createAsyncThunk` handle lifecycle states?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `createAsyncThunk` generates a thunk action creator that dispatches three action types automatically based on a returned Promise:
 
@@ -278,16 +239,13 @@ Middleware provides a third-party extension point between dispatching an action 
 
 These are handled inside a slice's **`extraReducers`** builder callback.
 
-
-</details>
-
 ---
 
 ### 4. Performance & Selectors
 
 #### Q7: What are Selectors and how does `createSelector` (Reselect) optimize performance?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Selectors are functions used to extract or derive specific pieces of state from the store.
 
@@ -308,16 +266,13 @@ export const selectCompletedTodos = createSelector(
 );
 ```
 
-
-</details>
-
 ---
 
 ### 5. Advanced & RTK Query
 
 #### Q8: What is RTK Query, and how does it differ from standard Redux thunks?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 **RTK Query** is an advanced data-fetching and caching tool built into Redux Toolkit. While `createAsyncThunk` requires you to manually manage loading states, error states, and storage reducers for every endpoint, RTK Query automates the entire network layer.
 
@@ -327,9 +282,6 @@ export const selectCompletedTodos = createSelector(
 - **De-duplication:** Prevents duplicate network requests for the same data across multiple components.
 - **Normalized Caching & Invalidation:** Uses "Tags" (`providesTags` / `invalidatesTags`) to automatically refetch data when mutations occur.
 - **Auto-generated Hooks:** Generates custom React hooks (e.g., `useGetUsersQuery()`, `useUpdateUserMutation()`).
-
-
-</details>
 
 ---
 
@@ -445,8 +397,7 @@ You are building a collaborative project management tool (like Trello/Jira). The
 1. Normalize the state using RTK’s `createEntityAdapter` to store tasks as a flat `{ ids: [], entities: {} }` structure.
 2. Write a memoized selector using `createSelector` that accepts a `projectId` and a `status` filter, returning only tasks assigned to active users in that project. The selector must not recompute unless the underlying tasks or active users change.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```typescript
 import {
@@ -522,9 +473,6 @@ export default tasksSlice.reducer;
 ```
 
 ---
-
-
-</details>
 
 ### Challenge 3: Global Reset Pattern & Cross-Slice Listener Middleware
 

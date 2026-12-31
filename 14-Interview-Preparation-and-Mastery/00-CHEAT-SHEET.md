@@ -37,11 +37,11 @@ R — Result     (Quantified metric + lesson learned)
 
 ## 4. Self-Check Sprint Checklist
 
-<details><summary>Open 1-Hour Final Pre-Interview Warmup</summary>
+> **Open 1-Hour Final Pre-Interview Warmup:**
 
 1. Event loop microtask vs macrotask output order (5 min)
 2. Write `Promise.all`, `debounce`, and `throttle` from scratch (15 min)
 3. Review React Fiber, hooks rules, stale closures, and `useMemo`/`useCallback` (10 min)
 4. Sketch one RADIO system design (Autocomplete or Infinite News Feed) (15 min)
 5. Rehearse 2 STAR stories with real impact numbers (15 min)
-</details>
+

@@ -18,9 +18,7 @@ console.log(obj.innerMessage());
 3. Type Error
 4. ReferenceError: this.message is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. Hello
-
-</details>
 

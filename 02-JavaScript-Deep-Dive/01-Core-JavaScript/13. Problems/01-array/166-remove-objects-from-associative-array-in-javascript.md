@@ -110,3 +110,4 @@ function deleteObjects() {
     
     // Calling function
     console.log(deleteObjects());
+```

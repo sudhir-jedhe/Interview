@@ -22,6 +22,8 @@
 
 ## 3. Self-Check
 ### Q1. Is JavaScript compiled or interpreted?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 **Both (JIT-compiled).** Modern engines like V8 parse → interpret bytecode (Ignition) → optimize hot paths into native machine code (TurboFan) with deoptimization bailouts.
-</details>
+

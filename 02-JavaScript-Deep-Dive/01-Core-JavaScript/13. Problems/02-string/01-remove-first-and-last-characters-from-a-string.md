@@ -24,3 +24,4 @@ function removeFirstLast(str) {
 const str = "GeeksforGeeks";
 
 console.log(removeFirstLast(str));
+```

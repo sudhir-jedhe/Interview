@@ -77,8 +77,7 @@ try {
    - Same start and end: `generateRange(5, 5)` -> `[5]`
    - Invalid case: Throws an error for `generateRange(5, 15, 0)`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Range 1: [ 1, 3, 5, 7, 9 ]
@@ -86,6 +85,4 @@ Range 2: [ 10, 8, 6, 4, 2 ]
 Range 3: [ 5 ]
 Error: Step cannot be zero.
 ```
-
-</details>
 

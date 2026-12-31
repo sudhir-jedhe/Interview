@@ -8,7 +8,7 @@ A traditional multi-page navigation (or any `<a href>` to an internal route) thr
 
 ## What an App Router transition costs
 
-```
+```text
 app/
   layout.tsx          <- persists across ALL navigations within the app
   dashboard/

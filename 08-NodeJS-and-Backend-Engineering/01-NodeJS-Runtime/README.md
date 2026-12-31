@@ -5,16 +5,16 @@
 
 ## Sub-Modules
 
-- [01-Event-Loop-and-Core](01-Event-Loop-and-Core/) (`16` notes)
-- [02-Express-and-REST-APIs](02-Express-and-REST-APIs/) (`35` notes)
-- [03-Auth-JWT-and-Security](03-Auth-JWT-and-Security/) (`16` notes)
+- [01-Event-Loop-and-Core](01-Event-Loop-and-Core/README.md) (`16` notes)
+- [02-Express-and-REST-APIs](02-Express-and-REST-APIs/README.md) (`35` notes)
+- [03-Auth-JWT-and-Security](03-Auth-JWT-and-Security/README.md) (`16` notes)
 - [04-Performance-and-Scaling](04-Performance-and-Scaling/) (`1` notes)
-- [05-NPM-and-Config](05-NPM-and-Config/) (`9` notes)
+- [05-NPM-and-Config](05-NPM-and-Config/README.md) (`9` notes)
 - [06-Interview-Notes](06-Interview-Notes/) (`5` notes)
 - [NamasteNode](NamasteNode/) (`1` notes)
 - [agentic-calendar-assistant](agentic-calendar-assistant/) (`0` notes)
-- [apache_kafka](apache_kafka/) (`8` notes)
-- [nodejs-interview-mastery](nodejs-interview-mastery/) (`559` notes)
+- [apache_kafka](apache_kafka/README.md) (`8` notes)
+- [nodejs-interview-mastery](nodejs-interview-mastery/README.md) (`559` notes)
 - [nodejs-microservices](nodejs-microservices/) (`0` notes)
 - [nodejs-testing-course](nodejs-testing-course/) (`0` notes)
 - [source-code](source-code/) (`6` notes)

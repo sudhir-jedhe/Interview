@@ -11,7 +11,7 @@ Choosing between the **Cluster module** and **Worker Threads (`worker_threads`)*
 
 ### Architectural Comparison
 
-```
+```text
                  CLUSTER MODULE                                  WORKER THREADS
          (Multi-Process / Share Port)                    (Multi-Thread / Shared Process)
 

@@ -14,7 +14,7 @@ Used to clone an existing React element and optionally modify its props.
 It allows you to clone a React element and pass new props or override the existing ones, keeping the original element's children and state.
 Useful when you want to manipulate an element without recreating it. Example:
 
-```js
+```jsx
 const element = <button className="btn">Click Me</button>;
 const clonedElement = React.cloneElement(element, { className: "btn-primary" });
 ```

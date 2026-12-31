@@ -8,15 +8,11 @@
 const arr = [1, 2, 3, 2, 4, 1, 5];
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 [1, 2, 3, 4, 5];
 ```
-
-
-</details>
 
 ### **Solution 1: Using nested loops**
 
@@ -109,15 +105,11 @@ function uniqueById(arr) {
 const str = "javascript";
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```plaintext
 tpircsavaj
 ```
-
-
-</details>
 
 ### **Solution 1: Using a for loop**
 

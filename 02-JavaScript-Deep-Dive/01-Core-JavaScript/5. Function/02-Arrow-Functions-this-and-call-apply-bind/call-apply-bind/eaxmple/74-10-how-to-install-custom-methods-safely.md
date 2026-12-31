@@ -4,7 +4,7 @@ During interviews, assigning directly to `Array.prototype` is acceptable for dem
 
 A safer way to install an educational implementation is:
 
-```
+```text
 Object.defineProperty(Array.prototype, "myMap", {
   value: function (callback, thisArg) {
     // myMap implementation
@@ -17,7 +17,7 @@ Object.defineProperty(Array.prototype, "myMap", {
 
 Why `enumerable: false`?
 
-```
+```js
 const arr = [10, 20, 30];
 
 for (const key in arr) {
@@ -27,7 +27,7 @@ for (const key in arr) {
 
 If you assign methods directly:
 
-```
+```text
 Array.prototype.myMap = function () {};
 ```
 

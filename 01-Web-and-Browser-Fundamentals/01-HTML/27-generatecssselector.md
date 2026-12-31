@@ -63,17 +63,13 @@ The target element is `<button id="target">click me!</button>`, and the root ele
    - The root is a `<div id="root">`. The `id` attribute is used here to uniquely identify it.
    - Selector: `div[id='root']`
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 The full CSS selector path from the target to the root is:
 
-```
+```text
 "div[id='root'] > section:nth-child(2) > p:nth-child(1) > span:nth-child(1) > button:nth-child(2)"
 ```
-
-
-</details>
 
 ### The Final Code
 
@@ -103,14 +99,11 @@ const target = document.getElementById("target");
 console.log(generateSelector(root, target));
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 "div[id='root'] > section:nth-child(2) > p:nth-child(1) > span:nth-child(1) > button:nth-child(2)"
 ```
 
 This code correctly generates a unique and hierarchical CSS selector path from the target element to the root, which can be used for specific element selection in DOM manipulation or testing.
-
-</details>
 

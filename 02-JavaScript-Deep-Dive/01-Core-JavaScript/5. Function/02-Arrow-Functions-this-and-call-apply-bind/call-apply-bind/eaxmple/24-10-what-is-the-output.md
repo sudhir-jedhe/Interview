@@ -14,17 +14,13 @@ const fn = show.bind(obj);
 setTimeout(fn, 1000);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John
 ```
 
 Without `bind()`, `this` would not refer to `obj`.
 
 ---
-
-
-</details>
 

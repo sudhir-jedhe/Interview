@@ -10,7 +10,7 @@ The Event Loop follows this strict sequence on every turn:
 
 $$\text{Synchronous Code} \longrightarrow \text{ALL Microtasks (Drain to 0)} \longrightarrow \text{UI Render (if due)} \longrightarrow \text{ONE Macrotask}$$
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Synchronous Code (Call Stack)                           │
 │    └─► Runs to completion first.                            │
@@ -63,8 +63,7 @@ console.log('2. Sync End');
 5. The Call Stack is now empty. The Event Loop checks the **Microtask Queue first** $\rightarrow$ logs **`3. Microtask (Promise)`**.
 6. Microtask Queue is empty. The Event Loop picks 1 item from the **Macrotask Queue** $\rightarrow$ logs **`4. Macrotask (setTimeout)`**.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1. Sync Start
@@ -75,9 +74,6 @@ console.log('2. Sync End');
 ```
 
 ---
-
-
-</details>
 
 ### Key Behavioral Differences
 
@@ -144,8 +140,7 @@ Promise.resolve().then(() => {
 console.log("2. Sync End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1. Sync Start
@@ -153,9 +148,6 @@ console.log("2. Sync End");
 3. Microtask (Promise)
 4. Macrotask (setTimeout)
 ```
-
-
-</details>
 
 ### **Execution breakdown**
 
@@ -196,8 +188,7 @@ Promise.resolve().then(() => {
 console.log("F");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 A
@@ -207,9 +198,6 @@ E
 D
 B
 ```
-
-
-</details>
 
 ### **Why?**
 

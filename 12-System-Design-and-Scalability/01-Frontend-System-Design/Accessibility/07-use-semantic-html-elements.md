@@ -70,7 +70,7 @@ A dropdown should:
 
 Example:
 
-```javascript
+```jsx
 import { useState, useRef } from "react";
 
 function DropdownMenu() {
@@ -146,7 +146,7 @@ ARIA attributes provide additional information about interactive elements.
 
 Example:
 
-```javascript
+```html
 <a
   href="/dashboard"
   aria-current="page"
@@ -173,7 +173,7 @@ I would:
 
 Example:
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 

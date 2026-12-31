@@ -12,7 +12,7 @@ console.log(cache.size);
 
 **Answer:**
 
-```
+```text
 true
 undefined
 ```

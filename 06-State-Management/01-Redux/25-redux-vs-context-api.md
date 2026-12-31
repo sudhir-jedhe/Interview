@@ -127,7 +127,7 @@ You would use `dispatch` to send actions like `addToCart`, and the app state wou
 
 In a simple **theme-switching app**, you might use Context API to manage theme preferences.
 
-```javascript
+```jsx
 // ThemeContext.js
 import React, { createContext, useState } from "react";
 

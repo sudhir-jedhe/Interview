@@ -60,3 +60,4 @@ function GFG_Fun() {
 
 // Funcion call
 GFG_Fun();
+```

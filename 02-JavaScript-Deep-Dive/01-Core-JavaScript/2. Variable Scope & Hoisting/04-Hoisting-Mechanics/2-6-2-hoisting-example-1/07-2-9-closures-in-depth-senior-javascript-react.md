@@ -21,7 +21,7 @@ It allows a function to access variables from its outer scope even after the out
 
 ### **Basic example**
 
-```
+```js
 function outer() {
   const message = "Hello JavaScript";
 
@@ -39,7 +39,7 @@ myFunction();
 
 Output:
 
-```
+```text
 Hello JavaScript
 ```
 
@@ -75,7 +75,7 @@ Closure demonstrated
 
 ### **Example: Closure accesses the updated value**
 
-```
+```js
 function outer() {
   let count = 10;
 
@@ -95,7 +95,7 @@ fn();
 
 Output:
 
-```
+```text
 20
 ```
 
@@ -122,7 +122,7 @@ Suppose you are developing a banking application.
 
 You need to maintain a user's account balance, but you don't want external code to modify it directly.
 
-```
+```js
 function createBankAccount(initialBalance) {
   let balance = initialBalance;
 
@@ -191,7 +191,7 @@ Suppose an enterprise application has multiple user roles:
 
 Instead of repeating role-checking logic, create reusable authorization functions.
 
-```
+```js
 function createPermissionChecker(role) {
   const permissions = {
     admin: ["read", "write", "delete"],
@@ -230,7 +230,7 @@ A closure can maintain state without using global variables.
 
 ### **Real-world scenario: Generate unique transaction IDs**
 
-```
+```js
 function createTransactionIdGenerator() {
   let transactionNumber = 1000;
 
@@ -252,7 +252,7 @@ The `transactionNumber` variable persists between calls because the returned fun
 
 Each generator has independent state:
 
-```
+```js
 const generator1 = createTransactionIdGenerator();
 const generator2 = createTransactionIdGenerator();
 
@@ -274,7 +274,7 @@ It ensures a function executes only after a specified period of inactivity.
 
 Imagine a user types into a search box:
 
-```
+```text
 R
 Re
 Rea
@@ -288,7 +288,7 @@ We can use a closure to retain the timer ID between function calls.
 
 ### **Implementation**
 
-```
+```js
 function debounce(callback, delay) {
   let timerId;
 
@@ -316,7 +316,7 @@ debouncedSearch("React");
 
 After the user stops typing for 500 milliseconds, the output is:
 
-```
+```text
 API request: React
 ```
 
@@ -350,7 +350,7 @@ React
 
 ### **Senior-level improvement: Return a cancel function**
 
-```
+```js
 function debounce(callback, delay) {
   let timerId;
 
@@ -372,7 +372,7 @@ function debounce(callback, delay) {
 
 Usage:
 
-```
+```js
 const search = debounce(searchProducts, 500);
 
 search("React");
@@ -393,7 +393,7 @@ Suppose you are tracking scroll position on a long dashboard.
 
 The browser may fire many scroll events in a short period. Executing expensive logic for every event can affect performance.
 
-```
+```js
 function throttle(callback, delay) {
   let shouldWait = false;
 
@@ -438,7 +438,7 @@ Memoization stores the result of an expensive computation so that repeated calls
 
 ### **Real-world scenario: Expensive calculation**
 
-```
+```js
 function memoize(callback) {
   const cache = new Map();
 
@@ -473,7 +473,7 @@ console.log(memoizedTotal(200, 3));
 
 Output:
 
-```
+```text
 Calculating result
 500
 Returning cached result
@@ -499,7 +499,7 @@ Closures can retain a flag to prevent repeated execution.
 
 ### **Real-world scenario: One-time initialization**
 
-```
+```js
 function once(callback) {
   let called = false;
   let result;
@@ -528,7 +528,7 @@ console.log(initializeOnce());
 
 Output:
 
-```
+```text
 Application initialized
 Ready
 Ready
@@ -547,7 +547,7 @@ The Module Pattern is a design pattern that uses closures to encapsulate private
 
 Suppose you want to maintain a shopping cart without exposing its internal array.
 
-```
+```js
 const ShoppingCart = (function () {
   const products = [];
 
@@ -580,7 +580,7 @@ const ShoppingCart = (function () {
 
 Usage:
 
-```
+```js
 ShoppingCart.addProduct({
   name: "Laptop",
   price: 50000,
@@ -601,7 +601,7 @@ console.log(ShoppingCart.products);
 
 Output:
 
-```
+```text
 [
   { name: "Laptop", price: 50000, quantity: 1 },
   { name: "Mouse", price: 1000, quantity: 2 }
@@ -639,7 +639,7 @@ External code interacts through the returned public API.
 
 Modern JavaScript also provides native ES Modules.
 
-```
+```js
 // cart.js
 
 const products = [];
@@ -662,7 +662,7 @@ export function getTotal() {
 
 Importing the module:
 
-```
+```js
 // app.js
 
 import { addProduct, getProducts, getTotal } from "./cart.js";
@@ -701,7 +701,7 @@ A memory leak occurs when an application unnecessarily retains references to obj
 
 ### **Example 1: Unnecessary memory retention**
 
-```
+```js
 function createHandler() {
   const largeData = new Array(1000000).fill("Transaction Data");
 
@@ -719,7 +719,7 @@ JavaScript engines can optimize away variables that are not needed by a closure.
 
 Now consider:
 
-```
+```js
 function createHandler() {
   const largeData = new Array(1000000).fill("Transaction Data");
 
@@ -735,7 +735,7 @@ Here, `handleClick` accesses `largeData`, so the array must remain available whi
 
 ### **Example 2: Accidental retention through event listeners**
 
-```
+```js
 function attachListener() {
   const largeData = new Array(1000000).fill("Data");
 
@@ -757,7 +757,7 @@ If this operation is repeated, unnecessary listeners and their retained data can
 
 ### **Correct implementation: Remove the event listener**
 
-```
+```js
 function attachListener() {
   const largeData = new Array(1000000).fill("Data");
 
@@ -820,7 +820,7 @@ This happens because React function components execute again during rendering, c
 
 ### **Example 1: Stale closure in **`useEffect`
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -848,7 +848,7 @@ The effect runs on initial mount and captures the initial render's `count`, whic
 
 Even after clicking the button multiple times, the interval callback continues logging:
 
-```
+```text
 Count: 0
 Count: 0
 Count: 0
@@ -865,7 +865,7 @@ Why?
 
 ### **Solution 1: Include the dependency**
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     console.log("Count:", count);
@@ -887,7 +887,7 @@ Use this when the effect genuinely needs to react to changes in `count`.
 
 Suppose the requirement is to increment the counter every second.
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setCount((previousCount) => previousCount + 1);
@@ -905,7 +905,7 @@ The callback does not need to capture `count`.
 
 Sometimes a long-lived callback needs to read the latest value without recreating the timer or subscription.
 
-```
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function Counter() {
@@ -942,7 +942,7 @@ The interval callback closes over the stable ref object, while `countRef.current
 
 Suppose you want to log the current selected theme whenever the browser window is resized.
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -978,7 +978,7 @@ function Dashboard() {
 
 ### **Solution 1: Add the dependency**
 
-```
+```js
 useEffect(() => {
   function handleResize() {
     console.log("Current theme:", theme);
@@ -996,7 +996,7 @@ This cleans up the previous listener and registers a new one when the theme chan
 
 ### **Solution 2: Use a ref**
 
-```
+```js
 const themeRef = useRef(theme);
 
 useEffect(() => {
@@ -1026,7 +1026,7 @@ It does not.
 
 ### **Incorrect example**
 
-```
+```jsx
 function ProductList() {
   const [category, setCategory] = useState("Electronics");
 
@@ -1048,7 +1048,7 @@ It continues using the initial `category`.
 
 ### **Correct example**
 
-```
+```js
 const handleFilter = useCallback(() => {
   console.log(category);
 }, [category]);
@@ -1058,7 +1058,7 @@ Now the callback is updated when `category` changes.
 
 ### **Another solution: Functional updates**
 
-```
+```js
 const increment = useCallback(() => {
   setCount((previousCount) => previousCount + 1);
 }, []);
@@ -1088,7 +1088,7 @@ Requirements:
 
 ### **Implementation**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function ProductSearch() {
@@ -1152,7 +1152,7 @@ Debouncing does not automatically prevent a previous request from finishing afte
 
 Use `AbortController`:
 
-```
+```js
 useEffect(() => {
   if (!searchTerm.trim()) {
     setProducts([]);
@@ -1200,7 +1200,7 @@ Closures are particularly important when working with promises, timers, and asyn
 
 ### **Example 1: Closure with **`setTimeout`
 
-```
+```js
 function createMessage(message) {
   setTimeout(() => {
     console.log(message);
@@ -1212,7 +1212,7 @@ createMessage("Transaction completed");
 
 Output after approximately one second:
 
-```
+```text
 Transaction completed
 ```
 
@@ -1220,7 +1220,7 @@ The timer callback retains access to the `message` binding even after `createMes
 
 ### **Example 2: Closure inside an asynchronous loop**
 
-```
+```js
 function processTransactions() {
   for (let i = 1; i <= 3; i++) {
     setTimeout(() => {
@@ -1234,7 +1234,7 @@ processTransactions();
 
 Output:
 
-```
+```text
 Transaction 1
 Transaction 2
 Transaction 3
@@ -1244,7 +1244,7 @@ Each callback retains its own per-iteration `i` binding.
 
 ### **Example 3: Closure with Promise**
 
-```
+```js
 function fetchTransaction(transactionId) {
   const message = `Processing transaction ${transactionId}`;
 
@@ -1258,7 +1258,7 @@ fetchTransaction("TXN-1001");
 
 Output:
 
-```
+```text
 Processing transaction TXN-1001
 ```
 

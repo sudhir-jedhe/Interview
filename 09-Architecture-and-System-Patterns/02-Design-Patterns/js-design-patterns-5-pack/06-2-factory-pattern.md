@@ -21,7 +21,7 @@ Instead of writing multiple conditional object creations in different components
 
 ### **Example 1: Factory Function**
 
-```
+```js
 function paymentFactory(type) {
   switch (type) {
     case "creditCard":
@@ -53,7 +53,7 @@ function paymentFactory(type) {
 
 ### **Usage**
 
-```
+```js
 const payment1 = paymentFactory("creditCard");
 console.log(payment1.pay(5000));
 
@@ -63,14 +63,14 @@ console.log(payment2.pay(2000));
 
 Output:
 
-```
+```text
 Paid ₹5000 using Credit Card
 Paid ₹2000 using UPI
 ```
 
 ### **Example 2: Factory with separate classes**
 
-```
+```js
 class CreditCardPayment {
   pay(amount) {
     return `Credit card payment: ₹${amount}`;
@@ -108,7 +108,7 @@ function createPayment(type) {
 
 Usage:
 
-```
+```js
 const payment = createPayment("upi");
 
 console.log(payment.pay(3000));
@@ -119,7 +119,7 @@ console.log(payment.pay(3000));
 
 Imagine you have a dashboard that renders different widgets depending on the configuration received from an API.
 
-```
+```jsx
 function RevenueWidget({ data }) {
   return <h3>Revenue: ₹{data.value}</h3>;
 }
@@ -151,7 +151,7 @@ function DashboardWidget({ widget }) {
 
 Usage:
 
-```
+```jsx
 const widget = {
   type: "revenue",
   data: {

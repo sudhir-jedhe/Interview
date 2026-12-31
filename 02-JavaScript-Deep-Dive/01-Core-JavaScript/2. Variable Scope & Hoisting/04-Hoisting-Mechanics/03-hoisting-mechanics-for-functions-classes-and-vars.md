@@ -151,7 +151,7 @@ console.log(typeof getSecret); // "undefined" (not accessible outside block)
 
 ### Engine Summary Checklist
 
-```
+```js
 [ Execution Context Creation Phase ]
   │
   ├── 1. Function Declarations: Stored with entire function body in memory.
@@ -203,7 +203,7 @@ Note: Function expressions are not a separate declaration category for hoisting 
 
 ## **3. Function declaration: initialized during instantiation**
 
-```
+```js
 console.log(typeof greet); // "function"
 
 greet(); // "Hello"
@@ -215,7 +215,7 @@ function greet() {
 
 Conceptually:
 
-```
+```js
 // During declaration instantiation:
 greet = function greet() {
   console.log("Hello");
@@ -230,7 +230,7 @@ The function declaration is initialized before ordinary statement execution begi
 
 ### **Tricky example: duplicate declarations**
 
-```
+```js
 greet();
 
 function greet() {
@@ -244,7 +244,7 @@ function greet() {
 
 Output:
 
-```
+```text
 Version 2
 ```
 
@@ -254,7 +254,7 @@ Be careful: duplicate lexical declarations, such as two `let` declarations with 
 
 ## **4. **`var`**: binding initialized with undefined**
 
-```
+```js
 console.log(user); // undefined
 
 var user = "Sudhir";
@@ -264,7 +264,7 @@ console.log(user); // Sudhir
 
 Conceptually:
 
-```
+```js
 var user = undefined;
 
 console.log(user);
@@ -278,7 +278,7 @@ The declaration is processed during instantiation, but the assignment expression
 
 ### **Important senior-level scenario**
 
-```
+```js
 var price = 100;
 
 function calculate() {
@@ -298,7 +298,7 @@ Because the local `var price` creates a local binding that shadows the global bi
 
 ## **5. **`let`** and **`const`**: uninitialized bindings and TDZ**
 
-```
+```js
 let amount = 100;
 
 {
@@ -316,7 +316,7 @@ The scope lookup resolves to the inner binding instead of the outer one.
 
 Uninitialized
 
-```
+```js
 {
   // TDZ starts
   console.log(value); // ReferenceError
@@ -324,7 +324,7 @@ Uninitialized
 
 Initialized
 
-```
+```js
   let value = 100;
   console.log(value); // 100
 }
@@ -334,7 +334,7 @@ Initialized
 
 ## **6. Class declarations: hoisted but not initialized**
 
-```
+```js
 try {
   const user = new User();
 } catch (error) {
@@ -352,7 +352,7 @@ The class binding exists but remains uninitialized until the class declaration i
 
 After evaluation:
 
-```
+```js
 const user = new User();
 
 console.log(user.name); // Sudhir
@@ -374,7 +374,7 @@ However, avoid saying that TDZ was introduced specifically to guarantee inherita
 
 A class expression follows the variable declaration used to store it.
 
-```
+```js
 try {
   User(); // ReferenceError
 } catch (error) {
@@ -390,7 +390,7 @@ const User = class {
 
 Compare with:
 
-```
+```js
 try {
   User(); // TypeError
 } catch (error) {
@@ -415,7 +415,7 @@ The second example would still fail with a TypeError if execution reached `User(
 
 Your strict-mode example is correct.
 
-```
+```js
 "use strict";
 
 {
@@ -441,7 +441,7 @@ V8 uses an internal sentinel called `TheHole` in some implementation paths to re
 
 For example:
 
-```
+```js
 console.log(user);
 
 let user = "Sudhir";
@@ -473,7 +473,7 @@ Try to predict the output before reading the explanation.
 
 ### **Question 1: Function declaration and **`var`
 
-```
+```js
 console.log(foo);
 
 var foo = 10;
@@ -487,7 +487,7 @@ console.log(foo);
 
 Output
 
-```
+```text
 [Function: foo]
 10
 ```
@@ -496,7 +496,7 @@ Reason: Function declaration initializes the binding; the later assignment chang
 
 ### **Question 2: **`let`** inside a block**
 
-```
+```js
 let x = 10;
 
 {
@@ -512,7 +512,7 @@ Reason: Inner `x` shadows outer `x` and is in TDZ.
 
 ### **Question 3: Function expression with **`var`
 
-```
+```js
 console.log(typeof test);
 
 var test = function () {
@@ -524,14 +524,14 @@ console.log(typeof test);
 
 Output
 
-```
+```text
 undefined
 function
 ```
 
 ### **Question 4: Class declaration**
 
-```
+```js
 console.log(typeof Employee);
 
 class Employee {}
@@ -545,7 +545,7 @@ Even `typeof` cannot bypass the TDZ.
 
 ### **Question 5: **`const`** and initialization**
 
-```
+```js
 const user = undefined;
 
 console.log(user); // undefined

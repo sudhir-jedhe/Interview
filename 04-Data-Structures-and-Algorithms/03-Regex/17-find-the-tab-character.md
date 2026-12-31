@@ -38,7 +38,7 @@ geek();
 
 4. **Output**:
 
-   ```
+   ```text
    No tab character present.
    ```
 
@@ -71,7 +71,7 @@ geek();
    - The tab character is located at position `5` in the string `"123ge\teky456"`.
 4. **Output**:
 
-   ```
+   ```text
    Index of tab character: 5
    ```
 

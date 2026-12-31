@@ -13,7 +13,7 @@ First, I identify whether the re-render is actually causing a performance proble
 
 ### **Example: Unnecessary child re-render**
 
-```javascript
+```jsx
 import React, { useState, memo } from "react";
 
 const UserProfile = memo(function UserProfile({ user }) {
@@ -43,7 +43,7 @@ Even though `UserProfile` is wrapped in `React.memo`, it renders again because `
 
 ### **Solution**
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
 

@@ -22,7 +22,7 @@ Because linked lists cannot be indexed in $O(1)$, React optimizes array diffing 
 
 Most UI updates modify existing elements in place (e.g., text edits, prop updates) without changing order:
 
-```
+```text
 Index:         0     1     2
 Old Fibers:   [A] ->[B] ->[C]
 New Elements: [A]   [B']  [C]
@@ -41,7 +41,7 @@ If all new children were processed (or all old fibers matched cleanly), reconcil
 
 If Pass 1 terminated early due to a reorder or mismatch, React switches to a Map-based lookup:
 
-```
+```text
 Old Fibers remaining: [B] -> [C] -> [D]
 New Array remaining:  [D],   [B],   [E]
 
@@ -85,7 +85,7 @@ To determine if an element actually needs a physical DOM move (a costly operatio
 
 **Concrete Example: Reversing a List**
 
-```
+```text
 Old List:  [A (0), B (1), C (2), D (3)]
 New List:  [D, C, B, A]
 

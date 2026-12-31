@@ -85,3 +85,4 @@ const square = `${rowOfSquare}\n`.repeat(size);
 
 // Printing square
 console.log(square);
+```

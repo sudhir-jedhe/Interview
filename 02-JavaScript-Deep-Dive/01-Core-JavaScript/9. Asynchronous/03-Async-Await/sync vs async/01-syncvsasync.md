@@ -19,7 +19,7 @@ console.log('Three');  // Step 3
 
 **Output**:
 
-```
+```text
 One
 Two
 Three
@@ -42,7 +42,7 @@ console.log('Three');  // Step 3
 
 **Output**:
 
-```
+```text
 One
 Three
 Two

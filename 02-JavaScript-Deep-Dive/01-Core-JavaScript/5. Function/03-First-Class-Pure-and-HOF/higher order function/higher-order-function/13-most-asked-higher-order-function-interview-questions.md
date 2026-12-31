@@ -2,13 +2,9 @@
 
 ### 1. What is a Higher-Order Function?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A function that accepts another function as an argument or returns a function.
-
-
-</details>
 
 ***
 

@@ -74,3 +74,4 @@ for (const word of words) {
 
 console.log(wordCounts);
 // Output: { hello: 2, world: 2, again: 1 }
+```

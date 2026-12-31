@@ -201,7 +201,7 @@ One detail: React can flush previous pending passive effects before beginning an
 
 Example:
 
-```javascript
+```jsx
 import {
   useLayoutEffect,
   useState
@@ -274,7 +274,7 @@ This is a useful conceptual sequence. The exact internal ordering of effect clea
 
 Consider:
 
-```javascript
+```jsx
 function Tooltip() {
   const tooltipRef = useRef(null);
   const [height, setHeight] = useState(0);
@@ -308,7 +308,7 @@ If the layout effect schedules a state update, React processes that update immed
 
 Example:
 
-```javascript
+```jsx
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -483,7 +483,7 @@ Also, if a layout effect schedules a state update, React can flush remaining eff
 
 Example:
 
-```javascript
+```jsx
 function Example() {
   const [count, setCount] = useState(0);
 

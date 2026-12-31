@@ -11,7 +11,7 @@ console.log("after try");
 
 **Answer:**
 
-```
+```text
 after try
 Uncaught Error: late
 ```

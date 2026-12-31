@@ -14,8 +14,7 @@ Here’s an overview of what happens:
 - **Callback**: A function that takes an error and data, where data can either be a final result or another thunk.
 - **Flattening**: If the data is a function (i.e., a thunk), invoke it with the same callback. If it's not a function, it's a result and should be passed back to the original callback.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Here’s how you can implement `flattenThunk`:
 
@@ -25,9 +24,6 @@ Here’s how you can implement `flattenThunk`:
    - If the data is a value (not a function), pass it to the callback as the result.
 
 2. **Chaining Thunks**: The main purpose of `flattenThunk` is to chain functions that may return other functions, so you need to recursively handle the case where the result is a function.
-
-
-</details>
 
 ### Code Explanation
 

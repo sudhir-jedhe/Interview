@@ -28,7 +28,7 @@ Instead of creating a large inheritance hierarchy, we can compose reusable compo
 
 ### **Example 1: Inheritance approach**
 
-```
+```text
 class DashboardCard {
   renderHeader() {
     return "Dashboard";
@@ -71,7 +71,7 @@ Problems:
 
 Create a reusable Card component.
 
-```
+```jsx
 function Card({ title, children, footer }) {
   return (
     <div className="card">
@@ -93,7 +93,7 @@ function Card({ title, children, footer }) {
 
 Revenue card:
 
-```
+```jsx
 function RevenueCard() {
   return (
     <Card
@@ -109,7 +109,7 @@ function RevenueCard() {
 
 Customer card:
 
-```
+```jsx
 function CustomerCard() {
   return (
     <Card

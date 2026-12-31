@@ -16,9 +16,7 @@
 3. 1 1 -1
 4. 1 undefined undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 1 6 -1
-
-</details>
 

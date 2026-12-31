@@ -462,15 +462,11 @@ const el = document.getElementById("demo");
 console.log(el.innerText);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Hello World
 ```
-
-
-</details>
 
 ### Characteristics
 
@@ -498,15 +494,11 @@ const el = document.getElementById("demo");
 console.log(el.textContent);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Hello World Hidden Text
 ```
-
-
-</details>
 
 ### Characteristics
 
@@ -538,15 +530,11 @@ const el = document.getElementById("demo");
 console.log(el.innerHTML);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```html
 Hello <strong>World</strong> <span style="display:none">Hidden Text</span>
 ```
-
-
-</details>
 
 ### Characteristics
 
@@ -679,7 +667,7 @@ There's no single "isVisible" flag --- "visible" can mean **CSS-hidden**, **zero
 
 The most explicit way. It reads the *final applied* styles (inline + stylesheet + inherited). citeturn8search38turn8search36
 
-```
+```js
 function isHidden(el) {
     const style = window.getComputedStyle(el);
     return style.display === "none" ||
@@ -703,7 +691,7 @@ function isHidden(el) {
 
 `offsetParent` returns **`null`** if the element (or any ancestor) has `display: none`. It's very fast. citeturn8search38turn8search43
 
-```
+```js
 function isHidden(el) {
     return el.offsetParent === null;
 }
@@ -718,7 +706,7 @@ function isHidden(el) {
 
 Replicates how jQuery's `:visible` works --- an element with no rendered box has zero width/height. citeturn8search41
 
-```
+```js
 function isVisible(el) {
     return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
 }
@@ -731,7 +719,7 @@ function isVisible(el) {
 
 The cleanest modern solution (Baseline 2024). One call handles `display:none`, `content-visibility`, `opacity:0`, and `visibility:hidden`. citeturn8search35
 
-```
+```text
 el.checkVisibility({
     contentVisibilityAuto: true,
     opacityProperty: true,
@@ -749,7 +737,7 @@ el.checkVisibility({
 
 For **"is the element on screen right now?"**, compare its rectangle to the viewport. citeturn8search38turn8search44
 
-```
+```js
 function isInViewport(el) {
     const rect = el.getBoundingClientRect();
     return (
@@ -770,7 +758,7 @@ Returns **fractional** values and is scroll-aware --- more precise than `offsetT
 
 For lazy-loading, infinite scroll, animations, or ad-tracking, this is the recommended approach. It runs **off the main thread** and fires only when visibility crosses a threshold --- far more performant than polling scroll events. citeturn8search34turn8search37
 
-```
+```js
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1169,15 +1157,11 @@ div.className = "container";
 document.body.appendChild(div);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```html
 <div class="container">Hello World</div>
 ```
-
-
-</details>
 
 ### Use When
 

@@ -40,7 +40,7 @@ To ensure components remain isolated and robust:
 
 ## 3. Practical Composition Model
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ Page / Route Container (Data Fetching, Page State)           │
 │                                                             │
@@ -156,7 +156,7 @@ Atoms enforce standardized prop APIs (`variant`, `size`, `isDisabled`) and bake 
 
 #### `Button.jsx`
 
-```js
+```jsx
 import React from 'react';
 
 export const Button = ({
@@ -208,7 +208,7 @@ export const Button = ({
 
 #### `Input.jsx`
 
-```js
+```jsx
 import React, { forwardRef } from 'react';
 
 // Supports both Controlled (value/onChange) and Uncontrolled (defaultValue/ref)
@@ -315,7 +315,7 @@ Molecules combine Atoms into focused, single-responsibility units.
 
 #### `SearchInput.jsx` (Demonstrates Controlled vs. Uncontrolled Hybrid)
 
-```js
+```jsx
 import React, { useRef } from 'react';
 import { Input } from '../atoms/Input';
 import { Button } from '../atoms/Button';
@@ -417,7 +417,7 @@ Organisms are **Presentational (Dumb)** components. They receive data and callba
 
 #### `UserProfileCard.jsx`
 
-```js
+```jsx
 import React from 'react';
 import { UserIdentity } from '../molecules/UserIdentity';
 import { ActionGroup } from '../molecules/ActionGroup';
@@ -554,7 +554,7 @@ export const DashboardTemplate = ({ headerSlot, toolbarSlot, contentSlot }) => {
 
 Pages act as **Container (Smart)** components. They handle asynchronous data fetching, state transitions, and business logic, passing clean props down into the Template and Organisms.
 
-```js
+```jsx
 import React, { useState, useEffect, useMemo } from 'react';
 import { DashboardTemplate } from '../components/templates/DashboardTemplate';
 import { Header } from '../components/organisms/Header';

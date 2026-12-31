@@ -4,7 +4,7 @@ Designing a web-based email client like Gmail requires handling **high-volume re
 
 ## 1. High-Level System Architecture
 
-```
+```text
 +---------------------------------------------------------------------------------------------------+
 | CLIENT BROWSER ARCHITECTURE                                                                        |
 |                                                                                                   |
@@ -96,7 +96,7 @@ interface ThreadEntity {
 
 ### Pillar C: Real-Time Updates & Offline Synchronization
 
-```
+```text
                                     DELTA SYNC FLOW
 
    [ Browser Client ]                                              [ Sync Server ]

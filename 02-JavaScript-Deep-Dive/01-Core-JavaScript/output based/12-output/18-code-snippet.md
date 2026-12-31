@@ -17,8 +17,7 @@ data[0]("Hey!");
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -26,9 +25,6 @@ data[0]("Hey!");
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 
@@ -51,8 +47,7 @@ console.log(sum(1, null));
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -61,9 +56,6 @@ console.log(sum(1, null));
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 
@@ -170,8 +162,7 @@ fn();
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 TypeError: Cannot read properties of undefined (reading 'name')
@@ -179,9 +170,6 @@ TypeError: Cannot read properties of undefined (reading 'name')
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 
@@ -243,8 +231,7 @@ console.log(magic());
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {}
@@ -252,9 +239,6 @@ console.log(magic());
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 

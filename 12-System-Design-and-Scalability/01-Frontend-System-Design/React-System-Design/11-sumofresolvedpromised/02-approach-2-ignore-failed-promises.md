@@ -38,8 +38,7 @@ sumResolvedPromises(promises).then(console.log);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```txt
 40
@@ -54,7 +53,4 @@ Because:
 Only fulfilled promises are used.
 
 ---
-
-
-</details>
 

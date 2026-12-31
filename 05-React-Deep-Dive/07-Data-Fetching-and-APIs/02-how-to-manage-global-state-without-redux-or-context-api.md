@@ -46,7 +46,7 @@ Now you can use this hook in any component to share state across your app.
 
 #### Example Usage
 
-```javascript
+```jsx
 import React from "react";
 import useGlobalState from "./useGlobalState";
 
@@ -99,7 +99,7 @@ This method allows you to manage global state in a simpler way without relying o
 
 - **Example**:
 
-  ```javascript
+  ```jsx
   import create from "zustand";
 
   // Create a store
@@ -149,7 +149,7 @@ Zustand is small, simple to use, and doesn’t require context or boilerplate co
 
 - **Example**:
 
-  ```javascript
+  ```jsx
   import { atom, selector, useRecoilState } from "recoil";
 
   // Define an atom (global state unit)
@@ -199,7 +199,7 @@ Recoil uses **atoms** to represent global state, and **selectors** to compute de
 
 - **Example**:
 
-  ```javascript
+  ```jsx
   import { atom, useAtom } from "jotai";
 
   const userAtom = atom({ name: "John" });
@@ -239,7 +239,7 @@ In certain scenarios, you may use **localStorage** or **sessionStorage** for per
 
 #### Example
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function usePersistentState(key, defaultValue) {
@@ -275,7 +275,7 @@ This approach allows global state to persist even if the page is reloaded, but i
 
 If you need a way for components to communicate without using context or a third-party library, you can create an event emitter. This is particularly useful when you need decoupled communication between components.
 
-```javascript
+```jsx
 import EventEmitter from "events";
 
 const emitter = new EventEmitter();

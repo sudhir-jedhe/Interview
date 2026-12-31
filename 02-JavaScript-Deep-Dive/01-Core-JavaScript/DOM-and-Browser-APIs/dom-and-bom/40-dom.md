@@ -6,8 +6,7 @@ For a **Senior React / JavaScript interview (10+ years)**, DOM questions are ver
 
 # 1. What is DOM?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 DOM stands for:
 
@@ -42,9 +41,6 @@ DOM allows JavaScript to:
 ```
 
 ***
-
-
-</details>
 
 # 2. Difference Between HTML and DOM?
 
@@ -173,7 +169,7 @@ element.innerText =
 
 Output:
 
-```text
+```html
 <h1>Hello</h1>
 ```
 
@@ -2012,7 +2008,7 @@ React provides a **SyntheticEvent** interface around browser events.
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const handleClick = event => {
     console.log(event.type);
@@ -2030,7 +2026,7 @@ function App() {
 
 React event handlers use camelCase:
 
-```javascript
+```jsx
 <button onClick={handleClick}>Click</button>
 ```
 
@@ -2076,7 +2072,7 @@ The Virtual DOM is a conceptual representation of the UI that React uses to dete
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -2172,7 +2168,7 @@ Original notes suggest that multiple `setState` calls necessarily cause multiple
 
 React 18+ supports automatic batching in modern React roots.
 
-```javascript
+```jsx
 function App() {
   const [width, setWidth] = React.useState(100);
   const [height, setHeight] = React.useState(200);
@@ -2212,7 +2208,7 @@ If the parent renders again but `name` is unchanged, React can skip rendering `C
 
 ### **4. Use useCallback**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = React.useState(0);
 
@@ -2252,7 +2248,7 @@ This can avoid repeating expensive calculations when dependencies haven't change
 
 ### **6. Debounce search input**
 
-```javascript
+```jsx
 function Search() {
   const [search, setSearch] = React.useState("");
 
@@ -2371,7 +2367,7 @@ Sometimes direct DOM access is necessary.
 
 Example: focusing an input.
 
-```javascript
+```jsx
 function SearchInput() {
   const inputRef = React.useRef(null);
 
@@ -2399,8 +2395,7 @@ These are especially useful for a 10+ years React developer interview.
 
 ### **Scenario 1: A page renders 10,000 table rows and becomes slow. How would you optimise it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Implement virtual scrolling.
 2. Render only visible rows plus overscan.
@@ -2409,25 +2404,18 @@ These are especially useful for a 10+ years React developer interview.
 5. Memoise expensive calculations where useful.
 6. Profile using React DevTools Profiler and browser Performance tools.
 
-
-</details>
-
 ### **Scenario 2: A user types quickly in a search field and the API is called for every character. How would you fix it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Implement debounce.
 - Cancel previous pending requests using `AbortController`.
 - Handle loading and error states.
 - Prevent stale responses from overwriting newer search results.
 
-
-</details>
-
 ### **Scenario 3: A modal is inside a parent with an onClick handler. Clicking the modal closes the parent. How would you fix it?**
 
-```javascript
+```jsx
 function Parent() {
   return (
     <div onClick={() => console.log("Parent clicked")}>
@@ -2446,8 +2434,7 @@ Alternatively, render the modal using a React portal and handle propagation appr
 
 ### **Scenario 4: A component renders repeatedly when scrolling. How would you investigate?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Use React DevTools Profiler.
 2. Check state updates and parent renders.
@@ -2457,22 +2444,15 @@ Alternatively, render the modal using a React portal and handle propagation appr
 6. Throttle or schedule visual work using `requestAnimationFrame`.
 7. Inspect layout and paint activity in browser DevTools.
 
-
-</details>
-
 ### **Scenario 5: An animation causes layout performance problems. How would you improve it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Prefer `transform` and `opacity` animations.
 - Avoid repeatedly animating `width`, `height`, `top`, and `left`.
 - Use CSS transitions or animations where appropriate.
 - Use `requestAnimationFrame` for JavaScript-driven visual updates.
 - Check the browser's Performance panel to identify expensive layout, paint, and compositing work.
-
-
-</details>
 
 ## **20. Frequently asked senior interview questions**
 

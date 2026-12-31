@@ -93,7 +93,7 @@ export function ProportionalMediaCard({
 
 ### How the Elements Interact
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ @container parent                                           │
 │  ┌───────────────────────────────────────────────────────┐  │

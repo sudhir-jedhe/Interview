@@ -218,7 +218,7 @@ Your notes are technically correct and cover the important Boolean concepts. Let
 
 JavaScript has two Boolean primitive values:
 
-```
+```js
 const isLoggedIn = true;
 const isAdmin = false;
 
@@ -227,7 +227,7 @@ console.log(typeof isLoggedIn); // "boolean"
 
 Conversion examples:
 
-```
+```js
 console.log(Boolean(1));       // true
 console.log(Boolean(0));       // false
 console.log(Boolean("Hello")); // true
@@ -253,7 +253,7 @@ There are exactly eight falsy values in JavaScript.
 | `undefined` | false              |
 | `NaN`       | false              |
 
-```
+```js
 console.log(Boolean(false));     // false
 console.log(Boolean(0));         // false
 console.log(Boolean(-0));        // false
@@ -268,7 +268,7 @@ console.log(Boolean(NaN));       // false
 
 Everything else is truthy, including empty arrays and empty objects.
 
-```
+```js
 console.log(Boolean("Hello")); // true
 console.log(Boolean(100));     // true
 console.log(Boolean(-1));      // true
@@ -280,7 +280,7 @@ console.log(Boolean("false")); // true
 
 **Interview trick:**
 
-```
+```js
 console.log(Boolean([]));  // true
 console.log(Boolean({}));  // true
 console.log(Boolean(" ")); // true
@@ -297,7 +297,7 @@ This is particularly useful in real-world JavaScript applications.
 
 Checks whether at least one element is truthy.
 
-```
+```js
 const values = [0, 0, 2, 0, 3];
 
 console.log(values.some(Boolean)); // true
@@ -307,7 +307,7 @@ console.log(values.some(Boolean)); // true
 
 Returns a new array containing only truthy elements.
 
-```
+```js
 const values = [0, 1, false, 2, "", 3, null];
 
 const result = values.filter(Boolean);
@@ -319,7 +319,7 @@ console.log(result); // [1, 2, 3]
 
 Checks whether every element is truthy.
 
-```
+```js
 const values = [1, "hello", true];
 
 console.log(values.every(Boolean)); // true
@@ -329,7 +329,7 @@ console.log(values.every(Boolean)); // true
 
 Returns the first truthy element.
 
-```
+```js
 const values = [0, null, "React", "JavaScript"];
 
 console.log(values.find(Boolean)); // "React"
@@ -339,7 +339,7 @@ console.log(values.find(Boolean)); // "React"
 
 Returns the index of the first truthy element.
 
-```
+```js
 const values = [0, null, "React", "JavaScript"];
 
 console.log(values.findIndex(Boolean)); // 2
@@ -353,7 +353,7 @@ console.log(values.findIndex(Boolean)); // 2
 | `!!value`            | Boolean primitive | Yes         |
 | `new Boolean(value)` | Boolean object    | Avoid       |
 
-```
+```js
 const value = "React";
 
 console.log(Boolean(value)); // true
@@ -376,7 +376,7 @@ Because it creates an object. Objects are truthy regardless of the Boolean value
 
 Suppose you want to display an admin dashboard only when the user has admin access.
 
-```
+```jsx
 function Dashboard({ user }) {
   return (
     <div>
@@ -390,7 +390,7 @@ function Dashboard({ user }) {
 
 Suppose an API returns an array containing null and undefined records.
 
-```
+```js
 const users = [
   { id: 1, name: "Alice" },
   null,
@@ -405,7 +405,7 @@ console.log(validUsers.length); // 2
 
 ### **Scenario 3: Form validation**
 
-```
+```js
 const formData = {
   name: "Sudhir",
   email: "sudhir@example.com",
@@ -427,7 +427,7 @@ Note: This is a basic presence check, not complete email or password validation.
 
 Consider an investment application where zero is a valid investment amount.
 
-```
+```js
 const investments = [0, 1000, 2000, null, undefined];
 
 console.log(investments.filter(Boolean));
@@ -438,7 +438,7 @@ This removes zero, even though zero might be a valid business value.
 
 Better approach:
 
-```
+```js
 const validInvestments = investments.filter(
   value => value !== null && value !== undefined
 );
@@ -472,8 +472,7 @@ Here are 15 practical questions to test your understanding.
 
 1\. What are the eight falsy values in JavaScript?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 false, 0, -0, 0n, empty string, null, undefined and NaN.
 
@@ -560,9 +559,6 @@ true, because it is a non-empty string.
 **ANSWER**
 
 Use an explicit nullish check or Object.hasOwn() depending on whether you need to check value or property existence.
-
-
-</details>
 
 ## **8. Final interview takeaway**
 

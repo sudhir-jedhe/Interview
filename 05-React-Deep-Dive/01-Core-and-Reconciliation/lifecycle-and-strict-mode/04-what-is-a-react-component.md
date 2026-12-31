@@ -163,7 +163,7 @@ In stock
 
 Each product can be rendered using the same reusable ProductCard component.
 
-```javascript
+```jsx
 function ProductCard({ product }) {
   return (
     <div className="product-card">
@@ -201,7 +201,7 @@ Here, we create one component and reuse it for multiple products.
 
 React uses capitalization to distinguish custom components from built-in HTML elements.
 
-```javascript
+```html
 <div />       // HTML element
 <Product />   // React component
 ```

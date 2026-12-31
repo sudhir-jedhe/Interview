@@ -4,7 +4,7 @@
 
 **Approach:** Combine a parallel route slot (to render the modal alongside the feed without replacing it) with an intercepting route (to trigger the modal only when navigation originates from inside the feed via client-side routing).
 
-```
+```jsx
 app/
   feed/
     layout.tsx           # renders {children} and {modal} slots

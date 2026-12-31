@@ -6,7 +6,7 @@ Instead of adding another 24px for every depth:
 const indentation = Math.min(depth * 20, 80);
 ```
 
-```javascript
+```html
 <div style={{ paddingLeft: indentation }}>
   {children}
 </div>

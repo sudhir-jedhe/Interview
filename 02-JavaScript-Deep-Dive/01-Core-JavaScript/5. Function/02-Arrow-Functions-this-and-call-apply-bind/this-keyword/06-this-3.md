@@ -41,8 +41,7 @@ obj.log();
    - Since the `this` inside the `forEach` callback is not pointing to `obj`, it won't be able to access `obj.prefix`. Instead, it will attempt to access `this.prefix` on the global object (`window`), which doesn't have the `prefix` property.
    - In non-strict mode, `this.prefix` would return `undefined`, causing an issue when you try to concatenate it with `item`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 Since `this.prefix` is undefined in the `forEach` function, the result of `this.prefix + item` will be `undefined + item` for each item in `this.list`. This will produce the following output:
 
@@ -51,9 +50,6 @@ undefined1;
 undefined2;
 undefined3;
 ```
-
-
-</details>
 
 ### Solution: Use an Arrow Function to Lexically Bind `this`
 

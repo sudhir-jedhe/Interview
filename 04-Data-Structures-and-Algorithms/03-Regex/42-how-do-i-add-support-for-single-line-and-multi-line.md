@@ -206,8 +206,7 @@ allTokens.forEach(t => {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [1:1] CommentLine    => "Top header comment"
@@ -229,6 +228,4 @@ allTokens.forEach(t => {
 ```
 
 Even when comments are stripped out entirely, `const total` lands on **Line 7, Col 1**, ensuring downstream syntax errors point to the actual line in the source file.
-
-</details>
 

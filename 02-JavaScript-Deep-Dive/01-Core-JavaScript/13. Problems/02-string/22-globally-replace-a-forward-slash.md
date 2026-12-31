@@ -47,3 +47,4 @@ let replacedString = origString.replaceAll("/", "*");
 
 // Display output
 console.log(replacedString);
+```

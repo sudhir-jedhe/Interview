@@ -263,7 +263,7 @@ To help solidify these core concepts, here is a quick summary of how these compo
 
 ## Core Summary
 
-```
+```text
    [ Input ]                [ Processing ]             [ Output ]
   Arguments   ───>   Function Parameters & Local  ───>  Returned Value
 (e.g., 77)           Variables work with data          (e.g., 25)
@@ -1852,7 +1852,7 @@ console.log(reference()); // Hello
 
 ### **Real-world React example**
 
-```javascript
+```jsx
 function Button() {
   function handleClick() {
     console.log("Button clicked");
@@ -1872,7 +1872,7 @@ Incorrect: `onClick={handleClick()}` executes the function during rendering and 
 
 If you need to pass arguments:
 
-```javascript
+```jsx
 <button onClick={() => handleClick(10)}>
   Click me
 </button>
@@ -2665,7 +2665,7 @@ Why does this not return `"John"`?
 
 **Scenario 5: Function reference in React**
 
-```javascript
+```jsx
 <button onClick={handleSubmit()}>
   Submit
 </button>

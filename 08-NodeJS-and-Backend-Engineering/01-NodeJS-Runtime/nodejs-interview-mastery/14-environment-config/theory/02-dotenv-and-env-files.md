@@ -19,7 +19,7 @@ console.log(process.env.DATABASE_URL);
 
 It's the single most common way real secrets leak into git history — API keys, database passwords, JWT signing secrets. Once committed, the secret is in history forever (even after deletion) unless you rewrite history, and public repos get scraped by bots within minutes. `.env` belongs in `.gitignore` from day one; ship a `.env.example` with placeholder keys (no real values) so teammates know what variables to set.
 
-```
+```text
 # .gitignore
 .env
 .env.local

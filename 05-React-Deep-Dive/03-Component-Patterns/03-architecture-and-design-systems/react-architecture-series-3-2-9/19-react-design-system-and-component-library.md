@@ -92,7 +92,7 @@ Reusable components are independent UI building blocks that can be used across m
 
 For example:
 
-```
+```text
 Application
 │
 ├── Dashboard
@@ -116,7 +116,7 @@ Instead of implementing the same button in three places, create one shared Butto
 
 ### **Example: Basic Button component**
 
-```
+```jsx
 // Button.jsx
 
 function Button({
@@ -144,7 +144,7 @@ export default Button;
 
 Usage:
 
-```
+```jsx
 import Button from "./Button";
 
 function PaymentPage() {
@@ -168,7 +168,7 @@ function PaymentPage() {
 
 ### **CSS**
 
-```
+```css
 .button {
   border: 0;
   border-radius: 6px;
@@ -231,7 +231,7 @@ Instead of hardcoding colors, spacing, font sizes, border radii, and shadows thr
 
 ### **Without design tokens**
 
-```
+```css
 .primary-button {
   background: #155eef;
 }
@@ -249,7 +249,7 @@ If the brand color changes, developers must update multiple CSS files.
 
 ### **With design tokens**
 
-```
+```text
 :root {
   /* Colors */
   --color-primary: #155eef;
@@ -283,7 +283,7 @@ If the brand color changes, developers must update multiple CSS files.
 
 Use tokens inside components:
 
-```
+```css
 .button {
   background: var(--color-primary);
   color: white;
@@ -312,7 +312,7 @@ A mature design system should distinguish primitive tokens from semantic tokens.
 
 **Primitive tokens** represent raw design values:
 
-```
+```text
 :root {
   --blue-600: #155eef;
   --gray-900: #101828;
@@ -322,7 +322,7 @@ A mature design system should distinguish primitive tokens from semantic tokens.
 
 **Semantic tokens** represent the purpose of a value:
 
-```
+```text
 :root {
   --color-action-primary: var(--blue-600);
   --color-text-primary: var(--gray-900);
@@ -349,7 +349,7 @@ Common themes include:
 
 ### **Example: Light and dark themes**
 
-```
+```css
 :root,
 [data-theme="light"] {
   --color-background: #ffffff;
@@ -368,7 +368,7 @@ Common themes include:
 
 Use tokens:
 
-```
+```css
 body {
   background: var(--color-background);
   color: var(--color-text);
@@ -382,7 +382,7 @@ body {
 
 ### **React theme provider**
 
-```
+```jsx
 import {
   createContext,
   useContext,
@@ -429,7 +429,7 @@ export function useTheme() {
 
 Usage:
 
-```
+```jsx
 function ThemeSwitcher() {
   const { theme, toggleTheme } = useTheme();
 
@@ -443,7 +443,7 @@ function ThemeSwitcher() {
 
 Wrap the application:
 
-```
+```jsx
 import { ThemeProvider } from "./ThemeProvider";
 
 function App() {
@@ -485,7 +485,7 @@ Common approaches include:
 
 ### **A. Global CSS**
 
-```
+```css
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -506,7 +506,7 @@ CSS Modules scope class names locally to a component.
 
 Folder:
 
-```
+```text
 Button/
 ├── Button.jsx
 └── Button.module.css
@@ -514,7 +514,7 @@ Button/
 
 CSS:
 
-```
+```css
 /* Button.module.css */
 
 .button {
@@ -527,7 +527,7 @@ CSS:
 
 React:
 
-```
+```jsx
 import styles from "./Button.module.css";
 
 function Button({ children }) {
@@ -552,13 +552,13 @@ Styled Components allows writing CSS alongside React component definitions.
 
 Install:
 
-```
+```bash
 npm install styled-components
 ```
 
 Example:
 
-```
+```jsx
 import styled from "styled-components";
 
 const Button = styled.button`
@@ -587,7 +587,7 @@ Consider runtime and bundle-size implications, server rendering requirements, an
 
 Tailwind uses utility classes directly in JSX.
 
-```
+```jsx
 function Button() {
   return (
     <button className="rounded-lg bg-blue-600 px-4 py-2 text-white">
@@ -620,7 +620,7 @@ A common mistake is building one component with too many conditional props.
 
 For example:
 
-```
+```html
 <Button
   primary
   secondary
@@ -637,7 +637,7 @@ This can become difficult to maintain, especially when multiple flags conflict.
 
 Prefer a clear component API.
 
-```
+```html
 <Button variant="primary" size="large">
   Submit
 </Button>
@@ -649,7 +649,7 @@ Compound components allow related components to share state and behavior.
 
 Example: Tabs.
 
-```
+```jsx
 <Tabs defaultValue="accounts">
   <Tabs.List>
     <Tabs.Trigger value="accounts">
@@ -727,7 +727,7 @@ Storybook provides a separate example for each state.
 
 For an existing supported React project, initialize it using:
 
-```
+```bash
 npx storybook@latest init
 ```
 
@@ -735,13 +735,13 @@ This creates the configuration and example stories appropriate for the project.
 
 Start Storybook:
 
-```
+```bash
 npm run storybook
 ```
 
 Build a static Storybook site:
 
-```
+```bash
 npm run build-storybook
 ```
 
@@ -749,7 +749,7 @@ npm run build-storybook
 
 `Button.stories.jsx`
 
-```
+```js
 import Button from "./Button";
 
 const meta = {
@@ -808,7 +808,7 @@ A story represents a particular state or use case of a component.
 
 For example:
 
-```
+```text
 Button
 │
 ├── Primary
@@ -864,7 +864,7 @@ A design system should provide components that work with:
 
 Incorrect:
 
-```
+```jsx
 <div onClick={handleSubmit}>
   Submit
 </div>
@@ -872,7 +872,7 @@ Incorrect:
 
 Better:
 
-```
+```jsx
 <button type="button" onClick={handleSubmit}>
   Submit
 </button>
@@ -882,7 +882,7 @@ A native button already supports keyboard interaction and button semantics.
 
 ### **B. Accessible form components**
 
-```
+```jsx
 function TextInput({
   label,
   id,
@@ -916,7 +916,7 @@ function TextInput({
 
 Usage:
 
-```
+```jsx
 <TextInput
   id="accountNumber"
   label="Account Number"
@@ -984,7 +984,7 @@ An enterprise component library should be organized around reusable UI component
 
 Example:
 
-```
+```text
 enterprise-ui/
 │
 ├── src/
@@ -1042,7 +1042,7 @@ For each component:
 
 `src/components/Button/index.ts`
 
-```
+```text
 export { Button } from "./Button";
 
 export type {
@@ -1052,7 +1052,7 @@ export type {
 
 Root `src/index.ts`:
 
-```
+```bash
 export { Button } from "./components/Button";
 export { Input } from "./components/Input";
 export { Modal } from "./components/Modal";
@@ -1061,7 +1061,7 @@ export { Card } from "./components/Card";
 
 Consumers can import:
 
-```
+```text
 import {
   Button,
   Input,
@@ -1071,7 +1071,7 @@ import {
 
 Avoid making consumers import internal implementation paths such as:
 
-```
+```js
 import Button from "@company/ui/src/components/Button/Button";
 ```
 
@@ -1083,7 +1083,7 @@ A component library is a separately maintained package that can be installed by 
 
 For example:
 
-```
+```text
 Banking Organization
 │
 ├── customer-portal
@@ -1108,13 +1108,13 @@ A React component library can use Vite's library build mode.
 
 Example starting point:
 
-```
+```bash
 npm create vite@latest enterprise-ui -- --template react-ts
 ```
 
 Install required dependencies:
 
-```
+```bash
 npm install
 ```
 
@@ -1122,7 +1122,7 @@ npm install
 
 `vite.config.ts`
 
-```
+```js
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -1154,7 +1154,7 @@ This is a starting configuration. A production package also needs correct type d
 
 ### **Step 3: Configure package.json**
 
-```
+```json
 {
   "name": "@company/ui",
   "version": "1.0.0",
@@ -1187,13 +1187,13 @@ This helps avoid bundling a separate React runtime into the UI package, which ca
 
 ### **Step 4: Build the package**
 
-```
+```bash
 npm run build
 ```
 
 Expected output:
 
-```
+```text
 dist/
 ├── index.es.js
 ├── index.cjs.js
@@ -1209,13 +1209,13 @@ During local development, you can use a workspace or package linking.
 
 For a published package:
 
-```
+```bash
 npm install @company/ui
 ```
 
 Usage:
 
-```
+```jsx
 import { Button } from "@company/ui";
 import "@company/ui/style.css";
 
@@ -1250,13 +1250,13 @@ Use Semantic Versioning (SemVer).
 
 Format:
 
-```
+```text
 MAJOR.MINOR.PATCH
 ```
 
 Example:
 
-```
+```text
 1.0.0
 1.1.0
 1.1.1
@@ -1273,7 +1273,7 @@ Example:
 
 Version 1:
 
-```
+```html
 <Button primary>
   Submit
 </Button>
@@ -1281,7 +1281,7 @@ Version 1:
 
 Version 2:
 
-```
+```html
 <Button variant="primary">
   Submit
 </Button>
@@ -1300,7 +1300,7 @@ A safe migration approach:
 
 ### **Deprecation example**
 
-```
+```ts
 export interface ButtonProps {
   variant?: "primary" | "secondary" | "danger";
 
@@ -1337,7 +1337,7 @@ When an organization maintains multiple applications and shared packages, a mono
 
 Example:
 
-```
+```text
 enterprise-platform/
 │
 ├── apps/
@@ -1375,7 +1375,7 @@ enterprise-platform/
 
 `pnpm-workspace.yaml`
 
-```
+```text
 packages:
   - "apps/*"
   - "packages/*"
@@ -1383,7 +1383,7 @@ packages:
 
 In the customer portal:
 
-```
+```json
 {
   "dependencies": {
     "@company/ui": "workspace:*",
@@ -1404,19 +1404,19 @@ In the customer portal:
 
 Useful commands:
 
-```
+```bash
 npx nx graph
 ```
 
-```
+```bash
 npx nx affected -t test
 ```
 
-```
+```bash
 npx turbo run build
 ```
 
-```
+```bash
 npx turbo run test --filter=@company/ui
 ```
 
@@ -1452,7 +1452,7 @@ A production-ready testing strategy includes several levels.
 
 Example:
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -1481,7 +1481,7 @@ This verifies the component through its user-facing behavior rather than inspect
 
 ### **B. Accessibility testing**
 
-```
+```jsx
 import { render } from "@testing-library/react";
 import { axe } from "jest-axe";
 
@@ -1518,7 +1518,7 @@ Examples:
 
 For a Button:
 
-```
+```text
 Button
 ├── Primary
 ├── Secondary
@@ -1532,7 +1532,7 @@ Button
 
 For a Modal:
 
-```
+```text
 Modal
 ├── Open
 ├── Closed
@@ -1580,7 +1580,7 @@ Publish Storybook and release notes
 
 ### **Example CI commands**
 
-```
+```bash
 npm run lint
 npm run typecheck
 npm run test
@@ -1645,7 +1645,7 @@ This makes it clear which components are ready for production use.
 
 Suppose three teams independently create:
 
-```
+```text
 PrimaryButton
 CustomButton
 CommonButton
@@ -1690,7 +1690,7 @@ Initially, each team implements these separately.
 
 Create a centralized design system:
 
-```
+```text
 @company/design-tokens
 @company/ui
 @company/icons
@@ -1703,7 +1703,7 @@ All three applications consume these packages.
 
 Customer banking:
 
-```
+```jsx
 import { Button, Card } from "@company/ui";
 
 function AccountPage() {
@@ -1721,7 +1721,7 @@ function AccountPage() {
 
 Wealth management:
 
-```
+```jsx
 import { Button, Card } from "@company/ui";
 
 function InvestmentPage() {

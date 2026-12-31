@@ -8,7 +8,7 @@ The compiler acts as an intermediate build step (via Babel, Vite, or Next.js plu
 
 ### The Transformation Pipeline
 
-```
+```text
 [ Developer Code ] (Standard React/JS)
        │
        ▼

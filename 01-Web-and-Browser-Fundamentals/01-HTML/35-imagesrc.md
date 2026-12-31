@@ -54,7 +54,7 @@ Use the HTML `<picture>` element.
 
 9
 
-```javascript
+```jsx
 function ResponsiveBanner() {
   return (
     <picture>
@@ -125,7 +125,7 @@ You can also achieve this using CSS background images.
 }
 ```
 
-```javascript
+```jsx
 function Banner() {
   return <div className="banner" role="img" aria-label="Banking promotional banner" />;
 }
@@ -156,7 +156,7 @@ In a production React application, I also consider:
 
 Example:
 
-```javascript
+```html
 <img
   src="/images/banner.webp"
   alt="Account overview"

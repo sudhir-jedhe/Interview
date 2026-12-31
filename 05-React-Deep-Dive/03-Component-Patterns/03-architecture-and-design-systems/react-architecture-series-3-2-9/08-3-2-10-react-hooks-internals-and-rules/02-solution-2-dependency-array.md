@@ -1,6 +1,6 @@
 ### **Solution 2: Dependency array**
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setCount(count + 1);

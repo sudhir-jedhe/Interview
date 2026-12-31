@@ -28,7 +28,7 @@ For these examples, let's look at `5` (`0101` in binary) and `3` (`0011` in bina
 
 Compares corresponding bits; returns `1` only if both bits are `1`.
 
-```
+```text
   0101  (5)
 & 0011  (3)
 ------
@@ -45,7 +45,7 @@ console.log(5 & 3); // 1
 
 Compares corresponding bits; returns `1` if at least one bit is `1`.
 
-```
+```text
   0101  (5)
 | 0011  (3)
 ------
@@ -62,7 +62,7 @@ console.log(5 | 3); // 7
 
 Compares corresponding bits; returns `1` if the bits are **different**.
 
-```
+```text
   0101  (5)
 ^ 0011  (3)
 ------

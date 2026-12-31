@@ -43,3 +43,4 @@ export const stringify = (value) => {
 // null => 'null'
 // undefined => undefined
 // [1, 'two', true] => '[1, 'two', true]'
+```

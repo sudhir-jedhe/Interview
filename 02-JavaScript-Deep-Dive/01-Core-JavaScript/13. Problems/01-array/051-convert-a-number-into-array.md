@@ -43,3 +43,4 @@ let intArr = [...temp].reduce((acc, n) => acc.concat(+n), []);
 
 // Print the result array
 console.log(intArr);
+```

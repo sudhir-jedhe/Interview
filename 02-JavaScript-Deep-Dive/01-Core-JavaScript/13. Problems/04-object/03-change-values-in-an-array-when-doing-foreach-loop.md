@@ -32,3 +32,4 @@ arr.forEach(function (item, index) {
 });
 
 console.log(arr);
+```

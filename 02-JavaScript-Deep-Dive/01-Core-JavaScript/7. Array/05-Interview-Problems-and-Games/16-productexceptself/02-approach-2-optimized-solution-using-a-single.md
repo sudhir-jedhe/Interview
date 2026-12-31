@@ -35,16 +35,12 @@ console.log(productExceptSelf([1, 2, 3, 4])); // Output: [24, 12, 8, 6]
 console.log(productExceptSelf([0, 1, 2, 3])); // Output: [0, 0, 0, 0] (product is 0 for elements with 0)
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [24, 12, 8, 6]
 [0, 0, 0, 0]
 ```
-
-
-</details>
 
 ### Time and Space Complexity
 

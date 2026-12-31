@@ -189,7 +189,7 @@ For a senior React developer interview, focus on these topics:
 
 **Example:**
 
-```
+```js
 const username = "Sudhir";
 
 console.log(username); // Sudhir
@@ -199,7 +199,7 @@ username = "Alex"; // TypeError
 
 Unlike `let`, a `const` declaration requires an initializer.
 
-```
+```js
 const amount; // SyntaxError: Missing initializer
 ```
 
@@ -223,7 +223,7 @@ Important interview question
 
 Yes. Like `let`, `const` declarations are hoisted but remain uninitialized until execution reaches their declaration.
 
-```
+```js
 console.log(user);
 
 const user = "Sudhir";
@@ -231,7 +231,7 @@ const user = "Sudhir";
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'user' before initialization
 ```
 
@@ -268,7 +268,7 @@ Because `const` protects the variable binding, not the contents of the object.
 
 ### **Example 1: Primitive value**
 
-```
+```js
 const age = 30;
 
 age = 35; // TypeError
@@ -278,7 +278,7 @@ The binding cannot be reassigned.
 
 ### **Example 2: Object mutation**
 
-```
+```js
 const user = {
   name: "Sudhir",
   age: 30
@@ -292,7 +292,7 @@ console.log(user);
 
 Output:
 
-```
+```text
 {
   name: "Alex",
   age: 35
@@ -303,7 +303,7 @@ This works because we are modifying the object, not reassigning the `user` bindi
 
 ### **Example 3: Object reassignment**
 
-```
+```js
 const user = {
   name: "Sudhir"
 };
@@ -315,7 +315,7 @@ user = {
 
 Output:
 
-```
+```text
 TypeError: Assignment to constant variable
 ```
 
@@ -349,7 +349,7 @@ Conceptual illustration: the binding refers to an object. JavaScript does not re
 
 The same rule applies to arrays.
 
-```
+```js
 const numbers = [10, 20, 30];
 
 // Mutation is allowed
@@ -363,7 +363,7 @@ console.log(numbers);
 
 But reassignment is not allowed:
 
-```
+```js
 const numbers = [10, 20, 30];
 
 numbers = [40, 50, 60]; // TypeError
@@ -387,7 +387,7 @@ Remember that methods such as `sort()`, `reverse()`, `push()` and `splice()` mut
 
 If you want to prevent modifications to an object, you can use `Object.freeze()`.
 
-```
+```js
 const user = Object.freeze({
   name: "Sudhir",
   age: 30
@@ -404,7 +404,7 @@ In strict mode, attempting to modify a frozen property throws a `TypeError`. In 
 
 Consider:
 
-```
+```js
 const user = Object.freeze({
   name: "Sudhir",
   address: {
@@ -424,7 +424,7 @@ Why?
 
 ### **Deep freeze example**
 
-```
+```js
 function deepFreeze(object) {
   Object.freeze(object);
 
@@ -466,7 +466,7 @@ This is a basic recursive example. Production implementations may need to accoun
 
 `const` follows the same block-scoping rules as `let`.
 
-```
+```js
 const amount = 1000;
 
 if (true) {
@@ -484,7 +484,7 @@ The inner `amount` is a separate binding.
 
 Yes.
 
-```
+```js
 const name = "John";
 
 {
@@ -500,7 +500,7 @@ This is called variable shadowing.
 
 However, redeclaration within the same scope causes a SyntaxError.
 
-```
+```js
 const name = "John";
 const name = "Alex"; // SyntaxError
 ```
@@ -511,7 +511,7 @@ You can use `const` with both array and object destructuring.
 
 ### **Array destructuring**
 
-```
+```js
 const user = ["Sudhir", 30, "Developer"];
 
 const [name, age, role] = user;
@@ -523,7 +523,7 @@ console.log(role); // Developer
 
 ### **Object destructuring**
 
-```
+```js
 const user = {
   name: "Sudhir",
   age: 30,
@@ -537,7 +537,7 @@ console.log(name, age, role);
 
 Each destructured variable is a constant binding.
 
-```
+```text
 const { name } = user;
 
 name = "Alex"; // TypeError
@@ -549,7 +549,7 @@ You can use `const` in `for...of` and `for...in` loops.
 
 ### `for...of`
 
-```
+```js
 const users = ["John", "Alex", "David"];
 
 for (const user of users) {
@@ -559,7 +559,7 @@ for (const user of users) {
 
 Output:
 
-```
+```text
 John
 Alex
 David
@@ -569,7 +569,7 @@ Each iteration receives a new binding.
 
 ### `for...in`
 
-```
+```js
 const user = {
   name: "John",
   age: 30
@@ -582,7 +582,7 @@ for (const key in user) {
 
 ### **Why doesn't this work?**
 
-```
+```js
 for (const i = 0; i < 3; i++) {
   console.log(i);
 }
@@ -590,7 +590,7 @@ for (const i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 TypeError: Assignment to constant variable
 ```
 
@@ -624,7 +624,7 @@ This approach makes variable behavior easier to reason about and reduces acciden
 
 ### **Scenario 1: Why do we use **`const`** for React components?**
 
-```
+```js
 import React from "react";
 
 const UserProfile = () => {
@@ -650,7 +650,7 @@ This is a very important React interview question.
 
 Incorrect implementation:
 
-```
+```jsx
 import { useState } from "react";
 
 function UserList() {
@@ -680,7 +680,7 @@ Problem:
 
 Correct implementation:
 
-```
+```jsx
 import { useState } from "react";
 
 function UserList() {
@@ -717,7 +717,7 @@ function UserList() {
 
 Incorrect:
 
-```
+```text
 const [user, setUser] = useState({
   name: "John",
   address: {
@@ -732,7 +732,7 @@ setUser(user);
 
 Correct:
 
-```
+```js
 setUser((previousUser) => ({
   ...previousUser,
   address: {
@@ -746,7 +746,7 @@ Here, both the outer object and nested address object receive new references.
 
 ### **Scenario 4: Using **`const`** with configuration**
 
-```
+```js
 const API_CONFIG = {
   baseURL: "/api",
   timeout: 5000

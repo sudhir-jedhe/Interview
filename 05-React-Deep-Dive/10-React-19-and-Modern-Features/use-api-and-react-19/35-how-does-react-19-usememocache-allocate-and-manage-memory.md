@@ -12,7 +12,7 @@ Every function component in React has an internal **Fiber** node. A Fiber contai
 * `updateQueue`: The queue of pending state transitions and effects.
 * **`memoizedState` / `updateQueue.memoCache`:** The dedicated storage for the component's memoization cache.
 
-```
+```text
 FiberNode
   ├── type: MyComponent
   ├── memoizedState: Hook1 ──▶ Hook2 ──▶ Hook3 (User Hooks Linked List)
@@ -53,7 +53,7 @@ During compilation, the React Compiler statically determines the exact number of
 
 Traditional `useMemo` hooks use a linked list representation:
 
-```
+```text
 // Traditional useMemo (Linked List of Hook objects):
 Hook {
   memoizedState: [cachedValue, [depA, depB]],

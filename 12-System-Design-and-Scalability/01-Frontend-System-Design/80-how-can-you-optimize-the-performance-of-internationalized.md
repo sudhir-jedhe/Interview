@@ -310,19 +310,15 @@ I'll use **React + i18next + react-i18next** for the examples.
 
 ## **1. How would you handle language switching without refreshing the React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use an internationalization library such as `i18next` with `react-i18next`.
 
 When the user selects a language, I would call `i18n.changeLanguage()`. This updates the active language without reloading the browser.
 
-
-</details>
-
 ### **Implementation**
 
-```javascript
+```jsx
 import { useTranslation } from "react-i18next";
 
 function LanguageSwitcher() {
@@ -381,15 +377,11 @@ The UI updates dynamically without a browser refresh, and components using trans
 
 ## **2. How would you manage translations across multiple micro-frontends?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a micro-frontend architecture, different teams may independently develop and deploy applications such as Authentication, Accounts, Payments, and Investments.
 
 I would establish a **centralized translation strategy with domain-specific translation ownership**.
-
-
-</details>
 
 ### **Recommended architecture**
 
@@ -498,15 +490,11 @@ useEffect(() => {
 
 ## **3. How would you prevent translation files from increasing the initial bundle size?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use lazy loading, namespace-based splitting, and CDN caching.
 
 The main objective is to download only the translation resources required by the current language and page.
-
-
-</details>
 
 ### **Problem**
 
@@ -584,15 +572,11 @@ When the Payments page is opened, the application loads its required namespace.
 
 ## **4. How would you handle missing translation keys in production?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement a fallback language, translation validation during CI/CD, and production monitoring.
 
 A missing translation should never cause the React application to crash or display an unusable screen.
-
-
-</details>
 
 ### **Solution 1: Configure a fallback language**
 
@@ -717,8 +701,7 @@ My application should:
 
 ## **5. How would you implement SSR with internationalization while avoiding hydration mismatches?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In server-side rendering (SSR), React generates the initial HTML on the server and then hydrates it in the browser.
 
@@ -731,9 +714,6 @@ A hydration mismatch can occur when the server renders content in one language b
 - React receives different initial content during hydration.
 
 To avoid this, I would ensure that the server and browser use the same locale and translation resources during the initial render.
-
-
-</details>
 
 ### **Solution 1: Detect the language on the server**
 
@@ -1005,8 +985,7 @@ return <h1>{t("title")}</h1>;
 
 ## **2. How would you handle pluralization in languages with different plural rules?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use i18next's built-in pluralization support rather than implementing manual conditions.
 
@@ -1017,9 +996,6 @@ For example:
 - English: one, other.
 - French: one, other, with language-specific plural rules.
 - Arabic: zero, one, two, few, many, other.
-
-
-</details>
 
 ### **Example: English translation**
 
@@ -1100,8 +1076,7 @@ The translation system selects the appropriate Arabic plural form automatically.
 
 ## **3. How would you implement language detection using cookies and browser preferences?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use the `i18next-browser-languagedetector` plugin.
 
@@ -1122,9 +1097,6 @@ For a production banking application, I would define a clear precedence policy:
 4. Default language.
 
 The exact order should be intentional rather than relying blindly on the plugin defaults.
-
-
-</details>
 
 ### **Installation**
 
@@ -1208,8 +1180,7 @@ The detector can use the saved preference on the next visit.
 
 ## **4. How would you manage translation versioning across independently deployed micro-frontends?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a micro-frontend architecture, different teams may deploy applications independently. Therefore, translation resources should also have clear ownership and versioning.
 
@@ -1220,9 +1191,6 @@ For example:
 - Investments MFE owns investment translations.
 
 I would avoid tightly coupling every micro-frontend to one large translation package.
-
-
-</details>
 
 ### **Recommended architecture**
 
@@ -1312,15 +1280,11 @@ This ensures independent deployment without translation mismatches.
 
 ## **5. How would you test RTL layouts and translated content in a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use a combination of unit tests, integration tests, visual regression tests, accessibility tests, and browser automation.
 
 Testing only English layouts is not sufficient because translations can change text length, alignment, direction, and component dimensions.
-
-
-</details>
 
 ### **A. Test RTL direction**
 

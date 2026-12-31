@@ -41,8 +41,7 @@ Promise.resolve().then(() => {
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -51,12 +50,9 @@ C
 B
 ```
 
-
-</details>
-
 ### Why?
 
-```
+```js
 Call Stack
 ---------
 A
@@ -75,7 +71,7 @@ B
 
 Execution:
 
-```
+```text
 A
 D
 C
@@ -104,8 +100,7 @@ Promise.resolve().then(() => {
 console.log(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -116,9 +111,6 @@ console.log(5);
 ```
 
 ---
-
-
-</details>
 
 # Question 3
 
@@ -140,8 +132,7 @@ Promise.resolve()
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -154,9 +145,6 @@ Timeout
 Notice that the second `.then()` is also a microtask.
 
 ---
-
-
-</details>
 
 # Question 4
 
@@ -176,8 +164,7 @@ Promise.resolve().then(() => {
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 D
@@ -186,12 +173,9 @@ A
 C
 ```
 
-
-</details>
-
 ### Why?
 
-```
+```text
 Sync
 ----
 D
@@ -231,8 +215,7 @@ Promise.resolve().then(() => {
 console.log("5");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -245,9 +228,6 @@ console.log("5");
 The microtask created inside the timeout runs **before** the event loop moves to the next macrotask.
 
 ---
-
-
-</details>
 
 # Question 6
 
@@ -266,8 +246,7 @@ Promise.resolve().then(() => {
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -279,9 +258,6 @@ C
 Microtasks can enqueue more microtasks, and they are processed before any macrotasks.
 
 ---
-
-
-</details>
 
 # Question 7 (Senior Level)
 
@@ -309,8 +285,7 @@ Promise.resolve().then(() => {
 console.log("F");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -322,9 +297,6 @@ E
 ```
 
 ---
-
-
-</details>
 
 # Question 8 (Nested Promises)
 
@@ -344,17 +316,13 @@ Promise.resolve().then(() => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
 3
 2
 ```
-
-
-</details>
 
 ### Why?
 
@@ -380,8 +348,7 @@ test();
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -389,9 +356,6 @@ B
 D
 C
 ```
-
-
-</details>
 
 ### Why?
 
@@ -424,8 +388,7 @@ Promise.resolve()
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -437,9 +400,6 @@ Timeout 2
 ```
 
 ---
-
-
-</details>
 
 # Question 11
 
@@ -461,8 +421,7 @@ setTimeout(() => {
 console.log(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -475,9 +434,6 @@ console.log(5);
 `queueMicrotask()` and `Promise.then()` both schedule microtasks. They execute in the order they were queued.
 
 ---
-
-
-</details>
 
 # Question 12 (Trickiest)
 
@@ -503,8 +459,7 @@ Promise.resolve().then(() => {
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 E
@@ -514,12 +469,9 @@ A
 C
 ```
 
-
-</details>
-
 ### Why?
 
-```
+```text
 Sync
 ----
 E
@@ -559,8 +511,7 @@ Promise.resolve().then(() => {
 console.log(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -573,9 +524,6 @@ console.log(5);
 The continuation after `await` is queued as a microtask before the later `Promise.then()`.
 
 ---
-
-
-</details>
 
 # Event Loop Cheat Sheet
 
@@ -1149,7 +1097,7 @@ Macrotask
 
 Event Loop executes
 
-```
+```text
 3
 ```
 
@@ -1163,7 +1111,7 @@ Output
 
 Next microtask
 
-```
+```text
 4
 ```
 
@@ -1180,7 +1128,7 @@ Now microtask queue is empty.
 
 Execute one macrotask
 
-```
+```text
 2
 ```
 
@@ -1663,19 +1611,15 @@ Promise.resolve().then(() => {
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 A
 E
 C
 B
 D
 ```
-
-
-</details>
 
 ### Key idea
 
@@ -1706,19 +1650,15 @@ Promise.resolve().then(() => {
 console.log("5");
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 5
 2
 4
 3
 ```
-
-
-</details>
 
 ### Why?
 
@@ -1745,19 +1685,15 @@ Promise.resolve().then(() => console.log("D"));
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 A
 B
 E
 C
 D
 ```
-
-
-</details>
 
 ### Key idea
 
@@ -1787,15 +1723,11 @@ function App() {
 
 Click once → final value?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 1
 ```
-
-
-</details>
 
 ### Why?
 
@@ -1816,7 +1748,7 @@ setCount(prev => prev + 1);
 
 Now:
 
-```
+```text
 2
 ```
 
@@ -1847,10 +1779,9 @@ setTimeout(() => {
 console.log("end");
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 start
 end
 promise1
@@ -1858,9 +1789,6 @@ timeout1
 promise inside timeout
 timeout2
 ```
-
-
-</details>
 
 ### Key idea
 
@@ -1902,18 +1830,14 @@ queueMicrotask(() => console.log("microtask"));
 console.log("sync");
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 sync
 promise
 microtask
 timeout
 ```
-
-
-</details>
 
 ### Order
 
@@ -1941,15 +1865,11 @@ function App() {
 
 ### If count was 0 → click once
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 ```
-
-
-</details>
 
 ### Why?
 
@@ -1982,10 +1902,9 @@ Promise.resolve().then(() => {
 console.log(6);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 6
 5
@@ -1996,14 +1915,11 @@ console.log(6);
 
 ---
 
-
-</details>
-
 # 🔥 11. Interview “Gold Rule” Summary
 
 ## Execution priority
 
-```
+```text
 1. Synchronous code
 2. Microtasks (Promises, queueMicrotask)
 3. Macrotasks (setTimeout, setInterval)
@@ -2054,15 +1970,11 @@ Promise.resolve().then(() => console.log(3));
 console.log(4);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 4 3 2
 ```
-
-
-</details>
 
 ---
 
@@ -2074,15 +1986,11 @@ setTimeout(() => console.log("B"), 0);
 Promise.resolve().then(() => console.log("C"));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 C A B
 ```
-
-
-</details>
 
 ---
 
@@ -2096,15 +2004,11 @@ Promise.resolve().then(() => {
 }).then(() => console.log("Z"));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 X Y Z
 ```
-
-
-</details>
 
 ---
 
@@ -2117,15 +2021,11 @@ Promise.resolve().then(() => console.log(3));
 console.log(4);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 4 2 3
 ```
-
-
-</details>
 
 ---
 
@@ -2138,15 +2038,11 @@ setTimeout(() => {
 }, 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 2
 ```
-
-
-</details>
 
 ---
 
@@ -2160,15 +2056,11 @@ Promise.resolve().then(() => {
 setTimeout(() => console.log(3), 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 3 2
 ```
-
-
-</details>
 
 ---
 
@@ -2184,15 +2076,11 @@ console.log("A");
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A B D C
 ```
-
-
-</details>
 
 ---
 
@@ -2208,15 +2096,11 @@ Promise.resolve()
   .then(() => console.log(3));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 2 3
 ```
-
-
-</details>
 
 ---
 
@@ -2229,15 +2113,11 @@ setTimeout(() => {
 }, 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 2
 ```
-
-
-</details>
 
 ---
 
@@ -2251,15 +2131,11 @@ Promise.resolve().then(() => console.log(4));
 console.log(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1 5 4 2 3
 ```
-
-
-</details>
 
 ---
 
@@ -2305,8 +2181,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 +2 (batched in React 18)
@@ -2315,9 +2190,6 @@ setTimeout(() => {
 👉 React batches updates even inside timers
 
 ---
-
-
-</details>
 
 ## 🔥 2. Concurrent Rendering behavior
 
@@ -2399,8 +2271,7 @@ function delayLog(msg, delay) {
 * must use event loop (no blocking)
 * logs after delay
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function delayLog(msg, delay) {
@@ -2411,9 +2282,6 @@ function delayLog(msg, delay) {
 ```
 
 ---
-
-
-</details>
 
 ## 🧠 Problem 2: Sequential async execution
 
@@ -2445,8 +2313,7 @@ function runMicrotask(fn) {
 }
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function runMicrotask(fn) {
@@ -2456,9 +2323,6 @@ function runMicrotask(fn) {
 
 ---
 
-
-</details>
-
 ## 🧠 Problem 4: Throttle using event loop
 
 ```javascript
@@ -2467,8 +2331,7 @@ function throttle(fn, delay) {
 }
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function throttle(fn, delay) {
@@ -2486,9 +2349,6 @@ function throttle(fn, delay) {
 ```
 
 ---
-
-
-</details>
 
 ## 🧠 Problem 5: Event loop order validator
 
@@ -2520,8 +2380,7 @@ function queue(tasks) {
 }
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 async function queue(tasks) {
@@ -2532,9 +2391,6 @@ async function queue(tasks) {
 ```
 
 ---
-
-
-</details>
 
 ## 🧠 Problem 7: Race condition fix
 
@@ -2632,7 +2488,7 @@ Conceptual browser event-loop sequence. Rendering is not guaranteed after every 
 
 Your example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = React.useState(0);
 

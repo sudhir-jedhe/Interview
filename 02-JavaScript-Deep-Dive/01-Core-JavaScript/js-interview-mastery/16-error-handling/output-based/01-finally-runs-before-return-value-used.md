@@ -13,7 +13,7 @@ console.log(a());
 
 **Answer:**
 
-```
+```text
 finally a
 1
 ```

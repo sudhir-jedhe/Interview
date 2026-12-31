@@ -27,7 +27,7 @@ If the portfolio calculation logic directly depends on one API implementation, c
 
 ### **Example 1: Without DIP**
 
-```
+```js
 class RestApiService {
   getPortfolio() {
     return fetch("/api/portfolio")
@@ -62,7 +62,7 @@ Problems:
 
 Define the expected contract and inject its implementation.
 
-```
+```ts
 interface PortfolioRepository {
   getPortfolio(): Promise<{
     value: number;
@@ -72,7 +72,7 @@ interface PortfolioRepository {
 
 REST implementation:
 
-```
+```ts
 class RestPortfolioRepository implements PortfolioRepository {
   async getPortfolio() {
     const response = await fetch("/api/portfolio");
@@ -88,7 +88,7 @@ class RestPortfolioRepository implements PortfolioRepository {
 
 High-level business service:
 
-```
+```js
 class PortfolioService {
   constructor(
     private repository: PortfolioRepository
@@ -107,7 +107,7 @@ class PortfolioService {
 
 Composition:
 
-```
+```js
 const repository = new RestPortfolioRepository();
 
 const portfolioService = new PortfolioService(repository);
@@ -121,7 +121,7 @@ Now the business service depends on the repository contract rather than the REST
 
 ### **React practical example: Injecting a repository**
 
-```
+```ts
 interface PortfolioRepository {
   getPortfolio(): Promise<{ id: number; value: number }[]>;
 }
@@ -162,7 +162,7 @@ It does not need to know whether the data comes from REST, GraphQL, or a mock im
 
 ### **Testing with a mock repository**
 
-```
+```js
 const mockRepository: PortfolioRepository = {
   async getPortfolio() {
     return [
@@ -173,7 +173,7 @@ const mockRepository: PortfolioRepository = {
 };
 ```
 
-```
+```jsx
 <PortfolioDashboard repository={mockRepository} />
 ```
 

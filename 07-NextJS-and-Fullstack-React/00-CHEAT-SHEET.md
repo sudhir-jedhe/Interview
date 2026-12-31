@@ -44,19 +44,20 @@ Browser Router Cache (client nav)
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. How do you compose a Server Component inside a Client Component (e.g., modal or sidebar)?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Pass the Server Component as **`children`** (or another JSX prop) from a parent Server Component. You cannot directly `import` a Server Component inside a `"use client"` file.
-</details>
 
 ### Q2. What security rule applies to every Server Action (`"use server"`)?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Treat every Server Action like a **public HTTP endpoint**: always re-verify authentication, authorization, and input schema (`zod`) inside the action—never trust client-passed IDs or roles.
-</details>
 
 ### Q3. Why is `loading.tsx` so effective with slow data fetches?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Next.js automatically wraps the route segment in a React `<Suspense>` boundary, streaming the layout + fallback instantly while the async Server Component finishes on the server.
-</details>
+

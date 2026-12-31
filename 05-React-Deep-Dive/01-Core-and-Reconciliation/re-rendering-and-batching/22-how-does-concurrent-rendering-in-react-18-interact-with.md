@@ -12,7 +12,7 @@ In Concurrent Mode, both approaches fail:
 
 #### 1. Injecting Styles During the Render Phase
 
-```
+```text
 [Concurrent Render Starts] ──▶ Injects dynamic CSS rule (.btn-red { color: red })
                                        │
                 [INTERRUPT: User types into input; high priority task]
@@ -26,7 +26,7 @@ In Concurrent Mode, both approaches fail:
 
 #### 2. Injecting Styles Inside `useLayoutEffect`
 
-```
+```text
 [Commit Phase] ──▶ 1. DOM Mutated
                    2. Layout Effect (Component A) reads element.offsetWidth
                    3. Layout Effect (CSS-in-JS) INJECTS dynamic <style> tag
@@ -44,7 +44,7 @@ In Concurrent Mode, both approaches fail:
 
 `useInsertionEffect` operates at a specific synchronization boundary between the **Render Phase** and the **Commit Phase**:
 
-```
+```js
 [Concurrent Render Phase (Interruptible)]
    ├── Evaluates components & queues Virtual DOM changes
    └── No DOM mutations or style injections allowed here!

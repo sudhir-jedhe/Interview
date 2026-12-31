@@ -4,7 +4,7 @@
 
 Instead of an IIFE, we can create a function that returns another function.
 
-```
+```js
 function createCallback(index) {
   return function () {
     console.log(index);
@@ -16,10 +16,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
@@ -33,7 +32,4 @@ Explanation:
 - `setTimeout` executes the returned callback later.
 
 This is also an example of a closure and a function factory.
-
-
-</details>
 

@@ -289,7 +289,7 @@ Imagine a search input where the user types something, but you only want to exec
 
 This is called **debouncing**.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function SearchBox() {
@@ -606,7 +606,7 @@ controller.abort();
 
 **React real-world example:**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Products() {
@@ -767,8 +767,7 @@ These are useful senior-level interview exercises covering closures, timers, eve
 
 **Requirement:** Execute the callback only after the user stops triggering the function for a specified delay. Also allow cancellation of the pending callback.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function debounce(callback, delay) {
@@ -820,17 +819,13 @@ search.cancel();
 
 `flush()` immediately executes the pending callback rather than waiting for the remaining delay. To implement it, retain the latest arguments and `this` context, clear the timer, and invoke the callback.
 
-
-</details>
-
 ## **2. Implement **`throttle()`** using **`setTimeout()`
 
 **Requirement:** Execute a callback at most once during a specified time interval.
 
 **Real-world scenario:** A user continuously scrolls a page. We don't want to execute an expensive scroll handler for every scroll event.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function throttle(callback, delay) {
@@ -866,9 +861,6 @@ window.addEventListener("scroll", handleScroll);
 
 **Important:** This is a trailing throttle: the callback executes after the delay, not immediately on the first call.
 
-
-</details>
-
 ### **Debounce vs throttle**
 
 | Feature         | Debounce           | Throttle                   |
@@ -885,8 +877,7 @@ window.addEventListener("scroll", handleScroll);
 
 We need to make sure the callback executes only once.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function mySetTimeout(callback, delay) {
@@ -931,9 +922,6 @@ Because interval execution is not guaranteed to happen at exact intervals. Check
 
 This is an approximation, not an exact replacement for native `setTimeout()`. The callback may execute later than the requested delay because of event-loop scheduling. A zero-delay timeout also won't necessarily execute immediately.
 
-
-</details>
-
 ## **4. Implement a resettable timeout with **`start()`**, **`reset()`**, and **`cancel()`
 
 **Requirement:** Create a reusable timeout utility.
@@ -942,8 +930,7 @@ This is an approximation, not an exact replacement for native `setTimeout()`. Th
 - `reset()` – Cancel the previous timer and restart the delay.
 - `cancel()` – Cancel the pending timer.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function createResettableTimeout(callback, delay) {
@@ -1005,9 +992,6 @@ setTimeout(() => {
 
 `start()` does not restart an already running timer in this implementation. `reset()` explicitly restarts it.
 
-
-</details>
-
 ## **5. React search component with debounce and API cancellation**
 
 Senior React interview scenario
@@ -1032,7 +1016,7 @@ We need to:
 
 ### **Complete implementation**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function ProductSearch() {
@@ -1498,7 +1482,7 @@ There are two common solutions.
 
 ### **Approach A: AbortController**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function SearchProducts({ search }) {
@@ -1557,7 +1541,7 @@ function SearchProducts({ search }) {
 
 Useful when cancellation isn't supported by the API client or operation.
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function SearchProducts({ search }) {
@@ -1618,7 +1602,7 @@ In development, React performs an extra effect setup and cleanup cycle when moun
 
 Consider:
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Products() {

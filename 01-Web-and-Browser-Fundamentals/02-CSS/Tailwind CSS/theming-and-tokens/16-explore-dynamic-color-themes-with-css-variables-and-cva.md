@@ -6,7 +6,7 @@ By mapping semantic CSS variables into Tailwind CSS v4's `@theme` layer, your CV
 
 ### Architecture Overview
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │ 1. Runtime State / Attributes                          │
 │    <html data-theme="violet" class="dark">             │

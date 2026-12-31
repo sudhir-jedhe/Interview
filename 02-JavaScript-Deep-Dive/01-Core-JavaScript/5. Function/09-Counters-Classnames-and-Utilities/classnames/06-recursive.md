@@ -528,7 +528,7 @@ For normal UI class-name inputs, this is generally sufficient. For very deeply n
 
 Imagine a reusable table component where classes depend on row state.
 
-```javascript
+```jsx
 function TableRow({ selected, disabled, error, children }) {
   const className = classNames(
     "table-row",

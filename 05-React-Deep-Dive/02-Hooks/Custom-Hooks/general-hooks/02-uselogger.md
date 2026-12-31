@@ -1,4 +1,4 @@
-```js
+```jsx
 import React from "react";
 import useLogger from "./useLogger";
 import { useEffect } from "react";

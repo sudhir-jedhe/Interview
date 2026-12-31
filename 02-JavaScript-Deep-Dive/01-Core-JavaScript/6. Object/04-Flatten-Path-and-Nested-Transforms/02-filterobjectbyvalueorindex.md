@@ -59,8 +59,7 @@ console.log(filterObject(arr, "-1"));     // undefined
 
 3. **Edge Case**: If `filter` does not match any object value or valid array index, the function will return `undefined`.
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 console.log(filterObject(arr, 0));        // { name: "Amir", id: "1" }
@@ -68,9 +67,6 @@ console.log(filterObject(arr, "Amir"));   // { name: "Amir", id: "1" }
 console.log(filterObject(arr, "0"));      // { name: "Shahrukh", id: "0" }
 console.log(filterObject(arr, "-1"));     // undefined
 ```
-
-
-</details>
 
 ### Additional Notes
 

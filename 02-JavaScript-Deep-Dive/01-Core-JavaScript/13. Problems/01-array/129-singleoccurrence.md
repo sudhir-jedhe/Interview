@@ -82,3 +82,4 @@ function findSingle(arr: number[]): number {
     }
     // as we cleaned all the duplications return the remain value
     return Number(Object.keys(hashmap)[0]);
+```

@@ -290,8 +290,7 @@ Promise.resolve(10)
   .then(console.log);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 10
@@ -305,9 +304,6 @@ Promise.resolve(10)
 - The original value `10` passes to the next `.then()`.
 
 **Interview answer:** Non-callable fulfillment handlers are treated as identity handlers, meaning they pass the value through unchanged.
-
-
-</details>
 
 ## **2. What is the difference between **`.then(Promise.resolve(5))`** and **`.then(() => Promise.resolve(5))`**?**
 
@@ -371,8 +367,7 @@ Promise.resolve(10)
   });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 10
@@ -397,9 +392,6 @@ The next `.then()` receives `undefined`.
 
 **Interview answer:** A `.then()` callback that completes normally without returning a value fulfills the next Promise with `undefined`.
 
-
-</details>
-
 ## **4. How does Promise chaining propagate returned values?**
 
 Each `.then()` creates a new Promise. Its result depends on what the callback returns.
@@ -419,8 +411,7 @@ Promise.resolve(2)
   });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 2
@@ -431,9 +422,6 @@ Promise.resolve(2)
 **Execution flow:**
 
 **Initial Promise**
-
-
-</details>
 
 # **2**
 
@@ -472,8 +460,7 @@ Promise.resolve(10)
   });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 First: 10
@@ -490,9 +477,6 @@ Second: 20
 5. The next callback receives `20`.
 
 **Interview answer:** Promise chaining automatically adopts returned Promises, so you don't need to manually unwrap them.
-
-
-</details>
 
 ## **6. What happens if a **`.then()`** callback throws an exception?**
 
@@ -512,8 +496,7 @@ Promise.resolve(10)
   });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 10
@@ -528,9 +511,6 @@ Caught: Something went wrong
 - `.catch()` handles the rejection.
 
 **Interview answer:** An exception thrown inside a Promise handler rejects the Promise returned by that `.then()`.
-
-
-</details>
 
 ## **7. What is the difference between returning **`undefined`** and returning a rejected Promise?**
 
@@ -605,8 +585,7 @@ Promise.resolve(1).then(console.log);
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -623,9 +602,6 @@ End
 5. Execute the `.then()` callback from the microtask queue.
 
 **Interview answer:** Promise fulfillment handlers execute asynchronously through the microtask queue, regardless of whether the Promise is already fulfilled.
-
-
-</details>
 
 ## **Quick revision table**
 

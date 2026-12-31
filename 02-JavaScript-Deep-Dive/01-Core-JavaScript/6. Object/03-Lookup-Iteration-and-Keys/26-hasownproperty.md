@@ -31,7 +31,7 @@ for (var key in object) {
 
 ### Example Output
 
-```
+```text
 k1 -> value1
 k2 -> value2
 k3 -> value3

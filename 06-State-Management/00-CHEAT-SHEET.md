@@ -41,19 +41,20 @@ UI Event ──▶ dispatch(action) ──▶ Middleware (thunk/listener) ──
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Why shouldn't you put frequently changing API data into React Context?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Every update creates a new context value reference, forcing **every consumer** of that context to re-render—even if it only reads an unrelated field.
-</details>
 
 ### Q2. In Redux Toolkit, why can you write `state.items.push(action.payload)` inside `createSlice`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 RTK wraps reducers with **Immer**, which tracks mutations on a draft Proxy and produces a new immutable state object safely.
-</details>
 
 ### Q3. In TanStack Query, what is the difference between `staleTime` and `gcTime` (`cacheTime`)?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `staleTime` controls how long cached data is considered **fresh** (skips background refetch). `gcTime` controls how long **inactive** cached data stays in memory before garbage collection.
-</details>
+

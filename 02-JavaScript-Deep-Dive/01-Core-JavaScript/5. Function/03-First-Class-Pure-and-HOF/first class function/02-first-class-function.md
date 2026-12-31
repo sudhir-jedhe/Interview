@@ -844,7 +844,7 @@ React makes extensive use of first-class functions.
 
 ### **A. Event handlers**
 
-```javascript
+```jsx
 function App() {
   const handleClick = () => {
     console.log("Button clicked");
@@ -862,7 +862,7 @@ function App() {
 
 Incorrect:
 
-```javascript
+```jsx
 <button onClick={handleClick()}>
   Click Me
 </button>
@@ -872,7 +872,7 @@ This calls the function during rendering instead of passing its reference.
 
 ### **B. Passing functions through props**
 
-```javascript
+```jsx
 function Parent() {
   const handleSave = (data) => {
     console.log("Saved:", data);

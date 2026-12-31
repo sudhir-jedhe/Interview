@@ -12,15 +12,11 @@ function greet(age) {
 greet.bind(obj)(25);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John 25
 ```
 
 ---
-
-
-</details>
 

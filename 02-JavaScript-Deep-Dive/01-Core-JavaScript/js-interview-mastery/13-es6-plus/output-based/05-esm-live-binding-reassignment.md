@@ -15,7 +15,7 @@ count = 5; // attempt to reassign the imported binding
 
 **Answer:**
 
-```
+```text
 0
 1
 TypeError: Assignment to constant variable. (or "count" is read-only, depending on engine)

@@ -221,7 +221,7 @@ TipCalculator
 
 This example uses integer paise for the monetary calculation, avoiding ordinary floating-point money arithmetic.
 
-```javascript
+```jsx
 
 import React, { useMemo, useState } from "react";
 
@@ -483,7 +483,7 @@ Let's solve the 10 React questions first, followed by the distributed architectu
 
 A controlled input has its value managed by React state.
 
-```javascript
+```jsx
 const [bill, setBill] = useState("");
 
 <input
@@ -534,7 +534,7 @@ const { data: tipOptions = [] } = useQuery({
 
 Render dynamically:
 
-```javascript
+```jsx
 {tipOptions.map(option => (
   <button
     key={option.id}
@@ -572,7 +572,7 @@ const error =
 const showError = touched && Boolean(error);
 ```
 
-```javascript
+```jsx
 <input
   value={tip}
   onChange={e => setTip(e.target.value)}

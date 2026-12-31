@@ -8,16 +8,16 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-NextJS-Interview-Mastery](01-NextJS-Interview-Mastery/) | 286 | 217 | 76% |
-| [02-Projects](02-Projects/) | 4 | 1 | 25% |
-| [03-Core-Concepts](03-Core-Concepts/) | 9 | 6 | 67% |
-| [99-Misc](99-Misc/) | 1 | 0 | 0% |
+| [01-NextJS-Interview-Mastery](01-NextJS-Interview-Mastery/README.md) | 286 | 217 | 76% |
+| [02-Projects](02-Projects/README.md) | 4 | 1 | 25% |
+| [03-Core-Concepts](03-Core-Concepts/README.md) | 9 | 6 | 67% |
+| [99-Misc](99-Misc/README.md) | 1 | 0 | 0% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 63 | Next.js & Fullstack React — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 64 | Next.js & Fullstack React — Quick Cheat Sheet |
 | `01-NextJS-Interview-Mastery` | [README.md](01-NextJS-Interview-Mastery/01-app-router-basics/assets/README.md) | — | 4 | Assets |
 | `01-NextJS-Interview-Mastery` | [01-file-conventions-qa.md](01-NextJS-Interview-Mastery/01-app-router-basics/interview-qa/01-file-conventions-qa.md) | — | 14 | Interview Q&A: File Conventions |
 | `01-NextJS-Interview-Mastery` | [02-layouts-and-groups-qa.md](01-NextJS-Interview-Mastery/01-app-router-basics/interview-qa/02-layouts-and-groups-qa.md) | — | 14 | Interview Q&A: Layouts and Route Groups |

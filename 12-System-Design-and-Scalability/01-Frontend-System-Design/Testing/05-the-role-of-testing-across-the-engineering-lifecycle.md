@@ -8,7 +8,7 @@ A well-designed front-end testing strategy shapes software robustness, developer
 
 ## 1. The Role of Testing Across the Engineering Lifecycle
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    THE TESTING LAYER IN FRONT-END DESIGN                    │
 │                                                                             │
@@ -38,7 +38,7 @@ Front-end applications rely heavily on backend microservices, third-party APIs, 
 
 A balanced front-end testing strategy distributes effort across multiple testing tiers, balancing **execution speed** against **confidence levels**.
 
-```
+```text
                          ╱  End-to-End (E2E)  ╲        ▲ High Confidence / Slow / Expensive
                         ╱──────────────────────╲       │
                        ╱   Integration / Visual ╲      │
@@ -161,7 +161,7 @@ Here is the complete roadmap and execution strategy for testing React components
 
 ## 1. The React Testing Pyramid
 
-```
+```text
                        ╱  End-to-End (E2E)  ╲        ▲ High Confidence / Real Browsers
                       ╱──────────────────────╲       │
                      ╱   Integration Tests    ╲      │ (Sweet Spot for React)

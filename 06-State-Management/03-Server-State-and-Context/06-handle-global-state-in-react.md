@@ -16,7 +16,7 @@ The **React Context API** allows you to share state across components without ha
 
 1. **Create Context** (`AppContext.js`):
 
-   ```javascript
+   ```jsx
    import React, { createContext, useState } from "react";
 
    const AppContext = createContext();
@@ -60,7 +60,7 @@ The **React Context API** allows you to share state across components without ha
 
 3. **Consume the Context in a Component** (`Home.js`):
 
-   ```javascript
+   ```jsx
    import React, { useContext } from "react";
    import { AppContext } from "./AppContext";
 
@@ -167,7 +167,7 @@ Redux is a more powerful state management solution, especially for larger applic
 
 5. **Consume the Redux Store in a Component** (`Home.js`):
 
-   ```javascript
+   ```jsx
    import React from "react";
    import { useSelector, useDispatch } from "react-redux";
    import { login, logout } from "./actions";
@@ -267,7 +267,7 @@ Redux is a more powerful state management solution, especially for larger applic
 
 5. **Consume the Redux Store in a Component**:
 
-   ```javascript
+   ```jsx
    import React from "react";
    import { useSelector, useDispatch } from "react-redux";
    import { login, logout } from "./userSlice";

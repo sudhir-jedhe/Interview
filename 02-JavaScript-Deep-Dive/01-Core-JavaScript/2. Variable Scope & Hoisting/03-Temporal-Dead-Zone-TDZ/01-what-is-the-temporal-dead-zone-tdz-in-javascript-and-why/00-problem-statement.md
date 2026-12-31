@@ -6,7 +6,7 @@ Attempting to read or write a `let` or `const` variable while it is in the TDZ i
 
 ### Visualizing the Lifecycle: `var` vs. `let` / `const`
 
-```
+```js
 --- Entering Scope ---
 │
 │  [var x]  ──► Hoisted & initialized to `undefined` immediately
@@ -136,7 +136,7 @@ The Temporal Dead Zone is the period between entering a lexical scope and initia
 
 Consider:
 
-```
+```js
 {
   // TDZ starts
   console.log(userName); // ReferenceError
@@ -164,14 +164,14 @@ There are four useful ways to understand its purpose.
 
 Consider:
 
-```
+```js
 console.log(user);
 var user = "Alex";
 ```
 
 Output:
 
-```
+```text
 undefined
 ```
 
@@ -179,14 +179,14 @@ This can hide programming mistakes. A developer might expect `user` to contain a
 
 With `let`:
 
-```
+```js
 console.log(user);
 let user = "Alex";
 ```
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -198,7 +198,7 @@ JavaScript explicitly reports that the variable was accessed before initializati
 
 Consider:
 
-```
+```js
 const PI = 3.14159;
 ```
 
@@ -210,7 +210,7 @@ That would conflict with the initialization and immutability rules of `const`.
 
 Instead, JavaScript allows the binding to transition directly from:
 
-```
+```text
 Uninitialized
       |
       v
@@ -222,7 +222,7 @@ Cannot be reassigned
 
 Important distinction: `const` prevents reassignment of the binding, not mutation of an object stored in that binding.
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -236,7 +236,7 @@ user = {}; // TypeError
 
 Consider:
 
-```
+```js
 let value = "Global";
 
 function test() {
@@ -250,7 +250,7 @@ test();
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -266,7 +266,7 @@ This makes lexical scope resolution predictable.
 
 Consider:
 
-```
+```js
 let count;
 
 console.log(count); // undefined
@@ -280,7 +280,7 @@ This is valid because the declaration `let count` initializes the binding to `un
 
 Compare:
 
-```
+```js
 console.log(count); // ReferenceError
 
 let count = 10;
@@ -308,7 +308,7 @@ A better interview explanation:
 
 ### **Example 1: Declaration exists, but initialization has not happened**
 
-```
+```js
 {
   console.log(typeof user); // ReferenceError
 
@@ -320,7 +320,7 @@ Even `typeof` cannot access an uninitialized lexical binding.
 
 ### **Example 2: **`var`** and **`let`** inside the same block**
 
-```
+```js
 {
   console.log(age);
   console.log(name);
@@ -332,7 +332,7 @@ Even `typeof` cannot access an uninitialized lexical binding.
 
 Output:
 
-```
+```text
 undefined
 ReferenceError
 ```
@@ -341,7 +341,7 @@ The `var` binding is initialized to `undefined` during variable environment setu
 
 ### **Example 3: Temporal behavior of closures**
 
-```
+```js
 function createLogger() {
   const logger = () => console.log(message);
 
@@ -357,7 +357,7 @@ log();
 
 Output:
 
-```
+```text
 Hello
 ```
 
@@ -365,7 +365,7 @@ The closure captures access to the `message` binding. It reads that binding only
 
 ### **Example 4: Default parameter evaluation**
 
-```
+```js
 function calculate(a = b, b = 10) {
   return a + b;
 }
@@ -375,7 +375,7 @@ calculate();
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -383,7 +383,7 @@ Default parameter initializers are evaluated from left to right. When `a` is ini
 
 Reverse the dependency:
 
-```
+```js
 function calculate(a = 10, b = a) {
   return a + b;
 }
@@ -393,7 +393,7 @@ console.log(calculate());
 
 Output:
 
-```
+```text
 20
 ```
 
@@ -414,7 +414,7 @@ One important point: `var` is function-scoped, whereas `let` and `const` are blo
 
 ### **Scenario 1: Component configuration**
 
-```
+```js
 function Dashboard() {
   const config = createConfig();
 
@@ -432,7 +432,7 @@ The function expression is accessed before its `const` binding is initialized.
 
 ### **Scenario 2: useEffect**
 
-```
+```jsx
 function Dashboard() {
   useEffect(() => {
     loadData();
@@ -452,7 +452,7 @@ The callback is created during rendering and executed after the component commit
 
 ### **Scenario 3: useMemo**
 
-```
+```jsx
 function Dashboard() {
   const config = useMemo(
     () => createConfig(),
@@ -473,7 +473,7 @@ The memo calculation is invoked during rendering, before `createConfig` is initi
 
 ### **Scenario 4: Function declaration vs arrow function**
 
-```
+```js
 sayHello();
 
 function sayHello() {
@@ -483,13 +483,13 @@ function sayHello() {
 
 Output:
 
-```
+```text
 Hello
 ```
 
 Compare:
 
-```
+```js
 sayHello();
 
 const sayHello = () => {
@@ -499,7 +499,7 @@ const sayHello = () => {
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -519,7 +519,7 @@ TDZ is related to hoisting, but they are not the same thing. Hoisting describes 
 
 No. Accessing or assigning to an uninitialized lexical binding throws `ReferenceError`.
 
-```
+```js
 {
   count = 10; // ReferenceError
   let count;
@@ -530,7 +530,7 @@ No. Accessing or assigning to an uninitialized lexical binding throws `Reference
 
 Yes.
 
-```
+```js
 const value = undefined;
 
 console.log(value); // undefined
@@ -591,7 +591,7 @@ Consider two files.
 
 **counter.js**
 
-```
+```js
 export let count = 0;
 
 export function increment() {
@@ -601,7 +601,7 @@ export function increment() {
 
 **main.js**
 
-```
+```js
 import { count, increment } from "./counter.js";
 
 console.log(count); // 0
@@ -644,7 +644,7 @@ Important rules:
 
 For example:
 
-```
+```js
 import { count } from "./counter.js";
 
 count = 10; // TypeError
@@ -674,7 +674,7 @@ Consider the following two files.
 
 **a.js**
 
-```
+```js
 import { b } from "./b.js";
 
 export const a = "A";
@@ -684,7 +684,7 @@ console.log("Value of b:", b);
 
 **b.js**
 
-```
+```js
 import { a } from "./a.js";
 
 export const b = "B";
@@ -694,13 +694,13 @@ console.log("Value of a:", a);
 
 **main.js**
 
-```
+```text
 import "./a.js";
 ```
 
 **Result:**
 
-```
+```text
 ReferenceError: Cannot access 'a' before initialization
 ```
 
@@ -749,7 +749,7 @@ Now let's look at a circular dependency that works correctly.
 
 **a.js**
 
-```
+```js
 import { getB } from "./b.js";
 
 export let a = "A";
@@ -763,7 +763,7 @@ console.log("A module evaluated");
 
 **b.js**
 
-```
+```js
 import { getA } from "./a.js";
 
 export let b = "B";
@@ -777,7 +777,7 @@ console.log("B module evaluated");
 
 **main.js**
 
-```
+```js
 import { getA } from "./a.js";
 import { getB } from "./b.js";
 
@@ -804,7 +804,7 @@ This is a particularly useful interview question.
 
 **a.js**
 
-```
+```js
 import { execute } from "./b.js";
 
 export function sayHello() {
@@ -816,7 +816,7 @@ console.log(execute());
 
 **b.js**
 
-```
+```js
 import { sayHello } from "./a.js";
 
 export function execute() {
@@ -826,14 +826,13 @@ export function execute() {
 
 **main.js**
 
-```
+```text
 import "./a.js";
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hello
 ```
 
@@ -845,7 +844,7 @@ Now consider changing the function declaration to a `const` arrow function.
 
 **a.js**
 
-```
+```js
 import { execute } from "./b.js";
 
 export const sayHello = () => "Hello";
@@ -855,7 +854,7 @@ console.log(execute());
 
 **b.js**
 
-```
+```js
 import { sayHello } from "./a.js";
 
 export function execute() {
@@ -865,13 +864,13 @@ export function execute() {
 
 **main.js**
 
-```
+```text
 import "./a.js";
 ```
 
 **Output:**
 
-```
+```text
 ReferenceError: Cannot access 'sayHello' before initialization
 ```
 
@@ -880,9 +879,6 @@ The `execute` function is available, but invoking it tries to access `sayHello` 
 Senior interview takeaway
 
 Function declarations and `const` arrow functions have different initialization behavior, even when both are exported from an ES module.
-
-
-</details>
 
 ## **7. Live binding vs value copying**
 
@@ -897,7 +893,7 @@ This is another common interview question.
 
 Example of a copied value:
 
-```
+```js
 let original = 10;
 
 let copied = original;
@@ -912,7 +908,7 @@ Example of an ES module live binding:
 
 **store.js**
 
-```
+```js
 export let value = 10;
 
 export function updateValue() {
@@ -922,7 +918,7 @@ export function updateValue() {
 
 **app.js**
 
-```
+```js
 import { value, updateValue } from "./store.js";
 
 console.log(value); // 10

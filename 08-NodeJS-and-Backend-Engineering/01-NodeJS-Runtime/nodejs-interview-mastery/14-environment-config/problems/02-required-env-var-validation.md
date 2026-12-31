@@ -95,7 +95,7 @@ console.log('Config loaded:', config);
 
 Example output when `DATABASE_URL` and `SESSION_SECRET` are both missing, and `PORT=not-a-number`:
 
-```
+```text
 Invalid configuration — 3 problem(s):
   - Missing required env var: DATABASE_URL
   - Missing required env var: SESSION_SECRET

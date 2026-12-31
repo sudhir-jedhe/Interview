@@ -58,7 +58,7 @@ Content-Length: 1234
 Date: Mon, 18 Dec 2024 14:23:00 GMT
 ```
 
-```js
+```html
 <html>
   <head>
     <title>Example Page</title>
@@ -259,7 +259,7 @@ Computers communicate using IP addresses (like `142.250.190.46`), not human-read
 
 Once the IP address is known, the browser opens a TCP connection with the target server via a **3-Way Handshake**:
 
-```
+```text
 [ Client ]  ─── SYN ───►  [ Server ]   ("Can we talk?")
 [ Client ]  ◄─ SYN-ACK ── [ Server ]   ("Yes, I'm ready!")
 [ Client ]  ─── ACK ───►  [ Server ]   ("Great, connection established.")
@@ -327,7 +327,7 @@ Once the browser receives the raw HTML byte stream, its layout engine (like Blin
 
 ## Summary Overview
 
-```
+```text
 [ User Presses Enter ]
           │
           ▼

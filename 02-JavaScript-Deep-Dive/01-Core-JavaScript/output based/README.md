@@ -56,8 +56,8 @@ flowchart LR
 8. [08-explanation.md](12-output/08-explanation.md)
 9. [09-using-var.md](12-output/09-using-var.md)
 10. [10-step-by-step-explanation.md](12-output/10-step-by-step-explanation.md)
-- *…plus 26 more files inside [12-output/](12-output/)*
-- **Subfolders:** [29-output-traps-80-programs/](12-output/29-output-traps-80-programs/) · [37-frontend-interview-qa/](12-output/37-frontend-interview-qa/) · [tryCatch/](12-output/tryCatch/)
+- *…plus 26 more files inside [12-output/](12-output/README.md)*
+- **Subfolders:** [29-output-traps-80-programs/](12-output/29-output-traps-80-programs/README.md) · [37-frontend-interview-qa/](12-output/37-frontend-interview-qa/README.md) · [tryCatch/](12-output/tryCatch/)
 
 ### Lesson 2 — 28-output-traps-47-programs
 - **Folder Guide:** [28-output-traps-47-programs/README.md](28-output-traps-47-programs/README.md)
@@ -71,7 +71,7 @@ flowchart LR
 8. [07-the-delete-operator-on-variables.md](28-output-traps-47-programs/07-the-delete-operator-on-variables.md)
 9. [08-duplicate-keys-in-object-literal.md](28-output-traps-47-programs/08-duplicate-keys-in-object-literal.md)
 10. [09-object-method-this-context.md](28-output-traps-47-programs/09-object-method-this-context.md)
-- *…plus 38 more files inside [28-output-traps-47-programs/](28-output-traps-47-programs/)*
+- *…plus 38 more files inside [28-output-traps-47-programs/](28-output-traps-47-programs/README.md)*
 
 ### Lesson 3 — 29-output-traps-50-programs
 - **Folder Guide:** [29-output-traps-50-programs/README.md](29-output-traps-50-programs/README.md)
@@ -85,7 +85,7 @@ flowchart LR
 8. [07-variable-hoisting-var-vs-let-tdz.md](29-output-traps-50-programs/07-variable-hoisting-var-vs-let-tdz.md)
 9. [08-static-methods-on-es6-classes.md](29-output-traps-50-programs/08-static-methods-on-es6-classes.md)
 10. [09-objects-as-keys-in-plain-objects.md](29-output-traps-50-programs/09-objects-as-keys-in-plain-objects.md)
-- *…plus 41 more files inside [29-output-traps-50-programs/](29-output-traps-50-programs/)*
+- *…plus 41 more files inside [29-output-traps-50-programs/](29-output-traps-50-programs/README.md)*
 
 ### Lesson 4 — 30-output-traps-51-programs
 - **Folder Guide:** [30-output-traps-51-programs/README.md](30-output-traps-51-programs/README.md)
@@ -99,7 +99,7 @@ flowchart LR
 8. [07-non-ascii-identifiers-function-hoisting.md](30-output-traps-51-programs/07-non-ascii-identifiers-function-hoisting.md)
 9. [08-3-ways-to-convert-a-set-to-an.md](30-output-traps-51-programs/08-3-ways-to-convert-a-set-to-an.md)
 10. [09-splitting-with-regex-delimiters.md](30-output-traps-51-programs/09-splitting-with-regex-delimiters.md)
-- *…plus 42 more files inside [30-output-traps-51-programs/](30-output-traps-51-programs/)*
+- *…plus 42 more files inside [30-output-traps-51-programs/](30-output-traps-51-programs/README.md)*
 
 ### Lesson 5 — 32-output-traps-88-programs
 - **Folder Guide:** [32-output-traps-88-programs/README.md](32-output-traps-88-programs/README.md)
@@ -113,7 +113,7 @@ flowchart LR
 8. [07-comma-operator-in-grouping-parentheses.md](32-output-traps-88-programs/07-comma-operator-in-grouping-parentheses.md)
 9. [08-toreversed-vs-reverse-mutability.md](32-output-traps-88-programs/08-toreversed-vs-reverse-mutability.md)
 10. [09-character-frequency-counter.md](32-output-traps-88-programs/09-character-frequency-counter.md)
-- *…plus 79 more files inside [32-output-traps-88-programs/](32-output-traps-88-programs/)*
+- *…plus 79 more files inside [32-output-traps-88-programs/](32-output-traps-88-programs/README.md)*
 
 ### Lesson 6 — 34-solution-1-typeof-check-standard
 - **Folder Guide:** [34-solution-1-typeof-check-standard/README.md](34-solution-1-typeof-check-standard/README.md)
@@ -133,7 +133,7 @@ flowchart LR
 8. [105.md](output/105.md)
 9. [106.md](output/106.md)
 10. [107.md](output/107.md)
-- *…plus 129 more files inside [output/](output/)*
+- *…plus 129 more files inside [output/](output/README.md)*
 
 ### Chapter Notes
 1. [01-41.md](01-41.md)

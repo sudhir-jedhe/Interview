@@ -12,15 +12,11 @@ const person = {
 person.greet.call({ name: "Alice" });
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 ```
-
-
-</details>
 
 ### Why?
 

@@ -319,7 +319,7 @@
 
 - **[2.3](#string--palindrome) Check if a given string is a isomorphic**
 
-  ```
+  ```text
   For two strings to be isomorphic, all occurrences of a character in string A can be replaced with another character
   to get string B. The order of the characters must be preserved. There must be one-to-one mapping for ever char of
   string A to every char of string B.
@@ -545,7 +545,7 @@
 
 - **[6.1](#javascript--hosting) Explain what is hoisting in Javascript**
 
-  ```
+  ```text
   Hoisting is the concept in which Javascript, by default, moves all declarations to the top
   of the current scope. As such, a variable can be used before it has been declared. Note that
   Javascript only hoists declarations and not initializations
@@ -555,7 +555,7 @@
 
 - **[6.2](#javascript--use-strict) Describe the functionality of the `use strict;` directive**
 
-  ```
+  ```text
   the `use strict` directive defines that the Javascript should be executed in `strict mode`.
   One major benefit that strict mode provides is that it prevents developers from using
   undeclared variables. Older versions of javascript would ignore this directive declaration
@@ -576,7 +576,7 @@
 
 - **[6.3](#javascript--event-bubbling) Explain `event bubbling` and how one may prevent it**
 
-  ```
+  ```text
   Event bubbling is the concept in which an event triggers at the deepest possible element,
   and triggers on parent elements in nesting order. As a result, when clicking on a child element
   one may exhibit the handler of the parent activating.
@@ -589,7 +589,7 @@
 
 - **[6.4](#javascript--strict-operators) What is the difference between `==` and `===` in JS?**
 
-  ```
+  ```text
   `===` is known as a strict operator. The key difference between `==` and `===` is that the
   strict operator matches for both value and type, as opposed to just the value.
   ```
@@ -607,7 +607,7 @@
 
 - **[6.5](#javascript--null-undefined) What is the difference between `null` and `undefined`**
 
-  ```
+  ```text
   In Javascript, null is an assignment value, and can be assigned to a variable representing that
   it has no value. Undefined, on the other hand, represents that a variable has been declared but
   there is no value associated with it
@@ -617,7 +617,7 @@
 
 - **[6.6](#javascript--difference-inheritance) How does `prototypal inheritance` differ from `classical inheritance`**
 
-  ```
+  ```text
   In classical inheritance, classes are immutable, may or may not support multiple
   inheritance, and may contain interfaces, final classes, and abstract classes. In contrast,
   prototypes are much more flexible in the sense that they may be mutable or immutable. The object
@@ -630,7 +630,7 @@
 
 To understand the concept of Temporal Dead Zone (TDZ), let's look at this familiar ES5 code:
 
-```
+```js
 console.log(language);
 var language = 'JavaScript';
 
@@ -644,7 +644,7 @@ is hoisted and declared, however; it has not been assigned the value of `JavaScr
 
 Now let's look at the same code using ES6 syntax:
 
-```
+```js
 console.log(language);
 let language = 'JavaScript';
 
@@ -666,7 +666,7 @@ Arrow functions are neat but are not suitable for all use cases. For those who a
 
 Let's look at this example, we have a link on our page with an id of `myLink`. Every time you hover over this link, a CSS class `highlight` is toggled and the text is highlighted.
 
-```
+```js
 
 var myLink = document.getElementById('myLink');
 
@@ -681,7 +681,7 @@ This logs `highlight`.
 
 Using ES5 syntax, this works as expected. Now let's try that in ES6 using arrow functions:
 
-```
+```js
 const myLink = document.getElementById('myLink');
 
 myLink.addEventListener('mouseenter', () => {

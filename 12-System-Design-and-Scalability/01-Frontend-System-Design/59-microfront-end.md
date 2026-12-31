@@ -14,8 +14,7 @@ Pasted text(20261226-074641).txt
 
 ### **1. What are Micro Frontends? Why do we need them?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Micro frontends are an architectural approach where a large frontend application is divided into smaller, independently developed, tested and deployed applications.
 
@@ -41,9 +40,6 @@ Each domain can be owned by a separate team and deployed independently.
 **Trade-offs:** More deployment pipelines, dependency management, integration complexity and potentially duplicated JavaScript. 
 
 Pasted text(20261226-074641).txt
-
-
-</details>
 
 ### **2. What is the difference between a Monolithic Frontend and Micro Frontends?**
 
@@ -239,7 +235,7 @@ I would use:
 
 Example:
 
-```javascript
+```jsx
 import styles from "./Payment.module.css";
 
 function PaymentButton() {
@@ -290,8 +286,7 @@ I would establish:
 
 ### **10. What are the disadvantages of Micro Frontends?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would explain five major challenges:
 
@@ -304,9 +299,6 @@ I would explain five major challenges:
 Micro frontends should solve organizational and architectural problems. They should not be introduced simply to split a React application into smaller folders. 
 
 Pasted text(20261226-074641).txt
-
-
-</details>
 
 ## **Part 2. Top 10 most important architecture questions**
 

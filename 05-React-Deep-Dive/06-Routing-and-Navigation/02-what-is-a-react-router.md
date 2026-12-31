@@ -528,7 +528,7 @@ In React Router v6, you can navigate programmatically by using the useNavigate h
 
 For example:
 
-```js
+```jsx
 import { useNavigate } from "react-router-dom";
 
 function MyComponent() {
@@ -542,7 +542,7 @@ In React Router v5, the useHistory hook provides access to the history object, w
 
 For example:
 
-```js
+```jsx
 import { useHistory } from "react-router-dom";
 
 function MyComponent() {

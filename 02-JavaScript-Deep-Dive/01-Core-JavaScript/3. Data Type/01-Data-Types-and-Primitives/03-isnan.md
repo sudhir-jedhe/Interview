@@ -5,3 +5,4 @@
 ```js
 isNaN("Hello"); //true
 isNaN("100"); //false
+```

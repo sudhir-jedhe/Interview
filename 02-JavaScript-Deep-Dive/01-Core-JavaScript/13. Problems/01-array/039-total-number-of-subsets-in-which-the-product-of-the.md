@@ -37,3 +37,4 @@ var n = a.length;
 
 // function calling
 find(a, n);
+```

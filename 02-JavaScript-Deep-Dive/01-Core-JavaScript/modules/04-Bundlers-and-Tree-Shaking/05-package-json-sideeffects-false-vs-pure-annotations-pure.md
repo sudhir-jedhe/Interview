@@ -6,7 +6,7 @@ In Webpack’s architecture, **Loaders** (which transform individual source file
 
 ### The Communication Timeline
 
-```
+```text
                      MAKE PHASE                                             SEAL PHASE
  ┌──────────────────────────────────────────────────┐   ┌─────────────────────────────────────────────────┐
  │ • Plugin injects hooks / state onto loaderContext │   │ • Compilation freezes graph                     │

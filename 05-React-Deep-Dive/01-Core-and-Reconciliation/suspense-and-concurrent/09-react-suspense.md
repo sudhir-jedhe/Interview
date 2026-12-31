@@ -10,7 +10,7 @@ When a component inside a `<Suspense>` boundary triggers an async operation (lik
 
 React catches this Promise, ascends the component tree to find the nearest `<Suspense>` boundary, and renders its `fallback` UI until the Promise resolves.
 
-```
+```text
 <Suspense fallback={<LoadingSpinner />}>
    └── AsyncComponent  ---> Throws Promise (Pending)
                                 │
@@ -178,7 +178,7 @@ React Suspense solves this bottleneck by unlocking two key features: **Streaming
 
 ## The Bottleneck: Traditional SSR vs. Suspense SSR
 
-```
+```text
 Traditional SSR (All-or-Nothing Waterfall):
 [ Fetch ALL Data ] ──► [ Render ALL HTML ] ──► [ Send HTML ] ──► [ Load ALL JS ] ──► [ Hydrate ALL ]
 (Page is completely blank for the user until "Send HTML" finishes)
@@ -247,7 +247,7 @@ If a user interacts with an element that has not been hydrated yet (e.g., clicki
 
 ## Complete Conceptual Architecture
 
-```
+```text
                        SERVER                                          BROWSER
 ┌──────────────────────────────────────────────────┐    ┌───────────────────────────────────┐
 │ Render Shell HTML                                │ 1  │ Display Layout + Skeletons        │

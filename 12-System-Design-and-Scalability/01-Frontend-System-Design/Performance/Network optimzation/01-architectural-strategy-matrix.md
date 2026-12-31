@@ -7,7 +7,7 @@ In Front-End System Design, **Latency Minimization** and **Data Transfer Optimiz
 
 ## 1. Architectural Strategy Matrix
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                   FRONT-END NETWORK OPTIMIZATION LAYERS                     │
 │                                                                             │

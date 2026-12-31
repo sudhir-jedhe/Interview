@@ -49,7 +49,7 @@ flowchart LR
 
 ### Lesson 1 — concurrency-and-web-workers
 - **Folder Guide:** [concurrency-and-web-workers/README.md](concurrency-and-web-workers/README.md)
-- **Subfolders:** [11-javascript-concurrency-and-web-workers/](concurrency-and-web-workers/11-javascript-concurrency-and-web-workers/)
+- **Subfolders:** [11-javascript-concurrency-and-web-workers/](concurrency-and-web-workers/11-javascript-concurrency-and-web-workers/README.md)
 
 ### Lesson 2 — dom-and-bom
 - **Folder Guide:** [dom-and-bom/README.md](dom-and-bom/README.md)
@@ -63,8 +63,8 @@ flowchart LR
 8. [11-show-me-the-mathematical-formula-to-calculate-size-adjust.md](dom-and-bom/11-show-me-the-mathematical-formula-to-calculate-size-adjust.md)
 9. [12-virtualdomcreateelement.md](dom-and-bom/12-virtualdomcreateelement.md)
 10. [13-web-history-api.md](dom-and-bom/13-web-history-api.md)
-- *…plus 29 more files inside [dom-and-bom/](dom-and-bom/)*
-- **Subfolders:** [01-javascript-dom/](dom-and-bom/01-javascript-dom/) · [09-javascript-html-dom-node-lists/](dom-and-bom/09-javascript-html-dom-node-lists/) · [10-listen-click-outside-event/](dom-and-bom/10-listen-click-outside-event/) · [17-javascript-html-dom-collections/](dom-and-bom/17-javascript-html-dom-collections/) · [31-onscrollstop/](dom-and-bom/31-onscrollstop/) · [attribute-and-a-property/](dom-and-bom/attribute-and-a-property/)
+- *…plus 29 more files inside [dom-and-bom/](dom-and-bom/README.md)*
+- **Subfolders:** [01-javascript-dom/](dom-and-bom/01-javascript-dom/README.md) · [09-javascript-html-dom-node-lists/](dom-and-bom/09-javascript-html-dom-node-lists/README.md) · [10-listen-click-outside-event/](dom-and-bom/10-listen-click-outside-event/README.md) · [17-javascript-html-dom-collections/](dom-and-bom/17-javascript-html-dom-collections/README.md) · [31-onscrollstop/](dom-and-bom/31-onscrollstop/README.md) · [attribute-and-a-property/](dom-and-bom/attribute-and-a-property/README.md)
 
 ### Lesson 3 — events
 - **Folder Guide:** [events/README.md](events/README.md)
@@ -78,7 +78,7 @@ flowchart LR
 8. [08-react-event-or-synthetic-events-means-what.md](events/08-react-event-or-synthetic-events-means-what.md)
 9. [09-event-delegation.md](events/09-event-delegation.md)
 10. [10-e-target-vs-e-currenttarget-in-event-bubbling.md](events/10-e-target-vs-e-currenttarget-in-event-bubbling.md)
-- *…plus 17 more files inside [events/](events/)*
+- *…plus 17 more files inside [events/](events/README.md)*
 - **Subfolders:** [diference/](events/diference/) · [eventFlow/](events/eventFlow/) · [mouseEvents/](events/mouseEvents/) · [server-sent-event/](events/server-sent-event/)
 
 ### Lesson 4 — geolocation
@@ -97,7 +97,7 @@ flowchart LR
 2. [02-javascript-cookies.md](web-storage/02-javascript-cookies.md)
 3. [04-indexdb.md](web-storage/04-indexdb.md)
 4. [05-quiz.md](web-storage/05-quiz.md)
-- **Subfolders:** [03-customcookie/](web-storage/03-customcookie/) · [cookie/](web-storage/cookie/) · [difference/](web-storage/difference/) · [indexDB/](web-storage/indexDB/) · [localStorage/](web-storage/localStorage/) · [sessionStorage/](web-storage/sessionStorage/) · [storage event/](web-storage/storage%20event/) · [web Storage/](web-storage/web%20Storage/)
+- **Subfolders:** [03-customcookie/](web-storage/03-customcookie/README.md) · [cookie/](web-storage/cookie/) · [difference/](web-storage/difference/) · [indexDB/](web-storage/indexDB/) · [localStorage/](web-storage/localStorage/) · [sessionStorage/](web-storage/sessionStorage/) · [storage event/](web-storage/storage%20event/) · [web Storage/](web-storage/web%20Storage/)
 
 ### Lesson 8 — workers
 1. [01-what-is-web-worker.md](workers/01-what-is-web-worker.md)
@@ -106,7 +106,7 @@ flowchart LR
 4. [components_WebWorkerDemo.tsx](workers/components_WebWorkerDemo.tsx)
 5. [public_counter-worker.js](workers/public_counter-worker.js)
 6. [shared-array-buffer-and-atomics-guide.md](workers/shared-array-buffer-and-atomics-guide.md)
-- **Subfolders:** [04-summary-matrix/](workers/04-summary-matrix/) · [service-worker/](workers/service-worker/) · [worker/](workers/worker/)
+- **Subfolders:** [04-summary-matrix/](workers/04-summary-matrix/README.md) · [service-worker/](workers/service-worker/README.md) · [worker/](workers/worker/)
 
 ### Chapter Notes
 1. [01-resize-observer-api.md](01-resize-observer-api.md)

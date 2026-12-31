@@ -52,3 +52,4 @@ let chunks = Array.from(
   (_, i) => numbers.slice(i * chunkSize, i * chunkSize + chunkSize)
 );
 console.log(chunks); // [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10]]
+```

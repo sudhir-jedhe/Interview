@@ -45,7 +45,7 @@ When a component re-renders (state or prop update):
 
 ### Code Example: Avoiding Visual Flicker
 
-```javascript
+```jsx
 import React, { useState, useRef, useLayoutEffect, useEffect } from 'react';
 
 function Tooltip({ targetRect }) {

@@ -538,7 +538,7 @@ If every developer writes generic CSS classes like `.button`, `.container`, `.he
 
 Locally scoped CSS class names.
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {

@@ -71,8 +71,7 @@ for (let day of daysEnum) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 0
@@ -86,9 +85,6 @@ friday
 saturday
 sunday
 ```
-
-
-</details>
 
 ### Benefits of This Approach
 

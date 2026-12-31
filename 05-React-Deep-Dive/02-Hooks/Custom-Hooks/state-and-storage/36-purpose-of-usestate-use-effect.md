@@ -16,7 +16,7 @@ const [state, setState] = useState(initialState);
 
 #### **Example of `useState`**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function Counter() {
@@ -66,7 +66,7 @@ useEffect(() => {
 
 #### **Example of `useEffect`**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 function Timer() {
@@ -107,7 +107,7 @@ export default Timer;
 
 #### **Example: Fetching Data with `useState` and `useEffect`**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 function FetchData() {
@@ -178,7 +178,7 @@ This is a clear, well-structured foundational note on `useState` and `useEffect`
 
 - **`Counter` (`useState`) — Functional updater for rapid updates:**
 
-```javascript
+```jsx
 // Current: reads closed-over `count`
 <button onClick={() => setCount(count + 1)}>Click me</button>
 
@@ -210,7 +210,7 @@ Adding a brief **"You Might Not Need an Effect"** callout elevates this note fro
 
 Here is the drop-in upgraded **`FetchData`** example for **`purpose of useState Use Effect.md`**, adding `AbortController` cleanup, explicit `response.ok` HTTP error checking, `AbortError` filtering, and functional/clean state updates.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 function FetchData({ url = "https://api.example.com/data" }) {

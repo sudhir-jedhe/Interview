@@ -6,7 +6,7 @@ In React 19, **`useOptimistic`**, **Actions (Transitions)**, and **Form Auto-Res
 
 ### The End-to-End Lifecycle
 
-```
+```text
 [User Submits Form]
        │
        ├── 1. `setOptimistic(...)` called ──▶ UI renders optimistic state instantly

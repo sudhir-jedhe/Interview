@@ -10,7 +10,7 @@ The **`seal`** and **`optimize`** phases mark the critical transition from parsi
 
 ### 1. High-Level Tapable Execution Pipeline
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Compiler Execution                                       │
 │    • compiler.hooks.compile                                 │

@@ -44,3 +44,4 @@ function nextWord(s) {
 // Driver code 
 let str = "abcd".split(''); 
 console.log(nextWord(str));
+```

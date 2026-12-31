@@ -2,7 +2,7 @@
 
 ## Question 40. How we can prevent modification of object in JavaScript ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 ECMAScript 5 introduce several methods to prevent modification of object which lock down object to ensure that no one, accidentally or otherwise, change functionality of Object.
 
@@ -109,6 +109,4 @@ employee.name = "xyz"; // fails silently unless in strict mode
 employee.age = 30; // fails silently unless in strict mode
 delete employee.name; // fails silently unless it's in strict mode
 ```
-
-</details>
 

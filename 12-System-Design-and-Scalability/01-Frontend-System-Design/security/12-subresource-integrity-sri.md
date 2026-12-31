@@ -8,7 +8,7 @@ When an application loads external scripts (`<script>`) or stylesheets (`<link>`
 
 Without SRI, loading external scripts relies on implicit trust in the host CDN. If an attacker compromises the CDN or conducts a Man-in-the-Middle (MitM) attack to inject malicious code into the JavaScript file, your users' browsers will execute it automatically.
 
-```
+```text
 [ BROWSER ]
     │
     │ 1. Fetches <script src="https://cdn.example.com/lib.js" integrity="sha384-xyz...">
@@ -392,7 +392,7 @@ Because standard `<script>` and `<link>` tags don't natively provide fallback at
 
 ## 1. Complete Architecture & Execution Flow
 
-```
+```text
 [ Browser parses <script src="https://cdn..." integrity="..." onerror="..."> ]
                                     │
                                     ▼

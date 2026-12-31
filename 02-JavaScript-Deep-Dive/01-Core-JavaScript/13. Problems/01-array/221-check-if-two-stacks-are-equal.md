@@ -49,3 +49,4 @@ console.log(equalStacks(stack1, stack2));
 
 Output:
 true
+```

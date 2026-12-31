@@ -31,7 +31,6 @@ const copy = bytes.slice(0, 4);   // allocates a NEW ArrayBuffer
 
 ## 3. Self-Check Question
 ### Q1. `typedArr.subarray(0, 4)` vs `typedArr.slice(0, 4)` — which allocates new memory?
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `slice()` copies into a **new** `ArrayBuffer`. `subarray()` creates a **zero-copy view** over the exact same underlying buffer (mutating one mutates the other!).
-</details>

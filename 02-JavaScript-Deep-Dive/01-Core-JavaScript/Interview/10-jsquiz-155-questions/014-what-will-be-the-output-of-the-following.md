@@ -10,7 +10,7 @@ console.log(bar + true);
 console.log(bar + false);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The code above will output `1, "truexyz", 2, 1` as output. Here's a general guideline for the plus operator:
 
@@ -20,6 +20,4 @@ The code above will output `1, "truexyz", 2, 1` as output. Here's a general guid
 - Number + String -> Concatenation
 - String + Boolean -> Concatenation
 - String + String -> Concatenation
-
-</details>
 

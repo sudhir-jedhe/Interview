@@ -46,14 +46,14 @@ A production build converts development source code into optimized static assets
 
 For example, in a Vite React application:
 
-```
+```bash
 npm install
 npm run build
 ```
 
 Typical `package.json`:
 
-```
+```json
 {
   "scripts": {
     "dev": "vite",
@@ -67,13 +67,13 @@ Typical `package.json`:
 
 Run the production build:
 
-```
+```bash
 npm run build
 ```
 
 Vite generates a `dist` directory:
 
-```
+```text
 dist/
 ├── index.html
 └── assets/
@@ -126,21 +126,21 @@ For example:
 
 `.env.development`:
 
-```
+```text
 VITE_API_BASE_URL=http://localhost:5000/api
 VITE_APP_ENV=development
 ```
 
 `.env.production`:
 
-```
+```text
 VITE_API_BASE_URL=https://api.example.com
 VITE_APP_ENV=production
 ```
 
 Access them in React:
 
-```
+```js
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 async function getUsers() {
@@ -170,7 +170,7 @@ Frontend environment variables are not secrets.
 
 For example:
 
-```
+```text
 VITE_API_KEY=secret123
 ```
 
@@ -194,7 +194,7 @@ A React application built with Vite generally receives environment variables at 
 
 That means:
 
-```
+```bash
 npm run build
 ```
 
@@ -206,7 +206,7 @@ For runtime configuration, use a public configuration endpoint or generated conf
 
 Example `public/config.js`:
 
-```
+```js
 window.APP_CONFIG = {
   API_BASE_URL: "https://api.example.com"
 };
@@ -214,7 +214,7 @@ window.APP_CONFIG = {
 
 Consume it in React:
 
-```
+```js
 const API_BASE_URL = window.APP_CONFIG.API_BASE_URL;
 ```
 
@@ -238,7 +238,7 @@ Docker helps standardize the environment.
 
 For a Vite React application:
 
-```
+```text
 # Stage 1: Build React application
 FROM node:22-alpine AS build
 
@@ -278,7 +278,7 @@ CMD ["nginx", "-g", "daemon off;"]
 
 ### **Build and run Docker image**
 
-```
+```text
 docker build -t react-enterprise-app .
 
 docker run -d \
@@ -289,7 +289,7 @@ docker run -d \
 
 Open:
 
-```
+```text
 http://localhost:8080
 ```
 
@@ -307,7 +307,7 @@ http://localhost:8080
 
 Example `.dockerignore`:
 
-```
+```text
 node_modules
 dist
 .git
@@ -410,7 +410,7 @@ Create:
 
 `.github/workflows/react-ci.yml`
 
-```
+```yaml
 name: React CI Pipeline
 
 on:
@@ -466,7 +466,7 @@ Production deployment credentials should be stored in GitHub Actions Secrets or 
 
 Example:
 
-```
+```text
 - name: Deploy application
   env:
     DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
@@ -493,7 +493,7 @@ React applications using client-side routing need special handling.
 
 For example:
 
-```
+```text
 /dashboard
 /profile
 /settings
@@ -509,7 +509,7 @@ Therefore, Nginx should return `index.html` for application routes that do not m
 
 `nginx.conf`:
 
-```
+```text
 server {
     listen 80;
 
@@ -574,7 +574,7 @@ Suppose your application is hosted in Mumbai.
 
 A user from London requests:
 
-```
+```text
 https://example.com/assets/app.js
 ```
 
@@ -606,7 +606,7 @@ A common enterprise caching approach:
 
 Example:
 
-```
+```text
 Cache-Control: public, max-age=31536000, immutable
 ```
 
@@ -614,7 +614,7 @@ For hashed static assets.
 
 For `index.html`:
 
-```
+```text
 Cache-Control: no-cache
 ```
 
@@ -678,7 +678,7 @@ Logging helps developers understand application behavior and investigate product
 
 Example:
 
-```
+```js
 console.log("User loaded successfully");
 console.error("API request failed");
 ```
@@ -697,7 +697,7 @@ However, relying only on `console.log` is not a good enterprise production loggi
 
 ### **Example structured log**
 
-```
+```js
 const logEvent = {
   level: "ERROR",
   message: "Failed to load portfolio",
@@ -746,7 +746,7 @@ Common tools include:
 
 Error boundaries catch errors thrown during rendering and lifecycle methods of descendant components.
 
-```
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -784,7 +784,7 @@ export default ErrorBoundary;
 
 Usage:
 
-```
+```jsx
 <ErrorBoundary>
   <App />
 </ErrorBoundary>
@@ -806,7 +806,7 @@ Handle these separately and report unhandled promise rejections and other releva
 
 Production JavaScript is often minified:
 
-```
+```js
 function a(){throw new Error("Failed")}
 ```
 
@@ -872,14 +872,14 @@ Release the new version to a small percentage of users first.
 
 Example:
 
-```
+```text
 Old Version: 95% traffic
 New Version: 5% traffic
 ```
 
 If monitoring looks good, increase traffic gradually:
 
-```
+```text
 10% → 25% → 50% → 100%
 ```
 
@@ -1036,7 +1036,7 @@ Create a PR and request code review.
 
 GitHub Actions runs:
 
-```
+```bash
 npm ci
 npm run lint
 npm run test

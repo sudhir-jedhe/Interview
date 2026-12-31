@@ -35,3 +35,4 @@ var n = str.length;
 var k = 3;
 
 document.write(findMaximumNum(str.split(""), n, k));
+```

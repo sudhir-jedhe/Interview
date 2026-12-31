@@ -12,8 +12,7 @@ const obj = {
 obj.show();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -22,7 +21,4 @@ undefined
 Arrow functions don't create their own `this`.
 
 ---
-
-
-</details>
 

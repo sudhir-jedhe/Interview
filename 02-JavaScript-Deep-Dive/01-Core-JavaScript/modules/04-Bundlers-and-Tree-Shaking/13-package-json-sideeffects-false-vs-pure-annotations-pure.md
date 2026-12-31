@@ -8,7 +8,7 @@ The loader captures asset contents during the **`make` phase**, while the plugin
 
 ### Architectural Flow
 
-```
+```text
 1. MAKE PHASE (Loader)
    [ Source File (.custom / .css) ]
                  │

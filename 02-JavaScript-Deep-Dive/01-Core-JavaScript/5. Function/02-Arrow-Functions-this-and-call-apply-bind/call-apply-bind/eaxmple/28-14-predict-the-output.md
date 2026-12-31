@@ -16,17 +16,13 @@ const fn = obj.show();
 fn.call({ x: 50 });
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 ```
 
 The returned arrow function captures `this` from `show()`, so `call()` has no effect.
 
 ---
-
-
-</details>
 

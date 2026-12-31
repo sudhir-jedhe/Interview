@@ -8,7 +8,7 @@ The Client Component unwraps the Promise using the **`use()` hook** inside a `<S
 
 Instead of awaiting data on the server (which can block the initial HTML stream) or running `useEffect` fetches in the client (which creates request waterfalls), React streams the in-flight Promise over the network:
 
-```
+```jsx
 [1. Server Component (RSC)]
      ├── Initiates DB/API fetch: `const promise = fetchUserDetails()` (NOT awaited)
      └── Streams initial HTML Shell + Flight payload with unresolved Promise pointer ($@1)
@@ -118,7 +118,7 @@ When an unresolved Promise is passed across the server-to-client boundary, React
 
 1. **Initial Shell Payload:**
 
-```
+```text
 0:["$","$L1",null,{"fallback":["$","div",null,{"children":"Loading..."}],"children":["$","$L2",null,{"userPromise":"$@3"}]}]
 
 ```
@@ -128,7 +128,7 @@ When an unresolved Promise is passed across the server-to-client boundary, React
 1. **When the Server Fetch Resolves:**
 The server flushes chunk `3` down the open HTTP stream:
 
-```
+```text
 3:{"id":"101","name":"Alex Jedhe","email":"alex@example.com","role":"Admin"}
 
 ```

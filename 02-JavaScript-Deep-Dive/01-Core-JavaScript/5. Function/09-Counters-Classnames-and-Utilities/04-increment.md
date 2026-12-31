@@ -84,10 +84,9 @@ console.log(counter.value, counter.value, counter.value); // 1 2 3
 
 Thus, the output for `console.log(counter.value, counter.value, counter.value)` will be `1 2 3`.
 
-<details><summary>Show Final Output</summary>
+> **Final Output:**
 
-
-```javascript
+```json
 {
   "root": {
     "practice": {
@@ -104,9 +103,6 @@ Thus, the output for `console.log(counter.value, counter.value, counter.value)` 
   }
 }
 ```
-
-
-</details>
 
 ### Key Concepts
 

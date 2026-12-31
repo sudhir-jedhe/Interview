@@ -103,14 +103,13 @@ console.log(globalThis.b); // undefined
 console.log(x);
 console.log(typeof y);
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `10` then `"undefined"` — `var x` escapes the block; `y` is out of scope, and `typeof` on an **undeclared** identifier safely returns `"undefined"` (unlike reading `y` directly, which throws `ReferenceError`).
-</details>
 
 ### 6. Coding Problem (Level 1)
 **Problem:** Isolate a helper variable so it cannot pollute `globalThis` in a classic script.  
-<details><summary>Show Solution</summary>
+> **Solution:**
 
 ```js
 // Option 1: ES Module (preferred) — top-level declarations stay module-scoped.
@@ -121,7 +120,6 @@ console.log(typeof y);
 })();
 console.log(globalThis.secret); // undefined
 ```
-</details>
 
 ### 7. Edge Cases, React Application & Interview Q&A
 - **React:** Every component function defines a function scope; local constants (`const isDisabled = ...`) are isolated per render and never collide across sibling component instances.
@@ -184,14 +182,13 @@ function run(fn) {
 }
 run(makeReader());
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `1` — The arrow function reads `count` from its **definition site** (`makeReader`), ignoring both global (`100`) and `run` (`999`).
-</details>
 
 ### 6. Coding Problem (Level 2)
 **Problem:** Implement a safe `resolveScopeLookup(envs, name)` simulator modeling the scope chain lookup algorithm.  
-<details><summary>Show Solution</summary>
+> **Solution:**
 
 ```js
 function resolveScopeLookup(env, name) {
@@ -212,7 +209,6 @@ const outerEnv = { bindings: { b: 2 }, outer: globalEnv };
 const innerEnv = { bindings: { c: 3 }, outer: outerEnv };
 console.log(resolveScopeLookup(innerEnv, "a")); // 1
 ```
-</details>
 
 ### 7. Edge Cases, React Application & Revision
 - **React:** Callbacks defined inside a component close over that render's props/state lexically, even when passed down 5 layers deep or invoked by `setTimeout`.
@@ -268,10 +264,9 @@ switch (1) {
     break;
 }
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `SyntaxError: Identifier 'x' has already been declared` — The entire `switch` body shares **one single block scope**. Wrap each `case` in `{ ... }` braces to give each branch its own block.
-</details>
 
 ### 5. React Application & Best Practices
 - Default to **`const`** (signals intent, prevents accidental reassignment), use **`let`** only when rebinding (loop counters, accumulators), and avoid **`var`** in modern codebases.
@@ -325,10 +320,9 @@ function greet(name) {
 }
 console.log(greet("Ada"));
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `SyntaxError: Identifier 'name' has already been declared` — Function parameters live in the function's lexical scope, so redeclaring them with `let`/`const` is illegal (whereas `var name = ...` is legal and reassigns the parameter).
-</details>
 
 ### 7. Real-World React Stale-Shadowing Bug (Level 4)
 ```tsx
@@ -405,10 +399,9 @@ function fn() {
 }
 fn();
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `ReferenceError: Cannot access 'value' before initialization` — Because local `const value` shadows the outer `value`, `typeof value` hits the inner TDZ instead of safely returning `"number"` or `"undefined"`.
-</details>
 
 ---
 
@@ -473,10 +466,9 @@ function demo() {
   }
 }
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Actually `demo()` runs cleanly with NO error (`var a` lives in the outer **Function** `VariableEnvironment`; `let a` lives inside the inner **Block** `LexicalEnvironment`, safely shadowing it!). Reversing them (`let a = 1; { var a = 2; }`) throws `SyntaxError` because `var a` tries to register in the outer `VariableEnvironment` and collides with `let a`.
-</details>
 
 ---
 
@@ -586,10 +578,9 @@ function build() {
 }
 console.log(build().map((f) => f()));
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `[3, 3, 3]` — All three closures share the **same** live `var i` binding, which equals `3` when the loop finishes. Fix by replacing `var` with `let` (per-iteration binding) → `[0, 1, 2]`.
-</details>
 
 ---
 
@@ -695,10 +686,9 @@ setTimeout(() => console.log("timeout"), 0);
 Promise.resolve().then(() => console.log("microtask"));
 console.log("commit");
 ```
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `render` → `commit` → `microtask` → `timeout` — Synchronous stack completes first, then all microtasks drain, then the next macrotask runs.
-</details>
 
 ---
 
@@ -716,32 +706,26 @@ console.log("commit");
 
 ## 2. Rapid-Fire Cross-Questions (Self-Test)
 
-<details><summary>Q1. Why does `typeof x` throw `ReferenceError` inside a TDZ, even though it's safe for undeclared variables?</summary>
+> **Q1. Why does `typeof x` throw `ReferenceError` inside a TDZ, even though it's safe for undeclared variables?:**
 
 Because the engine *knows* `x` is declared in the current block's Environment Record, and reading an uninitialized lexical binding always throws `ReferenceError`—no exception is made for `typeof`.
-</details>
 
-<details><summary>Q2. Can `outer()` read a variable declared inside `inner()`?</summary>
+> **Q2. Can `outer()` read a variable declared inside `inner()`?:**
 
 No — the scope chain is strictly **one-way** (inner → outer via `[[OuterEnv]]`).
-</details>
 
-<details><summary>Q3. Why is `let x = 1; { var x = 2; }` illegal inside a function, while `var x = 1; { let x = 2; }` is legal?</summary>
+> **Q3. Why is `let x = 1; { var x = 2; }` illegal inside a function, while `var x = 1; { let x = 2; }` is legal?:**
 
 `var` ignores block boundaries and tries to hoist into the same Function/Global scope as the outer `let x`, causing a collision (`SyntaxError`). In the reverse case, `let` stays safely isolated inside its block.
-</details>
 
-<details><summary>Q4. In Node.js CommonJS, does top-level `var secret = 1` attach to `globalThis`?</summary>
+> **Q4. In Node.js CommonJS, does top-level `var secret = 1` attach to `globalThis`?:**
 
 No — Node wraps every CommonJS module in a function `(function(exports, require, module, __filename, __dirname) { ... })`, so `var` stays private to that module.
-</details>
 
-<details><summary>Q5. Why does `setCount(count + 1)` inside `setInterval(..., 1000)` with `[]` deps get stuck at `1`?</summary>
+> **Q5. Why does `setCount(count + 1)` inside `setInterval(..., 1000)` with `[]` deps get stuck at `1`?:**
 
 The interval callback forms a **stale closure** over the initial render's `count` (`0`). Use `setCount(prev => prev + 1)` or store the latest state/callback in a `useRef`.
-</details>
 
-<details><summary>Q6. Where does a closure's outer variable actually live after the outer function returns?</summary>
+> **Q6. Where does a closure's outer variable actually live after the outer function returns?:**
 
 In a heap-allocated **Lexical Environment / V8 Context object**, kept alive as long as the closure remains reachable (not on the Call Stack, which has already popped the outer FEC).
-</details>

@@ -1,6 +1,6 @@
 ### **Option 1: Local state**
 
-```javascript
+```jsx
 function BookingPage() {
   const [booking, setBooking] = useState({
     status: "pending",

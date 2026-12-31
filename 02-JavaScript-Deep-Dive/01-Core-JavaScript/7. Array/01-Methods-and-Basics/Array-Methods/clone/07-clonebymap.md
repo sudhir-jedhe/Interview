@@ -233,8 +233,7 @@ console.log(original);
 console.log(cloned);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 original:
@@ -255,9 +254,6 @@ cloned:
 ✅ Inner arrays are independent.
 
 ***
-
-
-</details>
 
 ### Scenario 2: Array → Nested Objects → Nested Arrays
 
@@ -284,8 +280,7 @@ console.log(users);
 console.log(cloned);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 users:
@@ -308,9 +303,6 @@ cloned:
 ✅ `skills` array was cloned.
 
 ***
-
-
-</details>
 
 ### Scenario 3: Multiple Nested Levels
 

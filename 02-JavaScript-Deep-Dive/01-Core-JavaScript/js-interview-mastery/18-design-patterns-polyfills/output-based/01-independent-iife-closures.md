@@ -22,7 +22,7 @@ console.log(Counter2.inc());
 
 **Answer:**
 
-```
+```text
 1
 2
 1

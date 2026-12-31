@@ -1,6 +1,6 @@
 ### 48. How to replace callbackhell with Promise or Async/Await with examples ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 - Part I Callbackhell.
 - Calling one callback function inside another and so on is callbackhell.
@@ -139,8 +139,6 @@ const ans = async (num) => {
 };
 ans(5);
 ```
-
-</details>
 
 # Coding Questions
 

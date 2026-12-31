@@ -8,18 +8,18 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-Action-Plan](01-Action-Plan/) | 9 | 5 | 56% |
-| [02-Git](02-Git/) | 117 | 8 | 7% |
-| [03-PR-Review](03-PR-Review/) | 6 | 0 | 0% |
-| [04-Build-Tools-and-Monorepos](04-Build-Tools-and-Monorepos/) | 14 | 8 | 57% |
-| [05-Career-and-Personal](05-Career-and-Personal/) | 2 | 1 | 50% |
-| [06-Repo-Utilities](06-Repo-Utilities/) | 2 | 0 | 0% |
+| [01-Action-Plan](01-Action-Plan/README.md) | 9 | 5 | 56% |
+| [02-Git](02-Git/README.md) | 117 | 8 | 7% |
+| [03-PR-Review](03-PR-Review/README.md) | 6 | 0 | 0% |
+| [04-Build-Tools-and-Monorepos](04-Build-Tools-and-Monorepos/README.md) | 14 | 8 | 57% |
+| [05-Career-and-Personal](05-Career-and-Personal/README.md) | 2 | 1 | 50% |
+| [06-Repo-Utilities](06-Repo-Utilities/README.md) | 2 | 0 | 0% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 70 | Orientation, Git & Engineering Workflow — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 72 | Orientation, Git & Engineering Workflow — Quick Cheat Sheet |
 | `01-Action-Plan` | [01-plan.md](01-Action-Plan/01-plan.md) | — | 86 | Phase 1: Advanced JavaScript & TypeScript Foundation |
 | `01-Action-Plan` | [02-what-does-your-day-to-day-activities-look-like-will-you.md](01-Action-Plan/02-what-does-your-day-to-day-activities-look-like-will-you.md) | — | 160 | Interview-ready answer |
 | `01-Action-Plan` | [03-do-you-do-story-estimations.md](01-Action-Plan/03-do-you-do-story-estimations.md) | — | 300 | Interview-ready answer |
@@ -33,8 +33,8 @@
 | `02-Git` | [02-pullrequest.md](02-Git/02-pullrequest.md) | ✅ | 101 | Developer Workflow 🧑‍💻 |
 | `02-Git` | [03-git-branching-and-ci-cd-pipelines.md](02-Git/03-git-branching-and-ci-cd-pipelines.md) | ✅ | 89 | Scenario: Git Branching & CI/CD Pipelines |
 | `02-Git` | [04-git-roadmap.md](02-Git/04-git-roadmap.md) | — | 220 | Git Roadmap |
-| `02-Git` | [05-how-do-you-configure-commitlint-with-husky-to-enforce.md](02-Git/05-how-do-you-configure-commitlint-with-husky-to-enforce.md) | ✅ | 498 | Step-by-Step Configuration |
-| `02-Git` | [06-git.md](02-Git/06-git.md) | ✅ | 2,316 | Top Git Interview Questions (Senior React / Frontend Developer) |
+| `02-Git` | [05-how-do-you-configure-commitlint-with-husky-to-enforce.md](02-Git/05-how-do-you-configure-commitlint-with-husky-to-enforce.md) | ✅ | 490 | Step-by-Step Configuration |
+| `02-Git` | [06-git.md](02-Git/06-git.md) | ✅ | 2,244 | Top Git Interview Questions (Senior React / Frontend Developer) |
 | `02-Git` | [07-automating-the-git-workflow.md](02-Git/07-automating-the-git-workflow.md) | ✅ | 96 | Scenario: Automating the Git Workflow |
 | `02-Git` | [08-ai-powered-git-workflow.md](02-Git/08-ai-powered-git-workflow.md) | ✅ | 95 | Scenario: AI-Powered Git Workflows & CI/CD |
 | `02-Git` | [00-intro-preamble.md](02-Git/09-git-105-interview-qa/00-intro-preamble.md) | — | 7 | Section 1: Git Fundamentals & Architecture (1–15) |
@@ -161,10 +161,10 @@
 | `04-Build-Tools-and-Monorepos` | [README.md](04-Build-Tools-and-Monorepos/README.md) | — | 34 | Study Guide: 04-Build-Tools-and-Monorepos |
 | `04-Build-Tools-and-Monorepos` | [01-how-do-you-optimize-vite-for-production-show-examples-of.md](04-Build-Tools-and-Monorepos/vite/01-how-do-you-optimize-vite-for-production-show-examples-of.md) | ✅ | 274 | Production Optimization Checklist |
 | `04-Build-Tools-and-Monorepos` | [02-compare-vite-vs-webpack-in-detail-including-performance.md](04-Build-Tools-and-Monorepos/vite/02-compare-vite-vs-webpack-in-detail-including-performance.md) | ✅ | 121 | Key Architectural Differences |
-| `04-Build-Tools-and-Monorepos` | [03-interview.md](04-Build-Tools-and-Monorepos/vite/03-interview.md) | ✅ | 172 | 1. Core Concepts & Architecture |
+| `04-Build-Tools-and-Monorepos` | [03-interview.md](04-Build-Tools-and-Monorepos/vite/03-interview.md) | ✅ | 143 | 1. Core Concepts & Architecture |
 | `04-Build-Tools-and-Monorepos` | [01-explain-the-architectural-differences-between-webpack-and.md](04-Build-Tools-and-Monorepos/WebPack/01-explain-the-architectural-differences-between-webpack-and.md) | — | 70 | Architecture: Webpack vs. Vite |
 | `04-Build-Tools-and-Monorepos` | [02-webpack-loders-and-plugins.md](04-Build-Tools-and-Monorepos/WebPack/02-webpack-loders-and-plugins.md) | ✅ | 244 | Part 1: Top Webpack Loaders |
-| `04-Build-Tools-and-Monorepos` | [03-webpack.md](04-Build-Tools-and-Monorepos/WebPack/03-webpack.md) | ✅ | 510 | 1. What is Webpack and how does it work? |
+| `04-Build-Tools-and-Monorepos` | [03-webpack.md](04-Build-Tools-and-Monorepos/WebPack/03-webpack.md) | ✅ | 502 | 1. What is Webpack and how does it work? |
 | `04-Build-Tools-and-Monorepos` | [04-webpack-interview.md](04-Build-Tools-and-Monorepos/WebPack/04-webpack-interview.md) | — | 105 | Basic Webpack Questions: |
 | `05-Career-and-Personal` | [01-how-to-design-your-dream-life.md](05-Career-and-Personal/01-how-to-design-your-dream-life.md) | ✅ | 192 | Here is a clean breakdown of the How to Design Your Dream Life in 2025 handwritten guide ( |
 | `05-Career-and-Personal` | [README.md](05-Career-and-Personal/README.md) | — | 13 | Study Guide: 05-Career-and-Personal |

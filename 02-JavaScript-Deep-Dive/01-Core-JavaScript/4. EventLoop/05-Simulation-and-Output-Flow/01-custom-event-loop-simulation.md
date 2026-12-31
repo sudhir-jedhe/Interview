@@ -1041,7 +1041,7 @@ Understanding the Event Loop is useful when debugging React applications.
 
 Consider an API request:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile() {

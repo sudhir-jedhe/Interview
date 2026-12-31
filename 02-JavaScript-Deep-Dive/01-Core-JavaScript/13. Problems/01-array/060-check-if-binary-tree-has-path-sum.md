@@ -37,3 +37,4 @@ Input: hasPathSum([5, 4, 8, 11, null, 13, 4, 7, 2, null, null, null, 1], 22);
 Output: true;
 
 Given a binary tree and a number check if there is a path in a binary tree from root to leaf (leaf is a node with no children) such that adding their sum equals to that number. If yes then return true else return false.
+```

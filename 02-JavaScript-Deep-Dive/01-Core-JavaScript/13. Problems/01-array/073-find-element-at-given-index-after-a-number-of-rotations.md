@@ -49,3 +49,4 @@ let ranges = [
 let index = 1;
 
 document.write(findElement(arr, ranges, rotations, index));
+```

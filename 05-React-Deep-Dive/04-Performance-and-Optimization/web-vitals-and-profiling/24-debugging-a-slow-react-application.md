@@ -111,7 +111,7 @@ Here is a comprehensive, production-ready blueprint to diagnose, debug, and fix 
 
 Unnecessary API requests, waterfall chains, and large payload sizes degrade application responsiveness and drain mobile battery life.
 
-```
+```text
                   ┌───────────────────────────────────────────────┐
                   │ 1. INSPECT NETWORK TAB IN BROWSER DEVTOOLS    │
                   └───────────────────────┬───────────────────────┘
@@ -367,7 +367,7 @@ An application must be accessible to screen readers, responsive across viewports
 
 ## Summary Diagnostic Flowchart
 
-```
+```text
                             Symptom / Performance Issue
                                          │
         ┌────────────────────────────────┼────────────────────────────────┐

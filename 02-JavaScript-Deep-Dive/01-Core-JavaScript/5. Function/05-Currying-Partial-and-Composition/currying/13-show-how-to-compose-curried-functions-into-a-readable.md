@@ -928,7 +928,7 @@ The application receives thousands of orders from an API. Different components n
 
 Instead of duplicating business logic in multiple React components, create reusable pipelines.
 
-```javascript
+```jsx
 import { useMemo } from "react";
 
 function OrderDashboard({ orders }) {

@@ -25,3 +25,4 @@ export const mostCommon = (arr) => {
 
   return mostCommon;
 };
+```

@@ -22,3 +22,4 @@ const object = {
 const newObject = omit(object, ["rank", "age"]);
 
 console.log(newObject); // { name: 'Will Riker' }
+```

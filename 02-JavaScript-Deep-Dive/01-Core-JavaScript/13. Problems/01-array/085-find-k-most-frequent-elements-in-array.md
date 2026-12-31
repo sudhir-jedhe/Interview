@@ -57,3 +57,4 @@ let array = [7, 10, 11, 5, 2, 5, 5, 7, 11, 8, 9];
 let K = 4;
 let result = freqUsingFor(array, K);
 console.log(result);
+```

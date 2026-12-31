@@ -68,7 +68,7 @@ diamondPattern(5);
 
 For `diamondPattern(5)`, the output would look like this:
 
-```
+```text
     *
    ***
   *****

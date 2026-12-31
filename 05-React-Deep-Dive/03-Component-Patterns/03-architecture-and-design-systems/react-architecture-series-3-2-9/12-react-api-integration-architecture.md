@@ -70,7 +70,7 @@ Fetch is a browser-provided API for making network requests.
 
 Example:
 
-```
+```js
 async function getAccounts() {
   const response = await fetch("/api/accounts");
 
@@ -94,13 +94,13 @@ A popular HTTP client library for browser and Node.js applications.
 
 Install:
 
-```
+```bash
 npm install axios
 ```
 
 Example:
 
-```
+```js
 import axios from "axios";
 
 async function getAccounts() {
@@ -152,7 +152,7 @@ Instead, create a centralized HTTP client.
 
 ### **Suggested folder structure**
 
-```
+```text
 src/
 ├── app/
 │   └── providers/
@@ -183,7 +183,7 @@ src/
 
 ### **Step 1: Create a centralized Axios instance**
 
-```
+```js
 // api/httpClient.js
 
 import axios from "axios";
@@ -215,7 +215,7 @@ For same-origin requests, Fetch's default credential behavior is `same-origin`; 
 
 ### **Step 2: Create API endpoint constants**
 
-```
+```js
 // api/endpoints.js
 
 export const API_ENDPOINTS = {
@@ -234,7 +234,7 @@ This avoids scattering endpoint strings throughout the application.
 
 ### **Step 3: Create an account service**
 
-```
+```js
 // features/accounts/accountService.js
 
 import httpClient from "../../api/httpClient";
@@ -260,7 +260,7 @@ The service exposes business-oriented functions instead of making components con
 
 ### **Step 4: Use the service inside a custom Hook**
 
-```
+```js
 // features/accounts/useAccounts.js
 
 import { useQuery } from "@tanstack/react-query";
@@ -281,7 +281,7 @@ export function useAccounts() {
 
 ### **Step 5: Use the Hook in a component**
 
-```
+```js
 // features/accounts/AccountList.jsx
 
 import { useAccounts } from "./useAccounts";
@@ -337,7 +337,7 @@ Common use cases:
 
 Example:
 
-```
+```js
 import httpClient from "./httpClient";
 
 httpClient.interceptors.request.use(
@@ -378,7 +378,7 @@ Common use cases:
 
 Example:
 
-```
+```js
 httpClient.interceptors.response.use(
   (response) => response,
 
@@ -477,7 +477,7 @@ This is one of the most important practical interview scenarios.
 
 Suppose five API requests are running simultaneously:
 
-```
+```text
 Request 1 → 401
 Request 2 → 401
 Request 3 → 401
@@ -499,7 +499,7 @@ This can cause:
 
 Use one shared refresh operation. Other requests wait for the same promise.
 
-```
+```js
 // api/authInterceptor.js
 
 import axios from "axios";
@@ -585,7 +585,7 @@ httpClient.interceptors.response.use(
 
 Suppose five requests receive 401 simultaneously.
 
-```
+```text
 Request 1 ──┐
 Request 2 ──┤
 Request 3 ──┼── Shared refreshPromise
@@ -635,7 +635,7 @@ Without cancellation, the request may continue unnecessarily.
 
 ### **Fetch example**
 
-```
+```js
 const controller = new AbortController();
 
 async function fetchTransactions() {
@@ -667,7 +667,7 @@ controller.abort();
 
 Axios also supports `AbortController`.
 
-```
+```js
 import axios from "axios";
 
 const controller = new AbortController();
@@ -699,7 +699,7 @@ Axios versions supporting AbortController can also expose the cancellation throu
 
 ### **Cancellation inside useEffect**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function TransactionList() {
@@ -796,7 +796,7 @@ Instead of retrying immediately, increase the waiting time after each failure.
 
 Example:
 
-```
+```text
 Attempt 1 → Immediate
 Attempt 2 → Wait 1 second
 Attempt 3 → Wait 2 seconds
@@ -808,7 +808,7 @@ Add random jitter to avoid many clients retrying simultaneously.
 
 ### **Example: Retry utility**
 
-```
+```js
 function sleep(ms, signal) {
   return new Promise((resolve, reject) => {
     if (signal?.aborted) {
@@ -890,7 +890,7 @@ async function retryRequest(
 
 Usage:
 
-```
+```js
 const controller = new AbortController();
 
 const accounts = await retryRequest(
@@ -912,7 +912,7 @@ Not automatically.
 
 Consider:
 
-```
+```text
 User submits payment of ₹10,000
           |
           v
@@ -930,7 +930,7 @@ If it retries the POST blindly, the user may be charged twice.
 
 An idempotency key allows the backend to recognize repeated submissions of the same logical operation.
 
-```
+```js
 import { v4 as uuidv4 } from "uuid";
 
 async function submitPayment(payload) {
@@ -975,7 +975,7 @@ Create a common error structure.
 
 ### **Create a normalized API error**
 
-```
+```js
 // api/apiError.js
 
 export class ApiError extends Error {
@@ -999,7 +999,7 @@ export class ApiError extends Error {
 
 ### **Create an error normalization function**
 
-```
+```js
 import axios from "axios";
 import { ApiError } from "./apiError";
 
@@ -1032,7 +1032,7 @@ export function normalizeApiError(error) {
 
 ### **Use error normalization in an API service**
 
-```
+```js
 import httpClient from "./httpClient";
 import { normalizeApiError } from "./normalizeApiError";
 
@@ -1049,7 +1049,7 @@ export async function getAccounts() {
 
 ### **Display errors in React**
 
-```
+```jsx
 function AccountList() {
   const {
     data,
@@ -1090,7 +1090,7 @@ For a real application, prefer exposing a query's `refetch` function or using an
 
 A backend can return:
 
-```
+```json
 {
   "message": "Insufficient balance",
   "code": "INSUFFICIENT_FUNDS"
@@ -1135,7 +1135,7 @@ Common caching approaches:
 
 ### **TanStack Query caching**
 
-```
+```js
 import { useQuery } from "@tanstack/react-query";
 
 function useAccount(accountId) {
@@ -1163,7 +1163,7 @@ Suppose the user completes a transfer.
 
 The account balance and transaction history may change.
 
-```
+```js
 const queryClient = useQueryClient();
 
 const paymentMutation = useMutation({
@@ -1187,7 +1187,7 @@ Optimistic updating means changing the UI before the backend confirms the operat
 
 Example: User marks a notification as read.
 
-```
+```js
 const mutation = useMutation({
   mutationFn: markNotificationRead,
 
@@ -1265,7 +1265,7 @@ These requests can often execute simultaneously.
 
 `Promise.all()` runs multiple promises concurrently and resolves when all succeed.
 
-```
+```js
 async function loadDashboard() {
   const [
     accounts,
@@ -1312,7 +1312,7 @@ Important: If one promise rejects, `Promise.all()` rejects immediately. Other op
 
 Use it when individual API failures should not prevent displaying other successful results.
 
-```
+```js
 async function loadDashboard() {
   const results = await Promise.allSettled([
     httpClient.get("/accounts"),
@@ -1360,7 +1360,7 @@ In a production dashboard, also expose per-section loading and error states inst
 
 Returns the first promise that settles, whether it fulfills or rejects.
 
-```
+```js
 const result = await Promise.race([
   httpClient.get("/accounts"),
   timeoutPromise(5000)
@@ -1373,7 +1373,7 @@ const result = await Promise.race([
 
 Returns the first fulfilled promise.
 
-```
+```js
 const result = await Promise.any([
   fetchFromPrimaryServer(),
   fetchFromBackupServer()
@@ -1403,13 +1403,13 @@ A concurrency limit controls how many requests run at once.
 
 Install:
 
-```
+```bash
 npm install p-limit
 ```
 
 Implementation:
 
-```
+```js
 import pLimit from "p-limit";
 
 const limit = pLimit(5);
@@ -1449,7 +1449,7 @@ This is a very common real-world React scenario.
 
 Suppose a user searches:
 
-```
+```text
 First search:  "pay"
 Second search: "payment"
 Third search:  "payment received"
@@ -1459,7 +1459,7 @@ Three API requests are started.
 
 But responses may arrive in a different order:
 
-```
+```text
 Request 1: "pay"               → 3 seconds
 Request 2: "payment"           → 2 seconds
 Request 3: "payment received"  → 1 second
@@ -1471,7 +1471,7 @@ This is called a race condition.
 
 ### **Solution 1: AbortController**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function TransactionSearch({ search }) {
@@ -1526,7 +1526,7 @@ When `search` changes, React cleans up the previous effect and aborts its reques
 
 Sometimes an operation cannot be cancelled. In that case, only accept the latest response.
 
-```
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function TransactionSearch({ search }) {
@@ -1575,7 +1575,7 @@ function TransactionSearch({ search }) {
 
 ### **Solution 3: TanStack Query**
 
-```
+```js
 function useTransactions(search) {
   return useQuery({
     queryKey: ["transactions", search],
@@ -1611,7 +1611,7 @@ Example:
 
 User types:
 
-```
+```text
 p
 pa
 pay
@@ -1624,7 +1624,7 @@ Instead of making six API requests, wait until the user stops typing.
 
 ### **Custom useDebounce Hook**
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function useDebounce(value, delay = 500) {
@@ -1644,7 +1644,7 @@ function useDebounce(value, delay = 500) {
 
 Usage:
 
-```
+```jsx
 function TransactionSearch() {
   const [search, setSearch] = useState("");
 
@@ -1712,7 +1712,7 @@ For example:
 
 Suppose three components request the same account information:
 
-```
+```text
 AccountSummary → GET /accounts/A1
 PaymentForm    → GET /accounts/A1
 Dashboard      → GET /accounts/A1
@@ -1722,7 +1722,7 @@ Without caching or deduplication, three network requests may be sent.
 
 With TanStack Query:
 
-```
+```js
 function AccountSummary() {
   const { data } = useQuery({
     queryKey: ["account", "A1"],
@@ -1750,7 +1750,7 @@ TanStack Query can share the same cached query and coordinate an in-flight reque
 
 Incorrect:
 
-```
+```text
 ["account"]
 ```
 
@@ -1758,7 +1758,7 @@ This may accidentally identify multiple different accounts as the same query.
 
 Better:
 
-```
+```text
 ["account", accountId]
 ```
 
@@ -1792,7 +1792,7 @@ No.
 
 Consider:
 
-```
+```html
 {user.role === "admin" && (
   <button>Delete Customer</button>
 )}
@@ -1833,13 +1833,13 @@ Important tools:
 
 Install:
 
-```
+```bash
 npm install -D msw
 ```
 
 Define a mock handler:
 
-```
+```js
 // mocks/handlers.js
 
 import { http, HttpResponse } from "msw";
@@ -1859,7 +1859,7 @@ export const handlers = [
 
 Set up the test server:
 
-```
+```js
 // mocks/server.js
 
 import { setupServer } from "msw/node";
@@ -1870,7 +1870,7 @@ export const server = setupServer(...handlers);
 
 Test setup:
 
-```
+```js
 // setupTests.js
 
 import { beforeAll, afterEach, afterAll } from "vitest";
@@ -1891,7 +1891,7 @@ afterAll(() => {
 
 Example component test:
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, it, expect } from "vitest";

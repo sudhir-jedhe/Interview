@@ -123,7 +123,7 @@ A page fails the audit unless all of these conditions are met: - The document's 
 How to add a viewport meta tag
 Add a viewport `<meta>` tag with the appropriate key-value pairs to the `<head>` of your page:
 
-```js
+```html
 <!DOCTYPE html>
 <html lang="en">
   <head>

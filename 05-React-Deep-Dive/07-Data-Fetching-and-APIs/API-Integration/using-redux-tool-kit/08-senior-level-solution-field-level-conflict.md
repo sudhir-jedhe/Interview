@@ -275,7 +275,7 @@ export const {
 
 ### **Step 2: Update a specific field**
 
-```javascript
+```jsx
 function CustomerProfile({ customerId }) {
   const { data: customer } = useGetCustomerQuery(customerId);
 

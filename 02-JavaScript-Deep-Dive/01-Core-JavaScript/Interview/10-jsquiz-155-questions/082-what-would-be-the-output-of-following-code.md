@@ -16,9 +16,7 @@
 3. Type Error
 4. undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 'dog', 'rat', 'goat', 'cow', 'horse', 'cat' ]
-
-</details>
 

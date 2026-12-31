@@ -49,3 +49,4 @@ kNearestNeighbors(data, labels, [1, 2], 2); // 1
 kNearestNeighbors(data, labels, [1, 0], 2); // 0
 Complexity
 The time complexity of this algorithm is O(n) for each classification, where n is the number of data points. The space complexity is O(n) as well, since we are storing the distances and labels for each data point. The algorithm is non-parametric, meaning it does not make any assumptions about the underlying data distribution. It is also lazy, as it does not require a training phase, making it suitable for online learning scenarios.
+```

@@ -30,7 +30,7 @@ The user should see the account balance immediately rather than wait for all 20 
 
 **Solution: Separate critical and non-critical APIs.**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -278,7 +278,7 @@ async function updateCustomer(customer, changes) {
 
 **Solution: AbortController with effect cleanup.**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function CustomerDetails({ customerId }) {
@@ -372,7 +372,7 @@ async function uploadDocument(file, onProgress) {
 
 **React implementation:**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function DocumentUpload() {
@@ -793,8 +793,7 @@ async function apiFetch(url, options = {}) {
 
 ## **42. Your application uses HttpOnly cookies. How would you implement authentication without accessing tokens through JavaScript?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 HttpOnly cookies are inaccessible through `document.cookie` and JavaScript.
 
@@ -839,9 +838,6 @@ Authentication flow:
 **Senior-level point:** The frontend does not need to access the authentication token. It can obtain authentication status through a protected session/profile endpoint.
 
 Remember to implement CSRF protection because cookies are automatically attached to eligible requests.
-
-
-</details>
 
 ## **43. A user logs out while API requests are still running. How would you prevent old responses from updating the new user's session?**
 
@@ -910,8 +906,7 @@ async function logout() {
 
 ## **44. How would you protect sensitive API responses from being cached in the browser?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For sensitive API responses, caching policy should be enforced primarily by the server.
 
@@ -949,9 +944,6 @@ const response = await fetch("/api/account/balance", {
 - Apply appropriate authorization checks on every request.
 
 **Senior-level point:** Browser cache settings, Service Worker caching, application caches, and server cache headers must be considered together.
-
-
-</details>
 
 ## **45. Your application supports multiple browser tabs. How would you synchronize logout and authentication state across tabs?**
 
@@ -1008,8 +1000,7 @@ The user still has the application open.
 
 The browser may have cached data and an active session.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use server-side authorization as the ultimate security boundary.
 
@@ -1049,13 +1040,9 @@ The UI notification is not enough.
 
 Every protected backend request must independently validate the user's current permissions. Also account for missed notifications and reconnect by revalidating authorization.
 
-
-</details>
-
 ## **47. Your API returns HTTP 403 for some endpoints and HTTP 401 for others. How would you handle these responses differently?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 These statuses represent different authentication and authorization conditions.
 
@@ -1091,9 +1078,6 @@ async function handleResponse(response) {
 
 **Senior-level point:** Never treat every 401 or 403 as a reason to redirect to login. A 403 normally requires an access-denied experience, not a token refresh.
 
-
-</details>
-
 ## **48. How would you protect a React application against XSS attacks that could expose API data?**
 
 **Scenario:**
@@ -1102,25 +1086,21 @@ An attacker injects malicious JavaScript into a customer comment field.
 
 If executed, it might access sensitive information available to the application.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Implement multiple layers of XSS protection.
-
-
-</details>
 
 **1. Avoid unsafe HTML rendering**
 
 Avoid:
 
-```javascript
+```html
 <div dangerouslySetInnerHTML={{ __html: userInput }} />
 ```
 
 Prefer:
 
-```javascript
+```html
 <div>{userInput}</div>
 ```
 
@@ -1353,8 +1333,7 @@ Dashboard → Profile → Dashboard.
 
 The dashboard requests the same customer data again.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use:
 
@@ -1386,9 +1365,6 @@ For five minutes, the cached result is considered fresh, so revisiting the route
 - Avoid excessive refetching on focus or reconnect.
 
 **Senior-level point:** Diagnose the cause before optimizing. Not every repeated API request is unnecessary; sometimes the data genuinely needs revalidation.
-
-
-</details>
 
 ## **53. Your backend introduces API version 2 while some modules still depend on version 1. How would you manage backward compatibility?**
 

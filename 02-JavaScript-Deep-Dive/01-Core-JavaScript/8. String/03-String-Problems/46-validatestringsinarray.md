@@ -252,7 +252,7 @@ Behind the scenes, when the JS engine encounters property access (`.`) on a prim
 2. **Execute:** Accesses and executes the requested method (`toUpperCase()`) on that temporary object, returning a new primitive string (`"HELLO"`).
 3. **Unbox & Trash (Garbage Collection):** Immediately discards the temporary `String` object reference so it can be reclaimed by garbage collection.
 
-```
+```text
        "hello".toUpperCase()
                  │
   1. Box         ▼  new String("hello")

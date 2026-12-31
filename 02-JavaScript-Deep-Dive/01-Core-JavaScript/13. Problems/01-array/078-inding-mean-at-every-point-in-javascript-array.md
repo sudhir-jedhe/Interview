@@ -49,3 +49,4 @@ const means = arr.reduce(
   },
   { sum: 0, means: [] }
 );
+```

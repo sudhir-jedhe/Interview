@@ -85,7 +85,7 @@ Because a fresh `let i` is declared inside a brand-new block scope for each loop
 
 If we visualize the engine's internal **Environment Records** during execution:
 
-```
+```text
 [Parent Loop Scope]  --> _i = 3 (loop terminates)
        │
        ├──► [Iteration 0 Scope] --> i = 0  <-- Captured by setTimeout #1

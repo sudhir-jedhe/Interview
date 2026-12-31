@@ -3215,8 +3215,7 @@ March 3rd
 
 Not what we want.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function validateDate(
@@ -3256,9 +3255,6 @@ false
 ```
 
 ***
-
-
-</details>
 
 ## 3. Validate Future Date
 

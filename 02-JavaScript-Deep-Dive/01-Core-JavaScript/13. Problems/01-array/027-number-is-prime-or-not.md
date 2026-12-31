@@ -39,3 +39,4 @@ function p() {
   else console.log(n + " is prime");
 }
 p();
+```

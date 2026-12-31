@@ -4,7 +4,7 @@
 
 Suppose a banking API returns:
 
-```
+```js
 const account = {
   balance: "10000",
   pendingAmount: "2000"
@@ -13,7 +13,7 @@ const account = {
 
 Incorrect:
 
-```
+```js
 const total = account.balance + account.pendingAmount;
 
 console.log(total);
@@ -22,7 +22,7 @@ console.log(total);
 
 Correct:
 
-```
+```js
 const total =
   Number(account.balance) +
   Number(account.pendingAmount);
@@ -35,7 +35,7 @@ In financial applications, also validate that the values are finite and valid be
 
 ### **Scenario 2: React conditional rendering**
 
-```
+```js
 function EmployeeList({ employees }) {
   return (
     <div>
@@ -51,7 +51,7 @@ When `employees.length` is zero, React renders `0` rather than rendering nothing
 
 Better:
 
-```
+```js
 function EmployeeList({ employees }) {
   return (
     <div>
@@ -67,7 +67,7 @@ function EmployeeList({ employees }) {
 
 HTML input values are generally strings.
 
-```
+```jsx
 function SalaryForm() {
   const [salary, setSalary] = React.useState("");
 

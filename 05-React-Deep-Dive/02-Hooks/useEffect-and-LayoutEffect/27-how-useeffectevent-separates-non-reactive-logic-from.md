@@ -74,7 +74,7 @@ function ChatRoom({ roomId, theme }) {
 
 ### How `useEffectEvent` Works Internally
 
-```
+```text
 [Component Renders] ──▶ theme = "dark"
        │
        ├── `useEffectEvent` wrapper is updated to point to latest render scope
@@ -150,7 +150,7 @@ You correctly mentioned this restriction.
 
 For example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -169,7 +169,7 @@ function Counter() {
 
 Instead, use it from an Effect-managed callback:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

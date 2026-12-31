@@ -285,7 +285,7 @@ Use functional updates for reliable state calculations, but they do not fix dupl
 
 Your example is correct:
 
-```javascript
+```jsx
 <div onClick={handleIncrement}>
   <button onClick={handleIncrement}>
     Increment
@@ -392,7 +392,7 @@ It can hurt performance and should not be used to solve ordinary state-update pr
 
 Consider this code:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -457,7 +457,7 @@ This is a good **Senior React Developer debugging checklist**. Here is a practic
 
 ## **Correct implementation**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {

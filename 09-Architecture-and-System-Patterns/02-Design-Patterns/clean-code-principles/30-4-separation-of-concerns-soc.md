@@ -32,7 +32,7 @@ Instead of putting everything inside one component, separate these concerns.
 
 ### **Example 1: Without Separation of Concerns**
 
-```
+```jsx
 function PolicyDashboard() {
   const [policy, setPolicy] = React.useState(null);
 
@@ -86,7 +86,7 @@ API services and repositories
 
 **1. API service**
 
-```
+```js
 // services/policyService.js
 
 export async function getPolicy() {
@@ -102,7 +102,7 @@ export async function getPolicy() {
 
 **2. Business logic**
 
-```
+```js
 // utils/policyUtils.js
 
 export function validatePolicy(policy) {
@@ -116,7 +116,7 @@ export function calculatePremium(coverage) {
 
 **3. Custom hook**
 
-```
+```js
 // hooks/usePolicy.js
 
 import { useEffect, useState } from "react";
@@ -164,7 +164,7 @@ export function usePolicy() {
 
 **4. React component**
 
-```
+```js
 import { usePolicy } from "../hooks/usePolicy";
 import {
   calculatePremium,

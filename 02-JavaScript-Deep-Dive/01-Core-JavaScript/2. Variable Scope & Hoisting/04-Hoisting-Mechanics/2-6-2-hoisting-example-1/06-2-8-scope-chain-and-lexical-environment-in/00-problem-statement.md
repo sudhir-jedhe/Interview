@@ -27,7 +27,7 @@ JavaScript primarily supports three kinds of scope:
 
 ### **Example 1: Global scope**
 
-```
+```js
 const company = "ABC";
 
 function displayCompany() {
@@ -41,7 +41,7 @@ console.log(company);
 
 Output:
 
-```
+```text
 ABC
 ABC
 ```
@@ -50,7 +50,7 @@ The function can access `company` because it is defined in the outer global envi
 
 ### **Example 2: Function scope**
 
-```
+```js
 function employeeDetails() {
   const employee = "Sudhir";
 
@@ -64,7 +64,7 @@ console.log(employee);
 
 Output:
 
-```
+```text
 Sudhir
 ReferenceError: employee is not defined
 ```
@@ -73,7 +73,7 @@ The variable `employee` is accessible only inside `employeeDetails`.
 
 ### **Example 3: Block scope**
 
-```
+```js
 function example() {
   if (true) {
     let a = 10;
@@ -91,7 +91,7 @@ example();
 
 Output:
 
-```
+```text
 30
 ReferenceError: a is not defined
 ```
@@ -131,7 +131,7 @@ Reference to enclosing lexical environment
 
 ### **Example**
 
-```
+```js
 const company = "ABC";
 
 function outer() {
@@ -153,7 +153,7 @@ outer();
 
 Output:
 
-```
+```text
 Sudhir
 Engineering
 ABC
@@ -194,7 +194,7 @@ The lookup process works as follows:
 
 ### **Example**
 
-```
+```js
 const a = 100;
 
 function outer() {
@@ -216,7 +216,7 @@ outer();
 
 Output:
 
-```
+```text
 300
 200
 100
@@ -232,7 +232,7 @@ Lookup:
 
 ### **What happens if the variable doesn't exist?**
 
-```
+```js
 function example() {
   console.log(userName);
 }
@@ -242,7 +242,7 @@ example();
 
 Output:
 
-```
+```text
 ReferenceError: userName is not defined
 ```
 
@@ -270,7 +270,7 @@ JavaScript does not use dynamic scoping for ordinary variable lookup.
 
 ### **Practical comparison**
 
-```
+```js
 const message = "Global Message";
 
 function printMessage() {
@@ -288,7 +288,7 @@ execute();
 
 Output:
 
-```
+```text
 Global Message
 ```
 
@@ -338,7 +338,7 @@ The inner variable takes precedence when the identifier is accessed from inside 
 
 ### **Example 1: Basic shadowing**
 
-```
+```js
 const user = "Global User";
 
 function displayUser() {
@@ -354,7 +354,7 @@ console.log(user);
 
 Output:
 
-```
+```text
 Local User
 Global User
 ```
@@ -365,7 +365,7 @@ Outside the function, it finds the global `user`.
 
 ### **Example 2: Nested shadowing**
 
-```
+```js
 const value = "Global";
 
 function outer() {
@@ -387,7 +387,7 @@ console.log(value);
 
 Output:
 
-```
+```text
 Inner
 Outer
 Global
@@ -397,7 +397,7 @@ Each scope has its own binding.
 
 ### **Example 3: **`var`** and **`let`** shadowing**
 
-```
+```js
 var a = 100;
 
 function example() {
@@ -413,7 +413,7 @@ console.log(a);
 
 Output:
 
-```
+```text
 200
 100
 ```
@@ -424,7 +424,7 @@ The inner `let a` shadows the outer `var a`.
 
 An important interview trap:
 
-```
+```js
 let value = 100;
 
 {
@@ -434,7 +434,7 @@ let value = 100;
 
 Output:
 
-```
+```text
 SyntaxError: Identifier 'value' has already been declared
 ```
 
@@ -446,7 +446,7 @@ Why?
 
 However, this is valid:
 
-```
+```js
 var value = 100;
 
 {
@@ -459,14 +459,14 @@ console.log(value);
 
 Output:
 
-```
+```text
 200
 100
 ```
 
 ### **Example 5: Shadowing and the Temporal Dead Zone**
 
-```
+```js
 let name = "Global";
 
 function example() {
@@ -480,7 +480,7 @@ example();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'name' before initialization
 ```
 
@@ -498,7 +498,7 @@ Closures are one of the most important JavaScript concepts for senior developers
 
 ### **Example 1: Basic closure**
 
-```
+```js
 function outer() {
   const message = "Hello JavaScript";
 
@@ -516,7 +516,7 @@ result();
 
 Output:
 
-```
+```text
 Hello JavaScript
 ```
 
@@ -534,7 +534,7 @@ The important distinction is that the execution context has completed, but the l
 
 ### **Example 2: Closure with a counter**
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -554,7 +554,7 @@ console.log(counter());
 
 Output:
 
-```
+```text
 1
 2
 3
@@ -562,7 +562,7 @@ Output:
 
 Every call to `createCounter()` creates a separate counter environment.
 
-```
+```js
 const counter1 = createCounter();
 const counter2 = createCounter();
 
@@ -575,7 +575,7 @@ console.log(counter2()); // 2
 
 Output:
 
-```
+```text
 1
 2
 1
@@ -588,7 +588,7 @@ Each returned function has access to its own `count` binding.
 
 Closures can provide controlled access to private data.
 
-```
+```js
 function createBankAccount(initialBalance) {
   let balance = initialBalance;
 
@@ -624,7 +624,7 @@ console.log(account.balance);
 
 Output:
 
-```
+```text
 1500
 1300
 1300
@@ -641,7 +641,7 @@ This is frequently asked in senior JavaScript interviews.
 
 ### **Example 1: Using **`var`
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -651,7 +651,7 @@ for (var i = 0; i < 3; i++) {
 
 Output after approximately one second:
 
-```
+```text
 3
 3
 3
@@ -666,7 +666,7 @@ Why?
 
 ### **Example 2: Using **`let`
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -676,7 +676,7 @@ for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -690,7 +690,7 @@ Each callback closes over its own iteration's binding.
 
 ### **Example 3: Fixing the **`var`** problem with an IIFE**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   (function (value) {
     setTimeout(() => {
@@ -702,7 +702,7 @@ for (var i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -724,7 +724,7 @@ One of the most important applications of closures in React is understanding sta
 
 Consider:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -754,7 +754,7 @@ The interval callback closes over the `count` value from the initial render.
 
 Even after clicking the button, the callback continues logging:
 
-```
+```text
 0
 0
 0

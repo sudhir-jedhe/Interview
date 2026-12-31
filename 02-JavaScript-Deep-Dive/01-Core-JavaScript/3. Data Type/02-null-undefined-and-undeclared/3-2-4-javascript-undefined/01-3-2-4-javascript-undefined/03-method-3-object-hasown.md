@@ -4,7 +4,7 @@
 
 Useful when checking whether an object explicitly contains a property, even if its value is `undefined`.
 
-```
+```js
 const user = {
   name: "Alice",
   age: undefined
@@ -31,7 +31,7 @@ Both represent an absence of value, but their meanings differ.
 | Loose equality  | `undefined == null` is `true`      | `null == undefined` is `true`   |
 | Strict equality | `undefined === null` is `false`    | `null === undefined` is `false` |
 
-```
+```js
 console.log(typeof undefined); // "undefined"
 console.log(typeof null);      // "object"
 
@@ -51,7 +51,7 @@ console.log(10 + null);      // 10
 
 ### **5.1 Default parameters**
 
-```
+```js
 function welcome(name = "Guest") {
   console.log(`Welcome, ${name}`);
 }
@@ -65,7 +65,7 @@ welcome(null);      // Welcome, null
 
 Returns the right-hand value when the left-hand value is falsy.
 
-```
+```js
 const username = "";
 const result = username || "Guest";
 
@@ -78,7 +78,7 @@ Be careful: `0`, `false`, and `""` also trigger the fallback.
 
 Returns the right-hand value only when the left-hand value is `null` or `undefined`.
 
-```
+```js
 const score = 0;
 
 const result = score ?? 100;
@@ -100,7 +100,7 @@ Comparison:
 
 Prevents errors when accessing properties through a `null` or `undefined` intermediate value.
 
-```
+```js
 const user = {};
 
 console.log(user.profile?.address?.city); // undefined
@@ -108,7 +108,7 @@ console.log(user.profile?.address?.city); // undefined
 
 However, optional chaining must start at the potentially nullish part of the chain.
 
-```
+```js
 const user = undefined;
 
 console.log(user?.profile?.address?.city); // undefined
@@ -116,7 +116,7 @@ console.log(user?.profile?.address?.city); // undefined
 
 Without optional chaining:
 
-```
+```js
 console.log(user.profile.address.city);
 // TypeError
 ```
@@ -125,7 +125,7 @@ console.log(user.profile.address.city);
 
 You can provide fallback values when destructuring.
 
-```
+```js
 const user = {
   name: "Alice",
   age: undefined
@@ -139,7 +139,7 @@ console.log(age);  // 25
 
 A default is applied when the property is `undefined`, not when it is `null`.
 
-```
+```js
 const { city = "Pune" } = { city: null };
 
 console.log(city); // null
@@ -151,7 +151,7 @@ console.log(city); // null
 
 Suppose an API returns an incomplete user object.
 
-```
+```js
 const user = {
   id: 101,
   name: "Alice"
@@ -173,7 +173,7 @@ This prevents missing values from appearing as `undefined` in the UI.
 
 A reusable component may receive an optional callback.
 
-```
+```jsx
 function SaveButton({ onSave }) {
   const handleSave = () => {
     onSave?.();
@@ -191,7 +191,7 @@ If `onSave` exists but is not a function, optional chaining does not prevent a `
 
 In a banking application, a balance of zero is valid and must not be replaced with a default amount.
 
-```
+```js
 const account = {
   balance: 0
 };

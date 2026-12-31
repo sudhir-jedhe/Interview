@@ -130,8 +130,7 @@ console.log("Filtered by Age Column:", filteredByAgeColumn);
 console.log("Filtered by City Column:", filteredByCityColumn);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 Filtered by Age: [
@@ -150,6 +149,4 @@ Filtered by City Column: [
 ]
 
 ```
-
-</details>
 

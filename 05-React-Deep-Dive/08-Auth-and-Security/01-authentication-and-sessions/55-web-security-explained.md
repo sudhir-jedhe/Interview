@@ -38,7 +38,7 @@ React navigates to the dashboard
 
 Example React component:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Login() {

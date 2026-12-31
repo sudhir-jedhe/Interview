@@ -72,10 +72,9 @@ obj1.getInstanceVar(); // Output: Updated instance variable for obj1
    - You can access and modify `instanceVar` using an object (`obj1.getInstanceVar()`, `obj2.getInstanceVar()`).
    - Changing the value of `instanceVar` does not affect other instances.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 I am a static variable
 I am a static variable
 Instance variable for obj1
@@ -83,9 +82,6 @@ Instance variable for obj2
 New static variable value
 Updated instance variable for obj1
 ```
-
-
-</details>
 
 ### Summary
 
@@ -185,8 +181,7 @@ console.log(MyClass.library); // Output: "Updated static variable"
 4. **Instance Methods**:
    - `getVarName()` accesses the instance variable `varName` via `this.varName`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 React
@@ -197,9 +192,6 @@ Updated static variable
 Updated instance variable for obj1
 Updated static variable
 ```
-
-
-</details>
 
 ### Key Points
 

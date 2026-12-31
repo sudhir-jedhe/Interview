@@ -63,16 +63,12 @@ for (let value of person) {
 - **`*` (generator function)**: The asterisk indicates that the method is a generator function. Inside the generator, the `yield` keyword is used to provide values one by one.
 - In this case, the iteration yields the `name` and `age` properties of the `Person` object.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
 30
 ```
-
-
-</details>
 
 ### Another Example: Iterating over Object Properties
 
@@ -100,17 +96,13 @@ for (let [key, value] of user) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 name: Alice
 age: 25
 occupation: Engineer
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -765,8 +757,7 @@ for (const [key, value] of user) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 name: Alice
@@ -780,9 +771,6 @@ occupation: Engineer
 - `for...in` iterates over enumerable string keys.
 - `Object.hasOwn()` excludes inherited properties.
 - `yield` returns each key-value pair.
-
-
-</details>
 
 # **2. Make a Person class iterable**
 
@@ -814,8 +802,7 @@ for (const value of person) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 John
@@ -834,9 +821,6 @@ console.log(email); // john@example.com
 ```
 
 **Interview point:** The generator defines the iteration order explicitly rather than relying on property enumeration.
-
-
-</details>
 
 # **3. Create an iterable that yields only numeric properties**
 
@@ -865,8 +849,7 @@ for (const [key, value] of employee) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 age 30
@@ -887,9 +870,6 @@ Important: `NaN` and `Infinity` also have type `"number"`. If you only want fini
 ```javascript
 Number.isFinite(this[key])
 ```
-
-
-</details>
 
 # **4. Make an object iterable in reverse property order**
 
@@ -918,8 +898,7 @@ for (const [key, value] of numbers) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 d 40
@@ -934,9 +913,6 @@ a 10
 - `keys.length - 1` starts from the last index.
 - `i--` moves backward.
 - `yield` returns each key-value pair.
-
-
-</details>
 
 # **5. Make an object iterable without modifying the original object**
 
@@ -976,8 +952,7 @@ console.log(
 // undefined
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 name Alice
@@ -994,9 +969,6 @@ undefined
 - The new object can be consumed using `for...of`.
 
 Note: This is a shallow clone. Nested objects are still shared by reference.
-
-
-</details>
 
 ## **Summary: All five concepts**
 

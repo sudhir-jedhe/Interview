@@ -96,8 +96,7 @@ e() {
   console.log(obj.e()); // 2
   ```
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 NaN; // From obj.b
@@ -105,9 +104,6 @@ NaN; // From obj.c()
 2; // From obj.d()
 2; // From obj.e()
 ```
-
-
-</details>
 
 ### Summary
 

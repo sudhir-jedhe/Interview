@@ -43,16 +43,12 @@ button.addEventListener(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Handler 1
 Handler 2
 ```
-
-
-</details>
 
 ### Why?
 

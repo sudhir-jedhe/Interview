@@ -16,7 +16,7 @@ Build a route structure with:
 
 ## Starter shape
 
-```
+```text
 app/
   layout.tsx
   about/

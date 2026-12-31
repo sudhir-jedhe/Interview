@@ -99,7 +99,7 @@ To retrieve a list of all posts:
 
 **Request**:
 
-```
+```text
 GET /posts
 Host: api.example.com
 Accept: application/json
@@ -130,7 +130,7 @@ To create a new blog post:
 
 **Request**:
 
-```
+```text
 POST /posts
 Host: api.example.com
 Content-Type: application/json
@@ -160,7 +160,7 @@ To update a specific post:
 
 **Request**:
 
-```
+```text
 PUT /posts/3
 Host: api.example.com
 Content-Type: application/json

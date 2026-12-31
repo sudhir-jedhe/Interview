@@ -56,19 +56,20 @@
 ## 5. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Inside a `fs.readFile` callback, which fires first: `setTimeout(fn, 0)` or `setImmediate(fn)`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 **`setImmediate` always fires first** inside an I/O callback, because after the `poll` phase the event loop always moves straight into the `check` phase (`setImmediate`) before looping back to `timers`.
-</details>
 
 ### Q2. What is **backpressure** in Node.js Streams?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 When a readable stream produces data faster than the writable stream can consume it. Using `.pipe()` or `stream.pipeline()` pauses reading automatically until `'drain'` fires, preventing OOM crashes.
-</details>
 
 ### Q3. How do you prevent duplicate side effects on retried `POST` payment requests?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Require an **`Idempotency-Key`** header stored in a unique DB constraint/Redis so retries return the original result instead of double-charging.
-</details>
+

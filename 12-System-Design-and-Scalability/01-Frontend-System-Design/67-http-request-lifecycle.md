@@ -160,7 +160,7 @@ An HTTP response contains:
 
 React updates the application state and renders the UI.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Login() {
@@ -631,7 +631,7 @@ It allows you to cancel fetch requests that are no longer required.
 
 ### **Example using useEffect**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -1353,7 +1353,7 @@ Incorrect UI state
 
 Cancel the previous request whenever the search term changes.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function SearchUsers({ searchTerm }) {

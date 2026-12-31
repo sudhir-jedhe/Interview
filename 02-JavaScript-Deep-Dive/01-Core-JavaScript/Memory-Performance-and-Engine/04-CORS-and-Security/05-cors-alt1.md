@@ -55,7 +55,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Specifies the origin of the request.
    - Example:
 
-     ```
+     ```text
      Origin: https://example.com
      ```
 
@@ -63,7 +63,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Specifies the HTTP method of the actual request.
    - Example:
 
-     ```
+     ```text
      Access-Control-Request-Method: POST
      ```
 
@@ -71,7 +71,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Specifies the headers in the actual request.
    - Example:
 
-     ```
+     ```text
      Access-Control-Request-Headers: X-Custom-Header
      ```
 
@@ -81,7 +81,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Specifies which origins are allowed to access the resource.
    - Example:
 
-     ```
+     ```text
      Access-Control-Allow-Origin: https://example.com
      ```
 
@@ -89,7 +89,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Lists the HTTP methods permitted for the resource.
    - Example:
 
-     ```
+     ```text
      Access-Control-Allow-Methods: GET, POST, PUT, DELETE
      ```
 
@@ -97,7 +97,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Lists the headers the client is allowed to include in its requests.
    - Example:
 
-     ```
+     ```text
      Access-Control-Allow-Headers: X-Custom-Header, Authorization
      ```
 
@@ -105,7 +105,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Indicates whether credentials (cookies, HTTP authentication) are allowed.
    - Example:
 
-     ```
+     ```text
      Access-Control-Allow-Credentials: true
      ```
 
@@ -113,7 +113,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Lists headers exposed to the client (not included by default).
    - Example:
 
-     ```
+     ```text
      Access-Control-Expose-Headers: X-Total-Count, Content-Length
      ```
 
@@ -121,7 +121,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Indicates how long the results of a preflight request can be cached.
    - Example:
 
-     ```
+     ```text
      Access-Control-Max-Age: 86400
      ```
 
@@ -131,7 +131,7 @@ The actual request is sent after the server allows the origin (if applicable).
    - Indicates which request headers the response depends on.
    - Example:
 
-     ```
+     ```text
      Vary: Origin
      ```
 

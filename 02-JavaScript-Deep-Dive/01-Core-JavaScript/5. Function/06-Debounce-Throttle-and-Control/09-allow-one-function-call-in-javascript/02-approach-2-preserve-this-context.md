@@ -273,8 +273,7 @@ function once(fn) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 const add = once((a, b) => a + b);
@@ -283,9 +282,6 @@ console.log(add(2, 3)); // 5
 console.log(add(4, 5)); // undefined
 console.log(add(6, 7)); // undefined
 ```
-
-
-</details>
 
 ### **2. Real-world variation – Execute once and cache the result**
 
@@ -305,8 +301,7 @@ function once(fn) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 const add = once((a, b) => a + b);
@@ -315,9 +310,6 @@ console.log(add(2, 3)); // 5
 console.log(add(4, 5)); // 5
 console.log(add(6, 7)); // 5
 ```
-
-
-</details>
 
 ### **Key difference**
 

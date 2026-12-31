@@ -587,7 +587,8 @@ export default function ContactManager() {
             {/* Detailed Field Info Card */}
             <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
               {/* Phones */}
-              <DetailSection title="Phone Numbers" icon={Phone}>
+> **Answer:**
+
                 {selectedContact.phones.map((p, i) => (
                   <div key={i} className="flex justify-between text-xs py-1">
                     <span className="text-slate-400 font-semibold">{p.type}</span>
@@ -597,7 +598,8 @@ export default function ContactManager() {
               </DetailSection>
 
               {/* Emails */}
-              <DetailSection title="Email Addresses" icon={Mail}>
+> **Answer:**
+
                 {selectedContact.emails.map((e, i) => (
                   <div key={i} className="flex justify-between text-xs py-1">
                     <span className="text-slate-400 font-semibold">{e.type}</span>
@@ -608,7 +610,8 @@ export default function ContactManager() {
 
               {/* Address */}
               {selectedContact.address?.street && (
-                <DetailSection title="Address" icon={MapPin}>
+> **Answer:**
+
                   <p className="text-xs text-slate-300 leading-relaxed">
                     {selectedContact.address.street}<br />
                     {selectedContact.address.city}, {selectedContact.address.state} {selectedContact.address.zipCode}<br />
@@ -619,7 +622,8 @@ export default function ContactManager() {
 
               {/* Important Dates */}
               {selectedContact.importantDates?.length > 0 && (
-                <DetailSection title="Important Dates" icon={Calendar}>
+> **Answer:**
+
                   {selectedContact.importantDates.map((d, i) => (
                     <div key={i} className="flex justify-between text-xs py-1">
                       <span className="text-slate-400 font-semibold">{d.label}</span>
@@ -631,7 +635,8 @@ export default function ContactManager() {
 
               {/* Relationship & Website */}
               {(selectedContact.relationship || selectedContact.website) && (
-                <DetailSection title="Other Details" icon={Globe}>
+> **Answer:**
+
                   {selectedContact.relationship && (
                     <div className="flex justify-between text-xs py-1">
                       <span className="text-slate-400 font-semibold">Relationship</span>
@@ -649,7 +654,8 @@ export default function ContactManager() {
 
               {/* Notes */}
               {selectedContact.notes && (
-                <DetailSection title="Notes" icon={FileText}>
+> **Answer:**
+
                   <p className="text-xs text-slate-300 italic whitespace-pre-line bg-slate-950 p-3 rounded-xl border border-slate-800">
                     "{selectedContact.notes}"
                   </p>

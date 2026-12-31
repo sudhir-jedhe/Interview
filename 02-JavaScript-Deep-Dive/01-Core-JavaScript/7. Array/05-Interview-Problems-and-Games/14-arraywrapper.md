@@ -18,8 +18,7 @@ Your solution is almost perfect! You correctly defined the class `ArrayWrapper` 
 
 The key issue is that the `+` operator is not automatically summing the values of the two `ArrayWrapper` objects because of how JavaScript handles `+`. Specifically, when you perform `obj1 + obj2`, JavaScript calls `toString` (not `valueOf`) for both operands to convert them into strings, and then performs string concatenation.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 To fix this, we need to ensure that when the `+` operator is used, it actually performs the sum by using `valueOf()`. JavaScript will use the `valueOf` method when performing arithmetic operations with objects, but since the `+` operator can trigger string conversion, we need to override `valueOf` correctly and use it when adding objects.
 
@@ -65,9 +64,6 @@ const obj5 = new ArrayWrapper([]);
 console.log(obj4 + obj5); // Output: 0
 ```
 
-
-</details>
-
 ### Explanation of Changes
 
 1. **`[Symbol.toPrimitive]`**:
@@ -77,17 +73,13 @@ console.log(obj4 + obj5); // Output: 0
 2. **Behavior with `+` Operator**:
    - Now, when you add two `ArrayWrapper` instances, the `valueOf()` method is invoked, and the sum of both arrays' elements is returned.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
 "[23,98,42,70]"
 0
 ```
-
-
-</details>
 
 ### Conclusion
 

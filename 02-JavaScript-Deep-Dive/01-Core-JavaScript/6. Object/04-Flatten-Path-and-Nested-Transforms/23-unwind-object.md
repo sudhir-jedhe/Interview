@@ -94,8 +94,7 @@ console.log(result);
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -105,9 +104,6 @@ console.log(result);
 ```
 
 In this case, we unwind the `orders` property, and each order becomes a separate object, preserving other properties (like `customerId` and `name`).
-
-
-</details>
 
 #### Example 2: Unwinding Nested Arrays
 
@@ -136,8 +132,7 @@ console.log(result);
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -145,9 +140,6 @@ console.log(result);
   { id: 1, data: { value: 20, time: '2020-01-02' } }
 ]
 ```
-
-
-</details>
 
 ---
 
@@ -527,8 +519,7 @@ console.log(JSON.stringify(arrayToTree(flatData), null, 2));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 [
@@ -576,9 +567,6 @@ console.log(JSON.stringify(arrayToTree(flatData), null, 2));
 ```
 
 ---
-
-
-</details>
 
 ## 3. Reverse Operation: Flattening a Tree back to a Flat Array
 

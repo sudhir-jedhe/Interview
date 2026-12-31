@@ -57,8 +57,7 @@ A4B3C2D1A2
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function compress(str) {
@@ -98,9 +97,6 @@ A4B3C2D1A2
 
 ---
 
-
-</details>
-
 # Decompression
 
 ### Approach
@@ -118,8 +114,7 @@ CC
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function decompress(str) {
@@ -151,9 +146,6 @@ AAAABBBCCDAA
 [\[js-craft.io\]](https://www.js-craft.io/blog/js-interview-question-1-length-encoding-and-decoding-for-strings/)
 
 ---
-
-
-</details>
 
 # Better Decompression (Multi-Digit Counts)
 

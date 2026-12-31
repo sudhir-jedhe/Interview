@@ -2,7 +2,7 @@
 
 Suppose a senior interviewer gives you this code:
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 const Child = React.memo(({ user }) => {
@@ -46,7 +46,7 @@ The object reference changes, so React.memo's shallow comparison detects a chang
 
 ### **Solution**
 
-```javascript
+```jsx
 import React, {
   useMemo,
   useState

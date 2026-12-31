@@ -14,7 +14,7 @@
 
 // Examples
 
-```
+```js
 const arr = [[[6]], [1, 3], []];
 const generator = inorderTraversal(arr);
 generator.next().value; // 6

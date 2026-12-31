@@ -59,3 +59,4 @@ function dupLastIndex(arr, n)
     else{
         console.log('no duplicate found')
     }
+```

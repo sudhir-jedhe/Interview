@@ -39,7 +39,7 @@ export async function Article({ articleId }: { articleId: string }) {
 
 Hydration is CPU-intensive: the browser must parse JavaScript, execute component functions, generate a virtual Fiber tree, and match each virtual node against real DOM nodes.
 
-```
+```text
 Traditional SSR:
 [HTML sent to browser] ──▶ [Huge JS bundle downloaded] ──▶ [React hydrates EVERY DOM node]
 

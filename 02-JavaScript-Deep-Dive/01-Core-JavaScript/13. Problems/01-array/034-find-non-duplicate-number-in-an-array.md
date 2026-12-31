@@ -42,3 +42,4 @@ Input:
 
 Output:
 1
+```

@@ -6,7 +6,7 @@ The difference between **class arrow field properties** (class fields initialize
 
 ### Core Architectural Difference
 
-```
+```js
 PROTOTYPE METHODS                         ARROW FIELD PROPERTIES
 (Shared Memory Allocation)                (Per-Instance Memory Allocation)
 

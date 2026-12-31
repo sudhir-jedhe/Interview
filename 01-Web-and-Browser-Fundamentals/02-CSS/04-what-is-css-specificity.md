@@ -30,25 +30,25 @@ The specificity score is evaluated by comparing these four values in the order a
 **CSS Specificity Breakdown**
 `Inline styles`: If you apply a style directly to an element using the style attribute, it has the highest specificity (i.e., a = 1).
 
-```js
+```html
 <div style="color: red;">Hello World</div>
 ```
 
 `ID selectors:` Selectors with IDs are more specific than class or type selectors. The specificity of an ID selector is represented as b = 1.
 
-```js
+```css
 #header { color: blue; }
 ```
 
 `Class selectors:` Selectors using classes have lower specificity than ID selectors. The specificity of a class selector is represented as c = 1.
 
-```js
+```css
 .menu { color: green; }
 ```
 
 `Type (element) selectors:` These selectors have the lowest specificity. The specificity of a type selector is represented as d = 1.
 
-```js
+```css
 p { color: yellow; }
 ```
 
@@ -72,7 +72,7 @@ Example 1: Inline style vs CSS rule**
 <div id="header" style="color: red;">Hello World</div>
 ```
 
-```js
+```css
 #header {
   color: blue;
 }
@@ -101,7 +101,7 @@ p {
 }
 ```
 
-```js
+```html
 <p class="menu" id="header">
   Hello World
 </p>
@@ -127,7 +127,7 @@ p:hover {
 
 ```
 
-```js
+```html
 <p>Hover over me</p>
 ```
 
@@ -164,7 +164,7 @@ Understanding CSS specificity is crucial when you're dealing with conflicting st
 
 Specificity is usually calculated using a 3-part hierarchy: **`(A, B, C)`**. When comparing two selectors, compare the numbers from left to right. The selector with the higher number in the leftmost position wins, regardless of how large the numbers to the right are.
 
-```
+```text
   ( Inline Styles )  ──>  [A] IDs  ──>  [B] Classes/Attributes/Pseudos  ──>  [C] Elements/Pseudo-elements
 
 ```
@@ -290,7 +290,7 @@ In simple terms, **specificity determines the priority of CSS selectors.**
 
 For example:
 
-```
+```css
 p {
   color: blue;
 }
@@ -304,7 +304,7 @@ p {
 }
 ```
 
-```
+```jsx
 <p id="heading" className="text">
   Welcome to React
 </p>
@@ -343,7 +343,7 @@ Inline styles are handled separately and have higher priority than normal author
 
 For example:
 
-```
+```css
 #header {
   color: red;
 }
@@ -361,7 +361,7 @@ The first selector wins because its ID count is higher.
 
 When two selectors have exactly the same specificity and belong to the same cascade origin and layer, the later declaration wins.
 
-```
+```css
 .button {
   background-color: red;
 }
@@ -377,7 +377,7 @@ Result: Blue.
 
 `!important` changes the cascade priority. It is not simply another specificity point.
 
-```
+```css
 #header {
   color: blue;
 }
@@ -395,7 +395,7 @@ Remember that competing important declarations are still resolved using cascade 
 
 Most pseudo-classes contribute one class-level specificity point.
 
-```
+```css
 button:hover {
   background-color: blue;
 }
@@ -407,7 +407,7 @@ Specificity: `(0, 1, 1)`.
 
 These pseudo-classes take the specificity of their most specific argument. They do not add an extra point themselves.
 
-```
+```css
 :is(.card, #main) {
   color: red;
 }
@@ -419,7 +419,7 @@ Specificity: `(1, 0, 0)`.
 
 `:where()` always has zero specificity, including its arguments.
 
-```
+```css
 :where(.card) p {
   color: blue;
 }
@@ -433,7 +433,7 @@ This is useful for writing easily overridable base styles.
 
 Cascade layers help organize styles and control priority.
 
-```
+```css
 @layer base, components, utilities;
 
 @layer base {
@@ -488,7 +488,7 @@ I calculate specificity using three columns:
 
 For example:
 
-```
+```css
 #dashboard .card p {
   color: red;
 }
@@ -502,7 +502,7 @@ The browser compares the columns from left to right.
 
 **Answer:** No.
 
-```
+```css
 #header {
   color: red;
 }
@@ -516,8 +516,7 @@ The ID selector wins because the ID column has higher priority than the class co
 
 ### **Q4. Does **`!important`** always win?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. `!important` increases declaration priority, but the cascade still determines the final winner.
 
@@ -525,17 +524,13 @@ For example, important declarations from different origins and cascade layers ha
 
 I avoid using `!important` as a routine solution because it makes future maintenance harder.
 
-
-</details>
-
 ### **Q5. What is the difference between **`:is()`** and **`:where()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both help group selectors, but their specificity behavior is different.
 
-```
+```css
 :is(.card, #header) {
   color: red;
 }
@@ -543,7 +538,7 @@ Both help group selectors, but their specificity behavior is different.
 
 Specificity: `(1, 0, 0)`.
 
-```
+```css
 :where(.card, #header) {
   color: red;
 }
@@ -552,9 +547,6 @@ Specificity: `(1, 0, 0)`.
 Specificity: `(0, 0, 0)`.
 
 I use `:where()` for base styles that should be easy to override.
-
-
-</details>
 
 ### **Q6. How do you avoid CSS specificity conflicts in a large React application?**
 
@@ -574,8 +566,7 @@ This keeps styling predictable and reduces unintended overrides.
 
 ### **Q7. How does CSS specificity work with CSS Modules?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CSS Modules generate locally scoped class names to reduce naming conflicts between components.
 
@@ -583,7 +574,7 @@ However, CSS Modules do not change CSS specificity rules.
 
 For example:
 
-```
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -591,7 +582,7 @@ function Button() {
 }
 ```
 
-```
+```css
 .primary {
   background-color: blue;
 }
@@ -599,17 +590,13 @@ function Button() {
 
 The generated class still has normal class-selector specificity.
 
-
-</details>
-
 ### **Q8. How does specificity work with inline styles in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React inline styles are applied through the `style` prop.
 
-```
+```jsx
 function Button() {
   return (
     <button
@@ -626,13 +613,9 @@ The inline declaration wins against normal author stylesheet declarations target
 
 However, an applicable author stylesheet declaration marked `!important` can override a normal inline declaration.
 
-
-</details>
-
 ### **Q9. What is the difference between specificity and inheritance?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Specificity determines which declaration wins when multiple declarations compete for the same element.
 
@@ -640,7 +623,7 @@ Inheritance determines whether a child receives a property value from its parent
 
 For example:
 
-```
+```css
 .parent {
   color: red;
 }
@@ -651,9 +634,6 @@ For example:
 ```
 
 The child displays blue because its own declaration takes precedence over the inherited value.
-
-
-</details>
 
 ### **Q10. How do you debug unexpected CSS overrides?**
 
@@ -674,14 +654,13 @@ My debugging approach is:
 
 ### **Q11. Can a child component override a parent's CSS style?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It depends on the property.
 
 If the property is inherited, the child can define its own value.
 
-```
+```css
 .parent {
   color: red;
 }
@@ -695,9 +674,6 @@ The child displays blue.
 
 However, for non-inherited properties such as `margin` or `padding`, the child does not automatically receive the parent's value.
 
-
-</details>
-
 ### **Q12. How do you manage specificity when integrating third-party UI libraries?**
 
 **Interview answer:**
@@ -710,22 +686,17 @@ If necessary, I use scoped overrides and cascade layers to keep third-party cust
 
 ### **Q13. What happens when two CSS selectors have the same specificity?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 If all other cascade factors are equal, the declaration appearing later in the stylesheet wins.
 
-
-</details>
-
 ### **Q14. Do combinators increase CSS specificity?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Combinators such as descendant space, child `>`, adjacent sibling `+`, and general sibling `~` do not contribute to specificity.
 
-```
+```css
 .container > .card p {
   color: red;
 }
@@ -733,13 +704,9 @@ No. Combinators such as descendant space, child `>`, adjacent sibling `+`, and g
 
 Specificity: `(0, 2, 1)`.
 
-
-</details>
-
 ### **Q15. How does specificity affect CSS performance?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Specificity itself is not usually a major performance concern.
 
@@ -747,17 +714,13 @@ However, deeply nested and overly complex selectors make CSS harder to understan
 
 I focus on simple selectors and component-level styling to improve maintainability rather than optimizing based on specificity scores alone.
 
-
-</details>
-
 ### **Q16. What is the specificity of pseudo-elements?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Pseudo-elements contribute one element-level specificity point.
 
-```
+```text
 .card::before {
   content: "";
 }
@@ -765,17 +728,13 @@ Pseudo-elements contribute one element-level specificity point.
 
 Specificity: `(0, 1, 1)`.
 
-
-</details>
-
 ### **Q17. How do you combine BEM with CSS Modules?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use CSS Modules for local scoping and BEM-style naming for semantic clarity.
 
-```
+```css
 .card {
   padding: 16px;
 }
@@ -791,34 +750,23 @@ I use CSS Modules for local scoping and BEM-style naming for semantic clarity.
 
 This provides predictable naming and prevents accidental global class collisions.
 
-
-</details>
-
 ### **Q18. Can CSS cascade layers replace specificity management?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Cascade layers provide another level of control over the cascade, but specificity still applies within the same layer.
 
 I use layers to define clear boundaries such as reset, base, components, and utilities.
 
-
-</details>
-
 ### **Q19. What is the difference between normal and important cascade layer priority?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For normal declarations, later layers have higher priority.
 
 For important declarations, the layer order is reversed. Important declarations in earlier layers take priority over important declarations in later layers.
 
 This is an important detail when designing enterprise CSS architecture.
-
-
-</details>
 
 ### **Q20. How would you establish a CSS architecture for a large React application?**
 
@@ -842,7 +790,7 @@ I would also document styling conventions so multiple developers can contribute 
 
 **Question:** What will be the final text color?
 
-```
+```css
 p {
   color: blue;
 }
@@ -856,7 +804,7 @@ p {
 }
 ```
 
-```
+```html
 <p id="heading" class="text">Hello World</p>
 ```
 
@@ -866,14 +814,13 @@ p {
 
 **Question:** Calculate the specificity.
 
-```
+```css
 div#app .container input[type="text"]:focus {
   border-color: blue;
 }
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - ID: 1
 - Classes/pseudo-classes/attributes: 3 (`.container`, `[type="text"]`, `:focus`)
@@ -881,14 +828,11 @@ div#app .container input[type="text"]:focus {
 
 Specificity: `(1, 3, 2)`.
 
-
-</details>
-
 ### **Challenge 3: Understand **`!important`
 
 **Question:** What is the final color?
 
-```
+```css
 #title {
   color: blue;
 }
@@ -904,7 +848,7 @@ Specificity: `(1, 3, 2)`.
 
 **Question:** Which rule wins?
 
-```
+```css
 :where(.card) p {
   color: blue;
 }
@@ -923,7 +867,7 @@ Specificity: `(1, 3, 2)`.
 
 **Question:** Calculate the specificity.
 
-```
+```css
 :is(.card, #main) p {
   color: blue;
 }
@@ -935,7 +879,7 @@ Specificity: `(1, 3, 2)`.
 
 **Question:** What is the final background color?
 
-```
+```css
 .button {
   background: red;
 }
@@ -951,7 +895,7 @@ Specificity: `(1, 3, 2)`.
 
 **Question:** Which color wins?
 
-```
+```css
 @layer base, components;
 
 @layer base {
@@ -973,13 +917,13 @@ Specificity: `(1, 3, 2)`.
 
 **Question:** What will the browser display?
 
-```
+```jsx
 <p className="text" style={{ color: "blue" }}>
   Hello
 </p>
 ```
 
-```
+```css
 .text {
   color: red !important;
 }
@@ -1101,7 +1045,7 @@ Consider a financial dashboard with reusable cards, buttons, and transaction com
 
 **Component:**
 
-```
+```jsx
 import styles from "./DashboardCard.module.css";
 
 function DashboardCard({ title, amount, featured }) {
@@ -1122,7 +1066,7 @@ export default DashboardCard;
 
 **CSS Module:**
 
-```
+```css
 .card {
   padding: 20px;
   border: 1px solid #ddd;

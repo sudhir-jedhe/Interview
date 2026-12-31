@@ -30,7 +30,7 @@ When a function executes, the CPU creates a **Stack Frame** on top of the call s
 * Fixed-size primitive values are stored **directly on the stack**.
 * Dynamic or composite data (objects, arrays) are stored in the **Heap**, and a small, fixed-size **pointer/memory reference** to that heap location is kept on the stack.
 
-```
+```text
        STACK (Fast, Structured)                      HEAP (Dynamic Pool)
  ┌──────────────────────────────────┐        ┌──────────────────────────────────┐
  │ main() frame                     │        │                                  │

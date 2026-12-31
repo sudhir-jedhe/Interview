@@ -70,8 +70,7 @@ I use endpoint-specific rate limits based on the sensitivity and workload of eac
 
 ## **8. How does **`trust proxy`** impact IP extraction and security in Express deployments?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 When an Express application runs behind a reverse proxy or load balancer, the direct TCP connection is usually made by the proxy rather than the original client.
 
@@ -96,9 +95,6 @@ app.set("trust proxy", true);
 ```
 
 This tells Express to trust forwarded proxy information when determining request properties.
-
-
-</details>
 
 ### **Example without trust proxy**
 
@@ -193,8 +189,7 @@ When Express runs behind Nginx, a load balancer or an ingress controller, I conf
 
 ## **9. How do you handle file uploads securely in Express?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 File uploads introduce security risks because users can upload malicious files, oversized files or files designed to exploit the application.
 
@@ -206,9 +201,6 @@ For example, a banking application may allow customers to upload:
 - Supporting documents for loan applications.
 
 We need to validate and securely store uploaded files.
-
-
-</details>
 
 ### **Common security risks**
 

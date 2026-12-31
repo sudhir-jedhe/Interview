@@ -8,7 +8,7 @@ A component is pure when it acts like a mathematical function: given the exact s
 
 > **Components must be idempotent:** Rendering can be called multiple times, aborted midway, or executed in parallel (Concurrent Mode) without changing the state of the system or producing observable side effects.
 
-```
+```text
 Props + State + Context ──▶ [ Pure Calculation ] ──▶ Returns JSX Elements
 
 ```
@@ -161,7 +161,7 @@ If rendering contains side effects, repeated execution can cause unexpected beha
 
 Consider this example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -183,7 +183,7 @@ Why?
 
 Correct implementation:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -270,7 +270,7 @@ This is a common senior-level interview question.
 
 Example:
 
-```javascript
+```jsx
 function Profile() {
   console.log("Render phase");
 
@@ -373,7 +373,7 @@ This is incorrect because every render can initiate another API request.
 
 Instead:
 
-```javascript
+```jsx
 function AccountDetails({ accountId }) {
   const [account, setAccount] = useState(null);
   const [loading, setLoading] = useState(true);

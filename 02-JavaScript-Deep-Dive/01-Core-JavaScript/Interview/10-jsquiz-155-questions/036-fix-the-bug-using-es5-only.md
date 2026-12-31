@@ -11,7 +11,7 @@ for (var i = 0; i < arr.length; i++) {
 }
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 For ES6, you can just replace `var i` with `let i`.
 
@@ -41,6 +41,4 @@ arr.forEach(function (ele, i) {
   }, 3000);
 });
 ```
-
-</details>
 

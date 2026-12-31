@@ -159,7 +159,7 @@ export const apiClient = axios.create({
 
 To guard against subdomain injection attacks (where an attacker on `bad.example.com` writes a cookie to `.example.com`), standard modern implementations use **Signed/Encrypted (HMAC) Double Submit**:
 
-```
+```text
 Client Browser                              Backend Server
       │                                           │
       ├─────── GET /auth/csrf ───────────────────>│ Generates:

@@ -34,8 +34,7 @@ Child Re-renders
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```jsx
 const handleClick =
@@ -53,7 +52,4 @@ Function Reference Stays Same
 ```
 
 ***
-
-
-</details>
 

@@ -534,8 +534,7 @@ Generate:
 [1,3,6,10]
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function prefixSum(arr) {
@@ -557,9 +556,6 @@ function prefixSum(arr) {
 
 ***
 
-
-</details>
-
 # 2. Sliding Window
 
 Used for:
@@ -578,8 +574,7 @@ Find maximum sum of size 3.
 [1,2,3,4,5]
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function maxSum(
@@ -612,9 +607,6 @@ function maxSum(
 
 ***
 
-
-</details>
-
 # 3. Two Pointers
 
 Used for:
@@ -633,8 +625,7 @@ Find pair whose sum = 10.
 [1,2,3,4,6,7,8]
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function pairSum(arr,target){
@@ -664,9 +655,6 @@ function pairSum(arr,target){
 ```
 
 ***
-
-
-</details>
 
 # 4. Frequency Counter
 

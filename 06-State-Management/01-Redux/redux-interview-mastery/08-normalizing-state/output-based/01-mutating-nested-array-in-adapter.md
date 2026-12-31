@@ -35,7 +35,7 @@ console.log(state0.entities.p1 === state1.entities.p1);
 
 **Answer:**
 
-```
+```text
 [ 'c1', 'c2' ]
 [ 'c1', 'c2' ]
 false

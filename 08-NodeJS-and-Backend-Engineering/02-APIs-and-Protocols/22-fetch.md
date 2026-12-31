@@ -211,7 +211,7 @@ You are building an autocomplete search input. As the user types `"R"`, `"Re"`, 
 
 **Question:** How do you solve this race condition using `AbortController`?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 You store the active `AbortController` in a reference or variable. Every time the input changes, you abort the *previous* request before launching a new one.
 
@@ -244,9 +244,6 @@ async function handleSearch(query) {
 
 ```
 
-
-</details>
-
 ---
 
 ### Scenario 2: Implementing a Request Timeout
@@ -256,7 +253,7 @@ By default, the browser's `fetch` API does not have a built-in timeout option (u
 
 **Question:** How would you implement a custom timeout wrapper around `fetch()` that aborts the request if it takes longer than 5 seconds?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 You can combine `AbortController` with `setTimeout`.
 
@@ -292,9 +289,6 @@ try {
 
 ```
 
-
-</details>
-
 ---
 
 ### Scenario 3: Uploading Files with Progress Tracking
@@ -304,15 +298,11 @@ Your user is uploading a massive 50MB video file using `fetch`. You need to show
 
 **Question:** Can you track upload progress directly with `fetch()`? How?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * **The Catch:** The standard `fetch` API (`response.json()`, `response.text()`) only tracks **download** progress via `response.body.getReader()`. It does **not** natively provide an upload progress event handler out of the box (unlike `XMLHttpRequest`'s `upload.onprogress`).
 * **The Solution:** To track upload progress with modern APIs, you use **`ReadableStream`** or fall back to **`XMLHttpRequest`** (or modern libraries like Axios which wrap XHR/streams).
 * *Alternative approach using streams:* If your server accepts chunked transfer encoding, you can stream the file body using a custom `ReadableStream` and count the chunks as they are sent, though it requires advanced stream controller logic.
-
-
-</details>
 
 ---
 
@@ -323,7 +313,7 @@ Your application occasionally makes API requests that fail due to brief network 
 
 **Question:** How would you write a reusable retry wrapper function for `fetch`?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 You write a recursive or loop-based helper function that catches network or 5xx server errors and retries.
 
@@ -356,9 +346,6 @@ async function fetchWithRetry(url, options = {}, retries = 3, delay = 1000) {
 ```
 
 A comprehensive, in-depth guide to making **all HTTP request types** using the browser's native `fetch` API covers how each method works, when to use it, and complete implementation examples using modern `async/await`.
-
-
-</details>
 
 ---
 

@@ -25,7 +25,7 @@ This creates maintenance problems.
 
 ### **Example 1: Without DRY**
 
-```
+```js
 // ProductDetails.jsx
 
 function ProductDetails({ price }) {
@@ -36,7 +36,7 @@ function ProductDetails({ price }) {
 }
 ```
 
-```
+```js
 // Cart.jsx
 
 function Cart({ price }) {
@@ -47,7 +47,7 @@ function Cart({ price }) {
 }
 ```
 
-```
+```js
 // Checkout.jsx
 
 function Checkout({ price }) {
@@ -64,7 +64,7 @@ function Checkout({ price }) {
 
 Create a reusable utility.
 
-```
+```js
 // utils/taxCalculator.js
 
 const GST_RATE = 0.18;
@@ -80,7 +80,7 @@ export function calculateTotal(price) {
 
 Now reuse it.
 
-```
+```js
 // ProductDetails.jsx
 
 import { calculateTotal } from "./utils/taxCalculator";
@@ -90,7 +90,7 @@ function ProductDetails({ price }) {
 }
 ```
 
-```
+```js
 // Cart.jsx
 
 import { calculateTotal } from "./utils/taxCalculator";
@@ -100,7 +100,7 @@ function Cart({ price }) {
 }
 ```
 
-```
+```js
 // Checkout.jsx
 
 import { calculateTotal } from "./utils/taxCalculator";
@@ -118,7 +118,7 @@ Suppose multiple components need to fetch user details.
 
 Instead of repeating API loading, error handling, and state logic, create a custom hook.
 
-```
+```js
 // hooks/useUsers.js
 
 import { useEffect, useState } from "react";
@@ -165,7 +165,7 @@ export function useUsers() {
 
 Reuse it in multiple components:
 
-```
+```js
 function UserList() {
   const { users, loading, error } = useUsers();
 

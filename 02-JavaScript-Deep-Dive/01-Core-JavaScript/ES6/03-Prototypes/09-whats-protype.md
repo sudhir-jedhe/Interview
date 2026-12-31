@@ -21,7 +21,7 @@ When you request a property or method from an object (e.g., `user.toString()`):
 3. If still not found, it traverses upward to the next prototype in line.
 4. The search ends at `Object.prototype` (the root prototype), whose prototype is `null`. If the property isn't found anywhere along the chain, JavaScript returns `undefined`.
 
-```
+```text
 user  --->  User.prototype  --->  Object.prototype  --->  null
 
 ```

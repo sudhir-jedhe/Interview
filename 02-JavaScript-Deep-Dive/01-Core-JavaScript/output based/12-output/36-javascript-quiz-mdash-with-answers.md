@@ -12,8 +12,7 @@ Joking aside though, if you're a job applicant skimming these answers so that yo
 
 01. When might comparative type coercion occur? How would you avoid it? How would you change a "falsy" or "truthy" value into a real boolean?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
     Type coercion occurs when comparing values of different types. For instance, if you're comparing a number with a string, they will be changed on the fly (coerced) into a loose "truthy" or "falsy" comparison. To avoid type coercion, to ensure you are comparing values strictly and taking their potentially differing types into account, always use triple-equals `===` instead of the more commonly used (in other languages) double-equals `==`. Likewise, when comparing if two values are *not* the same, use `!==` instead of `!=`.
 
@@ -168,9 +167,6 @@ Joking aside though, if you're a job applicant skimming these answers so that yo
 
     MVC and/or MVVM in JavaScript differ from frameworks such as .NET MVC or Ruby on Rails, in that, the entirety of a client-side MVC is housed in the "V" of a server-side framework. That is, HTML/CSS/JS, sitting atop a server-side framework &mdash; which itself may (or may not) be MVC in nature.
 
-
-</details>
-
 ## Additional Questions
 
 01. Why do these yield different results?
@@ -181,8 +177,7 @@ Joking aside though, if you're a job applicant skimming these answers so that yo
      3  + 2 +  1 ; // Equals 6
     ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
     When the JavaScript interpreter sees a string value (contained within quotes), it immediately begins type coercing all the following values into strings. In the first line, `'1'` is a string, thus `2` becomes `'2'` and `3` becomes `'3'`. They are simply appended to one another, the same way this might work&hellip;
 
@@ -698,9 +693,6 @@ Joking aside though, if you're a job applicant skimming these answers so that yo
       return integer_total + decimal_total/factor;
     }
     ```
-
-
-</details>
 
 ## BONUS Question
 

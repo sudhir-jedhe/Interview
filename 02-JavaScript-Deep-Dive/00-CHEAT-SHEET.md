@@ -52,19 +52,19 @@ setTimeout(() => console.log("2"), 0);
 Promise.resolve().then(() => console.log("3"));
 console.log("4");
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `1 4 3 2` — Sync stack (`1`, `4`) → Microtask queue (`3`) → Macrotask queue (`2`).
-</details>
 
 ### Trap 2
 ```js
 console.log(typeof null, typeof [], typeof NaN, typeof (() => {}));
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `"object" "object" "number" "function"` — `typeof null === "object"` is a legacy JS spec bug; use `Array.isArray()` for arrays.
-</details>
 
 ### Trap 3
 ```js
@@ -75,16 +75,17 @@ const obj = {
 };
 console.log(obj.getVal(), obj.getRegular());
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `undefined 42` — Arrow functions do **not** bind their own `this`; `getVal` inherits enclosing scope's `this`.
-</details>
 
 ### Trap 4
 ```js
 console.log([] + {}, {} + []);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `"[object Object]" "[object Object]"` as expressions (or `0` in consoles that parse leading `{}` as an empty block followed by `+[]`).
-</details>
+

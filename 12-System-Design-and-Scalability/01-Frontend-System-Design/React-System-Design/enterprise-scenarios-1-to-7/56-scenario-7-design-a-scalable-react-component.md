@@ -47,7 +47,7 @@ Colors · Typography · Spacing · Breakpoints
 
 ## **7.3 Component folder structure**
 
-```
+```text
 packages/ui-components/
 │
 ├── src/
@@ -84,7 +84,7 @@ Each component should have a clear responsibility.
 
 Bad design:
 
-```
+```js
 function UserDashboard() {
   // Fetches API
   // Handles authentication
@@ -98,7 +98,7 @@ function UserDashboard() {
 
 Better design:
 
-```
+```jsx
 function UserDashboard() {
   return (
     <DashboardLayout>
@@ -114,7 +114,7 @@ function UserDashboard() {
 
 Use composition to build flexible components.
 
-```
+```jsx
 function Card({ title, children, actions }) {
   return (
     <section className="card">
@@ -133,7 +133,7 @@ function Card({ title, children, actions }) {
 
 Usage:
 
-```
+```html
 <Card
   title="Portfolio Summary"
   actions={<button>View Details</button>}
@@ -146,7 +146,7 @@ Usage:
 
 Controlled component:
 
-```
+```jsx
 function SearchInput() {
   const [search, setSearch] = useState("");
 
@@ -163,7 +163,7 @@ The parent or component state controls the input value.
 
 Uncontrolled component:
 
-```
+```jsx
 function SearchInput() {
   const inputRef = useRef(null);
 
@@ -184,7 +184,7 @@ The DOM maintains the value, and React reads it when needed.
 
 ### **D. Reusable custom hooks**
 
-```
+```js
 function useToggle(initialValue = false) {
   const [value, setValue] = useState(initialValue);
 
@@ -196,7 +196,7 @@ function useToggle(initialValue = false) {
 
 Usage:
 
-```
+```jsx
 function ModalExample() {
   const [isOpen, toggle] = useToggle();
 
@@ -216,7 +216,7 @@ A reusable component should have a predictable, consistent API.
 
 Example:
 
-```
+```jsx
 <Button
   variant="primary"
   size="medium"
@@ -245,7 +245,7 @@ Consider:
 
 A reusable component should be tested independently.
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button } from "./Button";

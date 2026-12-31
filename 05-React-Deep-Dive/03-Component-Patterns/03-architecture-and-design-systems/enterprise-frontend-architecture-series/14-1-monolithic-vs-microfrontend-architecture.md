@@ -6,7 +6,7 @@ A monolithic frontend is an application where multiple business features are dev
 
 For example:
 
-```
+```text
 banking-application/
 |
 |-- src/
@@ -67,7 +67,7 @@ Microfrontend architecture divides a large frontend application into smaller, in
 
 For example:
 
-```
+```text
 Banking Platform
        |
        v
@@ -104,7 +104,7 @@ Each microfrontend can have:
 
 ### **Example: Microfrontend project structure**
 
-```
+```text
 banking-platform/
 |
 |-- banking-shell/
@@ -126,7 +126,7 @@ banking-platform/
 
 Host application:
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 
 const Payments = lazy(

@@ -40,8 +40,8 @@ flowchart LR
 8. [08-clamp.md](01-Basics-Properties-and-NaN/08-clamp.md)
 9. [09-generaterange.md](01-Basics-Properties-and-NaN/09-generaterange.md)
 10. [10-find-quotient-and-remainder-by-dividing-an-intege.md](01-Basics-Properties-and-NaN/10-find-quotient-and-remainder-by-dividing-an-intege.md)
-- *…plus 19 more files inside [01-Basics-Properties-and-NaN/](01-Basics-Properties-and-NaN/)*
-- **Subfolders:** [18-swap/](01-Basics-Properties-and-NaN/18-swap/)
+- *…plus 19 more files inside [01-Basics-Properties-and-NaN/](01-Basics-Properties-and-NaN/README.md)*
+- **Subfolders:** [18-swap/](01-Basics-Properties-and-NaN/18-swap/README.md)
 
 ### Lesson 2 — 02-BigInt-Math-and-Problems
 - **Folder Guide:** [02-BigInt-Math-and-Problems/README.md](02-BigInt-Math-and-Problems/README.md)
@@ -55,8 +55,8 @@ flowchart LR
 8. [08-find-all-divisors-of-a-natural-number.md](02-BigInt-Math-and-Problems/08-find-all-divisors-of-a-natural-number.md)
 9. [09-convert-a-float-number-to-the-whole-number.md](02-BigInt-Math-and-Problems/09-convert-a-float-number-to-the-whole-number.md)
 10. [10-find-all-divisors-of-a-number.md](02-BigInt-Math-and-Problems/10-find-all-divisors-of-a-number.md)
-- *…plus 4 more files inside [02-BigInt-Math-and-Problems/](02-BigInt-Math-and-Problems/)*
-- **Subfolders:** [math/](02-BigInt-Math-and-Problems/math/)
+- *…plus 4 more files inside [02-BigInt-Math-and-Problems/](02-BigInt-Math-and-Problems/README.md)*
+- **Subfolders:** [math/](02-BigInt-Math-and-Problems/math/README.md)
 
 ---
 

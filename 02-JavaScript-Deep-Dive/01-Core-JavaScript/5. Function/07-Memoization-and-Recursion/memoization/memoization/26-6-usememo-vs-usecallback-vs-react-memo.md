@@ -9,7 +9,7 @@
 
 An easy way to remember:
 
-```javascript
+```jsx
 // Value
 const total = useMemo(
   () => calculateTotal(products),

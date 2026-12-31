@@ -20,7 +20,7 @@ JavaScript has seven primitive types and one non-primitive category: Object.
 
 ### **Primitive example**
 
-```
+```js
 let a = 10;
 let b = a;
 
@@ -36,7 +36,7 @@ Changing `b` does not affect `a`.
 
 ### **Object example**
 
-```
+```js
 const user1 = {
   name: "Alex"
 };
@@ -89,7 +89,7 @@ Examples:
 
 ### **Example**
 
-```
+```js
 function createUser() {
   const age = 30;
 
@@ -161,7 +161,7 @@ The difference is what gets copied:
 
 ### **Example 1: Copying a primitive**
 
-```
+```js
 let original = 100;
 
 let copied = original;
@@ -176,7 +176,7 @@ The variables hold independent primitive values.
 
 ### **Example 2: Copying an object reference**
 
-```
+```js
 const original = {
   name: "Alex"
 };
@@ -195,7 +195,7 @@ Both variables refer to the same object.
 
 ### **Example 3: Reassigning an object reference**
 
-```
+```js
 let original = {
   name: "Alex"
 };
@@ -234,7 +234,7 @@ Common shallow-copy techniques:
 
 #### **Example 1: Object spread**
 
-```
+```js
 const original = {
   name: "Alex",
   address: {
@@ -283,7 +283,7 @@ Two outer objects, one shared nested address object.
 
 #### **Example 2: Object.assign()**
 
-```
+```js
 const original = {
   name: "Alex",
   skills: ["React", "JavaScript"]
@@ -305,7 +305,7 @@ console.log(original.skills);
 
 #### **Example 3: Array spread**
 
-```
+```js
 const original = [
   10,
   20,
@@ -336,7 +336,7 @@ A deep copy creates a new object and recursively copies nested objects, so the c
 
 Modern JavaScript provides `structuredClone()` for deep cloning supported values.
 
-```
+```js
 const original = {
   name: "Alex",
   address: {
@@ -372,7 +372,7 @@ However, it does not clone every JavaScript value. For example, functions and DO
 
 #### **Example 2: JSON serialization**
 
-```
+```js
 const original = {
   name: "Alex",
   address: {
@@ -407,7 +407,7 @@ Therefore, JSON serialization is not a general-purpose deep-cloning solution.
 
 #### **Example 3: Manual deep cloning (simplified)**
 
-```
+```js
 function deepClone(value) {
   if (value === null || typeof value !== "object") {
     return value;
@@ -464,7 +464,7 @@ A function receives a copy of the argument's value.
 
 For primitives, changing the local parameter does not change the original variable.
 
-```
+```js
 let salary = 50000;
 
 function updateSalary(value) {
@@ -481,7 +481,7 @@ console.log(salary);
 
 The copied value is an object reference.
 
-```
+```js
 const employee = {
   name: "Alex",
   salary: 50000
@@ -503,7 +503,7 @@ The function can mutate the shared object because its local reference points to 
 
 Reassigning the local parameter does not change the caller's variable.
 
-```
+```js
 const employee = {
   name: "Alex",
   salary: 50000
@@ -530,7 +530,7 @@ The function receives a copy of the reference. Reassigning that local copy does 
 
 If you want to replace the original variable, return the new object and assign it.
 
-```
+```js
 let employee = {
   name: "Alex",
   salary: 50000
@@ -567,7 +567,7 @@ This topic is particularly important in React because React relies heavily on ob
 
 ### **Scenario 1: Incorrectly mutating React state**
 
-```
+```jsx
 import { useState } from "react";
 
 function EmployeeProfile() {
@@ -603,7 +603,7 @@ function EmployeeProfile() {
 
 ### **Correct approach: Create a new object**
 
-```
+```js
 const updateSalary = () => {
   setEmployee(previous => ({
     ...previous,
@@ -618,7 +618,7 @@ Now React receives a new object reference.
 
 Incorrect:
 
-```
+```js
 const updateCity = () => {
   employee.address.city = "Mumbai";
 
@@ -632,7 +632,7 @@ Although the outer object is new, the nested `address` object was mutated.
 
 Correct:
 
-```
+```js
 const updateCity = () => {
   setEmployee(previous => ({
     ...previous,
@@ -650,7 +650,7 @@ This creates new references for both the outer employee object and the nested ad
 
 Incorrect:
 
-```
+```js
 const [users, setUsers] = useState([
   { id: 1, name: "Alex" },
   { id: 2, name: "John" }
@@ -665,7 +665,7 @@ const updateUser = () => {
 
 Correct:
 
-```
+```js
 const updateUser = () => {
   setUsers(previous =>
     previous.map(user =>
@@ -695,7 +695,7 @@ Modern engines such as V8 primarily use reachability-based garbage collection, i
 
 ### **Example 1: Object becomes unreachable**
 
-```
+```js
 let user = {
   name: "Alex"
 };
@@ -709,7 +709,7 @@ Important: It does not mean the memory is released immediately.
 
 ### **Example 2: Multiple references**
 
-```
+```js
 let user1 = {
   name: "Alex"
 };
@@ -726,7 +726,7 @@ The object is still reachable through `user2`, so it cannot be collected.
 
 ### **Example 3: Closure retains a reference**
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -757,7 +757,7 @@ The variable remains available because the closure is reachable.
 
 React example:
 
-```
+```jsx
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -785,7 +785,7 @@ Try predicting these outputs before reading the answers.
 
 ### **Question 1: Primitive assignment**
 
-```
+```js
 let a = 10;
 let b = a;
 
@@ -796,7 +796,7 @@ console.log(a, b);
 
 Answer
 
-```
+```text
 20 10
 ```
 
@@ -804,7 +804,7 @@ The primitive values are independent.
 
 ### **Question 2: Object reference**
 
-```
+```js
 const a = {
   value: 10
 };
@@ -818,7 +818,7 @@ console.log(b.value);
 
 Answer
 
-```
+```text
 20
 ```
 
@@ -826,7 +826,7 @@ Both variables reference the same object.
 
 ### **Question 3: Shallow copy**
 
-```
+```js
 const a = {
   value: 10,
   nested: {
@@ -845,7 +845,7 @@ console.log(a.nested.count);
 
 Answer
 
-```
+```text
 10
 5
 ```
@@ -854,7 +854,7 @@ The outer object is copied, but the nested object is shared.
 
 ### **Question 4: Function parameter reassignment**
 
-```
+```js
 let user = {
   name: "Alex"
 };
@@ -872,7 +872,7 @@ console.log(user.name);
 
 Answer
 
-```
+```text
 Alex
 ```
 
@@ -880,7 +880,7 @@ The local parameter is reassigned. The original variable still references its or
 
 ### **Question 5: Mutating an object inside a function**
 
-```
+```js
 let user = {
   name: "Alex"
 };
@@ -896,7 +896,7 @@ console.log(user.name);
 
 Answer
 
-```
+```text
 John
 ```
 
@@ -904,7 +904,7 @@ The function mutates the shared object.
 
 ### **Question 6: Object equality**
 
-```
+```js
 const a = { name: "Alex" };
 const b = { name: "Alex" };
 const c = a;
@@ -915,7 +915,7 @@ console.log(a === c);
 
 Answer
 
-```
+```text
 false
 true
 ```

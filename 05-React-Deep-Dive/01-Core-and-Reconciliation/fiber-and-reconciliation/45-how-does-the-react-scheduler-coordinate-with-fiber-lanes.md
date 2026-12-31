@@ -6,7 +6,7 @@ The **React Scheduler** (`scheduler` package) is an independent, cooperative mul
 
 React Fiber maps its **31-bit Lane bitmasks** to one of five coarse **Scheduler Priority Levels**:
 
-```
+```text
 [ Fiber Lanes ] ──(laneToSchedulerPriority)──► [ Scheduler Priority Level ]
   - SyncLane                             ──► ImmediatePriority (1)
   - InputContinuousLane                  ──► UserBlockingPriority (2)
@@ -36,7 +36,7 @@ The Scheduler tracks tasks using two **min-heap priority queues**:
 1. **`taskQueue`**: Tasks that are ready to run, ordered by `expirationTime` (smallest/most urgent timestamp at index 0).
 2. **`timerQueue`**: Delayed tasks (with a future `startTime`), ordered by `startTime`.
 
-```
+```text
                     ┌─────────────────┐
                     │  scheduleCallback│
                     └────────┬────────┘
@@ -94,7 +94,7 @@ function requestHostCallback() {
 
 When `port.postMessage()` triggers `performWorkUntilDeadline()`, the Scheduler enters a loop with a fixed frame slice deadline (default **5ms**):
 
-```
+```text
 [ Browser Event Loop ] ──► [ MessageChannel Macrotask ] ──► [ performWorkUntilDeadline() ]
                                                                      │
                                                       deadline = getCurrentTime() + 5ms

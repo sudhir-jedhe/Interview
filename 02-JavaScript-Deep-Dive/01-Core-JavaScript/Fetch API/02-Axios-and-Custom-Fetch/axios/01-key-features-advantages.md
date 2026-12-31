@@ -301,7 +301,7 @@ async function handleSearchInput(searchTerm) {
 
 In frontend frameworks like React, cancel active API calls when a component unmounts to avoid state updates on unmounted nodes:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
 

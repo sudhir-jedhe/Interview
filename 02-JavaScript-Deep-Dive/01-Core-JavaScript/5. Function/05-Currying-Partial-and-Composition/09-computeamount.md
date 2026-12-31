@@ -76,7 +76,7 @@ console.log(result); // Expected output: 143545000
 
 This will print:
 
-```
+```text
 143545000
 ```
 

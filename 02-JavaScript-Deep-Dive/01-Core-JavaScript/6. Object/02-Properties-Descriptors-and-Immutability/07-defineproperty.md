@@ -28,8 +28,7 @@ array.length = 1; // Error here
 - **Error Message**: `TypeError: can't delete non-configurable array element`.
 - This error occurs because the `length` of the array is being set to `1`, which would delete the elements at indices `1` and `2`. But these elements were defined as **non-configurable**, so JavaScript prevents their deletion when adjusting the array's length.
   
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 To avoid this error, ensure that properties you define are configurable if you expect the array length to change:
 
@@ -37,9 +36,6 @@ To avoid this error, ensure that properties you define are configurable if you e
 Object.defineProperty(array, 1, { value: 4, configurable: true });
 Object.defineProperty(array, 2, { value: "4", configurable: true });
 ```
-
-
-</details>
 
 ### Second Code Example: `Object.create()` and Prototype Chain
 

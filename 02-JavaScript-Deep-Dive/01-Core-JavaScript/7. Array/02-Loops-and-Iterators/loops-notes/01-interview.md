@@ -242,7 +242,7 @@ holeyArr[100] = 99; // Converts array to HOLEY_SMI permanently!
 
 ### Real-World Decision Guide
 
-```
+```text
 Is performance critical (e.g., 60fps canvas, audio processing, 100k+ elements)?
    ├── YES ──► Use Traditional `for` loop (or TypedArrays: Float32Array / Int32Array)
    └── NO

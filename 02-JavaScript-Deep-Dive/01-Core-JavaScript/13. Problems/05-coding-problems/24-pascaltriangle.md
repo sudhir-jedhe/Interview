@@ -97,17 +97,13 @@ console.log(getRow(3)); // Output: [1, 3, 3, 1] (4th row of Pascal's Triangle)
 console.log(getRow(5)); // Output: [1, 5, 10, 10, 5, 1] (6th row of Pascal's Triangle)
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 3, 3, 1][(1, 5, 10, 10, 5, 1)];
 ```
 
 ---
-
-
-</details>
 
 ### 3. **Optimized `generate` function**
 
@@ -148,17 +144,13 @@ console.log(generate(5)); // Output: [[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]
 console.log(generate(1)); // Output: [[1]]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1]][[1]];
 ```
 
 ---
-
-
-</details>
 
 ### 4. **`getRow` optimized in TypeScript**
 
@@ -192,17 +184,13 @@ console.log(getRow(3)); // Output: [1, 3, 3, 1]
 console.log(getRow(5)); // Output: [1, 5, 10, 10, 5, 1]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 3, 3, 1][(1, 5, 10, 10, 5, 1)];
 ```
 
 ---
-
-
-</details>
 
 ### Summary
 

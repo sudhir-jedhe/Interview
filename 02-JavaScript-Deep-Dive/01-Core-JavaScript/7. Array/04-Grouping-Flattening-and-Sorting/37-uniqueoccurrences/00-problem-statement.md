@@ -53,17 +53,13 @@ console.log(uniqueOccurrences(arr3)); // Output: true
      - Frequencies: `3`, `2`, `4`, `1` — all unique.
      - **Output:** `true`
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 true;
 false;
 true;
 ```
-
-
-</details>
 
 ### Time Complexity
 

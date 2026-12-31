@@ -79,3 +79,4 @@ let K = 18;
 document.write(findClosest(A, B, N, M, K));
 
 //This code is contributed by Hritik.
+```

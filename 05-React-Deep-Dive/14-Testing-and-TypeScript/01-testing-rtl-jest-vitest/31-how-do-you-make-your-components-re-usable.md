@@ -66,7 +66,7 @@ Instead, create one reusable component.
 
 **Button.jsx**
 
-```javascript
+```jsx
 function Button({
   label,
   variant = "primary",
@@ -89,7 +89,7 @@ export default Button;
 
 **Reuse it in different pages:**
 
-```javascript
+```jsx
 // Login page
 <Button
   label="Login"
@@ -121,7 +121,7 @@ Instead of hardcoding content, use the `children` prop.
 
 **Card.jsx**
 
-```javascript
+```jsx
 function Card({ title, children }) {
   return (
     <div className="card">
@@ -214,7 +214,7 @@ const formConfig = [
 
 Reusable form component:
 
-```javascript
+```jsx
 function DynamicForm({ fields }) {
   return (
     <form>
@@ -534,7 +534,7 @@ The button should support:
 
 ### **Button.jsx**
 
-```javascript
+```jsx
 import "./Button.css";
 
 export default function Button({
@@ -610,7 +610,7 @@ export default function Button({
 
 ### **Usage**
 
-```javascript
+```jsx
 <Button onClick={handleLogin}>
   Login
 </Button>
@@ -630,7 +630,7 @@ export default function Button({
 
 ### **Button.test.jsx**
 
-```javascript
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -695,7 +695,7 @@ Form foundation
 
 ### **Input.jsx**
 
-```javascript
+```jsx
 import "./Input.css";
 
 export default function Input({
@@ -743,7 +743,7 @@ export default function Input({
 
 ### **Usage**
 
-```javascript
+```jsx
 <Input
   label="Account Number"
   name="accountNumber"
@@ -764,7 +764,7 @@ export default function Input({
 
 ### **Input.test.jsx**
 
-```javascript
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { it, expect, vi } from "vitest";
@@ -833,7 +833,7 @@ it("displays validation error", () => {
 
 ### **Dropdown.jsx**
 
-```javascript
+```jsx
 export default function Dropdown({
   label,
   name,
@@ -880,7 +880,7 @@ export default function Dropdown({
 
 ### **Usage: Bank account dropdown**
 
-```javascript
+```jsx
 const accounts = [
   { value: "101", label: "Savings - XXXX1234" },
   { value: "102", label: "Current - XXXX5678" }
@@ -897,7 +897,7 @@ const accounts = [
 
 ### **Dropdown.test.jsx**
 
-```javascript
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { it, expect, vi } from "vitest";
@@ -964,7 +964,7 @@ For a production-quality modal, use a native HTML `<dialog>` element or a mature
 
 ### **Modal.jsx**
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 export default function Modal({
@@ -1010,7 +1010,7 @@ export default function Modal({
 
 ### **Usage**
 
-```javascript
+```jsx
 const [open, setOpen] = useState(false);
 
 <Modal
@@ -1259,7 +1259,7 @@ export const transferConfig = [
 
 `DynamicForm.jsx`
 
-```javascript
+```jsx
 import { useState } from "react";
 
 export default function DynamicForm({
@@ -1398,7 +1398,7 @@ export default function DynamicForm({
 
 ## **Step 3: Use DynamicForm**
 
-```javascript
+```jsx
 import DynamicForm from "./DynamicForm";
 import { transferConfig } from "./transferConfig";
 
@@ -1424,7 +1424,7 @@ Now you can create another form simply by changing the configuration.
 
 `DynamicForm.test.jsx`
 
-```javascript
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -1546,7 +1546,7 @@ Interactive UI illustration only; no bank API or actual money transfer is connec
 
 In your React project, the composition would look like:
 
-```javascript
+```jsx
 function FundTransferPage() {
   return (
     <div className="transfer-page">

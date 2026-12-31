@@ -8,7 +8,7 @@ Every single iteration of the loop instantiates a brand-new **Lexical Environmen
 
 The ECMAScript specification mandates a distinct 4-step sequence for `let` / `const` heads in `for` loops:
 
-```
+```js
                           ┌───────────────────────────┐
                           │     Loop Scope Entry      │
                           │   Initial let i = 0       │
@@ -130,7 +130,7 @@ Let's understand how the specification achieves this.
 
 Consider:
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -138,10 +138,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 3
 3
@@ -151,7 +150,7 @@ All callbacks access the same `var i` binding.
 
 Now change `var` to `let`:
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -161,7 +160,7 @@ for (let i = 0; i < 3; i++) {
 
 **Output:**
 
-```
+```text
 0
 1
 2
@@ -171,9 +170,6 @@ Why?
 
 Because `let` in a `for` loop uses a specification mechanism called `CreatePerIterationEnvironment`.
 
-
-</details>
-
 ## **2. What is **`CreatePerIterationEnvironment`**?**
 
 `CreatePerIterationEnvironment` is an abstract operation defined by the ECMAScript specification.
@@ -182,7 +178,7 @@ It creates a new lexical environment for the loop's iteration bindings.
 
 For example:
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   console.log(i);
 }
@@ -226,7 +222,7 @@ These are distinct lexical bindings, not merely three reads of one shared variab
 
 Consider:
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 100);
 }
@@ -236,7 +232,7 @@ for (let i = 0; i < 3; i++) {
 
 JavaScript creates the initial loop lexical environment.
 
-```
+```js
 let i = 0;
 ```
 
@@ -244,7 +240,7 @@ The initial binding is initialized with `0`.
 
 ### **Step 2: Condition evaluation**
 
-```
+```text
 i < 3
 ```
 
@@ -252,13 +248,13 @@ The condition is evaluated using the current loop environment.
 
 For the first iteration:
 
-```
+```text
 0 < 3 // true
 ```
 
 ### **Step 3: Execute the loop body**
 
-```
+```js
 setTimeout(() => console.log(i), 100);
 ```
 
@@ -310,7 +306,7 @@ One technical correction to your notes: a closure captures access to a binding, 
 
 ## **5. A more interesting example: Modify the captured variable**
 
-```
+```js
 const callbacks = [];
 
 for (let i = 0; i < 3; i++) {
@@ -326,10 +322,9 @@ console.log(callbacks[1]());
 console.log(callbacks[2]());
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 2
@@ -345,23 +340,19 @@ Why?
 
 This proves that closures capture bindings, not immutable snapshots.
 
-
-</details>
-
 ## **6. What happens with **`const`** in a **`for`** loop?**
 
 This is another common interview trap.
 
-```
+```js
 for (const i = 0; i < 3; i++) {
   console.log(i);
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 TypeError: Assignment to constant variable.
 ```
@@ -375,7 +366,7 @@ Why?
 
 However, `const` works with a `for...of` loop:
 
-```
+```js
 const numbers = [10, 20, 30];
 
 for (const number of numbers) {
@@ -385,16 +376,13 @@ for (const number of numbers) {
 
 **Output:**
 
-```
+```text
 10
 20
 30
 ```
 
 Each iteration receives its own loop binding, initialized with the corresponding element. There is no explicit `number++` update.
-
-
-</details>
 
 ## **7. **`var`** vs. **`let`** under the hood**
 
@@ -422,7 +410,7 @@ V8 can optimize loop execution using techniques such as:
 
 For example:
 
-```
+```js
 let sum = 0;
 
 for (let i = 0; i < 1000000; i++) {

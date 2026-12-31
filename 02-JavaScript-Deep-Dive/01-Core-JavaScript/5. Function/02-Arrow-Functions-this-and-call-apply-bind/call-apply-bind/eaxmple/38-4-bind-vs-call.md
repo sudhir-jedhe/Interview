@@ -18,8 +18,7 @@ const fn = show.bind(obj1);
 fn.call(obj2);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
@@ -28,7 +27,4 @@ John
 `bind()` wins.
 
 ---
-
-
-</details>
 

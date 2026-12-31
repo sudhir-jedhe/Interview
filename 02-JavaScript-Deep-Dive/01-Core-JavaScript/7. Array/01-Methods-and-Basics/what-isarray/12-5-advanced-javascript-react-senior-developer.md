@@ -762,7 +762,7 @@ Send API request
 
 ### **Approach 1: React useState with rollback**
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 function TaskList() {
@@ -918,7 +918,7 @@ function useUpdateTask() {
 
 Usage:
 
-```javascript
+```jsx
 function TaskItem({ task }) {
     const updateTask = useUpdateTask();
 
@@ -941,7 +941,7 @@ function TaskItem({ task }) {
 
 React also provides the `useOptimistic` Hook for optimistic UI state.
 
-```javascript
+```jsx
 import React, { useOptimistic, useState } from 'react';
 
 function TaskList({ initialTasks }) {
@@ -1282,7 +1282,7 @@ The `authenticateConnection` function is intentionally abstract: authentication 
 
 ### **Step 7: React notification component**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from 'react';
 
 function NotificationCenter() {

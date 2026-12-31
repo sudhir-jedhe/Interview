@@ -14,7 +14,7 @@ A function declaration defines a function using the `function` keyword followed 
 
 ### **Example**
 
-```
+```js
 greet();
 
 function greet() {
@@ -24,7 +24,7 @@ function greet() {
 
 Output:
 
-```
+```text
 Hello JavaScript
 ```
 
@@ -34,7 +34,7 @@ During scope instantiation, JavaScript creates the function binding and initiali
 
 Conceptually:
 
-```
+```js
 // Function declaration is available from the beginning.
 
 function greet() {
@@ -46,7 +46,7 @@ greet();
 
 You can also access the function before its declaration:
 
-```
+```js
 console.log(greet);
 
 function greet() {
@@ -56,7 +56,7 @@ function greet() {
 
 Output:
 
-```
+```text
 [Function: greet]
 ```
 
@@ -70,7 +70,7 @@ A function expression creates a function and assigns it to a variable.
 
 ### **Example**
 
-```
+```js
 greet();
 
 var greet = function () {
@@ -80,7 +80,7 @@ var greet = function () {
 
 Output:
 
-```
+```text
 TypeError: greet is not a function
 ```
 
@@ -93,7 +93,7 @@ TypeError: greet is not a function
 
 Conceptually:
 
-```
+```js
 var greet;
 
 greet(); // TypeError
@@ -105,7 +105,7 @@ greet = function () {
 
 ### **Function expression with let**
 
-```
+```js
 greet();
 
 let greet = function () {
@@ -115,13 +115,13 @@ let greet = function () {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'greet' before initialization
 ```
 
 ### **Function expression with const**
 
-```
+```js
 greet();
 
 const greet = function () {
@@ -131,7 +131,7 @@ const greet = function () {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'greet' before initialization
 ```
 
@@ -151,7 +151,7 @@ Arrow functions are function expressions with shorter syntax.
 
 ### **Example**
 
-```
+```js
 greet();
 
 const greet = () => {
@@ -161,7 +161,7 @@ const greet = () => {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'greet' before initialization
 ```
 
@@ -173,7 +173,7 @@ Why?
 
 ### **Arrow function with var**
 
-```
+```js
 greet();
 
 var greet = () => {
@@ -183,13 +183,13 @@ var greet = () => {
 
 Output:
 
-```
+```text
 TypeError: greet is not a function
 ```
 
 ### **Arrow function with let**
 
-```
+```js
 greet();
 
 let greet = () => {
@@ -199,7 +199,7 @@ let greet = () => {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'greet' before initialization
 ```
 
@@ -211,7 +211,7 @@ A named function expression is a function expression that has its own internal n
 
 ### **Example**
 
-```
+```js
 const greet = function sayHello() {
   console.log("Hello JavaScript");
 };
@@ -221,7 +221,7 @@ greet();
 
 Output:
 
-```
+```text
 Hello JavaScript
 ```
 
@@ -234,7 +234,7 @@ Here:
 
 ### **Important interview example**
 
-```
+```js
 const greet = function sayHello() {
   console.log("Hello");
 };
@@ -251,7 +251,7 @@ Why?
 
 One useful reason to use named function expressions is recursion.
 
-```
+```js
 const factorial = function calculate(n) {
   if (n <= 1) {
     return 1;
@@ -265,7 +265,7 @@ console.log(factorial(5));
 
 Output:
 
-```
+```text
 120
 ```
 
@@ -291,7 +291,7 @@ The function calls itself using its internal name, `calculate`.
 
 ### **Example 1: Function declaration vs var assignment**
 
-```
+```js
 console.log(foo);
 
 var foo = function () {
@@ -307,7 +307,7 @@ console.log(foo());
 
 Output:
 
-```
+```text
 [Function: foo]
 Function Expression
 ```
@@ -329,7 +329,7 @@ This is a classic interview trap.
 
 ### **Example 2: Function declaration overrides another declaration**
 
-```
+```js
 function foo() {
   return "First";
 }
@@ -343,7 +343,7 @@ console.log(foo());
 
 Output:
 
-```
+```text
 Second
 ```
 
@@ -351,7 +351,7 @@ The later function declaration takes precedence during instantiation in a scope 
 
 ### **Example 3: Function declaration and const function expression**
 
-```
+```js
 console.log(foo());
 
 function foo() {
@@ -367,7 +367,7 @@ console.log(bar());
 
 Output:
 
-```
+```text
 Hello
 World
 ```
@@ -376,7 +376,7 @@ The function declaration is available before its textual position. The function 
 
 ### **Example 4: Function expression inside a function**
 
-```
+```js
 function outer() {
   console.log(typeof inner);
 
@@ -392,7 +392,7 @@ outer();
 
 Output:
 
-```
+```text
 undefined
 Inner function
 ```
@@ -401,7 +401,7 @@ The local `var inner` binding is initialized to `undefined` before the function 
 
 ### **Example 5: Arrow function and closure**
 
-```
+```js
 const value = 100;
 
 const getValue = () => {
@@ -414,7 +414,7 @@ console.log(getValue());
 
 Output:
 
-```
+```text
 200
 ```
 
@@ -422,7 +422,7 @@ The arrow function uses lexical scope. The local `value` shadows the outer `valu
 
 ### **Example 6: Named function expression and scope**
 
-```
+```js
 const test = function internal() {
   console.log(typeof internal);
 };
@@ -434,7 +434,7 @@ console.log(typeof internal);
 
 Output:
 
-```
+```js
 function
 undefined
 ```
@@ -451,7 +451,7 @@ Regular functions receive `this` based on how they are called.
 
 Arrow functions inherit `this` lexically from their surrounding environment.
 
-```
+```js
 const user = {
   name: "John",
 
@@ -470,7 +470,7 @@ user.arrowFunction();
 
 In a typical browser classic script where this object is declared at the top level:
 
-```
+```text
 John
 undefined
 ```
@@ -481,7 +481,7 @@ The arrow function does not receive `user` as its `this`.
 
 Regular functions have their own `arguments` object.
 
-```
+```js
 function regular(a, b) {
   console.log(arguments.length);
 }
@@ -491,13 +491,13 @@ regular(10, 20);
 
 Output:
 
-```
+```text
 2
 ```
 
 Arrow functions do not have their own `arguments` object:
 
-```
+```js
 const arrow = () => {
   console.log(arguments);
 };
@@ -507,7 +507,7 @@ In a typical module or strict context, this produces a `ReferenceError` if there
 
 Use rest parameters instead:
 
-```
+```js
 const arrow = (...args) => {
   console.log(args);
 };
@@ -517,7 +517,7 @@ arrow(10, 20, 30);
 
 Output:
 
-```
+```text
 [10, 20, 30]
 ```
 
@@ -525,7 +525,7 @@ Output:
 
 Regular functions can generally be constructors:
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -537,13 +537,13 @@ console.log(user.name);
 
 Output:
 
-```
+```text
 John
 ```
 
 Arrow functions cannot be constructors:
 
-```
+```js
 const User = (name) => {
   this.name = name;
 };
@@ -553,7 +553,7 @@ const user = new User("John");
 
 Output:
 
-```
+```text
 TypeError: User is not a constructor
 ```
 
@@ -561,7 +561,7 @@ TypeError: User is not a constructor
 
 ### **Scenario 1: Why does this component work?**
 
-```
+```js
 function App() {
   const user = getUser();
 
@@ -577,7 +577,7 @@ function App() {
 
 ### **Scenario 2: Why does this component fail?**
 
-```
+```js
 function App() {
   const user = getUser();
 
@@ -595,7 +595,7 @@ Both are valid.
 
 Function declaration:
 
-```
+```js
 function UserProfile() {
   return <h1>User Profile</h1>;
 }
@@ -605,7 +605,7 @@ export default UserProfile;
 
 Arrow function:
 
-```
+```js
 const UserProfile = () => {
   return <h1>User Profile</h1>;
 };
@@ -619,7 +619,7 @@ The choice is generally a team convention and code-organization decision, not a 
 
 Usually, either works:
 
-```
+```jsx
 function Button() {
   function handleClick() {
     console.log("Clicked");
@@ -629,7 +629,7 @@ function Button() {
 }
 ```
 
-```
+```jsx
 function Button() {
   const handleClick = () => {
     console.log("Clicked");
@@ -697,7 +697,7 @@ If the interviewer asks you to explain hoisting across function types:
 
 Initialized early
 
-```
+```js
 greet();
 function greet() {}
 ```
@@ -706,7 +706,7 @@ function greet() {}
 
 undefined → TypeError when called
 
-```
+```js
 greet();
 var greet = function () {};
 ```
@@ -715,7 +715,7 @@ var greet = function () {};
 
 TDZ → ReferenceError
 
-```
+```js
 greet();
 const greet = () => {};
 ```
@@ -724,7 +724,7 @@ const greet = () => {};
 
 Internal name
 
-```
+```js
 const greet = function sayHello() {};
 ```
 

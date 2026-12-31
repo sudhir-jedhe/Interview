@@ -167,7 +167,7 @@ Imagine a React application that interacts with:
 
 Consider this example:
 
-```
+```js
 function processFile() {
   const file = openFile();
 
@@ -195,7 +195,7 @@ Explicit Resource Management provides a standardized protocol for these situatio
 
 An object can implement this symbol to provide its cleanup operation.
 
-```
+```js
 class DatabaseConnection {
   constructor() {
     console.log("Database connected");
@@ -221,7 +221,7 @@ The object now follows the synchronous disposal protocol.
 
 ### **Using the resource with **`using`
 
-```
+```js
 function executeQuery() {
   using connection = new DatabaseConnection();
 
@@ -235,7 +235,7 @@ executeQuery();
 
 Output:
 
-```
+```text
 Database connected
 Executing query
 Query completed
@@ -261,13 +261,13 @@ This is a common senior-level interview question.
 
 Example:
 
-```
+```js
 const connection = new DatabaseConnection();
 ```
 
 This creates an ordinary constant reference. It does not automatically close the connection.
 
-```
+```text
 using connection = new DatabaseConnection();
 ```
 
@@ -290,7 +290,7 @@ For these resources, JavaScript provides `Symbol.asyncDispose` and `await using`
 
 It defines an asynchronous cleanup operation.
 
-```
+```js
 class DatabaseConnection {
   async query() {
     console.log("Executing database query");
@@ -308,7 +308,7 @@ class DatabaseConnection {
 
 It automatically invokes the asynchronous disposal method when execution leaves the scope and waits for cleanup to finish.
 
-```
+```js
 async function executeQuery() {
   await using connection = new DatabaseConnection();
 
@@ -322,7 +322,7 @@ await executeQuery();
 
 Output:
 
-```
+```text
 Executing database query
 Query completed
 Closing database connection...
@@ -360,7 +360,7 @@ Explicit Resource Management handles this using `SuppressedError`.
 
 ### **A. Understanding the problem with try...finally**
 
-```
+```js
 function processResource() {
   const resource = {
     close() {
@@ -380,7 +380,7 @@ processResource();
 
 The resulting error is:
 
-```
+```text
 Error: Cleanup failed
 ```
 
@@ -390,7 +390,7 @@ This happens because the abrupt completion from `finally` overrides the pending 
 
 ### **B. How using handles the same situation**
 
-```
+```js
 class FileResource {
   process() {
     throw new Error("Main operation failed");
@@ -414,7 +414,7 @@ Instead of silently losing the original error, JavaScript throws a `SuppressedEr
 
 Conceptually, its structure is:
 
-```
+```text
 SuppressedError {
   name: "SuppressedError",
   error: Error("Cleanup failed"),
@@ -434,7 +434,7 @@ This allows developers to inspect both failures.
 
 ### **C. Inspecting SuppressedError**
 
-```
+```js
 try {
   processFile();
 } catch (error) {
@@ -453,7 +453,7 @@ try {
 
 Expected output:
 
-```
+```text
 Cleanup error: Cleanup failed
 Original error: Main operation failed
 ```
@@ -466,7 +466,7 @@ Let's compare the behavior.
 
 ### **Traditional try...finally**
 
-```
+```js
 function example() {
   try {
     throw new Error("Original error");
@@ -478,7 +478,7 @@ function example() {
 
 Result:
 
-```
+```text
 Cleanup error
 ```
 
@@ -486,7 +486,7 @@ The original error is overridden.
 
 ### **Explicit Resource Management**
 
-```
+```js
 class Resource {
   [Symbol.dispose]() {
     throw new Error("Cleanup error");
@@ -502,7 +502,7 @@ function example() {
 
 Result:
 
-```
+```text
 SuppressedError
   error: Cleanup error
   suppressed: Original error
@@ -528,7 +528,7 @@ One of the most useful features of Explicit Resource Management is automatic cle
 
 Consider:
 
-```
+```js
 class Resource {
   constructor(name) {
     this.name = name;
@@ -553,7 +553,7 @@ processResources();
 
 Output:
 
-```
+```text
 Database acquired
 File acquired
 Network acquired
@@ -595,7 +595,7 @@ When execution leaves a `using` scope, JavaScript performs disposal before compl
 
 For example:
 
-```
+```js
 function getData() {
   using resource = new Resource("Database");
 
@@ -629,7 +629,7 @@ This is where senior React interviewers may ask how the feature applies to front
 
 A scoped resource can be implemented using the disposal protocol:
 
-```
+```js
 class WebSocketResource {
   constructor(url) {
     this.socket = new WebSocket(url);
@@ -655,42 +655,29 @@ However, this is appropriate only when the connection should exist for the durat
 
 **Question:** Your application needs to asynchronously release a resource. What would you use?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement `Symbol.asyncDispose` and manage the resource using `await using`. This ensures cleanup completes before the asynchronous operation finishes.
-
-
-</details>
 
 ### **Scenario 3: Multiple API-related resources**
 
 **Question:** You have multiple resources that must be released in the correct order. How would you handle them?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use multiple `using` declarations in the same scope. JavaScript disposes them in reverse declaration order, which simplifies resource dependency management.
-
-
-</details>
 
 ### **Scenario 4: Cleanup itself throws an exception**
 
 **Question:** Your API operation fails, and cleanup also fails. How would you debug both errors?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would inspect the `SuppressedError` object. Its `error` property contains the cleanup failure, and its `suppressed` property contains the previously pending error. This allows us to investigate both the original failure and the cleanup failure.
 
-
-</details>
-
 ### **Scenario 5: Should we replace React useEffect cleanup with using?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. They solve different lifecycle problems.
 
@@ -698,7 +685,7 @@ React's `useEffect` cleanup is designed around component lifecycle and effect re
 
 For example:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function LiveDashboard() {
@@ -726,9 +713,6 @@ Here, `useEffect` is appropriate because the WebSocket should remain open while 
 If we used `using` inside the component body, the connection would be disposed when that function invocation's scope exits, which is too early.
 
 **Senior-level takeaway:** Use `useEffect` for React lifecycle cleanup and `using` for resources whose lifetime is limited to a lexical scope.
-
-
-</details>
 
 ## **10. Additional interview questions**
 

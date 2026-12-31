@@ -47,19 +47,20 @@
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Docker **Image** vs. **Container** — how do they differ?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 An **image** is an immutable, layered blueprint (OS, runtime, app code). A **container** is a live, running instance of that image with a thin writable layer on top.
-</details>
 
 ### Q2. In Kubernetes, what is the difference between a **Liveness Probe** and a **Readiness Probe**?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 **Liveness** restarts the container if it's deadlocked/unhealthy. **Readiness** removes the pod from Service load-balancing traffic while it warms up or loses DB connectivity (without killing it).
-</details>
 
 ### Q3. Why do multi-stage Docker builds shrink production images so dramatically?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Build tools, devDependencies, TypeScript compilers, and source files stay in the throwaway builder stage; only the compiled production artifacts are copied into the minimal final runtime stage.
-</details>
+

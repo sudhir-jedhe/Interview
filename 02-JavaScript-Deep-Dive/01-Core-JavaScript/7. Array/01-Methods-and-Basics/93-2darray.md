@@ -649,7 +649,7 @@ Suppose a cinema has a 2D seat arrangement.
 - User selects a seat.
 - The UI should update without mutating the original matrix.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function CinemaSeats() {
@@ -1123,7 +1123,7 @@ Time: O(rows + columns)
 
 Use `map()` to create a new outer array and a new array for the updated row.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Matrix() {
@@ -1590,7 +1590,7 @@ I would apply these optimizations:
 
 Example cell component:
 
-```javascript
+```jsx
 import React from "react";
 
 const MatrixCell = React.memo(function MatrixCell({
@@ -1612,7 +1612,7 @@ const MatrixCell = React.memo(function MatrixCell({
 
 Parent component:
 
-```javascript
+```jsx
 import React, { useCallback, useState } from "react";
 
 function MatrixGrid() {
@@ -1693,7 +1693,7 @@ Rows below viewport — not rendered
 
 A simple fixed-row-height implementation:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 const ROW_HEIGHT = 40;

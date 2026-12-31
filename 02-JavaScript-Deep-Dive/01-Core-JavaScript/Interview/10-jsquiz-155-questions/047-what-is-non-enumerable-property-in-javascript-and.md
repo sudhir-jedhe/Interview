@@ -2,7 +2,7 @@
 
 ## Question 46. What is non-enumerable property in JavaScript and how you can create one?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Object can have properties that don't show up when you iterate through object using for...in loop or using Object.keys() to get an array of property names. This properties is know as non-enumerable properties.
 
@@ -49,6 +49,4 @@ person.phoneNo = "7777777777";
 ```
 
 **Object.defineProperty()** also lets you create read-only properties as we saw above, we are not able to modify phoneNo value of a person object. This is because descriptor has **writable** property, which is `false` by default. Changing non-writable property value will return error in strict mode. In non-strict mode it won't through any error but it won't change the value of phoneNo.
-
-</details>
 

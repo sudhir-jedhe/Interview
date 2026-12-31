@@ -39,7 +39,7 @@ If we create one large interface with every possible operation, each role will b
 
 ### **Example 1: Without ISP**
 
-```
+```ts
 interface BankingService {
   viewAccount(): void;
   createAccount(): void;
@@ -51,7 +51,7 @@ interface BankingService {
 
 Now imagine a customer implementation:
 
-```
+```ts
 class CustomerService implements BankingService {
   viewAccount() {}
 
@@ -79,7 +79,7 @@ This is a design problem.
 
 Create smaller interfaces based on capabilities.
 
-```
+```ts
 interface AccountViewer {
   viewAccount(): void;
 }
@@ -100,7 +100,7 @@ interface AuditReporter {
 
 Now implementations can implement only the capabilities they need.
 
-```
+```ts
 class CustomerService implements AccountViewer, MoneyTransfer {
   viewAccount() {
     console.log("Viewing account");
@@ -130,7 +130,7 @@ Imagine a reusable table component.
 
 A poorly designed component receives many unrelated props:
 
-```
+```js
 function DataTable({
   data,
   onEdit,
@@ -148,7 +148,7 @@ But some tables only need read-only display. Others need editing, approval, or e
 
 A better design separates responsibilities through composition.
 
-```
+```jsx
 function DataTable({ data }) {
   return (
     <table>

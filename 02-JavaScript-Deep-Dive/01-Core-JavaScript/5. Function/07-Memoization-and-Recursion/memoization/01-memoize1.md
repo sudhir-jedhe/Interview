@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2623: **Memoize** (impleme
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -35,9 +34,6 @@ function memoize(fn) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

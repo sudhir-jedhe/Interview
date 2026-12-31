@@ -58,7 +58,7 @@ Use these variables in components:
 
 React can update the theme by changing an attribute on the root HTML element.
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function App() {

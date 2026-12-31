@@ -8,7 +8,7 @@ During streaming Server-Side Rendering (SSR) with React Server Components (RSC),
 
 When rendering an RSC tree to a stream (e.g., using `renderToReadableStream` or `renderToPipeableStream`), React executes components top-down:
 
-```
+```text
 [Server: RSC Rendering Stream]
    │
    ├── Component encountered: calls `preinit('/sdk.js', { as: 'script' })`

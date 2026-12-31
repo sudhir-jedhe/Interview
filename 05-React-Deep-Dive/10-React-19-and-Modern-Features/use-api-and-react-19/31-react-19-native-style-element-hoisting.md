@@ -175,7 +175,7 @@ React recognizes the stylesheet link and hoists it into the document's `<head>`.
 
 Example:
 
-```javascript
+```jsx
 function Notification() {
   return (
     <>
@@ -247,7 +247,7 @@ React+1
 
 Suppose ten components use the same CSS file.
 
-```javascript
+```jsx
 function ProductCard({ product }) {
   return (
     <>
@@ -318,7 +318,7 @@ function Dashboard() {
 
 Inside `AnalyticsWidget`:
 
-```javascript
+```jsx
 export default function AnalyticsWidget() {
   return (
     <>
@@ -360,7 +360,7 @@ This is an important correction to your original example.
 
 For an external stylesheet, use:
 
-```javascript
+```html
 <link
   rel="stylesheet"
   href="/styles/callout.css"
@@ -370,7 +370,7 @@ For an external stylesheet, use:
 
 For an inline stylesheet, React requires both `href` and `precedence` to opt into its special hoisting and deduplication behavior.
 
-```javascript
+```jsx
 function CalloutBanner() {
   return (
     <>

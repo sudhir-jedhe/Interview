@@ -2,7 +2,7 @@
 
 ## Question 39. How to use constructor functions for inheritance in JavaScript?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Let say we have `Person` class which has name, age, salary properties and **incrementSalary()** method.
 
@@ -63,6 +63,4 @@ console.log(name in obj); // true
 ```
 
 Type-based inheritance is best used with developer defined constructor function rather than natively in JavaScript. In addition to this also allows flexibility in how we create similar type of object.
-
-</details>
 

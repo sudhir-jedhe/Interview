@@ -555,7 +555,7 @@ Requirements:
 - Preserve the original question list.
 - Do not shuffle again on every component render.
 
-```javascript
+```jsx
 import { useMemo } from "react";
 
 function Exam({ questions }) {

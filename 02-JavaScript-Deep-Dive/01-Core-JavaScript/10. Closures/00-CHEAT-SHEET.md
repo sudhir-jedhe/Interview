@@ -26,6 +26,8 @@ function makeCounter() {
 const c1 = makeCounter(), c2 = makeCounter();
 console.log(c1(), c1(), c2());
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `1 2 1` — Each call to `makeCounter()` creates an independent lexical environment.
-</details>
+

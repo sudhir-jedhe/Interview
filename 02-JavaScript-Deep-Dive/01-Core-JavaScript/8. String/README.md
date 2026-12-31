@@ -43,8 +43,8 @@ flowchart LR
 8. [08-replace-all-occurrences-of-string.md](01-Methods-Search-and-Basics/08-replace-all-occurrences-of-string.md)
 9. [09-maxcharacters.md](01-Methods-Search-and-Basics/09-maxcharacters.md)
 10. [10-substring-generator.md](01-Methods-Search-and-Basics/10-substring-generator.md)
-- *…plus 11 more files inside [01-Methods-Search-and-Basics/](01-Methods-Search-and-Basics/)*
-- **Subfolders:** [14-findsubstring/](01-Methods-Search-and-Basics/14-findsubstring/) · [23-customtrim/](01-Methods-Search-and-Basics/23-customtrim/)
+- *…plus 11 more files inside [01-Methods-Search-and-Basics/](01-Methods-Search-and-Basics/README.md)*
+- **Subfolders:** [14-findsubstring/](01-Methods-Search-and-Basics/14-findsubstring/README.md) · [23-customtrim/](01-Methods-Search-and-Basics/23-customtrim/README.md)
 
 ### Lesson 2 — 02-Formatting-and-Transforms
 - **Folder Guide:** [02-Formatting-and-Transforms/README.md](02-Formatting-and-Transforms/README.md)
@@ -58,8 +58,8 @@ flowchart LR
 8. [08-highlighttext.md](02-Formatting-and-Transforms/08-highlighttext.md)
 9. [09-convert-float-to-string.md](02-Formatting-and-Transforms/09-convert-float-to-string.md)
 10. [10-touppercase.md](02-Formatting-and-Transforms/10-touppercase.md)
-- *…plus 5 more files inside [02-Formatting-and-Transforms/](02-Formatting-and-Transforms/)*
-- **Subfolders:** [15-creditcardmask/](02-Formatting-and-Transforms/15-creditcardmask/)
+- *…plus 5 more files inside [02-Formatting-and-Transforms/](02-Formatting-and-Transforms/README.md)*
+- **Subfolders:** [15-creditcardmask/](02-Formatting-and-Transforms/15-creditcardmask/README.md)
 
 ### Lesson 3 — 03-String-Problems
 - **Folder Guide:** [03-String-Problems/README.md](03-String-Problems/README.md)
@@ -73,8 +73,8 @@ flowchart LR
 8. [10-construct-url.md](03-String-Problems/10-construct-url.md)
 9. [11-finddifference.md](03-String-Problems/11-finddifference.md)
 10. [12-chopstring.md](03-String-Problems/12-chopstring.md)
-- *…plus 29 more files inside [03-String-Problems/](03-String-Problems/)*
-- **Subfolders:** [01-find-the-index-of-the-first-occurrence-in-a-string/](03-String-Problems/01-find-the-index-of-the-first-occurrence-in-a-string/) · [09-countupperandlower/](03-String-Problems/09-countupperandlower/) · [13-checkcase/](03-String-Problems/13-checkcase/) · [17-validatepassword/](03-String-Problems/17-validatepassword/) · [23-templating-engine/](03-String-Problems/23-templating-engine/) · [26-areanagrams/](03-String-Problems/26-areanagrams/) · [35-all-the-permutation-of-string/](03-String-Problems/35-all-the-permutation-of-string/) · [38-stringtoobject/](03-String-Problems/38-stringtoobject/) *(+2 more)*
+- *…plus 29 more files inside [03-String-Problems/](03-String-Problems/README.md)*
+- **Subfolders:** [01-find-the-index-of-the-first-occurrence-in-a-string/](03-String-Problems/01-find-the-index-of-the-first-occurrence-in-a-string/README.md) · [09-countupperandlower/](03-String-Problems/09-countupperandlower/README.md) · [13-checkcase/](03-String-Problems/13-checkcase/README.md) · [17-validatepassword/](03-String-Problems/17-validatepassword/README.md) · [23-templating-engine/](03-String-Problems/23-templating-engine/README.md) · [26-areanagrams/](03-String-Problems/26-areanagrams/README.md) · [35-all-the-permutation-of-string/](03-String-Problems/35-all-the-permutation-of-string/README.md) · [38-stringtoobject/](03-String-Problems/38-stringtoobject/README.md) *(+2 more)*
 
 ---
 

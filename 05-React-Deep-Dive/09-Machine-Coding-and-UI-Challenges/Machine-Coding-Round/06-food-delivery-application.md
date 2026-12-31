@@ -4,7 +4,7 @@ Here is a complete, modern, production-ready full-stack **Food Delivery Applicat
 
 ### System Architecture Overview
 
-```
+```text
                       ┌─────────────────────────────────┐
                       │   React Frontend (Vite)         │
                       │   Customer, Restaurant, Driver  │

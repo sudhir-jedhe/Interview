@@ -8,7 +8,7 @@ While the ECMAScript specification defines them as conceptual abstract records, 
 
 Every time an execution context (e.g., a function call or script evaluation) is created, it initializes both components:
 
-```
+```js
 ┌─────────────────────────────────────────────────────────────┐
 │                      Execution Context                      │
 ├─────────────────────────────────────────────────────────────┤
@@ -41,7 +41,7 @@ V8 avoids allocating specification-style scope objects unless strictly necessary
 * **`FunctionContext`**: Backs the function-level `VariableEnvironment` / outer `LexicalEnvironment`.
 * **`BlockContext`**: Backs a block-level `LexicalEnvironment` for captured `let`/`const` variables inside `{ ... }`.
 
-```
+```js
           [ Stack Frame (Non-escaping variables in registers) ]
                                     │
                        (If captured by a closure)
@@ -205,7 +205,7 @@ The VariableEnvironment is associated with the variable-scope declaration instan
 
 For ordinary functions, `var` declarations are scoped to the function, not to nested blocks.
 
-```
+```js
 function example() {
   var name = "Alice";
 
@@ -226,7 +226,7 @@ Although `age` is declared inside the `if` block, it is accessible throughout th
 
 The LexicalEnvironment is used to resolve identifiers and can change as execution enters nested lexical scopes.
 
-```
+```js
 function example() {
   let name = "Alice";
 
@@ -264,7 +264,7 @@ The `if` block introduces a new lexical scope for `age`.
 
 Consider this example:
 
-```
+```js
 function demo() {
   var a = 1;
   let b = 2;
@@ -286,7 +286,7 @@ demo();
 
 Output:
 
-```
+```text
 1 2 3 4
 1 2 3
 ```
@@ -356,7 +356,7 @@ For example, function parameters, default parameter expressions, and function-bo
 
 Consider:
 
-```
+```js
 function example(value = 10) {
   var count = 20;
   let message = "Hello";
@@ -404,7 +404,7 @@ During parsing and scope analysis, V8 tracks:
 
 For example:
 
-```
+```js
 function calculate() {
   let total = 100;
   let tax = 10;
@@ -434,7 +434,7 @@ A V8 `Context` is a heap object used to store bindings that need to remain acces
 
 For example:
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -487,7 +487,7 @@ The actual storage decision depends on compilation, optimization, escape analysi
 
 ### **Scenario A: Variables that do not escape**
 
-```
+```js
 function calculate() {
   let price = 100;
   let tax = 10;
@@ -504,7 +504,7 @@ A separate heap context is not necessarily required.
 
 ### **Scenario B: Variables captured by closures**
 
-```
+```js
 function createUser() {
   let username = "Alice";
 
@@ -524,7 +524,7 @@ V8 must preserve the captured binding for as long as it remains reachable.
 
 ### **Scenario C: Captured block-scoped variables**
 
-```
+```js
 function test() {
   var x = 10;
 
@@ -564,7 +564,7 @@ V8 has different context types for different runtime purposes.
 
 For example:
 
-```
+```js
 function example() {
   let outer = 10;
 
@@ -596,7 +596,7 @@ You can experiment with V8 bytecode using Node.js.
 
 Create a file called `scope.js`:
 
-```
+```js
 function test() {
   var x = 10;
 
@@ -612,7 +612,7 @@ test();
 
 Run:
 
-```
+```bash
 node --print-bytecode --print-bytecode-filter=test scope.js
 ```
 
@@ -636,7 +636,7 @@ Also, bytecode is an implementation detail and can change between V8 versions.
 
 Let's connect this topic to variable hoisting.
 
-```
+```js
 function example() {
   console.log(a);
   // console.log(b); // ReferenceError
@@ -650,7 +650,7 @@ example();
 
 Output:
 
-```
+```text
 undefined
 ```
 
@@ -678,7 +678,7 @@ There is another interview-level distinction.
 
 In a classic browser script:
 
-```
+```js
 var globalVar = 10;
 let globalLet = 20;
 
@@ -690,7 +690,7 @@ Top-level `var` and top-level lexical declarations are handled differently by th
 
 In an ES module:
 
-```
+```js
 var moduleVar = 10;
 let moduleLet = 20;
 

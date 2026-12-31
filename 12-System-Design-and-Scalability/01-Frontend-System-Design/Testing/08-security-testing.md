@@ -6,7 +6,7 @@ Because JavaScript, DOM trees, local storage, and client-side state are fully ex
 
 ## The Front-End Security Testing Matrix
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    FRONT-END SECURITY TESTING DOMAINS                       │
 │                                                                             │
@@ -130,7 +130,7 @@ test('verify application enforces strict security headers', async ({ page }) => 
 
 A common front-end vulnerability is storing sensitive authentication tokens (e.g., JWTs) in `localStorage` or `sessionStorage`. Any XSS exploit on the domain can read `localStorage` instantly via JavaScript (`localStorage.getItem('jwt')`).
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       TOKEN STORAGE SECURITY PROTOCOL                       │
 │                                                                             │

@@ -28,6 +28,8 @@ const user = { name: "Ada", greet() { return this.name; } };
 const fn = user.greet;
 console.log(user.greet(), fn());
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `"Ada" undefined` (strict mode) — Extracting `user.greet` loses the implicit `this` receiver. Fix with `user.greet.bind(user)`.
-</details>
+

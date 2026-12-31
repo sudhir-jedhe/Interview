@@ -16,7 +16,7 @@ arrB[3] = 20;
 console.log(arrA);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output will be `[{prop1: 42},  {someProp: "also value of array A!"}, 3,4,5]`.
 
@@ -41,8 +41,6 @@ to this object will be copied. This effectively means that arrays arrA and arrB 
 two elements.
 
 This is why changing the property of `arrB[0]` in `arrB` will also change the `arrA[0]`.
-
-</details>
 
 ## Hoisting
 

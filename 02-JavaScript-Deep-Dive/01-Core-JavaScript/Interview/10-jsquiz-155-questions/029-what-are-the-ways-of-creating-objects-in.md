@@ -2,7 +2,7 @@
 
 ## Question 28. What are the ways of creating objects in JavaScript ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 #### Method 1: Function based
 
@@ -68,6 +68,4 @@ employee.getName = function () {
 #### Method 4:\*\* Using `Object.create`
 
 `Object.create(obj)` will create a new object and set the `obj` as its prototype. It’s a modern way to create objects that inherit properties from other objects. `Object.create` function doesn’t run the constructor. You can use `Object.create(null)` when you don’t want your object to inherit the properties of `Object`.
-
-</details>
 

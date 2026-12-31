@@ -6,7 +6,7 @@ Unlike the browser event loop (which maintains a single general task queue), lib
 
 ### The Complete Event Loop Lifecycle
 
-```
+```text
    ┌───────────────────────────────────┐
 ┌─►│ 1. Timers Phase                   │◄── setTimeout(), setInterval()
 │  └─────────────────┬─────────────────┘

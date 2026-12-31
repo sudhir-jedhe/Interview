@@ -84,7 +84,7 @@ async function loadConfig(themeName) {
 
 When an import attribute like `with { type: 'json' }` is specified, the JavaScript engine and host environment (Browser / Node.js) enforce a strict verification lifecycle:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                      Host Fetch Phase                       │
 │  Host downloads file and checks HTTP header:                │

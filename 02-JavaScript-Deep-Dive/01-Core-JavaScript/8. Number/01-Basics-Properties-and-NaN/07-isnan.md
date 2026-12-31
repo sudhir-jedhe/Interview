@@ -48,8 +48,7 @@ console.log(arr.at(-1)); // Accessing the last element using negative indexing.
 
 ---
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```plaintext
 false
@@ -66,6 +65,4 @@ NaN
 NaN
 1
 ```
-
-</details>
 

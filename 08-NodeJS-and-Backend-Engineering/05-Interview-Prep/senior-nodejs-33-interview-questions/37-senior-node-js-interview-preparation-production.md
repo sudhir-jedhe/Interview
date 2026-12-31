@@ -6,15 +6,11 @@ I'll use Express.js and banking application examples, with practical code and in
 
 ## **1. How do you capture diagnostics safely without taking down the service?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In production, diagnostics help us investigate CPU spikes, memory leaks, event-loop blocking and application crashes.
 
 However, diagnostic operations can themselves consume CPU, memory and disk space. So we should capture them carefully.
-
-
-</details>
 
 ### **Types of diagnostics**
 
@@ -132,15 +128,11 @@ I start with low-overhead observability such as CPU, memory, event-loop delay an
 
 ## **2. A route randomly returns "Cannot set headers after they are sent." What causes this and how do you fix it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This error occurs when an Express route attempts to send more than one HTTP response for the same request.
 
 Once the response has been sent, its headers cannot be modified.
-
-
-</details>
 
 ### **Common causes**
 
@@ -253,17 +245,13 @@ This error generally means multiple execution paths are trying to respond to the
 
 ## **3. How do you isolate work using separate processes, queues, or worker threads?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Work isolation means moving expensive or failure-prone operations away from the main HTTP request-processing path.
 
 The objective is to prevent one workload from affecting the responsiveness and availability of other workloads.
 
 There are three common approaches.
-
-
-</details>
 
 ### **A. Worker Threads**
 
@@ -417,8 +405,7 @@ I choose Worker Threads for CPU-intensive operations, separate processes when I 
 
 ## **4. How do you redesign an endpoint using streaming and limits?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Suppose a banking application provides an API to download millions of transaction records.
 
@@ -433,9 +420,6 @@ This creates several problems:
 - Database overload.
 
 I would redesign the endpoint using streaming, pagination and resource limits.
-
-
-</details>
 
 ### **A. Problematic implementation**
 
@@ -575,8 +559,7 @@ I first identify whether the endpoint is interactive or intended for bulk export
 
 ## **5. How do you design circuit breakers, bulkheads and fallbacks?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 These are resilience patterns used to prevent failures in one service from spreading across an entire application.
 
@@ -592,9 +575,6 @@ Suppose our banking API depends on three services:
 ```
 
 If the notification service becomes unavailable, we should not allow it to affect account balance or payment operations.
-
-
-</details>
 
 ### **A. Circuit breaker**
 
@@ -752,15 +732,11 @@ I use circuit breakers to prevent repeated calls to failing dependencies, bulkhe
 
 ## **6. How do you check event-loop delay, thread pool starvation or a stuck DB pool?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 These problems can all cause slow API responses, but their root causes are different.
 
 A senior engineer should distinguish them instead of assuming every slow endpoint is caused by the event loop.
-
-
-</details>
 
 ### **A. Event-loop delay**
 
@@ -883,13 +859,9 @@ I separate these bottlenecks using independent measurements. I monitor event-loo
 
 ## **7. How do you confirm a memory leak vs cache growth vs GC pressure?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 These three conditions can all result in high memory usage, but their causes and solutions are different.
-
-
-</details>
 
 ### **A. Memory leak**
 
@@ -1029,13 +1001,9 @@ I compare memory usage before and after garbage collection under comparable work
 
 ## **8. How do you identify infinite loops, regex backtracking, JSON.stringify hotspots or tight polling?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 All four can cause performance degradation, especially because they can execute synchronously on the Node.js main thread.
-
-
-</details>
 
 ### **A. Infinite loops**
 
@@ -1168,17 +1136,13 @@ I use CPU profiling and event-loop delay monitoring to identify synchronous hots
 
 ## **9. Users report inconsistent results due to caching. How do you set correct cache headers and invalidation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Caching improves performance by avoiding repeated database queries and network requests.
 
 However, incorrect caching can return stale or even another user's data.
 
 For a banking application, customer-specific account information must be handled very carefully.
-
-
-</details>
 
 ### **A. Understand cache layers**
 
@@ -1314,17 +1278,13 @@ I first identify which cache layer is responsible: browser, CDN, reverse proxy, 
 
 ## **10. An endpoint is slow under load. How do you separate DB latency vs CPU blocking vs network issues?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is a very common production troubleshooting scenario.
 
 Suppose `/transactions` normally responds in 200 ms but takes 5 seconds under heavy traffic.
 
 I would break the request into measurable stages rather than immediately assuming the database is slow.
-
-
-</details>
 
 ### **A. Understand the request lifecycle**
 
@@ -1457,15 +1417,11 @@ I break down request latency using distributed tracing and timing instrumentatio
 
 ## **11. Your API is getting abused. What's your layered approach?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 API abuse includes excessive requests, brute-force login attempts, automated scraping, credential stuffing, malicious payloads and denial-of-service attempts.
 
 I use multiple security layers because application-level rate limiting alone cannot stop every type of attack.
-
-
-</details>
 
 ### **Layered API protection**
 
@@ -1599,17 +1555,13 @@ I use defense in depth. At the edge, I use CDN and WAF protection. At the API ga
 
 ## **12. You added an auth middleware, but some routes are bypassing it. How do you diagnose middleware order?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Express executes middleware in the order in which it is registered.
 
 If authentication middleware is registered after a route, that route may execute without authentication.
 
 This is a common Express production security mistake.
-
-
-</details>
 
 ### **A. Incorrect middleware order**
 

@@ -8,7 +8,7 @@ V8 represents each ES module in C++ as a **`SourceTextModule`** heap object. Dur
 
 ### The Three-Phase Lifecycle Context
 
-```
+```text
 1. Construction (Parsing)          2. Instantiation (Linking)             3. Evaluation (Execution)
 ┌───────────────────────────┐      ┌───────────────────────────────┐      ┌───────────────────────────────┐
 │ • Fetch file source       │      │ • Allocate ModuleContext      │      │ • Execute bytecode top-to-bot │
@@ -51,7 +51,7 @@ Because memory slots and pointer links are fully established *before* code evalu
 
 The defining difference between CommonJS and ES Modules in V8 is how variable access compiles into bytecode:
 
-```
+```text
 CommonJS (Value Copy):
 [ Module A ] ───copies value───► [ exports.count = 5 ] ───clones───► [ Consumer (stale if updated) ]
 

@@ -8,7 +8,7 @@ They eliminate the need to manually write API routes (`/api/items`), write fetch
 
 When you define a Server Action using the `'use server'` directive, React and your framework (like Next.js) create an optimized RPC (Remote Procedure Call) endpoint behind the scenes.
 
-```
+```text
 [ Client Component ]  ─── Invokes serverAction(data) ───►  [ Server Endpoint ]
         ▲                                                          │
         │                                                    Executes Mutation

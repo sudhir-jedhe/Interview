@@ -20,7 +20,7 @@ person1.greet.call(person2);
 
 Output:
 
-```
+```text
 Bob
 ```
 

@@ -78,7 +78,7 @@ The viewport meta tag tells the browser how to size and scale the page on mobile
 
 **HTML implementation:**
 
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,7 +112,7 @@ Mobile browsers may use a wider, desktop-like layout viewport and scale the page
 
 ### **HTML**
 
-```
+```html
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
 <nav class="navbar">
@@ -133,7 +133,7 @@ Mobile browsers may use a wider, desktop-like layout viewport and scale the page
 
 ### **CSS**
 
-```
+```css
 * {
   box-sizing: border-box;
 }
@@ -197,7 +197,7 @@ This is a more realistic implementation for a React application.
 
 **ResponsiveNavbar.jsx**
 
-```
+```jsx
 import { useState } from "react";
 import "./ResponsiveNavbar.css";
 
@@ -238,7 +238,7 @@ export default ResponsiveNavbar;
 
 **ResponsiveNavbar.css**
 
-```
+```css
 .navbar {
   display: flex;
   align-items: center;
@@ -321,7 +321,7 @@ It ensures that the browser uses the device's viewport width instead of a wider 
 
 Mobile-first means writing the initial CSS for smaller screens and progressively enhancing the layout for larger screens using `min-width` media queries.
 
-```
+```css
 /* Mobile first */
 .nav-links {
   display: none;
@@ -366,7 +366,7 @@ Fixed widths can cause horizontal scrolling and content overflow on smaller scre
 
 ### **Q11. How would you implement a sticky navigation bar?**
 
-```
+```css
 .navbar {
   position: sticky;
   top: 0;

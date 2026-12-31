@@ -387,7 +387,7 @@ This is a race condition.
 
 Solution: Abort the previous request.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Search({ query }) {
@@ -814,7 +814,7 @@ Common reasons:
 
 Example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = React.useState(0);
 
@@ -1319,7 +1319,7 @@ Other common causes:
 
 Better approach:
 
-```javascript
+```jsx
 function App() {
   const [time, setTime] = React.useState("");
 
@@ -1341,7 +1341,7 @@ Error Boundaries catch errors during rendering and lifecycle methods of descenda
 
 Example:
 
-```javascript
+```jsx
 class ErrorBoundary extends React.Component {
   state = { hasError: false };
 

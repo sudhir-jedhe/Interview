@@ -91,17 +91,13 @@ async function square(num) {
 })();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 4, 9, 16]
 ```
 
 ***
-
-
-</details>
 
 # How It Works
 
@@ -232,8 +228,7 @@ async function asyncMapSafe(
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -245,9 +240,6 @@ async function asyncMapSafe(
 ```
 
 ***
-
-
-</details>
 
 # Sequential Async Map
 
@@ -520,8 +512,7 @@ async function asyncMapSafe(
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -545,9 +536,6 @@ async function asyncMapSafe(
 ```
 
 ***
-
-
-</details>
 
 # 3. `asyncMap` vs `mapLimit`
 

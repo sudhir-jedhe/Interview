@@ -32,8 +32,7 @@ const result = groupBy(people, "age");
 console.log(result);
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 {
@@ -49,9 +48,6 @@ console.log(result);
   ]
 }
 ```
-
-
-</details>
 
 ### Key Details
 
@@ -194,8 +190,7 @@ function groupBy(array, key) {
 console.log(groupBy(people, "age"));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -211,9 +206,6 @@ console.log(groupBy(people, "age"));
   ]
 }
 ```
-
-
-</details>
 
 ### **How does this expression work?**
 
@@ -399,7 +391,7 @@ console.log(groupedOrders.Pending);
 
 In React:
 
-```javascript
+```jsx
 function OrderDashboard({ orders }) {
   const groupedOrders = React.useMemo(() => {
     return Object.groupBy(

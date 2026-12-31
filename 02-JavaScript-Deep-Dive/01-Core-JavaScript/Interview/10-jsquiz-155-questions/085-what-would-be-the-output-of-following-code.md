@@ -23,9 +23,7 @@
 3. [ 2, 4, 8, 12, 16 ] true
 4. [ 2, 4, 8, 12, 16 ] false
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 2, 4, 8, 12, 16 ] true
-
-</details>
 

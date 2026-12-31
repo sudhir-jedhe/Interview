@@ -35,17 +35,13 @@ console.log(incrementer()); // 11
 console.log(incrementer()); // 12
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 11
 12
 ```
-
-
-</details>
 
 ### 2. **Second Implementation:**
 
@@ -77,17 +73,13 @@ console.log(incrementer()); // 11
 console.log(incrementer()); // 12
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 11
 12
 ```
-
-
-</details>
 
 ### Comparison of Both Implementations
 

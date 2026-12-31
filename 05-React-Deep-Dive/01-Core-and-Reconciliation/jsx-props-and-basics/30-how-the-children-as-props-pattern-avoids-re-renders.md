@@ -82,7 +82,7 @@ const wrapperElement = jsx(StatefulWrapper, {
 
 When `StatefulWrapper` re-renders, React Fiber executes `beginWork()`:
 
-```
+```text
 [StatefulWrapper re-renders]
            │
            ▼

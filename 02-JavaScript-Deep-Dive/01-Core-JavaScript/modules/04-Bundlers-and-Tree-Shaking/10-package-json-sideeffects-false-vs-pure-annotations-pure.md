@@ -10,7 +10,7 @@ Unlike older bundlers (like Webpack v1–v3) that wrapped every file in an isola
 
 Rollup's optimization process runs through three primary architectural phases:
 
-```
+```text
 ┌────────────────────────┐      ┌────────────────────────┐      ┌────────────────────────┐
 │ 1. AST Construction   │      │ 2. Symbol Graph & Walk │      │ 3. Scope Hoisting &    │
 │    & Scope Analysis    │ ───► │    (Tree-Shaking)      │ ───► │    Code Generation     │
@@ -36,7 +36,7 @@ Rollup parses every JavaScript module into an AST (using **Acorn**). For each mo
 
 Rollup's tree-shaking is a **liveness-propagation algorithm** (similar to Mark-and-Sweep in garbage collection).
 
-```
+```text
 [ Root Entry Point Exports ]  (Initially marked "Included")
             │
             ▼

@@ -98,7 +98,7 @@ console.log(output);
 
 **Output**:
 
-```js
+```json
 {
   "data_name": "Devtools Tech",
   "data_channel_youtube_link": "bit.ly/devtools-yt",
@@ -257,10 +257,9 @@ console.log(solve(data, 'data'));
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```js
+```json
 {
   "data_name": "Devtools Tech",
   "data_channel_youtube_link": "bit.ly/devtools-yt",
@@ -274,9 +273,6 @@ console.log(solve(data, 'data'));
 ```
 
 ---
-
-
-</details>
 
 ### Comparison Matrix for Object Flattening Patterns
 
@@ -546,7 +542,7 @@ console.log(flattenIterative(input));
 
 Output:
 
-```javascript
+```json
 {
   "user_profile_name": "Alex",
   "user_skills_0": "React",
@@ -761,7 +757,7 @@ const flatData = flattenObject(formData, "form");
 
 Output:
 
-```javascript
+```json
 {
   "form_user_name": "Alex",
   "form_user_address_city": "Pune",

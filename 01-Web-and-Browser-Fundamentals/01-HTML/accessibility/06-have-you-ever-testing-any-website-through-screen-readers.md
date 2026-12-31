@@ -161,7 +161,7 @@ Check:
 
 React implementation:
 
-```javascript
+```jsx
 function LoginForm() {
   return (
     <form>
@@ -234,7 +234,7 @@ React implementation:
 
 For a validation error associated with an individual field:
 
-```javascript
+```html
 <input
   id="username"
   aria-invalid={Boolean(error)}

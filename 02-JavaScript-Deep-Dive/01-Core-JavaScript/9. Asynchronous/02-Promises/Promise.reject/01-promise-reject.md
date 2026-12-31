@@ -44,3 +44,4 @@ promise.catch((reason) => {
 // reason for the rejection to the console. However, you can use the catch()
 // callback function to do whatever you need to do to handle the rejected
 // promise.
+```

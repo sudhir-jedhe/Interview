@@ -4,7 +4,7 @@ For **class components**, you can use `connect` from `react-redux` to map the Re
 
 Example:
 
-```javascript
+```jsx
 // src/components/Counter.js
 import React from "react";
 import { connect } from "react-redux";

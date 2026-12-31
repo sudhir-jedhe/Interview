@@ -11,3 +11,4 @@ const unCommon = ar1.filter(function (i) {
 // 1, 3
 
 const unCommon = ar1.filter((f) => !ar2.includes(f));
+```

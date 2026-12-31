@@ -497,13 +497,13 @@ Useful defenses include:
 
 React escapes normal text rendering:
 
-```javascript
+```html
 <div>{userInput}</div>
 ```
 
 But this can introduce risk:
 
-```javascript
+```html
 <div
   dangerouslySetInnerHTML={{
     __html: userInput,

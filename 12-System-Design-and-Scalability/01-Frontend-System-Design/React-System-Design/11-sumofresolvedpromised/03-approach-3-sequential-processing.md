@@ -60,8 +60,7 @@ const promises = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 async function sumPromises(promises) {
@@ -78,9 +77,6 @@ Output:
 ```
 
 ---
-
-
-</details>
 
 # Interview Optimised Solution
 
@@ -205,8 +201,7 @@ const promises = [
 sumResolvedPromises(promises).then(console.log);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```txt
 60
@@ -221,9 +216,6 @@ Because:
 Rejected promises are ignored.
 
 ---
-
-
-</details>
 
 # Example with Different Delays
 
@@ -471,8 +463,7 @@ const promises = [
 processPromises(promises).then(console.log);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 {
@@ -492,9 +483,6 @@ processPromises(promises).then(console.log);
 ```
 
 ---
-
-
-</details>
 
 # 2. Sum Promises with Concurrency Control
 
@@ -678,8 +666,7 @@ Promise.allSettled(tracked).then(() => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```txt
 P2 resolved => B
@@ -690,9 +677,6 @@ All Done
 ```
 
 ---
-
-
-</details>
 
 # Advanced: Capture Resolution Order Array
 
@@ -780,8 +764,7 @@ async function processPromises(tasks, concurrency = 3) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 {
@@ -801,9 +784,6 @@ async function processPromises(tasks, concurrency = 3) {
 ```
 
 ---
-
-
-</details>
 
 ## Senior Interview Answer
 

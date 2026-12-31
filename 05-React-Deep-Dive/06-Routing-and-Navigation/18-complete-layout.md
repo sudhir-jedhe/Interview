@@ -2303,7 +2303,7 @@ export async function projectLoader({ params, request }) {
 
 ### **Breadcrumb component**
 
-```javascript
+```jsx
 import {
   Link,
   useMatches
@@ -2526,7 +2526,7 @@ export function useLocalStorage(key, initialValue) {
 
 Use it like this:
 
-```javascript
+```jsx
 const [isSidebarOpen, setIsSidebarOpen] =
   useLocalStorage("sidebar_open", true);
 
@@ -2648,7 +2648,7 @@ This can work in some arrangements, but it is clearer to key the actual motion e
 
 ### **Improved **`AnimatedOutlet.jsx`
 
-```javascript
+```jsx
 import { useLocation, useOutlet } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 

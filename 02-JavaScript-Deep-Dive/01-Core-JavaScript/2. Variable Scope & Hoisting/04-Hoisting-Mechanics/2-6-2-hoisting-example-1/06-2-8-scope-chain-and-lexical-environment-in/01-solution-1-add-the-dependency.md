@@ -2,7 +2,7 @@
 
 ### **Solution 1: Add the dependency**
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     console.log(count);

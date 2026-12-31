@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[AutoSuggestionBox/](AutoSuggestionBox/) · [ExecutionOrderDemo/](ExecutionOrderDemo/) · [How does async/](How%20does%20async/) · [Implement a Promise/](Implement%20a%20Promise/) · [Promise Chain/](Promise%20Chain/) · [Promise Pool/](Promise%20Pool/) · [Promise.Finally/](Promise.Finally/) · [Promise.allSettled/](Promise.allSettled/) · [Promise.any/](Promise.any/) · [Promise.merge/](Promise.merge/) · [Promise.reject/](Promise.reject/) · [Promise.resolve/](Promise.resolve/) · [PromiseWithTimeoutDemo/](PromiseWithTimeoutDemo/) · [Promises and async/](Promises%20and%20async/) · [debounce-promise/](debounce-promise/) · [delayAll/](delayAll/) · [output/](output/) · [pauseFunction/](pauseFunction/) · [promise.all/](promise.all/) · [promise.race/](promise.race/) · [resolve Promise after time/](resolve%20Promise%20after%20time/) · [retry/](retry/)
+[AutoSuggestionBox/](AutoSuggestionBox/) · [ExecutionOrderDemo/](ExecutionOrderDemo/) · [How does async/](How%20does%20async/) · [Implement a Promise/](Implement%20a%20Promise/) · [Promise Chain/](Promise%20Chain/) · [Promise Pool/](Promise%20Pool/) · [Promise.Finally/](Promise.Finally/) · [Promise.allSettled/](Promise.allSettled/) · [Promise.any/](Promise.any/) · [Promise.merge/](Promise.merge/) · [Promise.reject/](Promise.reject/) · [Promise.resolve/](Promise.resolve/) · [PromiseWithTimeoutDemo/](PromiseWithTimeoutDemo/) · [Promises and async/](Promises%20and%20async/) · [debounce-promise/](debounce-promise/) · [delayAll/](delayAll/) · [output/](output/README.md) · [pauseFunction/](pauseFunction/) · [promise.all/](promise.all/README.md) · [promise.race/](promise.race/README.md) · [resolve Promise after time/](resolve%20Promise%20after%20time/) · [retry/](retry/)
 
 ## Study Sequence
 

@@ -76,3 +76,4 @@ const solution = (s, n = s.length) => {
   //if no palindrome found
   return false;
 };
+```

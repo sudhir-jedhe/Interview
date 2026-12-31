@@ -7,7 +7,7 @@ JavaScript supports two types of conversion:
 1. **Implicit coercion:** JavaScript automatically converts values when an operation requires it.
 2. **Explicit coercion:** Developers intentionally convert values using functions such as `Number()`, `String()`, and `Boolean()`.
 
-```
+```js
 // Explicit conversion
 Number("100");   // 100
 String(100);     // "100"

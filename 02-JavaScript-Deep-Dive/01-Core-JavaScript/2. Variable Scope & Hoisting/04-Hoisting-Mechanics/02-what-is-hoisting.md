@@ -161,15 +161,11 @@ console.log(name);
 var name = "Sudhir";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
 ```
-
-
-</details>
 
 ### What JavaScript Sees
 
@@ -195,8 +191,7 @@ console.log(name);
 let name = "Sudhir";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -207,9 +202,6 @@ Although `let` is hoisted, it remains in the **Temporal Dead Zone (TDZ)** until 
 
 ***
 
-
-</details>
-
 # 3. `const` Hoisting
 
 ```javascript
@@ -218,8 +210,7 @@ console.log(name);
 const name = "Sudhir";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -229,9 +220,6 @@ Cannot access 'name' before initialization
 Same TDZ behaviour as `let`.
 
 ***
-
-
-</details>
 
 # 4. Function Declaration Hoisting
 
@@ -243,15 +231,11 @@ function greet() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Hello
 ```
-
-
-</details>
 
 ### What JavaScript Sees
 
@@ -277,16 +261,12 @@ var greet = function () {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 TypeError:
 greet is not a function
 ```
-
-
-</details>
 
 ### What JavaScript Sees
 
@@ -326,8 +306,7 @@ const greet = () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -336,9 +315,6 @@ ReferenceError
 Because `const` is in TDZ.
 
 ***
-
-
-</details>
 
 # Most Common Interview Question
 
@@ -354,15 +330,11 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
 ```
-
-
-</details>
 
 ### JavaScript Interprets It As
 
@@ -390,8 +362,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
@@ -400,9 +371,6 @@ test();
 No local variable exists, so JavaScript uses the global `x`.
 
 ***
-
-
-</details>
 
 # Temporal Dead Zone (TDZ)
 
@@ -503,8 +471,7 @@ async function getUser() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Fetching user...
@@ -522,9 +489,6 @@ getUser();
 
 ***
 
-
-</details>
-
 ## 2. Async Function Expression
 
 ```javascript
@@ -535,15 +499,11 @@ var getUser = async function () {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 TypeError: getUser is not a function
 ```
-
-
-</details>
 
 ### What Gets Hoisted
 
@@ -569,8 +529,7 @@ const getUser = async () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -586,9 +545,6 @@ const
 is in the Temporal Dead Zone (TDZ).
 
 ***
-
-
-</details>
 
 # Hoisting with Classes
 
@@ -608,8 +564,7 @@ class User {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -619,9 +574,6 @@ Cannot access 'User' before initialization
 Although the class declaration is hoisted, it remains in the TDZ.
 
 ***
-
-
-</details>
 
 ## Correct Usage
 
@@ -637,17 +589,13 @@ const user = new User();
 console.log(user.name);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Sudhir
 ```
 
 ***
-
-
-</details>
 
 ## Function vs Class Hoisting
 
@@ -697,8 +645,7 @@ x = 10;
 console.log(x);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
@@ -708,9 +655,6 @@ JavaScript creates a global variable automatically.
 
 ***
 
-
-</details>
-
 ## Strict Mode
 
 ```javascript
@@ -719,8 +663,7 @@ JavaScript creates a global variable automatically.
 x = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -730,9 +673,6 @@ x is not defined
 Strict mode prevents accidental globals.
 
 ***
-
-
-</details>
 
 ## Function Inside Blocks
 
@@ -766,8 +706,7 @@ if (true) {
 greet();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -776,9 +715,6 @@ ReferenceError
 Because block-scoped function declarations are not exposed outside the block.
 
 ***
-
-
-</details>
 
 # Popular Interview Questions
 
@@ -902,16 +838,12 @@ const getUser = async () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
 Cannot access 'getUser' before initialization
 ```
-
-
-</details>
 
 ### Why?
 
@@ -941,16 +873,12 @@ var getUser = async () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 TypeError:
 getUser is not a function
 ```
-
-
-</details>
 
 ### Why?
 
@@ -978,17 +906,13 @@ const getUser = async () => {
 getUser().then(console.log);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Sudhir
 ```
 
 ***
-
-
-</details>
 
 # Hoisting with Class Expressions
 
@@ -1022,8 +946,7 @@ const User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -1039,9 +962,6 @@ const User
 is in TDZ.
 
 ***
-
-
-</details>
 
 ## Class Declaration vs Class Expression
 
@@ -1085,8 +1005,7 @@ const User = class Person {
 console.log(User.getName());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Person
@@ -1114,9 +1033,6 @@ ReferenceError
 
 ***
 
-
-</details>
-
 # Hoisting Effects on Variables in Strict Mode
 
 ***
@@ -1129,8 +1045,7 @@ x = 10;
 console.log(x);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
@@ -1144,9 +1059,6 @@ window.x = 10;
 
 ***
 
-
-</details>
-
 ## Strict Mode
 
 ```javascript
@@ -1155,8 +1067,7 @@ window.x = 10;
 x = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -1166,9 +1077,6 @@ x is not defined
 Strict mode prevents accidental globals.
 
 ***
-
-
-</details>
 
 ## `var` in Strict Mode
 
@@ -1180,8 +1088,7 @@ console.log(a);
 var a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
@@ -1190,9 +1097,6 @@ undefined
 Hoisting behaviour remains unchanged.
 
 ***
-
-
-</details>
 
 ## `let` in Strict Mode
 
@@ -1204,8 +1108,7 @@ console.log(a);
 let a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -1214,9 +1117,6 @@ ReferenceError
 Still inside TDZ.
 
 ***
-
-
-</details>
 
 ## `const` in Strict Mode
 
@@ -1228,17 +1128,13 @@ console.log(a);
 const a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
 ```
 
 ***
-
-
-</details>
 
 # Common Interview Comparison
 
@@ -1311,17 +1207,13 @@ var getUser = async function () {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
 
 TypeError: getUser is not a function
 ```
-
-
-</details>
 
 ### What JavaScript Sees
 
@@ -1357,8 +1249,7 @@ let getUser = async function () {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -1368,9 +1259,6 @@ Cannot access 'getUser' before initialization
 Because `let` variables are in the **Temporal Dead Zone (TDZ)**.
 
 ***
-
-
-</details>
 
 ## Async Function Expression with `const`
 
@@ -1382,8 +1270,7 @@ const getUser = async function () {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -1392,9 +1279,6 @@ ReferenceError
 Same TDZ behaviour.
 
 ***
-
-
-</details>
 
 ## Async Function Declaration
 
@@ -1406,17 +1290,13 @@ async function getUser() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 No error ✅
 
 Function declarations are fully hoisted.
 
 ***
-
-
-</details>
 
 # 2. Class Declarations vs Class Expressions
 
@@ -1436,8 +1316,7 @@ class User {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -1447,9 +1326,6 @@ Cannot access 'User' before initialization
 Although the class is hoisted, it stays inside TDZ.
 
 ***
-
-
-</details>
 
 ## Class Expression
 
@@ -1463,8 +1339,7 @@ const User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -1479,9 +1354,6 @@ const User
 has not been initialised yet.
 
 ***
-
-
-</details>
 
 ## Named Class Expression
 
@@ -1548,8 +1420,7 @@ x = 10;
 console.log(x);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
@@ -1563,9 +1434,6 @@ window.x = 10;
 
 ***
 
-
-</details>
-
 ## Strict Mode
 
 ```javascript
@@ -1574,8 +1442,7 @@ window.x = 10;
 x = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -1585,9 +1452,6 @@ x is not defined
 Strict mode prohibits accidental globals.
 
 ***
-
-
-</details>
 
 ## `var` Hoisting
 
@@ -1770,8 +1634,7 @@ const User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -1779,9 +1642,6 @@ Cannot access 'User' before initialization
 ```
 
 ***
-
-
-</details>
 
 ### What Happens Internally
 
@@ -1813,8 +1673,7 @@ class User {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -1835,9 +1694,6 @@ function greet() {}
 classes remain in TDZ.
 
 ***
-
-
-</details>
 
 # Example 3: Function Declaration vs Class Declaration
 
@@ -1889,8 +1745,7 @@ let User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -1899,9 +1754,6 @@ ReferenceError
 `let` variables also have TDZ.
 
 ***
-
-
-</details>
 
 # Example 5: Class Expression Assigned to `var`
 
@@ -1913,8 +1765,7 @@ var User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
@@ -1929,9 +1780,6 @@ var User = undefined;
 is hoisted.
 
 ***
-
-
-</details>
 
 ### Then
 
@@ -1970,8 +1818,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Person
@@ -1991,11 +1838,7 @@ Outside:
 console.log(Person);
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -2004,9 +1847,6 @@ ReferenceError
 The name is scoped only to the class body.
 
 ***
-
-
-</details>
 
 # Visualising TDZ
 
@@ -2069,8 +1909,7 @@ console.log(typeof User);
 class User {}
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -2094,9 +1933,6 @@ Output:
 
 ***
 
-
-</details>
-
 ## Senior Interview Answer
 
 > Class expressions are affected by the Temporal Dead Zone because they are usually assigned to `let` or `const`. Although the variable name is hoisted during compilation, it is not initialised until execution reaches the assignment. Any attempt to access or instantiate the class before that point results in a `ReferenceError`. This differs from function declarations, which are fully initialised during hoisting and can be invoked before their definition.
@@ -2119,16 +1955,12 @@ const fetchUser = async () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
 Cannot access 'fetchUser' before initialization
 ```
-
-
-</details>
 
 ### Why?
 
@@ -2162,8 +1994,7 @@ let fetchUser = async () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -2172,9 +2003,6 @@ ReferenceError
 Same reason: TDZ.
 
 ***
-
-
-</details>
 
 ## Example with `var`
 
@@ -2188,8 +2016,7 @@ var fetchUser = async () => {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
@@ -2207,9 +2034,6 @@ var fetchUser = undefined;
 is hoisted.
 
 ***
-
-
-</details>
 
 # 2. Class Expression Hoisting: `let` vs `var`
 
@@ -2229,8 +2053,7 @@ let User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -2247,9 +2070,6 @@ is inside TDZ.
 
 ***
 
-
-</details>
-
 ## Class Expression with `const`
 
 ```javascript
@@ -2258,8 +2078,7 @@ const user = new User();
 const User = class {};
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -2268,9 +2087,6 @@ ReferenceError
 Same behaviour.
 
 ***
-
-
-</details>
 
 ## Class Expression with `var`
 
@@ -2282,8 +2098,7 @@ var User = class {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 undefined
@@ -2299,9 +2114,6 @@ is hoisted.
 
 ***
 
-
-</details>
-
 ### Instantiation Example
 
 ```javascript
@@ -2310,8 +2122,7 @@ new User();
 var User = class {};
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 TypeError:
@@ -2325,9 +2136,6 @@ User === undefined
 ```
 
 ***
-
-
-</details>
 
 ## Comparison
 
@@ -2359,8 +2167,7 @@ test();
 console.log(x);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
@@ -2376,9 +2183,6 @@ automatically.
 
 ***
 
-
-</details>
-
 ### Strict Mode
 
 ```javascript
@@ -2391,8 +2195,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError:
@@ -2400,9 +2203,6 @@ x is not defined
 ```
 
 ***
-
-
-</details>
 
 ## Case 2: `var` Hoisting
 
@@ -2526,8 +2326,7 @@ console.log(typeof User);
 class User {}
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError
@@ -2556,9 +2355,6 @@ Output:
 ```
 
 ***
-
-
-</details>
 
 # Final Comparison Table
 

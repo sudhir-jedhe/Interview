@@ -34,3 +34,4 @@ function solve(X, Y) {
 let X = 8,
   Y = 13;
 solve(X, Y);
+```

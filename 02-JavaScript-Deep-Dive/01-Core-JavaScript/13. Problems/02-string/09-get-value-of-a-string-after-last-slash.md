@@ -30,3 +30,4 @@ function GFG_FUN() {
 }
 
 GFG_FUN();
+```

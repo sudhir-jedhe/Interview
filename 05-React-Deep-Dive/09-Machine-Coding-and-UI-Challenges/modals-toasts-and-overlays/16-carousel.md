@@ -1,4 +1,4 @@
-```js
+```jsx
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./index.module.css";
 import { useTransition, animated } from "@react-spring/web";
@@ -113,8 +113,6 @@ const Carousel = () => {
 }
 
 export default Carousel;
-
-
 
 .wrapper {
     display: flex;
@@ -232,7 +230,7 @@ This version fixes timer management and adds:
 
 ### **Carousel.jsx**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 import { useTransition, animated } from "@react-spring/web";
 import styles from "./index.module.css";
@@ -582,8 +580,7 @@ Let's discuss each using your carousel implementation as the starting point.
 
 ## **1. Why is **`setTimeout`** sometimes preferable to **`setInterval`** for a carousel?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `setTimeout` provides better control over scheduling the next slide.
 
@@ -626,13 +623,9 @@ Here, each timeout is scheduled after the current slide changes.
 
 **Senior-level point:** Neither timer guarantees exact timing. Browser scheduling, background throttling, and rendering workload can delay execution.
 
-
-</details>
-
 ## **2. Why should we use functional state updates inside timers?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because timers execute later, they can capture an outdated state value through JavaScript closures.
 
@@ -672,13 +665,9 @@ React calculates the next value using the latest state rather than the value cap
 
 **Interview takeaway:** Use functional state updates when the next state depends on the previous state, especially inside timers, asynchronous callbacks, and event handlers.
 
-
-</details>
-
 ## **3. How do you prevent multiple timers from running simultaneously?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Maintain a timer reference using `useRef` and clear the previous timer before creating a new one.
 
@@ -722,13 +711,9 @@ useEffect(() => {
 
 If the carousel supports manual navigation, pause, resume, and tab visibility, timer management should be centralized rather than scattered across multiple event handlers.
 
-
-</details>
-
 ## **4. What happens when a component unmounts while a timeout is pending?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The pending timeout can still execute unless it is cleared.
 
@@ -767,13 +752,9 @@ What should happen?
 
 The component cleanup should clear the timer so the carousel doesn't continue performing unnecessary work.
 
-
-</details>
-
 ## **5. How would you pause autoplay when the browser tab becomes inactive?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use the browser's Page Visibility API.
 
@@ -832,13 +813,9 @@ useEffect(() => {
 
 A production carousel should also consider user-initiated pause, reduced-motion preferences, and whether the carousel is actually visible on screen.
 
-
-</details>
-
 ## **6. How would you implement infinite looping without animation flicker?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 There are two common approaches.
 
@@ -865,9 +842,6 @@ This works well when the transition library handles entering and leaving slides 
 For a continuous track-style carousel, duplicate the first and last slides.
 
 **Infinite carousel track**
-
-
-</details>
 
 ## **Last**
 
@@ -925,8 +899,7 @@ In production, after changing the index without animation, re-enable the transit
 
 ## **7. How would you support swipe gestures on mobile?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use Pointer Events or touch events to detect horizontal movement.
 
@@ -957,7 +930,7 @@ const handlePointerUp = (event) => {
 
 Attach the handlers:
 
-```javascript
+```jsx
 <div
   className="wrapper"
   onPointerDown={handlePointerDown}
@@ -989,22 +962,15 @@ It allows normal vertical page scrolling while leaving horizontal pointer gestur
 - Don't trigger swipe navigation when the user interacts with buttons or other controls.
 - Support keyboard navigation as well.
 
-
-</details>
-
 ## **8. How would you handle 100 images without downloading all of them immediately?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use lazy loading, responsive images, and image preloading for nearby slides.
 
-
-</details>
-
 **1. Native lazy loading**
 
-```javascript
+```html
 <img
   src={image}
   alt="Product"
@@ -1017,7 +983,7 @@ The browser decides when to fetch the image based on its proximity to the viewpo
 
 **2. Responsive images**
 
-```javascript
+```html
 <img
   src="/images/product-800.jpg"
   srcSet="
@@ -1057,14 +1023,13 @@ For 100 slides, combine lazy loading with pagination, virtualized rendering, or 
 
 ## **9. Why should carousel controls be buttons instead of clickable spans?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A `<button>` provides native keyboard and accessibility behavior.
 
 Your original code:
 
-```javascript
+```jsx
 <span onClick={handleNext}>Next</span>
 ```
 
@@ -1077,7 +1042,7 @@ Problems:
 
 **Correct implementation:**
 
-```javascript
+```jsx
 <button
   type="button"
   onClick={handlePrev}
@@ -1097,7 +1062,7 @@ Problems:
 
 For a carousel with a pause control:
 
-```javascript
+```jsx
 <button
   type="button"
   onClick={() => setIsPlaying((prev) => !prev)}
@@ -1115,13 +1080,9 @@ For a carousel with a pause control:
 - Respect reduced-motion preferences.
 - Consider announcing slide changes appropriately without making every automatic transition excessively disruptive to screen readers.
 
-
-</details>
-
 ## **10. How would you test autoplay and animation behavior using fake timers?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use Jest or Vitest fake timers with React Testing Library.
 
@@ -1171,14 +1132,11 @@ describe("Carousel", () => {
 
 For this test, the component needs accessible slide content, such as:
 
-```javascript
+```html
 <div role="group" aria-roledescription="slide">
   Slide {current + 1}
 </div>
 ```
-
-
-</details>
 
 ### **What should you test?**
 

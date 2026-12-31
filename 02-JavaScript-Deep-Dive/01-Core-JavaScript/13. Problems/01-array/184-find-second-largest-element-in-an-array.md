@@ -103,4 +103,4 @@ const number = [10, 10 , 10];
 // Output: The second largest element is 34 
 console.log(findSecondLargestUsingIteration(numbers)); 
 console.log(findSecondLargestUsingIteration(number));
-
+```

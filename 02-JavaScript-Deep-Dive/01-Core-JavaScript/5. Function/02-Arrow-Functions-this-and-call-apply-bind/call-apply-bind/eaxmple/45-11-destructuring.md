@@ -14,8 +14,7 @@ const { show } = obj;
 show();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -24,7 +23,4 @@ undefined
 Destructuring extracts the function without its object context.
 
 ---
-
-
-</details>
 

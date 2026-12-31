@@ -2,23 +2,18 @@
 
 ### Q1. What is Memoization?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Caching previously computed results
 to avoid unnecessary recalculation.
 ```
 
-
-</details>
-
 ***
 
 ### Q2. Difference Between useMemo and useCallback?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 useMemo → Memoizes a Value
@@ -26,15 +21,11 @@ useMemo → Memoizes a Value
 useCallback → Memoizes a Function
 ```
 
-
-</details>
-
 ***
 
 ### Q3. Difference Between React.memo and useMemo?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 React.memo
@@ -44,15 +35,11 @@ useMemo
 → Value-level memoization
 ```
 
-
-</details>
-
 ***
 
 ### Q4. Difference Between React.memo and useCallback?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 React.memo
@@ -61,9 +48,6 @@ React.memo
 useCallback
 → Prevents Function Re-creation
 ```
-
-
-</details>
 
 ***
 

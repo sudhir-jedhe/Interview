@@ -8,19 +8,19 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 0 | 0% |
-| [01-Data-Structures](01-Data-Structures/) | 137 | 4 | 3% |
-| [02-Algorithms](02-Algorithms/) | 21 | 4 | 19% |
-| [03-Regex](03-Regex/) | 110 | 73 | 66% |
-| [04-Archives](04-Archives/) | 1 | 0 | 0% |
+| [01-Data-Structures](01-Data-Structures/README.md) | 137 | 4 | 3% |
+| [02-Algorithms](02-Algorithms/README.md) | 21 | 4 | 19% |
+| [03-Regex](03-Regex/README.md) | 110 | 73 | 66% |
+| [04-Archives](04-Archives/README.md) | 1 | 0 | 0% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | — | 66 | Data Structures, Algorithms & Big-O — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | — | 67 | Data Structures, Algorithms & Big-O — Quick Cheat Sheet |
 | `01-Data-Structures` | [01-flood-fill-algorithm.md](01-Data-Structures/01-flood-fill-algorithm.md) | — | 100 | flood-fill-algorithm |
 | `01-Data-Structures` | [02-k-means.md](01-Data-Structures/02-k-means.md) | — | 62 | k-means |
-| `01-Data-Structures` | [03-containerwithmaxwater.md](01-Data-Structures/03-containerwithmaxwater.md) | — | 178 | containerWithMaxWater |
+| `01-Data-Structures` | [03-containerwithmaxwater.md](01-Data-Structures/03-containerwithmaxwater.md) | — | 179 | containerWithMaxWater |
 | `01-Data-Structures` | [04-leetcode.md](01-Data-Structures/04-leetcode.md) | — | 144 | leetcode |
 | `01-Data-Structures` | [05-dsa-quiz-in-js.md](01-Data-Structures/05-dsa-quiz-in-js.md) | ✅ | 918 | 1. Reverse a Linked List |
 | `01-Data-Structures` | [01-solvesudoku.md](01-Data-Structures/backTracking/01-solvesudoku.md) | — | 147 | solveSudoku |
@@ -50,7 +50,7 @@
 | `01-Data-Structures` | [06-subsets.md](01-Data-Structures/dsa-with-javascript-course-master/%233%20-%20Recursion/06-subsets.md) | — | 30 | 6-subsets |
 | `01-Data-Structures` | [07-factorial.md](01-Data-Structures/dsa-with-javascript-course-master/%233%20-%20Recursion/07-factorial.md) | — | 72 | 1-factorial |
 | `01-Data-Structures` | [README.md](01-Data-Structures/dsa-with-javascript-course-master/%233%20-%20Recursion/README.md) | — | 17 | #3   Recursion |
-| `01-Data-Structures` | [01-generateparenthesis.md](01-Data-Structures/dsa-with-javascript-course-master/%234%20-%20Stacks/01-generateparenthesis.md) | — | 55 | 4.generateParenthesis |
+| `01-Data-Structures` | [01-generateparenthesis.md](01-Data-Structures/dsa-with-javascript-course-master/%234%20-%20Stacks/01-generateparenthesis.md) | — | 56 | 4.generateParenthesis |
 | `01-Data-Structures` | [02-valid-parentheses.md](01-Data-Structures/dsa-with-javascript-course-master/%234%20-%20Stacks/02-valid-parentheses.md) | — | 109 | 2-valid-parentheses |
 | `01-Data-Structures` | [03-reverse-words-in-string.md](01-Data-Structures/dsa-with-javascript-course-master/%234%20-%20Stacks/03-reverse-words-in-string.md) | ✅ | 688 | Ques 1 : Given an input string s, reverse the order of the words |
 | `01-Data-Structures` | [04-stack-implementation.md](01-Data-Structures/dsa-with-javascript-course-master/%234%20-%20Stacks/04-stack-implementation.md) | — | 59 | 0-stack-implementation |
@@ -144,7 +144,7 @@
 | `01-Data-Structures` | [03-reverse-stack-without-using-extra-space.md](01-Data-Structures/stack/03-reverse-stack-without-using-extra-space.md) | — | 81 | reverse-stack-without-using-extra-space |
 | `01-Data-Structures` | [04-linked-list-based-stack.md](01-Data-Structures/stack/04-linked-list-based-stack.md) | — | 82 | Linked list based Stack |
 | `01-Data-Structures` | [05-check-queue-can-sorted-another-queue-using-stack.md](01-Data-Structures/stack/05-check-queue-can-sorted-another-queue-using-stack.md) | — | 87 | check-queue-can-sorted-another-queue-using-stack |
-| `01-Data-Structures` | [06-maskemailnumber.md](01-Data-Structures/stack/06-maskemailnumber.md) | — | 63 | maskEmailNumber |
+| `01-Data-Structures` | [06-maskemailnumber.md](01-Data-Structures/stack/06-maskemailnumber.md) | — | 64 | maskEmailNumber |
 | `01-Data-Structures` | [07-twostacks.md](01-Data-Structures/stack/07-twostacks.md) | — | 96 | twoStacks |
 | `01-Data-Structures` | [08-stack-class.md](01-Data-Structures/stack/08-stack-class.md) | — | 84 | stack class |
 | `01-Data-Structures` | [09-stackusingqueue.md](01-Data-Structures/stack/09-stackusingqueue.md) | — | 141 | stackUsingQueue |
@@ -155,30 +155,30 @@
 | `01-Data-Structures` | [14-implement-stack-and-queue-togethe.md](01-Data-Structures/stack/14-implement-stack-and-queue-togethe.md) | — | 233 | implement-stack-and-queue-togethe |
 | `01-Data-Structures` | [README.md](01-Data-Structures/stack/README.md) | — | 24 | stack |
 | `01-Data-Structures` | [01-tree.md](01-Data-Structures/Tree/01-tree.md) | — | 120 | Tree |
-| `02-Algorithms` | [01-branch-sums.md](02-Algorithms/01-branch-sums.md) | — | 38 | Branch Sums |
+| `02-Algorithms` | [01-branch-sums.md](02-Algorithms/01-branch-sums.md) | — | 39 | Branch Sums |
 | `02-Algorithms` | [02-threenumbersum.md](02-Algorithms/02-threenumbersum.md) | — | 41 | threeNumberSum |
 | `02-Algorithms` | [03-numberofwaystomakechange.md](02-Algorithms/03-numberofwaystomakechange.md) | — | 36 | numberOfWaysToMakeChange |
 | `02-Algorithms` | [04-runlengthencoding.md](02-Algorithms/04-runlengthencoding.md) | — | 39 | runLengthEncoding |
 | `02-Algorithms` | [05-productsum.md](02-Algorithms/05-productsum.md) | — | 39 | productSum |
 | `02-Algorithms` | [06-ismonotonicarrayincreasing.md](02-Algorithms/06-ismonotonicarrayincreasing.md) | — | 54 | isMonotonicArrayIncreasing |
-| `02-Algorithms` | [07-find-successor.md](02-Algorithms/07-find-successor.md) | — | 56 | Find Successor |
+| `02-Algorithms` | [07-find-successor.md](02-Algorithms/07-find-successor.md) | — | 57 | Find Successor |
 | `02-Algorithms` | [08-sortedsquaredarray.md](02-Algorithms/08-sortedsquaredarray.md) | — | 64 | sortedSquaredArray |
 | `02-Algorithms` | [09-depth-first-search.md](02-Algorithms/09-depth-first-search.md) | — | 52 | Depth First Search |
-| `02-Algorithms` | [10-minimumnumberofcoinstomakechange.md](02-Algorithms/10-minimumnumberofcoinstomakechange.md) | — | 56 | minimumNumberOfCoinsToMakeChange |
+| `02-Algorithms` | [10-minimumnumberofcoinstomakechange.md](02-Algorithms/10-minimumnumberofcoinstomakechange.md) | — | 57 | minimumNumberOfCoinsToMakeChange |
 | `02-Algorithms` | [11-binarysearch.md](02-Algorithms/11-binarysearch.md) | — | 85 | binarySearch |
-| `02-Algorithms` | [12-binary-tree-diameter.md](02-Algorithms/12-binary-tree-diameter.md) | — | 72 | Binary Tree Diameter |
-| `02-Algorithms` | [13-height-balanced-binary-tree.md](02-Algorithms/13-height-balanced-binary-tree.md) | — | 77 | Height Balanced Binary Tree |
-| `02-Algorithms` | [14-bst-traversal.md](02-Algorithms/14-bst-traversal.md) | — | 93 | BST Traversal |
-| `02-Algorithms` | [15-invert-binary-tree.md](02-Algorithms/15-invert-binary-tree.md) | — | 132 | Invert binary tree |
-| `02-Algorithms` | [16-moveelementtoend.md](02-Algorithms/16-moveelementtoend.md) | — | 148 | moveElementToEnd |
+| `02-Algorithms` | [12-binary-tree-diameter.md](02-Algorithms/12-binary-tree-diameter.md) | — | 73 | Binary Tree Diameter |
+| `02-Algorithms` | [13-height-balanced-binary-tree.md](02-Algorithms/13-height-balanced-binary-tree.md) | — | 78 | Height Balanced Binary Tree |
+| `02-Algorithms` | [14-bst-traversal.md](02-Algorithms/14-bst-traversal.md) | — | 94 | BST Traversal |
+| `02-Algorithms` | [15-invert-binary-tree.md](02-Algorithms/15-invert-binary-tree.md) | — | 133 | Invert binary tree |
+| `02-Algorithms` | [16-moveelementtoend.md](02-Algorithms/16-moveelementtoend.md) | — | 149 | moveElementToEnd |
 | `02-Algorithms` | [17-binary-search-tree.md](02-Algorithms/17-binary-search-tree.md) | ✅ | 152 | Binary Search Tree |
 | `02-Algorithms` | [18-merge-sorted-array.md](02-Algorithms/18-merge-sorted-array.md) | ✅ | 952 | Standard Approach (New Array) |
 | `02-Algorithms` | [19-blind-75.md](02-Algorithms/19-blind-75.md) | ✅ | 1,139 | 1. Minimum Coins for Change |
 | `02-Algorithms` | [20-blind-75-algorithmic-coding-solutions-js.md](02-Algorithms/20-blind-75-algorithmic-coding-solutions-js.md) | ✅ | 748 | Blind 75 & Algorithmic Coding Solutions (JavaScript) |
 | `02-Algorithms` | [README.md](02-Algorithms/README.md) | — | 38 | Study Guide: 02-Algorithms |
 | `03-Regex` | [01-how-can-i-update-this-tokenizer-to-record-line-and-column.md](03-Regex/01-how-can-i-update-this-tokenizer-to-record-line-and-column.md) | ✅ | 153 | To track source coordinates accurately, you need to monitor newlines (\n) as the cursor mo |
-| `03-Regex` | [02-detect-syntax-errors-for-unclosed-block-comments-without.md](03-Regex/02-detect-syntax-errors-for-unclosed-block-comments-without.md) | ✅ | 258 | Lexer Rules for Unclosed Literals |
-| `03-Regex` | [03-detect-syntax-errors-for-unclosed-block-comments-without.md](03-Regex/03-detect-syntax-errors-for-unclosed-block-comments-without.md) | ✅ | 279 | The Grammar Rule |
+| `03-Regex` | [02-detect-syntax-errors-for-unclosed-block-comments-without.md](03-Regex/02-detect-syntax-errors-for-unclosed-block-comments-without.md) | ✅ | 250 | Lexer Rules for Unclosed Literals |
+| `03-Regex` | [03-detect-syntax-errors-for-unclosed-block-comments-without.md](03-Regex/03-detect-syntax-errors-for-unclosed-block-comments-without.md) | ✅ | 275 | The Grammar Rule |
 | `03-Regex` | [00-intro-preamble.md](03-Regex/04-regex-flags-and-programs/00-intro-preamble.md) | ✅ | 1,537 | Flag Syntax |
 | `03-Regex` | [01-compile-deprecated.md](03-Regex/04-regex-flags-and-programs/01-compile-deprecated.md) | ✅ | 28 | 1. compile() (Deprecated) |
 | `03-Regex` | [02-constructor.md](03-Regex/04-regex-flags-and-programs/02-constructor.md) | ✅ | 25 | 2. constructor |
@@ -205,13 +205,13 @@
 | `03-Regex` | [23-string-prototype-split-regexp.md](03-Regex/04-regex-flags-and-programs/23-string-prototype-split-regexp.md) | ✅ | 22 | 6. String.prototype.split(regexp) |
 | `03-Regex` | [README.md](03-Regex/04-regex-flags-and-programs/README.md) | — | 31 | Regex Flags & Practical Pattern Programs |
 | `03-Regex` | [05-how-can-i-add-jump-control-flow-like-break-continue-and.md](03-Regex/05-how-can-i-add-jump-control-flow-like-break-continue-and.md) | — | 0 | *(empty file)* |
-| `03-Regex` | [06-addcommaaftertwo.md](03-Regex/06-addcommaaftertwo.md) | ✅ | 69 | Example Scenario |
-| `03-Regex` | [07-search-digit-characters.md](03-Regex/07-search-digit-characters.md) | ✅ | 86 | Using \d to match digits in a string: |
+| `03-Regex` | [06-addcommaaftertwo.md](03-Regex/06-addcommaaftertwo.md) | ✅ | 65 | Example Scenario |
+| `03-Regex` | [07-search-digit-characters.md](03-Regex/07-search-digit-characters.md) | ✅ | 78 | Using \d to match digits in a string: |
 | `03-Regex` | [08-includes-case-insensitive.md](03-Regex/08-includes-case-insensitive.md) | ✅ | 54 | Case-insensitive substring matching in JavaScript |
-| `03-Regex` | [09-search-digit-not-between-brackets.md](03-Regex/09-search-digit-not-between-brackets.md) | ✅ | 82 | Code Explanation: |
-| `03-Regex` | [10-return-all-matching-strings-against-a-regular-expression.md](03-Regex/10-return-all-matching-strings-against-a-regular-expression.md) | ✅ | 95 | Part 1: Using search() method on a string |
+| `03-Regex` | [09-search-digit-not-between-brackets.md](03-Regex/09-search-digit-not-between-brackets.md) | ✅ | 74 | Code Explanation: |
+| `03-Regex` | [10-return-all-matching-strings-against-a-regular-expression.md](03-Regex/10-return-all-matching-strings-against-a-regular-expression.md) | ✅ | 91 | Part 1: Using search() method on a string |
 | `03-Regex` | [11-find-the-nonword-characte.md](03-Regex/11-find-the-nonword-characte.md) | ✅ | 115 | 1. Using \W to Match Non-Word Characters |
-| `03-Regex` | [12-regx-replace.md](03-Regex/12-regx-replace.md) | ✅ | 93 | Explanation of the Code |
+| `03-Regex` | [12-regx-replace.md](03-Regex/12-regx-replace.md) | ✅ | 89 | Explanation of the Code |
 | `03-Regex` | [13-find-null-character.md](03-Regex/13-find-null-character.md) | ✅ | 100 | Example 1: Checking for Null Characters (\0) |
 | `03-Regex` | [14-find-newline-character.md](03-Regex/14-find-newline-character.md) | ✅ | 88 | 1. Detecting Newline Characters in a String |
 | `03-Regex` | [15-find-remove-compact-whitespace.md](03-Regex/15-find-remove-compact-whitespace.md) | ✅ | 105 | Working with Whitespace in JavaScript using Regular Expressions |
@@ -221,7 +221,7 @@
 | `03-Regex` | [19-convert-a-string-into-kebab-cas.md](03-Regex/19-convert-a-string-into-kebab-cas.md) | ✅ | 85 | 1. First Solution (Using match and join) |
 | `03-Regex` | [20-detect-browser-or-tab-closing.md](03-Regex/20-detect-browser-or-tab-closing.md) | ✅ | 65 | Code Explanation |
 | `03-Regex` | [21-find-match-that-not-present-at-beginning-or-end-of-a-word.md](03-Regex/21-find-match-that-not-present-at-beginning-or-end-of-a-word.md) | ✅ | 105 | Example 1: Matching the Word "for" with \B |
-| `03-Regex` | [22-replace-last-occurrence.md](03-Regex/22-replace-last-occurrence.md) | ✅ | 84 | Problem |
+| `03-Regex` | [22-replace-last-occurrence.md](03-Regex/22-replace-last-occurrence.md) | ✅ | 80 | Problem |
 | `03-Regex` | [23-detect-touch-screen-device.md](03-Regex/23-detect-touch-screen-device.md) | ✅ | 79 | Explanation of the Code |
 | `03-Regex` | [24-find-vertical-tab-character.md](03-Regex/24-find-vertical-tab-character.md) | ✅ | 101 | Explanation of the Code Using the Vertical Tab Character (\v) |
 | `03-Regex` | [25-check-for-ip-address.md](03-Regex/25-check-for-ip-address.md) | ✅ | 102 | Explanation of Regular Expressions for IP Address Validation |
@@ -243,9 +243,9 @@
 | `03-Regex` | [README.md](03-Regex/37-string-contains-a-valid-url-forma/README.md) | — | 12 | 37-string-contains-a-valid-url-forma — Multiple Solutions (3 Approaches) |
 | `03-Regex` | [38-detect-when-browser-receives-download-in-web-extensio.md](03-Regex/38-detect-when-browser-receives-download-in-web-extensio.md) | ✅ | 106 | Explanation of the Code |
 | `03-Regex` | [39-only-accept-special-formula.md](03-Regex/39-only-accept-special-formula.md) | ✅ | 141 | Regular Expressions Breakdown and Examples |
-| `03-Regex` | [40-how-can-i-add-support-for-single-double-and-backtick.md](03-Regex/40-how-can-i-add-support-for-single-double-and-backtick.md) | ✅ | 191 | Implementation |
+| `03-Regex` | [40-how-can-i-add-support-for-single-double-and-backtick.md](03-Regex/40-how-can-i-add-support-for-single-double-and-backtick.md) | ✅ | 188 | Implementation |
 | `03-Regex` | [41-detect-whether-a-device-is-ios.md](03-Regex/41-detect-whether-a-device-is-ios.md) | ✅ | 157 | 1. Detecting iOS Devices (iPhone, iPad, iPod) |
-| `03-Regex` | [42-how-do-i-add-support-for-single-line-and-multi-line.md](03-Regex/42-how-do-i-add-support-for-single-line-and-multi-line.md) | ✅ | 235 | Implementation |
+| `03-Regex` | [42-how-do-i-add-support-for-single-line-and-multi-line.md](03-Regex/42-how-do-i-add-support-for-single-line-and-multi-line.md) | ✅ | 232 | Implementation |
 | `03-Regex` | [43-common-regexp-cheatsheet.md](03-Regex/43-common-regexp-cheatsheet.md) | ✅ | 313 | Regular Expressions Cheat Sheet |
 | `03-Regex` | [44-evaluate-regexp-and-memberexpression-tokens-in-ast-test.md](03-Regex/44-evaluate-regexp-and-memberexpression-tokens-in-ast-test.md) | ✅ | 308 | 1. Minimal AST Nodes Needed |
 | `03-Regex` | [45-how-do-i-add-blockstatement-and-scoping-rules-to-this.md](03-Regex/45-how-do-i-add-blockstatement-and-scoping-rules-to-this.md) | ✅ | 430 | 1. The Scoped Environment |

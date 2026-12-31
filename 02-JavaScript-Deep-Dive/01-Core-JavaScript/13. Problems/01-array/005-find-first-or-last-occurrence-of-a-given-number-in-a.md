@@ -147,3 +147,4 @@ console.log(last(arr, 6));
 Output:
 5
 7
+```

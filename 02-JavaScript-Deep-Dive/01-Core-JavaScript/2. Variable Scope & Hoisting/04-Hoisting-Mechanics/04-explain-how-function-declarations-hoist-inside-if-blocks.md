@@ -132,7 +132,7 @@ Let's break down the execution behavior, scope creation, hoisting, and interview
 
 Consider:
 
-```
+```js
 if (true) {
   function greet() {
     return "Hello";
@@ -162,7 +162,7 @@ The distinction comes from two mechanisms:
 
 In strict mode, a function declared inside a block belongs to that block's lexical environment.
 
-```
+```js
 "use strict";
 
 console.log(typeof greet); // undefined
@@ -200,7 +200,7 @@ The function declaration belongs exclusively to the block.
 
 ### **What happens before the declaration line?**
 
-```
+```js
 "use strict";
 
 if (true) {
@@ -216,7 +216,7 @@ This works because block-level function declarations are initialized during bloc
 
 This is different from a function expression assigned to `let` or `const`, which is subject to the Temporal Dead Zone.
 
-```
+```js
 "use strict";
 
 if (true) {
@@ -234,7 +234,7 @@ In legacy non-strict scripts, Annex B.3.3 specifies additional behavior for cert
 
 Consider:
 
-```
+```js
 // Sloppy mode
 
 console.log(typeof greet); // "undefined"
@@ -267,7 +267,7 @@ When execution reaches the block-level function declaration, the compatibility m
 
    Outer compatibility binding exists.
 
-   ```
+   ```text
    typeof greet; // "undefined"
    ```
 
@@ -275,7 +275,7 @@ When execution reaches the block-level function declaration, the compatibility m
 
    The inner function binding is initialized.
 
-   ```
+   ```text
    greet(); // "Hello"
    ```
 
@@ -286,7 +286,7 @@ When execution reaches the block-level function declaration, the compatibility m
 
    The outer binding now refers to the function.
 
-   ```
+   ```text
    greet(); // "Hello"
    ```
 
@@ -294,7 +294,7 @@ One important qualification: Annex B is a web-compatibility specification with c
 
 ## **4. What if the condition is false?**
 
-```
+```js
 // Sloppy browser script
 
 if (false) {
@@ -312,7 +312,7 @@ The outer compatibility binding was created, but the block was never entered and
 
 Compare this with strict mode:
 
-```
+```js
 "use strict";
 
 if (false) {
@@ -330,7 +330,7 @@ In strict mode, no outer `greet` binding exists.
 
 Your mutation example demonstrates an important specification detail.
 
-```
+```js
 // Sloppy mode
 
 function test() {
@@ -371,7 +371,7 @@ This is a common interview trap.
 
 ### **Function declaration**
 
-```
+```js
 "use strict";
 
 if (true) {
@@ -385,13 +385,13 @@ if (true) {
 
 Output:
 
-```
+```text
 Hello
 ```
 
 ### **Function expression using const**
 
-```
+```js
 "use strict";
 
 if (true) {
@@ -414,7 +414,7 @@ Why the difference?
 
 ## **7. What about **`var`**, **`let`**, and **`const`** inside blocks?**
 
-```
+```js
 "use strict";
 
 if (true) {
@@ -448,7 +448,7 @@ ES Modules always execute in strict mode.
 
 Therefore:
 
-```
+```js
 // app.js
 
 if (true) {
@@ -464,7 +464,7 @@ console.log(processData); // ReferenceError
 
 Even if the file does not contain:
 
-```
+```text
 "use strict";
 ```
 
@@ -478,7 +478,7 @@ Your recommendation is correct. For conditional function selection, use `let` or
 
 ### **When the function must be selected conditionally**
 
-```
+```js
 const isAdmin = true;
 
 let handler;
@@ -494,7 +494,7 @@ console.log(handler()); // Admin dashboard
 
 ### **When a function only needs to exist inside a block**
 
-```
+```js
 const isAdmin = true;
 
 if (isAdmin) {

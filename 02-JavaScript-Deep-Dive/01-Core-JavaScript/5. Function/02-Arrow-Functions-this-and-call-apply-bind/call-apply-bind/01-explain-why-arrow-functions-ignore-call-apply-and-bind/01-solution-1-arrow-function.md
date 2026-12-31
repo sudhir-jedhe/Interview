@@ -2,7 +2,7 @@
 
 ### **Solution 1: Arrow function**
 
-```
+```js
 const timer = {
   seconds: 0,
 

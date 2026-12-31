@@ -4,7 +4,7 @@
 
 Avoid comparing floating-point calculations directly with `===` when approximate equality is intended.
 
-```
+```js
 function areApproximatelyEqual(a, b, tolerance = 1e-10) {
   return Math.abs(a - b) < tolerance;
 }
@@ -15,7 +15,7 @@ console.log(areApproximatelyEqual(0.1 + 0.2, 0.3));
 
 For values with very different magnitudes, a relative tolerance may be more appropriate:
 
-```
+```js
 function nearlyEqual(a, b, tolerance = 1e-10) {
   return Math.abs(a - b) <=
     tolerance * Math.max(1, Math.abs(a), Math.abs(b));
@@ -30,7 +30,7 @@ Using ordinary floating-point arithmetic for financial calculations can introduc
 
 ### **Scenario 1: Incorrect currency addition**
 
-```
+```js
 const amount1 = 0.1;
 const amount2 = 0.2;
 
@@ -46,7 +46,7 @@ For financial applications, this can create problems when calculating balances, 
 
 For currencies with two decimal places, store amounts as integer minor units (such as paise or cents).
 
-```
+```js
 const amount1 = 10; // 10 paise
 const amount2 = 20; // 20 paise
 
@@ -58,7 +58,7 @@ console.log(total);
 
 For rupees:
 
-```
+```js
 const amountInPaise = 105050;
 
 const amountInRupees = amountInPaise / 100;
@@ -75,7 +75,7 @@ For currencies with different minor-unit rules, use the appropriate scale.
 
 Suppose a banking application calculates a 7.5% interest amount.
 
-```
+```js
 const principal = 10000;
 const interestRate = 7.5;
 
@@ -100,7 +100,7 @@ Do not rely on arbitrary `toFixed(2)` calls throughout the application.
 
 Suppose an investment dashboard calculates portfolio return percentage.
 
-```
+```js
 const investmentAmount = 0;
 const currentValue = 15000;
 
@@ -115,7 +115,7 @@ The calculation is mathematically undefined for a zero initial investment.
 
 Handle it explicitly:
 
-```
+```js
 function calculateReturnPercentage(initialAmount, currentValue) {
   if (
     !Number.isFinite(initialAmount) ||
@@ -141,7 +141,7 @@ Returning `null` communicates that the percentage cannot be calculated rather th
 
 ### **Scenario 4: API returns an invalid amount**
 
-```
+```js
 const apiResponse = {
   accountBalance: "invalid"
 };
@@ -154,7 +154,7 @@ console.log(balance);
 
 Validate before calculating:
 
-```
+```js
 function parseAmount(value) {
   if (value === null || value === undefined || value === "") {
     return null;
@@ -185,7 +185,7 @@ For production financial applications, also validate the expected currency, scal
 
 When working with integers beyond the safe integer range, JavaScript provides `BigInt`.
 
-```
+```js
 const first = 9007199254740991n;
 const second = 1n;
 
@@ -208,7 +208,7 @@ BigInt supports arbitrary-size integers, subject to available memory and runtime
 
 Example:
 
-```
+```js
 console.log(10n / 3n);
 // 3n
 
@@ -218,14 +218,14 @@ console.log(10 / 3);
 
 Mixing BigInt and Number in arithmetic throws an error:
 
-```
+```js
 console.log(10n + 5);
 // TypeError
 ```
 
 Convert explicitly when appropriate:
 
-```
+```js
 console.log(10n + BigInt(5));
 // 15n
 
@@ -241,7 +241,7 @@ console.log(Number(10n) + 5);
 
 Suppose an investment component calculates percentage growth:
 
-```
+```js
 function InvestmentGrowth({ initialValue, currentValue }) {
   const growth =
     ((currentValue - initialValue) / initialValue) * 100;
@@ -254,7 +254,7 @@ If `initialValue` is zero, React may display `Infinity%`.
 
 **Improved implementation:**
 
-```
+```js
 function InvestmentGrowth({ initialValue, currentValue }) {
   const valid =
     Number.isFinite(initialValue) &&
@@ -278,7 +278,7 @@ function InvestmentGrowth({ initialValue, currentValue }) {
 
 ### **Scenario 2: Prevent invalid values from entering React state**
 
-```
+```jsx
 import { useState } from "react";
 
 function AmountCalculator() {
@@ -316,7 +316,7 @@ Keeping input state as a string preserves the distinction between an empty field
 
 ### **Scenario 3: Prevent invalid API calculations**
 
-```
+```js
 async function calculateAccountRatio() {
   const response = await fetch("/api/account");
 
@@ -353,7 +353,7 @@ The UI should handle `null` as unavailable rather than treating it as a valid ra
 
 No. Number division by zero produces `Infinity`, `-Infinity`, or `NaN`. BigInt division by zero throws a `RangeError`.
 
-```
+```js
 console.log(10 / 0);
 // Infinity
 
@@ -370,7 +370,7 @@ console.log(10n / 0n);
 
 **Q4. How do you check whether a calculation produced Infinity?**
 
-```
+```js
 const result = 10 / 0;
 
 console.log(result === Infinity);
@@ -396,7 +396,7 @@ No. BigInt represents integers and has no `Infinity`, `-Infinity`, or `NaN` valu
 
 **Q8. What happens when Infinity is serialized using JSON?**
 
-```
+```js
 console.log(JSON.stringify({
   amount: Infinity,
   negative: -Infinity,

@@ -586,7 +586,7 @@ Also, `Math` and `JSON` are built-in namespace objects, not constructor-based ob
 
 Modern JavaScript supports non-registered symbols as weak keys in WeakMap and WeakSet, in addition to objects.
 
-```
+```js
 const weakMap = new WeakMap();
 
 const user = { id: 101 };
@@ -611,7 +611,7 @@ Important characteristics:
 
 Its values are signed 64-bit BigInts. Values outside the signed 64-bit range wrap around when stored.
 
-```
+```js
 const values = new BigInt64Array([10n, 20n]);
 
 console.log(values[0] + values[1]); // 30n
@@ -621,7 +621,7 @@ console.log(values[0] + values[1]); // 30n
 
 Avoid assuming that a date-only string represents local midnight.
 
-```
+```js
 const date = new Date("2026-12-31");
 
 console.log(date.toISOString());
@@ -652,7 +652,7 @@ These are important examples to understand for real-world development.
 
 ### **Example 1: Using Set to remove duplicate records**
 
-```
+```js
 const users = [
   { id: 1, name: "Alice" },
   { id: 2, name: "Bob" },
@@ -668,7 +668,7 @@ console.log(uniqueUsers);
 
 Output:
 
-```
+```text
 [
   { id: 1, name: "Alice" },
   { id: 2, name: "Bob" }
@@ -677,7 +677,7 @@ Output:
 
 ### **Example 2: Using Map for efficient lookup**
 
-```
+```js
 const permissions = new Map([
   ["admin", ["read", "write", "delete"]],
   ["user", ["read"]],
@@ -691,7 +691,7 @@ console.log(permissions.get(userRole));
 
 ### **Example 3: Using Date for financial transactions**
 
-```
+```js
 const transaction = {
   amount: 5000,
   date: new Date(),
@@ -702,7 +702,7 @@ console.log(transaction.date.toLocaleDateString("en-IN"));
 
 ### **Example 4: Using RegExp for form validation**
 
-```
+```js
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 console.log(emailRegex.test("user@gmail.com"));
@@ -714,7 +714,7 @@ console.log(emailRegex.test("invalid-email"));
 
 ### **Example 5: Using Promise for API integration**
 
-```
+```js
 function fetchUsers() {
   return fetch("/api/users")
     .then(response => {
@@ -751,8 +751,7 @@ Here are 20 scenario-based questions to prepare from this topic.
 
 1.Why is an array considered an object in JavaScript?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Arrays inherit array-specific methods from Array.prototype, which ultimately inherits from Object.prototype.
 
@@ -869,9 +868,6 @@ Use immutable updates, spread syntax, or suitable immutable state-management tec
 **ANSWER**
 
 It loses or changes values such as undefined, functions, symbols, Dates and BigInts, and fails on circular references.
-
-
-</details>
 
 ## **6. Additional built-in objects you should not miss**
 

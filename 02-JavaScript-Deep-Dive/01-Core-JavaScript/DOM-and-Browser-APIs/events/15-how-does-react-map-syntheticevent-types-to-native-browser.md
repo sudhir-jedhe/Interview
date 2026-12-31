@@ -16,7 +16,7 @@ React normalizes discrepancies across browsers by mapping several native events 
 * **`onMouseEnter` / `onMouseLeave`:** Browsers use non-bubbling `mouseenter`/`mouseleave` or bubbling `mouseover`/`mouseout`. React uses native `mouseover`/`mouseout` listeners at the root, identifies boundaries using Fiber ancestry, and synthesizes `onMouseEnter`/`onMouseLeave` calls without unwanted bubbling.
 * **`onSelect`:** Combines native `selectionchange`, `focus`, `blur`, and `keyup` to reliably detect text selections across textboxes.
 
-```
+```text
 Native Browser Events              React Plugin System              Synthetic Prop
 [ 'input', 'keydown', 'click' ] ──► ChangeEventPlugin   ──────────►  onChange
 [ 'mouseover', 'mouseout' ]     ──► EnterLeavePlugin    ──────────►  onMouseEnter / onMouseLeave
@@ -42,7 +42,7 @@ Every native event registered at the root container is tagged with an internal p
 
 When an event triggers at the DOM root, the execution follows this pipeline:
 
-```
+```text
 Native Event Dispatched
          │
          ▼

@@ -32,7 +32,7 @@ Because these pointers form a linked list rather than relying on JavaScript's ca
 
 Fiber splits the rendering pipeline into two distinct phases:
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │ Render / Reconciliation Phase (Asynchronous)           │
 │ - Work loop traverses Fiber tree                       │
@@ -198,7 +198,7 @@ React traverses the Fiber tree in a **Depth-First Search (DFS)** pattern using a
 * **`beginWork(current, workInProgress, renderLanes)` (Downward phase):** Executes component functions, evaluates hooks, computes new props/state, runs reconciliation/diffing against child elements, and returns the **first child** Fiber node.
 * **`completeWork(current, workInProgress, renderLanes)` (Upward phase):** Executes when reaching a leaf (or when all children are done). Creates or updates host instances (DOM nodes), links DOM parent-child relationships in memory, bubbles up `subtreeFlags`, and moves to the next `sibling` or `return` parent.
 
-```
+```text
        App
         │
        div
@@ -324,7 +324,7 @@ function workLoopConcurrent() {
 
 Imagine React is rendering a low-priority transition (e.g., sorting a massive list) when the user suddenly types into an input field:
 
-```
+```text
 Low-Priority Task (DefaultLane) Running
                 │
                 ▼

@@ -10,7 +10,7 @@ var arrayList = ["a", "b", "c", "d", "e", "f"];
 
 How can we empty the array above?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 There are a couple of ways by which we can empty an array, So let's discuss all the possible way by which we can empty an array.
 
@@ -72,6 +72,4 @@ while (arrayList.length) {
 ```
 
 Above implementation can also empty the array. But not recommended to use often.
-
-</details>
 

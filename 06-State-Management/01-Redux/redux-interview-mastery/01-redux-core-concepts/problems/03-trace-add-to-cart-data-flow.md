@@ -56,7 +56,7 @@ function CartBadge() {
 
 ## Solution — diagram
 
-```
+```js
 [User clicks "Add to cart"]
             |
             v

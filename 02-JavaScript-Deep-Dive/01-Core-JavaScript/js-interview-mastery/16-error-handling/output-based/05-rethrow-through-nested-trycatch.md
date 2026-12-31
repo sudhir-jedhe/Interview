@@ -21,7 +21,7 @@ outer();
 
 **Answer:**
 
-```
+```text
 inner caught, rethrowing
 outer caught: deep
 ```

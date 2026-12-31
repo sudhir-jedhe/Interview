@@ -16,15 +16,11 @@ function execute(fn) {
 execute(obj.show);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
 ```
 
 ---
-
-
-</details>
 

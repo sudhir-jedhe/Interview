@@ -6,7 +6,7 @@ When an error occurs in production, the browser captures a minified stack trace 
 
 ### End-to-End Symbolication Pipeline
 
-```
+```js
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Ingest Minified Error Event                              │
 │    • Stack Frame: `bundle.min.js`, Line: 1, Column: 42135    │
@@ -70,7 +70,7 @@ The `mappings` string is a multi-level hierarchy:
 * **Commas (`,`)** separate distinct **Segments** (mapping points) within that generated line.
 * **Base64 VLQ Characters** encode 1, 4, or 5 integer fields per segment:
 
-```
+```text
 Generated Line 1  ──►  AAAA,  SAASA,  EAATC ;  ◄── Generated Line 2
                       └─┬─┘
                         │
@@ -95,7 +95,7 @@ Because absolute coordinate offsets for a multi-megabyte bundle would produce hu
 
 #### The Bit-Level Layout (6 bits per character)
 
-```
+```text
 ┌──────┬──────────────────────┬─────────┐
 │ B6   │ B5   B4   B3   B2    │ B1      │
 ├──────┼──────────────────────┼─────────┤
@@ -129,7 +129,7 @@ Deltas are stateful and added cumulatively across segments within the file.
 
 Parsing the entire VLQ string on every incoming error would be too slow at scale. Modern symbolication engines (e.g., Sentry's Rust-based **`symbolic`** library) convert the source map into an optimized flat memory-mapped index:
 
-```
+```text
 Generated Coordinate Lookup Table:
 ┌─────────────────────┬──────────────┬───────────────┬────────────────┐
 │ Generated Line:Col  │ Source Index │ Original Line │ Original Col   │

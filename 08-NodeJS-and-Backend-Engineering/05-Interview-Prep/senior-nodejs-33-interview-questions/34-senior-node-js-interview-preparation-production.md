@@ -6,16 +6,12 @@ I'll explain each using practical production scenarios, code examples and interv
 
 ## **1. How do you decide between Cluster and Worker Threads for scaling a Node service?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both `cluster` and `worker_threads` help Node.js utilize multiple CPU cores, but they solve different problems.
 
 - **Cluster:** Runs multiple independent Node.js processes. Useful for scaling HTTP applications across CPU cores.
 - **Worker Threads:** Runs JavaScript in separate threads within one process. Useful for CPU-intensive JavaScript operations.
-
-
-</details>
 
 ### **A. Cluster example**
 
@@ -163,15 +159,11 @@ I choose Cluster or multiple application processes when I want to scale HTTP req
 
 ## **2. What are common causes of event loop blocking, and how do you detect them?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The Node.js event loop executes JavaScript callbacks on the main thread. If a callback performs CPU-intensive synchronous work, the event loop cannot process other callbacks until that work finishes.
 
 This can increase API response times even when the database is healthy.
-
-
-</details>
 
 ### **Common causes**
 
@@ -298,8 +290,7 @@ I first investigate event-loop delay and utilization using Node's `perf_hooks`. 
 
 ## **3. How do you diagnose memory leaks in Node.js in production?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A memory leak occurs when an application retains objects that are no longer needed, preventing garbage collection from reclaiming their memory.
 
@@ -309,9 +300,6 @@ Over time, memory usage grows and may eventually cause:
 - Slow API responses.
 - High memory consumption.
 - Process crashes with out-of-memory errors.
-
-
-</details>
 
 ### **Common causes of memory leaks**
 
@@ -455,15 +443,11 @@ I monitor RSS, heap usage, external memory and garbage collection behavior. If m
 
 ## **4. What metrics do you monitor for Node services beyond CPU and RAM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CPU and memory are important, but they don't provide enough information to understand application health.
 
 For a production Node.js service, I monitor metrics across application performance, event-loop health, dependencies, errors and infrastructure.
-
-
-</details>
 
 ### **Important Node.js metrics**
 

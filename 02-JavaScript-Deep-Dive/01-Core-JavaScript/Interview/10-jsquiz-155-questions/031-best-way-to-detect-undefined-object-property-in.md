@@ -2,7 +2,7 @@
 
 ## Question 30. Best way to detect `undefined` object property in JavaScript
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 > Suppose we have given an object `person`
 
@@ -32,6 +32,4 @@ if (typeof person.salary === "undefined") {
   console.log("salary is undefined here because we haven't declared");
 }
 ```
-
-</details>
 

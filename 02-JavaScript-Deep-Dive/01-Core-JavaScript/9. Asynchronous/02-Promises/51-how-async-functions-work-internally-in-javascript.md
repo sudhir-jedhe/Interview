@@ -88,7 +88,7 @@ JavaScript is single-threaded. When synchronous code hits a long loop, it freeze
 * When the Call Stack becomes completely empty, the Event Loop drains the Microtask Queue.
 * The engine restores the saved Execution Context back onto the Call Stack, restores its local variable scope, and resumes execution right where it paused.
 
-```
+```js
 Synchronous Code Runs
         │
 Hits `await expr`
@@ -153,7 +153,7 @@ console.log('4: Synchronous end');
 
 In traditional Promise chains (`.then(fn)`), whenever an error is thrown inside an asynchronous callback, the original call stack that called `.then()` has already finished and disappeared. The resulting stack trace often shows only internal promise frames:
 
-```
+```text
 Error: Something broke
     at myCallback (app.js:12:9)
     at processTicksAndRejections (internal/process/task_queues.js:95:5)

@@ -93,8 +93,7 @@ console.log(ExtendType.staticSub); // staticSub
 - **Prototype Inheritance**: `ExtendType.prototype` points to `SubType.prototype`, which ensures that instances of `ExtendType` inherit from `SubType`.
 - **Static Method Inheritance**: The static properties and methods of `SuperType` are inherited by `ExtendType`, allowing you to access them via `ExtendType`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ExtendType { name: 'test', forSuper: [ 1, 2 ], from: 'super', forSub: [ 3, 4 ] }
@@ -103,9 +102,6 @@ SubType method
 staticSuper
 staticSub
 ```
-
-
-</details>
 
 ### Breakdown of Output
 

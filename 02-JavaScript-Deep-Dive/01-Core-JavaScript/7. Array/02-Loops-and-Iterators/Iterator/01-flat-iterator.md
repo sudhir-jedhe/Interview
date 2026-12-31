@@ -38,15 +38,11 @@ const arr = [1, 2, [3, 4], [5, [6, [7], 8]], 9, new Set([10, 11])];
 console.log([...flatIterator(arr)]); // [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 ```
-
-
-</details>
 
 ### Key Points
 

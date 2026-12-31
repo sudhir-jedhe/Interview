@@ -50,3 +50,4 @@ export const validateEmailAddress = (email) => {
   // All checks passed, so the email is valid
   return true;
 };
+```

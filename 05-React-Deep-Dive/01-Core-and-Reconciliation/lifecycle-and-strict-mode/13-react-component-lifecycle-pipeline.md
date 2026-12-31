@@ -6,7 +6,7 @@ Understanding this workflow clarifies how data flows, when state updates happen,
 
 ### The React Component Lifecycle Pipeline
 
-```
+```text
  [1. Trigger]        [2. Render Phase]          [3. Commit Phase]         [4. Effects Phase]
   - Initial Mount  ──► - Execute Function Body ──► - Mutate Real DOM  ──► - Run useEffect
   - State Change       - Generate JSX/VDOM        - Update Refs             - Run Side Effects
@@ -114,7 +114,7 @@ export function UserProfile({ userId }: UserProfileProps) {
 
 ### Common Hook Execution Flow
 
-```
+```js
 Render Function Starts
   │
   ├─► useState / useReducer (Reads current state values)

@@ -44,15 +44,11 @@ console.log(lastElement); // Output: 3
 - The last occurrence of `3` is at index `4` (the second element from the end).
 - As soon as we find it, we return `3`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 ```
-
-
-</details>
 
 ### Custom `customFindLast` vs Built-in `findLast`
 

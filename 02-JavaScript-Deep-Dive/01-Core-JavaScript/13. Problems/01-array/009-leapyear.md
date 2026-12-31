@@ -22,3 +22,4 @@ console.log(isLeapYear(2019));
 Output: true;
 true;
 false;
+```

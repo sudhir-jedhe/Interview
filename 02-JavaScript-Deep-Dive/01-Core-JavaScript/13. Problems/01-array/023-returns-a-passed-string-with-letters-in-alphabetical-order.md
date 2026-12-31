@@ -19,3 +19,4 @@ function alpha(str) {
 }
 console.log("taking geeksforgeeks as a string");
 console.log(alpha("geeksforgeeks"));
+```

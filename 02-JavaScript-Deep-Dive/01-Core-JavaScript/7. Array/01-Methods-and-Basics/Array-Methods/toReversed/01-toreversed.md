@@ -10,7 +10,6 @@ console.log(items); // [1, 2, 3]
 console.log([1, , 3].toReversed()); // [3, undefined, 1]
 console.log([1, , 3, 4].toReversed()); // [4, 3, undefined, 1]
 
-
 const arrayLike = {
   length: 3,
   unrelated: "foo",
@@ -41,8 +40,7 @@ console.log(reversed);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [3, 2, 1]
@@ -53,9 +51,6 @@ console.log(arr);
 ⚠️ Original array changed.
 
 ***
-
-
-</details>
 
 ## `toReversed()` (Immutable)
 
@@ -69,8 +64,7 @@ console.log(reversed);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [3, 2, 1]
@@ -81,9 +75,6 @@ console.log(arr);
 ✅ Original array remains unchanged.
 
 ***
-
-
-</details>
 
 # Equivalent Polyfill
 
@@ -106,8 +97,7 @@ console.log(result);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [3, 2, 1]
@@ -116,9 +106,6 @@ console.log(arr);
 ```
 
 ***
-
-
-</details>
 
 # Manual Polyfill (Interview Question)
 
@@ -292,17 +279,13 @@ const reversed =
 console.log(reversed);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "rihduS"
 ```
 
 ***
-
-
-</details>
 
 ### Reverse Words in a Sentence
 
@@ -318,17 +301,13 @@ const result = sentence
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "TypeScript JavaScript React"
 ```
 
 ***
-
-
-</details>
 
 # 2. `toReversed()` with Objects
 
@@ -356,8 +335,7 @@ const reversed =
 console.log(reversed);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -378,9 +356,6 @@ Original array remains:
 ```
 
 ***
-
-
-</details>
 
 # 3. Compare `toReversed()`, `toSorted()`, and `toSpliced()`
 

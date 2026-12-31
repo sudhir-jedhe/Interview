@@ -49,7 +49,7 @@ flowchart LR
 8. [08-javascript-modules.md](01-Fundamentals-and-History/08-javascript-modules.md)
 9. [09-why-are-import-attributes-needed.md](01-Fundamentals-and-History/09-why-are-import-attributes-needed.md)
 10. [11-how-was-the-iife-module-pattern-used-to-create-private.md](01-Fundamentals-and-History/11-how-was-the-iife-module-pattern-used-to-create-private.md)
-- **Subfolders:** [10-monorepo/](01-Fundamentals-and-History/10-monorepo/)
+- **Subfolders:** [10-monorepo/](01-Fundamentals-and-History/10-monorepo/README.md)
 
 ### Lesson 2 — 02-ESM-Execution-and-Top-Level-Await
 1. [01-how-does-top-level-await-work-across-the-es-module.md](02-ESM-Execution-and-Top-Level-Await/01-how-does-top-level-await-work-across-the-es-module.md)
@@ -79,7 +79,7 @@ flowchart LR
 8. [08-tree-shaking.md](04-Bundlers-and-Tree-Shaking/08-tree-shaking.md)
 9. [09-package-json-sideeffects-false-vs-pure-annotations-pure.md](04-Bundlers-and-Tree-Shaking/09-package-json-sideeffects-false-vs-pure-annotations-pure.md)
 10. [10-package-json-sideeffects-false-vs-pure-annotations-pure.md](04-Bundlers-and-Tree-Shaking/10-package-json-sideeffects-false-vs-pure-annotations-pure.md)
-- *…plus 4 more files inside [04-Bundlers-and-Tree-Shaking/](04-Bundlers-and-Tree-Shaking/)*
+- *…plus 4 more files inside [04-Bundlers-and-Tree-Shaking/](04-Bundlers-and-Tree-Shaking/README.md)*
 
 ### Lesson 5 — modules-and-bundlers-senior-guide
 - **Folder Guide:** [modules-and-bundlers-senior-guide/README.md](modules-and-bundlers-senior-guide/README.md)

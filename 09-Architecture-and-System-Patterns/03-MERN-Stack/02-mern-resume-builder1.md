@@ -2,7 +2,7 @@
 
 ## 📁 Project Structure
 
-```
+```text
 resume-builder/
 ├── backend/
 │   ├── config/
@@ -4985,7 +4985,7 @@ describe("GET /api/resumes (Redis Caching)", () => {
 
 ## 🏗️ Architecture Overview
 
-```
+```text
                         ┌─────────────────────────────────────────┐
                         │             Nginx Frontend              │
                         │     React 18 + Redux Toolkit + Vite     │
@@ -5056,7 +5056,7 @@ describe("GET /api/resumes (Redis Caching)", () => {
 
 The GitHub Actions pipeline (`.github/workflows/ci.yml` & `release.yml`) automates test execution, reporting, and deployment on every pull request and push to `main`:
 
-```
+```text
            ┌──────────────────────────────────────────────────┐
            │                  Pull Request                    │
            └────────┬────────────────┬────────────────┬───────┘
@@ -5137,7 +5137,7 @@ Here is the industry-standard blueprint for handling environment variables, Mong
 
 Never store production secrets in `.env` files committed to Git or hardcode them in Dockerfiles. Instead, treat environment variables as dynamic runtime injections provided by your cloud host or key management service (KMS).
 
-```
+```text
                       ┌─────────────────────────────────┐
                       │    GitHub Secrets / Cloud KMS   │
                       │ (AWS Secrets Mgr, Vercel, Vault)│
@@ -5210,7 +5210,7 @@ module.exports = {
 
 Connecting to a cloud database like MongoDB Atlas requires specific production security flags:
 
-```
+```text
 mongodb+srv://<username>:<password>@cluster0.abcde.mongodb.net/resume_builder_prod?retryWrites=true&w=majority&appName=ResumeBuilder
 
 ```

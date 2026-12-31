@@ -35,17 +35,13 @@ console.log(curriedSum(1)(2, 3)(4));    // Output: 10 (arguments passed in multi
 console.log(curriedSum(1)(2)(3)(4));   // Output: 10 (arguments passed one by one)
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10
 10
 10
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -527,7 +523,7 @@ console.log(multiplyByTwo(3, 4)); // 24
 
 Currying can be useful when creating reusable event handlers with predefined configuration.
 
-```javascript
+```jsx
 function handleUpdate(type) {
   return function (id) {
     return function (event) {

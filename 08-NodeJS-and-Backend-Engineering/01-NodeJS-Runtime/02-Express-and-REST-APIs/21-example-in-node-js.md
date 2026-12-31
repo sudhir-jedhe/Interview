@@ -10,7 +10,7 @@ Then, you can create the following components in a React app to demonstrate the 
 
 ### 1. **GET Method** (Retrieve Data)
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -37,7 +37,7 @@ export default GetExample;
 
 ### 2. **POST Method** (Create Data)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -92,7 +92,7 @@ export default PostExample;
 
 ### 3. **PUT Method** (Replace/Update Data)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -147,7 +147,7 @@ export default PutExample;
 
 ### 4. **PATCH Method** (Partial Update)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -191,7 +191,7 @@ export default PatchExample;
 
 ### 5. **DELETE Method** (Delete Data)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -224,7 +224,7 @@ export default DeleteExample;
 
 ### 6. **HEAD Method** (Retrieve Metadata)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -259,7 +259,7 @@ export default HeadExample;
 
 ### 7. **OPTIONS Method** (Retrieve Allowed Methods)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -289,7 +289,7 @@ export default OptionsExample;
 
 Note that the `TRACE` method is generally not supported in most public APIs (due to security reasons) and is rarely used in production environments. It is used for diagnostic purposes.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 

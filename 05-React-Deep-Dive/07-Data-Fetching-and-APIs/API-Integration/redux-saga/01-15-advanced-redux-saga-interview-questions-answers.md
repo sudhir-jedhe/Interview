@@ -6,8 +6,7 @@ These questions are particularly relevant for a Senior React Developer interview
 
 **Scenario:** Header, Profile, and Account Summary components all request the same customer details.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement request deduplication using a combination of Redux state and Saga logic.
 
@@ -64,13 +63,9 @@ function* fetchCustomerSaga(action) {
 
 **Senior-level point:** The loading check and request registration must be coordinated carefully. A plain `takeEvery` worker can allow two workers to pass the loading check before either updates Redux state. For robust deduplication, use a centralized in-flight request registry or a keyed request coordinator.
 
-
-</details>
-
 ## **2. How would you implement API request deduplication in Redux Saga?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would maintain an in-flight request registry using a `Map`, where the key identifies the API request.
 
@@ -108,9 +103,6 @@ function* fetchCustomer(action) {
 ```
 
 **Important:** This simple example prevents duplicate requests but does not let multiple consumers await the same result. A production implementation should coordinate subscribers or use a query cache such as RTK Query or TanStack Query.
-
-
-</details>
 
 ## **3. What is the difference between **`fork`**, **`spawn`**, and **`call`**?**
 
@@ -544,8 +536,7 @@ Production implementations should also handle reconnection, heartbeat/ping-pong,
 
 ## **11. What happens if a Saga worker throws an uncaught exception?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 If a worker throws an error and does not catch it:
 
@@ -571,13 +562,9 @@ function* safeWorker() {
 }
 ```
 
-
-</details>
-
 ## **12. How would you test a Saga without making actual API requests?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use generator step testing or integration testing with mocked HTTP requests.
 
@@ -636,17 +623,13 @@ Other testing tools:
 
 **Senior-level point:** Generator tests verify the effects yielded by the Saga. Integration tests with MSW verify the complete behavior without depending on a real backend.
 
-
-</details>
-
 ## **13. How would you coordinate token refresh across multiple browser tabs?**
 
 **Scenario:** A user opens the banking application in three tabs. The access token expires, and all three tabs receive a 401 response.
 
 **Problem:** All tabs might independently call the refresh API.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 1. Use a shared refresh coordination mechanism.
 2. Use `BroadcastChannel` to communicate authentication status between tabs.
@@ -673,21 +656,17 @@ authChannel.onmessage = event => {
 
 **Security point:** Avoid broadcasting access tokens unnecessarily. With an HttpOnly cookie-based session, tabs can coordinate refresh completion without exposing tokens to JavaScript messages. Server-side refresh-token rotation and reuse detection are also important.
 
-
-</details>
-
 ## **14. How would you prevent duplicate payment submissions?**
 
 **Scenario:** A customer clicks the Pay button multiple times because the API response is slow.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use frontend button disabling, Saga concurrency control, and backend idempotency.
 
 React:
 
-```javascript
+```jsx
 <button
   disabled={loading}
   onClick={() => dispatch({
@@ -741,13 +720,9 @@ api.post('/payments', paymentData, {
 
 Use the same key when retrying the same logical payment. Do not generate a new key for every retry.
 
-
-</details>
-
 ## **15. When would you choose Redux Toolkit Query or TanStack Query instead of Redux Saga?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would choose based on the application's requirements.
 
@@ -769,9 +744,6 @@ I would choose based on the application's requirements.
 * Use Redux Saga when the application needs complex side-effect orchestration, such as multi-step banking workflows, WebSocket coordination, or long-running background processes.
 
 Redux Saga is not automatically the best choice for every API integration. For standard CRUD applications, RTK Query or TanStack Query often requires less boilerplate.
-
-
-</details>
 
 ## **5. Important topics to revise before the interview**
 

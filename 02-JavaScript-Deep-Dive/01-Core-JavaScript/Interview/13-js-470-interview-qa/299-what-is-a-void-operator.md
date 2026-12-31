@@ -11,7 +11,7 @@
 
      Let's display a message without any redirection or reload
 
-     ```javascript
+     ```html
      <a href="javascript:void(alert('Welcome to JS world'))">
        Click here to see a message
      </a>

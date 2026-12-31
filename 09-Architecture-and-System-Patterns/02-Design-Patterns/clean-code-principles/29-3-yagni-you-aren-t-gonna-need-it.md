@@ -33,7 +33,7 @@ These features are not required by the current business requirement.
 
 ### **Example 1: Without YAGNI**
 
-```
+```text
 class UserProfile {
   constructor(config) {
     this.plugins = [];
@@ -66,7 +66,7 @@ Most of this architecture is unnecessary for a simple profile page.
 
 ### **Example 2: With YAGNI**
 
-```
+```js
 function UserProfile({ user }) {
   return (
     <div>

@@ -676,7 +676,7 @@ Streaming slow or non-critical data allows you to render and serve critical UI i
 
 ## 1. How Streaming Data Flow Works
 
-```
+```text
 Server receives request
   │
   ├── 1. Critical data awaited (Fast) ────► Renders HTML Shell & Page Layout

@@ -32,3 +32,4 @@ export const removeDuplicates = (str) => {
 
   return result;
 };
+```

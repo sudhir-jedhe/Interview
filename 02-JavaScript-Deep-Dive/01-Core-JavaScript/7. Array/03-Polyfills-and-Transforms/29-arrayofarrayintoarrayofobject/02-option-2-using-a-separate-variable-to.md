@@ -184,8 +184,7 @@ const rows = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function convertToObjects(headers, rows) {
@@ -218,9 +217,6 @@ Output:
 - Space: O(n × m) for the resulting objects.
 
 This approach is useful for CSV imports, Excel data processing, and API transformations.
-
-
-</details>
 
 ## **5. Alternative: Using reduce()**
 

@@ -81,3 +81,4 @@ function mergeTwo(arr1, arr2) {
 
 mergeTwo(arr1, arr2);
 // [1, 2, 3, 5, 6, 7, 8, 10, 11, 15, 19, 20]
+```

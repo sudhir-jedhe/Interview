@@ -79,7 +79,7 @@ Content-Type: application/json
 
 In distributed networks, API calls frequently encounter transient network disconnects, gateway timeouts ($504$), or connection resets:
 
-```
+```text
 [ Client ] ------------ 1. POST /api/v1/orders ------------> [ Server ]
 [ Client ]                                                   [ Server ] (Order created, charged $50)
 [ Client ] <........... 2. Network Timeout (Dropped) ........ [ Server ]
@@ -95,7 +95,7 @@ Without idempotency protections, the client cannot distinguish between a failure
 
 For non-idempotent methods (`POST` and relative `PATCH`), modern APIs (like Stripe, Adyen, and AWS) use client-generated **Idempotency Keys**.
 
-```
+```jsx
 Client                             API Gateway / Server                       Redis Cache / DB
   |                                          |                                       |
   |--- 1. POST /payments ------------------->|                                       |

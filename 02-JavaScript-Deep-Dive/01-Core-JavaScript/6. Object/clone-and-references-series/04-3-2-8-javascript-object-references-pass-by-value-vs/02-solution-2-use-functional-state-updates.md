@@ -4,7 +4,7 @@
 
 For state updates based on previous state:
 
-```
+```js
 const increment = useCallback(() => {
   setCount((previousCount) => previousCount + 1);
 }, []);
@@ -22,7 +22,7 @@ Component optimization
 
 Wraps a component to allow React to skip rendering it when its props are unchanged according to the comparison.
 
-```
+```js
 const Child = React.memo(ChildComponent);
 ```
 
@@ -32,7 +32,7 @@ Value optimization
 
 Memoizes a calculated value.
 
-```
+```js
 const value = useMemo(() => calculate(), [dependency]);
 ```
 
@@ -42,7 +42,7 @@ Function optimization
 
 Memoizes a function reference.
 
-```
+```js
 const fn = useCallback(() => doSomething(), [dependency]);
 ```
 
@@ -50,7 +50,7 @@ const fn = useCallback(() => doSomething(), [dependency]);
 
 Suppose a banking application displays customer information and transaction details.
 
-```
+```jsx
 import React, { useState } from "react";
 
 const CustomerDetails = React.memo(function CustomerDetails({ customer }) {
@@ -87,7 +87,7 @@ Because `customer` is recreated on every parent render.
 
 ### **Optimized implementation**
 
-```
+```jsx
 import React, { useMemo, useState } from "react";
 
 const CustomerDetails = React.memo(function CustomerDetails({ customer }) {

@@ -42,7 +42,7 @@ Let's examine each trigger.
 
 ### **A. useState update**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -67,7 +67,7 @@ Important: calling a setter does not synchronously update the DOM.
 
 Consider this example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -150,7 +150,7 @@ This is a shallow comparison, not a deep comparison.
 
 For example:
 
-```javascript
+```jsx
 const Child = React.memo(({ user }) => {
   console.log("Child rendered");
   return <p>{user.name}</p>;
@@ -179,7 +179,7 @@ Object.is({ name: "John" }, { name: "John" }); // false
 
 Solution:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -199,7 +199,7 @@ Now the `user` reference remains stable between renders, allowing `React.memo` t
 
 ### **D. Context value changes**
 
-```javascript
+```jsx
 const UserContext = createContext(null);
 
 function Parent() {
@@ -235,7 +235,7 @@ This is a common senior-level interview question.
 
 React provides `useSyncExternalStore` for subscribing to external stores.
 
-```javascript
+```jsx
 const listeners = new Set();
 
 let count = 0;
@@ -287,7 +287,7 @@ Your notes are mostly correct, but let's clarify some subtle cases.
 
 Consider:
 
-```javascript
+```jsx
 function User() {
   const [user, setUser] = useState({
     name: "John",
@@ -379,7 +379,7 @@ const handleClick = useCallback(() => {
 
 ### **Combined example**
 
-```javascript
+```jsx
 const Child = React.memo(function Child({ items, onSelect }) {
   console.log("Child rendered");
 
@@ -506,7 +506,7 @@ React:
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -535,7 +535,7 @@ For React DOM, this can include:
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -586,7 +586,7 @@ When the user types, the input should remain responsive even if filtering takes 
 
 React provides `useTransition` to mark some updates as non-urgent.
 
-```javascript
+```jsx
 function TransactionSearch({ transactions }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("");
@@ -645,7 +645,7 @@ These are the scenarios I would prepare for a senior React interview.
 
 **Problem:**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -665,7 +665,7 @@ function Parent() {
 
 ### **Scenario 2: React.memo doesn't prevent rendering**
 
-```javascript
+```jsx
 const Child = React.memo(() => {
   const theme = useContext(ThemeContext);
 
@@ -679,7 +679,7 @@ const Child = React.memo(() => {
 
 ### **Scenario 3: useCallback doesn't prevent rendering**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -699,17 +699,13 @@ function Parent() {
 
 **Reason:** `useCallback` stabilizes the function reference, but doesn't memoize `Child`.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```javascript
+```jsx
 const Child = React.memo(function Child({ onClick }) {
   return <button onClick={onClick}>Click</button>;
 });
 ```
-
-
-</details>
 
 ### **Scenario 4: Component renders twice in development**
 
@@ -731,7 +727,7 @@ Don't conclude that production will behave identically.
 
 ### **Scenario 5: An effect causes repeated rendering**
 
-```javascript
+```jsx
 function User() {
   const [user, setUser] = useState(null);
 

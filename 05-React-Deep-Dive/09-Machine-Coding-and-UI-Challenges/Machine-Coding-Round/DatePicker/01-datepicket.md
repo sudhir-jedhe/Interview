@@ -49,7 +49,7 @@ components/
 │
 │ └── styles.css
 
-```js
+```jsx
 Core State
 const [
 selectedDate,
@@ -310,7 +310,7 @@ Custom date validation is a common feature highlighted in date picker implementa
 
 React Hook Form Integration
 
-```js
+```jsx
 <Controller
   name="joiningDate"
   control={control}
@@ -371,7 +371,7 @@ function handleKeyDown(event) {
 
 // Accessibility
 
-```js
+```html
 <div
  role="grid"
  aria-label="Date Calendar"
@@ -510,7 +510,7 @@ Enterprise-grade picker implementations typically support validation, keyboard i
    });
    ```
 
-```js
+```jsx
 const [isOpen, setIsOpen] = useState(false);
 
 // TimeField
@@ -529,7 +529,7 @@ function TimeField({ value, onClick }) {
 
 // Hour List
 
-```js
+```jsx
 const hours =
 Array.from(
 { length: 12 },
@@ -559,7 +559,7 @@ Array.from(
 
 // Minute List
 
-```js
+```jsx
 const minutes =
 Array.from(
 { length: 60 },
@@ -591,7 +591,7 @@ Array.from(
 
 // AM / PM Selector
 
-```js
+```jsx
 <select
   value={time.meridiem}
   onChange={(e) =>
@@ -633,7 +633,7 @@ function isHoliday(date) {
 }
 ```
 
-```js
+```jsx
 // Disable Holiday
 function isDisabledDate(
 date
@@ -755,7 +755,7 @@ rowHeight
 }
 ```
 
-```js
+```jsx
 //Year Picker
 function YearPicker() {
   const [scrollTop, setScrollTop] = useState(0);
@@ -924,7 +924,7 @@ export function useTimePicker({ minTime = "09:00", maxTime = "18:00" }) {
 
 Component
 
-```js
+```jsx
 function CustomTimePicker() {
 const {
 value,
@@ -1050,7 +1050,7 @@ function getHoliday(date) {
 
 // Calendar Cell
 
-```js
+```jsx
 function DayCell({
 date
 }) {
@@ -1194,7 +1194,7 @@ rowHeight
 
 // Month Picker
 
-```js
+```jsx
 function MonthPicker() {
   const [scrollTop, setScrollTop] = useState(0);
 
@@ -1349,7 +1349,7 @@ validationError
 }, [value]);
 ```
 
-```js
+```jsx
 
 // Visual Error State
 <input
@@ -1423,7 +1423,7 @@ const holidays = {
 
 // Cell Component
 
-```js
+```jsx
 function HolidayCell({ date }) {
   const holiday = holidays[formatDate(date)];
 

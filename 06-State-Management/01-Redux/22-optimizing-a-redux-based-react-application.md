@@ -92,7 +92,7 @@ Inline functions in JSX cause a new function to be created on each render. This 
 
 #### Example
 
-```javascript
+```jsx
 // Avoid passing inline functions like this
 <Button onClick={() => dispatch(fetchData())} />;
 

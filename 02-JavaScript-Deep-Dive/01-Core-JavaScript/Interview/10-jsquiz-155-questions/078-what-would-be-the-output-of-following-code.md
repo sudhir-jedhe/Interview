@@ -15,9 +15,7 @@
 3. ["100"] 1
 4. ReferenceError: array is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. ["100"] 1
-
-</details>
 

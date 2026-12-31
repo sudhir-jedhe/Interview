@@ -6,7 +6,7 @@ In Vite, **output** refers to how and where your compiled assets are generated w
 
 By default, running `vite build` creates a **`dist/`** directory in your project root with hashed, production-ready assets:
 
-```
+```text
 dist/
 ├── index.html                   # HTML entry with injected asset links
 └── assets/

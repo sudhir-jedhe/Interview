@@ -8,7 +8,7 @@ To create nested circles based on user input in React, you can follow these step
 
 ### Code Implementation
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 const NestedCircles = () => {
@@ -156,7 +156,7 @@ The implementation you provided is a solid starting point! However, there are tw
 
 Below is a refined version where the circles are **hierarchically nested inside each other** using recursion or layout centering, with safe dynamic sizing and color variations:
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 // Recursive Nested Circle Component

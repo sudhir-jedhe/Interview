@@ -51,8 +51,7 @@ window.addEventListener("resize", handleResize);
 
 If a component or feature is no longer needed, the listener may continue executing.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function handleResize() {
@@ -64,9 +63,6 @@ window.addEventListener("resize", handleResize);
 // Remove listener when no longer needed
 window.removeEventListener("resize", handleResize);
 ```
-
-
-</details>
 
 ### **2. Uncleaned setInterval and setTimeout**
 
@@ -82,8 +78,7 @@ const timer = setInterval(() => {
 
 If the timer is no longer needed but continues running, it can cause a leak.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const timer = setInterval(() => {
@@ -102,9 +97,6 @@ const timer = setTimeout(() => {
 
 clearTimeout(timer);
 ```
-
-
-</details>
 
 ### **3. Closures retaining unnecessary references**
 
@@ -144,17 +136,13 @@ element.remove();
 // The variable still references the detached element.
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 element = null;
 ```
 
 This makes the detached element eligible for garbage collection if no other references exist.
-
-
-</details>
 
 ### **5. Unclosed WebSocket connections**
 
@@ -170,17 +158,13 @@ socket.onmessage = (event) => {
 };
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 socket.close();
 ```
 
 Also remove handlers or release references when appropriate.
-
-
-</details>
 
 ### **6. Uncancelled asynchronous operations**
 
@@ -223,7 +207,7 @@ React developers should pay particular attention to `useEffect` cleanup.
 
 **Example: Incorrect implementation**
 
-```javascript
+```jsx
 function Dashboard() {
   useEffect(() => {
     const interval = setInterval(() => {
@@ -239,7 +223,7 @@ The interval continues running even after the component unmounts.
 
 **Correct implementation:**
 
-```javascript
+```jsx
 function Dashboard() {
   useEffect(() => {
     const interval = setInterval(() => {

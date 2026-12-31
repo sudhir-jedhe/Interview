@@ -24,7 +24,7 @@ React supports two common approaches to managing form inputs.
 
 A controlled input receives its value from React state. React state is the source of truth.
 
-```
+```jsx
 import { useState } from "react";
 
 function LoginForm() {
@@ -62,7 +62,7 @@ function LoginForm() {
 
 An uncontrolled input manages its current value in the DOM. React accesses the value using a ref when needed.
 
-```
+```jsx
 import { useRef } from "react";
 
 function LoginForm() {
@@ -203,13 +203,13 @@ React Hook Form (RHF) is widely used for performant React forms.
 
 Install:
 
-```
+```bash
 npm install react-hook-form
 ```
 
 ### **Basic example**
 
-```
+```jsx
 import { useForm } from "react-hook-form";
 
 function CustomerForm() {
@@ -285,7 +285,7 @@ function CustomerForm() {
 
 ### **How does register work?**
 
-```
+```html
 <input {...register("email")} />
 ```
 
@@ -306,7 +306,7 @@ Examples:
 
 Use `Controller` to integrate them.
 
-```
+```jsx
 import { Controller, useForm } from "react-hook-form";
 
 function CountryForm() {
@@ -350,13 +350,13 @@ Formik is a form management library that provides a structured way to handle val
 
 Install:
 
-```
+```bash
 npm install formik
 ```
 
 ### **Basic Formik example**
 
-```
+```jsx
 import { Formik, Form, Field, ErrorMessage } from "formik";
 
 function CustomerForm() {
@@ -454,13 +454,13 @@ For example, a customer registration form may require:
 
 Install:
 
-```
+```bash
 npm install yup
 ```
 
 Define a schema:
 
-```
+```js
 import * as yup from "yup";
 
 export const customerSchema = yup.object({
@@ -488,7 +488,7 @@ export const customerSchema = yup.object({
 
 Formik integration:
 
-```
+```jsx
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { customerSchema } from "./customerSchema";
 
@@ -530,13 +530,13 @@ function CustomerForm() {
 
 Install:
 
-```
+```bash
 npm install zod
 ```
 
 Define a schema:
 
-```
+```js
 import { z } from "zod";
 
 export const customerSchema = z.object({
@@ -560,7 +560,7 @@ export const customerSchema = z.object({
 
 Zod can infer the TypeScript type from the schema:
 
-```
+```ts
 export type CustomerFormData =
   z.infer<typeof customerSchema>;
 ```
@@ -571,13 +571,13 @@ This means the schema and TypeScript type can stay aligned without maintaining s
 
 Install the resolver:
 
-```
+```bash
 npm install @hookform/resolvers
 ```
 
 Implementation:
 
-```
+```tsx
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -658,7 +658,7 @@ Enterprise forms usually need multiple validation strategies.
 
 ### **A. Required-field validation**
 
-```
+```js
 const schema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required")
@@ -667,7 +667,7 @@ const schema = z.object({
 
 ### **B. Length validation**
 
-```
+```js
 const schema = z.object({
   password: z
     .string()
@@ -678,7 +678,7 @@ const schema = z.object({
 
 ### **C. Pattern validation**
 
-```
+```js
 const schema = z.object({
   mobile: z
     .string()
@@ -692,7 +692,7 @@ For international applications, don't assume every phone number has ten digits. 
 
 Scenario: Confirm password must match password.
 
-```
+```js
 const passwordSchema = z
   .object({
     password: z.string().min(8),
@@ -712,7 +712,7 @@ const passwordSchema = z
 
 Scenario: If employment type is `SALARIED`, employer name is required. If employment type is `SELF_EMPLOYED`, business name is required.
 
-```
+```js
 import { z } from "zod";
 
 const employmentSchema = z
@@ -755,7 +755,7 @@ const employmentSchema = z
 
 Scenario: Check whether a username is already registered.
 
-```
+```js
 async function checkUsername(username) {
   const response = await fetch(
     `/api/users/check-username?username=${encodeURIComponent(username)}`
@@ -787,7 +787,7 @@ Do not rely on a username availability check as the final authority: the backend
 
 React Hook Form configuration:
 
-```
+```js
 const methods = useForm({
   mode: "onBlur",
   reValidateMode: "onChange"
@@ -822,7 +822,7 @@ The displayed fields change based on the selected insurance type.
 
 ### **Example using React Hook Form**
 
-```
+```jsx
 import { useForm } from "react-hook-form";
 
 function InsuranceForm() {
@@ -889,7 +889,7 @@ By default, React Hook Form retains values of unmounted fields unless configured
 
 If you want hidden fields to be removed when unmounted:
 
-```
+```js
 const methods = useForm({
   shouldUnregister: true
 });
@@ -919,7 +919,7 @@ React Hook Form provides `useFieldArray`.
 
 ### **Example: Multiple nominees**
 
-```
+```jsx
 import {
   useForm,
   useFieldArray
@@ -1008,7 +1008,7 @@ function NomineeForm() {
 
 ### **Important: Why use **`field.id`** as the React key?**
 
-```
+```html
 {fields.map((field, index) => (
   <div key={field.id}>
     ...
@@ -1033,7 +1033,7 @@ Suppose a customer adds three nominees:
 
 The total allocation must be exactly 100%.
 
-```
+```js
 import { z } from "zod";
 
 const nomineeSchema = z
@@ -1072,7 +1072,7 @@ A dependent dropdown is a dropdown whose options depend on another field's selec
 
 ### **Real-world example: Country → State → City**
 
-```
+```text
 Country
   ├── India
   │     ├── Maharashtra
@@ -1090,7 +1090,7 @@ When the country changes, the state and city selections must be reset or revalid
 
 ### **Example using React Hook Form**
 
-```
+```jsx
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
@@ -1251,7 +1251,7 @@ Common requirements:
 
 ### **Example: React Hook Form with steps**
 
-```
+```jsx
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -1413,7 +1413,7 @@ This is useful because the user may navigate backward without losing previously 
 
 For a long-running loan or insurance application, consider a draft workflow:
 
-```
+```text
 User enters form data
        |
        v
@@ -1437,7 +1437,7 @@ Reset form with saved values
 
 Example:
 
-```
+```js
 const { reset } = useForm();
 
 async function loadDraft(applicationId) {
@@ -1459,7 +1459,7 @@ Large forms can become slow when every input update causes expensive rendering o
 
 With ordinary controlled inputs:
 
-```
+```text
 const [formData, setFormData] = useState({
   name: "",
   email: "",
@@ -1479,13 +1479,13 @@ Avoid subscribing to every field when you only need one value.
 
 Broad subscription:
 
-```
+```js
 const allValues = watch();
 ```
 
 Targeted subscription:
 
-```
+```js
 const employmentType = useWatch({
   control,
   name: "employmentType"
@@ -1496,7 +1496,7 @@ The second approach limits the component's subscription to the field it needs.
 
 ### **C. Isolate form sections**
 
-```
+```js
 function EmploymentSection({ control, register }) {
   const employmentType = useWatch({
     control,
@@ -1532,7 +1532,7 @@ For expensive validation:
 
 ### **E. Use memoization carefully**
 
-```
+```js
 import React from "react";
 
 const FormField = React.memo(function FormField({
@@ -1568,7 +1568,7 @@ For complex editable virtualized forms, pay attention to field registration, foc
 
 If the document-upload section is only needed in the final step, load it separately.
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 
 const DocumentUpload = lazy(
@@ -1606,7 +1606,7 @@ Example: A customer uploads identity and address documents.
 
 ### **Basic file upload**
 
-```
+```jsx
 import { useState } from "react";
 
 function DocumentUpload() {
@@ -1711,7 +1711,7 @@ Authoritative validation, business rules and persistence
 
 ### **Suggested folder structure**
 
-```
+```text
 src/
 ├── components/
 │   └── forms/
@@ -1795,7 +1795,7 @@ Answer: Map backend field errors to form fields using `setError()` in React Hook
 
 Example:
 
-```
+```js
 try {
   await loanService.submit(values);
 } catch (error) {

@@ -18,7 +18,7 @@
 
      2. **Use custom element just like other HTML element:** Declare your custom element as a HTML tag.
 
-     ```javascript
+     ```html
         <body>
              <custom-element>
         </body>

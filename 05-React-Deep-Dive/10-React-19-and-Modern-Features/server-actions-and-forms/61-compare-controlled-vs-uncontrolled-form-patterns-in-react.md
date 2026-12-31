@@ -149,7 +149,7 @@ export function UncontrolledForm() {
 
 ### Choosing the Right Pattern in React 19
 
-```
+```text
 Do you need to update the UI on every single keystroke?
 (e.g., credit card masking, live search autocomplete, character limits)
    │

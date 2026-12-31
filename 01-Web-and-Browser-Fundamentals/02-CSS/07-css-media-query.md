@@ -38,7 +38,7 @@ Sure! Here is a practical **CSS Media Query example** to make a React applicatio
 
 ## **3. Practical React example – Responsive dashboard**
 
-```javascript
+```jsx
 function Dashboard() {
   return (
     <div className="dashboard">

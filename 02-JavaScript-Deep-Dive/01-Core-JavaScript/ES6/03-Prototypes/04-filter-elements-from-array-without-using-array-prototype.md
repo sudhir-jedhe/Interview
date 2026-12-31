@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2634: **Filter Elements fr
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -30,9 +29,6 @@ var filter = function(arr, fn) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

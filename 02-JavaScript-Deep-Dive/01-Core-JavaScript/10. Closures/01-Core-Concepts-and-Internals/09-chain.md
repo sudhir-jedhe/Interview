@@ -100,7 +100,7 @@ console.log(result); // 20
 
 ### Output of Both Examples
 
-```
+```text
 20
 20
 ```

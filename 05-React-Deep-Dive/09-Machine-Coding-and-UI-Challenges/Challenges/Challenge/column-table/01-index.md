@@ -154,7 +154,7 @@ In React:
 - JSX renders the table.
 - Controlled inputs replace direct DOM event listeners.
 
-```javascript
+```jsx
 
 import React, { useMemo, useState } from "react";
 
@@ -297,7 +297,7 @@ React owns the row and column values. The displayed input values always reflect 
 
 **Why use stable keys?**
 
-```javascript
+```html
 <tr key={rowIndex}>
   <td key={columnIndex}>
 ```

@@ -4,7 +4,7 @@ Yes, you can fully automate this workflow. This is commonly referred to as an **
 
 ### High-Level Architecture
 
-```
+```text
 [ Jira Ticket Created & Assigned ]
                │
                ▼ (Webhook)

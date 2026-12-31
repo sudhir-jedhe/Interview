@@ -31,7 +31,7 @@ Each tenant has its own users, settings, data, roles, and permissions.
 
 ## **3.2 Architecture**
 
-```
+```text
                  SaaS Platform
                       |
               Authentication
@@ -53,7 +53,7 @@ Each tenant has its own users, settings, data, roles, and permissions.
 
 ## **3.3 Tenant-aware React architecture**
 
-```
+```text
 src/
 ├── app/
 │   ├── providers/
@@ -74,7 +74,7 @@ src/
 
 ### **Tenant context example**
 
-```
+```jsx
 import { createContext, useContext } from "react";
 
 const TenantContext = createContext(null);
@@ -100,7 +100,7 @@ export function useTenant() {
 
 Usage:
 
-```
+```js
 function Dashboard() {
   const tenant = useTenant();
 
@@ -116,7 +116,7 @@ A user from Tenant A must never access Tenant B's data.
 
 The frontend can send a tenant identifier:
 
-```
+```text
 fetch("/api/reports", {
   headers: {
     "X-Tenant-ID": selectedTenantId
@@ -137,7 +137,7 @@ However, the backend must validate that:
 
 Example:
 
-```
+```js
 const tenantThemes = {
   companyA: {
     primary: "#2563EB",
@@ -152,7 +152,7 @@ const tenantThemes = {
 
 CSS variables:
 
-```
+```css
 :root {
   --primary-color: #2563eb;
 }

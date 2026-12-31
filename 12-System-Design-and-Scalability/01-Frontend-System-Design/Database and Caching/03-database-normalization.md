@@ -8,7 +8,7 @@ When designing front-end systems, understanding normalization—and when to inte
 
 Normalization progresses through sequential levels. Each normal form builds upon the rules of the previous ones.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       THE NORMALIZATION PROGRESSION                         │
 │                                                                             │
@@ -98,7 +98,7 @@ Imagine a raw e-commerce order record sent from a client:
 
 While normalized databases are ideal for write-heavy backend storage, **front-end systems often prefer normalized state on the client and denormalized payloads over the wire.**
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                     FRONT-END DATA FLOW & ARCHITECTURE                      │
 │                                                                             │

@@ -26,7 +26,7 @@ Cache-Control: public, max-age=31536000, immutable
 
 Loading a massive, monolithic JS bundle cripples low-end mobile devices and slower cellular networks when scaling to a broader audience.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    Main Monolithic Bundle                   │
 │                        (2.5 MB JS)                          │

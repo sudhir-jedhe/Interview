@@ -234,7 +234,7 @@ Possible fallback UI:
 
 For this, use an **Error Boundary**.
 
-```javascript
+```jsx
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -294,7 +294,7 @@ It is useful for:
 
 Example:
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function LazySection() {
@@ -349,7 +349,7 @@ I would use:
 
 Example:
 
-```javascript
+```jsx
 function ProductCard({ product }) {
   return (
     <div className="product-card">
@@ -397,84 +397,53 @@ Try these scenario-based questions.
 
 **1. A dashboard has 10 modules, but users typically visit only 2. How would you optimize initial loading?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use route-based or feature-based code splitting with React.lazy() and Suspense. Load modules only when needed.
 
-
-</details>
-
 **2. A lazy-loaded component shows a blank screen when its JavaScript chunk fails. How would you fix it?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Wrap the Suspense boundary in an Error Boundary and provide a retry or recovery UI.
 
-
-</details>
-
 **3. Your homepage hero image is lazy-loaded and LCP has increased. Why?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The browser discovers the critical image too late. Load it eagerly and consider fetchPriority="high".
 
-
-</details>
-
 **4. You have 5000 rows in a table. Is React.lazy enough?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Use pagination or virtualization to reduce the number of mounted rows. Lazy loading is for deferred code or resources.
 
-
-</details>
-
 **5. A component should load only when the user scrolls near it. What would you use?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Intersection Observer, optionally with rootMargin to start loading before the component becomes visible.
 
-
-</details>
-
 **6. Does Suspense automatically handle Axios API loading?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Suspense supports lazy imports and Suspense-enabled data sources. Ordinary Axios requests need explicit loading state unless integrated with a compatible data library.
 
-
-</details>
-
 **7. A user revisits a previously loaded lazy route. Does the browser download the chunk again?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Usually not. The module loader and browser cache can reuse the loaded module and cached assets, subject to cache and deployment behavior.
 
-
-</details>
-
 **8. How would you prevent layout shifts when lazy-loading images?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Set width and height or aspect-ratio and use a placeholder with the same reserved dimensions.
 
 Reset answers
 
 **My recommendation for interview preparation:** Focus especially on route-based code splitting, Suspense vs Error Boundaries, Intersection Observer, lazy loading versus virtualization, and the impact on Core Web Vitals. These demonstrate practical performance knowledge expected from a senior React developer.
-
-</details>
 

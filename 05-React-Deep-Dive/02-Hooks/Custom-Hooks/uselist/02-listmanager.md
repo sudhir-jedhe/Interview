@@ -1,4 +1,4 @@
-```js
+```jsx
 import React, { useState } from 'react';
 import useList from './useList';
 

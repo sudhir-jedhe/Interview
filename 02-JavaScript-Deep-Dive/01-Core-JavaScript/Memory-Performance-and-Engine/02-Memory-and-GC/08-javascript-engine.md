@@ -8,7 +8,7 @@ A JavaScript engine is a specialized virtual machine and execution environment t
 
 Modern engines use **Just-In-Time (JIT) compilation**, combining the fast startup time of an interpreter with the execution speed of compiled machine code:
 
-```
+```text
 JavaScript Code
       │
       ▼
@@ -63,7 +63,7 @@ A JavaScript engine is a specialized virtual machine and execution environment t
 
 Modern engines use **Just-In-Time (JIT) compilation**, combining the fast startup time of an interpreter with the execution speed of compiled machine code:
 
-```
+```text
 JavaScript Code
       │
       ▼
@@ -128,7 +128,7 @@ Modern engines (such as V8’s *Orinoco* GC subsystem) implement **Tri-color Mar
 * **Grey:** Discovered objects that are reachable, but whose referenced child pointers have not yet been evaluated.
 * **Black:** Fully processed objects. The object is reachable, and all its outgoing pointers have been traversed.
 
-```
+```text
        [ GC Roots ]
             │
             ▼
@@ -172,7 +172,7 @@ Marking the entire heap is too expensive to run frequently. Engines exploit the 
 
 The heap is physically segmented into two primary spaces:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                         HEAP MEMORY                         │
 ├──────────────────────────────┬──────────────────────────────┤

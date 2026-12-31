@@ -104,7 +104,7 @@ React Testing Library provides asynchronous queries and utilities.
 
 ### **Example**
 
-```javascript
+```jsx
 import { render, screen } from "@testing-library/react";
 import { it, expect } from "vitest";
 
@@ -229,7 +229,7 @@ Components that depend on global state need their providers during testing.
 
 Context:
 
-```javascript
+```jsx
 import { createContext, useContext } from "react";
 
 export const AuthContext = createContext(null);

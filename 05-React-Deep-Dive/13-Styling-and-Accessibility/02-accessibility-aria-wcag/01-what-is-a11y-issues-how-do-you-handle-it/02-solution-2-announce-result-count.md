@@ -1,6 +1,6 @@
 ### **Solution 2: Announce result count**
 
-```javascript
+```html
 <div role="status" aria-live="polite">
   {results.length} results found.
 </div>

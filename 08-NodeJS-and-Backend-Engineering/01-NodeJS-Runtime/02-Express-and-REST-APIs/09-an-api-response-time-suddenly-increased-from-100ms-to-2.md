@@ -6,7 +6,7 @@ Below is a detailed engineering investigation playbook, followed by a concrete c
 
 ## Part 1: Step-by-Step Investigation Playbook
 
-```
+```text
                          [ 2s Latency Alert Triggered ]
                                        │
             ┌──────────────────────────┴──────────────────────────┐

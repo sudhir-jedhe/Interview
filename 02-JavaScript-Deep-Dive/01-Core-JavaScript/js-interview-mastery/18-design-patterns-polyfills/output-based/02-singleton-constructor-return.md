@@ -17,7 +17,7 @@ console.log(a.value, b.value, a === b);
 
 **Answer:**
 
-```
+```text
 1 1 true
 ```
 

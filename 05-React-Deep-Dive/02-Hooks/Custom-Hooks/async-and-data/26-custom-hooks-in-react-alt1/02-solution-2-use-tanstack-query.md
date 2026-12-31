@@ -464,7 +464,7 @@ function useForm(initialValues) {
 
 Usage:
 
-```javascript
+```jsx
 function EditUser() {
   const [user, setUser] = useState(null);
 
@@ -530,7 +530,7 @@ You need to manage:
 
 ### **Implementation**
 
-```javascript
+```jsx
 import {
   createContext,
   useContext,
@@ -626,7 +626,7 @@ export { AuthProvider, useAuth };
 
 ### **Usage**
 
-```javascript
+```jsx
 function Dashboard() {
   const { user, logout } = useAuth();
 

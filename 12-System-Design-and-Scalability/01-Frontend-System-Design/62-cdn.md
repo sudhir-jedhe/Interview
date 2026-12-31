@@ -574,8 +574,7 @@ Let's use a large-scale banking React application as a practical example.
 
 ## **1. What is CDN cache invalidation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CDN cache invalidation is the process of removing or marking cached content as stale so that users receive updated content from the origin server instead of outdated cached versions.
 
@@ -618,13 +617,9 @@ This requests CloudFront to invalidate those paths.
 
 **Senior-level point:** I prefer content-hashed assets and selective invalidation over invalidating the entire CDN cache after every deployment.
 
-
-</details>
-
 ## **2. What is the difference between CDN caching and browser caching?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both CDN caching and browser caching store resources to avoid repeatedly downloading the same content. However, they operate at different locations.
 
@@ -653,13 +648,9 @@ A user opens a banking dashboard.
 
 **Senior-level point:** Browser caching and CDN caching complement each other. I would configure both carefully to prevent stale application assets.
 
-
-</details>
-
 ## **3. What is an origin server?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An origin server is the original source from which a CDN retrieves content when the requested resource is not available in its cache or requires revalidation.
 
@@ -700,13 +691,9 @@ When a user requests a JavaScript file that isn't cached, CloudFront fetches it 
 
 **Senior-level point:** For a static React application, object storage is often sufficient as the origin. Dynamic API requests can use a separate API origin.
 
-
-</details>
-
 ## **4. What are edge locations?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Edge locations are geographically distributed CDN infrastructure locations that cache and deliver content closer to end users.
 
@@ -739,13 +726,9 @@ CloudFront can serve cached assets from suitable nearby edge locations.
 
 **Senior-level point:** An edge location is not necessarily the origin server or a complete copy of the application. CDN caching behavior depends on the resource, cache policy and request.
 
-
-</details>
-
 ## **5. What is a cache-hit ratio?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Cache-hit ratio measures the percentage of requests that are successfully served from the CDN cache rather than requiring retrieval from the origin.
 
@@ -763,9 +746,6 @@ Suppose CloudFront receives 100,000 cacheable requests.
 \\[ \frac{90,000}{100,000}\times100=90\\% \\]
 
 **Example CDN cache performance**
-
-
-</details>
 
 # **90%**
 
@@ -790,8 +770,7 @@ A high cache-hit ratio is not automatically good if sensitive or frequently chan
 
 ## **6. How does CDN handle cache misses?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A cache miss occurs when the requested resource is not available in the CDN cache or the cached copy cannot be used.
 
@@ -845,18 +824,11 @@ I would configure:
 
 **Senior-level point:** Cache misses are normal. The goal is to optimize cache behavior without compromising content freshness or security.
 
-
-</details>
-
 ## **7. How would you configure AWS CloudFront with a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would deploy the React production build to an AWS S3 bucket and configure CloudFront to distribute the static assets globally.
-
-
-</details>
 
 ### **Architecture**
 
@@ -952,15 +924,11 @@ I would configure an appropriate CloudFront routing or error-response strategy w
 
 ## **8. How do you prevent stale JavaScript bundles after deployment?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use content hashing, proper cache-control headers and safe deployment sequencing.
 
 The most common production issue occurs when the browser receives old HTML that references outdated JavaScript bundles.
-
-
-</details>
 
 ### **Example**
 
@@ -1022,13 +990,9 @@ I would:
 
 ## **9. Can we cache API responses using a CDN?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. CDN services can cache API responses, but caching must be designed carefully according to the data's sensitivity, freshness requirements and authorization model.
-
-
-</details>
 
 ### **Example**
 
@@ -1080,13 +1044,9 @@ However, customer-specific balances should not be placed in a shared CDN cache.
 
 ## **10. How does CDN help during sudden traffic spikes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A CDN helps handle sudden traffic spikes by distributing static content across edge locations instead of sending every request to the origin server.
-
-
-</details>
 
 ### **Without CDN**
 

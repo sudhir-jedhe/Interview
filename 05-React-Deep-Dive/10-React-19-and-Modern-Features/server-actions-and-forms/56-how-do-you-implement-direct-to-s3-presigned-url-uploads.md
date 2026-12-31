@@ -10,7 +10,7 @@ The **direct-to-S3 presigned URL pattern** bypasses server payload limits:
 
 ### Architecture Overview
 
-```
+```text
 [Browser Client] ── 1. getPresignedUrl({ filename, fileType }) ──▶ [Server Action]
                                                                         │ (Calls AWS SDK)
 [Browser Client] ◀─ 2. Returns { presignedUrl, publicUrl, key } ◀───────┘

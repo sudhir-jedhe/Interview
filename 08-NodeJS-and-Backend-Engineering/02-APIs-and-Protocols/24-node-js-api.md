@@ -547,8 +547,7 @@ I'll use practical examples, particularly from a banking application, and includ
 
 ## **1. How does the Node.js Event Loop work?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js uses the V8 JavaScript engine to execute JavaScript on its main thread. The Event Loop allows Node.js to handle asynchronous operations without blocking that thread while waiting for I/O.
 
@@ -612,13 +611,9 @@ The relative order of `setTimeout(..., 0)` and `setImmediate()` at the top level
 
 **Senior-level point:** CPU-intensive synchronous JavaScript blocks the Event Loop. For CPU-heavy work, use Worker Threads, separate worker processes or an external job-processing system.
 
-
-</details>
-
 ## **2. What happens when multiple requests arrive simultaneously?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js can handle multiple concurrent I/O requests using its asynchronous, non-blocking architecture.
 
@@ -666,13 +661,9 @@ Here, the three independent API calls run concurrently rather than waiting for e
 
 **Important:** Concurrent requests do not mean JavaScript executes on multiple threads. CPU-bound JavaScript normally executes one task at a time on the main thread.
 
-
-</details>
-
 ## **3. How do you handle errors in asynchronous APIs?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use `try...catch` with async/await and pass errors to centralized Express error-handling middleware.
 
@@ -712,13 +703,9 @@ Important error categories:
 
 **Senior-level point:** I distinguish operational errors (invalid input, missing records, database unavailable) from programming errors (unexpected bugs). I log useful diagnostic details but never expose stack traces or sensitive information to clients.
 
-
-</details>
-
 ## **4. How do you implement centralized error handling in Express?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Instead of writing error-response logic in every API, I create a common error-handling middleware.
 
@@ -787,9 +774,6 @@ Register this middleware after all routes.
 
 **Senior-level point:** Centralized error handling ensures consistent responses, logging, monitoring and easier debugging.
 
-
-</details>
-
 ## **5. Difference between **`process.nextTick()`**, **`setImmediate()`** and **`setTimeout()`
 
 All three schedule callbacks, but they behave differently.
@@ -844,8 +828,7 @@ The last two can appear in either order at top level.
 
 ## **6. How do you prevent duplicate API requests?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I handle duplicate requests at both frontend and backend levels.
 
@@ -905,18 +888,11 @@ With idempotency:
 
 **Senior-level point:** Idempotency is especially important when clients retry requests after timeouts, because a timeout does not necessarily mean the server failed to process the original request.
 
-
-</details>
-
 ## **7. How do you implement JWT authentication and authorization?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Authentication verifies who the user is. Authorization determines what the authenticated user is allowed to do.
-
-
-</details>
 
 ### **JWT authentication flow**
 
@@ -1007,8 +983,7 @@ app.get(
 
 ## **8. How do you secure REST APIs?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I follow a defense-in-depth approach rather than depending on one security mechanism.
 
@@ -1074,13 +1049,9 @@ GET /api/accounts/ACC202
 
 The backend must verify ownership on every request. This is protection against Broken Object Level Authorization (BOLA).
 
-
-</details>
-
 ## **9. How do you handle 10,000 concurrent API requests?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would not try to handle all 10,000 requests by simply increasing the number of asynchronous functions in one Node.js process.
 
@@ -1125,20 +1096,13 @@ Each worker is a separate Node.js process with its own Event Loop.
 
 **Senior-level point:** 10,000 concurrent connections and 10,000 requests per second are different capacity requirements. I would load-test the application to establish actual throughput and bottlenecks rather than promise a fixed capacity.
 
-
-</details>
-
 ## **10. How do you implement pagination and filtering?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Pagination helps avoid returning thousands of database records in a single API response.
 
 There are two common approaches.
-
-
-</details>
 
 ### **A. Offset-based pagination**
 
@@ -1222,8 +1186,7 @@ Always validate allowed filter fields and values. Never pass arbitrary user-prov
 
 ## **11. How do you optimize slow database queries?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I follow a measurement-first approach.
 
@@ -1272,13 +1235,9 @@ Use MongoDB `explain("executionStats")` to inspect query execution.
 
 **Senior-level point:** An index improves reads but adds storage and write overhead. I would create indexes based on real query patterns, not blindly index every field.
 
-
-</details>
-
 ## **12. How do you implement API rate limiting?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Rate limiting controls how many requests a client can make within a defined time window.
 
@@ -1319,13 +1278,9 @@ For multiple Node.js instances, use a shared store such as Redis. An in-memory c
 
 For banking applications, I would also consider account-based limits, IP-based limits, device signals and progressive delays. Configure trusted proxy handling carefully so clients cannot spoof their IP address.
 
-
-</details>
-
 ## **13. How do you handle database transactions?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A database transaction ensures that multiple database operations succeed or fail together.
 
@@ -1395,13 +1350,9 @@ For production, check the result of both updates and throw an error if either op
 
 **Senior-level point:** Transactions provide atomicity, but they do not automatically solve every concurrency problem. I also consider conditional updates, transaction isolation, write conflicts and retry handling.
 
-
-</details>
-
 ## **14. How do you implement caching using Redis?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Redis is an in-memory data store commonly used for caching frequently accessed information.
 
@@ -1494,13 +1445,9 @@ await redisClient.del(`account:${accountId}`);
 - Avoid caching sensitive financial information without an appropriate security and isolation strategy.
 - Don't use cached balances as the source of truth for financial transactions.
 
-
-</details>
-
 ## **15. How do you structure a scalable Node.js application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I prefer a modular, layered architecture that separates routing, controllers, business logic, database access and infrastructure concerns.
 
@@ -1585,9 +1532,6 @@ Transfer Repository
         v
 Database
 ```
-
-
-</details>
 
 ### **How I would make it scalable**
 

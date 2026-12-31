@@ -7,7 +7,7 @@ Use **Clean Architecture** or **Hexagonal Architecture** principles:
 3. **Infrastructure Layer:** Concrete database implementations, external API clients, message brokers.
 4. **Presentation Layer:** Controllers, routers, CLI handlers.
 
-```
+```text
 src/
 ├── domain/            # Entities, domain exceptions
 ├── use-cases/         # Business logic

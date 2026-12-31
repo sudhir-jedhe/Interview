@@ -121,7 +121,7 @@ Let's understand exactly what happens.
 
 Consider:
 
-```
+```js
 function handleAction(type) {
   switch (type) {
     case "ADD":
@@ -141,7 +141,7 @@ However, JavaScript does not create a separate lexical scope for every `case`.
 
 Conceptually, the switch statement looks like this:
 
-```
+```js
 {
   case "ADD":
     const result = 10 + 20;
@@ -175,7 +175,7 @@ The error is a `SyntaxError`, not a `ReferenceError`, because this is an invalid
 
 ### **What about **`var`**?**
 
-```
+```js
 function handleAction(type) {
   switch (type) {
     case "ADD":
@@ -204,7 +204,7 @@ But `var` can introduce bugs because the variable is shared across cases.
 
 Consider:
 
-```
+```js
 function demoSwitch(step) {
   switch (step) {
     case 1:
@@ -225,7 +225,7 @@ Runtime ReferenceError
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'message' before initialization
 ```
 
@@ -243,7 +243,7 @@ JavaScript establishes the switch block's lexical environment and creates the ne
 
 Conceptually:
 
-```
+```text
 SwitchLexicalEnvironment = {
   message: "<uninitialized>"
 };
@@ -257,7 +257,7 @@ JavaScript evaluates the case expressions and selects `case 2`.
 
 The statement:
 
-```
+```js
 let message = "Hello from case 1";
 ```
 
@@ -265,7 +265,7 @@ is skipped.
 
 **Step 4: Access **`message`
 
-```
+```js
 console.log(message);
 ```
 
@@ -279,7 +279,7 @@ Consider these three examples:
 
 ### **Example A: Reading a variable**
 
-```
+```js
 switch (1) {
   case 1:
     console.log(message); // ReferenceError
@@ -293,7 +293,7 @@ The lexical binding exists, but is uninitialized.
 
 ### **Example B: Assigning a variable**
 
-```
+```js
 switch (1) {
   case 1:
     message = "Updated"; // ReferenceError
@@ -307,7 +307,7 @@ Assignment also requires accessing the binding. An uninitialized lexical binding
 
 ### **Example C: Executing the declaration first**
 
-```
+```js
 switch (1) {
   case 1:
     let message = "Hello";
@@ -330,7 +330,7 @@ The binding has been initialized, so reading it succeeds.
 
 This is a common interview follow-up.
 
-```
+```js
 function demoSwitch(step) {
   switch (step) {
     case 1:
@@ -348,7 +348,7 @@ demoSwitch(1);
 
 Output:
 
-```
+```text
 Case 1: Initialized in case 1
 Case 2: Initialized in case 1
 ```
@@ -359,7 +359,7 @@ Because execution starts in `case 1`, evaluates the `let` declaration, and initi
 
 Compare that with:
 
-```
+```text
 demoSwitch(2);
 ```
 
@@ -371,7 +371,7 @@ This throws a `ReferenceError`, because execution jumps directly to `case 2` and
 
 Use an explicit block for each case:
 
-```
+```js
 function handleAction(type) {
   switch (type) {
     case "ADD": {
@@ -420,7 +420,7 @@ The same approach works with `let`, `const`, classes, and function declarations.
 
 ### **TypeScript reducer example**
 
-```
+```ts
 type Action =
   | { type: "INCREMENT"; step: number }
   | { type: "RESET"; initial: number };
@@ -452,7 +452,7 @@ This is a clean pattern for React reducers because each case has its own local v
 
 No, not when they conflict within the same switch block.
 
-```
+```js
 switch (action) {
   case "ADD":
     let result = 10;
@@ -472,7 +472,7 @@ This is an important qualification to the statement that `var` redeclarations ar
 
 Yes. A class declaration creates a lexical binding and is subject to the TDZ.
 
-```
+```text
 switch (type) {
   case "FIRST":
     class User {}
@@ -486,7 +486,7 @@ switch (type) {
 
 Use separate blocks:
 
-```
+```text
 switch (type) {
   case "FIRST": {
     class User {}
@@ -504,7 +504,7 @@ switch (type) {
 
 They also need care.
 
-```
+```js
 "use strict";
 
 switch (type) {
@@ -534,7 +534,7 @@ Yes. Conceptually, the switch evaluates its discriminant first, then establishes
 
 For example:
 
-```
+```js
 let value = "OUTSIDE";
 
 switch (value) {
@@ -547,7 +547,7 @@ switch (value) {
 
 Output:
 
-```
+```text
 INSIDE
 ```
 
@@ -561,7 +561,7 @@ ESLint provides the `no-case-declarations` rule to catch declarations directly i
 
 Problematic code:
 
-```
+```js
 switch (status) {
   case "SUCCESS":
     const message = "Completed";
@@ -575,7 +575,7 @@ switch (status) {
 
 Recommended code:
 
-```
+```js
 switch (status) {
   case "SUCCESS": {
     const message = "Completed";

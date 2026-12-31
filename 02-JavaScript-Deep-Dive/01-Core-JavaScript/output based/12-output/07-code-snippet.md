@@ -15,8 +15,7 @@ console.log(lion === "🦁");
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 false
@@ -24,9 +23,6 @@ false
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 

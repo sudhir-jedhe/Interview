@@ -98,7 +98,7 @@ One limitation of single-priority models was the inability to run multiple, inde
 
 React reserves **16 discrete Transition Lanes** (`TransitionLane1` through `TransitionLane16`):
 
-```
+```text
 TransitionLanes bitmask:
   0b0000000001111111111111111000000
              └────── 16 bits ──────┘

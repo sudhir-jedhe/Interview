@@ -17,7 +17,7 @@ bound.call(obj2);
 
 Output:
 
-```
+```text
 Alice
 ```
 

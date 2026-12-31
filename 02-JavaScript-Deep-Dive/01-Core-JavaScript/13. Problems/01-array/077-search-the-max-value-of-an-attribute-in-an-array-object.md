@@ -88,3 +88,4 @@ let maxValue = array.reduce((acc, value) => {
 }, 0);
 
 console.log(maxValue);
+```

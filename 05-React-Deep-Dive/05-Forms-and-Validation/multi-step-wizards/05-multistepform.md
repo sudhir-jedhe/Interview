@@ -297,7 +297,6 @@ function DynamicMultiStepForm() {
             </div>
     
 
-
             .form-container {
     max-width: 600px;
     margin: auto;

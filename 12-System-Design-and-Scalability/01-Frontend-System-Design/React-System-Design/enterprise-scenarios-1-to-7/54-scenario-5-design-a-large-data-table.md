@@ -28,7 +28,7 @@ Rendering hundreds of thousands of DOM elements simultaneously can create severe
 
 For example:
 
-```
+```jsx
 {transactions.map(transaction => (
   <TransactionRow
     key={transaction.id}
@@ -41,7 +41,7 @@ If `transactions` contains 100,000 records, React may need to manage an enormous
 
 ## **5.2 Recommended architecture**
 
-```
+```text
 TransactionPage
 │
 ├── TransactionToolbar
@@ -66,13 +66,13 @@ Instead of downloading every transaction, request a limited number of records.
 
 Example API:
 
-```
+```text
 GET /api/transactions?page=1&pageSize=50&sortBy=date&sortOrder=desc
 ```
 
 Response:
 
-```
+```json
 {
   "items": [
     {
@@ -90,7 +90,7 @@ Response:
 
 React state:
 
-```
+```text
 const [page, setPage] = useState(1);
 const [pageSize, setPageSize] = useState(50);
 ```
@@ -103,7 +103,7 @@ For large datasets, filtering and sorting should generally happen on the backend
 
 Example:
 
-```
+```text
 GET /api/transactions
     ?page=1
     &pageSize=50
@@ -137,7 +137,7 @@ Popular libraries:
 
 Example using TanStack Virtual:
 
-```
+```jsx
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -205,7 +205,7 @@ They can be combined. Virtualization alone does not automatically reduce the num
 
 Avoid making an API request for every keystroke.
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function useDebouncedValue(value, delay = 400) {
@@ -225,7 +225,7 @@ function useDebouncedValue(value, delay = 400) {
 
 Usage:
 
-```
+```jsx
 function TransactionSearch() {
   const [search, setSearch] = useState("");
 

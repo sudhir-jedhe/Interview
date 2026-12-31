@@ -476,7 +476,7 @@ app.listen(3000);
 
 **Example: React frontend**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {

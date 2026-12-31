@@ -96,8 +96,7 @@ const filteredCollection = filter(collection, callback);
 console.log(filteredCollection);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -110,9 +109,6 @@ console.log(filteredCollection);
   hobbies: ["reading", "gaming"]
 }
 ```
-
-
-</details>
 
 ### Summary
 
@@ -876,8 +872,7 @@ These questions test your understanding of recursion, object references, JavaScr
 
 ## **1. Why do we need **`WeakMap`** instead of a normal object?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 We use `WeakMap` to track objects that have already been processed during recursive traversal.
 
@@ -921,13 +916,9 @@ Each object is tracked by its identity.
 
 **Interview takeaway:** `WeakMap` is useful when tracking object references without creating unnecessary strong references that could prevent garbage collection.
 
-
-</details>
-
 ## **2. Why must we store the cloned object in **`WeakMap`** before recursion?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because the object might reference itself or another object that eventually references it.
 
@@ -984,13 +975,9 @@ console.log(cloned.manager === cloned); // true
 
 **Interview takeaway:** Register the clone before recursion so that recursive references can find and reuse it.
 
-
-</details>
-
 ## **3. What happens if we store the object after processing its children?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The implementation can enter infinite recursion and eventually throw a `RangeError: Maximum call stack size exceeded`.
 
@@ -1065,13 +1052,9 @@ Process children recursively
 Return clone
 ```
 
-
-</details>
-
 ## **4. How do you preserve circular references?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use a `WeakMap` to maintain a mapping between original objects and their corresponding cloned objects.
 
@@ -1143,13 +1126,9 @@ console.log(cloned.home !== shared); // true
 
 A `WeakMap` handles both.
 
-
-</details>
-
 ## **5. What is the difference between **`Array.isArray()`** and **`typeof`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `typeof` identifies broad JavaScript types, whereas `Array.isArray()` specifically checks whether a value is an array.
 
@@ -1187,13 +1166,9 @@ if (Array.isArray(value)) {
 
 This prevents arrays from accidentally becoming objects with numeric keys.
 
-
-</details>
-
 ## **6. Why does **`typeof null`** return **`"object"`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is a historical JavaScript behavior dating back to the language's early implementation.
 
@@ -1245,13 +1220,9 @@ function isPlainObject(value) {
 
 **Interview takeaway:** Always handle `null` explicitly before recursively processing objects.
 
-
-</details>
-
 ## **7. Why use a **`Symbol`** instead of **`undefined`** as a removal marker?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because `undefined` can be a legitimate value in JavaScript.
 
@@ -1310,13 +1281,9 @@ A `Symbol` provides a unique marker that cannot accidentally collide with normal
 
 **Interview takeaway:** Use a unique sentinel value when a function needs to distinguish a valid value from a control instruction.
 
-
-</details>
-
 ## **8. How would you preserve original array indexes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The `push()` method compacts an array by assigning consecutive indexes.
 
@@ -1381,20 +1348,13 @@ The removed positions become sparse array slots.
 
 **Interview takeaway:** Clarify whether the requirement is to remove array elements or preserve their original positions.
 
-
-</details>
-
 ## **9. How would you support **`Map`**, **`Set`**, and class instances?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 We need to identify each data structure separately and implement its cloning or traversal behavior.
 
 Treating every object as a plain object is incorrect because special objects have internal data that ordinary property iteration does not capture.
-
-
-</details>
 
 ### **A. Support **`Map`
 
@@ -1581,8 +1541,7 @@ For supported structured data, native `structuredClone()` is often a better opti
 
 ## **10. What is the time and space complexity?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For a recursive utility that processes each unique object or array once using a `WeakMap`:
 
@@ -1628,9 +1587,6 @@ The `WeakMap` prevents the same object from being processed repeatedly.
 Without tracking visited objects, recursion can continue indefinitely.
 
 **Senior-level consideration:** Even with cycle detection, deeply nested acyclic input can exceed the JavaScript call-stack limit. For untrusted or extremely deep input, consider an iterative traversal using an explicit stack or queue.
-
-
-</details>
 
 ## **Final revision sheet**
 

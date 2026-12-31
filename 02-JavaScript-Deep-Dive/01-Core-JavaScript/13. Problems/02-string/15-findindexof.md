@@ -29,3 +29,4 @@ export const findIndexOf = (string, substring) => {
 
   return matchIndex;
 };
+```

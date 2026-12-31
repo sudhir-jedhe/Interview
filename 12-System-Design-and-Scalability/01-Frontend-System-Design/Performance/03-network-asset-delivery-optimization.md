@@ -1,6 +1,6 @@
 In Front-End System Design, **Performance Optimization** is not an afterthought or a collection of quick tweaks—it is a core architectural requirement. Optimizing for speed and efficiency requires treating performance across four distinct operational phases: **Network & Delivery**, **Asset Parsing & Execution**, **DOM Rendering & Frame Rates**, and **Perceived Performance**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                   FRONTEND PERFORMANCE OPTIMIZATION STACK                   │
 │                                                                             │
@@ -174,7 +174,7 @@ Modern front-end performance is measured by Google's **Core Web Vitals**. Archit
 
 ## Summary Strategy Matrix
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                    FRONTEND PERFORMANCE SYSTEM CHECKS                        │
 ├───────────────────┬──────────────────────────────────────────────────────────┤

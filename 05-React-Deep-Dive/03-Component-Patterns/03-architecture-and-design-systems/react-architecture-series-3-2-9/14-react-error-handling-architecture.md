@@ -48,7 +48,7 @@ An Error Boundary is a React component that catches errors in its descendant com
 
 Consider this component:
 
-```
+```js
 function TransactionHistory() {
   throw new Error("Unable to load transactions");
 
@@ -62,7 +62,7 @@ Without an Error Boundary, this rendering failure can affect the surrounding Rea
 
 React's built-in Error Boundary mechanism currently uses class components.
 
-```
+```js
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -108,7 +108,7 @@ export default ErrorBoundary;
 
 ### **Using the Error Boundary**
 
-```
+```jsx
 function App() {
   return (
     <div>
@@ -156,7 +156,7 @@ Error Boundaries generally do not catch:
 
 ### **Example: Event-handler error**
 
-```
+```jsx
 function PaymentButton() {
   function handlePayment() {
     throw new Error("Payment failed");
@@ -174,7 +174,7 @@ An Error Boundary surrounding `PaymentButton` will not catch this event-handler 
 
 Use try/catch:
 
-```
+```jsx
 function PaymentButton() {
   function handlePayment() {
     try {
@@ -194,7 +194,7 @@ function PaymentButton() {
 
 ### **Example: Async error**
 
-```
+```js
 async function loadAccount() {
   throw new Error("Account API failed");
 }
@@ -220,7 +220,7 @@ A good strategy is to use multiple boundaries.
 
 ### **Recommended architecture**
 
-```
+```jsx
 function App() {
   return (
     <ErrorBoundary>

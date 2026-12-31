@@ -47,8 +47,7 @@ console.log('Outside test:', x);
 
 ---
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```text
 Outside test: 20
@@ -57,6 +56,4 @@ Inside test: 12
 ```
 
 The final value of `x` in memory is **`12`**.
-
-</details>
 

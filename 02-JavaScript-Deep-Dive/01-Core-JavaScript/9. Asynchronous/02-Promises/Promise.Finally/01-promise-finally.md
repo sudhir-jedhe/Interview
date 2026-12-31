@@ -18,3 +18,4 @@ Promise.resolve(1)
   })
   .then(console.log)
   .catch(console.log);
+```

@@ -28,14 +28,11 @@ console.log("Total Price:", totalPrice.toFixed(2)); // Display total price round
 
 3. **Displaying the Total Price**: Finally, the `console.log()` prints the total sum of prices, using `toFixed(2)` to round the total price to two decimal places.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Total Price: 112.21
 ```
 
 This code will correctly calculate and output the sum of the prices of all the products in the array.
-
-</details>
 

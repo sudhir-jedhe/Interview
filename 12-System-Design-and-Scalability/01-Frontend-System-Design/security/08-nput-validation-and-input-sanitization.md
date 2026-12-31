@@ -9,7 +9,7 @@ In Front-End System Design, **Input Validation** and **Input Sanitization** serv
 
 ## 1. Input Validation vs. Output Sanitization Architecture
 
-```
+```text
 [ User Input / Form Field ]
            │
            ▼

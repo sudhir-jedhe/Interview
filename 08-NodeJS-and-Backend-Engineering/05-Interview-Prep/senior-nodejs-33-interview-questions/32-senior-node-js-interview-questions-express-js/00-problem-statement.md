@@ -6,8 +6,7 @@ I'll use a banking application as the running example and include practical code
 
 ## **1. How do you handle errors in Express (error-handling middleware signature)?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Express provides centralized error-handling middleware to handle errors consistently across the application.
 
@@ -18,9 +17,6 @@ The error-handling middleware has four parameters:
 ```
 
 The four parameters are important. Express identifies this as error-handling middleware based on its signature.
-
-
-</details>
 
 ### **Basic example**
 
@@ -163,15 +159,11 @@ I use centralized error-handling middleware with the four-parameter signature `(
 
 ## **2. How do you structure routes and controllers in a production Express app?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I follow a layered architecture where each layer has a clear responsibility.
 
 The main objective is to separate HTTP handling, business logic and database operations.
-
-
-</details>
 
 ### **Recommended architecture**
 
@@ -363,8 +355,7 @@ I follow a layered or feature-based architecture. Routes define endpoints, contr
 
 ## **3. How do you implement modular routing (feature-based routing)?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Modular routing means organizing routes by business feature instead of putting every endpoint into one large route file.
 
@@ -376,9 +367,6 @@ For example, in a banking application, we can have separate modules for:
 - Payments.
 - Transactions.
 - Notifications.
-
-
-</details>
 
 ### **Example folder structure**
 
@@ -505,8 +493,7 @@ I use feature-based modular routing, where each business feature owns its routes
 
 ## **4. How do you write custom middleware for authentication and authorization?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Authentication and authorization are two different concepts.
 
@@ -514,9 +501,6 @@ Authentication and authorization are two different concepts.
 - **Authorization:** Determines what the authenticated user is allowed to do.
 
 For example, a customer may be authenticated but should not be allowed to access another customer's account.
-
-
-</details>
 
 ### **Architecture**
 
@@ -675,17 +659,13 @@ I implement authentication middleware to verify the access token and attach the 
 
 ## **5. What's the difference between synchronous errors and async errors in Express routes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Synchronous errors occur while executing normal JavaScript code.
 
 Asynchronous errors occur during asynchronous operations, such as database queries, API calls, timers or file operations.
 
 The important difference is how errors reach Express's centralized error handler.
-
-
-</details>
 
 ### **A. Synchronous error**
 
@@ -821,8 +801,7 @@ Express automatically handles synchronous route errors. For callback-based async
 
 ## **6. How do you implement request validation, and where should it live?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Request validation ensures that incoming data follows the expected structure and business rules before it reaches the application logic.
 
@@ -834,9 +813,6 @@ For example, a payment API may require:
 - Required recipient details.
 
 Validation should happen at the API boundary, generally through middleware before the controller executes.
-
-
-</details>
 
 ### **Recommended request flow**
 
@@ -994,8 +970,7 @@ I implement schema-based validation using a library such as Zod or Joi. Validati
 
 ## **7. How do you implement rate limiting and request throttling?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Rate limiting restricts how many requests a client can make within a specific time window.
 
@@ -1006,9 +981,6 @@ It protects APIs against:
 - Excessive requests.
 - Denial-of-service risks.
 - Unintended traffic spikes.
-
-
-</details>
 
 ### **Example scenario**
 

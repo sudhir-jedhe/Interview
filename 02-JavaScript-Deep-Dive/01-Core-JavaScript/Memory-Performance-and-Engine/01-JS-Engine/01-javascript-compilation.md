@@ -4,7 +4,7 @@ The JavaScript compilation process is executed inside the JavaScript engine (lik
 
 ---
 
-```
+```text
 Source Code
     │
     ▼
@@ -63,7 +63,7 @@ During this step, the engine checks for syntax errors (e.g., missing parentheses
 
 For `const age = 25;`, the resulting AST node looks like this:
 
-```
+```text
 VariableDeclaration (const)
   └── VariableDeclarator
         ├── Identifier (age)
@@ -77,7 +77,7 @@ VariableDeclaration (const)
 
 Once the AST is ready, modern JavaScript engines pass it to an **Interpreter** and a **JIT Compiler** to generate executable instructions.
 
-```
+```text
                   ┌────────────────┐
                   │      AST       │
                   └───────┬────────┘

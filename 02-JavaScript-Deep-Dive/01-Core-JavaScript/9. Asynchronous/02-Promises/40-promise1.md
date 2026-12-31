@@ -31,16 +31,12 @@ myPromise
 3. **Second `.then()`**: The value returned from the first `then` block (`10`) is passed into the second `then` block, which logs `10`.
 4. **`.catch()`**: This is used for handling any errors. In this case, no error occurs, so it’s not triggered.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 done
 10
 ```
-
-
-</details>
 
 ### What Happens in Each Step
 
@@ -77,16 +73,12 @@ myPromise
 2. **Using `.catch()` for error handling**: The `.catch()` block is correctly placed after the first `then`. It will catch any errors that might occur in the promise chain, but in this case, it won’t be triggered because no error occurs.
 3. **Chaining `.then()` after `.catch()`**: The second `.then()` will be executed regardless of whether an error was caught in the `.catch()`. If no error occurs, it logs the value `10`.
 
-<details><summary>Show Expected Output</summary>
+> **Expected Output:**
 
-
-```
+```text
 done
 10
 ```
-
-
-</details>
 
 ### Key Points
 
@@ -127,15 +119,11 @@ Promise.resolve(() => {
 
 3. **`console.log(data())`**: We call `data()` to get the string `"Sudhir"` and log it to the console.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Sudhir
 ```
-
-
-</details>
 
 ### Important Note
 
@@ -193,16 +181,12 @@ new Promise((resolve) => {
   
 - **Microtasks** have higher priority than **macrotasks** (such as UI updates or I/O tasks). Since both the inner `then()` and the outer `then()` are microtasks, they are executed in the order they were added to the queue.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 mahesh   // This is logged from the microtask created by `Promise.resolve().then()`
 Sudhir   // This is logged from the outer promise's `.then()`
 ```
-
-
-</details>
 
 ### **Why the Behavior is This Way:**
 

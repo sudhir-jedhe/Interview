@@ -65,3 +65,4 @@ function missingNumber(arr) {
 const integer = [1, 2, 3, 4 /* ... */, , 99, 100];
 const result = missingNumber(integer);
 console.log("Missing number:", result);
+```

@@ -22,7 +22,7 @@ There are three types:
 
 When a function is called or the script starts, the engine does not immediately execute line 1. Instead, the Execution Context goes through **two distinct phases**:
 
-```
+```text
            ┌─────────────────────────────────────────┐
            │        EXECUTION CONTEXT CREATION       │
            └────────────────────┬────────────────────┘
@@ -81,7 +81,7 @@ first();
 
 ### Call Stack Lifecycle
 
-```
+```text
 Step 1:           Step 2:           Step 3:           Step 4:           Step 5:
 [ GEC ]    ──►    [ FEC: first ]    ──► [ FEC: second]    ──► [ FEC: first ]    ──► [ GEC ]
                   [ GEC        ]        [ FEC: first ]        [ GEC        ]
@@ -105,7 +105,7 @@ Inside every Execution Context, the engine creates a **Lexical Environment**. Th
 
 A Lexical Environment consists of two parts:
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │                   LEXICAL ENVIRONMENT                    │
 ├──────────────────────────────────────────────────────────┤
@@ -147,7 +147,7 @@ outer();
 
 ### Visualizing the Lexical Environment Chain
 
-```
+```text
 ┌───────────────────────────────────────────────────────┐
 │ Global Lexical Environment                            │
 │ - Record: { globalVar: 'Global', outer: <func> }       │
@@ -246,7 +246,7 @@ Conceptual relationship. These are specification-level concepts, not necessarily
 
 For example:
 
-```
+```js
 const globalValue = 100;
 
 function outer() {
@@ -266,7 +266,7 @@ outer();
 
 Output:
 
-```
+```text
 100 200 300
 ```
 
@@ -294,7 +294,7 @@ It maintains information such as:
 
 ### **Visual example: Function execution contexts**
 
-```
+```js
 var a = 10;
 
 function first() {
@@ -345,7 +345,7 @@ JavaScript establishes the necessary bindings before executing statements. This 
 
 **Phase 1: Creation / instantiation**
 
-```
+```js
 console.log(a);
 console.log(b);
 
@@ -369,7 +369,7 @@ Conceptually:
 
 The engine evaluates statements:
 
-```
+```js
 var a = 10;
 let b = 20;
 
@@ -391,7 +391,7 @@ Think of it as a stack of tasks:
 
 ### **Example**
 
-```
+```js
 function first() {
   console.log("First started");
 
@@ -417,7 +417,7 @@ first();
 
 Output:
 
-```
+```text
 First started
 Second started
 Third executed
@@ -462,7 +462,7 @@ When `third()` returns:
 
 Consider:
 
-```
+```js
 function recursiveFunction() {
   recursiveFunction();
 }
@@ -474,7 +474,7 @@ Every recursive call creates another execution context.
 
 Eventually, the runtime reaches its supported call-stack limit and throws an error similar to:
 
-```
+```text
 RangeError: Maximum call stack size exceeded
 ```
 
@@ -511,7 +511,7 @@ The engine uses this relationship to resolve variable names.
 
 ### **Example: Three levels of lexical environments**
 
-```
+```js
 const globalVar = "Global";
 
 function outer() {
@@ -533,7 +533,7 @@ outer();
 
 Output:
 
-```
+```text
 Inner
 Outer
 Global
@@ -543,7 +543,7 @@ Global
 
 Suppose JavaScript encounters:
 
-```
+```js
 console.log(globalVar);
 ```
 
@@ -575,7 +575,7 @@ This process is called **scope chain resolution**.
 
 If the identifier cannot be found in any applicable environment, accessing it throws a `ReferenceError`.
 
-```
+```js
 function test() {
   console.log(unknownVariable);
 }
@@ -593,7 +593,7 @@ This means a function's access to outer variables is determined by where the fun
 
 Consider:
 
-```
+```js
 const value = "Global";
 
 function outer() {
@@ -619,7 +619,7 @@ execute();
 
 Output:
 
-```
+```text
 Outer
 ```
 
@@ -653,7 +653,7 @@ Different declarations create bindings with different scope rules.
 
 ### **Example 1: **`var`** is function-scoped**
 
-```
+```js
 function test() {
   if (true) {
     var a = 10;
@@ -669,7 +669,7 @@ The `var` binding belongs to the function environment, not the `if` block.
 
 ### **Example 2: **`let`** and **`const`** are block-scoped**
 
-```
+```js
 function test() {
   if (true) {
     let a = 10;
@@ -715,7 +715,7 @@ a and b inaccessible outside block
 
 ### **Important: **`var`** is not the same as global scope**
 
-```
+```js
 function test() {
   var value = 100;
 }
@@ -733,7 +733,7 @@ A closure occurs when a function retains access to variables from its lexical en
 
 Let's examine this step by step.
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -756,7 +756,7 @@ A new function execution context is created.
 
 Its lexical environment contains:
 
-```
+```text
 createCounter Environment
 -------------------------
 count = 0
@@ -767,7 +767,7 @@ increment = function
 
 The inner function is returned and assigned to `counter`.
 
-```
+```js
 const counter = createCounter();
 ```
 
@@ -797,7 +797,7 @@ The function can still read and modify `count`.
 
 ### **Step 4: Multiple closures have independent environments**
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -819,7 +819,7 @@ console.log(counter2()); // 2
 
 Output:
 
-```
+```text
 1
 2
 1
@@ -839,7 +839,7 @@ They are independent even though they were created by the same function.
 
 Consider this code:
 
-```
+```js
 const globalValue = 100;
 
 function outer() {
@@ -865,7 +865,7 @@ myFunction();
 
 Output:
 
-```
+```text
 100 200 300
 ```
 
@@ -942,7 +942,7 @@ Therefore, avoid saying that every variable is always stored in a separate heap 
 
 Example:
 
-```
+```js
 function createUser() {
   const user = {
     name: "Sudhir"
@@ -968,7 +968,7 @@ These concepts are particularly important in React because function components e
 
 ### **Scenario 1: Why are local variables recreated on every render?**
 
-```
+```jsx
 function Counter() {
   let count = 0;
 
@@ -995,7 +995,7 @@ This variable does not persist as React state.
 
 **Correct approach:**
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -1019,7 +1019,7 @@ React preserves state between renders, while ordinary local variables are recrea
 
 Suppose a developer creates an interval inside `useEffect`.
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -1051,7 +1051,7 @@ The callback continues to log the initial value.
 
 If the callback needs to update state using its previous value:
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setCount(previous => previous + 1);
@@ -1065,7 +1065,7 @@ useEffect(() => {
 
 If the callback needs the current `count` value:
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     console.log(count);
@@ -1079,7 +1079,7 @@ React cleans up the previous interval and creates a new one when `count` changes
 
 ### **Scenario 3: Why does **`useCallback`** sometimes retain an old value?**
 
-```
+```js
 const handleClick = useCallback(() => {
   console.log(count);
 }, []);
@@ -1091,7 +1091,7 @@ Because the dependency array is empty, React reuses the callback rather than cre
 
 Correct implementation:
 
-```
+```js
 const handleClick = useCallback(() => {
   console.log(count);
 }, [count]);
@@ -1120,103 +1120,63 @@ One more correction to your original note: it says there is only one GEC per app
 
 ### **Q1. What is the difference between execution context and lexical environment?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An execution context represents the overall environment in which JavaScript code executes. A lexical environment is a specification structure used for managing identifier bindings and references to outer environments. The execution context uses these environments to resolve variables and execute code.
 
-
-</details>
-
 ### **Q2. What happens to a lexical environment when a function returns?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 When a function returns, its execution context leaves the active call stack. Its lexical environment can become eligible for garbage collection if nothing references it. However, if a returned inner function retains access to that environment through its internal environment relationship, the required bindings remain reachable.
 
-
-</details>
-
 ### **Q3. How does JavaScript resolve a variable inside a nested function?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript first checks the current environment record. If the identifier is not found, it follows the outer environment reference and continues searching. This process continues until the binding is found or the outermost applicable environment is reached.
 
-
-</details>
-
 ### **Q4. What is the difference between lexical scope and dynamic scope?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Lexical scope determines variable accessibility based on where a function is defined. Dynamic scope would determine it based on the calling sequence. JavaScript uses lexical scope, which means the caller's local variables do not automatically become visible to the called function.
 
-
-</details>
-
 ### **Q5. Can a closure access variables after the outer function has returned?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. A closure retains access to bindings in its lexical environment. Even after the outer function returns and its execution context is removed from the call stack, those bindings can remain reachable through the closure.
 
-
-</details>
-
 ### **Q6. Does each React render create a new execution context?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. React invokes the function component during rendering, creating a new JavaScript function execution context. Ordinary local variables and functions are recreated, but React preserves hook state between renders. Closures created during a render can retain values from that particular render.
 
-
-</details>
-
 ### **Q7. What is the difference between the call stack and event loop?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The call stack tracks currently executing JavaScript functions. The event loop coordinates when queued callbacks and jobs can run after the current synchronous execution completes. The event loop does not replace the call stack; it coordinates access to it.
 
-
-</details>
-
 ### **Q8. Why can closures cause memory leaks?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Closures can keep references to objects and lexical environments alive. If long-lived callbacks, event listeners, timers, or subscriptions retain references that are no longer needed, those objects may remain reachable and cannot be garbage-collected. Proper cleanup and releasing unnecessary references help prevent this.
 
-
-</details>
-
 ### **Q9. Is the scope chain determined by the call stack?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. The call stack determines execution order. The scope chain is determined by lexical environment relationships established by where functions and blocks are defined. These mechanisms work together but serve different purposes.
 
-
-</details>
-
 ### **Q10. What happens when an identifier is not found in the scope chain?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 If JavaScript evaluates an unresolved identifier reference, it throws a `ReferenceError`. The special `typeof` operator can return `"undefined"` for an undeclared identifier, although accessing a lexical binding in its TDZ still throws a `ReferenceError`.
-
-
-</details>
 
 ## **13. Quick revision cheat sheet**
 

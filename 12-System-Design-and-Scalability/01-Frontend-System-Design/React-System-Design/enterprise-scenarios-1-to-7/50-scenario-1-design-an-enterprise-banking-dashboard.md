@@ -68,7 +68,7 @@ Transaction Service
 
 ## **1.3 React folder structure**
 
-```
+```text
 src/
 ├── app/
 │   ├── App.jsx
@@ -100,7 +100,7 @@ src/
 
 ## **1.4 Component architecture**
 
-```
+```text
 BankingApplication
 │
 ├── AuthenticationProvider
@@ -124,7 +124,7 @@ BankingApplication
 
 A dashboard may need multiple API responses.
 
-```
+```js
 async function getDashboardData(signal) {
   const response = await fetch("/api/dashboard", { signal });
 

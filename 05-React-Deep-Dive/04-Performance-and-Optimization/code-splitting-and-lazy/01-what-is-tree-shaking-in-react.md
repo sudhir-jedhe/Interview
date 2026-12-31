@@ -598,7 +598,7 @@ A blank screen usually indicates that the application does not provide appropria
 
 Instead of showing a blank screen, display a skeleton or loading component.
 
-```javascript
+```jsx
 import { lazy, Suspense } from "react";
 
 const Reports = lazy(() => import("./Reports"));
@@ -628,7 +628,7 @@ What happens if the chunk download fails because of a network problem?
 
 `Suspense` handles the loading state, but it does not handle rejected lazy imports. An Error Boundary can catch the resulting rendering error.
 
-```javascript
+```jsx
 import React from "react";
 
 class ErrorBoundary extends React.Component {
@@ -1037,7 +1037,7 @@ One important detail: simply resetting the Error Boundary may not retry the fail
 
 For a retryable feature, we can create a lazy component factory and use a new component identity for each retry.
 
-```javascript
+```jsx
 import React, { lazy, Suspense, useState } from "react";
 
 const createReportsComponent = () =>
@@ -1797,7 +1797,7 @@ function handleReportsClick() {
 
 Inside the Reports page:
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Reports() {

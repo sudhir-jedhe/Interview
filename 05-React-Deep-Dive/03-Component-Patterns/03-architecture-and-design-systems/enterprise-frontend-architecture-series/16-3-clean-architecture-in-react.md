@@ -12,7 +12,7 @@ The main objective is to make the business logic independent of UI frameworks, d
 
 A simplified React-oriented architecture:
 
-```
+```text
 Presentation Layer
        |
        v
@@ -84,7 +84,7 @@ We can separate the responsibilities.
 
 `domain/transfer.js`
 
-```
+```js
 export function validateTransfer({
   amount,
   availableBalance
@@ -103,7 +103,7 @@ export function validateTransfer({
 
 `application/transferMoney.js`
 
-```
+```js
 export function createTransferMoney({
   transferRepository
 }) {
@@ -117,7 +117,7 @@ export function createTransferMoney({
 
 `infrastructure/transferApi.js`
 
-```
+```js
 export function createTransferRepository(httpClient) {
   return {
     async transfer(input) {
@@ -134,7 +134,7 @@ export function createTransferRepository(httpClient) {
 
 `presentation/TransferForm.jsx`
 
-```
+```jsx
 function TransferForm({ transferMoney }) {
   async function handleSubmit() {
     try {
@@ -161,7 +161,7 @@ The example illustrates separation, not a complete banking transaction system. A
 
 ## **3.3 Suggested Clean Architecture Structure**
 
-```
+```text
 src/
 |
 |-- domain/

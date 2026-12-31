@@ -14,17 +14,13 @@ for (let i = 0; i < originalArray.length; i++) {
 console.log(clonedArray);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5]
 ```
 
 ***
-
-
-</details>
 
 ## Using `for...of`
 
@@ -80,8 +76,7 @@ clonedUsers[0].name = "John";
 console.log(users[0].name);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 John
@@ -96,9 +91,6 @@ users[0] === clonedUsers[0]
 Both arrays reference the same object.
 
 ***
-
-
-</details>
 
 # Clone Array of Objects Using `push()`
 
@@ -146,8 +138,7 @@ console.log(original);
 console.log(clone);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 original:
@@ -166,9 +157,6 @@ clone:
 ✅ Inner arrays are cloned.
 
 ***
-
-
-</details>
 
 # React State Example
 

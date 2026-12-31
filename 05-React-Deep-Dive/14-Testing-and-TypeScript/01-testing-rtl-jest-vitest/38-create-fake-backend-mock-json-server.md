@@ -221,7 +221,7 @@ Your original example has one important weakness: it doesn't check HTTP errors. 
 
 Here is a more robust version:
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 
@@ -438,8 +438,7 @@ These scenarios test API handling, asynchronous JavaScript, React state manageme
 
 ## **1. The mock API takes 3 seconds to respond. How do you implement loading and skeleton states?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use a loading state to track the API request. Display skeleton components while data is loading instead of showing a blank screen.
 
@@ -450,7 +449,7 @@ There are two common states:
 
 **Example:**
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 
@@ -523,9 +522,6 @@ function Posts() {
 * Use separate `isLoading` and `isFetching` states when supporting background refetching.
 * Consider TanStack Query for caching and request lifecycle management.
 
-
-</details>
-
 ## **2. The user searches for React, then quickly searches for JavaScript. How do you prevent an older response from overwriting the latest results?**
 
 **Problem: Race condition**
@@ -545,7 +541,7 @@ Without protection, the old React response could overwrite the JavaScript result
 
 Cancel the previous request when the search term changes.
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 
@@ -622,8 +618,7 @@ A user clicks the Add button multiple times before the first POST request comple
 
 This could create multiple records.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use three layers of protection:
 
@@ -631,7 +626,7 @@ Use three layers of protection:
 2. Use a synchronous `useRef` guard.
 3. Use backend idempotency for real applications.
 
-```javascript
+```jsx
 
 import { useRef, useState } from "react";
 
@@ -706,9 +701,6 @@ A ref changes synchronously and can act as an immediate request lock.
 
 **Senior-level point:** Frontend protection is not sufficient. The backend must also enforce idempotency or an appropriate uniqueness constraint.
 
-
-</details>
-
 ## **4. The POST request succeeds, but the response is lost. How do you prevent duplicate records?**
 
 **Problem:**
@@ -776,7 +768,7 @@ If the API fails, the UI and backend become inconsistent.
 
 **Solution: Save the previous state and rollback.**
 
-```javascript
+```jsx
 
 import { useState } from "react";
 
@@ -864,7 +856,7 @@ The page 1 response must not overwrite page 2.
 
 **Solution: AbortController with page dependency.**
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 
@@ -934,8 +926,7 @@ This is useful when requests cannot be cancelled.
 
 ## **7. How would you implement server-side pagination, filtering, and sorting?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Instead of retrieving all records and filtering them in React, send query parameters to the backend.
 
@@ -955,7 +946,7 @@ React maintains the selected page, filter, and sort order.
 
 **Example implementation:**
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 
@@ -1089,13 +1080,9 @@ This example uses the `json-server` v0.x query and header conventions discussed 
 * Use URL query parameters to preserve shareable filter and pagination state.
 * Use backend-generated total counts rather than assuming the current page length represents the total.
 
-
-</details>
-
 ## **8. How would you handle a 404 response differently from a network failure?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A 404 is an HTTP response from the server. A network failure means the client did not receive a usable HTTP response.
 
@@ -1149,13 +1136,9 @@ async function getPost(id) {
 
 Also, a CORS failure may appear as a network error in browser JavaScript, even though the server is reachable.
 
-
-</details>
-
 ## **9. How would you implement API retries without accidentally duplicating POST requests?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Retries should depend on the HTTP method and the type of failure.
 
@@ -1236,13 +1219,9 @@ Use the same idempotency key for every retry of the same logical operation. The 
 
 Also, a mock backend may not implement idempotency or transaction guarantees.
 
-
-</details>
-
 ## **10. How would you migrate from **`json-server`** to a real backend without rewriting all React components?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use an API abstraction layer.
 
@@ -1351,9 +1330,6 @@ When the backend changes, update the service layer instead of rewriting the comp
 **Senior-level caveat:** Changing the URL alone is not always enough. The real backend may use different response shapes, pagination conventions, field names, authentication, and error formats.
 
 Normalize those differences inside the API layer.
-
-
-</details>
 
 # **Final interview revision**
 

@@ -1,7 +1,6 @@
 # **7. How do you measure the performance of asynchronous operations?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Measuring duration tells us how long one operation takes.
 
@@ -17,9 +16,6 @@ For a production Node.js application, I monitor:
 6. Event-loop utilization.
 7. Error rate.
 8. Database and external API latency.
-
-
-</details>
 
 ### **1. Measure execution time**
 

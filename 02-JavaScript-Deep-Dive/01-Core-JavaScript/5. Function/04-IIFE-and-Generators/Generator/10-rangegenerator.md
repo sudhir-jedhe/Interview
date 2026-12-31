@@ -31,7 +31,7 @@ The code defines a **generator function** `rangeGenerator` that produces a seque
    - The generator starts at `6`, increments by the default `step = 1`, and stops before reaching `10`.
    - Logs:
 
-     ```
+     ```text
      6
      7
      8
@@ -460,8 +460,7 @@ function* generateOddNumbers() {
 console.log([...generateOddNumbers()]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]
@@ -475,9 +474,6 @@ console.log([...generateOddNumbers()]);
 - Stop when `i > 20`.
 
 **Complexity:** O(n) time, O(1) generator space.
-
-
-</details>
 
 ## **2. Generate numbers in descending order from 100 to 0, decreasing by 10**
 
@@ -493,8 +489,7 @@ function* generateDescendingNumbers() {
 console.log([...generateDescendingNumbers()]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0]
@@ -530,9 +525,6 @@ Output:
 
 Notice that the end value is exclusive, so we use `-1` to include zero.
 
-
-</details>
-
 ## **3. Create an infinite range generator**
 
 **Approach:** Use `while (true)` and yield the current value.
@@ -563,8 +555,7 @@ console.log(numbers.next());
 console.log(numbers.next());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { value: 5, done: false }
@@ -596,9 +587,6 @@ Output:
 ```
 
 **Interview point:** Never use `[...infiniteRange()]` because it attempts to consume an infinite sequence.
-
-
-</details>
 
 ## **4. Implement **`take(iterable, count)`
 
@@ -866,8 +854,7 @@ console.log(generator.next());
 console.log("After first next");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Before next
@@ -898,9 +885,6 @@ Output:
 ```
 
 **Senior interview point:** The first `.next(value)` argument is ignored because there is no suspended `yield` expression to receive it.
-
-
-</details>
 
 ## **2. What happens if the predicate never becomes false?**
 

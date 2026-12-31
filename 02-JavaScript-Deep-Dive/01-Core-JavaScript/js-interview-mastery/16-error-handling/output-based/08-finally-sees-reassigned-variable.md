@@ -18,7 +18,7 @@ console.log(f());
 
 **Answer:**
 
-```
+```text
 result at finally: catch
 catch
 ```

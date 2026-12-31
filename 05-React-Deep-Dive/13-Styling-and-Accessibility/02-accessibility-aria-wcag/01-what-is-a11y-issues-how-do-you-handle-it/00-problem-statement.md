@@ -27,13 +27,13 @@ The goal is to ensure users can interact with an application using different ass
 
 Bad:
 
-```javascript
+```jsx
 <div onClick={handleSubmit}>Submit</div>
 ```
 
 Good:
 
-```javascript
+```jsx
 <button type="button" onClick={handleSubmit}>
   Submit
 </button>
@@ -49,26 +49,26 @@ Why?
 
 Bad:
 
-```javascript
+```html
 <input type="text" placeholder="Enter email" />
 ```
 
 Good:
 
-```javascript
+```jsx
 <label htmlFor="email">Email</label>
 <input id="email" type="email" />
 ```
 
 ### **C. Add alternative text to images**
 
-```javascript
+```html
 <img src="/profile.png" alt="User profile" />
 ```
 
 For decorative images:
 
-```javascript
+```html
 <img src="/decoration.png" alt="" />
 ```
 
@@ -85,7 +85,7 @@ Users should be able to navigate using:
 
 Example:
 
-```javascript
+```jsx
 function Button() {
   return <button onClick={() => alert("Clicked")}>Submit</button>;
 }
@@ -110,7 +110,7 @@ ARIA provides additional accessibility information when native HTML isn't suffic
 
 Example:
 
-```javascript
+```jsx
 function SearchBox() {
   return (
     <div>
@@ -126,7 +126,7 @@ function SearchBox() {
 
 For dynamic updates:
 
-```javascript
+```html
 <div aria-live="polite">{loading ? "Loading..." : "Products loaded"}</div>
 ```
 
@@ -147,7 +147,7 @@ Use native HTML semantics first. Incorrect or unnecessary ARIA can make accessib
 
 Example: accessible accordion.
 
-```javascript
+```jsx
 function Accordion() {
   const [open, setOpen] = React.useState(false);
 
@@ -236,7 +236,7 @@ Both provide an accessible name for an element, but they get the name from diffe
 
 `aria-label` provides the accessible name directly as a string.
 
-```javascript
+```html
 <button aria-label="Close dialog">
   <span>×</span>
 </button>
@@ -246,7 +246,7 @@ A screen reader announces the button as "Close dialog".
 
 `aria-labelledby` references another element's ID to obtain its accessible name.
 
-```javascript
+```html
 <h2 id="dialog-title">Delete Account</h2>
 
 <div
@@ -291,7 +291,7 @@ Examples:
 
 Example:
 
-```javascript
+```html
 <div role="button" tabIndex={0} aria-label="Save changes">
   Save
 </div>
@@ -299,7 +299,7 @@ Example:
 
 However, this is less desirable than:
 
-```javascript
+```html
 <button type="button">Save</button>
 ```
 
@@ -327,7 +327,7 @@ A custom dropdown should support:
 
 Example using React:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 const options = ["React", "Angular", "Vue"];
@@ -436,7 +436,7 @@ Focus management is important because keyboard and screen-reader users need to k
 
 Example:
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function Modal({ open, onClose }) {
@@ -476,7 +476,7 @@ Both announce dynamic content changes to screen readers.
 
 The announcement waits until the screen reader has an appropriate opportunity.
 
-```javascript
+```html
 <div aria-live="polite">
   {loading ? "Loading products..." : "Products loaded"}
 </div>
@@ -493,7 +493,7 @@ Use cases:
 
 The announcement is given priority and may interrupt current speech.
 
-```javascript
+```html
 <div role="alert">Your session is about to expire.</div>
 ```
 
@@ -524,7 +524,7 @@ Important practices:
 
 Example:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function EmailForm() {

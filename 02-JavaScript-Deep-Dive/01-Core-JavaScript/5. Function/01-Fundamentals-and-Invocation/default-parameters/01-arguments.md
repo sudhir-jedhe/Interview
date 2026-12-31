@@ -692,8 +692,7 @@ Arrow functions don't have their own `arguments`.
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const show = (
@@ -712,9 +711,6 @@ Output:
 ```
 
 ***
-
-
-</details>
 
 # Interview Comparison
 

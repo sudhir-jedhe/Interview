@@ -7,7 +7,7 @@ Internal React interview discussions specifically mention using useCallback, use
 Problem Without useCallback
 Parent
 
-```js
+```jsx
 import { useState } from "react";
 import Child from "./Child";
 
@@ -37,7 +37,7 @@ Count: {count}
 
 Child
 
-```js
+```jsx
 import React from "react";
 
 const Child = React.memo(

@@ -12,7 +12,7 @@ Building a custom router means handling the logic of matching URLs to components
 
 **Example:**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 const routes = [
@@ -57,7 +57,7 @@ Custom state management can be done by using the `useState` hook or creating you
 
 #### Example: Custom Global State with Context API
 
-```javascript
+```jsx
 import React, { createContext, useState, useContext } from 'react';
 
 // Create a Context
@@ -145,7 +145,7 @@ This functionality is useful for filtering data as the user types in a search bo
 
 **Example:**
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 function SearchFilter() {
@@ -178,7 +178,7 @@ You can create an undo/redo functionality by maintaining a history stack and all
 
 #### Example: Simple Undo/Redo Hook
 
-```javascript
+```jsx
 import { useState } from 'react';
 
 function useUndoRedo(initialState) {
@@ -227,7 +227,7 @@ Building a simple UI library involves creating reusable components like buttons,
 
 #### Example: Simple Button Component
 
-```javascript
+```jsx
 import React from 'react';
 
 function Button({ children, onClick, style }) {
@@ -249,7 +249,7 @@ Infinite scroll involves fetching new data when the user scrolls to the bottom o
 
 **Example:**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 function InfiniteScroll() {

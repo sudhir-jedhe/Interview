@@ -1,6 +1,6 @@
 # node_modules Walk-Up Resolution with a Nested Override
 
-```
+```js
 /project/node_modules/left-pad@1.0.0
 /project/packages/api/node_modules/left-pad@2.0.0
 /project/packages/api/src/index.js  -- require('left-pad')

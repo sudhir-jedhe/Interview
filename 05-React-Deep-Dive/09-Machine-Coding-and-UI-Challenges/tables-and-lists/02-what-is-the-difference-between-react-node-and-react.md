@@ -83,7 +83,7 @@ declare global {
 
 When you write JSX or invoke `React.createElement()` / `jsxRuntime.jsx()`, React produces a plain, frozen JavaScript object:
 
-```javascript
+```jsx
 // JSX Input
 const element = <button id="submit-btn" key="btn-1" onClick={handleClick}>Submit</button>;
 

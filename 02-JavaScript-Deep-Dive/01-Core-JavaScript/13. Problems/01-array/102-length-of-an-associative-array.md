@@ -67,3 +67,4 @@ let obj = {
 };
 let length = Object.entries(obj).length;
 console.log(length);
+```

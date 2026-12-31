@@ -102,3 +102,4 @@ let arr = [3, 0, 2, 1];
 console.log(solve(arr, N));
 
 // code contributed by shinjanpatra
+```

@@ -55,3 +55,4 @@ Output:
 "third polyfill fulfilled" 4 "after 3512ms"
 "fourth polyfill settled" "after 4000ms"
 "fourth polyfill rejected" 7 "after 4506ms"
+```

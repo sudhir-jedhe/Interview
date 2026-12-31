@@ -85,7 +85,7 @@ console.log(student);
 
 #### Example Output
 
-```
+```text
 Object before inversion
 { name: 'Jack', age: 18, std: 12, fees: 5000 }
 Object after inversion

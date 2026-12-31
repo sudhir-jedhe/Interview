@@ -7,7 +7,7 @@ console.log([10, 20, 30][-2]);
 
 **Answer:**
 
-```
+```text
 20
 undefined
 ```

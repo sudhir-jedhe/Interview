@@ -291,7 +291,7 @@ export const squashingQueue = new SquashingActionQueue();
 
 Consider a user creating an item and typing rapidly while the network takes 1.5 seconds:
 
-```
+```text
 T0: User submits: "Buy Milk"
     ├── Optimistic UI shows "Buy Milk" (status: pending)
     └── POST /items { text: "Buy Milk" } starts
@@ -599,7 +599,7 @@ When an older in-flight request is aborted by a newer keystroke, its rejection m
 
 A single item flows through these lifecycle states:
 
-```
+```text
 [Typing] ──────► "pending" (debounce active, uncommitted locally)
                     │
            (timer fires)
@@ -1464,7 +1464,7 @@ export function BatchTrackedField({
 
 ### Focus Flow Lifecycle
 
-```
+```text
 [Network Drop / Batch Failure]
               │
               ▼
@@ -1719,7 +1719,7 @@ useEffect(() => {
 
 ### Step-by-Step Transition Lifecycle
 
-```
+```text
 Initial State: 5 Fields Failed
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Error Summary: 5 failed fields                                         │
@@ -2090,7 +2090,7 @@ Integrating `navigator.onLine` and window network events (`online`, `offline`) r
 
 ### 1. The Network-Aware Queue State Machine
 
-```
+```text
               ┌───────────────┐
               │    ONLINE     │
               └───────┬───────┘

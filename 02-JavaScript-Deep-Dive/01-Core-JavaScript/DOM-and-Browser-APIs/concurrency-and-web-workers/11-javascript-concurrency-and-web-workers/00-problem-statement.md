@@ -25,7 +25,7 @@ However, the browser can perform other operations concurrently, and JavaScript c
 
 ### **Single-threaded execution**
 
-```
+```js
 console.log("Start");
 
 function calculate() {
@@ -58,7 +58,7 @@ During this time:
 
 [medium.com](https://medium.com/%40abhi.venkata54/boosting-react-app-performance-with-web-workers-and-offloading-tasks-c45de476b707?utm_source=chatgpt.com)
 
-```
+```text
               Browser
                  |
        +---------+---------+
@@ -153,7 +153,7 @@ Let's create a practical example.
 
 File: `calculation.worker.js`
 
-```
+```js
 self.onmessage = function (event) {
   const { number } = event.data;
 
@@ -180,7 +180,7 @@ Explanation:
 
 File: `main.js`
 
-```
+```js
 const worker = new Worker(
   new URL("./calculation.worker.js", import.meta.url),
   { type: "module" }
@@ -199,7 +199,7 @@ The main thread sends the input to the Worker and continues processing other wor
 
 ### **Step 3: Terminate the Worker**
 
-```
+```text
 worker.terminate();
 ```
 
@@ -207,7 +207,7 @@ This immediately terminates the Worker. It does not wait for the Worker to finis
 
 Alternatively, from inside the Worker:
 
-```
+```text
 self.close();
 ```
 
@@ -223,7 +223,7 @@ The main thread sends data to the Worker, and the Worker sends a response back.
 
 ### **Main thread**
 
-```
+```js
 const worker = new Worker(
   new URL("./calculation.worker.js", import.meta.url),
   { type: "module" }
@@ -243,7 +243,7 @@ worker.onmessage = event => {
 
 ### **Worker thread**
 
-```
+```js
 self.onmessage = event => {
   const { type, payload } = event.data;
 
@@ -293,7 +293,7 @@ worker.onmessage receives result
 
 ### **Handling errors**
 
-```
+```js
 const worker = new Worker(
   new URL("./calculation.worker.js", import.meta.url),
   { type: "module" }
@@ -322,7 +322,7 @@ This allows complex values to be transferred between execution contexts without 
 
 ### **Example**
 
-```
+```js
 const employee = {
   name: "John",
   skills: ["React", "JavaScript"],
@@ -336,7 +336,7 @@ The Worker receives a structured clone of the supported data.
 
 The received object is not the same object reference as the original.
 
-```
+```js
 const original = {
   name: "John"
 };
@@ -361,7 +361,7 @@ Structured cloning supports many built-in types, including:
 
 ### **Example: circular references**
 
-```
+```js
 const employee = {
   name: "John"
 };
@@ -386,7 +386,7 @@ Some values are not structured-cloneable, including:
 
 For example:
 
-```
+```js
 const employee = {
   name: "John",
   greet() {
@@ -429,7 +429,7 @@ Common examples:
 
 ### **Normal structured cloning**
 
-```
+```js
 const buffer = new ArrayBuffer(1024 * 1024);
 
 worker.postMessage({
@@ -441,7 +441,7 @@ The buffer is cloned. For large buffers, this may require significant copying wo
 
 ### **Transfer ownership**
 
-```
+```js
 const buffer = new ArrayBuffer(1024 * 1024);
 
 worker.postMessage(
@@ -456,7 +456,7 @@ After transfer, the original ArrayBuffer is detached and cannot be used normally
 
 ### **Worker receives the buffer**
 
-```
+```js
 self.onmessage = event => {
   const { buffer } = event.data;
 
@@ -499,7 +499,7 @@ A SharedArrayBuffer represents memory that can be shared between multiple execut
 
 Main thread:
 
-```
+```js
 const sharedBuffer = new SharedArrayBuffer(4);
 
 const sharedArray = new Int32Array(sharedBuffer);
@@ -511,7 +511,7 @@ worker.postMessage(sharedBuffer);
 
 Worker thread:
 
-```
+```js
 self.onmessage = event => {
   const sharedArray = new Int32Array(event.data);
 
@@ -523,7 +523,7 @@ self.onmessage = event => {
 
 Main thread:
 
-```
+```js
 worker.onmessage = () => {
   console.log(sharedArray[0]); // 150
 };
@@ -539,7 +539,7 @@ In modern browsers, `SharedArrayBuffer` generally requires a secure, cross-origi
 
 Typical HTTP response headers:
 
-```
+```text
 Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
@@ -548,7 +548,7 @@ An alternative supported embedder policy is `credentialless`.
 
 Check availability:
 
-```
+```js
 console.log(
   window.crossOriginIsolated
 );
@@ -564,7 +564,7 @@ When multiple threads access shared memory, race conditions can occur.
 
 Consider this operation:
 
-```
+```text
 sharedArray[0] += 1;
 ```
 
@@ -580,7 +580,7 @@ JavaScript provides **Atomics** to perform supported shared-memory operations at
 
 ### **Example: Atomics.add()**
 
-```
+```js
 const sharedBuffer = new SharedArrayBuffer(4);
 
 const sharedArray = new Int32Array(sharedBuffer);
@@ -609,7 +609,7 @@ These operations work with supported integer typed arrays over shared memory.
 
 ### **Example: compareExchange()**
 
-```
+```js
 const buffer = new SharedArrayBuffer(4);
 
 const array = new Int32Array(buffer);
@@ -674,7 +674,7 @@ Suppose a user searches for employees.
 
 If both responses update the same state, the older result may overwrite the newer result.
 
-```
+```js
 async function searchEmployees(query) {
   const response = await fetch(
     `/api/employees?search=${encodeURIComponent(query)}`

@@ -35,8 +35,7 @@ const transformFn = (value) => value * 2;
 
 This simple transformation function multiplies every value by 2.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 const transformedOutput = recursiveTransform(input, transformFn);
@@ -58,9 +57,6 @@ Thus, the final output will be:
   c: { d: 8, e: 10 }
 }
 ```
-
-
-</details>
 
 ### Full Code Example
 

@@ -67,19 +67,15 @@ const formattedList4 = formatList(list4, ", ");  // ""
 console.log(formattedList4);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 apple, banana, orange
 apple banana orange
 apple
 
 (empty string)
 ```
-
-
-</details>
 
 ### Key Points
 

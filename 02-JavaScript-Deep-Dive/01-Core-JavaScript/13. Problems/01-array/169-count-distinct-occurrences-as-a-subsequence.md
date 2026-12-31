@@ -79,3 +79,4 @@ function fun(str, subSeq) {
 const str = "geeksforgeeks"; 
 const pattern = "ge"; 
 console.log(fun(str, pattern));
+```

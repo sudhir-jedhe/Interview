@@ -43,8 +43,8 @@ flowchart LR
 8. [09-chain.md](01-Core-Concepts-and-Internals/09-chain.md)
 9. [11-main.md](01-Core-Concepts-and-Internals/11-main.md)
 10. [12-output.md](01-Core-Concepts-and-Internals/12-output.md)
-- *…plus 2 more files inside [01-Core-Concepts-and-Internals/](01-Core-Concepts-and-Internals/)*
-- **Subfolders:** [03-inspect-closures-and-scopes-in-chrome-devtools/](01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/) · [10-closure1/](01-Core-Concepts-and-Internals/10-closure1/) · [components/](01-Core-Concepts-and-Internals/components/)
+- *…plus 2 more files inside [01-Core-Concepts-and-Internals/](01-Core-Concepts-and-Internals/README.md)*
+- **Subfolders:** [03-inspect-closures-and-scopes-in-chrome-devtools/](01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/README.md) · [10-closure1/](01-Core-Concepts-and-Internals/10-closure1/README.md) · [components/](01-Core-Concepts-and-Internals/components/)
 
 ### Lesson 2 — 02-Numbered-Examples
 - **Folder Guide:** [02-Numbered-Examples/README.md](02-Numbered-Examples/README.md)

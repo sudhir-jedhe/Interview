@@ -4,7 +4,7 @@
 
 **Batching** is React grouping multiple state updates into a single re-render cycle to prevent redundant render and commit phases.
 
-```
+```text
 React 17 and earlier (Partial Batching):
 [Native Event Handler] ──▶ setState ──▶ setState ──▶ (1 batched re-render)
 [setTimeout / Promise] ──▶ setState (re-render) ──▶ setState (re-render)  <-- Unbatched

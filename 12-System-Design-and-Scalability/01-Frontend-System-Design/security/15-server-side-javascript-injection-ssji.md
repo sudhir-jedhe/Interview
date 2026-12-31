@@ -207,7 +207,7 @@ To preserve system integrity and block SSJI attacks, modern front-end system des
 
 ## System Architecture: SSJI Defense-in-Depth
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       SSJI DEFENSE-IN-DEPTH MODEL                           │
 │                                                                             │
@@ -425,7 +425,7 @@ To preserve system integrity and block SSJI attacks, modern front-end system des
 
 ## System Architecture: SSJI Defense-in-Depth
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       SSJI DEFENSE-IN-DEPTH MODEL                           │
 │                                                                             │
@@ -643,7 +643,7 @@ To preserve system integrity and block SSJI attacks, modern front-end system des
 
 ## System Architecture: SSJI Defense-in-Depth
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       SSJI DEFENSE-IN-DEPTH MODEL                           │
 │                                                                             │

@@ -15,7 +15,7 @@ console.log(clicked, wasNotCancelled);
 
 **Answer:**
 
-```
+```text
 true false
 ```
 

@@ -6,7 +6,7 @@ It reduces tight coupling and makes code easier to test.
 
 ## **10.1 Without Dependency Injection**
 
-```
+```js
 class EmployeeService {
   async getEmployees() {
     const response = await fetch("/api/employees");
@@ -22,7 +22,7 @@ Testing it may require mocking global fetch or introducing other test-specific s
 
 ## **10.2 With Dependency Injection**
 
-```
+```text
 class EmployeeService {
   constructor(httpClient) {
     this.httpClient = httpClient;
@@ -38,7 +38,7 @@ Now we can inject different HTTP implementations.
 
 Production implementation:
 
-```
+```js
 const httpClient = {
   async get(url) {
     const response = await fetch(url);
@@ -56,7 +56,7 @@ const employeeService = new EmployeeService(httpClient);
 
 Test implementation:
 
-```
+```js
 const mockHttpClient = {
   get: async () => [
     { id: 1, name: "John" },
@@ -77,7 +77,7 @@ React Context can provide dependencies to a component tree.
 
 Create a service:
 
-```
+```js
 export function createEmployeeService(httpClient) {
   return {
     async getEmployees() {
@@ -89,7 +89,7 @@ export function createEmployeeService(httpClient) {
 
 Create a dependency provider:
 
-```
+```jsx
 import { createContext, useContext } from "react";
 
 const ServicesContext = createContext(null);
@@ -118,7 +118,7 @@ export function useServices() {
 
 Configure the application:
 
-```
+```jsx
 const httpClient = {
   async get(url) {
     const response = await fetch(url);
@@ -146,7 +146,7 @@ function Root() {
 
 Consume the dependency:
 
-```
+```js
 function EmployeeList() {
   const { employees } = useServices();
 

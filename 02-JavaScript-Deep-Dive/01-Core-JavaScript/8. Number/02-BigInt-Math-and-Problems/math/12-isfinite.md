@@ -454,7 +454,7 @@ Therefore, validate the original input before converting it if an empty value sh
 
 Expected response:
 
-```javascript
+```json
 {
   "accountId": 101,
   "balance": 25000

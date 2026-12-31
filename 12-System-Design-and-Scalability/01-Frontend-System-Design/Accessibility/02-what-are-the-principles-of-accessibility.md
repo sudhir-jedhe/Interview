@@ -6,7 +6,7 @@ POUR stands for **Perceivable, Operable, Understandable, and Robust**. These fou
 
 ## The 4 Principles of Accessibility (POUR)
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       THE POUR ACCESSIBILITY FRAMEWORK                      │
 │                                                                             │

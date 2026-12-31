@@ -25,7 +25,7 @@ console.log(autocomplete(restaurants, "pi"));
 
 **React implementation:**
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function Autocomplete({ items }) {

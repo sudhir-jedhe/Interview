@@ -103,7 +103,7 @@ export const store = configureStore({
 
 This component uses `useDispatch` to trigger the thunk on mount and `useSelector` to render the data, loading spinner, or error message.
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import { store, fetchUsers } from './userSlice';

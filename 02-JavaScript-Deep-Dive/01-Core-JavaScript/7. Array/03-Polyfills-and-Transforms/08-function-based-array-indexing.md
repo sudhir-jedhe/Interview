@@ -34,8 +34,7 @@ const result = indexBy([
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -49,9 +48,6 @@ Here:
 - The `fn` function is `x => x.id`, so we use the `id` of each object in the array as the key.
 - The resulting object has the `id` as the key and the full object as the value.
 
-
-</details>
-
 ### Example 2 (Using Index as Key)
 
 If you wanted to index the array based on the index of each element, you can modify the `fn` function:
@@ -62,8 +58,7 @@ const result = indexBy(['apple', 'orange', 'banana'], (v, i) => i);
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -78,9 +73,6 @@ Here:
 - The `fn` function is `(v, i) => i`, so we are using the index `i` as the key for each element.
 - The resulting object has the index as the key and the value as the string from the array.
 
-
-</details>
-
 ### Example 3 (Complex Object and Multiple Values)
 
 If the elements in the array are more complex and you need to generate keys based on multiple properties, you can pass a more complex function to `fn`:
@@ -94,8 +86,7 @@ const result = indexBy([
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -108,9 +99,6 @@ Here:
 
 - The `fn` function is `(v) =>`${v.color}-${v.name}``, which creates a key by combining the `color` and `name` properties of the object.
 - The result is an object where the keys are the combinations of `color` and `name`, and the values are the corresponding objects.
-
-
-</details>
 
 ### Key Takeaways
 

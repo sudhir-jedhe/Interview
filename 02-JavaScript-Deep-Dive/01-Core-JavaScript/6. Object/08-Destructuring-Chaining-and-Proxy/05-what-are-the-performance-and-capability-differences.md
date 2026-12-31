@@ -75,7 +75,7 @@ list.push("apple");
 
 ### 2. Performance Comparison & V8 Engine Internals
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Initialization Overhead                                  │
 │    • Object.defineProperty: O(N) recursive traversal at boot│

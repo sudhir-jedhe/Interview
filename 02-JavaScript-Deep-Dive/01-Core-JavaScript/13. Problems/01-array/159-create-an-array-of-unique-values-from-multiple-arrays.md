@@ -84,3 +84,4 @@ let tempresult = mergeUsingReduce(inputArray1, inputArray2, inputArray3);
 // and printing it.
 let outputArray = Array.from(tempresult);
 console.log(outputArray);
+```

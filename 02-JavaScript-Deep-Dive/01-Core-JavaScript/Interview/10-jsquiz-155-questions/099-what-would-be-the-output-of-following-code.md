@@ -16,11 +16,9 @@ console.log(myFunc("a", "b", "c", "d"));
 3. undefined
 4. ReferenceError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 0 2 4
-
-</details>
 
 ## Object Oriented
 

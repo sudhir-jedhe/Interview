@@ -217,7 +217,7 @@ The global execution context is the starting context for executing a script or m
 
 Example:
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -236,7 +236,7 @@ Important details:
 
 **In a browser classic script:**
 
-```
+```js
 var a = 10;
 let b = 20;
 
@@ -247,7 +247,7 @@ console.log(this === window); // true
 
 **In an ES module:**
 
-```
+```js
 var a = 10;
 let b = 20;
 
@@ -271,7 +271,7 @@ A new function execution context is established whenever a function is invoked.
 
 Example:
 
-```
+```js
 let globalValue = 100;
 
 function calculate() {
@@ -298,7 +298,7 @@ Each function invocation has its own parameters, local bindings, and `this` bind
 
 For example:
 
-```
+```js
 function calculate(value) {
   let result = value * 2;
   return result;
@@ -332,7 +332,7 @@ Each invocation has independent local bindings.
 
 The `eval()` function evaluates JavaScript source code represented as a string.
 
-```
+```js
 eval("let a = 10; console.log(a);");
 
 // Output:
@@ -346,7 +346,7 @@ There is an important distinction:
 
 Example:
 
-```
+```js
 function test() {
   let value = 100;
 
@@ -384,7 +384,7 @@ It performs tasks such as:
 
 For example:
 
-```
+```js
 console.log(a);
 console.log(b);
 
@@ -408,7 +408,7 @@ Conceptually, before execution:
 
 The engine evaluates statements and performs assignments.
 
-```
+```js
 var a = 10;
 let b = 20;
 
@@ -442,7 +442,7 @@ Modern JavaScript specifications model lexical environments and variable environ
 
 Example:
 
-```
+```js
 function test() {
   var a = 10;
 
@@ -482,7 +482,7 @@ These concepts are related but not identical.
 
 Consider:
 
-```
+```js
 const a = 10;
 
 function outer() {
@@ -518,7 +518,7 @@ When `inner()` executes, JavaScript resolves variables using lexical scope:
 
 Output:
 
-```
+```text
 10 20 30
 ```
 
@@ -534,7 +534,7 @@ It follows the LIFO principle:
 
 Consider:
 
-```
+```js
 function first() {
   console.log("First started");
 
@@ -560,7 +560,7 @@ first();
 
 Output:
 
-```
+```text
 First started
 Second started
 Third executed
@@ -608,7 +608,7 @@ First completed
 
 ### **What happens with recursion?**
 
-```
+```js
 function countDown(number) {
   if (number === 0) {
     return;
@@ -623,7 +623,7 @@ countDown(3);
 
 Output:
 
-```
+```text
 3
 2
 1
@@ -633,7 +633,7 @@ Each recursive call creates a new function execution context.
 
 If recursion becomes too deep, JavaScript can throw:
 
-```
+```text
 RangeError: Maximum call stack size exceeded
 ```
 
@@ -643,7 +643,7 @@ This is called stack overflow.
 
 Let's analyze your original example in more detail.
 
-```
+```js
 var a = 10;
 
 function foo() {
@@ -693,7 +693,7 @@ foo();
 
 Output:
 
-```
+```text
 10 20 30
 ```
 
@@ -707,7 +707,7 @@ JavaScript uses a call stack for executing synchronous code. Asynchronous APIs, 
 
 Example:
 
-```
+```js
 console.log("Start");
 
 setTimeout(() => {
@@ -719,7 +719,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Timer callback
@@ -754,7 +754,7 @@ Coordinates when queued callbacks can execute
 
 A Promise example:
 
-```
+```js
 console.log("Start");
 
 setTimeout(() => {
@@ -770,7 +770,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 End
 Promise
@@ -785,7 +785,7 @@ Execution context also establishes the `this` binding.
 
 However, `this` is not determined by the lexical scope chain in ordinary functions. It generally depends on the invocation style.
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -808,7 +808,7 @@ Why?
 
 Arrow functions behave differently because they do not have their own `this` binding.
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -828,7 +828,7 @@ Understanding execution contexts helps explain how React function components exe
 
 Consider:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -888,7 +888,7 @@ Important interview distinction:
 
 ### **Real-world stale closure example**
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -938,103 +938,63 @@ It is not because JavaScript failed to update the execution context. It is becau
 
 ### **Q1. What happens when JavaScript invokes a function?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 When JavaScript invokes a function, it creates a new function execution context. The engine establishes the function's lexical and variable environments, initializes parameters and declarations, determines the `this` binding, and establishes the outer lexical environment reference. The context becomes active on the call stack. When the function returns, it is removed from the active stack.
 
-
-</details>
-
 ### **Q2. What is the difference between execution context and execution stack?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Execution context represents the environment in which code executes. The execution stack, or call stack, tracks the active execution contexts. When a function is invoked, its context becomes active on the stack. When it returns, that context is removed.
 
-
-</details>
-
 ### **Q3. Does every function call create a new execution context?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. Each function invocation creates a new function execution context, even when the same function is called repeatedly. Each invocation has its own parameters and local bindings.
 
-
-</details>
-
 ### **Q4. What happens when a function returns?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The function's execution context is removed from the active call stack, and execution resumes in the caller's context. However, lexical environments may remain reachable through closures, so their associated data is not necessarily garbage-collected immediately.
 
-
-</details>
-
 ### **Q5. Can a function access variables from its caller?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Not automatically. JavaScript uses lexical scoping rather than dynamic scoping. A function resolves variables based on where it was defined, not where it was invoked. It can access outer lexical variables from its definition environment.
 
-
-</details>
-
 ### **Q6. Why does a recursive function cause stack overflow?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Every recursive invocation creates another function execution context. If recursion continues without reaching a terminating condition, the call stack can exceed the runtime's supported limit, resulting in a `RangeError`.
 
-
-</details>
-
 ### **Q7. Does **`setTimeout`** create a new execution context immediately?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Registering a timer does not immediately execute its callback or create the callback's active function execution context. When the callback is eventually selected for execution, it runs as a function invocation with its own execution context.
 
-
-</details>
-
 ### **Q8. What is the relationship between execution context and closures?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A function's execution context is active when the function executes. A closure allows a function to retain access to its lexical environment even after the outer function has returned. The execution context can leave the call stack while the relevant lexical environment remains reachable.
 
-
-</details>
-
 ### **Q9. Does React create a new execution context on every render?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. When React invokes a function component for rendering, JavaScript creates a new function execution context. React preserves component state separately across renders, while normal local variables and functions are recreated during each invocation.
 
-
-</details>
-
 ### **Q10. Is JavaScript single-threaded?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript execution on a given agent typically uses a single call stack, but the runtime can coordinate asynchronous operations, worker threads, and other agents. Therefore, saying JavaScript is simply single-threaded without explaining the runtime model is an oversimplification.
-
-
-</details>
 
 ## **13. Practical output-based interview questions**
 
@@ -1185,7 +1145,7 @@ This is an important senior JavaScript interview topic because the same JavaScri
 
 For example:
 
-```
+```js
 console.log(this);
 console.log(globalThis);
 console.log(typeof window);
@@ -1217,7 +1177,7 @@ It is responsible for establishing:
 
 Example:
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -1252,7 +1212,7 @@ Different JavaScript environments expose different global objects.
 
 Example:
 
-```
+```js
 console.log(globalThis);
 ```
 
@@ -1260,7 +1220,7 @@ console.log(globalThis);
 
 Instead of writing:
 
-```
+```js
 window.setTimeout(() => {
   console.log("Hello");
 }, 1000);
@@ -1268,7 +1228,7 @@ window.setTimeout(() => {
 
 You can write:
 
-```
+```js
 globalThis.setTimeout(() => {
   console.log("Hello");
 }, 1000);
@@ -1284,7 +1244,7 @@ In a browser, the global object is commonly accessed through `window`.
 
 Consider:
 
-```
+```js
 var a = 10;
 let b = 20;
 const c = 30;
@@ -1301,7 +1261,7 @@ console.log(window.greet);
 
 Output in a classic browser script:
 
-```
+```js
 10
 undefined
 undefined
@@ -1321,7 +1281,7 @@ There are some qualifications: these behaviors apply to classic scripts, and exi
 
 ### **3.1 **`var`** creates a global object property**
 
-```
+```js
 var username = "Sudhir";
 
 console.log(window.username); // Sudhir
@@ -1332,7 +1292,7 @@ A top-level `var` declaration in a classic browser script generally creates a pr
 
 ### **3.2 **`let`** and **`const`** create global lexical bindings**
 
-```
+```js
 let age = 30;
 const country = "India";
 
@@ -1349,7 +1309,7 @@ The variables are accessible to the script but do not become properties of `wind
 
 You can explicitly add properties to the browser's global object.
 
-```
+```js
 window.customValue = 100;
 
 console.log(window.customValue); // 100
@@ -1358,7 +1318,7 @@ console.log(globalThis.customValue); // 100
 
 This is different from declaring a lexical variable:
 
-```
+```js
 let customAge = 30;
 
 console.log(customAge); // 30
@@ -1369,7 +1329,7 @@ console.log(window.customAge); // undefined
 
 No. Global lexical bindings and global object properties are different things.
 
-```
+```js
 let value = 100;
 
 console.log(value); // 100
@@ -1389,14 +1349,14 @@ For arrow functions, `this` is inherited lexically from the surrounding scope.
 
 ### **4.1 Global **`this`** in a browser classic script**
 
-```
+```js
 console.log(this === window);
 console.log(this === globalThis);
 ```
 
 Output:
 
-```
+```text
 true
 true
 ```
@@ -1405,7 +1365,7 @@ In a browser classic script, top-level `this` refers to the global object (`wind
 
 ### **4.2 Global **`this`** in a browser ES module**
 
-```
+```js
 console.log(this);
 console.log(this === window);
 console.log(this === globalThis);
@@ -1413,7 +1373,7 @@ console.log(this === globalThis);
 
 Output:
 
-```
+```text
 undefined
 false
 false
@@ -1427,7 +1387,7 @@ The global object is still accessible through `globalThis` or `window`.
 
 ### **4.3 Global **`this`** in Node.js CommonJS**
 
-```
+```js
 console.log(this === globalThis);
 console.log(this === module.exports);
 console.log(this === exports);
@@ -1435,7 +1395,7 @@ console.log(this === exports);
 
 Output in a standard Node.js CommonJS module:
 
-```
+```text
 false
 true
 true
@@ -1447,7 +1407,7 @@ Node.js CommonJS wraps each module in a function.
 
 Conceptually, the module is executed inside a wrapper similar to:
 
-```
+```text
 (function (exports, require, module, __filename, __dirname) {
   // Your module code
 });
@@ -1459,14 +1419,14 @@ Therefore, top-level `this` is not the Node.js global object.
 
 ### **4.4 Global **`this`** in Node.js ES modules**
 
-```
+```js
 console.log(this);
 console.log(this === globalThis);
 ```
 
 Output:
 
-```
+```text
 undefined
 false
 ```
@@ -1479,7 +1439,7 @@ This is the most important comparison to remember for interviews.
 
 Consider the following code:
 
-```
+```js
 var a = 10;
 let b = 20;
 const c = 30;
@@ -1516,7 +1476,7 @@ Note: This table assumes standard browser scripts and Node.js modules, without c
 
 **File: index.html**
 
-```
+```html
 <script src="app.js"></script>
 
 <script type="module" src="module.js"></script>
@@ -1524,7 +1484,7 @@ Note: This table assumes standard browser scripts and Node.js modules, without c
 
 **File: app.js**
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -1535,7 +1495,7 @@ console.log(window.age); // undefined
 
 **File: module.js**
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -1556,7 +1516,7 @@ Important differences:
 
 **CommonJS file: app.cjs**
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -1568,7 +1528,7 @@ console.log(this === module.exports); // true
 
 **ES module file: app.mjs**
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -1586,7 +1546,7 @@ How does Node.js identify modules?
 
 Example `package.json`:
 
-```
+```json
 {
   "type": "module"
 }
@@ -1598,7 +1558,7 @@ With this configuration, `.js` files in the relevant package scope are treated a
 
 Before `globalThis`, developers used different global-object references depending on the environment.
 
-```
+```text
 // Browser
 window;
 
@@ -1613,7 +1573,7 @@ This created problems when writing JavaScript code that needed to run across env
 
 ES2020 introduced `globalThis` as a standardized global-object reference.
 
-```
+```js
 console.log(globalThis);
 ```
 
@@ -1621,7 +1581,7 @@ It works in modern browsers and Node.js.
 
 ### **Example: Cross-environment global configuration**
 
-```
+```js
 globalThis.appConfig = {
   environment: "development",
   version: "1.0.0"
@@ -1645,7 +1605,7 @@ This provides a consistent way to access a global property.
 
 For example:
 
-```
+```js
 let userName = "Sudhir";
 
 globalThis.userName = "Developer";
@@ -1664,7 +1624,7 @@ The value of `this` depends on the invocation pattern.
 
 ### **7.1 Regular function: Global invocation**
 
-```
+```js
 function showThis() {
   console.log(this);
 }
@@ -1674,13 +1634,13 @@ showThis();
 
 In a non-strict classic browser script:
 
-```
+```text
 // this refers to window
 ```
 
 In strict mode:
 
-```
+```js
 "use strict";
 
 function showThis() {
@@ -1698,7 +1658,7 @@ In a Node.js CommonJS module, a regular standalone function called without a rec
 
 When a function is called as an object method, `this` refers to the object before the method call.
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -1712,7 +1672,7 @@ user.greet();
 
 Output:
 
-```
+```text
 Sudhir
 ```
 
@@ -1720,7 +1680,7 @@ Here, `this` refers to `user`.
 
 ### **7.3 Detached method invocation**
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -1736,7 +1696,7 @@ greetFunction();
 
 In strict mode, the output is:
 
-```
+```text
 undefined
 ```
 
@@ -1750,7 +1710,7 @@ It no longer has `user` as its `this` receiver.
 
 You can explicitly control the `this` value.
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -1781,7 +1741,7 @@ boundGreet();
 
 When a regular constructable function is invoked with `new`, JavaScript creates a new object and binds `this` to that object.
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -1793,7 +1753,7 @@ console.log(user.name);
 
 Output:
 
-```
+```text
 Sudhir
 ```
 
@@ -1805,7 +1765,7 @@ Arrow functions do not have their own `this`.
 
 They capture `this` from the surrounding lexical environment.
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -1823,7 +1783,7 @@ user.greet();
 
 Output:
 
-```
+```text
 Sudhir
 ```
 
@@ -1836,7 +1796,7 @@ Why?
 
 Compare with a regular nested function:
 
-```
+```js
 const user = {
   name: "Sudhir",
 
@@ -1854,7 +1814,7 @@ user.greet();
 
 In strict mode, the output is:
 
-```
+```text
 undefined
 ```
 
@@ -1866,7 +1826,7 @@ This is a popular interview trap.
 
 ### **Browser classic script**
 
-```
+```js
 var username = "Sudhir";
 
 console.log(window.username); // Sudhir
@@ -1876,7 +1836,7 @@ A top-level `var` declaration in a classic browser script generally creates a gl
 
 ### **Node.js CommonJS**
 
-```
+```js
 var username = "Sudhir";
 
 console.log(global.username); // undefined
@@ -1888,7 +1848,7 @@ Because Node.js wraps CommonJS modules inside a function.
 
 Conceptually:
 
-```
+```js
 (function (exports, require, module, __filename, __dirname) {
   var username = "Sudhir";
 
@@ -1900,7 +1860,7 @@ Therefore, `username` is a local variable inside the module wrapper function, no
 
 ### **Node.js ES module**
 
-```
+```js
 var username = "Sudhir";
 
 console.log(globalThis.username); // undefined
@@ -1940,13 +1900,13 @@ Suppose multiple developers are working on a large enterprise application.
 
 Developer A:
 
-```
+```js
 var user = "Sudhir";
 ```
 
 Developer B:
 
-```
+```js
 var user = "Admin";
 ```
 
@@ -1964,7 +1924,7 @@ This can create:
 
 **user.js**
 
-```
+```js
 const user = {
   name: "Sudhir"
 };
@@ -1974,7 +1934,7 @@ export default user;
 
 **app.js**
 
-```
+```js
 import user from "./user.js";
 
 console.log(user.name);
@@ -1988,7 +1948,7 @@ This helps avoid accidental global variable pollution.
 
 React applications typically use ES modules.
 
-```
+```js
 import React from "react";
 
 const appName = "Banking Portal";
@@ -2015,19 +1975,19 @@ Let's look at some questions that distinguish intermediate from senior JavaScrip
 
 In a standard browser window:
 
-```
+```js
 console.log(window === globalThis);
 ```
 
 Output:
 
-```
+```text
 true
 ```
 
 But in Node.js:
 
-```
+```js
 console.log(typeof window); // undefined
 console.log(globalThis === global); // true
 ```
@@ -2049,7 +2009,7 @@ No.
 
 Yes, for a standalone regular function call.
 
-```
+```js
 function show() {
   console.log(this);
 }
@@ -2063,7 +2023,7 @@ In strict mode, it is `undefined`.
 
 However, strict mode does not change the `this` receiver of a normal method call:
 
-```
+```js
 "use strict";
 
 const user = {
@@ -2081,7 +2041,7 @@ user.greet(); // Sudhir
 
 No.
 
-```
+```js
 window.x = 100;
 
 console.log(x); // Usually 100, if no other binding shadows it
@@ -2095,7 +2055,7 @@ The distinction matters because lexical declarations can shadow object propertie
 
 Yes.
 
-```
+```js
 console.log(globalThis);
 
 globalThis.appName = "React Application";
@@ -2111,7 +2071,7 @@ ES modules have `undefined` as top-level `this`, but they can still access the g
 
 **Situation:** You write the following code in a React component:
 
-```
+```js
 function Dashboard() {
   const width = window.innerWidth;
 
@@ -2125,10 +2085,9 @@ It works in the browser but fails during server-side rendering.
 
 When the component renders on the server, the environment is Node.js. Node.js does not provide the browser's `window` object.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {
@@ -2150,14 +2109,11 @@ Why this works:
 
 For production, also consider subscribing to resize events and cleaning up the listener.
 
-
-</details>
-
 ### **Scenario 2: Why should we avoid global variables in React?**
 
 **Problem:**
 
-```
+```js
 window.currentUser = {
   name: "Sudhir"
 };
@@ -2169,7 +2125,7 @@ If this value changes, React does not automatically re-render components.
 
 Use React state or Context when the value needs to participate in rendering and be shared across components.
 
-```
+```text
 const [currentUser, setCurrentUser] = useState({
   name: "Sudhir"
 });
@@ -2181,7 +2137,7 @@ Use a global object only when an actual global integration requirement exists, n
 
 Consider a legacy React class component:
 
-```
+```jsx
 class User extends React.Component {
   constructor(props) {
     super(props);
@@ -2209,7 +2165,7 @@ This can fail because the method is passed as a callback and is not invoked as a
 
 **Solution 1: Bind in constructor**
 
-```
+```text
 constructor(props) {
   super(props);
 
@@ -2219,7 +2175,7 @@ constructor(props) {
 
 **Solution 2: Use a class field arrow function**
 
-```
+```js
 handleClick = () => {
   console.log(this.state.name);
 };

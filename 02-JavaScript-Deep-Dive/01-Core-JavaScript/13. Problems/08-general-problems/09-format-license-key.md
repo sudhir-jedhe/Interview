@@ -49,3 +49,4 @@ function format(str, k) {
 console.log(format("dsf354g4dsg1", 4));
 console.log(format("d-sf354g40ds-gsfgf-sfdds65-46", 6));
 console.log(format(" d-sf354';.;.';.'...,k/]gcs-hsfgdf-sfs6-46", 5));
+```

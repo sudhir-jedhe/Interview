@@ -405,7 +405,7 @@ The original implementation eventually throws a stack overflow error because it 
 
 A reusable button component can use this utility to manage conditional classes.
 
-```javascript
+```jsx
 function Button({ variant, disabled, loading, children }) {
   const className = classNames(
     "btn",
@@ -426,7 +426,7 @@ function Button({ variant, disabled, loading, children }) {
 
 Usage:
 
-```javascript
+```html
 <Button variant="primary" loading>
   Save
 </Button>

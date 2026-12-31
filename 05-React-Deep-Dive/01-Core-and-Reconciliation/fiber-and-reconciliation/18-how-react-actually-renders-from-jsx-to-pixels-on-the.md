@@ -59,7 +59,7 @@ One correction: React does not necessarily perform a complete tree comparison on
 
 Consider:
 
-```javascript
+```jsx
 const element = <button className="btn">Click</button>;
 ```
 
@@ -209,7 +209,7 @@ React needs to decide which updates should receive priority.
 
 For example:
 
-```javascript
+```jsx
 function Search() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
@@ -265,7 +265,7 @@ React prioritizes React updates based on its scheduling rules. Network requests 
 
 Consider:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -305,7 +305,7 @@ React uses heuristics rather than an exhaustive comparison of every possible tre
 
 Old:
 
-```javascript
+```html
 <div>
   <Counter />
 </div>
@@ -313,7 +313,7 @@ Old:
 
 New:
 
-```javascript
+```html
 <section>
   <Counter />
 </section>
@@ -325,13 +325,13 @@ React replaces the host element and its affected subtree. The previous `Counter`
 
 Old:
 
-```javascript
+```jsx
 <div className="old">Hello</div>
 ```
 
 New:
 
-```javascript
+```jsx
 <div className="new">Hello</div>
 ```
 
@@ -401,7 +401,7 @@ The commit phase itself is not interruptible in the same way as concurrent rende
 
 ### **Example**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -449,7 +449,7 @@ One important nuance: `useEffect` is not guaranteed to run strictly after a visi
 
 ### **Example: Measure an element before painting**
 
-```javascript
+```jsx
 function Tooltip() {
   const ref = useRef(null);
   const [height, setHeight] = useState(0);
@@ -517,7 +517,7 @@ This distinction is essential for frontend performance optimization.
 
 Consider:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -615,7 +615,7 @@ It preserves the function reference between renders while dependencies remain un
 
 Example:
 
-```javascript
+```jsx
 const AuthContext = createContext(null);
 
 function App() {
@@ -641,7 +641,7 @@ This creates a new object on every render.
 
 Possible improvement:
 
-```javascript
+```jsx
 const authValue = useMemo(() => ({ user, setUser }), [user]);
 
 return (
@@ -663,7 +663,7 @@ The JavaScript execution model is still fundamentally single-threaded for normal
 
 ### **startTransition**
 
-```javascript
+```jsx
 function Search({ users }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
@@ -725,7 +725,7 @@ These capabilities improve the experience of server-rendered applications, espec
 
 Consider a dashboard with a counter.
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
 

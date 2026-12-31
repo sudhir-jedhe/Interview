@@ -34,7 +34,7 @@ This solution supports:
 
 # App.jsx
 
-```js
+```jsx
 import React, {
   useEffect,
   useRef,

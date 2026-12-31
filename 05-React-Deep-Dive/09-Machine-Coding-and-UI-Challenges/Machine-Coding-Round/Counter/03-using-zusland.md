@@ -27,7 +27,7 @@ export const useCounterStore = create((set) => ({
 
 ### 2. Counter Component (`CounterApp.jsx`)
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { useCounterStore } from './counterStore';
 

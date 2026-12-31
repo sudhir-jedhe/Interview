@@ -66,3 +66,4 @@ function findVowels(str) {
 const inputString = 'Hello World';
 const result = findVowels(inputString);
 console.log("Vowels found:", result); // Output: eoO
+```

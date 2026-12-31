@@ -35,7 +35,7 @@ During the render phase, React calls component functions to calculate what the U
 
 Example:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -98,7 +98,7 @@ After React determines the changes required, it commits them.
 
 For example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

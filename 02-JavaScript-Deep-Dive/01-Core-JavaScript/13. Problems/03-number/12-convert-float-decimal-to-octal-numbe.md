@@ -60,3 +60,4 @@ const ans = decimalToOctal(num, p);
 
 // Output
 console.log("Octal Number: " + ans);
+```

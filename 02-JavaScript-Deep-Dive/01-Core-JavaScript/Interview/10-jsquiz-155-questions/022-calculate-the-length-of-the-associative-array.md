@@ -10,7 +10,7 @@ var counterArray = {
 counterArray["C"] = 1;
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 First of all, in the case of JavaScript an associative array is the same as an object. Secondly, even though there is no built-in function or property available to calculate the length/size an object, we can write such function ourselves.
 
@@ -53,6 +53,4 @@ Object.getOwnPropertyNames(counterArray).length; // Output 3
 _.size({one: 1, two: 2, three: 3});
 => 3
 ```
-
-</details>
 

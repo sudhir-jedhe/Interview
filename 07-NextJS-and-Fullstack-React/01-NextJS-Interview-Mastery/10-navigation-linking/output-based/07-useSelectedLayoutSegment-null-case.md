@@ -30,7 +30,7 @@ export function AccountTabs() {
 
 Folder structure:
 
-```
+```jsx
 app/account/
   layout.tsx     <- renders <AccountTabs />
   page.tsx        <- the "overview" / index route, lives at /account

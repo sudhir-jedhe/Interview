@@ -246,8 +246,7 @@ balancePromise.then((result) => {
 console.log("5. End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1. Start
@@ -266,14 +265,11 @@ There are two important execution rules:
 
 This is a very common senior JavaScript interview question.
 
-
-</details>
-
 ## **5. Using Promise in a React banking dashboard**
 
 Consider a React component that displays a customer's account balance.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function AccountBalance() {
@@ -958,7 +954,7 @@ This is a strong example to explain in a senior React interview.
 
 Suppose your banking dashboard needs customer profile, accounts and transactions.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function BankingDashboard() {
@@ -1618,7 +1614,7 @@ In production, also consider:
 
 Consider a transaction history component.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Transactions() {

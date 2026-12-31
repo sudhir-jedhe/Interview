@@ -35,7 +35,7 @@ console.log('B: before === after?', beforeB === storeB.getState());
 
 **Answer:**
 
-```
+```text
 A: before === after? false
 B: before === after? true
 ```

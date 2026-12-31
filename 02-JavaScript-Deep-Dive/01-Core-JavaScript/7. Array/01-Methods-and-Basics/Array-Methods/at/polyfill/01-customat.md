@@ -56,8 +56,7 @@ console.log([].customAt(0)); // undefined (empty array)
 3. **Edge Case for Empty Array**:
    - I added a check for an empty array (`[].customAt(0)`) which will return `undefined` as expected.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 console.log(numbers.customAt(3)); // 4
@@ -67,9 +66,6 @@ console.log(numbers.customAt(10)); // undefined
 console.log(numbers.customAt(-10)); // undefined
 console.log([].customAt(0)); // undefined
 ```
-
-
-</details>
 
 ### Conclusion
 

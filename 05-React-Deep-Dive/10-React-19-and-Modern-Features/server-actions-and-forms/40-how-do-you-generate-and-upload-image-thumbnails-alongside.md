@@ -4,7 +4,7 @@ Generating thumbnails directly in the client and uploading both the full-size im
 
 ### Architecture & Data Flow
 
-```
+```text
 [Browser Client]
        │
        ├── 1. Generates thumbnail via HTML Canvas (e.g. 300x300 WebP)

@@ -195,7 +195,7 @@ Calendar
 
 For this implementation, we can keep the calendar logic in a reusable custom hook.
 
-```javascript
+```jsx
 
 import { useMemo, useState } from "react";
 
@@ -551,7 +551,7 @@ const isPastDate = date =>
 
 Then:
 
-```javascript
+```jsx
 <button
   disabled={isPastDate(dayDate)}
   onClick={() => selectDate(dayDate)}

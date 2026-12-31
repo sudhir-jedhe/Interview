@@ -8,7 +8,7 @@ When a regression or outage occurs, the alerting mechanism triggers **timely, ac
 
 Unlike backend server alerts (which trigger on high CPU or memory usage), front-end alerts monitor **user-perceived health** and **browser-level execution failure rates**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    FRONT-END ALERTING PIPELINE                              │
 │                                                                             │
@@ -62,7 +62,7 @@ To avoid alert fatigue, front-end alerting mechanisms focus on four core operati
 
 Modern alerting mechanisms use two complementary strategies to evaluate incoming telemetry data:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    ALERT EVALUATION MECHANISMS                              │
 │                                                                             │
@@ -107,7 +107,7 @@ Modern alerting mechanisms use two complementary strategies to evaluate incoming
 
 ### Example 2: Sentry Alert Rule Logic (New Error Spike per Deploy)
 
-```
+```text
 WHEN: An event occurs
 AND:  The event environment matches 'production'
 AND:  The event is seen more than 50 times in 5 minutes

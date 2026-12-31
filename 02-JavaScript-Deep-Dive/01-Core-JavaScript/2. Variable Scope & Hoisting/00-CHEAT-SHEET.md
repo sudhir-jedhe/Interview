@@ -74,10 +74,10 @@ for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 0);
 }
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `3 3 3` — `var` creates a single function/global binding shared by all three callbacks. Use `let` to get `0 1 2`.
-</details>
 
 ### Trap 2
 ```js
@@ -87,10 +87,10 @@ let x = 10;
   let x = 20;
 }
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `ReferenceError: Cannot access 'x' before initialization` — the inner `let x` shadows the outer `x` from the start of the block and is in the **TDZ**.
-</details>
 
 ### Trap 3
 ```js
@@ -98,10 +98,10 @@ console.log(foo);
 var foo = 1;
 function foo() {}
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `[Function: foo]` — function declarations hoist above `var` declarations during Creation Phase.
-</details>
 
 ### Trap 4
 ```js
@@ -109,10 +109,10 @@ var a = 1;
 let b = 2;
 console.log(globalThis.a, globalThis.b);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `1 undefined` — top-level `var` lives on the Object Environment Record (`globalThis`), while `let`/`const` live in the Declarative Environment Record.
-</details>
 
 ### Trap 5
 ```js
@@ -120,7 +120,8 @@ const obj = { count: 1 };
 obj.count = 2;
 console.log(obj.count);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `2` — `const` locks the variable **binding** (reference), not the object's internal properties. Use `Object.freeze()` to prevent property mutation.
-</details>
+

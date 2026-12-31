@@ -133,8 +133,7 @@ These questions cover SEO, React application deployment, search engine crawling,
 
 ## **1. What is robots.txt and why is it used?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `robots.txt` is a plain-text file located at the root of a website. It provides instructions to search engine crawlers about which URLs or directories they should or should not crawl.
 
@@ -161,13 +160,9 @@ Sitemap: https://example.com/sitemap.xml
 
 Important: It is a crawler instruction, not an access-control mechanism.
 
-
-</details>
-
 ## **2. Where should robots.txt be placed in a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a React application, `robots.txt` should be placed in the root of the publicly served website.
 
@@ -203,13 +198,9 @@ https://example.com/robots.txt
 
 You can verify it by opening that URL in a browser.
 
-
-</details>
-
 ## **3. What is the difference between robots.txt and sitemap.xml?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both files support SEO, but they have different responsibilities.
 
@@ -253,9 +244,6 @@ Example sitemap.xml:
 
 **Interview point:** robots.txt tells crawlers where they should or shouldn't crawl. Sitemap.xml helps crawlers discover important URLs.
 
-
-</details>
-
 ## **4. Does robots.txt prevent Google from indexing a page?**
 
 **Answer: No.**
@@ -293,8 +281,7 @@ Google for Developers+1
 
 ## **5. How do you configure robots.txt in a React + Vite application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create a `robots.txt` file inside the `public` directory.
 
@@ -347,13 +334,9 @@ Check that the file is accessible and contains the expected production rules.
 
 **Interview point:** I would also verify robots.txt after deployment because an incorrect production configuration could unintentionally prevent search engines from crawling the public website.
 
-
-</details>
-
 ## **6. How do you prevent staging websites from appearing in Google search?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Suppose we have two environments:
 
@@ -420,15 +403,11 @@ For a production-grade application, I would prefer configuring this in the HTML 
 
 Google for Developers+1
 
-
-</details>
-
 ## **7. Can robots.txt protect confidential banking information?**
 
 No — not a security mechanism
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. robots.txt cannot protect confidential banking information because it only provides instructions to search engine crawlers.
 
@@ -465,9 +444,6 @@ Never rely on hiding a React route or adding a robots.txt rule to protect custom
 [image](https://www.google.com/s2/favicons?domain=https://developers.google.com\&sz=32)
 
 Google for Developers+1
-
-
-</details>
 
 ## **Quick interview revision**
 

@@ -513,7 +513,7 @@ export default async function Page() {
 
 ## 4. Summary: When to Use Which?
 
-```
+```text
                       Do you need...
                             │
        ┌────────────────────┴────────────────────┐

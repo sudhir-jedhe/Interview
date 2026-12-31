@@ -2,7 +2,7 @@
 
 The event loop executes in specific phases managed by libuv:
 
-```
+```text
    ┌───────────────────────────┐
 ┌─>│          timers           │ (setTimeout, setInterval)
 │  └─────────────┬─────────────┘

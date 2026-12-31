@@ -254,7 +254,7 @@ shared/components/
 
 For example:
 
-```javascript
+```jsx
 <Button
   variant="primary"
   size="medium"

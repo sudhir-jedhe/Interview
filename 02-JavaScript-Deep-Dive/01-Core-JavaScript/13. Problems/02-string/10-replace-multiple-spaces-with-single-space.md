@@ -23,3 +23,4 @@ let newStr = str
 
 // Display the result
 console.log(newStr);
+```

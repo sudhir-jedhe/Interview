@@ -7,3 +7,4 @@ export const getTimeLeft = (years, months) => {
 
   return `${years} ${yearsString} and ${months} ${monthsString}`;
 };
+```

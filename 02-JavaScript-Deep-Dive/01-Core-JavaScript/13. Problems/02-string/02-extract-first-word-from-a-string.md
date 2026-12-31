@@ -29,3 +29,4 @@ let res =
  index !== -1 ? 
   str.slice(0, index) : str; 
 console.log(res); 
+```

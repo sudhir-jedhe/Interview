@@ -6,7 +6,7 @@ If the action succeeds, the actual resolved state replaces the optimistic value.
 
 ### Core Data Flow
 
-```
+```text
 [ User Submits Form ] 
          │
          ├── 1. `setOptimistic(newValue)` ──► UI updates instantly (0ms latency)

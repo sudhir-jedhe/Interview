@@ -140,7 +140,7 @@ During execution-context and environment setup, JavaScript establishes bindings 
 
 Consider:
 
-```
+```js
 console.log(a);
 console.log(b);
 console.log(c);
@@ -152,7 +152,7 @@ const c = 30;
 
 Output:
 
-```
+```text
 undefined
 ReferenceError
 ReferenceError
@@ -172,7 +172,7 @@ Why?
 
 ### **A. var – Function-scoped**
 
-```
+```js
 function example() {
   var age = 30;
 
@@ -199,7 +199,7 @@ Both declarations refer to the same function-scoped binding.
 
 ### **B. let – Block-scoped**
 
-```
+```js
 function example() {
   let age = 30;
 
@@ -226,7 +226,7 @@ Each `let` declaration creates a separate binding in its own lexical scope.
 
 ### **C. const – Block-scoped and non-reassignable**
 
-```
+```js
 const age = 30;
 
 age = 40; // TypeError
@@ -236,7 +236,7 @@ A `const` declaration must be initialized when declared.
 
 However, `const` does not make objects immutable.
 
-```
+```js
 const user = {
   name: "Alex",
   age: 30
@@ -273,7 +273,7 @@ This is one of the most frequently asked hoisting questions.
 
 ### **Example 1: Function declaration**
 
-```
+```js
 greet();
 
 function greet() {
@@ -283,7 +283,7 @@ function greet() {
 
 Output:
 
-```
+```text
 Hello
 ```
 
@@ -291,7 +291,7 @@ Function declarations are initialized during environment setup.
 
 ### **Example 2: Function expression with var**
 
-```
+```js
 greet();
 
 var greet = function () {
@@ -301,7 +301,7 @@ var greet = function () {
 
 Output:
 
-```
+```text
 TypeError: greet is not a function
 ```
 
@@ -309,7 +309,7 @@ Why?
 
 Conceptually:
 
-```
+```js
 var greet; // undefined
 
 greet(); // TypeError
@@ -323,7 +323,7 @@ The binding exists, but it does not contain a function yet.
 
 ### **Example 3: Arrow function with const**
 
-```
+```js
 greet();
 
 const greet = () => {
@@ -333,7 +333,7 @@ const greet = () => {
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -341,7 +341,7 @@ The `greet` binding is in TDZ.
 
 ### **Example 4: Function expression with let**
 
-```
+```js
 greet();
 
 let greet = function () {
@@ -351,7 +351,7 @@ let greet = function () {
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -363,7 +363,7 @@ Function declaration hoisting is different from variable hoisting. Function expr
 
 ### **Example 1: var ignores block scope**
 
-```
+```js
 {
   var message = "Hello";
 }
@@ -373,7 +373,7 @@ console.log(message);
 
 Output:
 
-```
+```text
 Hello
 ```
 
@@ -381,7 +381,7 @@ Hello
 
 ### **Example 2: let respects block scope**
 
-```
+```js
 {
   let message = "Hello";
 }
@@ -391,7 +391,7 @@ console.log(message);
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -399,7 +399,7 @@ The `message` binding exists only inside the block.
 
 ### **Example 3: const respects block scope**
 
-```
+```js
 {
   const message = "Hello";
 }
@@ -409,7 +409,7 @@ console.log(message);
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -421,7 +421,7 @@ Interviewers often intentionally mix these two concepts.
 
 ### **var: Redeclaration and reassignment allowed**
 
-```
+```js
 var score = 10;
 var score = 20;
 
@@ -432,7 +432,7 @@ console.log(score); // 30
 
 ### **let: Reassignment allowed, redeclaration not allowed**
 
-```
+```js
 let score = 10;
 
 score = 20; // Allowed
@@ -442,7 +442,7 @@ let score = 30; // SyntaxError
 
 ### **const: Neither redeclaration nor reassignment allowed**
 
-```
+```js
 const score = 10;
 
 score = 20; // TypeError
@@ -462,7 +462,7 @@ This is a classic closure question.
 
 ### **Example 1: Using var**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -472,7 +472,7 @@ for (var i = 0; i < 3; i++) {
 
 Output after the timers execute:
 
-```
+```text
 3
 3
 3
@@ -487,7 +487,7 @@ Why?
 
 ### **Example 2: Using let**
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => {
     console.log(i);
@@ -497,7 +497,7 @@ for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -533,7 +533,7 @@ This behavior is specified by ECMAScript's per-iteration environment mechanism.
 
 A common question:
 
-```
+```js
 for (const i = 0; i < 3; i++) {
   console.log(i);
 }
@@ -541,7 +541,7 @@ for (const i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 TypeError
 ```
@@ -555,7 +555,7 @@ Why?
 
 However, this is valid:
 
-```
+```js
 const users = ["Alex", "John", "Sam"];
 
 for (const user of users) {
@@ -565,7 +565,7 @@ for (const user of users) {
 
 Output:
 
-```
+```text
 Alex
 John
 Sam
@@ -579,7 +579,7 @@ Why?
 
 In a classic browser script:
 
-```
+```js
 var userName = "Alex";
 let age = 30;
 const country = "India";
@@ -613,7 +613,7 @@ In modern React development, the practical convention is:
 
 ### **Example: React component**
 
-```
+```jsx
 import { useState } from "react";
 
 function UserProfile() {
@@ -668,7 +668,7 @@ Remember: `const` does not prevent object mutation. Use immutable update pattern
 
 Yes.
 
-```
+```js
 let name = "Alex";
 
 {
@@ -684,7 +684,7 @@ These are separate lexical bindings.
 
 No, if the declarations conflict within the same variable and lexical environment.
 
-```
+```js
 function test() {
   var age = 20;
   let age = 30;

@@ -274,15 +274,11 @@ When you call `data[0]("Hello")`, **`this` will refer to the array `data`**. Thi
 
 In JavaScript, arrays have a `length` property, which represents the number of elements in the array. In this case, `data` has 3 elements, so `data.length` is `3`.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 Since `this` refers to the array `data`, `this.length` inside the `count` function will access `data.length`, which is `3`.
 
 Thus, when the `count` function is invoked, it will log `3`.
-
-
-</details>
 
 ### Conclusion
 

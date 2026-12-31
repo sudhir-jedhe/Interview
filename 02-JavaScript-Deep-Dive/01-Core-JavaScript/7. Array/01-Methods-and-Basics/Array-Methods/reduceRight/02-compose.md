@@ -43,17 +43,13 @@ multiply3(4) => 12
 square(12)   => 144
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 144
 ```
 
 ***
-
-
-</details>
 
 # Visual Flow
 
@@ -334,17 +330,13 @@ square
 144
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 144
 ```
 
 ***
-
-
-</details>
 
 ## Compose with Multiple Arguments
 
@@ -392,17 +384,13 @@ double(15)
 30
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 30
 ```
 
 ***
-
-
-</details>
 
 ### Example 2
 
@@ -434,8 +422,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -446,9 +433,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 ## Async Compose with Multiple Arguments
 
@@ -508,17 +492,13 @@ square(10)
 100
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 100
 ```
 
 ***
-
-
-</details>
 
 ## Interview Comparison
 
@@ -645,8 +625,7 @@ try {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -657,9 +636,6 @@ try {
 ```
 
 ***
-
-
-</details>
 
 ### Failure Case
 

@@ -49,3 +49,4 @@ Promise.reject(2)
     console.log(val);
   });
 // 'Parameter is not a number!'
+```

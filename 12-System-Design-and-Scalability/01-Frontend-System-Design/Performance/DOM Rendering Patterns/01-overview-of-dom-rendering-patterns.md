@@ -4,7 +4,7 @@ In Front-End System Design, **DOM Rendering Patterns** dictate **where, when, an
 
 ## Overview of DOM Rendering Patterns
 
-```
+```text
                                   DOM RENDERING PATTERNS
                                             │
    ┌───────────────────────┬────────────────┴────────────────┬───────────────────────┐
@@ -23,7 +23,7 @@ In Front-End System Design, **DOM Rendering Patterns** dictate **where, when, an
 
 In CSR, the web server returns a minimal, blank HTML file along with a JavaScript bundle. The browser downloads, parses, and executes the bundle, which builds the DOM tree dynamically on the client using APIs like `document.createElement()` or React/Vue virtual DOM reconciliation.
 
-```
+```html
 Client Request ──► Server returns empty <div id="root"></div> + bundle.js
                ──► Browser parses bundle.js (Main Thread Blocked)
                ──► Browser fetches API data
@@ -81,7 +81,7 @@ Client Request ──► Server returns empty <div id="root"></div> + bundle.js
 
 In traditional SSR, the server fetches data and generates the complete HTML markup for a page on **every incoming user request**. Once the browser receives and paints the HTML, it downloads JavaScript to **hydrate** the static DOM (attach event listeners and activate interactive state).
 
-```
+```text
 Client Request ──► Server fetches data ──► Server renders full HTML string
                ──► Browser paints static HTML (Instant visual feedback - Low LCP)
                ──► Browser downloads JS & Hydrates DOM (Interactive state activated)
@@ -136,7 +136,7 @@ app.get('/products', async (req, res) => {
 * **SSG:** HTML pages are pre-rendered **at build time**. Ideal for marketing pages, blogs, and documentation that change infrequently.
 * **ISR (Incremental Static Regeneration):** Combines SSG with background revalidation. Pages are generated statically at build time, but background server processes update specific pages **on-demand or on a timer** without rebuilding the entire website.
 
-```
+```text
 Client Request ──► CDN Edge returns pre-built static HTML (< 20ms TTFB)
                ──► [Background]: Revalidation timer triggers background generation of updated page
 
@@ -245,7 +245,7 @@ Here is an in-depth breakdown of each DOM rendering pattern, covering their inte
 
 In Client-Side Rendering, the server acts merely as a static file host. It returns a nearly empty HTML document containing a container element (such as `<div id="root"></div>`) and script references. All rendering logic, routing, and data processing execute entirely inside the user’s browser via JavaScript.
 
-```
+```text
 Client Request ──► Server returns empty HTML shell + JS bundles
                ──► Browser parses & executes JavaScript (Main Thread)
                ──► JavaScript initiates API network calls
@@ -298,7 +298,7 @@ export const App = () => (
 
 Server-Side Rendering shifts HTML generation back to the server. On every incoming request, the server executes application logic, fetches required database/API data, converts the component tree into an HTML string, and sends a fully populated document to the client.
 
-```
+```text
 Client Request ──► Server fetches API data & renders React/Vue tree to string
                ──► Browser receives fully rendered HTML & paints (Instant LCP)
                ──► Browser downloads client JS bundle
@@ -364,7 +364,7 @@ SSG compiles HTML pages **at build time** inside your CI/CD pipeline. Instead of
 
 ISR solves SSG's primary drawback: needing to rebuild the entire website when a single piece of content updates. ISR allows you to statically pre-render pages at build time while enabling background cache invalidation on a per-page timer or on-demand via Webhooks.
 
-```
+```text
 Client Request ──► CDN returns cached static HTML (TTFB < 20ms)
                ──► [Background]: If cache is stale, Edge worker fetches fresh data,
                    re-renders the page in the background, and updates the CDN cache.

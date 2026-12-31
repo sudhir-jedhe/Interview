@@ -69,7 +69,7 @@ Callbacks are important in React because they allow child components to communic
 
 Suppose a child component contains a button. When the user clicks it, the parent component should receive a message.
 
-```javascript
+```jsx
 function Child({ onNotify }) {
   return (
     <button onClick={() => onNotify("Hello from Child")}>
@@ -107,7 +107,7 @@ This is commonly called **child-to-parent communication using callback props**.
 
 ### **Senior React example: Updating parent state from child**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Child({ onAdd }) {
@@ -146,7 +146,7 @@ In React, a function created during rendering normally has a new identity on eac
 
 If a callback is passed to a memoized child, this can cause unnecessary child renders.
 
-```javascript
+```jsx
 import { memo, useCallback, useState } from "react";
 
 const Child = memo(function Child({ onAdd }) {
@@ -305,16 +305,12 @@ Versus:
 execute(greet());
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - `execute(greet)` passes the function reference.
 - `execute(greet())` invokes `greet` immediately and passes its return value.
 
 If `greet()` returns nothing, the second example passes `undefined`, and `execute` will fail when trying to invoke `callback()`.
-
-
-</details>
 
 ## **12. Callback vs Promise vs Async/Await**
 

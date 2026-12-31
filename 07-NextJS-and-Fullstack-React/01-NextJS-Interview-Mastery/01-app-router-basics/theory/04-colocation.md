@@ -2,7 +2,7 @@
 
 Before the App Router, Next.js required everything under `pages/` to be a route — you couldn't drop a helper component in that folder without it becoming an accidental page. The App Router flips this: **only files matching a reserved convention name are special**. Everything else in a route folder — components, hooks, utilities, tests, CSS Modules, constants — is just a regular file that Next.js ignores for routing purposes.
 
-```
+```text
 app/
   dashboard/
     page.tsx                    <- routable: /dashboard

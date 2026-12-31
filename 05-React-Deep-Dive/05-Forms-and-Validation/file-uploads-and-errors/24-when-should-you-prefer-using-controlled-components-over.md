@@ -10,7 +10,7 @@ React becomes the single source of truth for the input value.
 
 **Example:**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function LoginForm() {
@@ -50,7 +50,7 @@ We access the input value using `useRef` when required.
 
 **Example:**
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function LoginForm() {
@@ -105,7 +105,7 @@ I prefer controlled components in the following scenarios.
 
 Suppose a registration form requires email validation while the user is typing.
 
-```javascript
+```jsx
 const [email, setEmail] = useState("");
 
 const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -132,7 +132,7 @@ Because we need to validate input dynamically and update the UI immediately.
 
 Suppose selecting an employment type determines which additional fields should appear.
 
-```javascript
+```jsx
 const [employmentType, setEmploymentType] = useState("");
 
 return (
@@ -191,7 +191,7 @@ Examples:
 
 **Example: File upload**
 
-```javascript
+```jsx
 function FileUpload() {
   const fileRef = useRef(null);
 
@@ -249,7 +249,7 @@ Why?
 
 Example:
 
-```javascript
+```jsx
 import { useForm } from "react-hook-form";
 
 function CustomerForm() {
@@ -316,7 +316,7 @@ Updating state schedules a re-render of the component.
 
 **Example:**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function LoginForm() {
@@ -374,7 +374,7 @@ Generally, yes. Uncontrolled components can reduce React rendering because the D
 
 **Controlled form:**
 
-```javascript
+```jsx
 const [name, setName] = useState("");
 
 <input
@@ -387,7 +387,7 @@ Every input change updates React state.
 
 **Uncontrolled form:**
 
-```javascript
+```jsx
 const nameRef = useRef(null);
 
 <input ref={nameRef} defaultValue="" />
@@ -415,7 +415,7 @@ We can convert an uncontrolled input into a controlled input by moving its value
 
 **Before – Uncontrolled:**
 
-```javascript
+```jsx
 function UserForm() {
   const nameRef = useRef(null);
 
@@ -437,7 +437,7 @@ function UserForm() {
 
 **After – Controlled:**
 
-```javascript
+```jsx
 function UserForm() {
   const [name, setName] = useState("John");
 
@@ -484,14 +484,13 @@ If `user?.name` initially evaluates to `undefined` and later becomes a string, R
 
 Prefer:
 
-```javascript
+```html
 <input value={user?.name ?? ""} />
 ```
 
 ## **4. What happens if we provide both **`value`** and **`defaultValue`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React considers the input controlled when `value` is provided.
 
@@ -499,7 +498,7 @@ React considers the input controlled when `value` is provided.
 
 Example:
 
-```javascript
+```jsx
 <input
   value={email}
   defaultValue="test@gmail.com"
@@ -511,7 +510,7 @@ React warns that an input should not receive both `value` and `defaultValue`.
 
 **Correct controlled implementation:**
 
-```javascript
+```jsx
 <input
   value={email}
   onChange={(e) => setEmail(e.target.value)}
@@ -520,7 +519,7 @@ React warns that an input should not receive both `value` and `defaultValue`.
 
 **Correct uncontrolled implementation:**
 
-```javascript
+```html
 <input
   defaultValue="test@gmail.com"
 />
@@ -530,9 +529,6 @@ Remember:
 
 - `value` controls the current value.
 - `defaultValue` specifies the initial value.
-
-
-</details>
 
 ## **5. Why does React Hook Form prefer uncontrolled components?**
 
@@ -544,7 +540,7 @@ This helps minimize unnecessary re-renders in large forms.
 
 **Example:**
 
-```javascript
+```jsx
 import { useForm } from "react-hook-form";
 
 function RegistrationForm() {
@@ -621,7 +617,7 @@ Examples:
 
 **Example:**
 
-```javascript
+```jsx
 import { useForm, Controller } from "react-hook-form";
 import { TextField } from "@mui/material";
 
@@ -689,7 +685,7 @@ I would avoid storing all form values in a single parent-level React state.
 
 **Example:**
 
-```javascript
+```jsx
 import {
   useForm,
   useFieldArray
@@ -858,7 +854,7 @@ function useDebounce(value, delay) {
 
 **Using the hook:**
 
-```javascript
+```jsx
 function EmailForm() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -916,7 +912,7 @@ Browsers do not allow JavaScript to programmatically assign an arbitrary file to
 
 **Example:**
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function FileUpload() {
@@ -954,7 +950,7 @@ function FileUpload() {
 
 Yes. We can store the selected `File` object in React state without controlling the input's `value`.
 
-```javascript
+```jsx
 function FileUpload() {
   const [file, setFile] = useState(null);
 

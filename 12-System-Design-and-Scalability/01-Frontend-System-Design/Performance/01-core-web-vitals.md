@@ -240,7 +240,7 @@ Here is a curated list of top **Core Web Vitals (CWV)** interview questions, str
 
 ### Q1: What are Core Web Vitals, and why are they important?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Core Web Vitals (CWVs) are a set of three specific, user-centric metrics defined by Google to measure the real-world performance, interactivity, and visual stability of a web page:
 
@@ -250,14 +250,11 @@ Core Web Vitals (CWVs) are a set of three specific, user-centric metrics defined
 
 They matter because they directly impact SEO ranking (Google uses them as a ranking factor) and directly correlate with business conversions, bounce rates, and user retention.
 
-
-</details>
-
 ---
 
 ### Q2: Why was FID (First Input Delay) replaced by INP (Interaction to Next Paint)?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 FID only measured the *delay* before the browser *started* processing the very first interaction on a page. It completely ignored:
 
@@ -267,21 +264,14 @@ FID only measured the *delay* before the browser *started* processing the very f
 
 **INP** addresses these limitations by tracking *every* click, tap, and keypress throughout the entire page lifecycle. It measures the total duration from user input to the moment the browser actually paints the updated frame on screen, taking the worst-case (or 98th percentile) score.
 
-
-</details>
-
 ---
 
 ### Q3: What is the difference between RUM (Field Data) and Lab Data?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 * **Lab Data (Synthetic):** Collected in a controlled environment with simulated device speeds and throttled networks (e.g., Lighthouse, WebPageTest). Excellent for catching performance regressions during development/CI pipelines, but doesn't reflect real user conditions.
 * **Field Data (RUM - Real User Monitoring):** Collected from actual users interacting with your site in production (e.g., Chrome User Experience Report / CrUX, `web-vitals` library). Google uses 75th percentile ($p75$) Field Data to determine official Core Web Vitals scores and search ranking.
-
-
-</details>
 
 ---
 
@@ -289,8 +279,7 @@ FID only measured the *delay* before the browser *started* processing the very f
 
 ### Q4: How do you identify and optimize the LCP element?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. **Identification:** Use Chrome DevTools Performance panel or inspect `PerformanceObserver` logs for `largest-contentful-paint`. The LCP element is usually a hero image, background image, video poster, or large text block.
 2. **Optimization Techniques:**
@@ -306,14 +295,11 @@ FID only measured the *delay* before the browser *started* processing the very f
 
 ```
 
-
-</details>
-
 ---
 
 ### Q5: What causes high INP, and how do you fix it in a heavy React/Vue application?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 High INP is caused by long-running synchronous tasks blocking the browser's main thread (>50ms), delaying the next paint frame.
 
@@ -338,14 +324,11 @@ const handleInputChange = (e) => {
 
 ```
 
-
-</details>
-
 ---
 
 ### Q6: How do you prevent CLS caused by dynamic content and web fonts?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 CLS occurs when elements shift unexpectedly without user interaction.
 
@@ -364,16 +347,13 @@ CLS occurs when elements shift unexpectedly without user interaction.
 
 ```
 
-
-</details>
-
 ---
 
 ## Phase 3: Architecture & System Design Questions
 
 ### Q7: How would you monitor Core Web Vitals in a production application?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 To track real-world $p75$ metrics across various devices and geographies:
 
@@ -395,9 +375,6 @@ onINP(sendToAnalytics);
 onCLS(sendToAnalytics);
 
 ```
-
-
-</details>
 
 ---
 

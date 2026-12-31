@@ -294,7 +294,7 @@ The following comparison assumes standard browser scripts and Node.js execution 
 
 ### **A. Browser classic script**
 
-```
+```js
 console.log(this === window);     // true
 console.log(this === globalThis); // true
 
@@ -306,7 +306,7 @@ console.log(globalThis.appName);  // MyApp
 
 Even if strict mode is enabled:
 
-```
+```js
 "use strict";
 
 console.log(this === window); // true
@@ -318,7 +318,7 @@ Because strict mode changes the default `this` behavior of regular function call
 
 ### **B. Browser ES module**
 
-```
+```html
 <script type="module">
   console.log(this);                  // undefined
   console.log(globalThis === window); // true
@@ -335,7 +335,7 @@ However, the important point is that module-level `this` is explicitly `undefine
 
 Consider `app.js`:
 
-```
+```js
 console.log(this === module.exports); // true
 
 console.log(this === exports);        // true initially
@@ -345,7 +345,7 @@ console.log(this === globalThis);     // false
 
 Node.js wraps CommonJS modules in a function conceptually similar to:
 
-```
+```text
 (function (exports, require, module, __filename, __dirname) {
   // Your module code executes here.
 });
@@ -359,7 +359,7 @@ Important: `exports` initially references `module.exports`, but reassigning `exp
 
 In an `.mjs` file:
 
-```
+```js
 console.log(this);
 // undefined
 
@@ -382,7 +382,7 @@ These are related but different concepts.
 
 Example:
 
-```
+```js
 console.log(globalThis === window);
 // true in a browser
 
@@ -392,7 +392,7 @@ console.log(globalThis === global);
 
 But:
 
-```
+```js
 // Browser ES module
 console.log(this === globalThis);
 // false
@@ -408,7 +408,7 @@ There are four major invocation patterns.
 
 ### **A. Default binding — standalone function call**
 
-```
+```js
 function showThis() {
   console.log(this);
 }
@@ -418,7 +418,7 @@ showThis();
 
 **Non-strict mode:**
 
-```
+```js
 function showThis() {
   console.log(this === globalThis);
 }
@@ -429,7 +429,7 @@ showThis();
 
 **Strict mode:**
 
-```
+```js
 "use strict";
 
 function showThis() {
@@ -453,7 +453,7 @@ An ES module is automatically strict, so a standalone regular function called fr
 
 When a regular function is called as an object's method, `this` refers to the receiver object.
 
-```
+```js
 const user = {
   name: "Alice",
 
@@ -470,7 +470,7 @@ The receiver is the object immediately preceding the final property access.
 
 Consider:
 
-```
+```js
 const company = {
   name: "ABC",
 
@@ -491,7 +491,7 @@ Here, `this` refers to `company.department`, not `company`.
 
 ### **C. Detached method — losing implicit binding**
 
-```
+```js
 "use strict";
 
 const user = {
@@ -509,7 +509,7 @@ detachedGreet();
 
 Output:
 
-```
+```text
 TypeError: Cannot read properties of undefined (reading 'name')
 ```
 
@@ -523,7 +523,7 @@ Why?
 
 Fix:
 
-```
+```js
 const detachedGreet = user.greet.bind(user);
 
 detachedGreet();
@@ -534,7 +534,7 @@ detachedGreet();
 
 These methods allow you to supply a `thisArg` explicitly for a regular function.
 
-```
+```js
 function introduce(city) {
   console.log(`${this.name} lives in ${city}`);
 }
@@ -569,7 +569,7 @@ They resolve `this` from their surrounding lexical environment.
 
 ### **A. Arrow function inside an object method**
 
-```
+```js
 const user = {
   name: "Bob",
 
@@ -589,7 +589,7 @@ user.regularFunction();
 
 Output:
 
-```
+```text
 Regular: Bob
 Arrow: Bob
 ```
@@ -605,7 +605,7 @@ Explanation:
 
 This is a common interview trap.
 
-```
+```js
 const user = {
   name: "Bob",
 
@@ -630,7 +630,7 @@ For example:
 
 Browser classic script:
 
-```
+```js
 const arrow = () => {
   console.log(this === window);
 };
@@ -641,7 +641,7 @@ arrow();
 
 Browser ES module:
 
-```
+```js
 const arrow = () => {
   console.log(this);
 };
@@ -652,7 +652,7 @@ arrow();
 
 ### **D. **`call()`**, **`apply()`**, and **`bind()`** cannot override arrow **`this`
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -670,7 +670,7 @@ All three calls use the arrow's lexical `this`.
 
 However, arguments can still be passed to an arrow function using `call()`, `apply()`, and `bind()`.
 
-```
+```js
 const add = (a, b) => a + b;
 
 console.log(add.call(null, 10, 20));
@@ -702,7 +702,7 @@ Your comparison is correct. Here is a more precise version.
 
 ### **A. **`call()`** — function borrowing**
 
-```
+```js
 const user1 = {
   firstName: "Alice",
   lastName: "Smith",
@@ -728,7 +728,7 @@ The function is borrowed from `user1` but executed with `user2` as its receiver.
 
 ### **B. **`apply()`** — arguments from an array-like value**
 
-```
+```js
 function calculate(a, b, c) {
   return a + b + c;
 }
@@ -741,7 +741,7 @@ console.log(calculate.apply(null, values));
 
 Modern alternative:
 
-```
+```js
 console.log(calculate(...values));
 // 60
 ```
@@ -750,7 +750,7 @@ Note: `apply()` accepts array-like objects too, not just arrays. A nullish argum
 
 ### **C. **`bind()`** — partial application**
 
-```
+```js
 function multiply(a, b) {
   return a * b;
 }
@@ -771,7 +771,7 @@ Strictly speaking, this example demonstrates **partial application**, not full c
 
 For example:
 
-```
+```js
 // Partial application
 const multiply = (a, b) => a * b;
 
@@ -791,7 +791,7 @@ console.log(curriedMultiply(2)(5));
 
 Your notes say `bind()` permanently binds `this`. That's a useful simplification, but there is an important exception: constructor invocation.
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -812,7 +812,7 @@ Normal invocation uses the bound context.
 
 But:
 
-```
+```js
 const employee = new BoundEmployee("Bob");
 
 console.log(employee.name);
@@ -850,7 +850,7 @@ Arrow functions are separate: their `this` is lexical and is not controlled by t
 
 Example:
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -880,7 +880,7 @@ Understanding `this` is useful when working with legacy JavaScript, class compon
 
 Incorrect:
 
-```
+```jsx
 class Login extends React.Component {
   constructor(props) {
     super(props);
@@ -904,7 +904,7 @@ When React invokes the handler, the method is not automatically bound to the com
 
 Solution 1: Bind in constructor.
 
-```
+```jsx
 class Login extends React.Component {
   constructor(props) {
     super(props);
@@ -928,7 +928,7 @@ class Login extends React.Component {
 
 Solution 2: Use a class field arrow function.
 
-```
+```jsx
 class Login extends React.Component {
   handleLogin = () => {
     console.log(this.props);
@@ -950,7 +950,7 @@ The arrow function captures the component instance's `this`.
 
 Functional components generally don't need `this` because they use props, state, and hooks.
 
-```
+```jsx
 function Login({ user }) {
   const handleLogin = () => {
     console.log(user.name);
@@ -964,7 +964,7 @@ Here, the callback uses lexical variable access rather than component-instance `
 
 ### **Scenario 3: Event listener context**
 
-```
+```js
 const buttonHandler = {
   label: "Save",
 
@@ -1063,7 +1063,7 @@ There are four details worth adding to your original notes.
 
 In a browser classic script:
 
-```
+```js
 var appName = "MyApp";
 let version = "1.0";
 
@@ -1075,7 +1075,7 @@ Top-level `var` creates a global object property in a classic script, whereas to
 
 **2. Strict mode does not change method binding.**
 
-```
+```js
 "use strict";
 
 const user = {
@@ -1094,7 +1094,7 @@ Strict mode changes default binding, not implicit method binding.
 
 **3. **`bind()`** returns a new function, not a copy of the original function.**
 
-```
+```js
 function greet() {
   console.log("Hello");
 }
@@ -1107,7 +1107,7 @@ console.log(boundGreet === greet);
 
 **4. **`call()`** and **`apply()`** do not permanently change the function's **`this`**.**
 
-```
+```js
 function show() {
   console.log(this.name);
 }

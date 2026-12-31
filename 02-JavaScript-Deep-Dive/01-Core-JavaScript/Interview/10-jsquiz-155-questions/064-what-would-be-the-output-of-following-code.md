@@ -21,9 +21,7 @@ foo();
 3. string
 4. ReferenceError: employeeId is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 'function'
-
-</details>
 

@@ -4,7 +4,7 @@ Implementing centralized route guards and authentication across Micro-Frontends 
 
 ### Core Architecture
 
-```
+```text
                                Browser Navigation (/admin/settings)
                                                 │
                                                 ▼

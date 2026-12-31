@@ -6,7 +6,7 @@ Here is the comprehensive strategy and best-practice playbook for addressing iss
 
 ## 1. The Incident Response Lifecycle for Front-End Systems
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    FRONT-END INCIDENT RESPONSE PIPELINE                     │
 │                                                                             │

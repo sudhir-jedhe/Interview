@@ -38,7 +38,7 @@ JavaScript has seven primitive types:
 6. Symbol
 7. Null
 
-```
+```js
 const primitiveTypes = [
   "string",
   "number",
@@ -54,7 +54,7 @@ Both `null` and `undefined` are primitive values.
 
 However, JavaScript has a historical behavior:
 
-```
+```js
 console.log(typeof null);
 // "object"
 
@@ -72,7 +72,7 @@ JavaScript also produces `undefined` in several other situations.
 
 ### **Scenario 1: Variable declared but not initialized**
 
-```
+```js
 let userName;
 
 console.log(userName);
@@ -86,7 +86,7 @@ The variable binding exists, but its value is undefined.
 
 ### **Important distinction: **`var`** vs **`let`** vs **`const`
 
-```
+```js
 var a;
 
 console.log(a);
@@ -109,7 +109,7 @@ const c;
 
 ### **Scenario 2: Function without a return statement**
 
-```
+```js
 function doNothing() {
   console.log("Executing function");
 }
@@ -124,7 +124,7 @@ A function that does not explicitly return a value returns `undefined`.
 
 The same applies to an explicit empty return:
 
-```
+```js
 function getUser() {
   return;
 }
@@ -135,7 +135,7 @@ console.log(getUser());
 
 ### **Scenario 3: Missing object property**
 
-```
+```js
 const user = {
   name: "Sudhir",
   age: 30
@@ -152,7 +152,7 @@ Accessing a missing property normally returns `undefined`.
 
 ### **Scenario 4: Missing function arguments**
 
-```
+```js
 function greet(name) {
   console.log(name);
 }
@@ -165,7 +165,7 @@ If an argument is omitted, its corresponding parameter receives `undefined`.
 
 ### **Scenario 5: Array index does not exist**
 
-```
+```js
 const numbers = [10, 20, 30];
 
 console.log(numbers[5]);
@@ -174,7 +174,7 @@ console.log(numbers[5]);
 
 ### **Scenario 6: Explicitly assigning undefined**
 
-```
+```js
 let userName = "Sudhir";
 
 userName = undefined;
@@ -193,7 +193,7 @@ Unlike an uninitialized variable, `null` is explicitly assigned.
 
 ### **Scenario 1: Explicit assignment**
 
-```
+```js
 let user = null;
 
 console.log(user);
@@ -208,7 +208,7 @@ console.log(user === null);
 
 ### **Scenario 2: Resetting a variable**
 
-```
+```js
 let selectedUser = {
   id: 101,
   name: "Sudhir"
@@ -224,7 +224,7 @@ This indicates that no user is currently selected.
 
 ### **Scenario 3: DOM query returns null**
 
-```
+```js
 const element = document.getElementById("missing-element");
 
 console.log(element);
@@ -237,7 +237,7 @@ When an element does not exist, `getElementById()` returns `null`.
 
 For callback-based Node.js APIs that follow the error-first callback convention, the first argument is `null` when there is no error.
 
-```
+```js
 const fs = require("node:fs");
 
 fs.readFile("example.txt", "utf8", (error, data) => {
@@ -260,7 +260,7 @@ An undeclared variable is an identifier for which JavaScript cannot find an acce
 
 For example:
 
-```
+```js
 console.log(userName);
 
 // ReferenceError: userName is not defined
@@ -280,7 +280,7 @@ It depends on whether the code is running in strict mode.
 
 ### **Scenario 1: Assignment to an undeclared identifier in non-strict mode**
 
-```
+```js
 function test() {
   userName = "Sudhir";
 }
@@ -297,7 +297,7 @@ This is an accidental global variable.
 
 ### **Scenario 2: Assignment in strict mode**
 
-```
+```js
 "use strict";
 
 function test() {
@@ -315,7 +315,7 @@ Strict mode prevents this accidental global assignment.
 
 JavaScript ES modules automatically execute in strict mode.
 
-```
+```js
 // app.js (ES module)
 
 function test() {
@@ -335,7 +335,7 @@ This is one of the most important interview areas.
 
 ### **A. Checking undefined using strict equality**
 
-```
+```js
 let value;
 
 console.log(value === undefined);
@@ -349,7 +349,7 @@ This is the preferred check when the variable is known to be declared.
 
 ### **B. Checking null using strict equality**
 
-```
+```js
 const value = null;
 
 console.log(value === null);
@@ -365,7 +365,7 @@ There are situations where you want to check whether a value is either null or u
 
 You can use loose equality intentionally:
 
-```
+```js
 let value = null;
 
 console.log(value == null);
@@ -388,7 +388,7 @@ It checks specifically for `null` or `undefined`.
 
 ### **D. Checking using **`typeof`
 
-```
+```js
 let userName;
 
 console.log(typeof userName);
@@ -400,14 +400,14 @@ console.log(typeof userName === "undefined");
 
 The interesting part is that `typeof` also works with an undeclared identifier:
 
-```
+```js
 console.log(typeof unknownVariable);
 // "undefined"
 ```
 
 But direct access throws:
 
-```
+```js
 console.log(unknownVariable);
 // ReferenceError
 ```
@@ -418,7 +418,7 @@ This behavior makes `typeof` useful when checking whether a global identifier ex
 
 `typeof` is not universally safe for every undeclared-looking identifier.
 
-```
+```js
 {
   console.log(typeof userName);
   // ReferenceError
@@ -443,7 +443,7 @@ Understanding these three concepts helps distinguish undefined from undeclared.
 
 Consider:
 
-```
+```js
 var a;
 
 let b;
@@ -459,7 +459,7 @@ The difference between `var` and `let` is particularly important during declarat
 
 ### **TDZ example**
 
-```
+```js
 console.log(a);
 // undefined
 
@@ -468,7 +468,7 @@ var a = 10;
 
 Compare:
 
-```
+```js
 console.log(b);
 // ReferenceError
 
@@ -481,7 +481,7 @@ let b = 10;
 
 Consider:
 
-```
+```js
 const user = {
   name: "Sudhir",
   email: undefined
@@ -503,7 +503,7 @@ But there is an important difference:
 
 Use `Object.hasOwn()`:
 
-```
+```js
 console.log(Object.hasOwn(user, "phone"));
 // false
 
@@ -513,7 +513,7 @@ console.log(Object.hasOwn(user, "email"));
 
 You can also use the `in` operator:
 
-```
+```js
 console.log("phone" in user);
 // false
 
@@ -528,7 +528,7 @@ Remember:
 
 ### **Real-world API scenario**
 
-```
+```js
 const apiResponse = {
   userName: "Sudhir",
   email: undefined
@@ -547,7 +547,7 @@ This distinction can matter when an API uses property presence to indicate wheth
 
 Both `null` and `undefined` are falsy values.
 
-```
+```js
 console.log(Boolean(null));
 // false
 
@@ -563,7 +563,7 @@ console.log(!!undefined);
 
 However, remember that not all empty-looking values are falsy.
 
-```
+```js
 console.log(Boolean(""));
 // false
 
@@ -584,7 +584,7 @@ console.log(Boolean({}));
 
 There are eight falsy values in standard JavaScript expressions, including the legacy browser value `document.all`:
 
-```
+```text
 false
 0
 -0
@@ -605,7 +605,7 @@ These operators are especially useful when handling null and undefined in React 
 
 Returns the right-hand value when the left-hand value is falsy.
 
-```
+```js
 const userName = null || "Guest";
 
 console.log(userName);
@@ -621,7 +621,7 @@ console.log(age);
 
 Returns the right-hand value only when the left-hand value is `null` or `undefined`.
 
-```
+```js
 const userName = null ?? "Guest";
 
 console.log(userName);
@@ -652,7 +652,7 @@ Optional chaining safely accesses nested properties when an intermediate value i
 
 ### **Without optional chaining**
 
-```
+```js
 const user = null;
 
 console.log(user.address.city);
@@ -661,7 +661,7 @@ console.log(user.address.city);
 
 ### **With optional chaining**
 
-```
+```js
 const user = null;
 
 console.log(user?.address?.city);
@@ -670,7 +670,7 @@ console.log(user?.address?.city);
 
 ### **Practical API example**
 
-```
+```js
 const response = {
   user: {
     profile: {
@@ -690,14 +690,14 @@ Optional chaining prevents errors caused by nullish intermediate values.
 
 However, it does not protect against an undeclared root identifier:
 
-```
+```js
 console.log(unknownUser?.name);
 // ReferenceError
 ```
 
 If you need to check a potentially undeclared global identifier, use `typeof` first.
 
-```
+```js
 if (typeof unknownUser !== "undefined") {
   console.log(unknownUser?.name);
 }
@@ -709,7 +709,7 @@ if (typeof unknownUser !== "undefined") {
 
 Suppose a user profile API returns:
 
-```
+```js
 const user = {
   name: "Sudhir",
   email: null,
@@ -719,7 +719,7 @@ const user = {
 
 Avoid directly accessing nested properties without validation.
 
-```
+```js
 function UserProfile({ user }) {
   return (
     <div>
@@ -737,7 +737,7 @@ React controlled text inputs should receive a string value, not switch between `
 
 Incorrect:
 
-```
+```jsx
 <input value={user.email} onChange={handleChange} />
 ```
 
@@ -745,7 +745,7 @@ If `user.email` is null or undefined, this can lead to controlled/uncontrolled i
 
 Better:
 
-```
+```jsx
 <input
   value={user.email ?? ""}
   onChange={handleChange}
@@ -754,7 +754,7 @@ Better:
 
 ### **Scenario 3: Default API values**
 
-```
+```js
 const response = {
   accountBalance: 0,
   accountHolder: null,
@@ -785,7 +785,7 @@ Suppose a PATCH API distinguishes between:
 - Field set to `null`: Clear the existing value.
 - Field set to a string: Update the value.
 
-```
+```js
 function updateUserProfile(payload) {
   if (Object.hasOwn(payload, "email")) {
     if (payload.email === null) {
@@ -826,7 +826,7 @@ This is an important distinction in enterprise APIs.
 
 ## **14. Quick revision cheat sheet**
 
-```
+```js
 // NULL
 const a = null;
 

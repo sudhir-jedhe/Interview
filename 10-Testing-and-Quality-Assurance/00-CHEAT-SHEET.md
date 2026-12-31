@@ -42,20 +42,21 @@
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. How do you assert that an error message is NOT rendered in React Testing Library?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Use `queryByText` (not `getByText`, which throws before `expect` runs):
 `expect(screen.queryByText(/invalid/i)).not.toBeInTheDocument();`
-</details>
 
 ### Q2. Why should you avoid `page.waitForTimeout(3000)` in Playwright?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Hard sleeps are both **slow** (always wait the full 3s) and **flaky** (still fail under CI load at 3.1s). Use auto-retrying web-first assertions like `await expect(el).toBeVisible()`.
-</details>
 
 ### Q3. Mock vs. Stub vs. Spy — what is the core difference?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 A **stub** returns canned data. A **spy** wraps a real function to record calls/args. A **mock** replaces a dependency and lets you assert both interactions and return behavior.
-</details>
+

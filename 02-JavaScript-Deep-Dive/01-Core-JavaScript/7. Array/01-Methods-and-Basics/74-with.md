@@ -239,7 +239,7 @@ function updateTodo(todos, index) {
 
 React implementation:
 
-```javascript
+```jsx
 import { useState } from 'react';
 
 function TodoList() {

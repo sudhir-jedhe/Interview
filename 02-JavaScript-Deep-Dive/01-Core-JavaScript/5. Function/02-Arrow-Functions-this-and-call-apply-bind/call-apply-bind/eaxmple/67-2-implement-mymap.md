@@ -16,7 +16,7 @@ Native `map()`:
 
 ## **Implementation**
 
-```
+```js
 Array.prototype.myMap = function (callback, thisArg) {
   if (this == null) {
     throw new TypeError("Cannot map null or undefined");
@@ -43,7 +43,7 @@ Array.prototype.myMap = function (callback, thisArg) {
 
 ### **Example 1: Transform values**
 
-```
+```js
 const numbers = [1, 2, 3, 4];
 
 const result = numbers.myMap((value) => {
@@ -56,7 +56,7 @@ console.log(result);
 
 ### **Example 2: Callback arguments**
 
-```
+```js
 const users = ["Alex", "John", "Sam"];
 
 const result = users.myMap((value, index, array) => {
@@ -68,7 +68,7 @@ console.log(result);
 
 Output:
 
-```
+```text
 [
   "0: Alex (total: 3)",
   "1: John (total: 3)",
@@ -84,7 +84,7 @@ The callback receives:
 
 ### **Example 3: **`thisArg`
 
-```
+```js
 const multiplier = {
   factor: 5
 };
@@ -105,7 +105,7 @@ console.log(result);
 
 ### **Test 1: Sparse arrays**
 
-```
+```js
 const numbers = [1, , 3];
 
 const result = numbers.myMap(value => value * 2);
@@ -121,7 +121,7 @@ Why? The method checks whether the index exists before invoking the callback.
 
 ### **Test 2: Modifying the original array**
 
-```
+```js
 const numbers = [1, 2, 3];
 
 const result = numbers.myMap((value, index, array) => {
@@ -143,7 +143,7 @@ The initial length is captured before iteration. Appended elements beyond that l
 
 ### **Test 3: Changing an upcoming element**
 
-```
+```js
 const numbers = [1, 2, 3];
 
 const result = numbers.myMap((value, index, array) => {

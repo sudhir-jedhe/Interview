@@ -325,7 +325,7 @@ src/
 
 Create a standardized button:
 
-```javascript
+```jsx
 import Button from "@mui/material/Button";
 
 const AppButton = ({
@@ -352,7 +352,7 @@ export default AppButton;
 
 Both teams consume the same component:
 
-```javascript
+```jsx
 import { AppButton } from "@company/ui";
 
 <AppButton onClick={handleSubmit}>
@@ -389,7 +389,7 @@ For a modal dialog, I would verify:
 
 **Step 1: Inspect accessibility attributes**
 
-```javascript
+```html
 <div
   role="dialog"
   aria-modal="true"
@@ -493,7 +493,7 @@ src/
 
 For example:
 
-```javascript
+```jsx
 function AppButton({
   children,
   variant = "primary",

@@ -30,8 +30,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Button
@@ -49,9 +48,6 @@ Parent Click
 ```
 
 ***
-
-
-</details>
 
 ## With stopPropagation
 
@@ -89,8 +85,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Button
@@ -109,7 +104,4 @@ Parent
 ```
 
 ***
-
-
-</details>
 

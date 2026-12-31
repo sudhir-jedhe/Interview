@@ -145,7 +145,7 @@ Modern React frameworks handle code splitting for you. Next.js (App Router) and 
 **Pairing Suspense with error boundaries**
 Suspense only handles the loading state. If the dynamic import fails (network error, deploy mismatch), you need an error boundary to render a fallback and let the user retry:
 
-````js
+````jsx
 <ErrorBoundary fallback={<RetryUI />}>
   <Suspense fallback={<Spinner />}>
     <LazyComponent />

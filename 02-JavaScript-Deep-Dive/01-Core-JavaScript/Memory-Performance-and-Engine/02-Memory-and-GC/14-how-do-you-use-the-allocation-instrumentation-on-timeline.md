@@ -43,7 +43,7 @@ Color:     Blue     Blue     Blue     Gray     Blue
 * Click and drag your mouse across the timeline at the top to highlight only the specific blue spikes that occurred during completed actions.
 * The table below immediately filters to show **only** objects allocated within that specific time window that are still alive.
 
-```
+```text
 Timeline:  [=== Selected Window ===]
            |   |   |   |   |   |   |
 

@@ -1657,8 +1657,7 @@ JSON.parse(localStorage.getItem("todos"));
 
 This throws a `SyntaxError`.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const getSavedTodos = () => {
@@ -1683,9 +1682,6 @@ const [todos, setTodos] = useState(getSavedTodos);
 This protects the application from crashing because of corrupted or unexpected stored data.
 
 **Senior-level consideration:** In a production application, I would also validate each task's structure and handle storage access failures, not just JSON parsing failures.
-
-
-</details>
 
 ## **7. Does localStorage work across multiple tabs?**
 

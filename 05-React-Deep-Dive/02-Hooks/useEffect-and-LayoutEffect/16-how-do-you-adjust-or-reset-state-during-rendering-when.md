@@ -45,7 +45,7 @@ export function SearchResults({ items }) {
 
 **How React Handles This Under the Hood**
 
-```
+```text
 [Parent Renders with new `items`]
        │
        ▼

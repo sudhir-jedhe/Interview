@@ -12,7 +12,7 @@ Here are the 4 fundamental composition patterns that eliminate re-renders natura
 
 When state lives at a high level in a parent component, every state change forces the parent and all sibling components—even heavy, unrelated ones—to re-render.
 
-```
+```text
 ❌ BAD: Unrelated Heavy Tree re-renders on every keystroke
 ┌─────────────────────────────────────────┐
 │ Parent Component                        │
@@ -43,7 +43,7 @@ export function Page() {
 
 Extract the stateful controls into their own dedicated child component. When state updates, only the isolated child component re-renders.
 
-```
+```text
 ✅ GOOD: Only the isolated FormInput re-renders
 ┌─────────────────────────────────────────┐
 │ Parent Component                        │
@@ -258,7 +258,7 @@ Here are the 4 fundamental composition patterns that eliminate re-renders natura
 
 When state lives at a high level in a parent component, every state change forces the parent and all sibling components—even heavy, unrelated ones—to re-render.
 
-```
+```text
 ❌ BAD: Unrelated Heavy Tree re-renders on every keystroke
 ┌─────────────────────────────────────────┐
 │ Parent Component                        │
@@ -289,7 +289,7 @@ export function Page() {
 
 Extract the stateful controls into their own dedicated child component. When state updates, only the isolated child component re-renders.
 
-```
+```text
 ✅ GOOD: Only the isolated FormInput re-renders
 ┌─────────────────────────────────────────┐
 │ Parent Component                        │

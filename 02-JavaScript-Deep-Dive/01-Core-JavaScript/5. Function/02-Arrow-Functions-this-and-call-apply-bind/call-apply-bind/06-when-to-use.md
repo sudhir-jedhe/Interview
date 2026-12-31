@@ -187,7 +187,7 @@ Use `call()` when you need to invoke a function immediately with a particular `t
 
 Imagine a banking application where multiple customer objects need the same account summary logic.
 
-```
+```js
 const customer1 = {
   name: "Alex",
   balance: 50000
@@ -219,7 +219,7 @@ This is called function borrowing.
 
 ### **Scenario 2: Reusing a parent method**
 
-```
+```js
 const employee = {
   name: "Alex",
 
@@ -238,7 +238,7 @@ console.log(employee.getDetails.call(manager));
 
 ### **Scenario 3: Invoking a function with a dynamic receiver**
 
-```
+```js
 function updateStatus(status) {
   this.status = status;
 }
@@ -261,7 +261,7 @@ Use `apply()` when your function arguments are already stored in an array or arr
 
 ### **Scenario 1: Finding maximum transaction amount**
 
-```
+```js
 const transactions = [1200, 4500, 800, 9000, 3000];
 
 const maximum = Math.max.apply(null, transactions);
@@ -272,7 +272,7 @@ console.log(maximum);
 
 Modern alternative:
 
-```
+```js
 const maximum = Math.max(...transactions);
 ```
 
@@ -280,7 +280,7 @@ const maximum = Math.max(...transactions);
 
 Suppose an API provides transaction values dynamically.
 
-```
+```js
 function calculateTotal(a, b, c) {
   return a + b + c;
 }
@@ -293,7 +293,7 @@ console.log(calculateTotal.apply(null, apiResponse));
 
 ### **Scenario 3: Array-like arguments**
 
-```
+```js
 function displayUser(name, role) {
   console.log(`${name} works as ${role}`);
 }
@@ -323,7 +323,7 @@ Use `bind()` when you want to create a new function that remembers a particular 
 
 Imagine a button click handler that needs to access an object's properties.
 
-```
+```js
 const buttonHandler = {
   name: "Save Button",
 
@@ -343,7 +343,7 @@ button.addEventListener(
 
 When the button is clicked:
 
-```
+```text
 Clicked: Save Button
 ```
 
@@ -351,7 +351,7 @@ Clicked: Save Button
 
 For example:
 
-```
+```js
 function handleClick() {
   console.log(this);
 }
@@ -363,7 +363,7 @@ button.addEventListener("click", handleClick);
 
 ### **Scenario 2: Passing methods as callbacks**
 
-```
+```js
 const user = {
   name: "Alex",
 
@@ -387,7 +387,7 @@ The first example passes a detached function reference. The second passes a new 
 
 Suppose you have a reusable tax calculator.
 
-```
+```js
 function calculateTax(rate, amount) {
   return amount * rate / 100;
 }
@@ -411,7 +411,7 @@ Here:
 
 In legacy React class components, `bind()` is commonly used to preserve the component instance as `this`.
 
-```
+```jsx
 class PaymentForm extends React.Component {
   constructor(props) {
     super(props);
@@ -441,7 +441,7 @@ Without binding, the method may lose its component-instance context when used as
 
 Modern alternative: class-field arrow functions.
 
-```
+```jsx
 class PaymentForm extends React.Component {
   state = {
     amount: 1000
@@ -467,7 +467,7 @@ Modern functional components generally don't need `this` or `bind()`.
 
 Consider a generic function that displays employee information.
 
-```
+```js
 function showEmployee(department, location) {
   console.log(
     `${this.name} works in ${department}, ${location}`
@@ -481,7 +481,7 @@ const employee = {
 
 **Using **`call()`
 
-```
+```text
 showEmployee.call(employee, "IT", "Pune");
 ```
 
@@ -489,7 +489,7 @@ Executes immediately with individual arguments.
 
 **Using **`apply()`
 
-```
+```text
 showEmployee.apply(employee, ["IT", "Pune"]);
 ```
 
@@ -497,7 +497,7 @@ Executes immediately with an argument array.
 
 **Using **`bind()`
 
-```
+```js
 const showAlex = showEmployee.bind(employee, "IT");
 
 showAlex("Pune");
@@ -507,7 +507,7 @@ Creates a reusable function for later execution.
 
 All three produce:
 
-```
+```text
 Alex works in IT, Pune
 ```
 
@@ -528,7 +528,7 @@ Alex works in IT, Pune
 
 ### **Mistake 1: Thinking **`bind()`** executes immediately**
 
-```
+```js
 function greet() {
   console.log("Hello");
 }
@@ -544,7 +544,7 @@ result();
 
 ### **Mistake 2: Thinking **`call()`** changes the original function**
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -559,7 +559,7 @@ The function itself is not permanently modified.
 
 ### **Mistake 3: Thinking **`bind()`** always overrides **`this`
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -577,7 +577,7 @@ For normal invocation, the original bound `this` wins over a later `call()` or `
 
 But remember the constructor exception:
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -594,7 +594,7 @@ When invoked with `new`, the bound `thisArg` is ignored.
 
 ### **Mistake 4: Confusing partial application with currying**
 
-```
+```js
 // Partial application using bind()
 function add(a, b, c) {
   return a + b + c;
@@ -606,7 +606,7 @@ console.log(addTen(20, 30));
 // 60
 ```
 
-```
+```js
 // Currying
 const addCurried = a => b => c => a + b + c;
 
@@ -620,12 +620,11 @@ These are related but different techniques.
 
 **Question:** In modern React functional components, do we need `call()`, `apply()`, or `bind()`?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Generally, no. Functional components use closures, props, and hooks instead of class-instance `this`.
 
-```
+```jsx
 function Employee({ employee }) {
   const handleClick = () => {
     console.log(employee.name);
@@ -640,9 +639,6 @@ function Employee({ employee }) {
 ```
 
 However, these methods remain useful in JavaScript utilities, legacy class components, callback APIs, function borrowing, and partial application.
-
-
-</details>
 
 ## **8. Quick interview questions**
 
@@ -667,7 +663,7 @@ However, these methods remain useful in JavaScript utilities, legacy class compo
 
 **Answer:** Use `call()` when you want to execute a function immediately with a specific `this` context. Use `bind()` when you want to create a new function that can be executed later with a predefined `this`.
 
-```
+```js
 function greet() {
   console.log(`Hello, ${this.name}`);
 }
@@ -697,7 +693,7 @@ Yes
 
 **Answer:** Yes. `apply()` accepts an array or an array-like object containing indexed properties and a `length` property. It does not require the object to be iterable.
 
-```
+```js
 function display(name, role) {
   console.log(`${name} works as ${role}`);
 }
@@ -715,7 +711,7 @@ display.apply(null, employee);
 
 An array-like object can also be:
 
-```
+```js
 const values = {
   0: 10,
   1: 20,
@@ -742,7 +738,7 @@ No
 
 **Answer:** `bind()` does not execute the original function immediately. It returns a new function with a predefined `this` value and optionally pre-filled arguments.
 
-```
+```js
 function greet(name) {
   console.log(`Hello ${name}, I am ${this.name}`);
 }
@@ -772,7 +768,7 @@ No
 
 **Answer:** No. Once a regular function is bound using `bind()`, subsequent `call()` or `apply()` invocations cannot override its bound `this` value.
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -802,7 +798,7 @@ However, constructor invocation using `new` is an important exception, covered i
 
 **Answer:** When a bound function is invoked with `new`, the bound `thisArg` is ignored. JavaScript creates a new instance, and that instance becomes `this` inside the constructor. Pre-filled arguments are still passed.
 
-```
+```js
 function Employee(name, role) {
   this.name = name;
   this.role = role;
@@ -845,7 +841,7 @@ No
 
 **Answer:** No. Arrow functions do not have their own `this` binding. They inherit `this` lexically from their surrounding environment. Therefore, `call()`, `apply()`, and `bind()` cannot override their `this`.
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -863,7 +859,7 @@ All three use the arrow's original lexical `this`, not `user`.
 
 However, arguments can still be passed:
 
-```
+```js
 const add = (a, b) => a + b;
 
 console.log(add.call(null, 10, 20));
@@ -888,7 +884,7 @@ console.log(addTen(20));
 
 Partial application means pre-filling some arguments of an existing function to create a new function that accepts the remaining arguments.
 
-```
+```js
 function calculate(a, b, c) {
   return a + b + c;
 }
@@ -908,7 +904,7 @@ Here:
 
 Currying transforms a function that accepts multiple arguments into a sequence of functions, each accepting one argument.
 
-```
+```js
 function calculate(a) {
   return function (b) {
     return function (c) {
@@ -933,7 +929,7 @@ console.log(calculate(10)(20)(30));
 
 **Enterprise example:**
 
-```
+```js
 function calculateDiscount(discount, price) {
   return price - (price * discount / 100);
 }
@@ -948,7 +944,7 @@ console.log(calculateFestivalDiscount(1000));
 
 Currying version:
 
-```
+```js
 const calculateDiscountCurried =
   discount => price => price - (price * discount / 100);
 
@@ -964,7 +960,7 @@ console.log(festivalDiscount(1000));
 
 **Answer:** When a regular function is registered as a DOM event listener, `this` refers to the DOM element on which the listener is registered (the event's `currentTarget`).
 
-```
+```js
 const button = document.querySelector("#saveButton");
 
 button.addEventListener("click", function (event) {
@@ -976,7 +972,7 @@ button.addEventListener("click", function (event) {
 
 Output:
 
-```
+```html
 <button id="saveButton">Save</button>
 <button id="saveButton">Save</button>
 true
@@ -984,7 +980,7 @@ true
 
 ### **Important distinction: **`target`** vs **`currentTarget`
 
-```
+```js
 button.addEventListener("click", function (event) {
   console.log(this);
   console.log(event.target);
@@ -1006,7 +1002,7 @@ For example, if a button contains an icon and the user clicks the icon:
 
 ### **What if you use an arrow function?**
 
-```
+```js
 button.addEventListener("click", (event) => {
   console.log(this);
   console.log(event.currentTarget);

@@ -888,7 +888,7 @@ Its two main characteristics:
 
 ### **Example: DOM access**
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function SearchBox() {
@@ -932,7 +932,7 @@ React allows reading and writing refs in event handlers and effects. During rend
 
 There are narrow initialization exceptions, such as predictable lazy initialization:
 
-```javascript
+```jsx
 function Player() {
   const playerRef = useRef(null);
 
@@ -988,7 +988,7 @@ const CustomInput = forwardRef((props, ref) => {
 
 Parent:
 
-```javascript
+```jsx
 function Parent() {
   const inputRef = useRef(null);
 
@@ -1023,7 +1023,7 @@ Imagine a parent component needs to open and close a child modal.
 
 Instead of exposing the entire DOM structure, the child exposes only selected methods.
 
-```javascript
+```jsx
 import {
   useState,
   useImperativeHandle,
@@ -1112,7 +1112,7 @@ For example:
 
 React 19 supports returning a cleanup function from a callback ref.
 
-```javascript
+```jsx
 import { useCallback } from "react";
 
 function ResizableBox() {
@@ -1232,7 +1232,7 @@ With `useEffect`, the browser may paint the initial position before the measurem
 
 With `useLayoutEffect`, React can measure the tooltip and update its position before the browser repaints.
 
-```javascript
+```jsx
 import {
   useRef,
   useState,
@@ -1304,7 +1304,7 @@ Answer:
 
 Your stopwatch example should also clean up its interval when the component unmounts.
 
-```javascript
+```jsx
 import { useState, useRef, useEffect } from "react";
 
 function Stopwatch() {

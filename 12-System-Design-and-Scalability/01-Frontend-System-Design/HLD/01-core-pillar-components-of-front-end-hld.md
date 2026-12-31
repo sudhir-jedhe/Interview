@@ -13,7 +13,7 @@ While Low-Level Design (LLD) focuses on specific component state, class interfac
 
 When creating an HLD for a front-end system, you design six primary layers:
 
-```
+```text
 +-----------------------------------------------------------------------+
 | 1. CDN & NETWORKING LAYER (DNS, Edge Caching, Static Assets)          |
 +-----------------------------------------------------------------------+
@@ -55,7 +55,7 @@ Here are 3 real-world front-end applications where HLD dictates how the applicat
 
 A collaborative application requires instant multi-user state synchronization, high-frequency rendering, and offline capability.
 
-```
+```text
 +-----------------------------------------------------------------------+
 | Collaborative Workspace Front-End HLD                                 |
 |                                                                       |
@@ -84,7 +84,7 @@ A collaborative application requires instant multi-user state synchronization, h
 
 An e-commerce storefront prioritizes **Search Engine Optimization (SEO)**, extremely fast **First Contentful Paint (FCP)**, and multi-team modularity.
 
-```
+```text
 +-----------------------------------------------------------------------+
 | E-Commerce Front-End HLD                                              |
 |                                                                       |
@@ -110,7 +110,7 @@ An e-commerce storefront prioritizes **Search Engine Optimization (SEO)**, extre
 
 A financial trading UI handles thousands of incoming market ticker updates per second without freezing the main thread or causing excessive re-renders.
 
-```
+```text
 +-----------------------------------------------------------------------+
 | High-Frequency Financial Dashboard HLD                                |
 |                                                                       |

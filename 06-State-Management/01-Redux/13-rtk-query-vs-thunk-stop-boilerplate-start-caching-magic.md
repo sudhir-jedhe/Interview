@@ -23,7 +23,7 @@ While `createAsyncThunk` requires manual state management for loading, errors, a
 
 You have to write the thunk, manage the slice state, track status flags, and manually call it inside a component's lifecycle:
 
-```javascript
+```jsx
 // userSlice.js
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 

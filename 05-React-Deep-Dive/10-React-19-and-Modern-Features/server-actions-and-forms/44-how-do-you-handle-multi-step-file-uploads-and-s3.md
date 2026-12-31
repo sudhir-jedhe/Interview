@@ -6,7 +6,7 @@ The standard production pattern decouples **direct client-to-S3 storage uploads 
 
 ### Architecture & Data Flow
 
-```
+```text
 [Step 1: Details & Metadata]
        │
        ▼ (useActionState)

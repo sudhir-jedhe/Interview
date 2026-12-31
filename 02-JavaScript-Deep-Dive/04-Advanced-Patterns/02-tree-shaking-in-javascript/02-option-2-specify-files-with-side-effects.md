@@ -480,17 +480,13 @@ import "./global.css";
 
 The bundler may remove CSS that it considers unused.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```json
 {
   "sideEffects": ["**/*.css"]
 }
 ```
-
-
-</details>
 
 ### **Problem 4: Global initialization**
 
@@ -508,16 +504,12 @@ If you incorrectly mark it as side-effect-free, the import could be removed.
 
 Some packages expose only CommonJS builds or have complex module initialization.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Check whether the package offers an ESM build.
 - Inspect its package exports.
 - Check its `sideEffects` metadata.
 - Inspect the actual production bundle.
-
-
-</details>
 
 ### **Problem 6: Assuming development mode proves tree shaking**
 
@@ -525,17 +517,13 @@ Development builds prioritize debugging and fast rebuilds.
 
 Tree shaking is primarily evaluated in production builds.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```bash
 npm run build
 ```
 
 Inspect the production output, not just the development server.
-
-
-</details>
 
 ## **14. Real-world senior React scenario**
 

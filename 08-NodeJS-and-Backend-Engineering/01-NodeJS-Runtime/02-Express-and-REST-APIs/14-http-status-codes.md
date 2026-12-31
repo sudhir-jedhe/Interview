@@ -254,7 +254,7 @@ app.get("/api/data", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Fetching data from the backend and handling the 200 OK response in React
 import { useEffect, useState } from "react";
 
@@ -305,7 +305,7 @@ app.post("/api/resource", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Sending a POST request and handling the 201 Created response in React
 import { useState } from "react";
 
@@ -371,7 +371,7 @@ app.post("/api/data", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Handling 400 Bad Request in React
 import { useState } from "react";
 
@@ -439,7 +439,7 @@ app.get("/api/secure-data", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Handling 401 Unauthorized in React
 import { useEffect, useState } from "react";
 
@@ -483,7 +483,7 @@ app.get("/api/nonexistent", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Handling 404 Not Found in React
 import { useEffect, useState } from "react";
 
@@ -532,7 +532,7 @@ app.get("/api/error", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Handling 500 Internal Server Error in React
 import { useEffect, useState } from "react";
 
@@ -573,7 +573,7 @@ app.get("/api/maintenance", (req, res) => {
 
 #### React (Frontend)
 
-```javascript
+```jsx
 // Handling 503 Service Unavailable in React
 import { useEffect, useState } from "react";
 

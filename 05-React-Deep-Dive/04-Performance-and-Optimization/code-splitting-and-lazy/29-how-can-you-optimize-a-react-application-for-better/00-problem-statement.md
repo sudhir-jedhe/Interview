@@ -132,7 +132,7 @@ My approach:
 
 Example:
 
-```javascript
+```html
 <img
   src="/images/dashboard.webp"
   loading="lazy"

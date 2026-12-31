@@ -271,7 +271,7 @@ The biggest issues are:
 
 Let's improve your original example.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function DataFetcher() {
@@ -355,7 +355,7 @@ export default DataFetcher;
 
 Axios supports `AbortController`, so there is no need to use the older `CancelToken` API.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -549,8 +549,7 @@ Therefore, you may observe two network requests in development.
 
 This is intentional development behavior, not necessarily a production bug.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Implement proper cleanup.
 - Make operations safe to repeat.
@@ -558,9 +557,6 @@ This is intentional development behavior, not necessarily a production bug.
 - Use a data-fetching library when caching and deduplication are required.
 
 Do not remove Strict Mode just to hide the duplicate request.
-
-
-</details>
 
 # **5. POST request: production-style example**
 
@@ -869,7 +865,7 @@ Without protection, the older React response might overwrite the newer Angular r
 
 ### **Solution: AbortController**
 
-```javascript
+```jsx
 function SearchUsers() {
   const [search, setSearch] = useState("");
   const [users, setUsers] = useState([]);
@@ -980,7 +976,7 @@ Without protection, multiple POST requests may create duplicate orders.
 
 ### **Approach 1: Disable the button**
 
-```javascript
+```jsx
 function OrderForm() {
   const [loading, setLoading] = useState(false);
 
@@ -1201,7 +1197,7 @@ The user explicitly navigates between pages.
 
 Example:
 
-```javascript
+```jsx
 function Users() {
   const [page, setPage] = useState(1);
   const [users, setUsers] = useState([]);
@@ -1360,7 +1356,7 @@ Explanation:
 
 Consider:
 
-```javascript
+```jsx
 const [users, setUsers] = useState([]);
 
 users.map(user => <p>{user.name}</p>);
@@ -1554,7 +1550,7 @@ TanStack Query is a server-state management library that provides data fetching,
 
 ### **Using useEffect**
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -1660,7 +1656,7 @@ Without caching, each component might independently request the same API.
 
 You can fetch data in a common parent and distribute it through Context.
 
-```javascript
+```jsx
 const UserContext = createContext(null);
 
 function UserProvider({ children }) {
@@ -1682,7 +1678,7 @@ function UserProvider({ children }) {
 
 Components can access the shared value:
 
-```javascript
+```jsx
 function Header() {
   const { user } = useContext(UserContext);
 

@@ -8,7 +8,7 @@ The `fetch` API is a native JavaScript API to make HTTP requests.
 
 #### Example in **Functional Component** with `useEffect` and `fetch`
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 function App() {
@@ -114,7 +114,7 @@ npm install axios
 
 #### Example in **Functional Component** with `useEffect` and `axios`
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -211,7 +211,7 @@ You can use both `fetch` and `axios` to make POST requests by passing the requir
 
 #### Example with **`axios`** (POST Request)
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import axios from "axios";
 
@@ -256,7 +256,7 @@ You can also use `async/await` for cleaner code when dealing with promises.
 
 #### Example with **`fetch` and async/await`**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 function App() {
@@ -340,7 +340,7 @@ export default axiosInstance;
 
 Now, in your React components, you can import the `axiosInstance` and use it to make API calls.
 
-```javascript
+```jsx
 // src/components/MyComponent.js
 
 import React, { useState, useEffect } from "react";

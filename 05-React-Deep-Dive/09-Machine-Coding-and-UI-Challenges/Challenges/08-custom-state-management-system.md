@@ -4,7 +4,7 @@ To build your own **custom state management system** from scratch, we'll go thro
 
 You can implement this system using **plain JavaScript**. Create an HTML file and a `stateManager.js` file for the state management logic. Your folder structure should look like this:
 
-```
+```text
 /my-state-management
   /index.html
   /stateManager.js

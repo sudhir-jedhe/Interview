@@ -6,7 +6,7 @@ Here is the updated `useFetch` hook featuring **TTL-based (Time-To-Live)** cache
 
 **1. Updated `useFetch.js` with TTL and `clearCache**`
 
-```javascript
+```jsx
 // src/hooks/useFetch.js
 import { useState, useEffect, useRef, useCallback } from 'react';
 

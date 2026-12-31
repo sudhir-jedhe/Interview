@@ -28,7 +28,7 @@ Take a second heap snapshot. In a leak-free application, the heap should return 
 2. At the top of the panel, click the perspective dropdown (defaults to **Summary**) and change it to **Comparison**.
 3. In the reference dropdown next to it, ensure it says **Snapshot 1** (comparing Snapshot 2 against Snapshot 1).
 
-```
+```text
 [ Comparison ▼ ]  [ Snapshot 1 ▼ ]  [ Class filter          ]
 
 ```

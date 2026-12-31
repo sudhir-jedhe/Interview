@@ -28,7 +28,7 @@ For normal application development, the most important ones are the Global and F
 
 ### **Example**
 
-```
+```js
 var company = "OpenAI";
 
 function greet() {
@@ -52,7 +52,7 @@ greet();
 
 Output:
 
-```
+```text
 Hello
 ```
 
@@ -86,7 +86,7 @@ When a function is invoked, JavaScript creates parameter bindings in its functio
 
 ### **Example 1: Basic parameters**
 
-```
+```js
 function calculate(a, b) {
   console.log(a);
   console.log(b);
@@ -105,14 +105,14 @@ Execution:
 
 Output:
 
-```
+```text
 10
 20
 ```
 
 ### **Example 2: Missing arguments**
 
-```
+```js
 function calculate(a, b) {
   console.log(a);
   console.log(b);
@@ -123,7 +123,7 @@ calculate(10);
 
 Output:
 
-```
+```text
 10
 undefined
 ```
@@ -132,7 +132,7 @@ A missing argument produces `undefined` when there is no default parameter.
 
 ### **Example 3: Default parameters**
 
-```
+```js
 function calculate(a, b = 100) {
   console.log(a);
   console.log(b);
@@ -143,14 +143,14 @@ calculate(10);
 
 Output:
 
-```
+```text
 10
 100
 ```
 
 The default value is used when the argument is omitted or explicitly passed as `undefined`.
 
-```
+```text
 calculate(10, undefined); // 10, 100
 calculate(10, null);      // 10, null
 calculate(10, 0);         // 10, 0
@@ -158,7 +158,7 @@ calculate(10, 0);         // 10, 0
 
 **Senior-level point:** Default parameter initializers can reference earlier parameters, but not later parameters that are still uninitialized.
 
-```
+```js
 function test(a = 10, b = a) {
   console.log(a, b);
 }
@@ -168,7 +168,7 @@ test(); // 10 10
 
 But:
 
-```
+```js
 function test(a = b, b = 20) {
   console.log(a, b);
 }
@@ -184,7 +184,7 @@ Local variables are created in the function's lexical environment.
 
 Their behavior depends on whether they are declared with `var`, `let`, or `const`.
 
-```
+```js
 function userDetails() {
   var name = "Sudhir";
   let age = 30;
@@ -200,7 +200,7 @@ userDetails();
 
 Output:
 
-```
+```text
 Sudhir
 30
 Developer
@@ -218,7 +218,7 @@ Comparison:
 
 ### **Example: Function scope versus block scope**
 
-```
+```js
 function example() {
   if (true) {
     var a = 10;
@@ -236,7 +236,7 @@ example();
 
 Output:
 
-```
+```text
 10
 ReferenceError
 ReferenceError
@@ -256,7 +256,7 @@ JavaScript uses the Call Stack to manage nested function execution.
 
 Consider:
 
-```
+```js
 function first() {
   console.log("First started");
 
@@ -282,7 +282,7 @@ first();
 
 Output:
 
-```
+```text
 First started
 Second started
 Third executed
@@ -334,7 +334,7 @@ A nested function can access variables from its outer function because of the le
 
 ### **Example**
 
-```
+```js
 function outer() {
   const company = "ABC";
 
@@ -353,7 +353,7 @@ outer();
 
 Output:
 
-```
+```text
 Sudhir
 ABC
 ```
@@ -371,7 +371,7 @@ This is called the **Scope Chain**.
 
 ### **Scope chain example**
 
-```
+```js
 const globalValue = "Global";
 
 function outer() {
@@ -393,7 +393,7 @@ outer();
 
 Output:
 
-```
+```text
 Inner
 Outer
 Global
@@ -427,7 +427,7 @@ When a function completes:
 
 Example:
 
-```
+```js
 function add(a, b) {
   const result = a + b;
   return result;
@@ -443,7 +443,7 @@ calculate();
 
 Output:
 
-```
+```text
 30
 ```
 
@@ -453,7 +453,7 @@ The `add()` execution context is removed after it returns. Then `calculate()` co
 
 A function's execution context can be removed from the Call Stack, but its lexical environment may remain reachable.
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -472,7 +472,7 @@ counter();
 
 Output:
 
-```
+```text
 1
 2
 3
@@ -502,7 +502,7 @@ Recursion occurs when a function calls itself.
 
 Each invocation creates a separate Function Execution Context with its own parameter and local bindings.
 
-```
+```js
 function factorial(n) {
   if (n === 1) {
     return 1;
@@ -516,7 +516,7 @@ console.log(factorial(4));
 
 Output:
 
-```
+```text
 24
 ```
 
@@ -539,7 +539,7 @@ Each call has its own `n`. The values do not overwrite one another.
 
 If recursive calls continue without reaching a base condition, the Call Stack can exceed its available capacity.
 
-```
+```js
 function infiniteRecursion() {
   infiniteRecursion();
 }
@@ -549,7 +549,7 @@ infiniteRecursion();
 
 This eventually throws:
 
-```
+```text
 RangeError: Maximum call stack size exceeded
 ```
 
@@ -561,7 +561,7 @@ This is an important senior-level interview topic.
 
 Consider:
 
-```
+```js
 console.log("Start");
 
 function fetchData() {
@@ -579,7 +579,7 @@ console.log("End");
 
 Output:
 
-```
+```text
 Start
 Fetching data
 End
@@ -621,7 +621,7 @@ React function components are JavaScript functions, but React controls when they
 
 Example:
 
-```
+```jsx
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
@@ -665,7 +665,7 @@ When the user clicks the button:
 
 ### **Common interview trap**
 
-```
+```jsx
 function Counter() {
   let count = 0;
 
@@ -682,7 +682,7 @@ Clicking the button repeatedly can log increasing values for that particular han
 
 Correct approach:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

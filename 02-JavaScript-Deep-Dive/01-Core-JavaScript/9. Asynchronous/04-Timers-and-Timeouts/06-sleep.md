@@ -73,7 +73,7 @@ fetchData();
 
 Output:
 
-```
+```text
 Fetching data...
 (Data is paused for 2 seconds)
 Data fetched!

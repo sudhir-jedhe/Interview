@@ -251,8 +251,7 @@ task2
 finishes first
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Store index:
 
@@ -267,9 +266,6 @@ Promise.all(...)
 ```
 
 ***
-
-
-</details>
 
 # Async Pool Function (LeetCode Style)
 

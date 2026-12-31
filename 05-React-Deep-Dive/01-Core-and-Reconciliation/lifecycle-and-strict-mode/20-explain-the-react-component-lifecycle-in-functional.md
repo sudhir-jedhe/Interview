@@ -227,7 +227,7 @@ For example, `useEffect` combines setup and cleanup around a synchronization pro
 
 Imagine a user profile page. Whenever the route parameter `userId` changes, you need to fetch the corresponding profile.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {
@@ -314,75 +314,47 @@ One important distinction: React can call a component function during the render
 
 **Q1. Does useEffect with an empty dependency array execute exactly once?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Not necessarily. In production it normally runs once per mount, but development Strict Mode performs an extra setup-cleanup-setup cycle.
 
-
-</details>
-
 **Q2. When does cleanup execute if a dependency changes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React runs the previous cleanup before running the new effect setup with the updated dependency values.
 
-
-</details>
-
 **Q3. Does a parent re-render always mean child props changed?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. A parent can re-render while passing the same prop values or references. React.memo may skip the child render if its props compare equal.
 
-
-</details>
-
 **Q4. Can useEffect prevent a component from re-rendering?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Effects run after commits and do not control whether a component renders. State, props, Context and other subscriptions determine updates.
 
-
-</details>
-
 **Q5. What happens if you omit the dependency array?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The effect setup runs after every committed render. Its previous cleanup runs before the next setup.
 
-
-</details>
-
 **Q6. Why should an event listener be removed in cleanup?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 To avoid duplicate subscriptions, unnecessary work and callbacks running after the component no longer needs the listener.
 
-
-</details>
-
 **Q7. Can an abandoned concurrent render execute useEffect?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Effects are associated with committed renders, not render attempts that React abandons.
 
 Reset answers
-
-
-</details>
 
 # **7. Interview-ready answer**
 

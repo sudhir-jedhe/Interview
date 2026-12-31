@@ -836,13 +836,13 @@ Every folder is essentially a module.
 
 ## Q1. What is the Module Pattern?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 
 A design pattern that encapsulates data and exposes a public API while hiding implementation details through closures.
 
 
-</details>
+
 
 ***
 
@@ -1413,13 +1413,13 @@ without conflicts.
 
 ### Q1. What is the Module Pattern?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 
 A design pattern that uses closures to encapsulate private state and expose a controlled public API.
 
 
-</details>
+
 
 ***
 

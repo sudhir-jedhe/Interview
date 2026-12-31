@@ -88,7 +88,7 @@ Investigates heap usage, retained objects, detached DOM nodes and memory leaks.
 
 Example of a memory leak:
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -106,7 +106,7 @@ function Dashboard() {
 
 Correct implementation:
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -351,7 +351,7 @@ Suppose a dashboard downloads a 5 MB hero image before displaying the main conte
 
 Possible improvements:
 
-```javascript
+```html
 <img
   src="/images/dashboard-thumbnail.webp"
   loading="lazy"

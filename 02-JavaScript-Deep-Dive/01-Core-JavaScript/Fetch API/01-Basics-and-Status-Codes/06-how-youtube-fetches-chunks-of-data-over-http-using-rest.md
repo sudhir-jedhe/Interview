@@ -13,7 +13,7 @@ Let's walk through how YouTube fetches chunks of data over HTTP using REST and p
 
    Example API endpoint to fetch videos:
 
-   ```
+   ```text
    GET https://www.googleapis.com/youtube/v3/search
    ```
 
@@ -66,7 +66,7 @@ Let's walk through how YouTube fetches chunks of data over HTTP using REST and p
 
    Example:
 
-   ```
+   ```text
    GET https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&pageToken=CAUQAA
    ```
 
@@ -159,7 +159,7 @@ Let's walk through how YouTube fetches chunks of data over HTTP using REST and p
 
    Example API endpoint to fetch videos:
 
-   ```
+   ```text
    GET https://www.googleapis.com/youtube/v3/search
    ```
 
@@ -212,7 +212,7 @@ Let's walk through how YouTube fetches chunks of data over HTTP using REST and p
 
    Example:
 
-   ```
+   ```text
    GET https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=10&pageToken=CAUQAA
    ```
 

@@ -16,7 +16,7 @@
 
 // Using useRef we will track a setTimeout that will change status if the user has not performed any action for the duration received as input, else clear the timer and start a fresh timeout.
 
-```js
+```jsx
 import { useState, useEffect, useRef } from "react";
 
 const useIdle = (delay) => {
@@ -221,7 +221,7 @@ Here’s how you can achieve this in React:
 
 ### **Example Implementation in React**
 
-```js
+```jsx
 import React, { useEffect, useState } from "react";
 
 function AutoLogout() {
@@ -408,7 +408,7 @@ export default useIdleTimeout;
 
 Now, we can use this `useIdleTimeout` hook in a component to manage the idle timeout logic.
 
-```js
+```jsx
 import React, { useState } from "react";
 import useIdleTimeout from "./useIdleTimeout";
 

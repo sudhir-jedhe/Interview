@@ -8,7 +8,7 @@ The battle-tested standard library for this pattern is **`oidc-client-ts`** (or 
 
 ### High-Level Architecture Flow
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        App Shell (Relying Party)                       │
 │  1. Inits UserManager with PKCE                                        │

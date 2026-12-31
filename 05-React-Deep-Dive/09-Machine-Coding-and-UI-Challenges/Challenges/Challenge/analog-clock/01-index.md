@@ -50,7 +50,7 @@ We will use:
 - React rendering to generate clock digits.
 - CSS transforms to rotate the clock hands.
 
-```javascript
+```jsx
 
 import React, {
   useEffect,

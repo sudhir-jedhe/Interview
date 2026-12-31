@@ -537,7 +537,7 @@ console.log(memoizedMultiply(2, 5));  // Calculating result: 10
 
 React provides `useMemo` to memoize expensive calculations between renders.
 
-```javascript
+```jsx
 import React, { useMemo, useState } from "react";
 
 function ProductList({ products }) {
@@ -704,7 +704,7 @@ Immutability helps React identify state changes and makes rendering predictable.
 
 ### **Example: Incorrect mutation**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -953,7 +953,7 @@ If the parent re-renders but `name` remains unchanged, React can skip rendering 
 
 ### **useMemo – Memoizes a calculated value**
 
-```javascript
+```jsx
 import { useMemo } from "react";
 
 function ProductList({ products }) {
@@ -1003,7 +1003,7 @@ A new object is created on every parent render.
 
 You can stabilize it using:
 
-```javascript
+```jsx
 const user = useMemo(() => ({
   name: "Alex"
 }), []);

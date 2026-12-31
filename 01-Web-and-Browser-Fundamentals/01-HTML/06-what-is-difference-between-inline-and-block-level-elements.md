@@ -26,7 +26,7 @@ Common Use: Used to create sections, paragraphs, headers, footers, and major str
 **Width & Height:** You can set the width and height of block-level elements.
 Example:
 
-```js
+```html
 <div>This is a block-level element.</div>
 <p>This is a paragraph inside a block-level element.</p>
 ```
@@ -39,7 +39,7 @@ Common Use: Used for styling or marking up small portions of content, such as wo
 **Width & Height:** Inline elements do not support setting width or height directly.
 Example:
 
-```js
+```html
 <p>
   This is an <span>inline element</span> inside a paragraph.
 </p>

@@ -32,7 +32,7 @@ A render means React calls the component to calculate its next UI. It does not n
 
 ### **Example: Unnecessary child rendering**
 
-```
+```jsx
 import { useState } from "react";
 
 function Parent() {
@@ -62,7 +62,7 @@ If `Child` is expensive to render, this may affect performance.
 
 ### **Solution: React.memo**
 
-```
+```jsx
 import React, { useState } from "react";
 
 function Parent() {
@@ -104,7 +104,7 @@ It can prevent unnecessary re-renders when:
 
 ### **Example: Investment card**
 
-```
+```js
 import React from "react";
 
 const InvestmentCard = React.memo(function InvestmentCard({
@@ -125,7 +125,7 @@ export default InvestmentCard;
 
 Parent:
 
-```
+```jsx
 function InvestmentDashboard() {
   const [count, setCount] = useState(0);
 
@@ -155,7 +155,7 @@ React.memo compares object references, so it sees a changed prop and renders the
 
 ### **Solution: useMemo**
 
-```
+```jsx
 function InvestmentDashboard() {
   const [count, setCount] = useState(0);
 
@@ -208,7 +208,7 @@ Suppose a dashboard contains thousands of investment records, and we need to cal
 
 **Without useMemo:**
 
-```
+```jsx
 function InvestmentDashboard({ investments }) {
   const [count, setCount] = useState(0);
 
@@ -233,7 +233,7 @@ Every time the component renders, the calculation runs again.
 
 **With useMemo:**
 
-```
+```jsx
 import { useMemo, useState } from "react";
 
 function InvestmentDashboard({ investments }) {
@@ -264,7 +264,7 @@ Now React can reuse the previous calculation result when `investments` has not c
 
 ### **Important: useMemo dependency behavior**
 
-```
+```js
 const result = useMemo(() => {
   return calculateTotal(investments, taxRate);
 }, [investments, taxRate]);
@@ -274,7 +274,7 @@ The calculation is repeated when either dependency changes.
 
 An empty dependency array:
 
-```
+```js
 const value = useMemo(() => expensiveCalculation(), []);
 ```
 
@@ -282,7 +282,7 @@ means the cached value can be reused across renders of that component instance, 
 
 ### **When should you avoid useMemo?**
 
-```
+```js
 const fullName = useMemo(
   () => firstName + " " + lastName,
   [firstName, lastName]
@@ -293,7 +293,7 @@ This is generally unnecessary because simple string concatenation is inexpensive
 
 Instead:
 
-```
+```js
 const fullName = `${firstName} ${lastName}`;
 ```
 
@@ -307,7 +307,7 @@ It is especially useful when passing callbacks to memoized child components or u
 
 ### **Problem: Function reference changes**
 
-```
+```jsx
 function InvestmentDashboard() {
   const [count, setCount] = useState(0);
 
@@ -333,7 +333,7 @@ If `InvestmentButton` is wrapped in `React.memo`, its props still appear changed
 
 ### **Solution: useCallback**
 
-```
+```jsx
 import React, { useCallback, useState } from "react";
 
 const InvestmentButton = React.memo(function InvestmentButton({
@@ -373,7 +373,7 @@ Now the callback reference remains stable while its dependencies remain unchange
 
 Consider:
 
-```
+```js
 const [amount, setAmount] = useState(1000);
 
 const handleUpdate = useCallback(() => {
@@ -385,7 +385,7 @@ This is incorrect if the callback is expected to read the latest `amount`. It ca
 
 Correct:
 
-```
+```js
 const handleUpdate = useCallback(() => {
   console.log(amount);
 }, [amount]);
@@ -393,7 +393,7 @@ const handleUpdate = useCallback(() => {
 
 Or use a functional state update when calculating the next state:
 
-```
+```js
 const increment = useCallback(() => {
   setAmount(previous => previous + 1000);
 }, []);
@@ -409,7 +409,7 @@ const increment = useCallback(() => {
 
 A useful relationship:
 
-```
+```js
 const total = useMemo(() => calculateTotal(data), [data]);
 
 const handleSave = useCallback(() => {
@@ -440,7 +440,7 @@ Code splitting helps reduce the amount of JavaScript required for the initial pa
 
 ### **Without code splitting**
 
-```
+```js
 import Dashboard from "./Dashboard";
 import InvestmentPage from "./InvestmentPage";
 import TaxPlanningPage from "./TaxPlanningPage";
@@ -454,13 +454,13 @@ Static imports make these modules part of the application's initial dependency g
 
 Use dynamic `import()`:
 
-```
+```js
 const TaxPlanningPage = import("./TaxPlanningPage");
 ```
 
 In React, combine dynamic imports with `React.lazy` and `Suspense` to load a component when it is first rendered.
 
-```
+```jsx
 import React, { lazy, Suspense } from "react";
 
 const TaxPlanningPage = lazy(
@@ -497,7 +497,7 @@ In React, lazy loading is commonly used with `React.lazy()` for components.
 
 ### **Example: Lazy-load a reports page**
 
-```
+```jsx
 import React, { lazy, Suspense } from "react";
 
 const ReportsPage = lazy(
@@ -515,7 +515,7 @@ function App() {
 
 ### **Lazy loading with React Router**
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -540,7 +540,7 @@ function AppRoutes() {
 
 Native HTML supports image lazy loading:
 
-```
+```html
 <img
   src="/images/investment-report.png"
   alt="Investment report"
@@ -573,7 +573,7 @@ Suppose an investment transaction page has 20,000 transactions.
 
 Without virtualization:
 
-```
+```js
 function TransactionList({ transactions }) {
   return (
     <div>
@@ -609,7 +609,7 @@ Libraries such as `react-window` and TanStack Virtual can render only the visibl
 
 For the following example, use the `FixedSizeList` API from `react-window` v1.
 
-```
+```jsx
 import { FixedSizeList } from "react-window";
 
 function TransactionRow({ index, style, data }) {
@@ -684,7 +684,7 @@ A large bundle can increase:
 
 ### **Example: Importing an entire library**
 
-```
+```js
 import _ from "lodash";
 
 const result = _.debounce(handleSearch, 300);
@@ -694,7 +694,7 @@ If the build tool cannot eliminate unused library code, this may include more co
 
 Prefer a targeted import when supported by the library and build tool:
 
-```
+```js
 import debounce from "lodash/debounce";
 
 const handleSearchDebounced = debounce(handleSearch, 300);
@@ -717,7 +717,7 @@ const handleSearchDebounced = debounce(handleSearch, 300);
 
 Suppose a module exports multiple functions:
 
-```
+```js
 export function calculateTax(amount) {
   return amount * 0.18;
 }
@@ -733,7 +733,7 @@ export function calculateLoan(amount) {
 
 If an application imports only:
 
-```
+```js
 import { calculateTax } from "./calculations.js";
 ```
 
@@ -745,7 +745,7 @@ Tree shaking works best with static ES module imports and exports. It is not gua
 
 For example, in a Vite project:
 
-```
+```bash
 npm run build
 ```
 

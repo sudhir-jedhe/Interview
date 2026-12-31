@@ -11,7 +11,7 @@
 - [Redux Todo](Redux%20Todo/) (`0` notes)
 - [Redux ToolKit Toodo](Redux%20ToolKit%20Toodo/) (`0` notes)
 - [Redux-RTK-Notes](Redux-RTK-Notes/) (`1` notes)
-- [redux-interview-mastery](redux-interview-mastery/) (`263` notes)
+- [redux-interview-mastery](redux-interview-mastery/README.md) (`263` notes)
 - [school management system redux ToolKit](school%20management%20system%20redux%20ToolKit/) (`0` notes)
 
 ## Recommended Sequential Study Order

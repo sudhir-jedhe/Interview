@@ -2321,7 +2321,7 @@ Your approach to serializing `BigInt`, `Map`, `Set`, and `RegExp` is conceptuall
 
 The tagged representation is a good pattern:
 
-```javascript
+```json
 {
   "$type": "Map",
   "value": [["admin", true]]

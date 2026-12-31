@@ -49,15 +49,11 @@ bird.home();  // This will log 'forest'
 5. **Calling the `home` method**:
    - Since `Bird` inherits from `Animal`, calling `bird.home()` will invoke the `home` method from the `Animal.prototype`, which logs `"forest"`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 forest
 ```
-
-
-</details>
 
 ### Key Points
 

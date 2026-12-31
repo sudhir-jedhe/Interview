@@ -203,7 +203,7 @@ HOCs can also be used to inject state management logic into components, similar 
 
 #### **Example: `withState` HOC**
 
-```javascript
+```jsx
 import React from "react";
 
 // Higher-Order Component to add local state
@@ -496,7 +496,7 @@ This HOC injects local state management into a wrapped component.
 
 #### **Example: `withState` HOC**
 
-```javascript
+```jsx
 import React from "react";
 
 // Higher-Order Component to manage state

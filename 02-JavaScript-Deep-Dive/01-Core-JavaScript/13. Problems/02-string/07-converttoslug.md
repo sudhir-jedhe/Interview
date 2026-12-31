@@ -15,3 +15,4 @@ export const convertToSlug = (str) => {
 
   return slug;
 };
+```

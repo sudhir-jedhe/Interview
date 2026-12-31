@@ -22,8 +22,7 @@ console.log(staticNodes.length);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 2
@@ -32,9 +31,6 @@ console.log(staticNodes.length);
 ```
 
 * **Explanation:** `getElementsByClassName` (and `getElementsByTagName`) returns a **live `HTMLCollection**`. It automatically updates when the underlying document changes. `querySelectorAll` returns a**static `NodeList**`, meaning it captures a snapshot of the DOM at the exact moment it was called and does not update when new elements are added.
-
-
-</details>
 
 ---
 
@@ -57,8 +53,7 @@ console.log(parent.children.length);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 0
@@ -66,9 +61,6 @@ console.log(parent.children.length);
 ```
 
 * **Explanation:** A DOM node can only exist in one place in the document tree at a time. If you use `appendChild` (or `insertBefore`) on a node that already exists in the DOM, the browser **moves** it from its current parent to the new location. It does not clone it.
-
-
-</details>
 
 ---
 
@@ -85,14 +77,11 @@ container.innerHTML = "<script>alert('Hacked!');</script>";
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 *No alert is triggered.*
 
 * **Explanation:** HTML5 specifies that `<script>` tags inserted via `innerHTML` should not execute. This is a built-in security measure to help mitigate Cross-Site Scripting (XSS) attacks. (However, malicious code can still execute via inline event handlers like `<img src="x" onerror="alert(1)">`).
-
-
-</details>
 
 ---
 
@@ -113,8 +102,7 @@ inner.addEventListener('click', () => console.log('Inner Capture'), true);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Outer Capture
@@ -130,9 +118,6 @@ Inner Capture
 1. **Capture Phase:** Starts at the window and goes down. `Outer Capture` fires.
 2. **Target Phase:** Reaches the button. Listeners fire in the exact order they were attached. `Inner Bubble` was attached first, then `Inner Capture`.
 3. **Bubble Phase:** Goes back up. `Outer Bubble` fires.
-
-
-</details>
 
 ---
 
@@ -165,8 +150,7 @@ btn.click();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Listener 1
@@ -177,9 +161,6 @@ Listener 2
 * **Explanation:**
 * `event.stopPropagation()` stops the event from bubbling up to parents (like the `body`).
 * `event.stopImmediatePropagation()` does that, **AND** it prevents any remaining listeners attached to the *exact same element* from firing. Because Listener 2 calls it, Listener 3 is blocked, and the Body listener is blocked.
-
-
-</details>
 
 ---
 
@@ -199,14 +180,11 @@ box.style.backgroundColor = 'blue';
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 *The box appears instantly blue. It is never visibly red.*
 
 * **Explanation:** JavaScript execution blocks the browser's main thread rendering engine. The browser queues up DOM style changes and only calculates the layout and paints the screen *after* the current synchronous Call Stack is completely empty. The final state in the Call Stack is `blue`, so `red` is skipped entirely.
-
-
-</details>
 
 ---
 
@@ -231,8 +209,7 @@ console.log('End');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -242,9 +219,6 @@ Observer Fired
 ```
 
 * **Explanation:** `MutationObserver` callbacks are executed asynchronously as **Microtasks**. When `setAttribute` is called, the observer detects it and queues its callback in the Microtask queue. The Call Stack continues executing synchronous code (`console.log('End')`). Once the stack is empty, the Microtask queue is processed.
-
-
-</details>
 
 ---
 
@@ -261,8 +235,7 @@ console.log(localStorage.getItem('user'));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "string"
@@ -271,9 +244,6 @@ console.log(localStorage.getItem('user'));
 ```
 
 * **Explanation:** The Web Storage API (`localStorage` and `sessionStorage`) can **only store strings**. If you pass a number, it implicitly converts to `"100"` (so `typeof` is `"string"`). If you pass an object, it implicitly calls `.toString()`, resulting in the useless string `"[object Object]"`. Always use `JSON.stringify()` before saving objects.
-
-
-</details>
 
 ---
 
@@ -290,8 +260,7 @@ document.getElementById('list').addEventListener('click', function(e) {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 LI
@@ -302,9 +271,6 @@ UL
 * **Explanation:**
 * `event.target` is the most deeply nested element that triggered the event (the actual thing your mouse clicked on, which is the `<li>`).
 * `event.currentTarget` is the element that the event listener is actively attached to (which is the `<ul>`). This is the foundation of **Event Delegation**.
-
-
-</details>
 
 ---
 
@@ -324,11 +290,9 @@ document.body.appendChild(s2);
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 *`script2.js` executes first.*
 
 * **Explanation:** When you dynamically create and append `<script>` tags using JavaScript, the browser automatically treats them as `async="true"`. This means they will execute the exact moment they finish downloading, regardless of the order they were inserted into the DOM. (To force insertion order, you must explicitly set `s1.async = false`).
-
-</details>
 

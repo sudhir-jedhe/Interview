@@ -4,7 +4,7 @@
 
 // The useCopy() method returns a method copy(text) which accepts the text as input and copies that text and the copied text.
 
-```js
+```jsx
 import { useState } from "react";
 
 const useCopy = () => {

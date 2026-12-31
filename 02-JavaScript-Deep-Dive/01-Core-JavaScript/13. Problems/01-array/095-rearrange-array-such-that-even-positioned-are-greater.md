@@ -39,3 +39,4 @@ let arrayInput = [2, 1, 4, 3, 6, 5, 8, 7];
 let totalSize = arrayInput.length;
 rearrangeArrayUsingElementSwapping(arrayInput, totalSize);
 console.log(`[${arrayInput.join(", ")}]`);
+```

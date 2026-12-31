@@ -71,3 +71,4 @@ while (n > 0) {
   arr.pop();
 }
 console.log(arr);
+```

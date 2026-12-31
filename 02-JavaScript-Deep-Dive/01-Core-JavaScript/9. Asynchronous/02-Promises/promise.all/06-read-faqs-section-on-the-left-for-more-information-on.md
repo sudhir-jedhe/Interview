@@ -35,3 +35,4 @@ function all(promises) {
 }
 
 Promise.all = all;
+```

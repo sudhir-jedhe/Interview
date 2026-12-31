@@ -26,3 +26,4 @@ const promise2 = new Promise((resolve, reject) => {
 race([promise1, promise2]).then((value) => {
   console.log(value); // 'two'
 });
+```

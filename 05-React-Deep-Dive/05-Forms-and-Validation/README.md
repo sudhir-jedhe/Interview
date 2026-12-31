@@ -5,11 +5,11 @@
 
 ## Sub-Modules
 
-- [basics-and-controlled](basics-and-controlled/) (`23` notes)
-- [dynamic-fields-and-validation](dynamic-fields-and-validation/) (`17` notes)
-- [file-uploads-and-errors](file-uploads-and-errors/) (`31` notes)
-- [multi-step-wizards](multi-step-wizards/) (`14` notes)
-- [react-hook-form-and-zod](react-hook-form-and-zod/) (`6` notes)
+- [basics-and-controlled](basics-and-controlled/README.md) (`23` notes)
+- [dynamic-fields-and-validation](dynamic-fields-and-validation/README.md) (`17` notes)
+- [file-uploads-and-errors](file-uploads-and-errors/README.md) (`31` notes)
+- [multi-step-wizards](multi-step-wizards/README.md) (`14` notes)
+- [react-hook-form-and-zod](react-hook-form-and-zod/README.md) (`6` notes)
 
 ## Recommended Sequential Study Order
 

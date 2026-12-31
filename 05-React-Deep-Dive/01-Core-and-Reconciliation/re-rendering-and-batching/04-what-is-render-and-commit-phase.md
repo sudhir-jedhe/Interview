@@ -12,7 +12,7 @@ Think of React as a restaurant:
 2. **Render Phase (In the Kitchen):** The chef prepares and cooks the dish in private.
 3. **Commit Phase (At the Table):** The waiter delivers the meal to the customer (DOM update & Browser Paint).
 
-```
+```text
    ┌───────────────────────────────────────────────────────────┐
    │ 1. TRIGGER                                                │
    │    • Initial Mount OR State Update (`setState`)           │

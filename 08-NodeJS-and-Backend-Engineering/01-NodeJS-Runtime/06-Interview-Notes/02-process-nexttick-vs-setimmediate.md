@@ -3,7 +3,7 @@
 * **`process.nextTick()`**: Schedules a callback to execute on the **`nextTickQueue`**. This queue is processed **immediately after the current operation finishes**, before the JavaScript engine yields back to the Event Loop. It runs before any Event Loop phase transitions and before other microtasks.
 * **`setImmediate()`**: Schedules a callback to run in the **Check phase** of the Event Loop (macrotask). It executes on the next full turn/phase of the loop.
 
-```
+```text
 Current Operation Completes
   │
   ├─► Drain nextTickQueue  (process.nextTick)
@@ -72,7 +72,7 @@ setTimeout(() => {
 
 The libuv Event Loop cycles through six distinct phases:
 
-```
+```text
    ┌───────────────────────────┐
 ┌─►│          Timers           │  ──► Executes setTimeout(), setInterval() callbacks
 │  └─────────────┬─────────────┘
@@ -179,8 +179,7 @@ console.log('11: Sync End');
 5. **Timers Phase**: Runs `2: Timeout 1` $\rightarrow$ drains its `nextTick` (`3`), then its `Promise` (`4`).
 6. **Check Phase**: Runs `5: Immediate 1` $\rightarrow$ drains its `nextTick` (`6`).
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```text
 1: Sync
@@ -199,14 +198,11 @@ console.log('11: Sync End');
 
 ---
 
-
-</details>
-
 ### 8. How Node.js Achieves Non-Blocking Asynchronous I/O
 
 Node.js achieves non-blocking asynchronous execution through a split-tier architecture combining the **V8 Engine**, **libuv**, and **OS-level kernel notifications**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    V8 JavaScript Engine                     │
 │                  (Single Call Stack Thread)                 │
@@ -268,7 +264,7 @@ console.log('End');
 
 #### Execution Lifecycle
 
-```
+```text
 1. Main Thread runs "console.log('Start')" ──► Prints 'Start'
    │
 2. fs.readFile() invoked:
@@ -374,7 +370,7 @@ process.on('unhandledRejection', (reason, promise) => {
 
 * **Phase Transitions:** In modern Node.js, the microtask queues (`nextTickQueue` $\rightarrow$ `PromiseMicrotaskQueue`) are drained **immediately after every single callback executes**, not just at the end of each macro phase.
 
-```
+```text
 [ Callback in Timers / Poll / Check ]
                  │
                  ▼

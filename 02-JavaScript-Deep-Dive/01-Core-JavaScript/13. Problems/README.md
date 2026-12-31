@@ -58,7 +58,7 @@ flowchart LR
 8. [008-truncate-array.md](01-array/008-truncate-array.md)
 9. [009-leapyear.md](01-array/009-leapyear.md)
 10. [010-array-includes-value.md](01-array/010-array-includes-value.md)
-- *…plus 214 more files inside [01-array/](01-array/)*
+- *…plus 214 more files inside [01-array/](01-array/README.md)*
 - **Subfolders:** [AddTwoNumber/](01-array/AddTwoNumber/) · [twoSum/](01-array/twoSum/)
 
 ### Lesson 2 — 02-string
@@ -73,8 +73,8 @@ flowchart LR
 8. [08-stringreverse.md](02-string/08-stringreverse.md)
 9. [09-get-value-of-a-string-after-last-slash.md](02-string/09-get-value-of-a-string-after-last-slash.md)
 10. [10-replace-multiple-spaces-with-single-space.md](02-string/10-replace-multiple-spaces-with-single-space.md)
-- *…plus 35 more files inside [02-string/](02-string/)*
-- **Subfolders:** [29-interleave-str1-and-str2/](02-string/29-interleave-str1-and-str2/)
+- *…plus 35 more files inside [02-string/](02-string/README.md)*
+- **Subfolders:** [29-interleave-str1-and-str2/](02-string/29-interleave-str1-and-str2/README.md)
 
 ### Lesson 3 — 03-number
 - **Folder Guide:** [03-number/README.md](03-number/README.md)
@@ -88,7 +88,7 @@ flowchart LR
 8. [08-random-number-in-given-range.md](03-number/08-random-number-in-given-range.md)
 9. [09-binary-representation-of-next-numbe.md](03-number/09-binary-representation-of-next-numbe.md)
 10. [10-integer-is-positive-negative-or-zero.md](03-number/10-integer-is-positive-negative-or-zero.md)
-- *…plus 5 more files inside [03-number/](03-number/)*
+- *…plus 5 more files inside [03-number/](03-number/README.md)*
 
 ### Lesson 4 — 04-object
 - **Folder Guide:** [04-object/README.md](04-object/README.md)
@@ -102,7 +102,7 @@ flowchart LR
 8. [08-get-a-key-in-a-javascript-object-by-its-value.md](04-object/08-get-a-key-in-a-javascript-object-by-its-value.md)
 9. [09-call-the-map-method-only-if-the-element-is-an-arra.md](04-object/09-call-the-map-method-only-if-the-element-is-an-arra.md)
 10. [10-count-number-of-sub-string-occurrence-in-a-string.md](04-object/10-count-number-of-sub-string-occurrence-in-a-string.md)
-- *…plus 3 more files inside [04-object/](04-object/)*
+- *…plus 3 more files inside [04-object/](04-object/README.md)*
 
 ### Lesson 5 — 05-coding-problems
 - **Folder Guide:** [05-coding-problems/README.md](05-coding-problems/README.md)
@@ -116,8 +116,8 @@ flowchart LR
 8. [08-smallernumbersthancurrent.md](05-coding-problems/08-smallernumbersthancurrent.md)
 9. [09-sum.md](05-coding-problems/09-sum.md)
 10. [10-sumoddlengthsubarrays.md](05-coding-problems/10-sumoddlengthsubarrays.md)
-- *…plus 27 more files inside [05-coding-problems/](05-coding-problems/)*
-- **Subfolders:** [13-singlenumber/](05-coding-problems/13-singlenumber/) · [31-listfrequentnumber/](05-coding-problems/31-listfrequentnumber/) · [34-loadmoretruncate/](05-coding-problems/34-loadmoretruncate/)
+- *…plus 27 more files inside [05-coding-problems/](05-coding-problems/README.md)*
+- **Subfolders:** [13-singlenumber/](05-coding-problems/13-singlenumber/README.md) · [31-listfrequentnumber/](05-coding-problems/31-listfrequentnumber/README.md) · [34-loadmoretruncate/](05-coding-problems/34-loadmoretruncate/README.md)
 
 ### Lesson 6 — 06-problems-extra
 - **Folder Guide:** [06-problems-extra/README.md](06-problems-extra/README.md)
@@ -131,8 +131,8 @@ flowchart LR
 8. [09-longestworkingemployee.md](06-problems-extra/09-longestworkingemployee.md)
 9. [10-lru-chrome-storage-eviction.md](06-problems-extra/10-lru-chrome-storage-eviction.md)
 10. [11-sortoddeven.md](06-problems-extra/11-sortoddeven.md)
-- *…plus 51 more files inside [06-problems-extra/](06-problems-extra/)*
-- **Subfolders:** [02-firstduplicate/](06-problems-extra/02-firstduplicate/) · [18-gettags/](06-problems-extra/18-gettags/) · [51-getuniqueclassname/](06-problems-extra/51-getuniqueclassname/) · [58-countcomments/](06-problems-extra/58-countcomments/)
+- *…plus 51 more files inside [06-problems-extra/](06-problems-extra/README.md)*
+- **Subfolders:** [02-firstduplicate/](06-problems-extra/02-firstduplicate/README.md) · [18-gettags/](06-problems-extra/18-gettags/README.md) · [51-getuniqueclassname/](06-problems-extra/51-getuniqueclassname/README.md) · [58-countcomments/](06-problems-extra/58-countcomments/README.md)
 
 ### Lesson 7 — 07-problems-js
 1. [INDEX.md](07-problems-js/INDEX.md)
@@ -160,8 +160,8 @@ flowchart LR
 8. [08-getdomain.md](08-general-problems/08-getdomain.md)
 9. [09-format-license-key.md](08-general-problems/09-format-license-key.md)
 10. [11-validateemailaddress.md](08-general-problems/11-validateemailaddress.md)
-- *…plus 12 more files inside [08-general-problems/](08-general-problems/)*
-- **Subfolders:** [10-filter-out-odd-numbers-and-square/](08-general-problems/10-filter-out-odd-numbers-and-square/)
+- *…plus 12 more files inside [08-general-problems/](08-general-problems/README.md)*
+- **Subfolders:** [10-filter-out-odd-numbers-and-square/](08-general-problems/10-filter-out-odd-numbers-and-square/README.md)
 
 ---
 

@@ -72,3 +72,4 @@ const obj = sarr.reduce((acc, key) => {
 }, {});
 
 console.log(obj);
+```

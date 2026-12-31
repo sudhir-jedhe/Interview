@@ -7,14 +7,14 @@
 
 - [Custom-Hooks](Custom-Hooks/) (`141` notes)
 - [useContext](useContext/) (`1` notes)
-- [useEffect-and-LayoutEffect](useEffect-and-LayoutEffect/) (`39` notes)
+- [useEffect-and-LayoutEffect](useEffect-and-LayoutEffect/README.md) (`39` notes)
 - [useId](useId/) (`2` notes)
-- [useMemo-and-useCallback](useMemo-and-useCallback/) (`11` notes)
+- [useMemo-and-useCallback](useMemo-and-useCallback/README.md) (`11` notes)
 - [useReducer](useReducer/) (`3` notes)
-- [useRef-and-ImperativeHandle](useRef-and-ImperativeHandle/) (`5` notes)
-- [useState](useState/) (`8` notes)
-- [useSyncExternalStore](useSyncExternalStore/) (`6` notes)
-- [useTransition-and-useDeferredValue](useTransition-and-useDeferredValue/) (`9` notes)
+- [useRef-and-ImperativeHandle](useRef-and-ImperativeHandle/README.md) (`5` notes)
+- [useState](useState/README.md) (`8` notes)
+- [useSyncExternalStore](useSyncExternalStore/README.md) (`6` notes)
+- [useTransition-and-useDeferredValue](useTransition-and-useDeferredValue/README.md) (`9` notes)
 
 ## Recommended Sequential Study Order
 

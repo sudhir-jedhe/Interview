@@ -42,7 +42,7 @@ Although the Same-Origin Policy is restrictive, modern web applications often ne
 - **CORS** allows the server to specify which domains (origins) are permitted to access its resources by including specific HTTP headers like `Access-Control-Allow-Origin`.
 - For example, a server on `https://api.example.com` can allow cross-origin requests from `https://www.example.com` by adding the following header to its response:
 
-  ```
+  ```text
   Access-Control-Allow-Origin: https://www.example.com
   ```
 

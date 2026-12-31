@@ -25,3 +25,4 @@ let arr = [
 
 console.log(filterObjects("pqr", "stu"));
 //[123, 'Prashant Yadav', 'India', null, {'abc': 'xyz'}]
+```

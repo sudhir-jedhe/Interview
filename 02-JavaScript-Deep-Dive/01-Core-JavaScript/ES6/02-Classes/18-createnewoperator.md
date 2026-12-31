@@ -8,8 +8,7 @@ To implement `myNew()`, we need to simulate what happens when we use the `new` k
 
 3. **Handle the constructor's return value**: The constructor might return an object. If it does, we should return that object. Otherwise, we should return the newly created object. This handles cases where the constructor explicitly returns an object, which overrides the default behavior of returning the newly created object.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -28,9 +27,6 @@ const myNew = (constructor, ...args) => {
   return result && typeof result === 'object' ? result : thisObj;
 };
 ```
-
-
-</details>
 
 ### Explanation
 

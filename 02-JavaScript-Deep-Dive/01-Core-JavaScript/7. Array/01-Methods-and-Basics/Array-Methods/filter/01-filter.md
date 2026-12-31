@@ -121,15 +121,11 @@ const result = numbers.filter(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [4, 5]
 ```
-
-
-</details>
 
 ### Internal Process
 
@@ -856,17 +852,13 @@ export default function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Sudhir
 ```
 
 ***
-
-
-</details>
 
 ## Multiple Dynamic Conditions
 
@@ -1632,8 +1624,7 @@ function UsersList({ users }) {
 ]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Sudhir - 10 Years
@@ -1641,9 +1632,6 @@ John - 5 Years
 ```
 
 ***
-
-
-</details>
 
 ## Important React Note
 
@@ -1897,7 +1885,7 @@ GET /api/users?search=sudhir
 
 Backend:
 
-```javascript
+```sql
 SELECT *
 FROM Users
 WHERE name LIKE '%sudhir%'
@@ -1920,7 +1908,7 @@ GET /api/users
 
 ### Backend
 
-```javascript
+```sql
 SELECT *
 FROM Users
 WHERE role='React'

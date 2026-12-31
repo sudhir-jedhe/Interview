@@ -13,7 +13,7 @@ React does not use standard `JSON.stringify()` because standard JSON cannot repr
 
 Instead, React Flight uses a custom serialization format with special type-tag prefixes:
 
-```
+```text
 M1:{"id":"./src/Button.tsx","name":"Button","chunks":["client-chunk-1"]}
 J0:["$","$L1",null,{"label":"Click me","count":42,"date":"$D2026-08-26T12:00:00.000Z"}]
 
@@ -78,7 +78,7 @@ export function ClientChat({ messagesPromise }: { messagesPromise: Promise<strin
 
 1. **Immediate Flight Chunk (Row 0):** React streams the client component boundary immediately with a pointer to a future chunk ID:
 
-```
+```text
 J0:["$","$L1",null,{"messagesPromise":"$@2"}]
 
 ```
@@ -86,7 +86,7 @@ J0:["$","$L1",null,{"messagesPromise":"$@2"}]
 1. **Client Initializes Promise:** The browser runtime sees `$@2` and instantiates a pending `Promise` passed into `messagesPromise`. `<ClientChat>` suspends.
 2. **Delayed Flight Chunk (Row 2):** When `fetchRecentMessages()` resolves on the server, React writes the resolved payload directly into the open stream:
 
-```
+```text
 2:[{"id":1,"text":"Hello from the server"}]
 
 ```
@@ -126,7 +126,7 @@ return <UserForm action={updateUser} />;
 
 During initial page load, the browser executes the following steps:
 
-```
+```text
 [Browser receives HTML stream]
    └── Paints static UI fast (First Contentful Paint)
           │

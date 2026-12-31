@@ -6,7 +6,7 @@ In Node.js, both `process.nextTick()` and `Promise` callbacks execute asynchrono
 
 Node.js manages microtasks using two distinct FIFO queues:
 
-```
+```text
 [ Call Stack (Synchronous Code) ]
                │
                ▼ (Stack empties)
@@ -51,8 +51,7 @@ console.log('2. Synchronous End');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1. Synchronous Start
@@ -64,9 +63,6 @@ console.log('2. Synchronous End');
 6. Macrotask (Timer Phase)
 
 ```
-
-
-</details>
 
 #### Execution Breakdown
 
@@ -301,8 +297,7 @@ queueMicrotask(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -311,9 +306,6 @@ Next Tick
 Promise
 Queue Microtask
 ```
-
-
-</details>
 
 ### **Example B: ES Module**
 
@@ -337,8 +329,7 @@ queueMicrotask(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -347,9 +338,6 @@ Promise
 Queue Microtask
 Next Tick
 ```
-
-
-</details>
 
 ### **Why does the output change?**
 

@@ -228,17 +228,13 @@ Batch 3:
 5 6
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 4, 9, 16, 25, 36]
 ```
 
 ***
-
-
-</details>
 
 # Visual Flow
 
@@ -312,8 +308,7 @@ const result = await mapLimit(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -326,9 +321,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # React Example
 
@@ -469,8 +461,7 @@ await mapLimit(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20%
@@ -481,9 +472,6 @@ await mapLimit(
 ```
 
 ***
-
-
-</details>
 
 # 2. React Example with Error Handling
 

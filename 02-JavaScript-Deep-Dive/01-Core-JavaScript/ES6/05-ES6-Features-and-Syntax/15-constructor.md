@@ -34,25 +34,17 @@ console.log(a.dev2); // this logs dev2 from the instance of A
    - The returned object has only one property: `dev1` set to `"bigfrontend"`.
    - The property `dev2` (which was initially set to `"dev"`) is not returned because the constructor returned a new object, which doesn't have `dev2`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 - `console.log(a.dev1);`: The value of `dev1` in the returned object is `"bigfrontend"`, so this logs `"bigfrontend"`.
 - `console.log(a.dev2);`: Since `dev2` is not part of the returned object and wasn't overridden in the constructor's return object, it logs `undefined`, because the returned object doesn't have `dev2`.
 
-
-</details>
-
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 bigfrontend;
 undefined;
 ```
-
-
-</details>
 
 ### Key Points
 

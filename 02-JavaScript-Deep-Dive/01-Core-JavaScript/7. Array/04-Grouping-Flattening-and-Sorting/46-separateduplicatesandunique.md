@@ -199,8 +199,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -208,9 +207,6 @@ console.log(
   uniques: [3, 5, 6, 7]
 }
 ```
-
-
-</details>
 
 ### **Dry run**
 

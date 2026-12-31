@@ -34,7 +34,7 @@ Each API depends on the previous selection or response.
 
 ## **2. React implementation using useEffect**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 function LocationDropdown() {
@@ -309,7 +309,7 @@ We'll use:
 
 ### `LocationForm.jsx`
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 // Reusable API function
@@ -1009,7 +1009,7 @@ We'll use:
 
 ### `UserOrders.jsx`
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -1357,7 +1357,7 @@ Change the effect dependency:
 
 Replace the error UI:
 
-```javascript
+```jsx
 if (error) {
   return (
     <div role="alert">
@@ -1571,7 +1571,7 @@ The recommended approach for native `fetch` is:
 
 ### `ProductSearch.jsx`
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 // ----------------------------------
@@ -1811,7 +1811,7 @@ Sometimes you cannot cancel an API request, for example when using a third-party
 
 In that situation, use a request identifier to ensure only the latest request updates the UI.
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function ProductSearch() {
@@ -2101,7 +2101,7 @@ We'll use:
 
 ### `Dashboard.jsx`
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 // ------------------------------------
@@ -2470,7 +2470,7 @@ useEffect(() => {
 
 Retry button:
 
-```javascript
+```jsx
 <button
   onClick={() =>
     setRetry(prev => ({

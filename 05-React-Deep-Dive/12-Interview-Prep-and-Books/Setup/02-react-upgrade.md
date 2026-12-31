@@ -1161,7 +1161,7 @@ The industry-standard secure approach is to store authentication tokens in an **
 
 Unlike header-based token auth (where JavaScript reads `localStorage` and manually attaches `Authorization: Bearer <token>`), cookie-based auth relies on the **browser automatically sending cookies** with requests to the backend server.
 
-```
+```text
 ┌─────────────────┐                      ┌──────────────────┐
 │  React / Redux  │ ──── POST /login ───>│  Backend Server  │
 │    Front End    │ <── Set-Cookie ──────│   (Node/Java/etc)│
@@ -1466,7 +1466,7 @@ The standard pattern to secure `httpOnly` cookie authentication against CSRF is 
 2. **Request Attaching:** For all state-changing HTTP requests (`POST`, `PUT`, `DELETE`, `PATCH`), the React app reads the CSRF token and sends it in a custom header (e.g., `X-CSRF-Token`).
 3. **Server Validation:** The backend compares the incoming `X-CSRF-Token` header against the expected CSRF token. Cross-origin malicious sites cannot read the CSRF token due to the **Same-Origin Policy**, so their forged requests will fail.
 
-```
+```text
 ┌─────────────────┐                      ┌──────────────────┐
 │  React / Redux  │ ──── POST /login ───>│  Backend Server  │
 │    Front End    │ <── Set-Cookie ──────│                  │
@@ -1682,7 +1682,7 @@ The **Dual-Token Architecture** (Short-Lived Access Token + Long-Lived Refresh C
 
 ## Architecture Flow
 
-```
+```text
 ┌──────────────────────────┐                               ┌──────────────────────────┐
 │   React / Redux Store    │                               │      Backend Server      │
 └──────────────────────────┘                               └──────────────────────────┘

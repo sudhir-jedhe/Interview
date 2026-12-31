@@ -8,7 +8,7 @@ Understanding how the box model computes dimensions, responds to the `box-sizing
 
 Every HTML element is represented as a rectangular box composed of four concentric layers:
 
-```
+```text
 +-------------------------------------------------------+
 |                    MARGIN AREA                        |
 |  +-------------------------------------------------+  |
@@ -38,7 +38,7 @@ Every HTML element is represented as a rectangular box composed of four concentr
 
 The total space an element occupies on the screen depends directly on the `box-sizing` CSS property.
 
-```
+```text
                   BOX-SIZING COMPARISON (width: 300px, padding: 20px, border: 5px)
 
    content-box (Standard)                       border-box (Modern Default)
@@ -105,7 +105,7 @@ $$\text{Total Rendered Width} = \mathbf{300\text{px}} \quad (\text{Content shrin
 
 How an element behaves inside the rendering tree depends on its `display` property:
 
-```
+```html
 DISPLAY TYPES AT A GLANCE
 
 Block Elements (<div>, <p>, <section>)
@@ -168,7 +168,7 @@ In traditional CSS block and inline layout, an element’s size is governed stri
 
 In standard Block layout, a block element defaults to $100\%$ parent width, and its size is independent of its siblings. Flexbox turns elements into dynamic flexible items along a **main axis** and a **cross axis**.
 
-```
+```text
 +-----------------------------------------------------------------------------------+
 | FLEX CONTAINER                                                                    |
 |                                                                                   |
@@ -208,7 +208,7 @@ By default, flex items stretch to match the height of the tallest item in the fl
 
 While Flexbox is one-dimensional (content-driven), CSS Grid is two-dimensional (layout-driven). Grid overrides standard box sizing by enforcing a strict structural coordinate framework onto its children.
 
-```
+```text
 +-----------------------------------------------------------------------------------+
 | GRID CONTAINER (grid-template-columns: 1fr 200px minmax(100px, 1fr))              |
 |                                                                                   |
@@ -279,7 +279,7 @@ When combined with Flexbox and Grid, these keywords give you fine-grained contro
 
 Before looking at Flexbox and Grid integration, here is how each keyword behaves conceptually using a text block as an example:
 
-```
+```text
 Text Content: "Front-End System Design"
 
 [ min-content ]                  [ max-content ]
@@ -332,7 +332,7 @@ In CSS Grid, these keywords shine when applied to `grid-template-columns` and `g
 
 ```
 
-```
+```text
 +-----------------------------------------------------------------------------+
 | GRID CONTAINER                                                              |
 |                                                                             |

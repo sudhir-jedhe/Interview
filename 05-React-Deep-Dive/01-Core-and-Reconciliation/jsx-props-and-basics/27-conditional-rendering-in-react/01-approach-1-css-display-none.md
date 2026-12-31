@@ -1,6 +1,6 @@
 ### **Approach 1: CSS **`display: none`
 
-```javascript
+```jsx
 function App() {
   const [show, setShow] = useState(true);
 

@@ -108,7 +108,7 @@ The actual data stream sent to the server. Omitted in safe operations (`GET`, `H
 
 **HTTP Request Lifecycle**
 
-```
+```js
 Client                     DNS Server                  API Server
   |                             |                           |
   |--- 1. Resolve Hostname ---->|                           |

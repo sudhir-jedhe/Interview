@@ -81,3 +81,4 @@ for (let char of givenString) {
   } else mirroredString += mirrorMap[char] || char;
 }
 console.log(mirroredString);
+```

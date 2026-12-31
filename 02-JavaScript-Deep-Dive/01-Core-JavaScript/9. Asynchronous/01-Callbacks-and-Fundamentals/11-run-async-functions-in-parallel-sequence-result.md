@@ -40,8 +40,7 @@ runParallelBatch();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [Background] Task 2 finished in 200ms
@@ -50,9 +49,6 @@ runParallelBatch();
 Ordered batch results: [ 'Result 1', 'Result 2', 'Result 3' ]
 
 ```
-
-
-</details>
 
 ---
 
@@ -91,8 +87,7 @@ runStreaming();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [Background] Task 2 finished in 100ms
@@ -103,9 +98,6 @@ runStreaming();
 --> Consumed in sequence: Result 3
 
 ```
-
-
-</details>
 
 ---
 

@@ -413,7 +413,7 @@ Imagine an employee management dashboard with a search field.
 
 Without debounce, an API request could be sent for every keystroke.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function EmployeeSearch() {

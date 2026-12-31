@@ -78,7 +78,7 @@ function TabContainer() {
 
 ### How Fiber Manages the Suspended State
 
-```
+```text
 User Clicks "Profile"
         │
         ▼

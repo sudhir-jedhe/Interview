@@ -95,3 +95,4 @@ export const findLongest = (array) => {
     return current.length > longest.length ? current : longest;
   }, "");
 };
+```

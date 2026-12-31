@@ -128,7 +128,7 @@ Redux Thunk is a middleware that allows you to write action creators that return
 5. **Dispatching the Async Action**:
    In your component, use `useDispatch` to dispatch the async action.
 
-   ```javascript
+   ```jsx
    // src/components/UserList.js
    import React, { useEffect } from "react";
    import { useDispatch, useSelector } from "react-redux";
@@ -192,7 +192,7 @@ Redux Logger is a simple middleware that logs every action and state change to t
 3. **Output Example**:
    Whenever you dispatch an action, Redux Logger will log the action and the state before and after it is processed:
 
-   ```
+   ```text
    action { type: 'INCREMENT' }
    prev state { counter: 0 }
    next state { counter: 1 }

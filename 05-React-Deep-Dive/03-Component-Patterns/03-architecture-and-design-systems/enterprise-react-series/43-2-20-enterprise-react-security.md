@@ -67,7 +67,7 @@ Even after login, a customer must not be able to access an administrator's funct
 
 ### **React implementation example**
 
-```
+```jsx
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 
@@ -85,7 +85,7 @@ function ProtectedRoute({ children }) {
 
 Role-based route protection:
 
-```
+```jsx
 function RoleProtectedRoute({ allowedRoles, children }) {
   const { user, loading } = useAuth();
 
@@ -107,7 +107,7 @@ function RoleProtectedRoute({ allowedRoles, children }) {
 
 Usage:
 
-```
+```jsx
 <Route
   path="/admin"
   element={
@@ -134,7 +134,7 @@ Imagine a banking application that allows users to add comments to investment tr
 
 A user submits this content:
 
-```
+```html
 <script>alert("Your account is compromised");</script>
 ```
 
@@ -167,7 +167,7 @@ Example:
 
 An application displays a search query from a URL without safely handling it.
 
-```
+```text
 /search?query=malicious-content
 ```
 
@@ -179,7 +179,7 @@ The vulnerability occurs in client-side JavaScript when untrusted data is passed
 
 Example:
 
-```
+```js
 const params = new URLSearchParams(window.location.search);
 
 const message = params.get("message");
@@ -195,7 +195,7 @@ If `message` contains attacker-controlled HTML, it can create an XSS vulnerabili
 
 React escapes strings inserted as text.
 
-```
+```js
 function CustomerComment({ comment }) {
   return <p>{comment}</p>;
 }
@@ -207,7 +207,7 @@ If `comment` contains HTML-like text, React displays it as text rather than exec
 
 Unsafe example:
 
-```
+```js
 function CustomerComment({ comment }) {
   return (
     <div dangerouslySetInnerHTML={{ __html: comment }} />
@@ -219,7 +219,7 @@ This can create an XSS vulnerability if `comment` contains untrusted HTML.
 
 If HTML rendering is a genuine requirement, sanitize it with a maintained HTML sanitizer such as DOMPurify.
 
-```
+```js
 import DOMPurify from "dompurify";
 
 function CustomerComment({ comment }) {
@@ -266,7 +266,7 @@ It is particularly relevant when an application uses automatically attached cred
 
 Imagine a customer is logged into:
 
-```
+```text
 https://bank.example.com
 ```
 
@@ -290,7 +290,7 @@ The frontend sends the token with state-changing requests, and the backend verif
 
 Example:
 
-```
+```js
 async function transferMoney(transferData, csrfToken) {
   const response = await fetch("/api/transfers", {
     method: "POST",
@@ -360,7 +360,7 @@ It is often used in authentication architectures, but JWT itself is not an authe
 
 A signed JWT typically contains three parts:
 
-```
+```text
 Header.Payload.Signature
 ```
 
@@ -384,7 +384,7 @@ Conceptual structure of a signed JWT.
 
 ### **Example JWT payload**
 
-```
+```json
 {
   "sub": "customer-123",
   "role": "customer",
@@ -454,7 +454,7 @@ Therefore:
 
 ### **Example: Sending a bearer token**
 
-```
+```js
 async function getCustomerProfile(accessToken) {
   const response = await fetch("/api/customer/profile", {
     headers: {
@@ -493,7 +493,7 @@ For browser-based enterprise applications, an `HttpOnly`, `Secure`, appropriatel
 
 A backend might send:
 
-```
+```text
 Set-Cookie: __Host-session=opaque-session-id; Path=/; Secure; HttpOnly; SameSite=Lax
 ```
 
@@ -505,7 +505,7 @@ The value should be a strong, unpredictable session identifier, not a password o
 
 Consider:
 
-```
+```js
 document.cookie
 ```
 
@@ -556,7 +556,7 @@ With a correctly configured CSP, the browser can restrict script execution to ap
 
 ### **Example CSP header**
 
-```
+```text
 Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-randomValue'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
 ```
 
@@ -577,7 +577,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-randomValu
 
 ### **Example: Restrict external scripts**
 
-```
+```text
 Content-Security-Policy: script-src 'self'
 ```
 
@@ -591,13 +591,13 @@ The server includes it in the CSP header and on approved script elements.
 
 For example:
 
-```
+```text
 Content-Security-Policy: script-src 'self' 'nonce-abc123'
 ```
 
 Approved script:
 
-```
+```html
 <script nonce="abc123">
   console.log("Approved script");
 </script>
@@ -609,7 +609,7 @@ The nonce must be generated securely and be unique per response. The example val
 
 You can initially test a policy without blocking resources:
 
-```
+```text
 Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self'
 ```
 
@@ -634,7 +634,7 @@ Frontend security is only one part of application security. The backend must ind
 
 Suppose a customer can access their profile through:
 
-```
+```text
 GET /api/customers/1001
 ```
 
@@ -642,7 +642,7 @@ The frontend displays the customer's own ID.
 
 An attacker changes the URL:
 
-```
+```text
 GET /api/customers/1002
 ```
 
@@ -656,7 +656,7 @@ The backend must verify whether the authenticated user is allowed to access the 
 
 Conceptually:
 
-```
+```js
 async function getCustomerProfile(req, res) {
   const customerId = req.params.customerId;
 
@@ -704,7 +704,7 @@ This is illustrative backend logic. The actual authorization policy must reflect
 
 React should also handle unexpected responses safely.
 
-```
+```js
 async function getInvestments() {
   const response = await fetch("/api/investments", {
     credentials: "include"
@@ -732,7 +732,7 @@ CORS is a browser mechanism that controls whether frontend JavaScript from one o
 
 Example:
 
-```
+```text
 Frontend: https://app.example.com
 Backend:  https://api.example.com
 ```
@@ -741,14 +741,14 @@ The backend must configure an appropriate CORS policy.
 
 For a cookie-based frontend:
 
-```
+```text
 Access-Control-Allow-Origin: https://app.example.com
 Access-Control-Allow-Credentials: true
 ```
 
 The frontend request:
 
-```
+```text
 fetch("https://api.example.com/profile", {
   credentials: "include"
 });
@@ -773,7 +773,7 @@ For a senior React developer, security is not limited to preventing XSS and CSRF
 
 Incorrect:
 
-```
+```js
 const API_SECRET = "my-super-secret-key";
 ```
 
@@ -781,7 +781,7 @@ Anything bundled into frontend JavaScript can be inspected by users.
 
 Even environment variables such as:
 
-```
+```text
 import.meta.env.VITE_API_KEY
 ```
 
@@ -793,7 +793,7 @@ Use frontend environment variables for public configuration only. Keep private c
 
 Example:
 
-```
+```jsx
 function InvestmentForm() {
   const [amount, setAmount] = useState("");
 
@@ -832,13 +832,13 @@ Avoid blindly redirecting users to arbitrary URLs supplied through query paramet
 
 Potentially unsafe:
 
-```
+```js
 window.location.href = searchParams.get("redirect");
 ```
 
 A safer approach is to allow only known destinations:
 
-```
+```js
 const allowedPaths = [
   "/dashboard",
   "/profile",
@@ -860,7 +860,7 @@ For external links, validate allowed origins and schemes. Be particularly carefu
 
 Logging out should invalidate the server-side session or refresh-token family, not just remove a React state value.
 
-```
+```js
 async function logout() {
   const response = await fetch("/api/logout", {
     method: "POST",
@@ -881,7 +881,7 @@ The backend should invalidate the session and expire its cookie. For cookie-auth
 
 Avoid:
 
-```
+```text
 /profile?password=secret123
 ```
 
@@ -893,7 +893,7 @@ Use secure request bodies for sensitive operations and avoid exposing sensitive 
 
 Incorrect:
 
-```
+```js
 catch (error) {
   alert(error.stack);
 }
@@ -903,7 +903,7 @@ This can expose internal implementation details.
 
 Better:
 
-```
+```js
 catch (error) {
   console.error("Profile request failed", error);
 
@@ -924,7 +924,7 @@ In production, send appropriately redacted diagnostic information to a secure mo
 
 Useful commands:
 
-```
+```bash
 npm audit
 npm outdated
 ```
@@ -972,7 +972,7 @@ Security headers are configured primarily by the backend, web server, reverse pr
 
 Example:
 
-```
+```text
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
@@ -1009,7 +1009,7 @@ The interviewer asks:
 
 Consider a transfer request:
 
-```
+```js
 async function transferMoney(transferData, csrfToken) {
   const response = await fetch("/api/transfers", {
     method: "POST",

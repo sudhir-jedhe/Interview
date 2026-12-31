@@ -184,15 +184,11 @@ const target = document.getElementById("target");
 console.log(generateSelector(root, target));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 "div[id='root'] > section:nth-child(2) > p:nth-child(1) > span:nth-child(1) > button:nth-child(2)"
 ```
-
-
-</details>
 
 ### Conclusion
 

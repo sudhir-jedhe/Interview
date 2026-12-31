@@ -60,3 +60,4 @@ if (InvolutoryMatrix(mat)) document.write("Involutory Matrix");
 else document.write("Not Involutory Matrix");
 
 // This code is contributed by 29AjayKumar
+```

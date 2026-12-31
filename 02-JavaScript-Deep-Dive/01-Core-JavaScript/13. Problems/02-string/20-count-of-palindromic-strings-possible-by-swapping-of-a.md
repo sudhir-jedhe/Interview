@@ -40,3 +40,4 @@ function findNewString(s) {
 // Driver Code
 var s = "aaabaaa";
 document.write(findNewString(s));
+```

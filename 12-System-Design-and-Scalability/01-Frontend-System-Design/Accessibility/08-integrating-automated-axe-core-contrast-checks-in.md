@@ -113,7 +113,7 @@ Automated testing catches roughly **30%–57% of WCAG violations** (e.g., missin
 
 ## 3. Combined Manual & Automated Strategy to Fix Accessibility
 
-```
+```text
                        ┌───────────────────────────────┐
                        │   Development & CI Pipeline   │
                        └───────────────┬───────────────┘

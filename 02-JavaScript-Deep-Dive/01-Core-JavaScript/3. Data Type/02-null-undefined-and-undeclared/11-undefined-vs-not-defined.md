@@ -117,7 +117,7 @@ Your explanation is correct. Here are a few important senior-level interview poi
 
 **Example 1: Declared but undefined**
 
-```
+```js
 let userName;
 
 console.log(userName); // undefined
@@ -126,7 +126,7 @@ console.log(typeof userName); // "undefined"
 
 **Example 2: Variable not declared**
 
-```
+```js
 console.log(userAge);
 
 // ReferenceError: userAge is not defined
@@ -134,7 +134,7 @@ console.log(userAge);
 
 **Example 3: Function returns undefined**
 
-```
+```js
 function getUser() {
   const user = "Sudhir";
 }
@@ -144,7 +144,7 @@ console.log(getUser()); // undefined
 
 **Example 4: Missing object property**
 
-```
+```js
 const user = {
   name: "Sudhir",
 };
@@ -156,7 +156,7 @@ console.log(user.email); // undefined
 
 JavaScript behaves differently when using `typeof` with an undeclared variable.
 
-```
+```js
 let name;
 
 console.log(typeof name); // "undefined"
@@ -168,7 +168,7 @@ Notice that `age` is not declared, but `typeof` does not throw a ReferenceError.
 
 However:
 
-```
+```js
 console.log(age); // ReferenceError
 ```
 
@@ -178,7 +178,7 @@ console.log(age); // ReferenceError
 
 Suppose an API returns user information.
 
-```
+```js
 function UserProfile({ user }) {
   return (
     <div>
@@ -193,7 +193,7 @@ If `user` is undefined, accessing `user.name` throws a TypeError.
 
 A safer implementation:
 
-```
+```js
 function UserProfile({ user }) {
   if (!user) {
     return <p>User information not available.</p>;
@@ -221,7 +221,7 @@ function UserProfile({ user }) {
 
 **One important additional concept:** Accessing a `let` or `const` variable before its declaration is evaluated causes a `ReferenceError` due to the Temporal Dead Zone (TDZ), even though the variable is technically declared in that scope.
 
-```
+```js
 console.log(user); // ReferenceError
 
 let user = "Sudhir";
@@ -235,15 +235,14 @@ These are important JavaScript interview questions for a senior React developer.
 
 ## **1. What is the difference between **`undefined`** and **`not defined`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - `undefined`: A variable is declared but has not been assigned a value.
 - `not defined`: A variable has not been declared in the accessible scope. Accessing it throws a `ReferenceError`.
 
 **Example:**
 
-```
+```js
 // Declared but not initialized
 let userName;
 
@@ -257,13 +256,9 @@ console.log(userAge); // ReferenceError: userAge is not defined
 
 When handling API responses, a property might exist but contain `undefined`. However, referencing a completely undeclared variable indicates a coding or scope issue.
 
-
-</details>
-
 ## **2. Why does **`typeof undeclaredVariable`** not throw an error?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript has a special behavior for the `typeof` operator.
 
@@ -271,7 +266,7 @@ When `typeof` receives an undeclared identifier, it returns the string `"undefin
 
 **Example:**
 
-```
+```js
 let userName;
 
 console.log(typeof userName); // "undefined"
@@ -281,7 +276,7 @@ console.log(typeof userAge); // "undefined"
 
 However:
 
-```
+```js
 console.log(userAge);
 // ReferenceError: userAge is not defined
 ```
@@ -290,7 +285,7 @@ console.log(userAge);
 
 You can use `typeof` to check whether an optional global variable exists before accessing it.
 
-```
+```text
 if (typeof externalLibrary !== "undefined") {
   externalLibrary.initialize();
 }
@@ -298,13 +293,9 @@ if (typeof externalLibrary !== "undefined") {
 
 **Important interview point:** This exception does not apply to variables in the Temporal Dead Zone.
 
-
-</details>
-
 ## **3. What is the difference between **`undefined`** and **`null`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both represent the absence of a meaningful value, but their intentions are different.
 
@@ -321,7 +312,7 @@ Both represent the absence of a meaningful value, but their intentions are diffe
 
 **Example:**
 
-```
+```js
 let userName;
 let userEmail = null;
 
@@ -337,7 +328,7 @@ console.log(userName === userEmail); // false
 
 **Real-world React scenario:**
 
-```
+```text
 const [user, setUser] = useState(null);
 
 // null means user data has not been loaded or is absent.
@@ -345,13 +336,9 @@ const [user, setUser] = useState(null);
 
 You can use `null` to represent an explicitly empty state.
 
-
-</details>
-
 ## **4. Can we explicitly assign **`undefined`** to a variable?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. JavaScript allows developers to explicitly assign `undefined` to variables.
 
@@ -359,7 +346,7 @@ However, it is generally better to use `null` when you intentionally want to rep
 
 **Example:**
 
-```
+```js
 let userName = "Sudhir";
 
 console.log(userName); // Sudhir
@@ -371,7 +358,7 @@ console.log(userName); // undefined
 
 **Object example:**
 
-```
+```js
 const user = {
   name: "Sudhir",
   email: undefined,
@@ -382,7 +369,7 @@ console.log(user.email); // undefined
 
 An important distinction:
 
-```
+```js
 const user = {
   name: "Sudhir",
   email: undefined,
@@ -395,13 +382,9 @@ console.log("phone" in user); // false
 
 Both property accesses return `undefined`, but the properties have different existence states.
 
-
-</details>
-
 ## **5. What happens when an API returns an undefined property?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 If an API response contains a property whose value is `undefined`, accessing that property returns `undefined`.
 
@@ -411,7 +394,7 @@ JSON does not support `undefined`. When an object containing an undefined proper
 
 **Example:**
 
-```
+```js
 const response = {
   id: 101,
   name: "Sudhir",
@@ -429,7 +412,7 @@ console.log(JSON.stringify(response));
 
 Suppose the API sometimes does not provide a user's email address.
 
-```
+```js
 function UserProfile({ user }) {
   return (
     <div>
@@ -450,13 +433,9 @@ Always distinguish between:
 - Property present with a `null` value.
 - Property present with an `undefined` value in a JavaScript object.
 
-
-</details>
-
 ## **6. How do you prevent TypeError when accessing nested undefined properties?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript provides several ways to safely access nested object properties.
 
@@ -469,7 +448,7 @@ The most common approaches are:
 
 **Example 1: Without optional chaining**
 
-```
+```js
 const user = undefined;
 
 console.log(user.address.city);
@@ -479,7 +458,7 @@ console.log(user.address.city);
 
 **Example 2: Using optional chaining**
 
-```
+```js
 const user = undefined;
 
 console.log(user?.address?.city);
@@ -489,7 +468,7 @@ console.log(user?.address?.city);
 
 **Example 3: Using nullish coalescing**
 
-```
+```js
 const user = {
   address: null,
 };
@@ -503,7 +482,7 @@ console.log(city); // Pune
 
 Suppose an API returns nested customer information.
 
-```
+```js
 function CustomerProfile({ customer }) {
   return (
     <div>
@@ -523,13 +502,9 @@ Optional chaining prevents errors caused by accessing properties on `null` or `u
 
 It does not automatically protect against every possible error, such as accessing a property on an incompatible non-null value or calling a non-function.
 
-
-</details>
-
 ## **7. What is the difference between an undeclared variable and an uninitialized **`let`** variable?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An undeclared variable does not exist in the accessible scope.
 
@@ -544,7 +519,7 @@ An uninitialized `let` variable has been declared, but it has not yet been initi
 
 **Example 1: Undeclared variable**
 
-```
+```js
 console.log(userName);
 
 // ReferenceError: userName is not defined
@@ -552,7 +527,7 @@ console.log(userName);
 
 **Example 2: Uninitialized **`let`** variable**
 
-```
+```js
 console.log(userName);
 
 let userName = "Sudhir";
@@ -563,13 +538,9 @@ let userName = "Sudhir";
 
 Notice that both throw `ReferenceError`, but the reasons are different.
 
-
-</details>
-
 ## **8. What happens when accessing a **`let`** variable before initialization?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript throws a `ReferenceError` because the variable is in the **Temporal Dead Zone (TDZ)**.
 
@@ -577,7 +548,7 @@ The TDZ is the period between entering the variable's scope and executing its de
 
 **Example:**
 
-```
+```js
 console.log(age); // ReferenceError
 
 let age = 30;
@@ -586,9 +557,6 @@ console.log(age); // 30
 ```
 
 **How it works:**
-
-
-</details>
 
 ## **Temporal Dead Zone lifecycle**
 
@@ -604,14 +572,14 @@ console.log(age); // 30
    JavaScript does not allow accessing the variable.
 3. **Declaration executed**
 
-   ```
+   ```js
    let age = 30;
    ```
 
    Initialized
 4. **Access after initialization**
 
-   ```
+   ```js
    console.log(age); // 30
    ```
 
@@ -619,7 +587,7 @@ console.log(age); // 30
 
 **Additional interview example: **`var`** vs **`let`
 
-```
+```js
 console.log(a); // undefined
 var a = 10;
 
@@ -647,7 +615,7 @@ let b = 20;
 
 Consider this API response:
 
-```
+```js
 const response = {
   user: {
     name: "Sudhir",
@@ -658,7 +626,7 @@ const response = {
 
 What will be the output?
 
-```
+```js
 console.log(response.user.name);
 console.log(response.user.address.city);
 console.log(response.user.address?.city ?? "Pune");

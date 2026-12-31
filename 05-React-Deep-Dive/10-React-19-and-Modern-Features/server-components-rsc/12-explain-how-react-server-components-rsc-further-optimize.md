@@ -13,7 +13,7 @@ Even with Server-Side Rendering (SSR):
 
 If your component imports a heavy library (e.g., `date-fns`, `marked`, or `lodash`), that entire library **must be included in the client JS bundle**.
 
-```
+```text
 [ Traditional Client Rendering / SSR ]
 Server Renders HTML  ──>  Browser Downloads Full JS Bundle  ──>  Hydration Runs
                           (Includes component code + ALL dependencies)
@@ -30,7 +30,7 @@ React Server Components run **ONLY on the server**. They are never sent to the b
 
 Imagine a blog component that parses Markdown using a 50 KB library:
 
-```javascript
+```jsx
 // BlogCard.jsx (React Server Component - Default in Next.js App Router)
 import { parseMarkdown } from 'marked'; // 50 KB dependency
 
@@ -79,7 +79,7 @@ Because this payload is raw serialized UI data rather than executable JavaScript
 
 RSC introduces a hybrid architecture where Server Components and Client Components work together seamlessly. You explicitly boundary interactive elements using the `'use client'` directive.
 
-```
+```text
                   ┌──────────────────────────────────────────┐
                   │          Server Components               │
                   │   - Runs on Server ONLY                  │

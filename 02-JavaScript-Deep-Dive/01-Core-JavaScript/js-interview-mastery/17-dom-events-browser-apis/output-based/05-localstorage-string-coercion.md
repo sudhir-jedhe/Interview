@@ -8,7 +8,7 @@ console.log(typeof stored, stored + 1);
 
 **Answer:**
 
-```
+```text
 string 51
 ```
 

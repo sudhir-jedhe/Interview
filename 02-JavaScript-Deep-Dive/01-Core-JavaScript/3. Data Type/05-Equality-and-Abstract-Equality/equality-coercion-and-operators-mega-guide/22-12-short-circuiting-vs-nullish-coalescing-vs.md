@@ -11,7 +11,7 @@ These operators are often confused in senior React interviews.
 
 Consider:
 
-```
+```js
 const user = {
   profile: {
     name: ""

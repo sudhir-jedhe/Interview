@@ -59,3 +59,4 @@ const nonRepeatingFirstCharacter = (str) => {
 // Constraints
 // String
 // 1 <= str <= 26
+```

@@ -2,7 +2,7 @@
 
 If independent APIs are required, use `Promise.allSettled()` so one failed widget doesn't prevent other widgets from displaying.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {

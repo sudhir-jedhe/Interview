@@ -28,7 +28,7 @@ Primitive values are immutable. This means that the value itself cannot be modif
 
 However, a variable declared with `let` can be reassigned to another primitive value.
 
-```
+```js
 let greeting = "hello";
 
 // Attempt to modify the first character
@@ -53,7 +53,7 @@ These are two different operations:
 
 Compare primitive and object behavior:
 
-```
+```js
 // Primitive example
 let age = 25;
 
@@ -65,7 +65,7 @@ console.log(age);        // 25
 console.log(anotherAge); // 30
 ```
 
-```
+```js
 // Object example
 const user = {
   name: "Alex"
@@ -99,7 +99,7 @@ Your explanation is correct in concept, but the internal mechanism needs a littl
 
 Consider:
 
-```
+```js
 const text = "javascript";
 
 console.log(text.toUpperCase());
@@ -122,7 +122,7 @@ Conceptually:
 
 For example, the wrapper type for strings is `String`.
 
-```
+```js
 const text = "hello";
 
 // Primitive string
@@ -151,7 +151,7 @@ console.log(text === wrappedText);
 
 ### **Important: Avoid **`new String()`
 
-```
+```js
 const value1 = "Hello";
 const value2 = new String("Hello");
 
@@ -169,7 +169,7 @@ Why is `Boolean(value2)` true?
 
 Because every object is truthy, including wrapper objects containing an empty string.
 
-```
+```js
 console.log(Boolean(""));
 // false
 
@@ -195,7 +195,7 @@ No. Property access behavior differs between primitive types.
 
 Example:
 
-```
+```js
 console.log((100).toString());
 // "100"
 
@@ -218,7 +218,7 @@ Note: `Object(primitive)` can explicitly create or return the corresponding wrap
 
 Your explanation is correct.
 
-```
+```js
 console.log(typeof null);
 // "object"
 ```
@@ -229,7 +229,7 @@ This behavior is a historical JavaScript compatibility issue.
 
 ### **How to correctly check for null?**
 
-```
+```js
 const value = null;
 
 console.log(value === null);
@@ -238,7 +238,7 @@ console.log(value === null);
 
 For checking whether a value is an object but not null:
 
-```
+```js
 function isObject(value) {
   return typeof value === "object" && value !== null;
 }
@@ -255,7 +255,7 @@ Remember that functions also belong to the object category, but `typeof function
 
 This is a particularly important interview topic.
 
-```
+```js
 let original = 100;
 
 function updateValue(value) {
@@ -274,7 +274,7 @@ The function receives a copy of the primitive value. Reassigning its local param
 
 Compare with an object:
 
-```
+```js
 const employee = {
   salary: 50000
 };
@@ -293,7 +293,7 @@ The function receives a copy of the object reference. Both references access the
 
 However, reassigning the parameter itself does not replace the caller's variable:
 
-```
+```js
 const employee = {
   salary: 50000
 };
@@ -326,7 +326,7 @@ This demonstrates that JavaScript uses pass-by-value for both primitives and obj
 
 Some additional interview details:
 
-```
+```js
 // Number precision
 console.log(0.1 + 0.2);
 // 0.30000000000000004
@@ -356,7 +356,7 @@ Primitive immutability is especially important when working with React state.
 
 ### **Example 1: Updating string state**
 
-```
+```jsx
 import { useState } from "react";
 
 function UserProfile() {
@@ -379,7 +379,7 @@ Here, a new string value is assigned through the state setter.
 
 ### **Example 2: Updating object state immutably**
 
-```
+```jsx
 import { useState } from "react";
 
 function EmployeeProfile() {

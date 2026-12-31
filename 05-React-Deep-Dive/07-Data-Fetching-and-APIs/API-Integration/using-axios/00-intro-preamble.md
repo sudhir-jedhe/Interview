@@ -58,7 +58,7 @@ api.interceptors.response.use(
 
 This component uses `useState` and `useEffect` to call your configured Axios instance asynchronously, managing loading, error states, and rendering.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 import { api } from './axiosInstance';
 
@@ -421,7 +421,7 @@ export function getUser(userId) {
 
 **Header.jsx**
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 import { getUser } from "./apiRequestManager";
@@ -442,7 +442,7 @@ export default Header;
 
 **UserProfile.jsx**
 
-```javascript
+```jsx
 
 import { useEffect, useState } from "react";
 import { getUser } from "./apiRequestManager";
@@ -2322,7 +2322,7 @@ async function updateCustomerCity(customerId, city) {
 
 The component simply calls:
 
-```javascript
+```jsx
 function CustomerProfile() {
   const handleUpdate = () => {
     updateCustomerCity(101, "Pune")

@@ -42,8 +42,7 @@ export default function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Handler 1
@@ -67,7 +66,4 @@ stops:
 ✅ Further bubbling
 
 ***
-
-
-</details>
 

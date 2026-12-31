@@ -67,7 +67,7 @@ Formula:
 
 ## **2. React implementation**
 
-```javascript
+```jsx
 
 import { useState } from "react";
 
@@ -256,7 +256,7 @@ Let's cover the 10 interview questions first, then design the enterprise applica
 
 Controlled inputs keep the input value synchronized with React state.
 
-```javascript
+```jsx
 const [height, setHeight] = useState("");
 
 <input
@@ -298,7 +298,7 @@ It is easy to test independently.
 
 React renders UI based on state.
 
-```javascript
+```jsx
 const [result, setResult] = useState(null);
 
 return (
@@ -328,7 +328,7 @@ const heightError =
 const showError = touched && Boolean(heightError);
 ```
 
-```javascript
+```jsx
 <input
   value={height}
   onChange={e => setHeight(e.target.value)}
@@ -465,7 +465,7 @@ Keep input values as strings during editing, and validate before calculation or 
 
 Use semantic HTML and meaningful labels.
 
-```javascript
+```jsx
 <label htmlFor="height">Height in centimeters</label>
 
 <input

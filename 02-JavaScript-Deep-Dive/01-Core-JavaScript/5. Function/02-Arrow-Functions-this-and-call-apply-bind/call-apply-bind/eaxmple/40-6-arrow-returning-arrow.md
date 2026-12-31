@@ -18,8 +18,7 @@ fn.call({
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
@@ -28,7 +27,4 @@ John
 Arrow functions ignore `call()`.
 
 ---
-
-
-</details>
 

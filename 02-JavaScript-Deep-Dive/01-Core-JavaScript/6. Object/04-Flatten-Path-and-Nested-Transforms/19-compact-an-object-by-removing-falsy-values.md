@@ -65,8 +65,7 @@ const obj = {
 console.log(compactObject(obj));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -77,9 +76,6 @@ console.log(compactObject(obj));
 ```
 
 ***
-
-
-</details>
 
 ## Remove Only `false`
 
@@ -105,8 +101,7 @@ const obj = {
 console.log(compactObject(obj));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -118,9 +113,6 @@ console.log(compactObject(obj));
 ```
 
 ***
-
-
-</details>
 
 ## Recursive Compact Object (Nested Objects)
 
@@ -163,8 +155,7 @@ const data = {
 };
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -176,9 +167,6 @@ const data = {
 ```
 
 ***
-
-
-</details>
 
 ## LeetCode-Style Solution (Compact Object)
 
@@ -256,8 +244,7 @@ const obj = {
 console.log(compactObject(obj));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -285,9 +272,6 @@ undefined
 ```
 
 ***
-
-
-</details>
 
 # Recursive Version (Nested Objects & Arrays)
 
@@ -349,8 +333,7 @@ const data = {
 console.log(compactObject(data));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -368,9 +351,6 @@ console.log(compactObject(data));
 ```
 
 ***
-
-
-</details>
 
 # Using `reduce()`
 
@@ -517,8 +497,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -537,9 +516,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 ## Example 2: Nested Arrays
 
@@ -561,8 +537,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -575,9 +550,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 ## Example 3: Preserve Valid Falsy Values
 
@@ -598,8 +570,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -622,9 +593,6 @@ Notice:
 ❌ `undefined` removed
 
 ***
-
-
-</details>
 
 ## Interview-Friendly Version Using `Object.fromEntries`
 

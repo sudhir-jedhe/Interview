@@ -16,6 +16,8 @@
 
 ## 3. Self-Check
 ### Q1. How is a private class field (`#count`) different from `_count`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `#count` is **engine-enforced private** (throws `SyntaxError` outside the class body). `_count` is only a naming convention and remains publicly readable.
-</details>
+

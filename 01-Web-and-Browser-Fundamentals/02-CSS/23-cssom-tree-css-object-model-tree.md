@@ -109,7 +109,7 @@ This is particularly important in senior frontend interviews.
 
 ### **React example**
 
-```javascript
+```jsx
 function App() {
   const [active, setActive] = useState(false);
 

@@ -20,3 +20,4 @@ const superset = (a, b) => {
 // As the mathematical definition refers to a set, duplicates are not considered. This is why using a Set object is a good idea. Combining it with Array.prototype.every() and Set.prototype.has() is all that's needed to perform the check.
 
 // Checking for a subset is as simple as reversing the order of the arguments. Note that you can use this function for any type of iterable, not just arrays.
+```

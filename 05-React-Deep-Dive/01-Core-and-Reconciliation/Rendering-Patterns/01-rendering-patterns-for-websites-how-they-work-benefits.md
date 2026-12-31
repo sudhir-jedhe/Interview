@@ -52,7 +52,7 @@ HTML pages are built and rendered **once at build time** (during deployment) rat
 
 A hybrid pattern that combines the speed of SSG with the freshness of SSR. Pages are statically generated on a CDN, but when data changes, the page is revalidated and regenerated in the background without triggering a full site rebuild.
 
-```
+```text
 Request ──▶ Serves Cached Static Page (Instant)
               │
               └──▶ Stale? ──▶ Regenerates Page in Background ──▶ Updates CDN Cache

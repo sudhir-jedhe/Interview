@@ -45,7 +45,7 @@ Without prioritization, the filtering and rendering work may delay input updates
 
 With a transition:
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function Search({ items }) {
@@ -103,7 +103,7 @@ React may render more than once because:
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -143,7 +143,7 @@ Use event handlers or effects for side effects, depending on their purpose.
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -201,7 +201,7 @@ The store must provide stable snapshots and notify subscribers correctly.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -300,7 +300,7 @@ Each React render creates new values and functions.
 
 A callback created during one render closes over that render's state.
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -497,7 +497,7 @@ Other causes:
 
 Render deterministic initial content, then update browser-specific values after mounting when appropriate.
 
-```javascript
+```jsx
 function Clock() {
   const [time, setTime] = useState(null);
 
@@ -547,7 +547,7 @@ A React synthetic event is a React-provided event interface that normalizes even
 
 Example:
 
-```javascript
+```jsx
 function Button() {
   function handleClick(event) {
     console.log(event.type);
@@ -620,7 +620,7 @@ Consumers of the Context can therefore update.
 
 **Improvement:**
 
-```javascript
+```jsx
 const login = useCallback(() => {
   // Login logic
 }, []);

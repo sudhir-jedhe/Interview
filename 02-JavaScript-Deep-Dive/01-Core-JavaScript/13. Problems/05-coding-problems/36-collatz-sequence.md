@@ -1775,7 +1775,7 @@ This separation makes the calculation reusable and independently testable.
 
 Yes, when the sequence is derived from an input and recalculating it is expensive enough to justify memoization.
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function CollatzVisualizer() {
@@ -1823,7 +1823,7 @@ I would:
 - Use `requestAnimationFrame()` for animation.
 - Cancel pending animation frames during cleanup.
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function CollatzCanvas({ sequence }) {
@@ -1985,7 +1985,7 @@ Workers cannot directly access the DOM or React state. They communicate using me
 
 Use one shared state variable as the single source of truth.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function NumberInput() {
@@ -2306,7 +2306,7 @@ function useCollatz(number) {
 
 Usage:
 
-```javascript
+```jsx
 function CollatzVisualizer() {
   const [number, setNumber] = React.useState(6);
 

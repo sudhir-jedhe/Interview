@@ -13,7 +13,7 @@
 | Undo a pushed commit safely | `git revert <sha>` | Creates a new inverse commit |
 | Cherry-pick a single commit | `git cherry-pick <sha>` | Watch for duplicate commits on rebase |
 | Interactive rebase (squash/reword) | `git rebase -i HEAD~N` | Never rebase shared branches |
-| Find commit that introduced a bug | `git bisect start / bad / good` | Binary search in $O(\log n)$ commits |
+| Find commit that introduced a bug | `git bisect start / bad / good` | Binary search in `O(log n)` commits |
 | Stash untracked + tracked changes | `git stash push -u -m "wip"` | Pop with `git stash pop` |
 
 ---
@@ -46,24 +46,26 @@ Readability  → Clear names, minimal comments explaining "why", docs updated?
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. You accidentally committed on `main` (not pushed yet). How do you move the commit to a new branch without losing work?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 ```bash
 git branch feat/my-change
 git reset --hard origin/main
 git switch feat/my-change
 ```
+
 Your commit now lives safely on `feat/my-change`, and local `main` matches `origin/main`.
-</details>
 
 ### Q2. `git merge` vs. `git rebase` — when should you avoid `rebase`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Never rebase commits that are already pushed to a **shared branch** others have based work on, because rebase rewrites commit SHAs and forces everyone else to deal with diverged history.
-</details>
 
 ### Q3. Why is Vite faster than Webpack in development mode?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Webpack bundles the entire dependency graph before serving. Vite serves source files over **native ES Modules (ESM)** on demand and pre-bundles dependencies once using **esbuild** (Go).
-</details>
+

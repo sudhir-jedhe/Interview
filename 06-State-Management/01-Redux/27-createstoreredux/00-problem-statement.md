@@ -789,7 +789,7 @@ Side effects belong in middleware, thunks, listener middleware, or other appropr
 
 In modern React applications, use React-Redux rather than manually subscribing to the store in every component.
 
-```javascript
+```jsx
 import { useSelector, useDispatch } from "react-redux";
 
 function UserProfile() {

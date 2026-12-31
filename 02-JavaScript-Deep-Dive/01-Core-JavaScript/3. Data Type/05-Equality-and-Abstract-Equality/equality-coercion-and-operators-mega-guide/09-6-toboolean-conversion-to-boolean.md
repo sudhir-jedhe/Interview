@@ -21,7 +21,7 @@ All other standard JavaScript values are truthy.
 
 ### **Example**
 
-```
+```js
 console.log(Boolean(0));
 // false
 
@@ -51,7 +51,7 @@ console.log(Boolean({}));
 
 Empty arrays and empty objects are truthy.
 
-```
+```js
 if ([]) {
   console.log("Array is truthy");
 }
@@ -65,7 +65,7 @@ Both messages are printed.
 
 ### **Implicit ToBoolean conversion**
 
-```
+```js
 const userName = "";
 
 if (userName) {

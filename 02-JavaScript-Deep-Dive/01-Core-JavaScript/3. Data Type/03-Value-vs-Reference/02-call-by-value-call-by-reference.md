@@ -231,7 +231,7 @@ f.write(markdown_content)
 
 print(f"File generated successfully: {file_path}")
 
-```
+```text
 
 ```text?code_stdout&code_event_index=1
 File generated successfully: understanding_call_by_value_vs_reference_js.md

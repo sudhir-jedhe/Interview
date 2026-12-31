@@ -16,7 +16,7 @@
 
 // Also, we will wrap the logic inside the useCallback() to avoid needless re-renderings as the callback function returns a memoized function that only change when one of the dependency changes.
 
-```js
+```jsx
 const useThrottle = (fn, wait, option = { leading: true, trailing: true }) => {
     const timerId = useRef(); // track the timer
     const lastArgs = useRef(); // track the args

@@ -158,7 +158,7 @@ Let's examine each example and understand why it produces its result.
 
 ### **Example 1: Array containing null**
 
-```
+```js
 console.log(JSON.stringify([1, 2, null, 3]));
 
 // "[1,2,null,3]"
@@ -168,7 +168,7 @@ console.log(JSON.stringify([1, 2, null, 3]));
 
 ### **Example 2: Array containing undefined**
 
-```
+```js
 console.log(JSON.stringify([1, 2, undefined, 3]));
 
 // "[1,2,null,3]"
@@ -182,7 +182,7 @@ The behavior depends on where the undefined value appears.
 
 **Array behavior:**
 
-```
+```js
 const values = [1, undefined, 3];
 
 console.log(JSON.stringify(values));
@@ -191,7 +191,7 @@ console.log(JSON.stringify(values));
 
 **Object behavior:**
 
-```
+```js
 const user = {
   name: "Sudhir",
   email: undefined,
@@ -206,7 +206,7 @@ Here, the `email` property is omitted.
 
 **Top-level behavior:**
 
-```
+```js
 console.log(JSON.stringify(undefined));
 // undefined
 
@@ -226,7 +226,7 @@ console.log(JSON.stringify(null));
 
 ## **2. Strict equality — **`null === undefined`
 
-```
+```js
 console.log(null === undefined);
 
 // false
@@ -236,7 +236,7 @@ Strict equality does not perform type coercion.
 
 Although `typeof null` returns `"object"`, null is actually a primitive value.
 
-```
+```js
 console.log(typeof null);
 // "object"
 
@@ -248,7 +248,7 @@ Therefore, they are not strictly equal.
 
 ## **3. Loose equality — **`null == undefined`
 
-```
+```js
 console.log(null == undefined);
 
 // true
@@ -264,7 +264,7 @@ It is a specific equality rule.
 
 ### **Important examples**
 
-```
+```js
 console.log(null == undefined); // true
 
 console.log(null == 0);         // false
@@ -281,7 +281,7 @@ console.log(undefined == false);// false
 
 Now let's understand the interesting part.
 
-```
+```js
 console.log(null < 0);
 // false
 
@@ -303,7 +303,7 @@ For numeric comparisons, null is converted to the Number value `0`.
 
 Conceptually:
 
-```
+```js
 console.log(Number(null));
 // 0
 
@@ -324,7 +324,7 @@ This explains all four results.
 
 ### **Important difference: Equality vs relational comparison**
 
-```
+```js
 console.log(null == 0);
 // false
 
@@ -345,7 +345,7 @@ Do not assume that equality and relational operators use identical coercion rule
 
 Now consider:
 
-```
+```js
 console.log(undefined < 0);
 // false
 
@@ -363,14 +363,14 @@ Why?
 
 During numeric relational comparison, undefined converts to `NaN`.
 
-```
+```js
 console.log(Number(undefined));
 // NaN
 ```
 
 JavaScript relational comparisons involving `NaN` produce false.
 
-```
+```js
 console.log(NaN < 0);
 // false
 
@@ -407,7 +407,7 @@ These are useful for senior JavaScript interviews.
 
 ### **Example A: null compared with zero**
 
-```
+```js
 console.log(null == 0);  // false
 console.log(null > 0);   // false
 console.log(null >= 0);  // true
@@ -415,7 +415,7 @@ console.log(null >= 0);  // true
 
 ### **Example B: undefined compared with null**
 
-```
+```js
 console.log(undefined == null);  // true
 console.log(undefined === null); // false
 
@@ -433,7 +433,7 @@ For relational comparison:
 
 ### **Example C: Empty string compared with null**
 
-```
+```js
 console.log("" == null);
 // false
 
@@ -448,7 +448,7 @@ An empty string converts to zero during numeric conversion, but it does not beco
 
 ### **Example D: Boolean compared with null**
 
-```
+```js
 console.log(false == null);
 // false
 
@@ -467,7 +467,7 @@ Boolean is converted to Number during loose equality and relational comparison, 
 
 Consider a banking application:
 
-```
+```js
 const balance = null;
 
 if (balance >= 0) {
@@ -477,7 +477,7 @@ if (balance >= 0) {
 
 Output:
 
-```
+```text
 Valid balance
 ```
 
@@ -487,7 +487,7 @@ Why? Because null converts to zero during relational comparison.
 
 A better validation:
 
-```
+```js
 function isValidBalance(balance) {
   return (
     balance !== null &&
@@ -509,7 +509,7 @@ console.log(isValidBalance(1000));
 
 ### **Scenario 2: API sends null instead of a number**
 
-```
+```js
 const response = {
   investmentAmount: null
 };
@@ -525,7 +525,7 @@ Always validate the value before performing numeric comparisons.
 
 ### **Scenario 3: JSON API loses undefined properties**
 
-```
+```js
 const updatePayload = {
   name: "Sudhir",
   email: undefined,
@@ -548,7 +548,7 @@ The exact interpretation depends on the API contract.
 
 Try predicting every output before running this example.
 
-```
+```js
 console.log("1.", JSON.stringify([1, 2, null, 3]));
 console.log("2.", JSON.stringify([1, 2, undefined, 3]));
 
@@ -578,10 +578,9 @@ console.log("18.", Number(""));
 console.log("19.", Number(false));
 ```
 
-<details><summary>Show Expected Output</summary>
+> **Expected Output:**
 
-
-```
+```text
 1. [1,2,null,3]
 2. [1,2,null,3]
 3. {"a":null}
@@ -602,9 +601,6 @@ console.log("19.", Number(false));
 18. 0
 19. 0
 ```
-
-
-</details>
 
 ## **10. Final interview revision**
 

@@ -15,7 +15,7 @@ console.log('ready is', ready);
 
 **Answer:**
 
-```
+```text
 before await
 after await
 importing...

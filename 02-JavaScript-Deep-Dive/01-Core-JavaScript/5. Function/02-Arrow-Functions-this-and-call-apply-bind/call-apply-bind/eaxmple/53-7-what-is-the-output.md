@@ -6,8 +6,7 @@ for (let i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 0
@@ -18,7 +17,4 @@ for (let i = 0; i < 3; i++) {
 **Reason:** `let` creates a new binding for each loop iteration.
 
 ---
-
-
-</details>
 

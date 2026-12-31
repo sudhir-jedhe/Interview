@@ -108,7 +108,7 @@ Then use the Network waterfall to check whether its resource was discovered and 
 
 ### **Example: Optimize an important image**
 
-```javascript
+```html
 <img
   src="/images/dashboard-banner.webp"
   alt="Banking dashboard"
@@ -275,7 +275,7 @@ This is a layout shift.
 
 ### **Example: Incorrect image**
 
-```javascript
+```html
 <img src="/banner.webp" alt="Promotion" />
 ```
 
@@ -283,7 +283,7 @@ The browser may not know how much space to reserve before the image loads.
 
 ### **Correct approach**
 
-```javascript
+```html
 <img
   src="/banner.webp"
   alt="Promotion"

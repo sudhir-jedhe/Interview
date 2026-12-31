@@ -4,7 +4,7 @@ The **libuv Event Loop** and the **libuv Thread Pool** are two complementary sub
 
 ### Core Architectural Distinction
 
-```
+```text
                         ┌──────────────────────────────────────────────┐
                         │              MAIN THREAD (Single)            │
                         │  • JavaScript Execution (V8)                 │
@@ -52,7 +52,7 @@ When an operation executes in Node.js, libuv decides whether to route it through
 
 #### 1. Network Request (Handled purely by the Event Loop & OS Kernel)
 
-```
+```text
 1. `fetch()` / `http.get()` called on Main Thread
 2. Libuv registers socket handle with OS (`epoll`/`kqueue`/`IOCP`).
 3. Zero thread pool workers are used.
@@ -63,7 +63,7 @@ When an operation executes in Node.js, libuv decides whether to route it through
 
 #### 2. File Read / Crypto Hash (Handled via Thread Pool)
 
-```
+```text
 1. `fs.readFile()` or `crypto.pbkdf2()` called on Main Thread.
 2. Libuv creates a work request (`uv_work_t`) and pushes it to the thread pool work queue.
 3. An idle background worker thread (from the 4 available) picks it up and runs the blocking C++ call.

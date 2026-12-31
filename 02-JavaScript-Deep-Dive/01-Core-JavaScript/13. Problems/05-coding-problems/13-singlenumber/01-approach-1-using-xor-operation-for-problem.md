@@ -12,8 +12,7 @@ The first case you're showing (`[4, 1, 2, 1, 2]`) is a variation of a typical pr
 
 With the above properties, if you XOR all the elements in the array, the result will be the element that appears once, because all the pairs will cancel out (XORing a number with itself results in 0).
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function singleNumber(nums) {
@@ -27,7 +26,4 @@ function singleNumber(nums) {
 const nums = [4, 1, 2, 1, 2];
 console.log(singleNumber(nums)); // Output: 4
 ```
-
-
-</details>
 

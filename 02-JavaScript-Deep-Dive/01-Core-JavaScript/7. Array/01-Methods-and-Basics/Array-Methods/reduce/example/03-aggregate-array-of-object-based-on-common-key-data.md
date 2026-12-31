@@ -31,7 +31,6 @@ const aggregate = (arr, on, who) => {
     return Object.values(agg);
   }
 
-
 Input:
 const endorsements = [ 
   { skill: 'css', user: 'Bill' }, 
@@ -153,8 +152,7 @@ const employees = [
 ];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -165,9 +163,6 @@ const employees = [
 ```
 
 ***
-
-
-</details>
 
 # Using `reduce()`
 
@@ -227,8 +222,7 @@ const result =
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -238,9 +232,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # Group Multiple Fields
 
@@ -266,8 +257,7 @@ const sales = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const result = Object.values(
@@ -292,11 +282,7 @@ const result = Object.values(
 console.log(result);
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -314,9 +300,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # React Example
 
@@ -346,8 +329,7 @@ const aggregated =
 console.log(aggregated);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -357,9 +339,6 @@ console.log(aggregated);
 ```
 
 ***
-
-
-</details>
 
 # Generic Interview Solution
 
@@ -453,8 +432,7 @@ const result = Object.values(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -471,9 +449,6 @@ console.log(result);
 
 ***
 
-
-</details>
-
 # Example 2: Aggregate by Product, Sum Quantity
 
 ### Input
@@ -487,8 +462,7 @@ const products = [
 ];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -502,9 +476,6 @@ const products = [
   }
 ]
 ```
-
-
-</details>
 
 ### Code
 
@@ -576,8 +547,7 @@ const result = Object.values(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -595,9 +565,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # Generic Aggregation Utility
 
@@ -830,8 +797,7 @@ console.log(aggregated);
 
 ***
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -857,9 +823,6 @@ console.log(aggregated);
 ```
 
 ***
-
-
-</details>
 
 # 2. Example: Group by Multiple Keys (`region + product`)
 
@@ -902,8 +865,7 @@ console.log(result);
 
 ***
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -914,9 +876,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # 3. Generic Aggregator (Flexible)
 

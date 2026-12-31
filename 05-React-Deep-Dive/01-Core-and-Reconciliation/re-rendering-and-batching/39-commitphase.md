@@ -217,7 +217,7 @@ Example:
 
 Before:
 
-```javascript
+```html
 <div>
   <h1>Dashboard</h1>
   <p>Welcome</p>
@@ -226,7 +226,7 @@ Before:
 
 After:
 
-```javascript
+```html
 <div>
   <h1>Dashboard</h1>
   <p>Welcome back</p>
@@ -261,7 +261,7 @@ This is where important operations include:
 
 Example:
 
-```javascript
+```jsx
 import {
   useLayoutEffect,
   useRef,
@@ -326,7 +326,7 @@ For ordinary UI synchronization, `useEffect` is generally preferred. Use `useLay
 
 Here is a simplified conceptual example.
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

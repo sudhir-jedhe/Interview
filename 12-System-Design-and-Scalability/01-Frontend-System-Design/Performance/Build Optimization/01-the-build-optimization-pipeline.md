@@ -9,7 +9,7 @@ Build optimization operates on two distinct frontiers:
 
 ## The Build Optimization Pipeline
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          BUILD OPTIMIZATION PIPELINE                        │
 │                                                                             │
@@ -416,7 +416,7 @@ When you run `pnpm turbo build`:
 
 Local caching speeds up individual developer machines, but **Remote Caching** shares build artifacts across the entire team and CI/CD pipelines. When Developer A or CI builds `packages/ui`, Developer B downloads the pre-built artifact instantly without building locally.
 
-```
+```text
 [ Developer A (Builds App) ] ──► Pushes Hash & Artifacts ──► ┌──────────────────────┐
                                                            │  TURBO REMOTE CACHE  │
 [ CI Pipeline (Pull Request) ] ◄── Downloads Cache (0s) ─── └──────────────────────┘

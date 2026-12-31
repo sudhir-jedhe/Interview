@@ -4,7 +4,7 @@ REST is an architectural style for designing networked APIs around resources, st
 
 ## Folder structure
 
-```
+```text
 09-rest-api-design/
   theory/          Core concepts, one focused file per topic
   snippets/         Standalone, runnable code snippets with explanations

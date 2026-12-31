@@ -81,7 +81,7 @@ Here is the step-by-step breakdown of how JavaScript transforms a constructor ca
 
 ### Step-by-Step Breakdown
 
-```
+```text
   1. CREATE           2. LINK               3. BIND & EXECUTE        4. RETURN
 ┌───────────┐      ┌─────────────────┐      ┌──────────────────┐     ┌───────────────┐
 │ Create    │ ──►  │ Set __proto__ = │ ──►  │ Call Constructor │ ──► │ Return new    │

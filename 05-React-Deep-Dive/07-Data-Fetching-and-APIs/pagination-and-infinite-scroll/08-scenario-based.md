@@ -488,7 +488,7 @@ Avoid creating unnecessary object/function props:
 
 Instead, consider stable references when they actually improve a measured problem.
 
-```javascript
+```jsx
 const config = useMemo(() => ({ theme: "dark" }), []);
 
 <Child config={config} />;
@@ -686,13 +686,13 @@ Use:
 
 Avoid:
 
-```javascript
+```html
 <div dangerouslySetInnerHTML={{ __html: userInput }} />
 ```
 
 Prefer:
 
-```javascript
+```html
 <div>{userInput}</div>
 ```
 

@@ -58,3 +58,4 @@ let N = arr.length;
 
 // Function Call
 minMovesToSort(arr, N);
+```

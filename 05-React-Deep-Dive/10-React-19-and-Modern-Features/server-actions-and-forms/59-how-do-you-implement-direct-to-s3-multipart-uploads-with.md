@@ -6,7 +6,7 @@ The **direct-to-S3 Multipart Upload** pattern divides a large file into fixed-si
 
 ### Workflow Architecture
 
-```
+```text
 [Browser Client] ── 1. createMultipartUpload(fileName, fileType) ──▶ [Server Action] (S3: CreateMultipartUpload)
 [Browser Client] ◀─ Returns { uploadId, key } ──────────────────────┘
        │

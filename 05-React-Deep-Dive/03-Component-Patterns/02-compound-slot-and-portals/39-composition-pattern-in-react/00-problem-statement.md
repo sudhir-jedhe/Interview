@@ -101,7 +101,7 @@ Composition is a design principle that involves combining smaller, reusable comp
 **Passing components as children**
 One common way to use composition is by passing components as children to other components. This allows you to nest components and create a hierarchy.
 
-```js
+```jsx
 function Dialog(props) {
   return <div className="dialog">{props.children}</div>;
 }
@@ -119,7 +119,7 @@ function WelcomeDialog() {
 **Passing components as props**
 Another way to achieve composition is by passing components as props. This allows for more flexibility and customization.
 
-```js
+```jsx
 function SplitPane(props) {
   return (
     <div className="split-pane">
@@ -137,7 +137,7 @@ function App() {
 **Specialization via props**
 A specialized component wraps a generic one and fixes some of its props. This is React's preferred alternative to subclassing.
 
-```js
+```jsx
 function Dialog({ title, children }) {
   return (
     <div className="dialog">
@@ -161,7 +161,7 @@ WelcomeDialog is a Dialog with a fixed title — no inheritance required.
 **Render props / children as a function**
 Sometimes the parent owns state but wants the consumer to decide how to render it. Passing a function as children (or as a named prop) gives the consumer full control:
 
-```js
+```jsx
 function MouseTracker({ children }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   return (
@@ -251,7 +251,7 @@ Each component has a specific responsibility.
 
 Use this when a component needs to display arbitrary content inside a predefined layout.
 
-```javascript
+```jsx
 function Card({ title, children }) {
   return (
     <div className="card">
@@ -289,7 +289,7 @@ The `Card` doesn't need to know whether its children are text, buttons, forms, o
 
 Use named slots when a component needs multiple customizable content areas.
 
-```javascript
+```jsx
 function DashboardLayout({ header, sidebar, content, footer }) {
   return (
     <div>
@@ -330,7 +330,7 @@ function App() {
 
 Specialization means creating a specific component by configuring a more generic component.
 
-```javascript
+```jsx
 function Button({ variant = "primary", children, ...props }) {
   return (
     <button className={`btn btn-${variant}`} {...props}>
@@ -375,7 +375,7 @@ One design consideration: decide which props consumers are allowed to override. 
 
 Use render props when a component manages behavior or state but allows the consumer to decide how the UI should look.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function MouseTracker({ children }) {
@@ -485,7 +485,7 @@ The parent manages the selected tab, while child components consume that shared 
 
 A simplified implementation:
 
-```javascript
+```jsx
 import React, {
   createContext,
   useContext,
@@ -628,7 +628,7 @@ Composition does not automatically make an application faster.
 
 Consider:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -705,7 +705,7 @@ These questions test component API design, composition, Context, rendering optim
 
 A Modal has multiple independent content areas, so named slots provide a clear and flexible API.
 
-```javascript
+```jsx
 function Modal({
   isOpen,
   title,
@@ -746,7 +746,7 @@ function Modal({
 
 Usage:
 
-```javascript
+```jsx
 <Modal
   isOpen={true}
   title="Delete Task"
@@ -774,7 +774,7 @@ Usage:
 
 **Answer: Use named slots with optional configuration props.**
 
-```javascript
+```jsx
 function DashboardLayout({
   header,
   sidebar,
@@ -844,7 +844,7 @@ A good reusable layout owns structure, not page-specific business rules.
 
 The parent owns the active tab, while nested components access it through Context.
 
-```javascript
+```jsx
 import React, {
   createContext,
   useContext,

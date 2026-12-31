@@ -15,13 +15,7 @@ function pause(milliseconds) {
   }
   
 
-
-
   demoWithPause();
-
-
-
-
 
 ```
 
@@ -49,17 +43,13 @@ async function demoWithPause() {
 demoWithPause();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Starting...
 // Wait approximately 2 seconds
 Resuming...
 ```
-
-
-</details>
 
 ## **2. How does it work?**
 
@@ -233,8 +223,7 @@ demo();
 console.log("C");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 A
@@ -251,9 +240,6 @@ B
 - After the timer fires, `demo()` resumes.
 
 **Interview answer:** `await` suspends the current async function and allows the event loop to process other work.
-
-
-</details>
 
 ## **2. Why does **`await pause(0)`** still resume asynchronously?**
 
@@ -279,8 +265,7 @@ demo();
 console.log(3);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1
@@ -298,9 +283,6 @@ console.log(3);
 6. Async function resumes through a microtask and prints `2`.
 
 **Interview answer:** Zero milliseconds means the timer can become eligible as soon as possible; it does not mean immediate execution.
-
-
-</details>
 
 ## **3. Can we implement sleep without **`setTimeout()`**?**
 
@@ -379,8 +361,7 @@ function demo() {
 demo();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -410,9 +391,6 @@ End
 ```
 
 **Interview answer:** Without `await`, the Promise runs independently, and execution continues immediately.
-
-
-</details>
 
 ## **5. How can we cancel a pending pause using AbortController?**
 
@@ -472,8 +450,7 @@ setTimeout(() => {
 }, 2000);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Starting...
@@ -490,9 +467,6 @@ The five-second pause is cancelled after approximately two seconds.
 - Cancellation rejects the Promise, so callers should handle the rejection.
 
 **Interview answer:** AbortController provides a cancellation signal. We listen for its abort event, clear the timer, and reject the pending Promise.
-
-
-</details>
 
 ## **6. What is the difference between **`setTimeout()`** and **`setInterval()`**?**
 
@@ -527,8 +501,7 @@ const timer = setInterval(() => {
 }, 1000);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1
@@ -551,9 +524,6 @@ async function poll() {
 ```
 
 Here, the next poll is scheduled after `fetchData()` finishes.
-
-
-</details>
 
 ## **7. Can multiple **`pause()`** calls execute concurrently?**
 
@@ -579,8 +549,7 @@ async function demo() {
 demo();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -621,9 +590,6 @@ async function demo() {
 Total duration: approximately six seconds.
 
 **Interview answer:** Multiple independent Promises can run concurrently using `Promise.all()`. The total waiting time is approximately the longest individual delay.
-
-
-</details>
 
 ## **8. How would you implement a sequential task queue using **`pause()`**?**
 
@@ -693,8 +659,7 @@ queue.add(async () => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Task 1 started
@@ -719,9 +684,6 @@ Total duration: approximately three seconds.
 - File processing pipelines.
 
 Note: This basic queue is designed for tasks added while it is running. It does not include queue limits, cancellation, or shutdown support.
-
-
-</details>
 
 ## **Final interview revision**
 

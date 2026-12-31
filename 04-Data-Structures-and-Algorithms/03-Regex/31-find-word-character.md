@@ -39,7 +39,7 @@ geek();
 3. **Matches**:
    - The word characters that are matched are:
 
-     ```
+     ```text
      G, e, e, k, s, f, o, r, G, e, e, k, s, _, 1, 2, 3
      ```
 
@@ -47,7 +47,7 @@ geek();
 
 4. **Output**:
 
-   ```
+   ```text
    Found 18 matches: G,e,e,k,s,f,o,r,G,e,e,k,s,_,1,2,3
    ```
 
@@ -82,14 +82,14 @@ geek();
    - All the digits `1, 2, 8` will be replaced with `#`, but the special characters `@, $, %` will remain unchanged.
    - So the resulting string will be:
 
-     ```
+     ```text
      ###@$%
      ```
 
 4. **Output**:
    - The code replaces the 3 word characters (`1`, `2`, and `8`) with `#`, resulting in:
 
-   ```
+   ```text
    Found 6 matches: ###@$%
    ```
 

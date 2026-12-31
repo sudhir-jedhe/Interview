@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[chaining/](chaining/) · [destructuring/](destructuring/) · [proxy/](proxy/)
+[chaining/](chaining/) · [destructuring/](destructuring/) · [proxy/](proxy/README.md)
 
 ## Study Sequence
 

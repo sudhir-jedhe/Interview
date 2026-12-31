@@ -369,7 +369,7 @@ This version fixes command parsing, history navigation, stable keys, focus handl
 
 **Terminal.jsx**
 
-```javascript
+```jsx
 import React, { useEffect, useRef, useState } from "react";
 
 const MAX_OUTPUT_ENTRIES = 200;
@@ -1463,7 +1463,7 @@ npm install @tanstack/react-virtual
 
 Example:
 
-```javascript
+```jsx
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -1757,7 +1757,7 @@ A terminal is highly interactive, so accessibility should be part of its archite
 
 ### **Use semantic elements**
 
-```javascript
+```jsx
 <div
   role="region"
   aria-label="Interactive terminal"
@@ -1875,7 +1875,7 @@ function sessionsReducer(state, action) {
 
 ### **Parent component**
 
-```javascript
+```jsx
 function TerminalManager() {
   const [sessions, dispatch] = useReducer(
     sessionsReducer,

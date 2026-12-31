@@ -14,8 +14,7 @@ const p = new Bound("John");
 console.log(p.name);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
@@ -24,7 +23,4 @@ John
 `new` ignores the bound `this`.
 
 ---
-
-
-</details>
 

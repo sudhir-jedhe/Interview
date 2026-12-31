@@ -1,16 +1,12 @@
 # **How does Sass enhance the styling capabilities in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Sass (Syntactically Awesome Style Sheets) is a CSS preprocessor that extends traditional CSS with additional features such as variables, nesting, mixins, functions, inheritance and modularization.
 
 In React applications, Sass helps developers write reusable, maintainable and well-organized styles, especially in large-scale projects.
 
 React supports Sass through `.scss` or `.sass` files with an appropriate Sass compiler installed.
-
-
-</details>
 
 ## **1. Variables**
 
@@ -217,7 +213,7 @@ $primary-color: blue;
 
 Import it into the React component:
 
-```javascript
+```jsx
 import "./Button.scss";
 
 function Button() {

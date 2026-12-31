@@ -32,10 +32,9 @@ The `aggregateValues` function you've written takes the `id` of a form (or any c
 console.log(aggregateValues('parent'));
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```javascript
+```json
 {
   "a": {
     "c": "1",
@@ -46,9 +45,6 @@ console.log(aggregateValues('parent'));
   }
 }
 ```
-
-
-</details>
 
 ### Explanation of the Output
 
@@ -586,7 +582,7 @@ This requires parsing paths into both object keys and array indexes.
 
 Currently, input values are strings.
 
-```javascript
+```html
 <input type="text" name="age" value="30" />
 ```
 
@@ -652,80 +648,55 @@ Try answering these without looking at the implementation.
 
 **1. Why do we use reduce() instead of map() for aggregateValues()?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 reduce() combines multiple input elements into one accumulated object. map() creates a new array containing one result per input.
 
 Hide answer
 
-
-</details>
-
 **2. Why do we use Array.from() on querySelectorAll()?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 querySelectorAll() returns a NodeList. Array.from() converts it into a real array so array methods such as reduce() can be used.
 
 Hide answer
 
-
-</details>
-
 **3. What is the purpose of let current = result?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It provides a pointer to the current nesting level. We move that pointer through the object without losing the root accumulator.
 
 Hide answer
 
-
-</details>
-
 **4. What happens if the input name is a.b.c.d?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The algorithm creates each missing intermediate object and assigns the input value to the final property d.
 
 Hide answer
 
-
-</details>
-
 **5. Why is Object.hasOwn() safer than the in operator here?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Object.hasOwn() checks only own properties. The in operator also checks inherited properties, which can cause unexpected behavior with dynamic keys.
 
 Hide answer
 
-
-</details>
-
 **6. How would you support users[0].name?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Parse the path into property names and array indexes, then create arrays when the next path segment represents an index.
 
 Hide answer
 
-
-</details>
-
 **7. What is the time complexity of aggregating n inputs with average path depth d?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 O(n × d), excluding DOM selection costs.
 
@@ -738,9 +709,6 @@ Hide all answers
 This is a **senior-level JavaScript interview scenario focused on **`reduce()`** and nested object construction**.
 
 The interviewer is testing more than your knowledge of `reduce()`. They want to understand whether you can process dynamic DOM data, traverse objects safely, and handle edge cases.
-
-
-</details>
 
 ## **1. Interview scenario**
 

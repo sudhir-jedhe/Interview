@@ -2,7 +2,7 @@
 
 The architectural difference between `package.json`'s `sideEffects` field and inline `/* @__PURE__ */` annotations lies in **granularity, pipeline stage, and the scope of what gets eliminated**.
 
-```
+```js
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        Module Resolution Stage                         │
 │                                                                        │
@@ -108,7 +108,7 @@ import { Modal } from 'ui-kit.js';
 
 Modern production libraries rely on both tools together to achieve optimal minification:
 
-```
+```text
 Step 1: Module Graph Construction
    └─► `sideEffects: false` eliminates 80 unimported files from a 100-file library.
 

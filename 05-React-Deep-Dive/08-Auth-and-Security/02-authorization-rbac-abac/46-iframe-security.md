@@ -102,7 +102,7 @@ You can place this code in the `componentDidMount` lifecycle method or `useEffec
 
 #### Example in React (using `useEffect`)
 
-```javascript
+```jsx
 import React, { useEffect } from "react";
 
 const App = () => {

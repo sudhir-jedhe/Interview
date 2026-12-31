@@ -13,7 +13,7 @@ In modern web apps, React developers integrate agents that interact directly wit
 
 #### Architecture Example (Embedding an In-App Agent)
 
-```
+```text
 User Prompt ("Analyze selected rows and refund them")
        │
        ▼

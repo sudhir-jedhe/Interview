@@ -932,7 +932,7 @@ One common use case of `bind()` is binding event handlers in React class compone
 
 ### **Without binding**
 
-```javascript
+```jsx
 class User extends React.Component {
   constructor(props) {
     super(props);
@@ -956,7 +956,7 @@ When the event handler is called, the class instance's `this` is not automatical
 
 ### **Solution 1: Constructor binding**
 
-```javascript
+```jsx
 class User extends React.Component {
   constructor(props) {
     super(props);
@@ -980,7 +980,7 @@ class User extends React.Component {
 
 ### **Solution 2: Class field arrow function**
 
-```javascript
+```jsx
 class User extends React.Component {
   handleClick = () => {
     console.log(this.props.name);

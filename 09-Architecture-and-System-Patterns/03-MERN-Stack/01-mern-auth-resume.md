@@ -12,7 +12,7 @@
 
 ## 📁 Project Structure
 
-```
+```text
 resume-job-portal/
 ├── backend/
 │   ├── config/

@@ -1,7 +1,6 @@
 You only need to implement the two TODOs.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```jsx
 import React, { useState } from "react";
@@ -81,9 +80,6 @@ function WordOmitter() {
 
 export { WordOmitter };
 ```
-
-
-</details>
 
 ### Example
 

@@ -9,7 +9,7 @@ The industry-standard approach uses **History Synchronization via Memory Routers
 
 ### Core Architecture: Browser History vs. Memory History
 
-```
+```text
   Browser URL: /dashboard/settings
           │
           ▼

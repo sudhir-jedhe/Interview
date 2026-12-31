@@ -966,85 +966,53 @@ These are the questions I would expect after presenting this architecture.
 
 **Q1. What happens if 10,000 users try to book the last seat?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use an atomic conditional database update or row-level transaction locking. Only one reservation succeeds.
 
-
-</details>
-
 **Q2. Why not use Redis alone for seat allocation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Redis is useful for fast coordination, but durable inventory correctness should be enforced by the authoritative transactional data store.
 
-
-</details>
-
 **Q3. What if payment succeeds but the response times out?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use a durable payment state, provider idempotency, webhook verification and reconciliation. Don't assume timeout means payment failure.
 
-
-</details>
-
 **Q4. Why use Kafka instead of calling notification APIs directly?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Kafka decouples non-critical work, supports independent consumers, buffering and replay.
 
-
-</details>
-
 **Q5. What if Kafka publishes the same event twice?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use idempotent consumers and a durable event ID deduplication record.
 
-
-</details>
-
 **Q6. Why not hold a database transaction open during payment?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 External calls can take a long time or time out, holding locks and database connections. Commit a temporary reservation first.
 
-
-</details>
-
 **Q7. Does a load balancer guarantee FIFO booking?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Fairness must be explicitly implemented in the admission or queue layer.
 
-
-</details>
-
 **Q8. How would you prevent one user from creating thousands of queue entries?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Authenticate users, deduplicate requests, apply rate limits and enforce admission-token policies.
 
 Hide all answers
-
-
-</details>
 
 ## **18. The five most important architectural decisions**
 

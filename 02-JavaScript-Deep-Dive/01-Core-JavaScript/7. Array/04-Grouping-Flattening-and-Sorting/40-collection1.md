@@ -438,8 +438,7 @@ const distinctArr = [...map.values()];
 console.log(distinctArr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -448,9 +447,6 @@ console.log(distinctArr);
   { id: 3, name: "emp3", rank: 3 },
 ];
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -480,15 +476,11 @@ stringsArr.push("Hello", 5, {}, "world", true, [1, 2, 3]);
 console.log(stringsArr); // Output: ["Hello", "world"]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ["Hello", "world"];
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -519,16 +511,12 @@ console.log(arr[-1]); // Output: 30
 console.log(arr[-2]); // Output: 20
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 30;
 20;
 ```
-
-
-</details>
 
 ### Explanation
 

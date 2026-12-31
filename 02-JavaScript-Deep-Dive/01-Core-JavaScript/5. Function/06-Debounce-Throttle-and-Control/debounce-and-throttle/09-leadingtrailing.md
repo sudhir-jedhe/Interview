@@ -469,7 +469,7 @@ There is no second trailing execution because no additional call occurred during
 
 For React, create the debounced function once and clean it up when the component unmounts.
 
-```javascript
+```jsx
 import { useEffect, useMemo, useState } from "react";
 
 function Search() {

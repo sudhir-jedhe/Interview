@@ -75,7 +75,7 @@ export default usePagination;
 
 ### **Usage**
 
-```javascript
+```jsx
 function ProductList({ products }) {
   const {
     currentData,
@@ -153,7 +153,7 @@ export default useDebounce;
 
 ### **Usage**
 
-```javascript
+```jsx
 function SearchProducts() {
   const [search, setSearch] = useState('');
 
@@ -214,7 +214,7 @@ All these components need access to the logged-in user.
 
 You can use Context to share the user information.
 
-```javascript
+```jsx
 import { createContext, useContext, useState } from 'react';
 
 const UserContext = createContext(null);
@@ -409,7 +409,7 @@ export default useCounter;
 
 Usage:
 
-```javascript
+```jsx
 function Counter() {
   const { count, increment, decrement, reset } = useCounter();
 

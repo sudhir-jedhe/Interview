@@ -257,8 +257,7 @@ tokens
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [Line 2] Operator: /
@@ -267,9 +266,6 @@ tokens
 [Line 5] Operator: /
 
 ```
-
-
-</details>
 
 ### Edge Cases Handled
 

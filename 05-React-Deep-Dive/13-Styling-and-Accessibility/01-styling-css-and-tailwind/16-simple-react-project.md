@@ -35,7 +35,7 @@ npm install react-router-dom axios react-infinite-scroll-component react-bootstr
 
 Create the following basic structure:
 
-```
+```text
 /src
   /components
     - Header.js

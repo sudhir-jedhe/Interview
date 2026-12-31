@@ -136,7 +136,7 @@ const badProxy = new Proxy(lockedTarget, {
 
 ### Summary of Differences
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │                    Proxy Reflection Hooks                    │
 ├──────────────────────────────┬───────────────────────────────┤

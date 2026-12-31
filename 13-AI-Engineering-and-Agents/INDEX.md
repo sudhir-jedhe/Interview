@@ -8,17 +8,17 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-Prompt-Engineering](01-Prompt-Engineering/) | 4 | 1 | 25% |
-| [02-Projects](02-Projects/) | 38 | 17 | 45% |
-| [03-Cursor-and-Agent-Rules](03-Cursor-and-Agent-Rules/) | 2 | 1 | 50% |
-| [04-Claude-Code-and-Codex](04-Claude-Code-and-Codex/) | 17 | 11 | 65% |
-| [05-AI-Frontend-Workflows](05-AI-Frontend-Workflows/) | 18 | 11 | 61% |
+| [01-Prompt-Engineering](01-Prompt-Engineering/README.md) | 4 | 1 | 25% |
+| [02-Projects](02-Projects/README.md) | 38 | 17 | 45% |
+| [03-Cursor-and-Agent-Rules](03-Cursor-and-Agent-Rules/README.md) | 2 | 1 | 50% |
+| [04-Claude-Code-and-Codex](04-Claude-Code-and-Codex/README.md) | 17 | 11 | 65% |
+| [05-AI-Frontend-Workflows](05-AI-Frontend-Workflows/README.md) | 18 | 11 | 61% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 58 | AI Engineering, Prompting & Agent Workflows — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 59 | AI Engineering, Prompting & Agent Workflows — Quick Cheat Sheet |
 | `01-Prompt-Engineering` | [01-master-prompt-engineering-the-4s-framework.md](01-Prompt-Engineering/01-master-prompt-engineering-the-4s-framework.md) | — | 58 | 1. Single |
 | `01-Prompt-Engineering` | [02-steal-these-50-claude-ai-prompts-for-creators-who-want-to.md](01-Prompt-Engineering/02-steal-these-50-claude-ai-prompts-for-creators-who-want-to.md) | — | 90 | ⚡ 1. Productivity Prompts |
 | `01-Prompt-Engineering` | [03-accordian.md](01-Prompt-Engineering/03-accordian.md) | ✅ | 774 | Here is a prompt you can copy and use to generate a production-ready accordion component: |

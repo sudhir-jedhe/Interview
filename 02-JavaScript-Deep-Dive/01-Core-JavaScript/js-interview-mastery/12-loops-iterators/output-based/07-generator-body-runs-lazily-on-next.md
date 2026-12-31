@@ -16,7 +16,7 @@ console.log(it.next().value);
 
 **Answer:**
 
-```
+```text
 created
 start
 1

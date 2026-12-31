@@ -109,8 +109,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 7
@@ -129,9 +128,6 @@ Elements are:
 ```
 
 ***
-
-
-</details>
 
 ## Count Matching Elements Using Callback
 
@@ -176,17 +172,13 @@ const result =
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
 ```
 
 ***
-
-
-</details>
 
 ## Count Strings
 
@@ -206,17 +198,13 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
 ```
 
 ***
-
-
-</details>
 
 ## Count Objects
 
@@ -243,17 +231,13 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
 ```
 
 ***
-
-
-</details>
 
 ## Using `reduce()` (Interview Alternative)
 

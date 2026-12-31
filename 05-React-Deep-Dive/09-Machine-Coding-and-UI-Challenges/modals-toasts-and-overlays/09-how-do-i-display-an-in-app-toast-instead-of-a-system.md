@@ -4,7 +4,7 @@ To route incoming push messages conditionally—showing an **in-app toast** when
 
 ### Architecture Overview
 
-```
+```text
                         ┌───────────────────────────────┐
                         │   Incoming Web Push Event     │
                         └──────────────┬────────────────┘

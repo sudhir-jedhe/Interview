@@ -4,7 +4,7 @@ We typically access the input values using **React refs (**`useRef`**)** when we
 
 ### **Example**
 
-```javascript
+```jsx
 import React, { useRef } from "react";
 
 function LoginForm() {
@@ -79,7 +79,7 @@ Correct! **Uncontrolled components offer a more imperative approach** to handlin
 
 **Example – Uncontrolled component:**
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function LoginForm() {

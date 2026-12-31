@@ -72,7 +72,7 @@ class NodeStore {
 }
 ```
 
-```
+```js
 class NodeStore {
     constructor() {
         // Initialize the store structure using a Map

@@ -4,8 +4,7 @@ Based on recent React masterclass material in your organisation, API integration
 
 ## 1\. How do you fetch data in React?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - `fetch()`
 - `Axios`
@@ -30,9 +29,6 @@ useEffect(() => {
 
 }, []);
 ```
-
-
-</details>
 
 ---
 
@@ -135,8 +131,7 @@ useEffect(() => {
 }, []);
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 useEffect(() => {
@@ -155,9 +150,6 @@ useEffect(() => {
 ```
 
 ---
-
-
-</details>
 
 ## 6\. How do you avoid duplicate API calls?
 
@@ -208,7 +200,6 @@ const {
   queryFn: fetchUsers
 
 });
-
 
 ```
 
@@ -282,7 +273,7 @@ Reduces overall network time.
 
 ## 10\. How do you design API architecture in a large React application?
 
-```
+```text
 src/
  ├── api/
  │   ├── axiosInstance.js
@@ -311,8 +302,7 @@ src/
 
 ### Q1. User types in search box and API fires on every keystroke. How do you optimize?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Debounce
 - Throttle
@@ -321,9 +311,6 @@ src/
 ```js
 const debouncedSearch = useDebounce(searchTerm, 500);
 ```
-
-
-</details>
 
 ---
 
@@ -428,8 +415,7 @@ Dashboard metrics (like weekly totals or analytics aggregations) rarely change s
 
 ### Q3. API returns stale data. How do you refresh?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React Query:
 
@@ -451,9 +437,6 @@ Use:
 - Background refetching
 - Polling
 - WebSocket if real-time
-
-
-</details>
 
 ---
 
@@ -609,16 +592,12 @@ If stale data is critical to prevent (e.g., financial tickers, real-time chats, 
 
 ### Q4. User rapidly clicks filters causing race conditions. How do you solve?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Abort previous request
 - React Query cancellation
 - Request IDs
 - Latest response only strategy
-
-
-</details>
 
 ---
 
@@ -3373,7 +3352,7 @@ When a component unmounts or a user rapidly changes filter parameters, pending H
 
 #### Using Native `AbortController` in `useEffect`
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -3417,7 +3396,7 @@ export function UserProfile({ userId }) {
 
 For live search inputs, combine **debouncing** with **request cancellation** to ensure only the latest search query reaches the UI.
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -3593,7 +3572,7 @@ export default apiClient;
 > **How to Answer in an Interview:**
 > *"For a dashboard with 20 widgets, I address network congestion, browser connection limits (max 6 connections per domain), and backend load using a six-part architecture strategy:"*
 
-```
+```text
                              ┌───────────────────────────────┐
                              │       Dashboard Page          │
                              └───────────────┬───────────────┘
@@ -3698,7 +3677,7 @@ export function AnalyticsDashboard() {
 
 A **Correlation ID** (`X-Correlation-ID` or OpenTelemetry `traceparent`) ties together every client action across frontend apps, API gateways, microservices, and databases.
 
-```
+```text
 React UI ──(X-Correlation-ID: 3e6f)──> API Gateway ──(3e6f)──> User Service ──(3e6f)──> SQL DB
 
 ```

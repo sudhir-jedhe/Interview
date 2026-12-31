@@ -4,7 +4,7 @@
 
 ### Core Distinction
 
-```
+```text
 Can the value be 100% computed from existing props & state?
    │
    ├── YES ──▶ Compute Directly During Render (Derived Value)

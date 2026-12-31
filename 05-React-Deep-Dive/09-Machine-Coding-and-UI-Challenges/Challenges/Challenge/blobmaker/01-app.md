@@ -68,7 +68,7 @@ The first four percentages control horizontal radii; the four after `/` control 
 
 ## **2. React implementation**
 
-```javascript
+```jsx
 
 import { useMemo, useState } from "react";
 
@@ -373,7 +373,7 @@ I'll answer each question with the practical implementation approach and the rea
 
 Controlled inputs keep the UI synchronized with React state.
 
-```javascript
+```jsx
 const [radius, setRadius] = useState(40);
 
 <input
@@ -644,7 +644,7 @@ function validateDimension(value) {
 
 Also:
 
-```javascript
+```jsx
 <input
   type="number"
   min="1"

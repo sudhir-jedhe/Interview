@@ -108,7 +108,7 @@ class ControlledStockWidget {
 
 In modern frameworks like React, handle this in the `useEffect` cleanup return function:
 
-```javascript
+```jsx
 import React, { useEffect, useState } from 'react';
 
 function StockWidget() {

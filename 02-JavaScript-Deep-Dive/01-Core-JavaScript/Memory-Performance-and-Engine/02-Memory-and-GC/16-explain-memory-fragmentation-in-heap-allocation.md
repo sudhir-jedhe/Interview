@@ -19,7 +19,7 @@ Even if the total free heap memory is sufficient, an allocation request can stil
 
 ### How External Fragmentation Occurs
 
-```
+```text
 1. Initial Sequential Allocations:
 [   Block A (2MB)   ][   Block B (3MB)   ][   Block C (2MB)   ][   Block D (4MB)   ]
 
@@ -45,7 +45,7 @@ In managed environments (V8/Node.js, JVM, .NET), garbage collectors use a **Mark
 * **Sweep:** Reclaim unreachable objects, creating fragmented gaps.
 * **Compact:** Shift surviving live objects sequentially to one contiguous end of the heap and update all pointers/references. This leaves a single contiguous block of free memory.
 
-```
+```text
 Before Compaction:
 [ Object 1 ][  FREE  ][ Object 2 ][  FREE  ][ Object 3 ]
 

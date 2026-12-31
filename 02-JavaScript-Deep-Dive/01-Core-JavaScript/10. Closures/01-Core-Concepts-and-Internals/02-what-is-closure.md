@@ -195,8 +195,7 @@ Closures are one of the **most important JavaScript interview topics**, especial
 
 # 1. What is a closure?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A **closure** is created when an inner function remembers and can access variables from its outer lexical scope, even after the outer function has finished executing.
 
@@ -218,9 +217,6 @@ counter(); // 1
 counter(); // 2
 counter(); // 3
 ```
-
-
-</details>
 
 ---
 
@@ -257,19 +253,15 @@ const fn = outer();
 fn();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 ```
 
 The inner function remembers `x`.
 
 ---
-
-
-</details>
 
 # 4. What is the output?
 
@@ -289,10 +281,9 @@ fn();
 fn();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 11
 12
 13
@@ -301,9 +292,6 @@ fn();
 The closure preserves the state of `x`.
 
 ---
-
-
-</details>
 
 # 5. What is the output?
 
@@ -319,17 +307,13 @@ function test() {
 test()();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 ```
 
 ---
-
-
-</details>
 
 # 6. What is the output?
 
@@ -341,10 +325,9 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 3
 3
@@ -353,9 +336,6 @@ for (var i = 0; i < 3; i++) {
 All callbacks share the same `i`.
 
 ---
-
-
-</details>
 
 # 7. Fix the previous problem
 
@@ -367,19 +347,15 @@ for (let i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
 ```
 
 ---
-
-
-</details>
 
 # 8. Fix using closures
 
@@ -393,19 +369,15 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 0
 1
 2
 ```
 
 ---
-
-
-</details>
 
 # 9. What is the output?
 
@@ -429,10 +401,9 @@ b();
 a();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 11
 12
 11
@@ -442,9 +413,6 @@ a();
 Each call to `outer()` creates a **new closure**.
 
 ---
-
-
-</details>
 
 # 10. What is the output?
 
@@ -471,17 +439,13 @@ obj.increment();
 obj.print();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 12
 ```
 
 ---
-
-
-</details>
 
 # 11. Implement a counter
 
@@ -507,19 +471,15 @@ console.log(c.increment());
 console.log(c.decrement());
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 1
 ```
 
 ---
-
-
-</details>
 
 # 12. What is the output?
 
@@ -537,19 +497,15 @@ var x = 20;
 test()();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 ```
 
 Closures use **lexical scope**, not where the function is called.
 
 ---
-
-
-</details>
 
 # 13. What is the output?
 
@@ -569,17 +525,13 @@ function outer() {
 outer()()();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10 20
 ```
 
 ---
-
-
-</details>
 
 # 14. What is the output?
 
@@ -601,10 +553,9 @@ const fn = outer();
 fn();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 20
 ```
 
@@ -612,18 +563,11 @@ Closures capture the **variable**, not a snapshot of its value.
 
 ---
 
-
-</details>
-
 # 15. Can a closure cause memory leaks?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. If a closure keeps references to objects that are no longer needed, those objects cannot be garbage collected until the closure itself becomes unreachable.
-
-
-</details>
 
 ---
 
@@ -687,19 +631,15 @@ const user = User();
 console.log(user.password);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 ```
 
 `password` is private because it is only accessible through the closure.
 
 ---
-
-
-</details>
 
 # 19. Tricky Output
 
@@ -721,19 +661,15 @@ a();
 a();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 10
 11
 12
 ```
 
 ---
-
-
-</details>
 
 # 20. Most Asked Interview Question
 
@@ -757,17 +693,13 @@ funcs[1]();
 funcs[2]();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 3
 3
 3
 ```
-
-
-</details>
 
 ### Fix
 
@@ -810,10 +742,9 @@ console.log(greet());
 console.log(greet());
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hello
 Hello
 ```
@@ -821,9 +752,6 @@ Hello
 The wrapped function executes only once.
 
 ---
-
-
-</details>
 
 # 22. Coding Interview: Implement `createCounter()`
 
@@ -843,19 +771,15 @@ console.log(counter());
 console.log(counter());
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 2
 3
 ```
 
 ---
-
-
-</details>
 
 # Quick Interview Cheat Sheet
 
@@ -1016,7 +940,7 @@ handleClick();
 
 Output
 
-```
+```text
 Clicked 1 times
 Clicked 2 times
 Clicked 3 times
@@ -1049,7 +973,7 @@ fetchUser(101);
 
 Output
 
-```
+```text
 Fetched user: 101
 ```
 
@@ -1065,7 +989,7 @@ Suppose an expensive API calculates exchange rates.
 
 Without memoization:
 
-```
+```text
 USD → INR
 API Call
 
@@ -1109,7 +1033,7 @@ console.log(square(5));
 
 Output
 
-```
+```text
 Calculated
 25
 
@@ -1163,7 +1087,7 @@ console.log(cart.items);
 
 Output
 
-```
+```text
 ["Laptop", "Phone"]
 
 undefined
@@ -1216,7 +1140,7 @@ greet("Rahul");
 
 Output
 
-```
+```text
 Rahul
 ```
 
@@ -1243,7 +1167,7 @@ session.request();
 
 Output
 
-```
+```text
 Using Token: abc123
 ```
 
@@ -1354,7 +1278,7 @@ function App() {
 
 Click:
 
-```
+```text
 Increment
 Increment
 Show Count
@@ -1363,15 +1287,11 @@ Increment
 
 What will the alert show?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It shows the value of `count` **at the time `handleClick` was called**, because the timeout callback closes over that value.
 
 This is known as a **stale closure**.
-
-
-</details>
 
 ---
 
@@ -1401,17 +1321,13 @@ useEffect(() => {
 
 Why doesn't it print updated values?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The effect is created only once on the initial render, so its closure contains only the initial `count`.
 
 This is another example of a stale closure.
 
 ---
-
-
-</details>
 
 # 5. Fetch API
 
@@ -1535,27 +1451,23 @@ Click the button **five times quickly**.
 
 What is the final value?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 1
 ```
-
-
-</details>
 
 ### Why?
 
 Each timeout callback remembers:
 
-```
+```text
 count = 0
 ```
 
 After 3 seconds:
 
-```
+```text
 setCount(0 + 1)
 setCount(0 + 1)
 setCount(0 + 1)
@@ -1575,7 +1487,7 @@ setTimeout(() => {
 
 Now the final value is:
 
-```
+```text
 5
 ```
 
@@ -1643,8 +1555,7 @@ setTimeout(() => {
 }, 1000);
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The timeout callback closes over the `count` value from the render in which it was created. Every callback uses that same captured value. The fix is to use a functional state update:
 
@@ -1655,9 +1566,6 @@ setTimeout(() => {
 ```
 
 This ensures each update is based on the latest state rather than the stale value captured by the closure.
-
-
-</details>
 
 ### 5. What is a closure, and how does it work?
 

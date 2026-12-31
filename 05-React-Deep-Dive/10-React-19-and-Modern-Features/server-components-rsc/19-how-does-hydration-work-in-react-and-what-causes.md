@@ -6,7 +6,7 @@ When you use Server-Side Rendering (SSR) or React Server Components (RSC), the s
 
 ## How Hydration Works (Step-by-Step)
 
-```
+```text
 [ SERVER ]  Executes Components ──► Sends Static HTML + JS Bundle ──► [ BROWSER ]
                                                                            │
                                                                            ▼

@@ -47,16 +47,12 @@ new B().log(); // Create an instance of B and call the instance method
    - The instance of `B` inherits from class `A`, so it has access to the instance property `dev` from `A`, which is `"bigfrontend"`.
    - **Output**: `bigfrontend` (because the instance has its own `dev` property set to `"bigfrontend"`).
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 BFE; // From B.log(), static method
 bigfrontend; // From new B().log(), instance method
 ```
-
-
-</details>
 
 ### Summary
 

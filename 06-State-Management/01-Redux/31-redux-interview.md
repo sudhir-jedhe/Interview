@@ -243,7 +243,7 @@ export const addTodo = (text) => ({ type: ADD_TODO, payload: text });
 
 `connect()` is an ES5/ES6 higher-order component (HOC) pattern used prior to React Hooks:
 
-```javascript
+```jsx
 import React from "react";
 import { connect } from "react-redux";
 
@@ -382,7 +382,7 @@ const rootReducer = (state, action) => {
 
 In modern React-Redux, use the **`useSelector`** hook to access slices of state and **`useDispatch`** to send actions:
 
-```javascript
+```jsx
 import { useSelector, useDispatch } from "react-redux";
 import { increment } from "./counterSlice";
 

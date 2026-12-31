@@ -4,7 +4,7 @@ Team A's service needs `@company/http-client@^3.0.0`; Team B's service in the sa
 
 **Approach:** This is exactly what nested `node_modules` resolution is designed to handle — as long as each service has its own `package.json` declaring its own required range, npm (or a workspace-aware tool) will install both versions, nesting the non-hoistable one inside the dependent package's own `node_modules` rather than forcing a single shared version at the root:
 
-```
+```text
 /monorepo/node_modules/@company/http-client@3.0.0       (hoisted, most common version)
 /monorepo/packages/team-b-service/node_modules/@company/http-client@1.0.0  (nested override)
 ```

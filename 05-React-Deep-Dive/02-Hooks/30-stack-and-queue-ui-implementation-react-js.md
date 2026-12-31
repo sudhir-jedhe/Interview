@@ -970,7 +970,7 @@ With multiple `useState` calls, related updates can become spread across several
 
 `useReducer` centralizes state transitions in one reducer function.
 
-```javascript
+```jsx
 const initialState = {
   stack: [],
   queue: [],
@@ -1052,7 +1052,7 @@ React state should remain the source of truth. CSS handles the animation.
 
 Example:
 
-```javascript
+```jsx
 function StackView() {
   const [stack, setStack] = useState([
     { id: "1", value: "A" },

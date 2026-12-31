@@ -304,8 +304,7 @@ const payment = PaymentFactory.createPayment("UPI");
 console.log(payment.pay(5000));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 UPI payment: 5000
@@ -321,9 +320,6 @@ UPI payment: 5000
 **Senior-level scenario:** Suppose a banking application supports UPI, NEFT and IMPS. A factory can select the appropriate payment implementation based on the payment type.
 
 For a larger system, combine the Factory with dependency injection and a strategy interface rather than expanding a large `switch` indefinitely.
-
-
-</details>
 
 ## **7. What is the Observer pattern?**
 
@@ -357,8 +353,7 @@ emitter.emit("user.registered", {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Send welcome email: user@example.com
@@ -383,9 +378,6 @@ Create user analytics: 101
 | Example: EventEmitter       | Example: Kafka-based event communication   |
 
 **Senior-level point:** EventEmitter listeners run synchronously by default. If a listener performs expensive work, it can delay the publisher's execution. Use background queues for expensive or durable work.
-
-
-</details>
 
 ## **8. What is Middleware in Express.js architecture?**
 

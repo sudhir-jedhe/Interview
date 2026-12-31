@@ -153,4 +153,4 @@ wordDictionary.add("ccc");
 wordDictionary.add("xyr"); 
 let inputPattern = "nnn"; 
 findMatchingWords(wordDictionary, inputPattern)
-
+```

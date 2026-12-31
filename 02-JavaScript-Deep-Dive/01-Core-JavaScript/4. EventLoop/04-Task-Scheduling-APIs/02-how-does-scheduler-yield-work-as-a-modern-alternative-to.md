@@ -17,7 +17,7 @@ Historically, developers used `setTimeout(fn, 0)` to break up long tasks. Howeve
 
 Calling `await scheduler.yield()` pauses function execution, yields the main thread to let high-priority browser work run (user clicks, keyboard input, layout/paint), and **schedules the continuation as a high-priority task**:
 
-```
+```text
 [ Long JavaScript Task ]
            │
            ▼
@@ -405,7 +405,7 @@ If you synchronously process all records inside an event handler, the browser ma
 
 You can divide the processing into chunks:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function CustomerProcessor({ customers }) {

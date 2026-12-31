@@ -14,15 +14,11 @@ const p = new BoundPerson("John");
 console.log(p.name);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John
 ```
-
-
-</details>
 
 ### Why?
 

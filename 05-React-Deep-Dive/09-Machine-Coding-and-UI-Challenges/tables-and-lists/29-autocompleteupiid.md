@@ -1,4 +1,4 @@
-```js
+```jsx
 import React, { useState } from "react";
 
 const UpiAutoComplete = ({ upiIds }) => {
@@ -93,7 +93,7 @@ This implementation supports:
 - Duplicate-free suggestions.
 - Configurable result limit.
 
-```javascript
+```jsx
 
 import React, { useMemo, useState, useRef, useEffect } from "react";
 

@@ -26,7 +26,7 @@ background-image: image-set(
 
 Suppose I have a React application displaying a company logo.
 
-```js
+```css
 .logo {
   width: 150px;
   height: 50px;
@@ -64,7 +64,7 @@ The browser selects an appropriate image based on the device's pixel density.
 
 HTML example:
 
-```js
+```html
 <img
   src="logo.png"
   srcset="
@@ -138,7 +138,7 @@ Both allow browsers to select appropriate image resources based on display resol
 
 **HTML example:**
 
-```js
+```html
 <img
   src="product.jpg"
   srcset="
@@ -167,7 +167,7 @@ My optimization approach includes:
 
 Example:
 
-```js
+```css
 .logo {
   width: 150px;
   height: 50px;
@@ -208,7 +208,7 @@ Suppose an image is displayed at 100 × 100 CSS pixels.
 
 You can check DPR using JavaScript:
 
-```
+```js
 console.log(window.devicePixelRatio);
 ```
 

@@ -33,8 +33,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 App Rendered
@@ -43,9 +42,6 @@ Button Rendered
 ```
 
 * **Explanation:** Even though `ThemedButton` is wrapped in `React.memo` and the theme string `"dark"` never actually changes, the button still re-renders. Why? Because the `value` prop is passed an inline object literal: `value={{ theme: "dark" }}`. Every time `App` re-renders (due to `count` changing), a brand-new object is created in memory. The Context detects a new reference, bypassing `React.memo`, and forces all consumers to re-render. *(Fix: `const themeValue = useMemo(() => ({ theme: "dark" }), [])`)*.
-
-
-</details>
 
 ---
 
@@ -68,8 +64,7 @@ const Header = memo((props) => {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Header Rendered
@@ -77,9 +72,6 @@ Header Rendered
 ```
 
 * **Explanation:** Yes, it re-renders. `React.memo` *only* evaluates the props passed directly to the component (in this case, `title`). However, calling `useContext` establishes a direct subscription to the context. When the context value changes, React guarantees that the consuming component will re-render, completely ignoring the `React.memo` bailout.
-
-
-</details>
 
 ---
 
@@ -113,8 +105,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Settings Rendered
@@ -122,9 +113,6 @@ Settings Rendered
 ```
 
 * **Explanation:** Yes, `<Settings/>` re-renders. React Context does not support "selectors" out of the box. Even though `<Settings/>` destructures `{ theme }` and completely ignores `user`, it is subscribed to the *entire* `value` object. When `user` changes, the `value` object reference changes, forcing every single consumer of `AppContext` to re-render, regardless of which properties they actually use. *(Fix: Split into two contexts: `UserContext` and `ThemeContext`).*
-
-
-</details>
 
 ---
 
@@ -156,8 +144,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Card Rendered (Every time the button is clicked)
@@ -165,9 +152,6 @@ Card Rendered (Every time the button is clicked)
 ```
 
 * **Explanation:** `React.memo` does a shallow comparison of props. Passing elements between the opening and closing tags implicitly passes them as the `children` prop. Under the hood, JSX `<p>Hello World</p>` transpiles to `React.createElement('p', null, 'Hello World')`. This function returns a *brand-new object* on every single render of `App`. Because `oldProps.children !== newProps.children`, `React.memo` sees a prop change and allows the re-render.
-
-
-</details>
 
 ---
 
@@ -207,8 +191,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Parent Rendered
@@ -218,6 +201,4 @@ Parent Rendered
 *(The Child is NOT rendered again)*
 
 * **Explanation:** This is one of the most powerful and misunderstood performance optimizations in React. When `ParentWrapper` updates its own state (`color`), it re-renders. However, it does not re-render `Child`. Why? Because `Child` was instantiated and passed in by `App`. `App` did not re-render, so the `children` prop passed to `ParentWrapper` is the exact same object reference as before. React recognizes that `children` hasn't changed and skips evaluating the `<Child/>` component entirely—all without needing `React.memo`.
-
-</details>
 

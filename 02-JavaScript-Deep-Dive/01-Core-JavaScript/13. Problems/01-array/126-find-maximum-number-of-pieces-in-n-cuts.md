@@ -72,3 +72,4 @@ console.log(
     let result = recursiveFunction(input, true); 
     console.log( 
         "Max pieces for n = " + input + " is " + result);
+```

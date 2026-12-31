@@ -35,7 +35,7 @@ geek(); // No Null characters present.
    - Since there is no null character in the string `"GeeksforGeeks@_123_$"`, the `search()` method returns `-1`.
    - Therefore, the output is:
 
-     ```
+     ```text
      No Null characters present.
      ```
 
@@ -71,7 +71,7 @@ geek(); // Index of NULL character: 5
    - The `search()` method returns the index where the null character is located, which is `5`.
    - Therefore, the output is:
 
-     ```
+     ```text
      Index of NULL character: 5
      ```
 
@@ -88,12 +88,12 @@ geek(); // Index of NULL character: 5
 
 1. **For the first example**:
 
-   ```
+   ```text
    No Null characters present.
    ```
 
 2. **For the second example**:
 
-   ```
+   ```text
    Index of NULL character: 5
    ```

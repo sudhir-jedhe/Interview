@@ -4,7 +4,7 @@
 
 The output, in order, is:
 
-```
+```text
 1
 5
 7

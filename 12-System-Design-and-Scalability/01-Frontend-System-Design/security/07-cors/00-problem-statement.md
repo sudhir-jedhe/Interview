@@ -2,7 +2,7 @@
 
 An **origin** is defined by the combination of **Protocol (Scheme) + Domain (Host) + Port**. If any of these three elements differ between the requesting page and the target API, the request is considered **Cross-Origin**.
 
-```
+```text
 https://app.mydomain.com:443  ───►  https://api.mydomain.com:443     ❌ Different Subdomain (Cross-Origin)
 http://app.mydomain.com:80    ───►  https://app.mydomain.com:443     ❌ Different Protocol (Cross-Origin)
 https://app.mydomain.com:8080 ───►  https://app.mydomain.com:3000     ❌ Different Port (Cross-Origin)
@@ -40,7 +40,7 @@ Origin: https://app.mydomain.com
 
 If a request uses methods like `PUT`, `DELETE`, or `PATCH`, or includes custom headers (like `Authorization` or `X-CSRF-Token`), or uses `Content-Type: application/json`, the browser automatically executes an **OPTIONS Preflight Check** before sending the actual request.
 
-```
+```text
 [ BROWSER ]                                                [ API SERVER ]
      │                                                           │
      │ 1. OPTIONS Preflight Request                              │

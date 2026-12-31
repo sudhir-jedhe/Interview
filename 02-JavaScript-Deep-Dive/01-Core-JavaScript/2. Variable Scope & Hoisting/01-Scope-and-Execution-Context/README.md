@@ -3,7 +3,7 @@
 > **Chapter:** [2. Variable Scope & Hoisting](../README.md) · **Track Index:** [INDEX.md](../../../INDEX.md)  
 > **Start Here — Consolidated 13-Chapter Master Guide:** [JAVASCRIPT-MASTER-LEARNING-GUIDE.md](JAVASCRIPT-MASTER-LEARNING-GUIDE.md) *(unifies all 10 notes below into one continuous Senior React curriculum with `[Correction]` notes, output traps, coding problems & revision sheet!)*  
 > **10 deep-dive source notes** ordered from **Beginner → Intermediate → Senior / V8 Internals** (all preserved untouched).  
-> **Up Next →** [02-var-let-const-and-Block-Scope](../02-var-let-const-and-Block-Scope/)
+> **Up Next →** [02-var-let-const-and-Block-Scope](../02-var-let-const-and-Block-Scope/README.md)
 
 ---
 

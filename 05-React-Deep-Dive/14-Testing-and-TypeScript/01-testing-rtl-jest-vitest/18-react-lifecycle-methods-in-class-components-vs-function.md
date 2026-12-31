@@ -93,7 +93,7 @@ In **function components**, lifecycle methods are handled using **React Hooks**.
 
 #### Example of **Function Component** Lifecycle Using Hooks
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 function MyComponent() {

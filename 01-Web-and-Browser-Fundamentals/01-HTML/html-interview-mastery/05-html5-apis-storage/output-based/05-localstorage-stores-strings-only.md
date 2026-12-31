@@ -13,7 +13,7 @@ console.log(localStorage.getItem('config'));
 
 **Answer:**
 
-```
+```text
 string
 "51"
 [object Object]

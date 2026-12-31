@@ -150,7 +150,7 @@ fetch('https://api.example.com/data')
 
 In React, you can use promises in `useEffect` to fetch data when a component mounts.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 function App() {
@@ -199,7 +199,7 @@ export default App;
 
 Using `async/await` in React for asynchronous operations makes the code more readable.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 function App() {

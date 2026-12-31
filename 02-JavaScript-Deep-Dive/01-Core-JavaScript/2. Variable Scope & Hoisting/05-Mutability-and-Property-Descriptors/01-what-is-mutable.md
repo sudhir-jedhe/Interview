@@ -6,7 +6,7 @@ In JavaScript, **mutable** means that a value or data structure's internal conte
 
 JavaScript types are divided into two fundamental memory categories:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Immutable (Primitives)                                   │
 │    • Stored by VALUE in memory                              │
@@ -232,7 +232,7 @@ Mutability means the ability to change an existing object's internal state after
 
 Example:
 
-```
+```js
 const user = {
   name: "Alice",
   age: 25
@@ -249,7 +249,7 @@ We modified the existing object without creating a replacement object.
 
 **Immutable operation:**
 
-```
+```js
 const user = {
   name: "Alice",
   age: 25
@@ -292,7 +292,7 @@ Remember that a function's properties can be mutated, even though its executable
 
 Consider two variables referencing the same object.
 
-```
+```js
 const original = {
   name: "Alice"
 };
@@ -329,7 +329,7 @@ JavaScript is technically **pass-by-value**.
 
 When an object is passed to a function, the value being copied is the object reference.
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -347,7 +347,7 @@ The function receives a copy of the reference, which still points to the same ob
 
 But reassignment behaves differently:
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -371,7 +371,7 @@ This distinction is frequently tested in senior JavaScript interviews.
 
 Primitive values cannot be changed in place.
 
-```
+```js
 let message = "hello";
 
 message.toUpperCase();
@@ -381,7 +381,7 @@ console.log(message); // hello
 
 `toUpperCase()` returns a new string.
 
-```
+```js
 const original = "hello";
 
 const updated = original.toUpperCase();
@@ -392,7 +392,7 @@ console.log(updated);  // HELLO
 
 Another example:
 
-```
+```js
 let count = 10;
 
 count = count + 5;
@@ -408,7 +408,7 @@ This is one of the most important interview concepts.
 
 `const` prevents reassignment of the variable binding. It does not prevent modification of the referenced object.
 
-```
+```js
 const user = {
   name: "Alice",
   age: 25
@@ -460,7 +460,7 @@ These modify the original array.
 
 Example:
 
-```
+```js
 const numbers = [3, 1, 2];
 
 numbers.sort();
@@ -490,7 +490,7 @@ These return a result without modifying the original array.
 
 Example:
 
-```
+```js
 const numbers = [3, 1, 2];
 
 const sortedNumbers = numbers.toSorted();
@@ -503,7 +503,7 @@ The copying methods `toSorted()`, `toReversed()`, `toSpliced()`, and `with()` we
 
 ### **C. Important distinction: **`map()`** is not automatically deeply immutable**
 
-```
+```js
 const users = [
   { id: 1, name: "Alice" },
   { id: 2, name: "Bob" }
@@ -522,7 +522,7 @@ Why?
 
 Correct approach:
 
-```
+```js
 const updatedUsers = users.map(user =>
   user.id === 1
     ? { ...user, name: "John" }
@@ -550,7 +550,7 @@ All three methods operate shallowly.
 
 Prevents adding new properties, but existing properties remain mutable and configurable.
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -569,7 +569,7 @@ console.log(user); // {}
 
 Prevents adding and deleting properties, and prevents reconfiguring existing properties. Existing writable data properties can still change.
 
-```
+```js
 const user = {
   name: "Alice",
   age: 25
@@ -588,7 +588,7 @@ console.log(user);
 
 Prevents adding, deleting, and changing own data property values.
 
-```
+```js
 const user = Object.freeze({
   name: "Alice",
   age: 25
@@ -604,7 +604,7 @@ console.log(user);
 
 ### **Important: Shallow freezing**
 
-```
+```js
 const profile = Object.freeze({
   name: "Alice",
   preferences: {
@@ -625,7 +625,7 @@ The nested `preferences` object is not frozen.
 
 A more robust implementation can recursively freeze nested objects and handle circular references.
 
-```
+```js
 function deepFreeze(obj, seen = new WeakSet()) {
   if (
     obj === null ||
@@ -684,7 +684,7 @@ React frequently uses object identity to determine whether state or props have c
 
 ### **Scenario 1: Incorrect state mutation**
 
-```
+```jsx
 import { useState } from "react";
 
 function Account() {
@@ -718,7 +718,7 @@ function Account() {
 
 ### **Correct implementation**
 
-```
+```jsx
 import { useState } from "react";
 
 function Account() {
@@ -751,7 +751,7 @@ Now React receives a new object reference.
 
 Suppose a financial dashboard has nested customer information.
 
-```
+```js
 const customer = {
   id: 101,
   profile: {
@@ -765,13 +765,13 @@ const customer = {
 
 Incorrect mutation:
 
-```
+```text
 customer.profile.address.city = "Mumbai";
 ```
 
 Correct immutable update:
 
-```
+```js
 const updatedCustomer = {
   ...customer,
   profile: {
@@ -818,7 +818,7 @@ Only the changed path receives new object references. Unchanged branches can ret
 
 ### **Scenario 3: React.memo and object references**
 
-```
+```js
 import React from "react";
 
 const UserProfile = React.memo(function UserProfile({ user }) {
@@ -832,7 +832,7 @@ If the parent mutates `user` but passes the same reference, `React.memo` may ski
 
 A new object reference makes the change detectable:
 
-```
+```js
 setUser(previous => ({
   ...previous,
   name: "John"
@@ -847,7 +847,7 @@ In complex applications with deeply nested state, manually spreading every neste
 
 Immer allows you to write code that looks mutable while producing an immutable result.
 
-```
+```js
 import { produce } from "immer";
 
 const account = {

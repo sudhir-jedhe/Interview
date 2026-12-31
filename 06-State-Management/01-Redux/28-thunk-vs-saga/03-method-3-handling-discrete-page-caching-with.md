@@ -527,7 +527,7 @@ function CommentItem({ commentId }) {
 
 ## Data Transformation Summary
 
-```
+```text
 API Payload (Nested):
 {
   id: "p1",
@@ -673,7 +673,7 @@ export const { useGetUserProfileQuery } = apiSlice;
 
 ## Flow Overview
 
-```
+```text
        Outgoing API Request
                  │
                  ▼

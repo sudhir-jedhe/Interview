@@ -21,7 +21,7 @@
 
 A **Service Worker** is a specialized, event-driven Web Worker that acts as a client-side network proxy between the web browser, the network, and the cache storage.
 
-```
+```text
                  +-------------------+
                  |    Main Thread    |
                  |  (DOM / React)    |
@@ -139,7 +139,7 @@ self.addEventListener('fetch', (event) => {
 
 The **Background Synchronization API** defers user actions (e.g., sending a message, submitting a form) when offline and automatically executes them in the background as soon as network connectivity is restored — even if the user has navigated away or closed the tab.
 
-```
+```text
 User Action (Offline) ---> Save Payload to IndexedDB ---> Register Sync ('sync-outbox')
                                                                   |
                                                          Network Restored
@@ -294,7 +294,7 @@ Resolving these conflicts requires deliberate strategy selection based on data c
 
 To reliably detect whether a conflict actually occurred before choosing a strategy, applications use revision tokens:
 
-```
+```text
 Client Payload Syncing back to Server:
 {
   "id": "doc_123",
@@ -328,7 +328,7 @@ Implementing Version Vectors or Optimistic Locking in an offline-first React app
 
 ## 1. Core Architecture
 
-```
+```text
 [ React Component ]
        │
   1. Trigger Mutation (Updates UI + Stores baseVersion)

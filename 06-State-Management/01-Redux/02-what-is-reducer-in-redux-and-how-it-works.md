@@ -185,7 +185,7 @@ export default store;
 
 In a React component, we can dispatch the actions using the `dispatch` function.
 
-```javascript
+```jsx
 // src/containers/TodoApp.js
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";

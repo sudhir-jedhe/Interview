@@ -25,7 +25,7 @@ CSS Modules allow us to write CSS in separate `.module.css` files. Class names a
 
 `Button.jsx`
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -228,7 +228,7 @@ Example:
 }
 ```
 
-```javascript
+```jsx
 import styles from "./UserCard.module.css";
 
 function UserCard({ user }) {
@@ -309,7 +309,7 @@ Each card contains:
 
 ### **CSS Modules approach**
 
-```javascript
+```jsx
 import styles from "./Customer.module.css";
 
 function Customer({ customer }) {
@@ -390,7 +390,7 @@ const Card = styled.div`
 
 For frequently changing state, consider CSS classes or data attributes rather than generating a different style for every value.
 
-```javascript
+```jsx
 <div
   className={styles.card}
   data-status={customer.status}

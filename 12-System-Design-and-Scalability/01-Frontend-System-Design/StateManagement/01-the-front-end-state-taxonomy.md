@@ -8,7 +8,7 @@ As a web application grows, managing how state transitions flow—from form inpu
 
 To design a scalable architecture, state should be categorized by its **scope and ownership** rather than dumping all application data into a single global store.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                         FRONT-END STATE TAXONOMY                            │
 │                                                                             │

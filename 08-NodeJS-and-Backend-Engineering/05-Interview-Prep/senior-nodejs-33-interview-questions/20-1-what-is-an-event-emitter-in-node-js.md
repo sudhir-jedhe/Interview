@@ -1,7 +1,6 @@
 # **1. What is an Event Emitter in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An Event Emitter is a Node.js mechanism that allows objects to emit named events and other parts of the application to listen and respond to those events.
 
@@ -12,9 +11,6 @@ It follows the **publish-subscribe pattern**:
 - Publisher emits an event.
 - Subscriber listens for that event.
 - When the event is emitted, registered listeners execute.
-
-
-</details>
 
 ### **Basic example**
 

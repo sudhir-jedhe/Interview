@@ -11,7 +11,7 @@ Here is the complete comparison between **Real DOM** and **Shadow DOM** explaine
 
 ## 2. Core Comparison
 
-```
+```html
                       REAL DOM (Global Tree)
                       +-------------------+
                       |   <html>          |
@@ -117,7 +117,7 @@ Here is the complete comparison between **Real DOM** and **Shadow DOM** explaine
 
 ## 2. Core Comparison
 
-```
+```html
                       REAL DOM (Global Tree)
                       +-------------------+
                       |   <html>          |
@@ -224,7 +224,7 @@ Below is a complete, production-ready guide to building, styling, and using a We
 
 A Web Component is created by extending the native `HTMLElement` class and registering it with `customElements.define()`.
 
-```
+```html
                     <user-card name="Jane Doe" avatar="...">
                                     │
                                     v

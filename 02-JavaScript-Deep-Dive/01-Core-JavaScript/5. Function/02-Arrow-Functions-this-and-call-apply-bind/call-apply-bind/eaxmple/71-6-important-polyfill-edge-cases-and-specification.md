@@ -2,7 +2,7 @@
 
 The four implementations above use:
 
-```
+```js
 const length = source.length >>> 0;
 ```
 
@@ -12,7 +12,7 @@ The unsigned right shift converts the length to a 32-bit unsigned integer. For e
 
 A more accurate educational helper is:
 
-```
+```js
 function toLength(value) {
   const number = Number(value);
 
@@ -33,7 +33,7 @@ function toLength(value) {
 
 Replace `source.length >>> 0` with:
 
-```
+```js
 const length = toLength(source.length);
 ```
 
@@ -58,7 +58,7 @@ There are other important details:
 
 Consider:
 
-```
+```js
 const values = [10, undefined, 30];
 
 console.log(1 in values);
@@ -75,7 +75,7 @@ An explicitly stored `undefined` is a real array element. A hole is an absent pr
 
 Therefore:
 
-```
+```text
 if (i in source)
 ```
 

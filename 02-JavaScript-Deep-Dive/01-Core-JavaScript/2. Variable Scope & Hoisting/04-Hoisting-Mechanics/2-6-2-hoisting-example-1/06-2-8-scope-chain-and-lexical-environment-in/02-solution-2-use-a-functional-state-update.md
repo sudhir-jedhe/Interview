@@ -4,7 +4,7 @@
 
 If the requirement is to increment the count every second:
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setCount((previousCount) => previousCount + 1);
@@ -22,7 +22,7 @@ This works because the functional updater receives the latest queued state inste
 
 Consider a product-filter component.
 
-```
+```jsx
 function ProductList() {
   const [category, setCategory] = useState("Electronics");
 
@@ -53,7 +53,7 @@ This is why event handlers normally see the state from the render that created t
 
 Incorrect example:
 
-```
+```js
 const handleFilter = useCallback(() => {
   console.log(category);
 }, []);
@@ -63,7 +63,7 @@ Because the dependency array is empty, the callback retains the initial `categor
 
 Correct:
 
-```
+```js
 const handleFilter = useCallback(() => {
   console.log(category);
 }, [category]);
@@ -75,7 +75,7 @@ Now React returns a callback updated when `category` changes.
 
 Closures are also useful when creating reusable custom hooks.
 
-```
+```js
 import { useCallback, useState } from "react";
 
 function useCounter(initialValue = 0) {
@@ -99,7 +99,7 @@ function useCounter(initialValue = 0) {
 
 Usage:
 
-```
+```jsx
 function Counter() {
   const { count, increment, decrement } = useCounter(10);
 
@@ -136,7 +136,7 @@ These four terms are related but not interchangeable.
 
 Example connecting all four:
 
-```
+```js
 function outer() {
   let value = 10;
 
@@ -154,7 +154,7 @@ fn();
 
 Output:
 
-```
+```text
 11
 12
 ```

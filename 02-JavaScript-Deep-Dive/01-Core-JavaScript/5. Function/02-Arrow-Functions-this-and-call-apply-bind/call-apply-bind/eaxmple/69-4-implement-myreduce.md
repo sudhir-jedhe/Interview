@@ -8,7 +8,7 @@
 
 Its callback receives four arguments:
 
-```
+```text
 callback(accumulator, currentValue, currentIndex, array)
 ```
 
@@ -29,7 +29,7 @@ A particularly important detail: explicitly passing `undefined` counts as supply
 
 ## **Implementation**
 
-```
+```js
 Array.prototype.myReduce = function (callback, initialValue) {
   if (this == null) {
     throw new TypeError("Cannot reduce null or undefined");
@@ -82,7 +82,7 @@ Array.prototype.myReduce = function (callback, initialValue) {
 
 ### **Example 1: Sum of numbers**
 
-```
+```js
 const numbers = [10, 20, 30, 40];
 
 const result = numbers.myReduce((accumulator, currentValue) => {
@@ -105,7 +105,7 @@ Execution walkthrough:
 
 ### **Example 2: Reduce without an initial value**
 
-```
+```js
 const numbers = [10, 20, 30];
 
 const result = numbers.myReduce((acc, current) => {
@@ -120,7 +120,7 @@ Here, `10` is the initial accumulator. The callback first runs at index `1`.
 
 ### **Example 3: Count occurrences**
 
-```
+```js
 const fruits = [
   "apple",
   "banana",
@@ -146,7 +146,7 @@ console.log(result);
 
 ### **Example 4: Group employees by department**
 
-```
+```js
 const employees = [
   { name: "Alex", department: "IT" },
   { name: "John", department: "HR" },
@@ -171,7 +171,7 @@ console.log(grouped);
 
 Result:
 
-```
+```text
 {
   IT: [
     { name: "Alex", department: "IT" },
@@ -188,7 +188,7 @@ Result:
 
 ### **Test 1: Empty array with initial value**
 
-```
+```js
 console.log([].myReduce((acc, value) => acc + value, 100));
 // 100
 ```
@@ -197,7 +197,7 @@ No callback invocation occurs. The initial accumulator is returned.
 
 ### **Test 2: Empty array without initial value**
 
-```
+```js
 [].myReduce((acc, value) => acc + value);
 ```
 
@@ -207,7 +207,7 @@ An empty array without an initial value has no element to use as the accumulator
 
 ### **Test 3: Explicitly passing **`undefined`
 
-```
+```js
 const numbers = [10, 20, 30];
 
 const result = numbers.myReduce((acc, value) => {
@@ -225,7 +225,7 @@ This is different from omitting the initial value.
 
 ### **Test 4: Sparse arrays**
 
-```
+```js
 const numbers = [, , 10, 20];
 
 const result = numbers.myReduce((acc, value) => {
@@ -240,7 +240,7 @@ The first existing element (`10`) becomes the accumulator. Holes are skipped.
 
 ### **Test 5: Returning the accumulator**
 
-```
+```js
 const numbers = [1, 2, 3];
 
 const result = numbers.myReduce((acc, value) => {
@@ -256,7 +256,7 @@ The reducer must return the next accumulator. Forgetting the return statement ca
 
 ### **Test 6: Object accumulation**
 
-```
+```js
 const numbers = [1, 2, 3];
 
 const result = numbers.myReduce((acc, value) => {

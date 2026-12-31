@@ -10,3 +10,4 @@ export const validatePasswords = (first, second) => {
     /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
   return passwordFormat.test(first);
 };
+```

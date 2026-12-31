@@ -595,8 +595,7 @@ console.log(gen.next(200));
 console.log(gen.next(300));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { value: 5, done: false }
@@ -669,9 +668,6 @@ Resumes after `yield` → receives `200` → updates value.
 Resumes after next `yield` → receives `300` → updates value.
 
 **Interview answer:** The first `next()` starts generator execution. Since no `yield` expression has been reached and suspended yet, its argument has nowhere to be assigned. Subsequent `next()` arguments become the results of the previous suspended `yield` expressions.
-
-
-</details>
 
 ## **2. Why does negative modulo need normalization?**
 

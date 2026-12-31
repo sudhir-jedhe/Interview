@@ -1009,7 +1009,7 @@ Code Block:
 const x = 10;
 ````
 
-````
+````js
 
 Result:
 

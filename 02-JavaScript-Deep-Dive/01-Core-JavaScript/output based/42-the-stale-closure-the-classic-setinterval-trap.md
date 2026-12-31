@@ -9,7 +9,7 @@ Here is a batch of advanced output-based questions focusing on the intersection 
 **Question:**
 What will be logged to the console over time, and what happens when the user clicks the "Increment" button?
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function Counter() {
@@ -27,8 +27,7 @@ function Counter() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Interval Count: 0
@@ -40,9 +39,6 @@ Interval Count: 0
 
 * **Explanation:** Because the `useEffect` has an empty dependency array `[]`, it only runs once on mount. The arrow function inside `setInterval` forms a **closure** over the variables in that specific render. In the first render, `count` is `0`. The interval is permanently locked into that initial closure scope. Clicking the button updates the state and triggers a re-render, but the interval continues referencing the `count` from the very first render.
 
-
-</details>
-
 ---
 
 ### **2. State Snapshots and Batching**
@@ -50,7 +46,7 @@ Interval Count: 0
 **Question:**
 What will be logged to the console when the user clicks the button, and what will the UI display as the final score?
 
-```javascript
+```jsx
 function ScoreBoard() {
   const [score, setScore] = useState(0);
 
@@ -78,7 +74,7 @@ function ScoreBoard() {
 **Question:**
 Assume `<Profile/>` is mounted. What gets logged when the user clicks the button?
 
-```javascript
+```jsx
 function Profile() {
   console.log("Profile Rendered");
   const [user, setUser] = useState({ name: "Dan", age: 30 });
@@ -93,8 +89,7 @@ function Profile() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Profile Rendered
@@ -105,9 +100,6 @@ Profile Rendered
 
 * **Explanation:** React uses `Object.is()` to compare the previous state with the new state to decide if a re-render is necessary. By mutating `user.age` and passing the exact same `user` object reference back to `setUser`, React sees that the memory reference hasn't changed (`user === user`). It bails out of the update completely, so the component never re-renders.
 
-
-</details>
-
 ---
 
 ### **4. Lazy vs. Eager Initialization**
@@ -115,7 +107,7 @@ Profile Rendered
 **Question:**
 How many times will "Computing A..." and "Computing B..." be logged if the user clicks the button twice?
 
-```javascript
+```jsx
 function expensiveComputation(label) {
   console.log(`Computing ${label}...`);
   return 100;
@@ -131,8 +123,7 @@ function App() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 // On Mount:
@@ -152,9 +143,6 @@ Computing A...
 1. `useState(expensiveComputation("A"))` evaluates eagerly. The function executes on **every single render** to generate a value, even though React throws that value away after the initial mount.
 2. `useState(() => expensiveComputation("B"))` uses a callback (lazy initialization). React only invokes this function once during the initial mount, avoiding the performance hit on subsequent re-renders.
 
-
-</details>
-
 ---
 
 ### **5. `useEffect` Cleanup Timeline**
@@ -162,7 +150,7 @@ Computing A...
 **Question:**
 What is the exact sequence of console logs when the component mounts, and then the user clicks the button exactly once?
 
-```javascript
+```jsx
 function Lifecycle() {
   const [count, setCount] = useState(0);
 
@@ -180,8 +168,7 @@ function Lifecycle() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Rendered: 0
@@ -198,9 +185,6 @@ Effect attached: 1
 * On update, the component re-renders with the new state (`1`).
 * **Crucially:** React runs the *cleanup function* of the previous render using the old state's closure (`0`), and *then* runs the new effect using the new state's closure (`1`).
 
-
-</details>
-
 ---
 
 ### **6. The Async Event Handler Closure**
@@ -208,7 +192,7 @@ Effect attached: 1
 **Question:**
 If a user rapidly clicks the button 3 times within one second, what will be logged to the console after 3 seconds?
 
-```javascript
+```jsx
 function DelayedLogger() {
   const [clicks, setClicks] = useState(0);
 
@@ -224,8 +208,7 @@ function DelayedLogger() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Logged: 0
@@ -240,9 +223,6 @@ Logged: 2
 * Click 3 captures `clicks = 2`.
 The `setTimeout` callbacks lock in those respective values, rather than pointing to the "latest" state.
 
-
-</details>
-
 ---
 
 ### **7. Strict Mode Double Invocation (React 18)**
@@ -250,7 +230,7 @@ The `setTimeout` callbacks lock in those respective values, rather than pointing
 **Question:**
 Assuming the app is wrapped in `<React.StrictMode>`, what is logged when this component mounts for the very first time?
 
-```javascript
+```jsx
 let externalCount = 0;
 
 function BadComponent() {
@@ -263,8 +243,7 @@ function BadComponent() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Render: 1
@@ -274,9 +253,6 @@ Render: 2
 
 * **Explanation:** In development mode, React's Strict Mode intentionally invokes functional component bodies, state updaters, and render phases **twice** to help developers detect unintended side effects and impure functions. Because `externalCount` is mutated outside the React lifecycle, it increments twice. (In production, it would only log `Render: 1`).
 
-
-</details>
-
 ---
 
 ### **8. `useRef` vs Re-renders**
@@ -284,7 +260,7 @@ Render: 2
 **Question:**
 What happens to the console logs and the UI when the user clicks the button?
 
-```javascript
+```jsx
 function Tracker() {
   console.log("Component Rendered");
   const countRef = useRef(0);

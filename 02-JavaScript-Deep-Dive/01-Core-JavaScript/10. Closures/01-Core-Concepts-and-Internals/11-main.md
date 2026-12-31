@@ -327,7 +327,7 @@ Closures are fundamental to React hooks.
 
 Consider:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -359,7 +359,7 @@ This is called a **stale closure**.
 
 A common solution when the callback needs the latest value is `useRef`:
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function Counter() {
@@ -574,7 +574,7 @@ Each invocation has an independent closure.
 
 Example:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -626,7 +626,7 @@ This solves stale state in the update itself.
 
 ### **Solution B: Use useRef for the latest value**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function Counter() {

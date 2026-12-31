@@ -12,7 +12,7 @@ We organize tokens into three distinct tiers:
 2. **Tier 2: Semantic Tokens (Light/Dark Pairs)** — Contextual roles mapped to primitive pairs validated for contrast compliance.
 3. **Tier 3: Component Tokens** — Specific component bindings mapped directly back to semantic tokens.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │ Tier 1: Primitives (e.g., --slate-900, --blue-600)    │
 └───────────────────────────┬────────────────────────────┘

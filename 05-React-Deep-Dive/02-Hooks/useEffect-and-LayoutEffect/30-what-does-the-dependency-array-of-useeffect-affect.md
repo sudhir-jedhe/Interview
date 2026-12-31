@@ -194,7 +194,7 @@ This is identity/value comparison, **not deep comparison of objects**.
 
 Consider a real-world subscription example.
 
-```javascript
+```jsx
 function UserProfile({ userId }) {
   useEffect(() => {
     console.log("Subscribe:", userId);
@@ -237,7 +237,7 @@ This is called the effect's **cleanup and re-synchronization cycle**.
 
 Incorrect:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -321,7 +321,7 @@ This is often simpler than using `useMemo` just to stabilize an object.
 
 Consider:
 
-```javascript
+```jsx
 function Example() {
   const [count, setCount] = useState(0);
 
@@ -364,7 +364,7 @@ Use the `react-hooks/exhaustive-deps` ESLint rule to detect missing dependencies
 
 Suppose a product page fetches products whenever the selected category changes.
 
-```javascript
+```jsx
 function ProductList({ category }) {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);

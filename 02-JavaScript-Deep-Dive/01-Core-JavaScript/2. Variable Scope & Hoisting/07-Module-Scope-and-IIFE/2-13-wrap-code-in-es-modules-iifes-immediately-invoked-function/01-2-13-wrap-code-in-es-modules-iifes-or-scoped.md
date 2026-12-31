@@ -10,7 +10,7 @@ Let's understand the three approaches, their differences, and when to use each i
 
 Consider this example:
 
-```
+```js
 var userName = "Sudhir";
 
 function calculateTotal(price, quantity) {
@@ -26,7 +26,7 @@ These declarations can create global bindings. In a browser classic script, top-
 
 Now imagine another JavaScript file:
 
-```
+```js
 var userName = "Admin";
 
 function login() {
@@ -83,7 +83,7 @@ Variables declared inside a module are not automatically available in other modu
 
 ### **Example: mathUtils.js**
 
-```
+```js
 // mathUtils.js
 
 const privateMultiplier = 2;
@@ -99,7 +99,7 @@ export function triple(num) {
 
 ### **Example: app.js**
 
-```
+```js
 // app.js
 
 import { double, triple } from "./mathUtils.js";
@@ -145,7 +145,7 @@ Consumer module
 
 Example:
 
-```
+```text
 src/
  ├── components/
  │    └── UserProfile.jsx
@@ -166,7 +166,7 @@ It creates a function scope and allows variables to remain private.
 
 ### **Example**
 
-```
+```js
 (function () {
   const secretKey = "INTERNAL_KEY";
 
@@ -180,13 +180,13 @@ It creates a function scope and allows variables to remain private.
 
 Output:
 
-```
+```text
 Application initialized
 ```
 
 Outside the IIFE:
 
-```
+```js
 console.log(typeof secretKey); // "undefined"
 console.log(typeof initializeApp); // "undefined"
 ```
@@ -195,7 +195,7 @@ console.log(typeof initializeApp); // "undefined"
 
 Consider:
 
-```
+```js
 (function () {
   var a = 10;
   let b = 20;
@@ -221,7 +221,7 @@ The lexical environment can remain reachable if a closure still references it.
 
 Compare:
 
-```
+```js
 function greet() {
   console.log("Hello");
 }
@@ -231,7 +231,7 @@ This is a function declaration.
 
 But:
 
-```
+```js
 (function greet() {
   console.log("Hello");
 })();
@@ -243,7 +243,7 @@ The parentheses force the function to be interpreted as an expression.
 
 ### **IIFE with return value**
 
-```
+```js
 const calculator = (function () {
   const multiplier = 10;
 
@@ -265,7 +265,7 @@ Here:
 
 ### **Real-world use case: Module Pattern**
 
-```
+```js
 const bankAccount = (function () {
   let balance = 10000;
 
@@ -293,7 +293,7 @@ Note: Closure-based encapsulation is not a security boundary. Sensitive financia
 
 For simple localized operations, block scope is often enough.
 
-```
+```js
 {
   const userName = "Sudhir";
   let isActive = true;
@@ -309,7 +309,7 @@ Variables declared with `let` and `const` are accessible only inside their lexic
 
 ### **Practical example: Loop variables**
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   console.log(i);
 }
@@ -335,7 +335,7 @@ A more accurate explanation:
 
 Functions are useful when you want to isolate variables and control when code executes.
 
-```
+```js
 function setupAnalytics() {
   const trackerId = "TRACKER_123";
 
@@ -379,19 +379,15 @@ One important distinction: a function declaration at the top level of a browser 
 
 ### **Scenario 1: How do you avoid global variables in a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I organize application code into ES modules and keep implementation details inside their respective files. I use explicit exports and imports for shared functionality, local constants for configuration, and functions for reusable business logic.
 
 For shared application state, I use appropriate React mechanisms such as Context, reducers, or a state-management library instead of relying on global mutable variables.
 
-
-</details>
-
 ### **Scenario 2: How would you create a private API configuration?**
 
-```
+```js
 // apiConfig.js
 
 const BASE_URL = "https://api.example.com";
@@ -403,7 +399,7 @@ export function getApiUrl(endpoint) {
 
 Usage:
 
-```
+```js
 import { getApiUrl } from "./apiConfig.js";
 
 console.log(getApiUrl("users"));
@@ -415,7 +411,7 @@ The consumer can use the exported function without directly accessing `BASE_URL`
 
 Yes. Sometimes an IIFE is useful for complex conditional rendering inside JSX.
 
-```
+```js
 function PaymentStatus({ status }) {
   return (
     <div>

@@ -99,8 +99,7 @@ console.log(JSON.stringify(grouped, null, 2));
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -124,9 +123,6 @@ console.log(JSON.stringify(grouped, null, 2));
 ```
 
 ---
-
-
-</details>
 
 ### Type Inference Verification
 
@@ -392,8 +388,7 @@ console.log(JSON.stringify(groupedOrders, null, 2));
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -419,9 +414,6 @@ console.log(JSON.stringify(groupedOrders, null, 2));
 ```
 
 ---
-
-
-</details>
 
 ### Inferred Type Verification
 
@@ -528,7 +520,7 @@ pluck(users, "invalidKey");        // ❌ Error: Argument of type '"invalidKey"'
 
 **10) Call Stack vs. Web APIs vs. Callback Queue vs. Event Loop**
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. CALL STACK (Single-threaded execution)                   │
 │    Executes synchronous code frames (LIFO)                  │

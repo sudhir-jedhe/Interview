@@ -20,8 +20,7 @@ console.log(original.b.c);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -30,9 +29,6 @@ console.log(original.b.c);
 ```
 
 * **Explanation:** The spread operator (`...`) creates a **shallow copy** of an object. Top-level primitive values (like `a`) are copied by value, so changing `copy.a` does not affect `original.a`. However, nested objects (like `b`) are copied by reference. Both `original.b` and `copy.b` point to the exact same object in memory, so mutating `copy.b.c` also mutates `original.b.c`.
-
-
-</details>
 
 ---
 
@@ -55,8 +51,7 @@ console.log(updatedUser.name, updatedUser.age);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Alice 25
@@ -69,9 +64,6 @@ Bob 30
 1. `user.age = 25` mutates the original object in memory, changing Alice's age to 25.
 2. `user = { name: "Bob", age: 30 }` reassigns the local `user` parameter to point to a completely **new** object in memory. This does *not* overwrite the original `myUser` object.
 3. The function returns the new "Bob" object, which is stored in `updatedUser`.
-
-
-</details>
 
 ---
 
@@ -94,8 +86,7 @@ console.log(settings.layout);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 dark
@@ -108,9 +99,6 @@ undefined
 * `theme: mode` extracts the value of `theme` but renames the local variable to `mode`.
 * `layout = "grid"` provides a default value during destructuring because `layout` doesn't exist on the `settings` object.
 * **Crucially**, destructuring with a default value does *not* mutate the original object. Therefore, `settings.layout` remains `undefined`.
-
-
-</details>
 
 ---
 
@@ -129,8 +117,7 @@ console.log(rest[0]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 red
@@ -143,9 +130,6 @@ blue
 * `first` grabs index 0 (`"red"`).
 * The empty comma `, ,` skips index 1 (`"green"`).
 * The rest operator `...rest` gathers all remaining elements into a new array. It skips "green", so `rest` becomes `["blue", "yellow"]`. Therefore, its length is 2, and its 0th index is `"blue"`.
-
-
-</details>
 
 ---
 
@@ -169,8 +153,7 @@ console.log(numbers);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Error caught!
@@ -179,9 +162,6 @@ Error caught!
 ```
 
 * **Explanation:** Declaring an object or array with `const` does not make it immutable. It only prevents the variable identifier (`numbers`) from being reassigned to a new memory address. Mutating the array's contents via `numbers[2]` or `numbers.push()` is perfectly valid. The direct reassignment `numbers = [...]` throws a `TypeError`, which is caught by the `try...catch` block.
-
-
-</details>
 
 ---
 
@@ -200,8 +180,7 @@ console.log(set.has("1"));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 true
@@ -212,6 +191,4 @@ false
 ```
 
 * **Explanation:** In standard JavaScript objects, all keys are implicitly converted to strings under the hood. So `obj[1]` and `obj["1"]` refer to the exact same property. However, modern structures like `Set` and `Map` maintain strict type equality (they do not coerce types). Therefore, `set.has(1)` is `true`, but `set.has("1")` is `false`.
-
-</details>
 

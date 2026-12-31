@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2677: **Chunk Array** (spl
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -28,9 +27,6 @@ var chunk = function(arr, size) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 
@@ -139,8 +135,7 @@ Here is the complete guide and solution for LeetCode #2677: **Chunk Array** (spl
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -163,9 +158,6 @@ var chunk = function(arr, size) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

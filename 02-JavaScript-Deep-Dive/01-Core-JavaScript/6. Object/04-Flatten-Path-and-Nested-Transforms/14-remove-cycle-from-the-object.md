@@ -52,8 +52,7 @@ console.log(JSON.stringify(item1, getCircularReplacer()));
 - **WeakSet**: This data structure ensures that we don't keep strong references to objects, which helps with memory management. It allows us to track object references without preventing garbage collection.
 - **Circular Detection**: The `replacer` function checks whether an object has been seen before. If so, it returns `undefined`, effectively omitting that property from serialization (thus avoiding infinite recursion).
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -70,9 +69,6 @@ console.log(JSON.stringify(item1, getCircularReplacer()));
 The circular reference is effectively handled, and we don't end up with an infinite loop or an error during `JSON.stringify()`.
 
 ---
-
-
-</details>
 
 ### 2. **`removeCycle`**
 
@@ -359,8 +355,7 @@ function removeCycles(obj) {
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 {
@@ -372,9 +367,6 @@ function removeCycles(obj) {
 Much easier for debugging.
 
 ---
-
-
-</details>
 
 # Solution 3: Custom JSON.stringify
 

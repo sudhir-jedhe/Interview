@@ -4,7 +4,7 @@ There are different ways to implement it depending on the requirement.
 
 ## **1. Basic onClick event**
 
-```javascript
+```jsx
 function LoginButton() {
   function handleClick() {
     alert("Login button clicked!");
@@ -24,7 +24,7 @@ export default LoginButton;
 
 ## **2. onClick with parameters**
 
-```javascript
+```jsx
 function AccountButton() {
   const handleClick = (accountId) => {
     console.log("Account ID:", accountId);
@@ -42,7 +42,7 @@ function AccountButton() {
 
 Example: Show or hide account balance.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function AccountBalance() {
@@ -62,7 +62,7 @@ function AccountBalance() {
 
 ## **4. Reusable Button component**
 
-```javascript
+```jsx
 function Button({ label, onClick, disabled = false }) {
   return (
     <button

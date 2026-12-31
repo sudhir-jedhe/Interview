@@ -37,7 +37,7 @@ It helps us:
 
 ### **Example: Module Pattern**
 
-```
+```js
 const BankAccount = (function () {
   // Private variable
   let balance = 10000;
@@ -80,7 +80,7 @@ const BankAccount = (function () {
 
 ### **Usage**
 
-```
+```js
 console.log(BankAccount.getBalance());
 // 10000
 
@@ -134,7 +134,7 @@ This makes it easier to distinguish internal implementation from the public API.
 
 ### **Example**
 
-```
+```js
 const UserModule = (function () {
   // Private variables
   let users = [];
@@ -173,7 +173,7 @@ const UserModule = (function () {
 
 ### **Usage**
 
-```
+```js
 console.log(
   UserModule.addUser({
     name: "Sudhir",
@@ -215,7 +215,7 @@ This behavior makes closures useful for implementing private state.
 
 ### **Example: Private Counter**
 
-```
+```js
 function createCounter() {
   let count = 0;
 

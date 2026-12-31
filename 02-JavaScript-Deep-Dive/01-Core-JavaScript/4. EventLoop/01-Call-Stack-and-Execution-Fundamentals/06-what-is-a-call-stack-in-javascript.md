@@ -37,8 +37,7 @@ function third() {
 first();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 First Start
@@ -47,9 +46,6 @@ Third
 Second End
 First End
 ```
-
-
-</details>
 
 ### **Call Stack visualization**
 
@@ -131,8 +127,7 @@ setTimeout(() => {
 console.log("2. End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1. Start
@@ -155,9 +150,6 @@ The timer does not remain on the Call Stack while waiting.
 
 [dev.to](https://dev.to/webtechnology_tutorials_f/understanding-the-javascript-event-loop-with-diagrams-code-1en3?utm_source=chatgpt.com)
 
-
-</details>
-
 ## **5. What happens when a function calls itself? (Recursion)**
 
 Every recursive function invocation adds another execution context to the Call Stack.
@@ -175,8 +167,7 @@ function countDown(number) {
 countDown(3);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 3
@@ -195,9 +186,6 @@ Global
 ```
 
 As recursive calls return, execution contexts are removed in reverse order.
-
-
-</details>
 
 ### **What is Stack Overflow?**
 

@@ -101,3 +101,4 @@ arr.forEach(function (value, index, array) {
 });
  
 console.log("Duplicate values:", duplicates);
+```

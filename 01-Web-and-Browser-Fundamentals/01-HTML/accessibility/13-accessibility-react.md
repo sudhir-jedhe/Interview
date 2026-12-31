@@ -55,7 +55,7 @@ function Dashboard() {
 
 ### **2. Add Alt Text to Images**
 
-```javascript
+```html
 <img
   src="/profile.png"
   alt="User profile"
@@ -64,7 +64,7 @@ function Dashboard() {
 
 For decorative images:
 
-```javascript
+```html
 <img src="/background.png" alt="" />
 ```
 
@@ -84,7 +84,7 @@ Important keyboard keys:
 
 Use native buttons:
 
-```javascript
+```jsx
 function SaveButton() {
   return (
     <button type="button" onClick={saveData}>
@@ -96,7 +96,7 @@ function SaveButton() {
 
 Avoid:
 
-```javascript
+```jsx
 <div onClick={saveData}>
   Save
 </div>
@@ -108,13 +108,13 @@ A `div` does not automatically provide button keyboard behavior.
 
 Bad example:
 
-```javascript
+```html
 <input placeholder="Enter Email" />
 ```
 
 Better example:
 
-```javascript
+```jsx
 <label htmlFor="email">
   Email Address
 </label>
@@ -136,7 +136,7 @@ It provides additional accessibility information when native HTML semantics are 
 
 Example:
 
-```javascript
+```jsx
 <button
   aria-label="Close dialog"
   onClick={closeDialog}
@@ -182,7 +182,7 @@ Never communicate important information using color alone.
 
 ### **7. Accessible Error Messages**
 
-```javascript
+```jsx
 function EmailField({ error }) {
   return (
     <div>
@@ -336,7 +336,7 @@ Both provide an accessible name, but the way they provide it is different.
 
 **aria-label:** Directly provides the accessible name as a string.
 
-```javascript
+```html
 <button aria-label="Close dialog">
   X
 </button>
@@ -388,7 +388,7 @@ Important requirements:
 
 **React example:**
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function TransferModal({ onClose }) {
@@ -444,7 +444,7 @@ I follow this process:
 
 ### **Example using React**
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function TransferDialog({ onClose }) {
@@ -516,7 +516,7 @@ Communicates information to the user
 
 Example:
 
-```javascript
+```jsx
 function LoginForm() {
   return (
     <form>
@@ -552,7 +552,7 @@ First, identify the type of dropdown.
 
 ### **Example: Native dropdown in React**
 
-```javascript
+```jsx
 function AccountDropdown() {
   return (
     <div>
@@ -585,7 +585,7 @@ The native `<select>` already supports keyboard interaction and screen readers.
 
 Example of a custom dropdown trigger:
 
-```javascript
+```jsx
 <button
   type="button"
   aria-expanded={isOpen}
@@ -608,7 +608,7 @@ A `div` with `role="button"` only communicates button semantics to assistive tec
 
 ### **Native button**
 
-```javascript
+```jsx
 <button onClick={handleSave}>
   Save
 </button>
@@ -616,7 +616,7 @@ A `div` with `role="button"` only communicates button semantics to assistive tec
 
 ### **Custom button using a div**
 
-```javascript
+```jsx
 <div
   role="button"
   tabIndex={0}
@@ -655,7 +655,7 @@ We can use ARIA live regions.
 
 ### **Example: Loading and error handling**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function TransactionList() {
@@ -823,7 +823,7 @@ I focus on these areas:
 
 ### **Practical React example**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function TransferForm() {

@@ -70,7 +70,7 @@ export const SmartButton = () => {
 
 When handling high-frequency events (typing into a search input, scrolling, resizing windows, mouse movement), firing handler functions on every browser tick blocks the main thread.
 
-```
+```text
 Incoming Events:  |||||||||||||||||||||||||||||
 
 Debounced (Wait for pause): -----------------------> [Execute Once]

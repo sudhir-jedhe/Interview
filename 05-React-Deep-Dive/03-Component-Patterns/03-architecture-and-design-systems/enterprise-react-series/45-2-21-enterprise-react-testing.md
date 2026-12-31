@@ -57,7 +57,7 @@ Unit testing verifies a small, isolated piece of application logic.
 
 Example: calculating annual investment returns.
 
-```
+```js
 export function calculateReturns(
   principal,
   annualRate,
@@ -70,7 +70,7 @@ export function calculateReturns(
 
 Test:
 
-```
+```js
 import { describe, it, expect } from "vitest";
 import { calculateReturns } from "./investment";
 
@@ -85,7 +85,7 @@ describe("calculateReturns", () => {
 
 Expected result:
 
-```
+```text
 PASS calculateReturns
 ```
 
@@ -121,7 +121,7 @@ E2E testing verifies a complete application workflow from the user's perspective
 
 Example:
 
-```
+```text
 Open application
       |
       v
@@ -175,7 +175,7 @@ Testing framework designed to integrate with Vite.
 
 ### **Example: Jest**
 
-```
+```js
 import { describe, test, expect } from "@jest/globals";
 
 describe("sum", () => {
@@ -187,7 +187,7 @@ describe("sum", () => {
 
 ### **Example: Vitest**
 
-```
+```js
 import { describe, it, expect } from "vitest";
 
 describe("sum", () => {
@@ -227,7 +227,7 @@ Its core philosophy:
 
 Suppose we have an investment form.
 
-```
+```jsx
 import { useState } from "react";
 
 export function InvestmentForm({ onSubmit }) {
@@ -268,7 +268,7 @@ export function InvestmentForm({ onSubmit }) {
 
 ### **B. Testing the component**
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";
@@ -334,7 +334,7 @@ This is a frequently asked interview question.
 
 Example:
 
-```
+```text
 // Element should already exist
 expect(
   screen.getByText("Investment Dashboard")
@@ -359,7 +359,7 @@ In enterprise applications, components frequently depend on backend APIs.
 
 For example:
 
-```
+```text
 InvestmentDashboard
        |
        v
@@ -383,7 +383,7 @@ We can mock API responses and verify how the application behaves.
 
 Consider this component:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 import { getInvestments } from "./investmentService";
 
@@ -442,7 +442,7 @@ export function InvestmentList() {
 
 Test the successful API response:
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { getInvestments } from "./investmentService";
@@ -478,7 +478,7 @@ describe("InvestmentList", () => {
 
 We can also test empty and error responses:
 
-```
+```jsx
 it("displays an empty state", async () => {
   getInvestments.mockResolvedValue([]);
 
@@ -514,7 +514,7 @@ MSW intercepts HTTP requests and returns mock responses without requiring a real
 
 Unlike mocking an imported service function, MSW lets us test more of the actual application flow:
 
-```
+```text
 React Component
       |
       v
@@ -539,13 +539,13 @@ This is useful for integration testing because the component and API service can
 
 Install the packages:
 
-```
+```bash
 npm install -D msw
 ```
 
 Create a handler file:
 
-```
+```js
 // src/mocks/handlers.js
 
 import { http, HttpResponse } from "msw";
@@ -570,7 +570,7 @@ export const handlers = [
 
 Create the mock server:
 
-```
+```js
 // src/mocks/server.js
 
 import { setupServer } from "msw/node";
@@ -581,7 +581,7 @@ export const server = setupServer(...handlers);
 
 Configure Vitest setup:
 
-```
+```js
 // src/test/setup.js
 
 import "@testing-library/jest-dom/vitest";
@@ -605,7 +605,7 @@ afterAll(() => {
 
 Configure the setup file in `vite.config.js`:
 
-```
+```js
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
@@ -622,7 +622,7 @@ export default defineConfig({
 
 Now write an integration test:
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import { it, expect } from "vitest";
 import { InvestmentList } from "./InvestmentList";
@@ -644,7 +644,7 @@ it("loads investment data from the mocked API", async () => {
 
 We can override a handler for an individual test:
 
-```
+```jsx
 import { http, HttpResponse } from "msw";
 import { server } from "../mocks/server";
 
@@ -693,7 +693,7 @@ Testing asynchronous behavior requires waiting for the expected UI state.
 
 ### **Example: API loading state**
 
-```
+```jsx
 it("shows loading and then displays data", async () => {
   render(<InvestmentList />);
 
@@ -722,7 +722,7 @@ it("shows loading and then displays data", async () => {
 
 Example using `waitFor`:
 
-```
+```js
 import { waitFor } from "@testing-library/react";
 
 await waitFor(() => {
@@ -736,7 +736,7 @@ await waitFor(() => {
 
 Suppose a search field calls the API only after the user stops typing for 500 milliseconds.
 
-```
+```js
 export function debounce(callback, delay) {
   let timer;
 
@@ -752,7 +752,7 @@ export function debounce(callback, delay) {
 
 Test:
 
-```
+```js
 import { describe, it, expect, vi, afterEach } from "vitest";
 
 describe("debounce", () => {
@@ -796,7 +796,7 @@ A common solution is to create a reusable custom render function.
 
 ### **Example: custom render with providers**
 
-```
+```jsx
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -821,7 +821,7 @@ export function renderWithProviders(
 
 Now use:
 
-```
+```jsx
 it("renders the dashboard", () => {
   renderWithProviders(<Dashboard />);
 
@@ -865,7 +865,7 @@ Both tools can test complete browser workflows.
 
 Scenario: A user logs in and verifies the investment dashboard.
 
-```
+```js
 import { test, expect } from "@playwright/test";
 
 test("user can view investment dashboard", async ({ page }) => {
@@ -895,7 +895,7 @@ test("user can view investment dashboard", async ({ page }) => {
 
 The same user journey using Cypress:
 
-```
+```js
 describe("Investment Dashboard", () => {
   it("allows a user to log in", () => {
     cy.visit("/login");
@@ -922,7 +922,7 @@ describe("Investment Dashboard", () => {
 
 We can intercept an API request and provide a controlled response:
 
-```
+```js
 test("displays mocked investment data", async ({ page }) => {
   await page.route("**/api/investments", async (route) => {
     await route.fulfill({
@@ -987,7 +987,7 @@ Clean up the implementation while keeping all tests passing.
 
 **Step 1: Red – Write the test first**
 
-```
+```js
 import { describe, it, expect } from "vitest";
 import { validateInvestment } from "./validation";
 
@@ -1007,7 +1007,7 @@ Initially, the test fails because `validateInvestment` does not exist.
 
 **Step 2: Green – Implement the functionality**
 
-```
+```js
 export function validateInvestment(amount) {
   return (
     typeof amount === "number" &&
@@ -1058,7 +1058,7 @@ Common coverage metrics:
 
 Example:
 
-```
+```js
 export function calculateDiscount(amount, isPremium) {
   if (isPremium) {
     return amount * 0.20;
@@ -1072,7 +1072,7 @@ If your tests only cover `isPremium = true`, branch coverage is incomplete.
 
 You should test both branches:
 
-```
+```js
 it("applies premium discount", () => {
   expect(calculateDiscount(1000, true)).toBe(800);
 });
@@ -1104,7 +1104,7 @@ In an enterprise project, tests should execute automatically when developers pus
 
 A typical pipeline:
 
-```
+```text
 Developer commits code
          |
          v
@@ -1137,7 +1137,7 @@ Deploy
 
 Example GitHub Actions workflow for a Vite + Vitest project:
 
-```
+```yaml
 name: React CI
 
 on:
@@ -1221,7 +1221,7 @@ How would you design its testing strategy?
 
 Suppose your application has five steps:
 
-```
+```text
 Personal Details
       |
       v
@@ -1267,74 +1267,49 @@ This approach gives confidence in both individual business rules and the complet
 
 ### **Q1. What is the difference between unit, integration, and E2E testing?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Unit testing validates isolated functions or logic. Integration testing validates how multiple components and dependencies work together. E2E testing validates complete user workflows through a real browser.
 
-
-</details>
-
 ### **Q2. Why do we use React Testing Library instead of testing component state directly?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React Testing Library encourages testing through user-visible behavior. This makes tests less dependent on implementation details and more resilient when internal component structure changes.
 
-
-</details>
-
 ### **Q3. What is the difference between Jest and Vitest?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both provide test runners, assertions, and mocking capabilities. Jest is mature and widely adopted, while Vitest integrates closely with Vite and reuses its configuration and transformation pipeline.
 
-
-</details>
-
 ### **Q4. What is MSW and why is it useful?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 MSW intercepts network requests and provides controlled responses. It allows us to test the actual API service and component integration without depending on a live backend.
 
-
-</details>
-
 ### **Q5. What is the difference between **`getBy`**, **`queryBy`**, and **`findBy`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `getBy` finds an existing element or throws, `queryBy` returns `null` if an element is missing, and `findBy` waits asynchronously for an element to appear.
 
-
-</details>
-
 ### **Q6. How do you test API loading, success, empty, and error states?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use MSW to mock different HTTP responses and React Testing Library to verify the corresponding UI states, including loading indicators, successful data, empty messages, and error messages.
 
-
-</details>
-
 ### **Q7. How do you test a custom React hook?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use `renderHook` from React Testing Library's hooks API. I can verify the hook's returned values and state transitions, and provide wrapper components when it depends on Context or other providers.
 
 Example:
 
-```
+```js
 import { renderHook, act } from "@testing-library/react";
 import { useState } from "react";
 import { expect, it } from "vitest";
@@ -1359,58 +1334,35 @@ it("increments the counter", () => {
 });
 ```
 
-
-</details>
-
 ### **Q8. What is TDD?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 TDD is a test-first development approach following Red, Green, and Refactor. We first write a failing test, implement the minimum code to pass it, and then improve the implementation without breaking the tests.
 
-
-</details>
-
 ### **Q9. Is 100% code coverage necessary?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Not necessarily. Coverage indicates which code has been executed, but it does not measure whether tests verify the correct behavior. I prioritize business-critical functionality, edge cases, and meaningful assertions over chasing a coverage percentage.
 
-
-</details>
-
 ### **Q10. How do you prevent flaky E2E tests?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use stable selectors, automatic waiting, isolated test data, controlled API responses, proper cleanup, and browser traces to investigate failures. I avoid arbitrary timeouts and dependencies between tests.
 
-
-</details>
-
 ### **Q11. How do you test components that depend on Redux or React Router?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I create reusable test wrappers that provide the required store, router, and other providers. I configure the initial state and route for each test rather than mocking the entire application environment.
 
-
-</details>
-
 ### **Q12. How do you decide what should be mocked?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I mock external boundaries such as backend APIs, third-party services, and expensive infrastructure. I avoid mocking the internal implementation of the component being tested because that can make tests less representative of real behavior.
-
-
-</details>
 
 ## **14. Two-minute senior interview answer**
 

@@ -8,23 +8,19 @@ function show() {
 show.call(null);
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Strict mode:
 
-```
+```text
 null
 ```
 
 Non-strict mode:
 
-```
+```text
 window
 ```
 
 ---
-
-
-</details>
 

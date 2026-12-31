@@ -8,7 +8,7 @@
 2. Point out concretely what centralizing it costs versus buys: every modal open/close now round-trips through `dispatch` → reducer → `useSelector` re-render, for a value that never needs to survive a re-render, be time-traveled, or be read elsewhere. It also means anyone reading the `ui` slice in DevTools now sees noise unrelated to actual business state.
 3. Suggest reverting to local `useState` (or `useReducer` if a single modal has several intertwined UI states like "closed / confirming / submitting / error") in the component that owns each modal, and reserve the Redux `ui` slice for flags that genuinely need to be read from multiple, unrelated places (e.g., a global "app is offline" banner shown in several places).
 
-```javascript
+```jsx
 // Before: unnecessary global state for a local concern
 // ui/uiSlice.js
 reducers: {

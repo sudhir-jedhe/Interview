@@ -66,7 +66,7 @@ fetchWithTimeout("https://jsonplaceholder.typicode.com/todos/1", 100)
 
 ### **Expected Output:**
 
-```
+```text
 Aborted
 Error: The user aborted a request.
 ```

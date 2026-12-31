@@ -56,7 +56,7 @@ Because property descriptors live directly on the object holding them, `Object.f
 
 ### The Shallow Reference Trap
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ Frozen 'user' Object                                        │
 │  ├── name: "Alice" (writable: false, configurable: false)   │
@@ -253,7 +253,7 @@ In JavaScript, `Object.defineProperty` (and `Object.defineProperties`) allows yo
 
 ### Core Property Descriptors Breakdown
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    Property Descriptor Flags                │
 ├─────────────────┬───────────────────────────────────────────┤
@@ -392,7 +392,7 @@ There are four major approaches worth understanding:
 
 `Object.freeze()` prevents modifications to an object's own properties.
 
-```
+```js
 const user = Object.freeze({
   name: "Alice",
   age: 25
@@ -415,7 +415,7 @@ Conceptually, `Object.freeze()`:
 
 Example:
 
-```
+```js
 const user = Object.freeze({
   name: "Alice",
   age: 25
@@ -426,7 +426,7 @@ console.log(Object.getOwnPropertyDescriptor(user, "name"));
 
 Output:
 
-```
+```text
 {
   value: "Alice",
   writable: false,
@@ -437,14 +437,14 @@ Output:
 
 You can verify the frozen state:
 
-```
+```js
 console.log(Object.isFrozen(user)); // true
 console.log(Object.isExtensible(user)); // false
 ```
 
 ### **Important: Why is it shallow?**
 
-```
+```js
 const user = Object.freeze({
   name: "Alice",
   preferences: {
@@ -487,7 +487,7 @@ If you want to protect nested objects and arrays, you need to recursively freeze
 
 ### **Basic implementation**
 
-```
+```js
 function deepFreeze(obj) {
   Object.keys(obj).forEach((key) => {
     const value = obj[key];
@@ -523,7 +523,7 @@ This works for ordinary nested objects and arrays, but it has limitations.
 
 A more robust implementation uses `Reflect.ownKeys()` and `WeakSet`.
 
-```
+```js
 function deepFreeze(obj, seen = new WeakSet()) {
   if (
     obj === null ||
@@ -551,7 +551,7 @@ function deepFreeze(obj, seen = new WeakSet()) {
 
 Consider a circular object:
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -576,7 +576,7 @@ Therefore, `Reflect.ownKeys()` provides more complete own-property traversal.
 
 ### **Test circular references**
 
-```
+```js
 const user = {
   name: "Alice",
   preferences: {
@@ -614,7 +614,7 @@ The answer is **no**.
 
 ### **Edge case 1: **`Map`
 
-```
+```js
 const map = Object.freeze(
   new Map([["name", "Alice"]])
 );
@@ -630,7 +630,7 @@ Why?
 
 ### **Edge case 2: **`Set`
 
-```
+```js
 const set = Object.freeze(new Set([1, 2]));
 
 set.add(3);
@@ -642,7 +642,7 @@ The same issue applies to `Set`.
 
 ### **Edge case 3: **`Date`
 
-```
+```js
 const date = Object.freeze(new Date("2026-01-01"));
 
 date.setFullYear(2030);
@@ -654,7 +654,7 @@ Freezing a `Date` object does not prevent its built-in mutating methods from cha
 
 ### **Edge case 4: Typed arrays**
 
-```
+```js
 const numbers = new Uint8Array([10, 20, 30]);
 
 Object.freeze(numbers);
@@ -668,7 +668,7 @@ Do not assume a generic recursive freeze helper safely handles every typed array
 
 One improvement is to inspect property descriptors rather than directly reading `obj[key]`.
 
-```
+```js
 function deepFreeze(obj, seen = new WeakSet()) {
   if (
     obj === null ||
@@ -720,7 +720,7 @@ This is particularly important in React and Redux applications.
 
 Incorrect:
 
-```
+```js
 const user = {
   name: "Alice",
   age: 25
@@ -733,7 +733,7 @@ console.log(user);
 
 Correct:
 
-```
+```js
 const user = {
   name: "Alice",
   age: 25
@@ -752,7 +752,7 @@ The original object remains unchanged.
 
 ### **Example: Array update**
 
-```
+```js
 const users = ["Alice", "Bob"];
 
 const updatedUsers = [...users, "Charlie"];
@@ -778,7 +778,7 @@ console.log(updatedUsers);
 
 Example: Updating one user.
 
-```
+```js
 const users = [
   { id: 1, name: "Alice" },
   { id: 2, name: "Bob" }
@@ -795,7 +795,7 @@ console.log(updatedUsers);
 
 ### **Important: Spread is shallow**
 
-```
+```js
 const user = {
   name: "Alice",
   address: {
@@ -816,7 +816,7 @@ The spread operator copies only the top-level properties. The nested `address` o
 
 Correct nested update:
 
-```
+```js
 const updatedUser = {
   ...user,
   address: {
@@ -839,7 +839,7 @@ In larger React applications, deeply nested state updates can become difficult t
 
 Consider:
 
-```
+```js
 setUser((previousUser) => ({
   ...previousUser,
   address: {
@@ -860,7 +860,7 @@ Immer uses Proxy-based draft objects to let you write mutation-like code while p
 
 ### **Example**
 
-```
+```js
 import { produce } from "immer";
 
 const user = {
@@ -917,7 +917,7 @@ These three built-in methods are frequently compared in senior JavaScript interv
 
 ### **Example 1: **`Object.preventExtensions()`
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -933,7 +933,7 @@ console.log(user);
 
 ### **Example 2: **`Object.seal()`
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -949,7 +949,7 @@ console.log(user.name); // Bob
 
 ### **Example 3: **`Object.freeze()`
 
-```
+```js
 const user = {
   name: "Alice"
 };
@@ -993,7 +993,7 @@ A property descriptor defines how a property behaves.
 
 When defining a new property with `Object.defineProperty()`, omitted descriptor flags default to `false`.
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "role", {
@@ -1009,7 +1009,7 @@ console.log(
 
 Result:
 
-```
+```text
 {
   value: "Admin",
   writable: false,
@@ -1024,7 +1024,7 @@ Can we delete a property if it is read-only?
 
 Yes.
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "role", {
@@ -1050,7 +1050,7 @@ Explanation:
 
 ### **Scenario 2: **`writable: true`**, **`configurable: false`
 
-```
+```js
 const config = {};
 
 Object.defineProperty(config, "port", {
@@ -1077,7 +1077,7 @@ Explanation:
 
 ### **Scenario 3: **`enumerable: false`
 
-```
+```js
 const product = {};
 
 Object.defineProperties(product, {
@@ -1131,7 +1131,7 @@ One more senior-level detail: `writable` applies to data properties. Accessor pr
 
 Suppose an API returns account information:
 
-```
+```js
 const account = {
   id: 101,
   balance: 50000,
@@ -1145,7 +1145,7 @@ If multiple components share this object, accidental mutation can create difficu
 
 A development-time deep freeze can help identify such mistakes:
 
-```
+```js
 const accountData = deepFreeze(account);
 
 // This mutation fails in strict mode.
@@ -1164,7 +1164,7 @@ For production applications, choose the protection strategy carefully because fr
 
 Suppose a portfolio contains multiple investments.
 
-```
+```js
 const portfolio = {
   customer: "Alice",
   investments: [
@@ -1178,13 +1178,13 @@ We need to update the PPF amount.
 
 Incorrect:
 
-```
+```text
 portfolio.investments[1].amount = 25000;
 ```
 
 Correct:
 
-```
+```js
 const updatedPortfolio = {
   ...portfolio,
   investments: portfolio.investments.map((investment) =>
@@ -1205,7 +1205,7 @@ For example, `React.memo` performs shallow prop comparisons by default.
 
 Consider:
 
-```
+```js
 const UserDetails = React.memo(function UserDetails({ user }) {
   console.log("UserDetails rendered");
 
@@ -1215,7 +1215,7 @@ const UserDetails = React.memo(function UserDetails({ user }) {
 
 Incorrect parent update:
 
-```
+```text
 user.name = "Alex";
 setUser(user);
 ```
@@ -1224,7 +1224,7 @@ The same object reference is passed again. React may skip the state update becau
 
 Correct:
 
-```
+```js
 setUser((previousUser) => ({
   ...previousUser,
   name: "Alex"

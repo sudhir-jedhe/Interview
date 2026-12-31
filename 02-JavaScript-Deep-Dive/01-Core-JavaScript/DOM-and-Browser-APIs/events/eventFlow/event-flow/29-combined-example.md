@@ -34,8 +34,7 @@ function Card() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Delete User
@@ -49,7 +48,4 @@ Effects:
 ```
 
 ***
-
-
-</details>
 

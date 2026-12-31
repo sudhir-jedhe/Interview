@@ -118,10 +118,9 @@ numPromise2
 
 ### **Test Case 1 (All inputs resolve):**
 
-<details><summary>Show Expected Output</summary>
+> **Expected Output:**
 
-
-```
+```text
 2
 4
 6
@@ -133,17 +132,13 @@ success: [2, 4, 6, 8, 10]
 - The numbers are doubled, and the process occurs in batches of 3, as specified by the limit.
 - The first three items (`1, 2, 3`) are processed in parallel, then the next two items (`4, 5`) are processed after the first batch finishes.
 
-
-</details>
-
 ---
 
 ### **Test Case 2 (One of the tasks rejects):**
 
-<details><summary>Show Expected Output</summary>
+> **Expected Output:**
 
-
-```
+```text
 2
 4
 6
@@ -152,8 +147,6 @@ no success
 
 - The first two items (`1` and `2`) are processed successfully, but when the number `3` is doubled to `6`, the callback is called with an error (`callback(true)`), which causes the entire operation to reject.
   
-
-</details>
 
 ---
 

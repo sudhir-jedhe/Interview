@@ -6,7 +6,7 @@ In JavaScript, every object property is backed by an internal record called a **
 
 A property can be either a **Data Descriptor** or an **Accessor Descriptor**:
 
-```
+```text
                        ┌────────────────────────────┐
                        │    Property Descriptor     │
                        └─────────────┬──────────────┘

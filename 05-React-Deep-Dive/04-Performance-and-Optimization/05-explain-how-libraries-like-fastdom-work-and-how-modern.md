@@ -6,7 +6,7 @@ In modular applications (e.g., multiple React/Vue components or independent anal
 
 FastDOM prevents this by introducing a two-phase queue system backed by `requestAnimationFrame`:
 
-```
+```text
 fastdom.measure() ──▶ [ Read Queue  ] ──┐
                                         ├── Run All Reads First ──▶ Run All Writes Next
 fastdom.mutate()  ──▶ [ Write Queue ] ──┘  (inside single rAF frame)

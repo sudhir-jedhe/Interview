@@ -77,7 +77,7 @@ export const store = configureStore({
 
 This component uses `useSelector` to read from the Redux store and `useDispatch` to trigger actions.
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import {

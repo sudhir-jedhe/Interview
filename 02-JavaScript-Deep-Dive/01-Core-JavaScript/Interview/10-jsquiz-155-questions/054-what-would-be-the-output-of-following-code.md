@@ -9,12 +9,10 @@ arrB[0] = 42;
 console.log(arrA);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output will be `[0,1,2,3,4,5]`.
 
 The `slice` function copies all the elements of the array returning the new array. That's why
 `arrA` and `arrB` reference two completely different arrays.
-
-</details>
 

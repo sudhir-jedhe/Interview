@@ -2,7 +2,7 @@
 
 ### **Solution 1: AbortController**
 
-```
+```js
 let controller;
 
 async function searchEmployees(query) {

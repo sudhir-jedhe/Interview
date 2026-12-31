@@ -16,9 +16,7 @@ console.log(numb);
 3. 2
 4. (2,4,5)
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 5
-
-</details>
 

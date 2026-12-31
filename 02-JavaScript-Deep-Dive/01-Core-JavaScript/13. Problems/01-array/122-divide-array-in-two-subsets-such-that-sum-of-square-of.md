@@ -64,3 +64,4 @@ var N = arr.length;
 document.write(maxSquareSubsetSum(arr, N));
 
 // This code is contributed by todaysgaurav
+```

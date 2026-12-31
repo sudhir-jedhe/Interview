@@ -2,7 +2,7 @@
 
 ## Question 20. What’s the difference between `typeof` and `instanceof`?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 `typeof` is an operator that returns a string with the type of whatever you pass.
 
@@ -25,6 +25,4 @@ name instanceof String; // Output : true
 ```
 
 Ref Link: [http://stackoverflow.com/questions/2449254/what-is-the-instanceof-operator-in-javascript](http://stackoverflow.com/questions/2449254/what-is-the-instanceof-operator-in-javascript)
-
-</details>
 

@@ -133,7 +133,7 @@ React Hook Form provides **`FormProvider`** and **`useFormContext`** to solve th
 
 ## 1. How It Works
 
-```
+```text
                      ┌────────────────────────────────┐
                      │          <FormProvider>        │  (Provides React Hook Form Context)
                      └────────────────────────────────┘
@@ -674,7 +674,7 @@ React Hook Form provides **`FormProvider`** and **`useFormContext`** to solve th
 
 ## How It Works
 
-```
+```text
                      ┌────────────────────────────────┐
                      │          <FormProvider>        │  (Provides React Hook Form Context)
                      └────────────────────────────────┘

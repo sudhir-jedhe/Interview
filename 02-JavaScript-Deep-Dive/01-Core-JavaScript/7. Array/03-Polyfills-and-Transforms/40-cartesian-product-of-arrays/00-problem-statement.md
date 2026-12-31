@@ -39,8 +39,7 @@ const result = crossProduct([1, 2], ['a', 'b']);
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [[1, 'a'], [1, 'b'], [2, 'a'], [2, 'b']]
@@ -53,9 +52,6 @@ In this example, the Cartesian product of the two arrays `[1, 2]` and `['a', 'b'
 - `[2, 'a']`
 - `[2, 'b']`
 
-
-</details>
-
 ### Example 2
 
 ```javascript
@@ -63,8 +59,7 @@ const result2 = crossProduct([3, 4], [5, 6, 7]);
 console.log(result2);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [[3, 5], [3, 6], [3, 7], [4, 5], [4, 6], [4, 7]]
@@ -78,9 +73,6 @@ Here, the Cartesian product of `[3, 4]` and `[5, 6, 7]` produces six pairs:
 - `[4, 5]`
 - `[4, 6]`
 - `[4, 7]`
-
-
-</details>
 
 ### Efficiency Considerations
 

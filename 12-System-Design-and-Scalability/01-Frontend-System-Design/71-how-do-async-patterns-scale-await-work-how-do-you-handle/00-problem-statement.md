@@ -73,8 +73,7 @@ console.log("End");
 
 Assume `fetchData()` returns a Promise that resolves after one second.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -104,9 +103,6 @@ Step 2 [result]
 6. Resume async function through the microtask queue.
 
 **Interview point:** `await` does not block the JavaScript main thread. It suspends only the current async function.
-
-
-</details>
 
 ## **3. How do you handle errors in async/await?**
 

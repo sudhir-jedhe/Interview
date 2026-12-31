@@ -14,7 +14,7 @@ It's often used for creating larger structural elements or containers on the pag
 Typically used for sectioning the page into larger, independent parts (e.g., creating sections, sidebars, headers, footers).
 Example:
 
-```js
+```html
 <div class="container">
   <h1>Welcome to My Website</h1>
   <p>This is a section of content.</p>
@@ -29,7 +29,7 @@ It’s typically used to style small portions of content within a larger block o
 Since `<span>` does not cause a line break, it stays within the flow of surrounding text or inline elements.
 Example:
 
-```js
+```html
 <p>
   This is a <span class="highlight">highlighted</span> word in a sentence.
 </p>
@@ -49,7 +49,7 @@ You want to apply styles or manipulations to a small portion of inline content w
 You want to wrap text or inline elements for specific styling, like changing color or font style.
 **Example Combining `<div> and <span>:`**
 
-```js
+```html
 <div class="header">
   <h1>Welcome to My <span class="highlight">Awesome</span> Website</h1>
   <p>Find all the latest content below.</p>

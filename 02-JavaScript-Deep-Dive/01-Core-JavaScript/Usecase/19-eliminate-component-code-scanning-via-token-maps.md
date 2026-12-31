@@ -35,7 +35,7 @@ Extract design tokens (colors, spacing, typography, radii, elevation) into a tin
 
 In Micro Front-End architectures (e.g., Module Federation, Single-SPA), AI agents consume immense context trying to understand cross-MFE boundaries, shared dependencies, and remote routing states.
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │                  Host Shell (Orchestrator)              │
 └──────────────┬────────────────────────────┬──────────────┘

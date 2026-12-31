@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[classnames/](classnames/) · [deep Filter/](deep%20Filter/) · [utils/](utils/)
+[classnames/](classnames/README.md) · [deep Filter/](deep%20Filter/README.md) · [utils/](utils/)
 
 ## Study Sequence
 

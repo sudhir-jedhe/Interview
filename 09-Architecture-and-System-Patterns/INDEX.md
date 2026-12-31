@@ -8,19 +8,19 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 0 | 0% |
-| [01-OOP-Principles](01-OOP-Principles/) | 13 | 5 | 38% |
-| [02-Design-Patterns](02-Design-Patterns/) | 64 | 39 | 61% |
-| [03-MERN-Stack](03-MERN-Stack/) | 5 | 3 | 60% |
-| [04-Monolithic-Architecture](04-Monolithic-Architecture/) | 4 | 2 | 50% |
-| [05-Microservices](05-Microservices/) | 4 | 2 | 50% |
-| [06-Micro-Frontends](06-Micro-Frontends/) | 98 | 52 | 53% |
-| [07-Java-OOP](07-Java-OOP/) | 1 | 0 | 0% |
+| [01-OOP-Principles](01-OOP-Principles/README.md) | 13 | 5 | 38% |
+| [02-Design-Patterns](02-Design-Patterns/README.md) | 64 | 39 | 61% |
+| [03-MERN-Stack](03-MERN-Stack/README.md) | 5 | 3 | 60% |
+| [04-Monolithic-Architecture](04-Monolithic-Architecture/README.md) | 4 | 2 | 50% |
+| [05-Microservices](05-Microservices/README.md) | 4 | 2 | 50% |
+| [06-Micro-Frontends](06-Micro-Frontends/README.md) | 98 | 52 | 53% |
+| [07-Java-OOP](07-Java-OOP/README.md) | 1 | 0 | 0% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | — | 63 | Architecture, OOP, SOLID & Design Patterns — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | — | 64 | Architecture, OOP, SOLID & Design Patterns — Quick Cheat Sheet |
 | `01-OOP-Principles` | [README.md](01-OOP-Principles/README.md) | — | 7 | Study Guide: 01-OOP-Principles |
 | `01-OOP-Principles` | [15-2-16-solid-principles-in-javascript-and-react.md](01-OOP-Principles/solid-principles-js-react/15-2-16-solid-principles-in-javascript-and-react.md) | — | 19 | 2.16 – SOLID Principles in JavaScript and React: Enterprise-Level Examples |
 | `01-OOP-Principles` | [16-1-single-responsibility-principle-srp.md](01-OOP-Principles/solid-principles-js-react/16-1-single-responsibility-principle-srp.md) | ✅ | 259 | 1. Single Responsibility Principle (SRP) |
@@ -35,19 +35,19 @@
 | `01-OOP-Principles` | [25-s-o-l-i-d.md](01-OOP-Principles/solid-principles-js-react/25-s-o-l-i-d.md) | — | 13 | S O L I D |
 | `01-OOP-Principles` | [README.md](01-OOP-Principles/solid-principles-js-react/README.md) | — | 18 | SOLID Principles in JavaScript & React |
 | `02-Design-Patterns` | [00-CHEAT-SHEET.md](02-Design-Patterns/00-CHEAT-SHEET.md) | — | 11 | Design Patterns & Clean Code — Quick Cheat Sheet |
-| `02-Design-Patterns` | [01-why.md](02-Design-Patterns/01-why.md) | — | 217 | Why Use Design Patterns in JavaScript? |
+| `02-Design-Patterns` | [01-why.md](02-Design-Patterns/01-why.md) | — | 218 | Why Use Design Patterns in JavaScript? |
 | `02-Design-Patterns` | [02-what-are-dry-kiss-yagni-solid-principles.md](02-Design-Patterns/02-what-are-dry-kiss-yagni-solid-principles.md) | ✅ | 355 | 1. DRY (Don't Repeat Yourself) |
 | `02-Design-Patterns` | [03-backend-for-frontend.md](02-Design-Patterns/03-backend-for-frontend.md) | — | 90 | Why BFF (Backend for Frontend) is a Game-Changer |
 | `02-Design-Patterns` | [04-yagni-principle-in-javascript.md](02-Design-Patterns/04-yagni-principle-in-javascript.md) | ✅ | 252 | YAGNI Principle in JavaScript |
 | `02-Design-Patterns` | [05-frontend-dev-faq.md](02-Design-Patterns/05-frontend-dev-faq.md) | — | 188 | Roles & Career Structure |
-| `02-Design-Patterns` | [06-dry-principle-in-javascript.md](02-Design-Patterns/06-dry-principle-in-javascript.md) | ✅ | 1,141 | RY Principle in JavaScript |
+| `02-Design-Patterns` | [06-dry-principle-in-javascript.md](02-Design-Patterns/06-dry-principle-in-javascript.md) | ✅ | 1,137 | RY Principle in JavaScript |
 | `02-Design-Patterns` | [07-sold-principle.md](02-Design-Patterns/07-sold-principle.md) | ✅ | 1,657 | SOLID Principles in JavaScript |
 | `02-Design-Patterns` | [08-kiss-principle-in-javascript.md](02-Design-Patterns/08-kiss-principle-in-javascript.md) | ✅ | 1,561 | KISS Principle in JavaScript |
 | `02-Design-Patterns` | [09-how-to-select-design-patterns.md](02-Design-Patterns/09-how-to-select-design-patterns.md) | — | 37 | How to select Design Patterns |
 | `02-Design-Patterns` | [10-builderpattern.md](02-Design-Patterns/10-builderpattern.md) | ✅ | 90 | Fixed Version of Builder Pattern |
 | `02-Design-Patterns` | [11-react-architecture-convention.md](02-Design-Patterns/11-react-architecture-convention.md) | ✅ | 1,097 | 1. React naming conventions |
-| `02-Design-Patterns` | [01-builder-design-pattern-example-in-javascript.md](02-Design-Patterns/Builder%20design%20pattern/01-builder-design-pattern-example-in-javascript.md) | ✅ | 1,654 | Builder Design Pattern Example in JavaScript |
-| `02-Design-Patterns` | [01-breakdown-of-the-circuit-breaker-pattern.md](02-Design-Patterns/circuitBreaker/01-breakdown-of-the-circuit-breaker-pattern.md) | ✅ | 1,944 | Breakdown of the Circuit Breaker Pattern |
+| `02-Design-Patterns` | [01-builder-design-pattern-example-in-javascript.md](02-Design-Patterns/Builder%20design%20pattern/01-builder-design-pattern-example-in-javascript.md) | ✅ | 1,650 | Builder Design Pattern Example in JavaScript |
+| `02-Design-Patterns` | [01-breakdown-of-the-circuit-breaker-pattern.md](02-Design-Patterns/circuitBreaker/01-breakdown-of-the-circuit-breaker-pattern.md) | ✅ | 1,936 | Breakdown of the Circuit Breaker Pattern |
 | `02-Design-Patterns` | [26-2-17-clean-code-principles-in-javascript-and-react.md](02-Design-Patterns/clean-code-principles/26-2-17-clean-code-principles-in-javascript-and-react.md) | — | 16 | 2.17 – Clean Code Principles in JavaScript and React: DRY, KISS, YAGNI, Separation of Conc |
 | `02-Design-Patterns` | [27-1-dry-don-t-repeat-yourself.md](02-Design-Patterns/clean-code-principles/27-1-dry-don-t-repeat-yourself.md) | ✅ | 199 | 1. DRY – Don't Repeat Yourself |
 | `02-Design-Patterns` | [28-2-kiss-keep-it-simple-stupid.md](02-Design-Patterns/clean-code-principles/28-2-kiss-keep-it-simple-stupid.md) | ✅ | 125 | 2. KISS – Keep It Simple, Stupid |
@@ -57,11 +57,11 @@
 | `02-Design-Patterns` | [32-1000.md](02-Design-Patterns/clean-code-principles/32-1000.md) | ✅ | 60 | 1000 |
 | `02-Design-Patterns` | [33-6-refactoring-enterprise-react-applications.md](02-Design-Patterns/clean-code-principles/33-6-refactoring-enterprise-react-applications.md) | ✅ | 276 | 6. Refactoring Enterprise React Applications |
 | `02-Design-Patterns` | [34-8-how-clean-code-principles-work-together.md](02-Design-Patterns/clean-code-principles/34-8-how-clean-code-principles-work-together.md) | — | 33 | 8. How Clean Code principles work together |
-| `02-Design-Patterns` | [35-9-common-senior-level-interview-questions.md](02-Design-Patterns/clean-code-principles/35-9-common-senior-level-interview-questions.md) | — | 107 | 9. Common senior-level interview questions |
+| `02-Design-Patterns` | [35-9-common-senior-level-interview-questions.md](02-Design-Patterns/clean-code-principles/35-9-common-senior-level-interview-questions.md) | — | 67 | 9. Common senior-level interview questions |
 | `02-Design-Patterns` | [36-10-practical-interview-exercise.md](02-Design-Patterns/clean-code-principles/36-10-practical-interview-exercise.md) | — | 83 | 10. Practical interview exercise |
 | `02-Design-Patterns` | [37-11-interview-ready-answer-2-minute-explanation.md](02-Design-Patterns/clean-code-principles/37-11-interview-ready-answer-2-minute-explanation.md) | — | 42 | 11. Interview-ready answer (2-minute explanation) |
 | `02-Design-Patterns` | [README.md](02-Design-Patterns/clean-code-principles/README.md) | — | 19 | Clean Code Principles (DRY, KISS, YAGNI, SoC, Composition) |
-| `02-Design-Patterns` | [01-explanation-of-iterators-and-generators-in-javascript.md](02-Design-Patterns/Iterator%20design%20pattern/01-explanation-of-iterators-and-generators-in-javascript.md) | ✅ | 2,763 | Explanation of Iterators and Generators in JavaScript |
+| `02-Design-Patterns` | [01-explanation-of-iterators-and-generators-in-javascript.md](02-Design-Patterns/Iterator%20design%20pattern/01-explanation-of-iterators-and-generators-in-javascript.md) | ✅ | 2,739 | Explanation of Iterators and Generators in JavaScript |
 | `02-Design-Patterns` | [04-2-15-javascript-design-patterns-singleton-factory.md](02-Design-Patterns/js-design-patterns-5-pack/04-2-15-javascript-design-patterns-singleton-factory.md) | — | 21 | 2.15 – JavaScript Design Patterns: Singleton, Factory, Observer, Strategy, and Dependency  |
 | `02-Design-Patterns` | [05-1-singleton-pattern.md](02-Design-Patterns/js-design-patterns-5-pack/05-1-singleton-pattern.md) | ✅ | 188 | 1. Singleton Pattern |
 | `02-Design-Patterns` | [06-2-factory-pattern.md](02-Design-Patterns/js-design-patterns-5-pack/06-2-factory-pattern.md) | ✅ | 188 | 2. Factory Pattern |
@@ -69,7 +69,7 @@
 | `02-Design-Patterns` | [08-4-strategy-pattern.md](02-Design-Patterns/js-design-patterns-5-pack/08-4-strategy-pattern.md) | ✅ | 182 | 4. Strategy Pattern |
 | `02-Design-Patterns` | [09-5-dependency-injection-di.md](02-Design-Patterns/js-design-patterns-5-pack/09-5-dependency-injection-di.md) | ✅ | 241 | 5. Dependency Injection (DI) |
 | `02-Design-Patterns` | [10-6-comparison-of-all-five-design-patterns.md](02-Design-Patterns/js-design-patterns-5-pack/10-6-comparison-of-all-five-design-patterns.md) | — | 31 | 6. Comparison of all five design patterns |
-| `02-Design-Patterns` | [11-8-senior-react-developer-real-world-interview.md](02-Design-Patterns/js-design-patterns-5-pack/11-8-senior-react-developer-real-world-interview.md) | — | 49 | 8. Senior React Developer – Real-world interview scenarios |
+| `02-Design-Patterns` | [11-8-senior-react-developer-real-world-interview.md](02-Design-Patterns/js-design-patterns-5-pack/11-8-senior-react-developer-real-world-interview.md) | — | 41 | 8. Senior React Developer – Real-world interview scenarios |
 | `02-Design-Patterns` | [12-9-important-interview-comparison-strategy-vs.md](02-Design-Patterns/js-design-patterns-5-pack/12-9-important-interview-comparison-strategy-vs.md) | ✅ | 73 | 9. Important interview comparison: Strategy vs Factory vs Dependency Injection |
 | `02-Design-Patterns` | [13-10-interview-ready-answer-2-minute-explanation.md](02-Design-Patterns/js-design-patterns-5-pack/13-10-interview-ready-answer-2-minute-explanation.md) | — | 95 | 10. Interview-ready answer (2-minute explanation) |
 | `02-Design-Patterns` | [14-score-0-5.md](02-Design-Patterns/js-design-patterns-5-pack/14-score-0-5.md) | — | 9 | Score: 0/5 |
@@ -78,8 +78,8 @@
 | `02-Design-Patterns` | [math.md](02-Design-Patterns/Module%20Pattern/math.md) | — | 18 | export function add(x, y) { |
 | `02-Design-Patterns` | [module.md](02-Design-Patterns/Module%20Pattern/module.md) | ✅ | 1,486 | Module Pattern in JavaScript |
 | `02-Design-Patterns` | [01-publish-subscribe-pattern.md](02-Design-Patterns/Observer%20design%20pattern/01-publish-subscribe-pattern.md) | — | 36 | publish subscribe Pattern |
-| `02-Design-Patterns` | [02-observer-pattern-in-javascript.md](02-Design-Patterns/Observer%20design%20pattern/02-observer-pattern-in-javascript.md) | ✅ | 2,015 | Observer Pattern in JavaScript |
-| `02-Design-Patterns` | [01-what-is-prototype-in-javascript.md](02-Design-Patterns/Prototype%20design%20pattern/01-what-is-prototype-in-javascript.md) | ✅ | 1,600 | What is Prototype in JavaScript? |
+| `02-Design-Patterns` | [02-observer-pattern-in-javascript.md](02-Design-Patterns/Observer%20design%20pattern/02-observer-pattern-in-javascript.md) | ✅ | 2,007 | Observer Pattern in JavaScript |
+| `02-Design-Patterns` | [01-what-is-prototype-in-javascript.md](02-Design-Patterns/Prototype%20design%20pattern/01-what-is-prototype-in-javascript.md) | ✅ | 1,596 | What is Prototype in JavaScript? |
 | `02-Design-Patterns` | [01-props-drilling-problem.md](02-Design-Patterns/Provider%20design%20pattern/01-props-drilling-problem.md) | ✅ | 1,777 | Props Drilling Problem |
 | `02-Design-Patterns` | [01-observable-proxy.md](02-Design-Patterns/Proxy%20design%20pattern/01-observable-proxy.md) | ✅ | 84 | Explanation of the Code |
 | `02-Design-Patterns` | [02-cannot-extend-proxy-object.md](02-Design-Patterns/Proxy%20design%20pattern/02-cannot-extend-proxy-object.md) | ✅ | 106 | Your Example: Creating a Class that Returns a Proxy |
@@ -94,9 +94,9 @@
 | `02-Design-Patterns` | [README.md](02-Design-Patterns/README.md) | — | 65 | Study Guide: 02-Design-Patterns |
 | `02-Design-Patterns` | [01-file1.md](02-Design-Patterns/SingletonPattern/01-file1.md) | — | 8 | file1 |
 | `02-Design-Patterns` | [02-file2.md](02-Design-Patterns/SingletonPattern/02-file2.md) | — | 8 | file2 |
-| `02-Design-Patterns` | [03-historytracking.md](02-Design-Patterns/SingletonPattern/03-historytracking.md) | ✅ | 376 | Required Design Patterns |
+| `02-Design-Patterns` | [03-historytracking.md](02-Design-Patterns/SingletonPattern/03-historytracking.md) | ✅ | 372 | Required Design Patterns |
 | `02-Design-Patterns` | [04-explanation-of-the-code-examples.md](02-Design-Patterns/SingletonPattern/04-explanation-of-the-code-examples.md) | ✅ | 207 | Explanation of the Code Examples |
-| `02-Design-Patterns` | [05-singletonpattern.md](02-Design-Patterns/SingletonPattern/05-singletonpattern.md) | ✅ | 1,424 | Singleton Pattern in JavaScript & React |
+| `02-Design-Patterns` | [05-singletonpattern.md](02-Design-Patterns/SingletonPattern/05-singletonpattern.md) | ✅ | 1,420 | Singleton Pattern in JavaScript & React |
 | `02-Design-Patterns` | [README.md](02-Design-Patterns/SingletonPattern/README.md) | — | 15 | SingletonPattern |
 | `03-MERN-Stack` | [01-mern-auth-resume.md](03-MERN-Stack/01-mern-auth-resume.md) | ✅ | 1,496 | 🔐 MERN Stack – Auth + JWT + Role-Based Access Control |
 | `03-MERN-Stack` | [02-mern-resume-builder1.md](03-MERN-Stack/02-mern-resume-builder1.md) | ✅ | 5,471 | 🚀 MERN Stack Resume Builder – Complete Project |
@@ -109,7 +109,7 @@
 | `04-Monolithic-Architecture` | [README.md](04-Monolithic-Architecture/README.md) | — | 18 | Study Guide: 04-Monolithic-Architecture |
 | `05-Microservices` | [01-microservices-questions-you-should-revise-before.md](05-Microservices/01-microservices-questions-you-should-revise-before.md) | — | 44 | 20 Microservices questions you should revise before your next backend interview. |
 | `05-Microservices` | [02-microservices.md](05-Microservices/02-microservices.md) | ✅ | 122 | 1. What are microservices? |
-| `05-Microservices` | [03-microservices1.md](05-Microservices/03-microservices1.md) | ✅ | 2,821 | React + Microservices Architecture |
+| `05-Microservices` | [03-microservices1.md](05-Microservices/03-microservices1.md) | ✅ | 2,809 | React + Microservices Architecture |
 | `05-Microservices` | [README.md](05-Microservices/README.md) | — | 22 | Study Guide: 05-Microservices |
 | `06-Micro-Frontends` | [01-what-is-micro-frontend.md](06-Micro-Frontends/01-what-is-micro-frontend.md) | — | 0 | *(empty file)* |
 | `06-Micro-Frontends` | [02-what-is-the-difference-between-single-spa-framework-and.md](06-Micro-Frontends/02-what-is-the-difference-between-single-spa-framework-and.md) | ✅ | 116 | Architectural Core Differences |
@@ -124,7 +124,7 @@
 | `06-Micro-Frontends` | [11-how-do-you-share-state-like-auth-tokens-or-user-profile.md](06-Micro-Frontends/11-how-do-you-share-state-like-auth-tokens-or-user-profile.md) | ✅ | 263 | Cross-MFE State Sharing Strategies |
 | `06-Micro-Frontends` | [12-microfrontends-architectural-choices.md](06-Micro-Frontends/12-microfrontends-architectural-choices.md) | ✅ | 633 | 1. Integration: Module Federation |
 | `06-Micro-Frontends` | [13-microfrontend-what-is-a-micro-frontend.md](06-Micro-Frontends/13-microfrontend-what-is-a-micro-frontend.md) | ✅ | 919 | What is a Micro-Frontend? |
-| `06-Micro-Frontends` | [14-create-the-host-app.md](06-Micro-Frontends/14-create-the-host-app.md) | ✅ | 931 | Create the Host App |
+| `06-Micro-Frontends` | [14-create-the-host-app.md](06-Micro-Frontends/14-create-the-host-app.md) | ✅ | 932 | Create the Host App |
 | `06-Micro-Frontends` | [00-problem-statement.md](06-Micro-Frontends/15-microfrontends/00-problem-statement.md) | ✅ | 398 | Microfrontends are the future of web development. |
 | `06-Micro-Frontends` | [01-method-1-using-modern-module-federation-runtime.md](06-Micro-Frontends/15-microfrontends/01-method-1-using-modern-module-federation-runtime.md) | ✅ | 126 | Method 1: Using Modern Module Federation Runtime Engine (Recommended) |
 | `06-Micro-Frontends` | [02-method-2-webpack-5-promise-based-external.md](06-Micro-Frontends/15-microfrontends/02-method-2-webpack-5-promise-based-external.md) | ✅ | 87 | Method 2: Webpack 5 Promise-Based External Remotes (Legacy / Native Webpack) |
@@ -133,7 +133,7 @@
 | `06-Micro-Frontends` | [17-show-a-full-example-of-using-custom-browser-dom-events.md](06-Micro-Frontends/17-show-a-full-example-of-using-custom-browser-dom-events.md) | ✅ | 202 | Step 1: Create a Strongly-Typed Event Contract |
 | `06-Micro-Frontends` | [18-implementing-feature-flags-for-safe-production-deployments.md](06-Micro-Frontends/18-implementing-feature-flags-for-safe-production-deployments.md) | — | 87 | Implementing Feature Flags for Safe Production Deployments |
 | `06-Micro-Frontends` | [19-provide-a-code-example-showing-webpack-module-federation.md](06-Micro-Frontends/19-provide-a-code-example-showing-webpack-module-federation.md) | ✅ | 279 | Application Architecture |
-| `06-Micro-Frontends` | [20-interview.md](06-Micro-Frontends/20-interview.md) | ✅ | 144 | 1. Core Architectural Concepts |
+| `06-Micro-Frontends` | [20-interview.md](06-Micro-Frontends/20-interview.md) | ✅ | 122 | 1. Core Architectural Concepts |
 | `06-Micro-Frontends` | [21-interview1.md](06-Micro-Frontends/21-interview1.md) | — | 68 | interview1 |
 | `06-Micro-Frontends` | [CONTRIBUTING.md](06-Micro-Frontends/micro-frontend-admin-portal-main/CONTRIBUTING.md) | ✅ | 56 | Contributing |
 | `06-Micro-Frontends` | [MICROFRONTEND-CONCEPTS.md](06-Micro-Frontends/micro-frontend-admin-portal-main/docs/MICROFRONTEND-CONCEPTS.md) | ✅ | 152 | Micro-Frontend Concepts — What This Project Is (and Isn't) |

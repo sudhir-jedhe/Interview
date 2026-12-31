@@ -38,3 +38,4 @@ let allowVoting = customEveryUsingFilter(AgeInput, (age) => age >= 18);
 console.log(allowVoting);
 // false
 // false
+```

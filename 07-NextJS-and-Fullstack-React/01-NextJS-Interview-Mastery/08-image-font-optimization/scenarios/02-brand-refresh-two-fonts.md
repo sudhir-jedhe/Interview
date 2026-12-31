@@ -13,7 +13,7 @@ this weren't fixed properly.
 Move both onto `next/font` — Inter via `next/font/google`, the display font
 via `next/font/local` — eliminating both external font requests entirely.
 
-```
+```text
 fonts/
   BrandDisplay-Regular.woff2
   BrandDisplay-Bold.woff2

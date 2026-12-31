@@ -43,7 +43,7 @@ In standard ECMAScript modules (ESM), the browser operates in two primary phases
 
 2. **Evaluation:** Executes code bottom-up, starting from leaf dependencies and ending at the root entry point (`main.js`).
 
-```
+```text
 Standard ESM Evaluation Order (Bottom-Up):
 [config.js] ──▶ [app.js] ──▶ [analytics.js] ──▶ [main.js]
 (Config runs first, main runs last)

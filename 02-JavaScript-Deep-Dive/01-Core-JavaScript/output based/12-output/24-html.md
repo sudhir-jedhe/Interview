@@ -100,7 +100,7 @@ HTML5 expanded HTML from a document-markup specification into a full runtime app
 
 ### 7. Differences: `<script>`, `<script async>`, and `<script defer>`
 
-```
+```html
 Parsing HTML:     =======[  Blocked  ]===========>
 <script>:                [ Fetch + Run ]
 

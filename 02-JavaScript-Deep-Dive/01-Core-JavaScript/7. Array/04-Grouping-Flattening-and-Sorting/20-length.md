@@ -27,7 +27,7 @@ console.log(arr2.length);  // ?
 
 - **Output**:
 
-  ```
+  ```text
   3
   10
   ```
@@ -48,7 +48,7 @@ console.log(foo.length);  // ?
 
 - **Output**:
 
-  ```
+  ```text
   2
   ```
 
@@ -106,7 +106,7 @@ console.log(a[0], a[1], a[2]);  // ?
 
 - **Final Output**:
 
-  ```
+  ```text
   1
   4
   0

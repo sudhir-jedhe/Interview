@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2625: **Flatten Deeply Nes
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -34,9 +33,6 @@ var flat = function (arr, n) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

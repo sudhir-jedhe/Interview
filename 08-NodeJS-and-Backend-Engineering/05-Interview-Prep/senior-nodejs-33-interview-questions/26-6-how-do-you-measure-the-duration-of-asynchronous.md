@@ -1,7 +1,6 @@
 # **6. How do you measure the duration of asynchronous operations?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 We can measure the duration of asynchronous operations using Node.js's built-in `perf_hooks` module.
 
@@ -12,9 +11,6 @@ performance.now()
 ```
 
 It provides a high-resolution timestamp in milliseconds.
-
-
-</details>
 
 ### **Example 1: Measure API execution time**
 

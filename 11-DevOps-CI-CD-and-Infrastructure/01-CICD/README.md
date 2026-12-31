@@ -6,7 +6,7 @@
 ## Sub-Modules
 
 - [CI-Basics](CI-Basics/) (`2` notes)
-- [React-CI-CD](React-CI-CD/) (`32` notes)
+- [React-CI-CD](React-CI-CD/README.md) (`32` notes)
 
 ## Recommended Sequential Study Order
 

@@ -230,7 +230,7 @@ A more accurate explanation is:
 
 **JavaScript always passes arguments by value.** When an object is passed, the value being copied is an object reference.
 
-```
+```js
 const user1 = { name: "Alex" };
 
 const user2 = user1;
@@ -245,7 +245,7 @@ Both variables contain references to the same object.
 
 But consider reassignment:
 
-```
+```js
 let user1 = { name: "Alex" };
 
 function updateUser(user) {
@@ -264,7 +264,7 @@ This is called **pass-by-value of an object reference**, not pass-by-reference.
 
 ### **B. Primitive values are immutable**
 
-```
+```js
 let name = "Alex";
 
 name.toUpperCase();
@@ -277,7 +277,7 @@ String methods return new strings. They do not modify the original string.
 
 However, a variable holding a primitive can be reassigned:
 
-```
+```js
 let age = 25;
 
 age = 30;
@@ -290,7 +290,7 @@ Remember: primitive values are immutable; variables holding them are not necessa
 
 ### **C. **`null`** is a primitive despite **`typeof null`
 
-```
+```js
 console.log(typeof null);
 // object
 
@@ -304,7 +304,7 @@ Although `typeof null` returns `"object"`, `null` is a primitive value according
 
 These are all objects:
 
-```
+```js
 const user = {};
 const numbers = [];
 const date = new Date();
@@ -331,7 +331,7 @@ Functions are callable objects, but `typeof` identifies them as `"function"`.
 
 Strings are immutable sequences of UTF-16 code units.
 
-```
+```js
 const message = "Hello JavaScript";
 
 // Length
@@ -359,7 +359,7 @@ console.log(message); // Hello JavaScript
 
 JavaScript uses IEEE 754 double-precision floating-point numbers for its standard Number type.
 
-```
+```js
 // Floating-point precision issue
 console.log(0.1 + 0.2);
 // 0.30000000000000004
@@ -391,7 +391,7 @@ console.log(Number.isNaN(NaN));
 
 BigInt is useful when integer values exceed the safe integer range of Number.
 
-```
+```js
 const numberValue = 9007199254740991;
 const bigIntValue = 9007199254740993n;
 
@@ -404,7 +404,7 @@ console.log(bigIntValue);
 
 Important differences:
 
-```
+```js
 console.log(10n + 20n);
 // 30n
 
@@ -422,7 +422,7 @@ console.log(10n / 3n);
 
 **Important:** `JSON.stringify()` does not serialize BigInt by default.
 
-```
+```js
 const data = { amount: 100n };
 
 // JSON.stringify(data); // TypeError
@@ -432,7 +432,7 @@ const data = { amount: 100n };
 
 Boolean represents logical values: `true` and `false`.
 
-```
+```js
 const isAuthenticated = true;
 const isAdmin = false;
 
@@ -448,7 +448,7 @@ console.log(!isAuthenticated);
 
 An important distinction is Boolean values versus truthy/falsy values.
 
-```
+```js
 console.log(Boolean("Hello")); // true
 console.log(Boolean(100));     // true
 console.log(Boolean([]));      // true
@@ -467,7 +467,7 @@ console.log(Boolean(NaN));       // false
 
 `undefined` commonly indicates that a value has not been assigned or is unavailable.
 
-```
+```js
 // Uninitialized variable
 let age;
 console.log(age); // undefined
@@ -486,7 +486,7 @@ console.log(greet()); // undefined
 
 Other examples:
 
-```
+```js
 function calculate() {
   // No explicit return
 }
@@ -506,7 +506,7 @@ console.log(users[10]);
 - Reading an undeclared variable normally causes a `ReferenceError`.
 - `typeof` an undeclared identifier returns `"undefined"`.
 
-```
+```js
 console.log(typeof unknownVariable);
 // undefined
 
@@ -518,7 +518,7 @@ console.log(typeof unknownVariable);
 
 `null` represents an intentional absence of a value.
 
-```
+```js
 let selectedUser = null;
 
 // Assign an object later
@@ -530,7 +530,7 @@ console.log(selectedUser.name);
 
 A common interview comparison:
 
-```
+```js
 console.log(null == undefined);
 // true
 
@@ -540,7 +540,7 @@ console.log(null === undefined);
 
 Use strict equality when checking for null:
 
-```
+```js
 if (selectedUser === null) {
   console.log("No user selected");
 }
@@ -552,7 +552,7 @@ if (selectedUser === null) {
 
 Symbol creates unique primitive identifiers, often useful for object property keys.
 
-```
+```js
 const id1 = Symbol("id");
 const id2 = Symbol("id");
 
@@ -562,7 +562,7 @@ console.log(id1 === id2);
 
 Symbol properties are not included in ordinary string-key enumeration:
 
-```
+```js
 const id = Symbol("userId");
 
 const user = {
@@ -584,7 +584,7 @@ console.log(user[id]);
 
 Global Symbol registry:
 
-```
+```js
 const first = Symbol.for("app.id");
 const second = Symbol.for("app.id");
 
@@ -599,7 +599,7 @@ console.log(Symbol.keyFor(first));
 
 Objects store collections of properties and can contain nested data and behavior.
 
-```
+```js
 const employee = {
   name: "Alex",
   role: "Developer",
@@ -614,7 +614,7 @@ console.log(employee.address.city);
 
 Objects are mutable:
 
-```
+```js
 employee.role = "Senior Developer";
 
 console.log(employee.role);
@@ -623,7 +623,7 @@ console.log(employee.role);
 
 `const` does not make an object immutable:
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -635,7 +635,7 @@ user.name = "John"; // Allowed
 
 To prevent certain mutations, JavaScript provides:
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -655,7 +655,7 @@ Note that `Object.freeze()` is shallow by default. Nested objects are not automa
 
 The `typeof` operator identifies the type category of a value.
 
-```
+```js
 console.log(typeof "Hello");       // string
 console.log(typeof 100);           // number
 console.log(typeof 100n);          // bigint
@@ -670,7 +670,7 @@ console.log(typeof function () {}); // function
 
 ### **How to check arrays and null correctly**
 
-```
+```js
 const values = [];
 
 console.log(typeof values);
@@ -704,7 +704,7 @@ Prefer `Array.isArray()` to identify arrays.
 
 Example of primitive copying:
 
-```
+```js
 let a = 10;
 let b = a;
 
@@ -716,7 +716,7 @@ console.log(b); // 20
 
 Example of object reference sharing:
 
-```
+```js
 const a = { value: 10 };
 const b = a;
 
@@ -728,7 +728,7 @@ console.log(b.value); // 20
 
 Object comparison:
 
-```
+```js
 console.log({} === {}); 
 // false
 
@@ -747,7 +747,7 @@ Understanding JavaScript data types is especially important when handling API re
 
 **Scenario 1: API returns null**
 
-```
+```js
 const user = null;
 
 const userName = user?.name ?? "Guest";
@@ -758,7 +758,7 @@ console.log(userName);
 
 **Scenario 2: API returns an empty array**
 
-```
+```js
 const users = [];
 
 if (Array.isArray(users) && users.length === 0) {
@@ -768,7 +768,7 @@ if (Array.isArray(users) && users.length === 0) {
 
 **Scenario 3: Handle undefined API properties**
 
-```
+```js
 const response = {
   user: {
     name: "Alex"
@@ -783,7 +783,7 @@ console.log(email);
 
 **Scenario 4: Avoid truthiness mistakes**
 
-```
+```js
 const accountBalance = 0;
 
 // Incorrect: 0 is falsy

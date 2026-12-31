@@ -19,8 +19,7 @@ const obj = {
 };
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 {
@@ -31,9 +30,6 @@ const obj = {
 ```
 
 Since `"apple"` occurs twice, we store both original keys in an array.
-
-
-</details>
 
 ## **2. Solution using **`reduce()`** (recommended)**
 
@@ -60,8 +56,7 @@ const obj = {
 console.log(invertObject(obj));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -70,9 +65,6 @@ console.log(invertObject(obj));
   orange: ["c"]
 }
 ```
-
-
-</details>
 
 ## **3. Explanation step by step**
 

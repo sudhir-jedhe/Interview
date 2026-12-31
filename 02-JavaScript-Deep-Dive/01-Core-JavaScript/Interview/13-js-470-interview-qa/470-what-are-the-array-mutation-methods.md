@@ -43,7 +43,8 @@ function Vehicle(model, color, year, country) {
 - 3: null
 - 4: {model: "Honda", color: "white", year: "2010", country: "UK"}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -51,7 +52,6 @@ function Vehicle(model, color, year, country) {
 The function declarations are hoisted similar to any variables. So the placement for `Vehicle` function declaration doesn't make any difference.
 
 </p>
-</details>
 
 ---
 
@@ -75,7 +75,8 @@ console.log(foo(), typeof x, typeof y);
 - 3: 1, undefined and number
 - 4: 1, number and number
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -91,7 +92,6 @@ x = window.y;
 Since the block scoped variable x is undefined outside of the function, the type will be undefined too. Whereas the global variable `y` is available outside the function, the value is 0 and type is number.
 
 </p>
-</details>
 
 ---
 
@@ -115,7 +115,8 @@ main();
 - 3: A and C
 - 4: A, C and B
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -132,7 +133,6 @@ The statements order is based on the event loop mechanism. The order of statemen
 8. The `console.log` for B is added to the stack and display on the console.
 
 </p>
-</details>
 
 ---
 
@@ -147,7 +147,8 @@ console.log(0.1 + 0.2 === 0.3);
 - 1: false
 - 2: true
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -156,7 +157,6 @@ This is due to the float point math problem. Since the floating point numbers ar
 You can find more details about the explanation here [0.30000000000000004.com/](https://0.30000000000000004.com/)
 
 </p>
-</details>
 
 ---
 
@@ -177,7 +177,8 @@ console.log(y);
 - 3: ReferenceError
 - 4: 1undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -200,7 +201,6 @@ console.log(y);
 **Note:** It returns 1object for MS Edge browser
 
 </p>
-</details>
 
 ---
 
@@ -223,7 +223,8 @@ console.log(foo());
 - 3: Undefined
 - 4: SyntaxError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -242,7 +243,6 @@ console.log(foo()); // {message: "Hello World"}
 ```
 
 </p>
-</details>
 
 ---
 
@@ -263,7 +263,8 @@ console.log(myChars.length);
 - 3: [empty, 'b', 'c', 'd'], undefined, 4
 - 4: [null, 'b', 'c', 'd'], undefined, 4
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -272,7 +273,6 @@ The `delete` operator will delete the object property but it will not reindex th
 If you try to print myChars then you can observe that it doesn't set an undefined value, rather the property is removed from the array. The newer versions of Chrome use `empty` instead of `undefined` to make the difference a bit clearer.
 
 </p>
-</details>
 
 ---
 
@@ -297,7 +297,8 @@ console.log(array3);
 - 3: [null × 3], [null × 2, 100], [null × 3]
 - 4: [], [100], []
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -306,7 +307,6 @@ The latest chrome versions display `sparse array`(they are filled with holes) us
 **Note:** The latest version of FF displays `n empty slots` notation.
 
 </p>
-</details>
 
 ---
 
@@ -337,7 +337,8 @@ console.log(obj.prop3());
 - 3: 0, { return 1 }, { return 2 }
 - 4: 0, 1, undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -345,7 +346,6 @@ console.log(obj.prop3());
 ES6 provides method definitions and property shorthands for objects. So both prop2 and prop3 are treated as regular function values.
 
 </p>
-</details>
 
 ---
 
@@ -363,7 +363,8 @@ console.log(3 > 2 > 1);
 - 3: SyntaxError, SyntaxError,
 - 4: false, false
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -384,7 +385,6 @@ Whereas the second statement follows the below order,
 4. False
 
 </p>
-</details>
 
 ---
 
@@ -404,7 +404,8 @@ printNumbers(1, 2, 3);
 - 3: SyntaxError: Duplicate parameter name not allowed in this context
 - 4: 1, 2, 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -415,7 +416,6 @@ The value of the first parameter is mapped to the third argument which is passed
 **Note:** In strict mode, duplicate parameters will throw a Syntax Error.
 
 </p>
-</details>
 
 ---
 
@@ -435,7 +435,8 @@ printNumbersArrow(1, 2, 3);
 - 3: SyntaxError: Duplicate parameter name not allowed in this context
 - 4: 1, 2, 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -443,7 +444,6 @@ printNumbersArrow(1, 2, 3);
 Unlike regular functions, the arrow functions doesn't not allow duplicate parameters in either strict or non-strict mode. So you can see `SyntaxError` in the console.
 
 </p>
-</details>
 
 ---
 
@@ -461,7 +461,8 @@ console.log(arrowFunc(1, 2, 3));
 - 3: undefined
 - 4: null
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -485,7 +486,6 @@ console.log(arrowFunc(1, 2, 3));
 ```
 
 </p>
-</details>
 
 ---
 
@@ -501,7 +501,8 @@ console.log(String.prototype.trimLeft.name === "trimStart");
 - 1: True, False
 - 2: False, True
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -509,7 +510,6 @@ console.log(String.prototype.trimLeft.name === "trimStart");
 In order to be consistent with functions like `String.prototype.padStart`, the standard method name for trimming the whitespaces is considered as `trimStart`. Due to web web compatibility reasons, the old method name 'trimLeft' still acts as an alias for 'trimStart'. Hence, the prototype for 'trimLeft' is always 'trimStart'
 
 </p>
-</details>
 
 ---
 
@@ -526,7 +526,8 @@ console.log(Math.max());
 - 3: 0
 - 4: -Infinity
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -535,7 +536,6 @@ console.log(Math.max());
 **Note:** Zero number of arguments is a valid case.
 
 </p>
-</details>
 
 ---
 
@@ -553,7 +553,8 @@ console.log(10 == [[[[[[[10]]]]]]]);
 - 3: False, False
 - 4: False, True
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -567,7 +568,6 @@ As per the comparison algorithm in the ECMAScript specification(ECMA-262), the a
 So it doesn't matter about number brackets([]) around the number, it is always converted to a number in the expression.
 
 </p>
-</details>
 
 ---
 
@@ -585,7 +585,8 @@ console.log(10 - "10");
 - 3: 1010, 10-10
 - 4: NaN, NaN
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -593,7 +594,6 @@ console.log(10 - "10");
 The concatenation operator(+) is applicable for both number and string types. So if any operand is string type then both operands concatenated as strings. Whereas subtract(-) operator tries to convert the operands as number type.
 
 </p>
-</details>
 
 ---
 
@@ -615,7 +615,8 @@ if ([0]) {
 - 3: False, I'm True
 - 4: False, I'm False
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -623,7 +624,6 @@ if ([0]) {
 In comparison operators, the expression `[0]` converted to Number([0].valueOf().toString()) which is resolved to false. Whereas `[0]` just becomes a truthy value without any conversion because there is no comparison operator.
 
 </p>
-</details>
 
 #### 19. What is the output of below code
 
@@ -636,7 +636,8 @@ console.log([1, 2] + [3, 4]);
 - 3: SyntaxError
 - 4: 1,23,4
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -644,7 +645,6 @@ console.log([1, 2] + [3, 4]);
 The + operator is not meant or defined for arrays. So it converts arrays into strings and concatenates them.
 
 </p>
-</details>
 
 ---
 
@@ -665,7 +665,8 @@ console.log(browser);
 - 3: [1, 2, 3, 4], ["F", "i", "r", "e", "o", "x"]
 - 4: {1, 1, 2, 3, 4}, {"F", "i", "r", "e", "f", "o", "x"}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -673,7 +674,6 @@ console.log(browser);
 Since `Set` object is a collection of unique values, it won't allow duplicate values in the collection. At the same time, it is case sensitive data structure.
 
 </p>
-</details>
 
 ---
 
@@ -688,7 +688,8 @@ console.log(NaN === NaN);
 - 1: True
 - 2: False
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -696,7 +697,6 @@ console.log(NaN === NaN);
 JavaScript follows IEEE 754 spec standards. As per this spec, NaNs are never equal for floating-point numbers.
 
 </p>
-</details>
 
 ---
 
@@ -714,7 +714,8 @@ console.log(numbers.indexOf(NaN));
 - 3: SyntaxError
 - 4: -1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -730,7 +731,6 @@ console.log(numbers.includes(NaN)); // true
 ```
 
 </p>
-</details>
 
 ---
 
@@ -748,7 +748,8 @@ console.log(a, b);
 - 3: SyntaxError
 - 4: 1, [2, 3, 4]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -762,7 +763,6 @@ console.log(a, b); // 1, [2, 3, 4, 5]
 ```
 
 </p>
-</details>
 
 ---
 
@@ -782,7 +782,8 @@ console.log(func());
 - 3: SyntaxError
 - 4: Promise {\<rejected\>: 10}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -796,7 +797,6 @@ function func() {
 ```
 
 </p>
-</details>
 
 ---
 
@@ -816,7 +816,8 @@ console.log(func());
 - 3: SyntaxError
 - 4: Promise {\<resolved\>: undefined}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -830,7 +831,6 @@ function func() {
 ```
 
 </p>
-</details>
 
 ---
 
@@ -862,7 +862,8 @@ processArray([1, 2, 3, 4]);
 - 3: 4, 4, 4, 4
 - 4: 4, 3, 2, 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -870,8 +871,6 @@ processArray([1, 2, 3, 4]);
 Even though “processArray” is an async function, the anonymous function that we use for `forEach` is synchronous. If you use await inside a synchronous function then it throws a syntax error.
 
 </p>
-
-</details>
 
 ---
 
@@ -903,7 +902,8 @@ process([1, 2, 3, 5]);
 - 3: Process completed! and 5 5 5 5
 - 4: Process completed! and 1 2 3 5
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -922,7 +922,6 @@ async function processArray(array) {
 ```
 
 </p>
-</details>
 
 ---
 
@@ -941,7 +940,8 @@ console.log(set);
 - 3: Set(5) {"+0", "-0", NaN, undefined, NaN}
 - 4: Set(4) {"+0", NaN, undefined, NaN}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -952,7 +952,6 @@ Set has few exceptions from equality check,
 2. Both +0 and -0 considered as different values
 
 </p>
-</details>
 
 ---
 
@@ -975,7 +974,8 @@ console.log(sym1 === sym2, sym3 === sym4);
 - 3: false, true
 - 4: false, false
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -988,8 +988,6 @@ Symbol follows below conventions,
 **Note:** The symbol description is just useful for debugging purposes.
 
 </p>
-
-</details>
 
 ---
 
@@ -1007,7 +1005,8 @@ console.log(sym1);
 - 3: Symbol('one')
 - 4: Symbol
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1015,8 +1014,6 @@ console.log(sym1);
 `Symbol` is a just a standard function and not an object constructor(unlike other primitives new Boolean, new String and new Number). So if you try to call it with the new operator will result in a TypeError
 
 </p>
-
-</details>
 
 ---
 
@@ -1046,7 +1043,8 @@ if (!typeof myString === "number") {
 - 3: It is not a string!, It is a number!
 - 4: It is a string!, It is a number!
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -1055,19 +1053,17 @@ The return value of `typeof myNumber` or `typeof myString` is always a truthy va
 
 To make the ! operator operate on the equality expression, one needs to add parentheses:
 
-```
+```text
 if (!(typeof myNumber === "string"))
 ```
 
 Or simply use the inequality operator:
 
-```
+```text
 if (typeof myNumber !== "string")
 ```
 
 </p>
-
-</details>
 
 ---
 
@@ -1089,7 +1085,8 @@ console.log(
 - 3: {"myArray":['one', null,null,null]}, "{ [Symbol.for('one')]: 'one' }, [Symbol.for('one')]"
 - 4: {"myArray":['one', undefined, function(){}, Symbol('')]}, {}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1100,8 +1097,6 @@ The symbols has below constraints,
 2. All Symbol-keyed properties will be completely ignored. Hence it returns an empty object({}).
 
 </p>
-
-</details>
 
 ---
 
@@ -1129,7 +1124,8 @@ new B();
 - 1: A, A
 - 2: A, B
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1137,8 +1133,6 @@ new B();
 Using constructors, `new.target` refers to the constructor (points to the class definition of class which is initialized) that was directly invoked by new. This also applies to the case if the constructor is in a parent class and was delegated from a child constructor.
 
 </p>
-
-</details>
 
 ---
 
@@ -1156,7 +1150,8 @@ console.log(x, y, z);
 - 3: 1, [2], 3
 - 4: SyntaxError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -1164,8 +1159,6 @@ console.log(x, y, z);
 It throws a syntax error because the rest element should not have a trailing comma. You should always consider using a rest operator as the last element.
 
 </p>
-
-</details>
 
 ---
 
@@ -1185,7 +1178,8 @@ console.log(y);
 - 3: 10, undefined
 - 4: 30, undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1196,8 +1190,6 @@ The object property follows below rules,
 2. The property assigned a default value when the retrieved value is `undefined`
 
 </p>
-
-</details>
 
 ---
 
@@ -1218,7 +1210,8 @@ area();
 - 3: undefined
 - 4: 0
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1249,8 +1242,6 @@ area();
 
 </p>
 
-</details>
-
 ---
 
 **[⬆ Back to Top](#table-of-contents)**
@@ -1273,7 +1264,8 @@ console.log(name);
 - 3: undefined
 - 4: John
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1281,8 +1273,6 @@ console.log(name);
 It is possible to combine Array and Object destructuring. In this case, the third element in the array props accessed first followed by name property in the object.
 
 </p>
-
-</details>
 
 ---
 
@@ -1306,7 +1296,8 @@ checkType(null);
 - 3: number, number, string, object
 - 4: number, number, number, number
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -1319,8 +1310,6 @@ Hence, the result of function calls categorized as below,
 2. The type of '' and null values are string and object type respectively.
 
 </p>
-
-</details>
 
 ---
 
@@ -1341,7 +1330,8 @@ console.log(add("Apple"));
 - 1: ['Orange'], ['Orange', 'Apple']
 - 2: ['Orange'], ['Apple']
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1349,8 +1339,6 @@ console.log(add("Apple"));
 Since the default argument is evaluated at call time, a new object is created each time the function is called. So in this case, the new array is created and an element pushed to the default empty array.
 
 </p>
-
-</details>
 
 ---
 
@@ -1370,7 +1358,8 @@ greet("Hello", "John", "Good morning!");
 - 1: SyntaxError
 - 2: ['Hello', 'John', 'Hello John'], ['Hello', 'John', 'Good morning!']
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1378,8 +1367,6 @@ greet("Hello", "John", "Good morning!");
 Since parameters defined earlier are available to later default parameters, this code snippet doesn't throw any error.
 
 </p>
-
-</details>
 
 ---
 
@@ -1399,7 +1386,8 @@ outer();
 - 1: ReferenceError
 - 2: Inner
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1407,8 +1395,6 @@ outer();
 The functions and variables declared in the function body cannot be referred from default value parameter initializers. If you still try to access, it throws a run-time ReferenceError(i.e, `inner` is not defined).
 
 </p>
-
-</details>
 
 ---
 
@@ -1430,7 +1416,8 @@ myFun(1, 2);
 - 3: [3, 4, 5], []
 - 4: [3, 4, 5], [undefined]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -1438,8 +1425,6 @@ myFun(1, 2);
 The rest parameter is used to hold the remaining parameters of a function and it becomes an empty array if the argument is not provided.
 
 </p>
-
-</details>
 
 ---
 
@@ -1458,7 +1443,8 @@ console.log(array);
 - 3: []
 - 4: ['key']
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1466,8 +1452,6 @@ console.log(array);
 Spread syntax can be applied only to iterable objects. By default, Objects are not iterable, but they become iterable when used in an Array, or with iterating functions such as `map(), reduce(), and assign()`. If you still try to do it, it still throws `TypeError: obj is not iterable`.
 
 </p>
-
-</details>
 
 ---
 
@@ -1490,7 +1474,8 @@ console.log(myGenObj.next().value);
 - 3: SyntaxError
 - 4: TypeError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -1498,8 +1483,6 @@ console.log(myGenObj.next().value);
 Generators are not constructible type. But if you still proceed to do, there will be an error saying "TypeError: myGenFunc is not a constructor"
 
 </p>
-
-</details>
 
 ---
 
@@ -1525,7 +1508,8 @@ console.log(myGenObj.next());
 - 3: { value: 1, done: false }, { value: 2, done: true }, { value: 3, done: true }
 - 4: { value: 1, done: false }, { value: 2, done: false }, { value: 3, done: true }
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1533,8 +1517,6 @@ console.log(myGenObj.next());
 A return statement in a generator function will make the generator finish. If a value is returned, it will be set as the value property of the object and done property to true. When a generator is finished, subsequent next() calls return an object of this form: `{value: undefined, done: true}`.
 
 </p>
-
-</details>
 
 ---
 
@@ -1563,7 +1545,8 @@ for (const value of myGenerator) {
 - 3: 1 and 1
 - 4: 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -1571,8 +1554,6 @@ for (const value of myGenerator) {
 The generator should not be re-used once the iterator is closed. i.e, Upon exiting a loop(on completion or using break & return), the generator is closed and trying to iterate over it again does not yield any more results. Hence, the second loop doesn't print any value.
 
 </p>
-
-</details>
 
 ---
 
@@ -1588,7 +1569,8 @@ console.log(num);
 - 1: SyntaxError
 - 2: 38
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1596,8 +1578,6 @@ console.log(num);
 If you use an invalid number(outside of 0-7 range) in the octal literal, JavaScript will throw a SyntaxError. In ES5, it treats the octal literal as a decimal number.
 
 </p>
-
-</details>
 
 ---
 
@@ -1627,7 +1607,8 @@ class Square {
 - 1: 100
 - 2: ReferenceError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1637,8 +1618,6 @@ Unlike function declarations, class declarations are not hoisted. i.e, First You
 **Note:** Class expressions also applies to the same hoisting restrictions of class declarations.
 
 </p>
-
-</details>
 
 ---
 
@@ -1670,7 +1649,8 @@ console.log(run());
 - 3: SyntaxError
 - 4: Window, Window
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -1678,8 +1658,6 @@ console.log(run());
 When a regular or prototype method is called without a value for **this**, the methods return an initial this value if the value is not undefined. Otherwise global window object will be returned. In our case, the initial `this` value is undefined so both methods return window objects.
 
 </p>
-
-</details>
 
 ---
 
@@ -1714,7 +1692,8 @@ console.log(car.start());
 - 3: BMW car started, BMW vehicle started
 - 4: BMW car started, BMW car started
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -1722,8 +1701,6 @@ console.log(car.start());
 The super keyword is used to call methods of a superclass. Unlike other languages the super invocation doesn't need to be a first statement. i.e, The statements will be executed in the same order of code.
 
 </p>
-
-</details>
 
 ---
 
@@ -1742,7 +1719,8 @@ console.log(USER.age);
 - 3: Uncaught TypeError
 - 4: SyntaxError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1750,8 +1728,6 @@ console.log(USER.age);
 Even though we used constant variables, the content of it is an object and the object's contents (e.g properties) can be altered. Hence, the change is going to be valid in this case.
 
 </p>
-
-</details>
 
 ---
 
@@ -1766,7 +1742,8 @@ console.log("🙂" === "🙂");
 - 1: false
 - 2: true
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1774,8 +1751,6 @@ console.log("🙂" === "🙂");
 Emojis are unicodes and the unicode for smile symbol is "U+1F642". The unicode comparison of same emojies is equivalent to string comparison. Hence, the output is always true.
 
 </p>
-
-</details>
 
 ---
 
@@ -1792,7 +1767,8 @@ console.log(typeof typeof typeof true);
 - 3: NaN
 - 4: number
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1800,8 +1776,6 @@ console.log(typeof typeof typeof true);
 The typeof operator on any primitive returns a string value. So even if you apply the chain of typeof operators on the return value, it is always string.
 
 </p>
-
-</details>
 
 ---
 
@@ -1824,7 +1798,8 @@ if (zero) {
 - 3: NaN
 - 4: SyntaxError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1835,8 +1810,6 @@ if (zero) {
 Hence the above code block always goes to if section.
 
 </p>
-
-</details>
 
 ---
 
@@ -1857,7 +1830,8 @@ console.log(msg.name);
 - 3: John
 - 4: Undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -1865,8 +1839,6 @@ console.log(msg.name);
 It returns undefined for non-strict mode and returns Error for strict mode. In non-strict mode, the wrapper object is going to be created and get the mentioned property. But the object get disappeared after accessing the property in next line.
 
 </p>
-
-</details>
 
 ---
 
@@ -1891,7 +1863,8 @@ let count = 10;
 - 3: 10, 11
 - 4: 10, 10
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -1903,8 +1876,6 @@ Whereas the second console.log logs 10 by capturing the count variable from oute
 
 </p>
 
-</details>
-
 ---
 
 **[⬆ Back to Top](#table-of-contents)**
@@ -1915,7 +1886,8 @@ Whereas the second console.log logs 10 by capturing the count variable from oute
 - 2: console.log(true && 'hi' && 1);
 - 3: console.log(true && '' && 0);
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
   
 - 1: hi
 - 2: 1
@@ -1932,7 +1904,6 @@ Whereas the second console.log logs 10 by capturing the count variable from oute
 - 5: NAN
 
 </p>
-</details>
 
 ---
 
@@ -1951,7 +1922,8 @@ console.log(arr == str);
 - 2: Error
 - 3: true
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -1959,8 +1931,6 @@ console.log(arr == str);
 Arrays have their own implementation of `toString` method that returns a comma-separated list of elements. So the above code snippet returns true. In order to avoid conversion of array type, we should use === for comparison.
 
 </p>
-
-</details>
 
 ---
 
@@ -1981,7 +1951,8 @@ var getMessage = () => {
 - 3: getMessage is not defined
 - 4: Undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -1989,8 +1960,6 @@ var getMessage = () => {
 Hoisting will move variables and functions to be the top of scope. Even though getMessage is an arrow function the above function will considered as a variable due to it's variable declaration or assignment. So the variables will have undefined value in memory phase and throws an error '`getMessage` is not a function' at the code execution phase.
 
 </p>
-
-</details>
 
 ---
 
@@ -2011,7 +1980,8 @@ console.log("program finished");
 - 3: program finished, promise finished
 - 4: promise finished, program finished
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2021,8 +1991,6 @@ Even though a promise is resolved immediately, it won't be executed immediately 
 **Note:** We call the above queue as "MicroTask Queue"
 
 </p>
-
-</details>
 
 ---
 
@@ -2042,7 +2010,8 @@ console.log("Third line");
 - 3: Missing semi-colon error
 - 4: Cannot read properties of undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -2059,15 +2028,14 @@ Hence, there will be **cannot read properties of undefined** error while applyin
 
 </p>
 
-</details>
-
 ---
 
 **[⬆ Back to Top](#table-of-contents)**
 
 #### 62. Write a function that returns a random HEX color
 
-<details><summary><b>Solution 1 (Iterative generation)</b></summary>
+> **Solution 1 (Iterative generation):**
+
 <p>
 
 ```javascript
@@ -2106,9 +2074,8 @@ function generateRandomHex() {
 
 </p>
 
-</details>
+> **Solution 2 (One-liner):**
 
-<details><summary><b>Solution 2 (One-liner)</b></summary>
 <p>
 
 ```javascript
@@ -2128,8 +2095,6 @@ function generateRandomHex() {
 
 </p>
 
-</details>
-
 ---
 
 **[⬆ Back to Top](#table-of-contents)**
@@ -2148,7 +2113,8 @@ for (var of of of) {
 - 3: SyntaxError: Identifier 'of' has already been declared
 - 4: ReferenceError: of is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2165,8 +2131,6 @@ for(var in in in) {
 ```
 
 </p>
-
-</details>
 
 ---
 
@@ -2185,7 +2149,8 @@ console.log(numbers);
 - 3: [11, 25, 31, 23, 33, 18, 200]
 - 4: Cannot sort numbers
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -2201,8 +2166,6 @@ console.log(numbers);
 **Note:** Sort() method changes the original array.
 
 </p>
-
-</details>
 
 ---
 
@@ -2223,14 +2186,13 @@ console.log("3");
 - 3: 3, 1, 2
 - 4: 3, 2, 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
 
 When the JavaScript engine parses the above code, the first two statements are asynchronous which will be executed later and third statement is synchronous statement which will be moved to callstack, executed and prints the number 3 in the console. Next, Promise is native in ES6 and it will be moved to Job queue which has high priority than callback queue in the execution order. At last, since setTimeout is part of WebAPI the callback function moved to callback queue and executed. Hence, you will see number 2 printed first followed by 1.
-
-</details>
 
 ---
 
@@ -2252,7 +2214,8 @@ var name = "John";
 - 3: Reference error: name is not defined, Reference error: message is not defined
 - 4: undefined, Reference error: message is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -2270,7 +2233,6 @@ var message = function () {
 ```
 
 </p>
-</details>
 
 ---
 
@@ -2294,7 +2256,8 @@ function message() {
 - 3: Bye
 - 4: Compile time error
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2302,7 +2265,6 @@ function message() {
 As part of hoisting, initially JavaScript Engine or compiler will store first function in heap memory but later rewrite or replaces with redefined function content.
 
 </p>
-</details>
 
 ---
 
@@ -2327,7 +2289,8 @@ changeCurrentCity();
 - 3: undefined, Singapore
 - 4: Singapore, Singapore
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2335,7 +2298,6 @@ changeCurrentCity();
 Due to hositing feature, the variables declared with `var` will have `undefined` value in the creation phase so the outer variable `currentCity` will get same `undefined` value. But after few lines of code JavaScript engine found a new function call(`changeCurrentCity()`) to update the current city with `var` re-declaration. Since each function call will create a new execution context, the same variable will have `undefined` value before the declaration and new value(`Singapore`) after the declaration. Hence, the value `undefined` print first followed by new value `Singapore` in the execution phase.
 
 </p>
-</details>
 
 ---
 
@@ -2365,7 +2327,8 @@ console.log(message);
 - 3: first, first, default
 - 4: undefined, undefined, undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2373,7 +2336,6 @@ console.log(message);
 Each context(global or functional) has it's own variable environment and the callstack of variables in a LIFO order. So you can see the message variable value from second, first functions in an order followed by global context message variable value at the end.
 
 </p>
-</details>
 
 ---
 
@@ -2393,7 +2355,8 @@ functionOne();
 - 3: console.log("functionOne")
 - 4: undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2401,7 +2364,6 @@ functionOne();
 The function call `functionOne` is not going to be part of scope chain and it has it's own execution context with the enclosed variable environment. i.e, It won't be accessed from global context. Hence, there will be an error while invoking the function as `functionOne is not defined`.
 
 </p>
-</details>
 
 ---
 
@@ -2428,7 +2390,8 @@ user.eat();
 - 3: {name: "John", eat: f}, undefined
 - 4: {name: "John", eat: f}, Window {...}
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -2489,7 +2452,6 @@ user.eat()();
 ```
 
 </p>
-</details>
 
 ---
 
@@ -2512,7 +2474,8 @@ console.log(name);
 - 3: Hello World!, John Smith
 - 4: Hello World!, John
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2520,7 +2483,6 @@ console.log(name);
 In JavaScript, primitives are immutable i.e. there is no way to change a primitive value once it gets created. So when you try to update the string's first character, there is no change in the string value and prints the same initial value `Hello World!`. Whereas in the later example, the concatenated value is re-assigned to the same variable which will result into creation of new memory block with the reference pointing to `John Smith` value and the old memory block value(`John`) will be garbage collected.
 
 </p>
-</details>
 
 ---
 
@@ -2546,7 +2508,8 @@ console.log(user1 === user2);
 - 2: False
 - 3: Compile time error
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -2554,7 +2517,6 @@ console.log(user1 === user2);
 In JavaScript, the variables such as objects, arrays and functions comes under pass by reference. When you try to compare two objects with same content, it is going to compare memory address or reference of those variables. These variables always create separate memory blocks hence the comparison is always going to return false value.
 
 </p>
-</details>
 
 ---
 
@@ -2577,7 +2539,8 @@ greeting();
 - 3: Hello, Good morning
 - 4: null
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2585,7 +2548,6 @@ greeting();
 The variable `message` is still treated as closure(since it has been used in inner function) eventhough it has been declared after setTimeout function. The function with in setTimeout function will be sent to WebAPI and the variable declaration executed with in 5 seconds with the assigned value. Hence, the text declared for the variable will be displayed.
 
 </p>
-</details>
 
 ---
 
@@ -2602,7 +2564,8 @@ console.log(a === b);
 - 1: False
 - 2: True
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2610,7 +2573,6 @@ console.log(a === b);
 Eventhough both variables `a` and `b` refer a number value, the first declaration is based on constructor function and the type of the variable is going to be `object` type. Whereas the second declaration is primitive assignment with a number and the type is `number` type. Hence, the equality operator `===` will output `false` value.
 
 </p>
-</details>
 
 ---
 
@@ -2628,7 +2590,8 @@ function add(a, b) {
 - 1: Pure function
 - 2: Impure function
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -2636,7 +2599,6 @@ function add(a, b) {
 Eventhough the above function returns the same result for the same arguments(input) that are passed in the function, the `console.log()` statement causes a function to have side effects because it affects the state of an external code. i.e, the `console` object's state and depends on it to perform the job. Hence, the above function considered as impure function.
 
 </p>
-</details>
 
 ---
 
@@ -2656,7 +2618,8 @@ Promise.all([promiseOne, promiseTwo]).then((data) => console.log(data));
 - 3: Uncaught (in promise)
 - 4: [Uncaught(in promise), Uncaught(in promise)]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2668,7 +2631,6 @@ Promise.allSettled([promiseOne, promiseTwo]).then((data) => console.log(data));
 ```
 
 </p>
-</details>
 
 ---
 
@@ -2692,7 +2654,8 @@ try {
 - 3: try block, Uncaught Error: Exception is thrown
 - 4: Uncaught Error: Exception is thrown
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2713,7 +2676,6 @@ setTimeout(() => {
 You can use `.catch()` function in promises to avoid these issues with asynchronous code.
 
 </p>
-</details>
 
 ---
 
@@ -2735,7 +2697,8 @@ console.log(a, "outside");
 - 3: 10, "inside" and 10, "outside"
 - 4: 10, "inside" and 20, "outside"
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 2
@@ -2743,7 +2706,6 @@ console.log(a, "outside");
 The variable "a" declared inside "if" has block scope and does not affect the value of the outer "a" variable.
 
 </p>
-</details>
 
 ---
 
@@ -2762,7 +2724,8 @@ console.log(arr);
 - 3: null
 - 4: [ ]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -2770,7 +2733,6 @@ console.log(arr);
 The length of the array 'arr' has been set to 0, so the array becomes empty.
 
 </p>
-</details>
 ---
 
 **[⬆ Back to Top](#table-of-contents)**
@@ -2811,7 +2773,8 @@ function printHello() {
 - 3: Reference Error: printHello is not defined, Good day
 - 4: Hello, Reference Error: printMessage is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 4
@@ -2834,7 +2797,6 @@ function printHello() {
 ```
 
 </p>
-</details>
 ---
 
 **[⬆ Back to Top](#table-of-contents)**
@@ -2865,7 +2827,8 @@ console.log("End code");
 - 3: < 10 sec
 - 4: <= 5sec
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2873,7 +2836,6 @@ console.log("End code");
 Even though there is a timer of 5 seconds supplied to `setTimeout` callback, it won't get executed until the main thread is free and finished executing the remaining part of the code. In this example, the remaining code(while loop) takes 10seconds to finish it's execution. In the mean time, the callback will be stored in callback queue upon completion of its 5 seconds timer. After 10 seconds, the callback will be moved to callstack because the callstack is empty by poping out global execution context.
 
 </p>
-</details>
 
 **[⬆ Back to Top](#table-of-contents)**
 
@@ -2889,7 +2851,8 @@ console.log(arr.sort());
 - 3: ['Wann', 'Woche', 'wäre', 'wöchentlich']
 - 4: ['wäre', 'Wann', 'wöchentlich','Woche']
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 3
@@ -2915,7 +2878,6 @@ console.log(arr.sort(Intl.Collator().compare)); //['Wann', 'wäre', 'Woche', 'w�
 ```
 
 </p>
-</details>
 
 **[⬆ Back to Top](#table-of-contents)**
 
@@ -2935,7 +2897,8 @@ func();
 - 3: 0, 1
 - 4: 1, 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2943,7 +2906,6 @@ func();
 If a function is called with `undefined`, the `undefined` value is treated as a parameter. But if the function is not passed with any parameters, the `arguments` object doesn't include any argument eventhough the function has default function parameter. Hence, the function invocation with `undefined` has one argument and function call without any arguments has 0 arguments.
 
 </p>
-</details>
 
 **[⬆ Back to Top](#table-of-contents)**
 
@@ -2963,7 +2925,8 @@ func();
 - 3: 0, 1
 - 4: 1, 1
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 ##### Answer: 1
@@ -2971,7 +2934,6 @@ func();
 If a function is called with `undefined`, the `undefined` value is treated as a parameter. But if the function is not passed with any parameters, the `arguments` object doesn't include any argument eventhough the function has default function parameter. Hence, the function invocation with `undefined` has one argument and function call without any arguments has 0 arguments.
 
 </p>
-</details>
 
 **[⬆ Back to Top](#table-of-contents)**
 

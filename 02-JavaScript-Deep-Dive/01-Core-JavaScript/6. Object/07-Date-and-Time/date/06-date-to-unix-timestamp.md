@@ -61,16 +61,12 @@ console.log(toTimestamp(new Date('2024-01-04'))); // 1704326400
 console.log(fromTimestamp(1704326400)); // 2024-01-04T00:00:00.000Z
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1704326400
 2024-01-04T00:00:00.000Z
 ```
-
-
-</details>
 
 ### Conclusion
 

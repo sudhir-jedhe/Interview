@@ -2,7 +2,7 @@
 
 ## Question 7. How to check if an object is an array or not?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The best way to find whether an object is instance of a particular class or not using `toString` method from `Object.prototype`
 
@@ -62,6 +62,4 @@ Array.isArray(arrayList);
 ```
 
 `Array.isArray` is supported by Chrome 5, Firefox 4.0, IE 9, Opera 10.5 and Safari 5
-
-</details>
 

@@ -37,3 +37,4 @@ console.log(perfectSquare([16, 20, 25, 2, 3, 10]));
 
 Output: -1;
 25;
+```

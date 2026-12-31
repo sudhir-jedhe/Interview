@@ -1,6 +1,6 @@
 ### **Approach 2: Forward the error to an Error Boundary**
 
-```javascript
+```jsx
 function Users() {
   const [error, setError] = useState(null);
 
@@ -109,7 +109,7 @@ Use a reset mechanism to allow the failed component to render again.
 
 With `react-error-boundary`:
 
-```javascript
+```jsx
 import {
   ErrorBoundary,
 } from "react-error-boundary";
@@ -163,7 +163,7 @@ When `userId` changes, the boundary resets.
 
 Consider:
 
-```javascript
+```jsx
 function Dashboard() {
   const handleClick = () => {
     throw new Error("Button failed");
@@ -181,7 +181,7 @@ An Error Boundary does not catch this event-handler error.
 
 Handle it explicitly:
 
-```javascript
+```jsx
 function Dashboard() {
   const [error, setError] = useState(null);
 
@@ -225,7 +225,7 @@ async function handleSubmit() {
 
 `Suspense` handles the loading state, while an Error Boundary handles a failed lazy import.
 
-```javascript
+```jsx
 import React, { Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 

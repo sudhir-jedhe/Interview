@@ -24,7 +24,7 @@ Imagine two users editing the same banking customer profile.
 
 ### **3. React example**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function SharedForm({ socket }) {

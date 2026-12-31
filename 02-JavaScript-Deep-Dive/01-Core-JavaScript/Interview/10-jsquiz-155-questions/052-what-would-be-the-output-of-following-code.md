@@ -9,7 +9,7 @@ objB = {};
 console.log(objA);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output will be `{prop1: 42}`.
 
@@ -18,6 +18,4 @@ to the same object as the `objB` variable.
 
 However, when we reassign `objB` to an empty object, we simply change where `objB` variable references to.
 This doesn't affect where `objA` variable references to.
-
-</details>
 

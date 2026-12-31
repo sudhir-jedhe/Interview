@@ -197,7 +197,7 @@ Catastrophic backtracking happens when:
 
 Consider matching the pattern `/(a+)+$/` against the input `"aaaaaaaaaaaaaaaaaaaaaaaaaaaa!"` (28 `a`'s followed by `!`).
 
-```
+```text
 String: "a a a a a a a a a a ... !"
 
 ```

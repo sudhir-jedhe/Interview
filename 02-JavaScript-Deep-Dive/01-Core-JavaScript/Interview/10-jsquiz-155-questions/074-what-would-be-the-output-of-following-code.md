@@ -20,9 +20,7 @@
 3. true true true true
 4. true true false false
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. true true true true
-
-</details>
 

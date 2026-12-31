@@ -19,7 +19,7 @@ bus.emit(2);
 
 **Answer:**
 
-```
+```text
 A: 1
 B: 1
 A: 2

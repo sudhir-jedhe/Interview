@@ -14,17 +14,13 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ["SUDHIR", "JOHN", "MIKE"]
 ```
 
 ***
-
-
-</details>
 
 ### Example 2: Array of Objects
 
@@ -47,8 +43,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -59,9 +54,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 ### Custom `map()` Version
 
@@ -92,15 +84,11 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ["SUDHIR", "JOHN", "MIKE"]
 ```
-
-
-</details>
 
 ### Time Complexity
 
@@ -158,8 +146,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -170,9 +157,6 @@ console.log(
 ```
 
 ***
-
-
-</details>
 
 # Add Error Handling
 
@@ -220,17 +204,13 @@ try {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Item at index 1 is not a string
 ```
 
 ***
-
-
-</details>
 
 # Fault-Tolerant Version (Skip Invalid Entries)
 
@@ -263,8 +243,7 @@ function transformNamesToUppercase(names) {
 ]
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -276,9 +255,6 @@ function transformNamesToUppercase(names) {
 ```
 
 ***
-
-
-</details>
 
 # React Example
 
@@ -298,8 +274,7 @@ const upperCaseUsers = users.map(
 console.log(upperCaseUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -315,9 +290,6 @@ console.log(upperCaseUsers);
 ```
 
 ***
-
-
-</details>
 
 ## Senior Interview Answer
 

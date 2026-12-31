@@ -190,8 +190,7 @@ requestQueue(requests)
   });
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 Results: [
@@ -204,9 +203,6 @@ Results: [
 In this case, the third request fails (due to an incorrect URL), but it does not prevent the first two requests from succeeding. The error is captured and added to the `results` array.
 
 ---
-
-
-</details>
 
 ### **Summary of Key Points:**
 

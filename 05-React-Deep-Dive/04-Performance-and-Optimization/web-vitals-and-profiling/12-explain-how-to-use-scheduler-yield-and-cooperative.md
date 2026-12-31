@@ -8,7 +8,7 @@ A **long task** is any task that runs for more than **50ms**.
 
 When a long task blocks the main thread, the browser cannot respond to clicks, taps, or keypresses until that single call stack completes. This directly degrades **Interaction to Next Paint (INP)**.
 
-```
+```text
 Without Yielding (Monolithic Long Task):
 [----------------- 180ms JavaScript Task -----------------] 
                        ▲ (User clicks here)

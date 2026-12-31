@@ -416,7 +416,7 @@ const user = {
 
 **Flattened object**
 
-```javascript
+```json
 {
   "name": "Alex",
   "address.city": "Pune",
@@ -585,7 +585,7 @@ console.log(flattenObject(data));
 
 Output:
 
-```javascript
+```json
 {
   "user.name": "Alex",
   "user.skills.0": "React",
@@ -614,7 +614,7 @@ console.log(flattenObject(data, "/"));
 
 Output:
 
-```javascript
+```json
 {
   "user/address/city": "Pune"
 }
@@ -732,7 +732,7 @@ Output:
 
 For example, these two flattened entries conflict:
 
-```javascript
+```json
 {
   "user": "Alex",
   "user.name": "John"
@@ -809,7 +809,7 @@ console.log(flattenedConfig);
 
 Output:
 
-```javascript
+```json
 {
   "personal.firstName.required": true,
   "personal.firstName.type": "text",

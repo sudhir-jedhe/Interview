@@ -10,18 +10,13 @@
 const str = "javascript";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 "a";
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function firstRepeatingChar(str) {
@@ -41,9 +36,6 @@ function firstRepeatingChar(str) {
 console.log(firstRepeatingChar("javascript"));
 ```
 
-
-</details>
-
 ### Complexity
 
 ```text
@@ -61,8 +53,7 @@ Space: O(n)
 "programming";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 {
@@ -72,11 +63,7 @@ Space: O(n)
 }
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function countRepeatedChars(str) {
@@ -102,9 +89,6 @@ console.log(countRepeatedChars("programming"));
 
 ---
 
-
-</details>
-
 # 3. Print Duplicate Characters
 
 ### Input
@@ -113,18 +97,13 @@ console.log(countRepeatedChars("programming"));
 "programming";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 ["r", "g", "m"];
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function getDuplicateChars(str) {
@@ -147,9 +126,6 @@ console.log(getDuplicateChars("programming"));
 
 ---
 
-
-</details>
-
 # 4. First Non-Repeating Character
 
 ### Input
@@ -158,18 +134,13 @@ console.log(getDuplicateChars("programming"));
 "aabbccddefg";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 "e";
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function firstNonRepeating(str) {
@@ -193,9 +164,6 @@ console.log(firstNonRepeating("aabbccddefg"));
 
 ---
 
-
-</details>
-
 # 5. Compress Repeating Characters (Run-Length Encoding)
 
 ### Input
@@ -204,18 +172,13 @@ console.log(firstNonRepeating("aabbccddefg"));
 "aaabbccccd";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 "a3b2c4d1";
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function compress(str) {
@@ -239,9 +202,6 @@ console.log(compress("aaabbccccd"));
 
 ---
 
-
-</details>
-
 # 6. Remove Repeated Characters
 
 ### Input
@@ -250,18 +210,13 @@ console.log(compress("aaabbccccd"));
 "programming";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 "progamin";
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function removeDuplicates(str) {
@@ -273,9 +228,6 @@ console.log(removeDuplicates("programming"));
 
 ---
 
-
-</details>
-
 # Interview Favourite: Most Frequently Repeated Character
 
 ### Input
@@ -284,18 +236,13 @@ console.log(removeDuplicates("programming"));
 "javascript";
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 "a";
 ```
 
-
-</details>
-
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function maxRepeatedChar(str) {
@@ -318,9 +265,6 @@ function maxRepeatedChar(str) {
 
 console.log(maxRepeatedChar("javascript"));
 ```
-
-
-</details>
 
 ### Complexity
 
@@ -361,16 +305,12 @@ Find the length of the longest substring containing all unique characters.
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3 // "abc"
 
 ```
-
-
-</details>
 
 #### Sliding Window Solution ($\mathcal{O}(N)$ Time, $\mathcal{O}(K)$ Space)
 
@@ -412,16 +352,12 @@ str = "AABABBA", k = 1
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4 // "AABA" -> replace 'B' with 'A' to get "AAAA"
 
 ```
-
-
-</details>
 
 #### Solution ($\mathcal{O}(N)$ Time, $\mathcal{O}(1)$ Space)
 
@@ -466,16 +402,12 @@ Remove adjacent duplicates from a string iteratively (e.g., LeetCode 1047: "abba
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "ca"
 
 ```
-
-
-</details>
 
 #### Solution ($\mathcal{O}(N)$ Time, $\mathcal{O}(N)$ Space)
 

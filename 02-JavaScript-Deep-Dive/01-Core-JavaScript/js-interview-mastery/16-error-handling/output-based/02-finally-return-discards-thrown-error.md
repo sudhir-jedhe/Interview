@@ -13,7 +13,7 @@ console.log(b());
 
 **Answer:**
 
-```
+```text
 rescued
 ```
 

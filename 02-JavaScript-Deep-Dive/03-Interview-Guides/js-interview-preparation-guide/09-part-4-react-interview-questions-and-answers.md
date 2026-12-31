@@ -73,7 +73,7 @@ Function components with Hooks are the standard approach for new React applicati
 
 Example:
 
-```javascript
+```jsx
 function User({ name }) {
   const [age, setAge] = React.useState(20);
 
@@ -240,7 +240,7 @@ Don't introduce global state just because a component passes one or two props.
 
 Context allows a component to provide a value to descendants without explicitly passing it through every intermediate component.
 
-```javascript
+```jsx
 import { createContext, useContext } from "react";
 
 const ThemeContext = createContext("light");
@@ -276,7 +276,7 @@ For older versions, use `.Provider`.
 
 `useState` is a Hook for storing component state.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -312,7 +312,7 @@ Examples:
 - Connecting to external APIs.
 - Integrating third-party systems.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -384,7 +384,7 @@ Effects also run cleanup before re-synchronizing when dependencies change, and o
 
 Example:
 
-```javascript
+```jsx
 import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
@@ -407,7 +407,7 @@ Don't use `useLayoutEffect` by default. Use it when a visual measurement or adju
 
 DOM example:
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function Search() {
@@ -464,7 +464,7 @@ Avoid using a ref as a replacement for state when the value must update the visi
 
 `useMemo` caches the result of a calculation between renders while its dependencies remain unchanged.
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function Products({ products }) {
@@ -497,7 +497,7 @@ Use it when the calculation is expensive or stable identity is useful to a memoi
 
 `useCallback` caches a function definition between renders while its dependencies remain unchanged.
 
-```javascript
+```jsx
 import { useCallback, useState } from "react";
 
 function Parent() {
@@ -566,7 +566,7 @@ Important:
 
 `useReducer` manages complex state using a reducer function.
 
-```javascript
+```jsx
 import { useReducer } from "react";
 
 const initialState = {
@@ -628,7 +628,7 @@ Both are valid for complex applications. Choose based on clarity, not a rule tha
 
 **Controlled component:** React state controls the input value.
 
-```javascript
+```jsx
 function Login() {
   const [email, setEmail] = useState("");
 
@@ -640,7 +640,7 @@ function Login() {
 
 **Uncontrolled component:** The DOM manages the current value, accessed through a ref or form APIs.
 
-```javascript
+```jsx
 function Login() {
   const emailRef = useRef(null);
 
@@ -693,7 +693,7 @@ function List({ items }) {
 
 Portals render children into a different DOM node while preserving their place in the React component tree.
 
-```javascript
+```jsx
 import { createPortal } from "react-dom";
 
 function Modal() {
@@ -846,7 +846,7 @@ function UserDetails() {
 
 `Link` is used for declarative navigation.
 
-```javascript
+```html
 <Link to="/dashboard">Dashboard</Link>
 ```
 
@@ -866,7 +866,7 @@ Use links for navigation controls and `navigate()` when navigation follows an ap
 
 `useContext` reads a context value from the nearest matching provider above the component.
 
-```javascript
+```jsx
 const AuthContext = createContext(null);
 
 function Profile() {
@@ -904,7 +904,7 @@ function useDebounce(value, delay = 500) {
 
 Usage:
 
-```javascript
+```jsx
 function Search() {
   const [search, setSearch] = useState("");
 
@@ -942,7 +942,7 @@ function App({ enabled }) {
 
 Correct:
 
-```javascript
+```jsx
 function App({ enabled }) {
   const [count, setCount] = useState(0);
 
@@ -956,7 +956,7 @@ function App({ enabled }) {
 
 `useId` generates stable IDs for accessibility relationships.
 
-```javascript
+```jsx
 function EmailField() {
   const id = useId();
 
@@ -975,7 +975,7 @@ Do not use `useId()` to generate list keys. Keys should come from the data.
 
 `useTransition` marks certain state updates as non-urgent.
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -1012,7 +1012,7 @@ The input update remains urgent, while rendering the results can be interruptibl
 
 `useDeferredValue` allows a less urgent part of the UI to lag behind a rapidly changing value.
 
-```javascript
+```jsx
 import { useDeferredValue, useState } from "react";
 
 function Search({ products }) {
@@ -1043,7 +1043,7 @@ It is not a replacement for debouncing API calls. It prioritizes rendering work.
 
 It customizes the value exposed through a ref.
 
-```javascript
+```jsx
 import { useImperativeHandle, useRef } from "react";
 
 function SearchInput({ ref }) {

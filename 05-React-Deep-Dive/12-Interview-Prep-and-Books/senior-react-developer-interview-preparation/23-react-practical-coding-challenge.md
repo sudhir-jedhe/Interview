@@ -13,7 +13,7 @@ Complete React implementation
 
 ### **Timer component**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function Timer() {

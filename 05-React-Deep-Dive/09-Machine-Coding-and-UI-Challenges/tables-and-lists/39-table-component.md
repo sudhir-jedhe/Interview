@@ -23,7 +23,7 @@ We'll approach this in a modular way, building components and hooks to handle th
 
 You can structure your project like this:
 
-```
+```text
 /src
   /components
     Table.js

@@ -79,8 +79,7 @@ The function `getLion()` is **asynchronous**, meaning it returns a `Promise`, no
 
 Since `lion` is a `Promise` and `"🦁"` is a string, the comparison will always be `false` because a `Promise` and a string are not equal.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 To get the value from the `Promise`, you need to either:
 
@@ -88,9 +87,6 @@ To get the value from the `Promise`, you need to either:
 2. Use `.then()` to handle the resolved value.
 
 Here are the two solutions:
-
-
-</details>
 
 ### Solution 1: Using `await` inside an `async` function
 

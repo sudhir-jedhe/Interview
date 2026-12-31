@@ -8,7 +8,7 @@ Chrome DevTools includes a dedicated **Speculative loads** panel in the **Applic
 2. Navigate to the **Application** tab.
 3. In the left-hand sidebar, scroll down to the **Background services** section and select **Speculative loads**.
 
-```
+```text
 Application Tab
  └── Background services
       └── Speculative loads

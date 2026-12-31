@@ -125,3 +125,4 @@ function longestPalindrome(s) {
 // Examples
 console.log(longestPalindrome("babad")); // Output: "bab"
 console.log(longestPalindrome("cbbd")); // Output: "bb"
+```

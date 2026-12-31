@@ -215,7 +215,7 @@ What happens if:
 
 We should handle these cases gracefully.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function InvestmentDetails() {

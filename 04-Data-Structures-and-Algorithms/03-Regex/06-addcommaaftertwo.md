@@ -6,13 +6,9 @@ For an input like `abc123def456`, the expected output should be:
 
 - `ab,c1,23,de,f4,56`
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 We can use a regular expression to match every two characters and insert a comma after each pair.
-
-
-</details>
 
 ### Code Example
 

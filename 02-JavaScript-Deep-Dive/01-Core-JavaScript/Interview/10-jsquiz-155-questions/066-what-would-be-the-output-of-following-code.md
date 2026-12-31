@@ -22,11 +22,9 @@
 3. function function
 4. ReferenceError: bar is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. function function
-
-</details>
 
 ## Objects
 

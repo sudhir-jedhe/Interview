@@ -60,7 +60,7 @@ Authentication succeeded; authorization failed.
 
 ## **6.4 Protected routes**
 
-```
+```jsx
 import { Navigate, Outlet } from "react-router-dom";
 
 function ProtectedRoute({ user }) {
@@ -74,7 +74,7 @@ function ProtectedRoute({ user }) {
 
 Role-based UI route:
 
-```
+```jsx
 function AdminRoute({ user }) {
   if (!user) {
     return <Navigate to="/login" replace />;
@@ -94,7 +94,7 @@ These guards improve user experience. They are not security boundaries. Backend 
 
 Instead of hardcoding role checks everywhere, define permissions.
 
-```
+```js
 const permissions = {
   ADMIN: [
     "USER_READ",
@@ -111,7 +111,7 @@ const permissions = {
 
 A reusable permission check:
 
-```
+```js
 function hasPermission(user, permission) {
   return user.permissions?.includes(permission) ?? false;
 }
@@ -119,7 +119,7 @@ function hasPermission(user, permission) {
 
 Usage:
 
-```
+```js
 function TransferButton({ user }) {
   if (!hasPermission(user, "TRANSFER_CREATE")) {
     return null;
@@ -146,7 +146,7 @@ Avoid putting sensitive authentication tokens in localStorage by default.
 
 ## **6.7 Authentication state in React**
 
-```
+```jsx
 import { createContext, useContext } from "react";
 
 const AuthContext = createContext(null);

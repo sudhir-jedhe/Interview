@@ -20,7 +20,7 @@ An object is an **Iterable** if it defines a method at the `Symbol.iterator` key
 
 When you execute `[...myIterable]`, the JavaScript engine performs these steps:
 
-```
+```text
 1. Calls myIterable[Symbol.iterator]()  ──► Returns iterator instance
 2. Loops: iterator.next()               ──► Receives { value, done }
 3. Collects 'value' into the array until 'done' is true
@@ -197,7 +197,7 @@ Just as standard iterables allow you to step through collections of data synchro
 
 The async iteration protocol mirrors synchronous iteration, with one fundamental shift: instead of returning plain `{ value, done }` objects, **its methods return Promises that resolve to `{ value, done }` objects**.
 
-```
+```ts
 Sync Iterator:  iterator.next()  ──►  { value: T, done: boolean }
 Async Iterator: iterator.next()  ──►  Promise<{ value: T, done: boolean }>
 

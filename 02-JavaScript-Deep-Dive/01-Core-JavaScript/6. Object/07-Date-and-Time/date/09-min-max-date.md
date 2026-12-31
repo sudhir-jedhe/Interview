@@ -52,16 +52,12 @@ maxDate(...dates); // 2018-03-12
 - **How Dates Work with `Math.min` and `Math.max`**:
   When you pass a `Date` object to `Math.min()` or `Math.max()`, JavaScript automatically converts the date to a numeric value (milliseconds since the Unix epoch). This is why you can use `Math.min()` and `Math.max()` directly on date objects.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 minDate(...dates); // Returns: 2016-01-09
 maxDate(...dates); // Returns: 2018-03-12
 ```
-
-
-</details>
 
 ### Edge Case Considerations
 

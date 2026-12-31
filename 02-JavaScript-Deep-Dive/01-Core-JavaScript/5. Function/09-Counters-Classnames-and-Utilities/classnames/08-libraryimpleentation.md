@@ -655,7 +655,7 @@ This version still does not protect against cyclic arrays. If cycle protection i
 
 A `classNames()` utility is commonly used to conditionally apply CSS classes to React components.
 
-```javascript
+```jsx
 function Button({ primary, disabled, loading, children }) {
   const buttonClass = classNames(
     "btn",
@@ -679,7 +679,7 @@ function Button({ primary, disabled, loading, children }) {
 
 Usage:
 
-```javascript
+```html
 <Button primary loading>
   Submit
 </Button>

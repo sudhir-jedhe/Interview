@@ -19,6 +19,8 @@ a[b] = 123;
 a[c] = 456;
 console.log(a[b]);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `456` — Plain object keys are coerced to strings, so both `b` and `c` become `"[object Object]"`! Use a `Map` for object keys.
-</details>
+

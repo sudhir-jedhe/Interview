@@ -254,8 +254,7 @@ const result = countBy(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -265,9 +264,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # Count By String Length
 
@@ -288,8 +284,7 @@ const result = countBy(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -302,9 +297,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # Count By First Letter
 
@@ -325,8 +317,7 @@ const result = countBy(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -336,9 +327,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # Count Objects by Property
 
@@ -361,8 +349,7 @@ const employees = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const result = countBy(
@@ -373,11 +360,7 @@ const result = countBy(
 console.log(result);
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -387,9 +370,6 @@ console.log(result);
 ```
 
 ***
-
-
-</details>
 
 # Generic Reusable `countBy`
 
@@ -461,8 +441,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -472,9 +451,6 @@ function App() {
 ```
 
 ***
-
-
-</details>
 
 # Lodash Version
 

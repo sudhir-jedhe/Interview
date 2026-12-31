@@ -38,3 +38,4 @@ function isAllCharPresent(str) {
 const str = "#GeeksForGeeks123@";
 
 console.log(isAllCharPresent(str));
+```

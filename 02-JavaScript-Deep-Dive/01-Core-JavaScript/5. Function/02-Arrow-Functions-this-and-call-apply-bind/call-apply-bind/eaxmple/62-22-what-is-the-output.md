@@ -10,8 +10,7 @@ var x = 10;
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -35,9 +34,6 @@ The `var x` declaration inside the block is the same declaration as the outer `v
 
 ---
 
-
-</details>
-
 # 23. What is the output?
 
 ```javascript
@@ -48,17 +44,13 @@ arr.push(3);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [1, 2, 3]
 ```
 
 ---
-
-
-</details>
 
 # 24. What is the output?
 
@@ -68,15 +60,11 @@ const arr = [1, 2];
 arr = [];
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 TypeError
 ```
 
 ---
-
-
-</details>
 

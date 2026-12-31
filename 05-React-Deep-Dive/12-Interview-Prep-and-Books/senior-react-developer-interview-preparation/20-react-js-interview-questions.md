@@ -20,7 +20,7 @@ It returns an object:
 
 ### **Example: Accessing a DOM element**
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function Search() {
@@ -52,7 +52,7 @@ Common use cases:
 
 **A. Store previous state**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
   const previousCount = useRef();
@@ -168,7 +168,7 @@ useEffect(() => {
 
 ### **Example: Fetch API data**
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -211,7 +211,7 @@ It is commonly used for:
 
 ### **Example: Timer cleanup**
 
-```javascript
+```jsx
 function Timer() {
   const [count, setCount] = useState(0);
 

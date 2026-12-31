@@ -19,8 +19,7 @@ console.log(regex.test(str));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 true
@@ -33,9 +32,6 @@ false
 * First `test()` matches the first "hello" and updates `lastIndex` to `5`.
 * Second `test()` starts searching from index 5, finds the second "hello", and updates `lastIndex` to `18`.
 * Third `test()` starts from 18, finds no more matches, returns `false`, and resets `lastIndex` to `0`.
-
-
-</details>
 
 ---
 
@@ -55,8 +51,7 @@ console.log(split2.length);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -67,9 +62,6 @@ console.log(split2.length);
 * **Explanation:** When you use `String.prototype.split()` with a regular expression that contains **capturing groups** `()`, the matched results of the capturing groups are spliced into the output array.
 * `split1` outputs: `["apple", "banana", "cherry"]` (Length: 3).
 * `split2` outputs: `["apple", ",", "banana", ",", "cherry"]` (Length: 5).
-
-
-</details>
 
 ---
 
@@ -87,8 +79,7 @@ console.log(regex.test(null));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 true
@@ -101,9 +92,6 @@ false
 * Calling `test()` with no arguments passes `undefined`, which becomes the string `"undefined"`.
 * Explicitly passing `undefined` does the same.
 * Passing `null` becomes the string `"null"`, which does not match `/undefined/`.
-
-
-</details>
 
 ---
 
@@ -123,8 +111,7 @@ console.log(lazy);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "<div>hello</div><div>world</div>"
@@ -133,9 +120,6 @@ console.log(lazy);
 ```
 
 * **Explanation:** By default, regex quantifiers like `*` and `+` are **greedy**—they match as much text as possible while still allowing the overall pattern to succeed. The first regex grabs everything from the very first `<div>` to the very last `</div>`. Adding a `?` after a quantifier (`.*?`) makes it **lazy**, meaning it stops at the very first valid match it encounters.
-
-
-</details>
 
 ---
 
@@ -155,8 +139,7 @@ console.log(result);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "a2b4c6"
@@ -164,9 +147,6 @@ console.log(result);
 ```
 
 * **Explanation:** `String.prototype.replace()` can take a callback function as its second argument. The function is invoked for every single match (because of the `g` flag). The `match` argument is the matched string (e.g., `"1"`, `"2"`, `"3"`). The mathematical multiplication implicitly coerces the string digits into numbers, doubles them, and replaces the original matched characters with the new values.
-
-
-</details>
 
 ---
 
@@ -185,8 +165,7 @@ console.log(match[0]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "100"
@@ -194,9 +173,6 @@ console.log(match[0]);
 ```
 
 * **Explanation:** The `(?=...)` syntax is a **Positive Lookahead**. It tells the regex engine to find digits `\d+`, but *only* if they are immediately followed by `" USD"`. Crucially, lookaheads do not consume characters; they merely assert a condition. Therefore, the resulting match only contains the digits `"100"`, excluding the `" USD"` part.
-
-
-</details>
 
 ---
 
@@ -213,8 +189,7 @@ console.log(str.replaceAll(/apple/, "orange"));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "orange apple apple"
@@ -226,6 +201,4 @@ TypeError: String.prototype.replaceAll called with a non-global RegExp argument
 
 1. When using `replace()` with a string literal as the first argument, it only ever replaces the **first** occurrence it finds.
 2. `replaceAll()` was introduced in ES2021 to replace all occurrences. However, if you pass a regular expression to `replaceAll()`, it **must** include the global `g` flag. If it doesn't, JavaScript intentionally throws a `TypeError` to prevent logical bugs.
-
-</details>
 

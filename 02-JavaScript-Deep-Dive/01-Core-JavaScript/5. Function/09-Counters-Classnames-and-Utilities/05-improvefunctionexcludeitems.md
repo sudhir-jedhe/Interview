@@ -15,7 +15,6 @@ let items = [
     ...
   ] 
 
-
 //   function excludeItems(items, excludes) { 
 //     excludes.forEach( pair => { 
 //       items = items.filter(item => item[pair.k] === item[pair.v])
@@ -29,7 +28,6 @@ let items = [
       excludes.every(({k, v}) => item[k] !== v)
     )
   }
-
 
   /**
  * @param {object[]} items
@@ -87,15 +85,11 @@ function excludeItems(items, excludes) {
 
 You want to filter out items from the `items` array where the values of certain keys match the values provided in the `excludes` array. Each entry in the `excludes` array consists of a key (`k`) and a value (`v`). If an item has the key-value pair in `excludes`, it should be excluded from the result.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 You initially had a version that directly used the `filter` function along with `every` for matching conditions, but you then switched to a more optimized approach using a `Map` to store the keys and their excluded values. This method allows for efficient lookups and filtering.
 
 Let's walk through the function:
-
-
-</details>
 
 ### Code Explanation
 

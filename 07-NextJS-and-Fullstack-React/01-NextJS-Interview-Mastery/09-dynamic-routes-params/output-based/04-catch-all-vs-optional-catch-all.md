@@ -2,13 +2,13 @@
 
 Setup A:
 
-```
+```text
 app/docs/[...slug]/page.tsx
 ```
 
 Setup B:
 
-```
+```text
 app/docs/[[...slug]]/page.tsx
 ```
 

@@ -451,7 +451,7 @@ const validateTokenVersion = async (req, res, next) => {
 > **The Problem:** The React app needs to extract user metadata (roles, IDs) immediately on page load without making an extra `/me` network request.
 > **Solution:** Decode the token safely on the frontend using a lightweight library like `jwt-decode`.
 
-```javascript
+```jsx
 import { jwtDecode } from "jwt-decode";
 import { createContext, useContext, useState, useEffect } from "react";
 

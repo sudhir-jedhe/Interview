@@ -10,7 +10,7 @@ Use **Flexbox** to center a child element horizontally and vertically inside its
 }
 ```
 
-```javascript
+```jsx
 function App() {
   return (
     <div className="parent">
@@ -29,8 +29,7 @@ function App() {
 - `align-items: center` – centers vertically.
 - `height: 300px` – gives the parent a height so vertical centering is visible.
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 **I am centered!**
 
@@ -47,9 +46,6 @@ function App() {
 `place-items: center` is a concise way to center content in both directions.
 
 Yes! There are several ways to center a child element horizontally and vertically without using Flexbox.
-
-
-</details>
 
 ## **1. CSS Grid – **`place-items`
 

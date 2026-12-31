@@ -137,7 +137,7 @@ In modern React (v16.8+), **Custom Hooks** are generally preferred over Render P
 
 ### Refactoring Render Props to a Custom Hook
 
-```javascript
+```jsx
 // Modern Equivalent Custom Hook
 function useMouse() {
   const [position, setPosition] = useState({ x: 0, y: 0 });

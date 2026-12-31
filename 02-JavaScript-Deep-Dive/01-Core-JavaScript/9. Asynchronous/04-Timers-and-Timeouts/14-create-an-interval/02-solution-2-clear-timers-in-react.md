@@ -2,7 +2,7 @@
 
 ### **Solution 2: Clear timers in React**
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Dashboard() {

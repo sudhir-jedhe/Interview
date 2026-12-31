@@ -15,6 +15,8 @@
 
 ## 3. Self-Check
 ### Q1. Why do stale closures happen inside `setInterval` with `useEffect(..., [])`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 The effect runs once and captures the initial render's `count` (`0`). Fix with the functional updater **`setCount(c => c + 1)`** (or a ref holding the latest callback).
-</details>
+

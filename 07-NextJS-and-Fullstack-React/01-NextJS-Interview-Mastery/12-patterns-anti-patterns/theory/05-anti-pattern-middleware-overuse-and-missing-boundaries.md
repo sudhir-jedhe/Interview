@@ -40,7 +40,7 @@ export async function POST(request: Request) {
 
 ## Missing loading/error boundaries
 
-```
+```text
 // BEFORE — no loading.tsx, no error.tsx anywhere in this route segment
 app/
   dashboard/
@@ -49,7 +49,7 @@ app/
 
 Without a `loading.tsx`, navigating to a route with a slow data fetch shows nothing — no visual feedback, no skeleton — until the entire page's data resolves, which reads to users as the app being frozen or broken, especially on a slow connection. Without an `error.tsx`, an unhandled error during rendering or data fetching crashes the *entire* application shell (or at minimum a very broad section of it) rather than being contained to just the failing route segment, taking down shared UI (navigation, sidebars) that had nothing to do with the failure.
 
-```
+```text
 // AFTER
 app/
   dashboard/

@@ -53,25 +53,26 @@ CSS  ──▶ CSSOM Tree ┘
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. `<script>` vs. `<script defer>` vs. `<script async>` — which guarantees execution order AND waits for HTML parsing?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `defer`. It downloads in parallel with HTML parsing and executes **in document order** right before `DOMContentLoaded`. `async` downloads in parallel but executes immediately on finish (order not guaranteed).
-</details>
 
 ### Q2. Why do `transform: translateX(100px)` animations outperform `left: 100px`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `left` triggers **Layout (reflow) → Paint → Composite** on the main thread every frame. `transform` skips Layout and Paint and runs on the **compositor thread** (GPU).
-</details>
 
 ### Q3. Why is `event.target` different from `event.currentTarget`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 `event.target` is the deepest element that **originated** the event; `event.currentTarget` is the element the **event listener is attached to** (crucial for event delegation).
-</details>
 
 ### Q4. Which CSS property creates a new stacking context unexpectedly?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Any of `opacity < 1`, `transform != none`, `filter != none`, `position: fixed/sticky`, `isolation: isolate`, or `z-index` on a flex/grid child.
-</details>
+

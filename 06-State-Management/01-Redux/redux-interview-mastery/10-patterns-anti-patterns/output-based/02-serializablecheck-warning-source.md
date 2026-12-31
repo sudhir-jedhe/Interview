@@ -22,7 +22,7 @@ store.dispatch(uploadSlice.actions.uploadStarted({ file: new File([], 'photo.png
 
 **Answer:** RTK's default `serializableCheck` middleware logs a console warning like:
 
-```
+```text
 A non-serializable value was detected in the state, in the path: `upload.startedAt`. Value: Sat Jan 01 2026 ...
 A non-serializable value was detected in the state, in the path: `upload.file`. Value: File {...}
 ```

@@ -14,7 +14,7 @@ With traditional passwords or SMS/TOTP 2FA codes, the proxy forwards the credent
 
 WebAuthn stops this through **Origin & RP ID Binding**:
 
-```
+```text
  ┌──────────────┐         1. Loads Phishing Site         ┌─────────────────────────┐
  │ Victim's     │ ─────────────────────────────────────► │ Attacker Reverse Proxy  │
  │ Browser      │                                        │ (https://evil-bank.com) │
@@ -68,7 +68,7 @@ In a cross-device attack, an attacker visits `bank.com`, initiates a login that 
 
 WebAuthn's **Hybrid Transport (FIDO Cross-Device)** prevents this via three synchronized barriers:
 
-```
+```text
 Attacker's Laptop (Remote)                    Victim's Phone (Local)
 ┌────────────────────────────────┐            ┌────────────────────────────────┐
 │ Displays real bank's QR code   │ ──(Scan)──►│ Scans QR code with camera      │

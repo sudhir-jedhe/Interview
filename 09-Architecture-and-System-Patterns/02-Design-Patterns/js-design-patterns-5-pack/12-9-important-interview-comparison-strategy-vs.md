@@ -11,7 +11,7 @@ These three patterns are frequently confused.
 
 Consider this combined example:
 
-```
+```js
 // Strategies
 
 const paymentStrategies = {

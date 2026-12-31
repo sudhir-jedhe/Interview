@@ -16,7 +16,7 @@ In React, both `useEffect` and `useLayoutEffect` are hooks that allow you to per
 
 #### **Example**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function MyComponent() {
@@ -53,7 +53,7 @@ In this example, the side effect (data fetching) is performed after the componen
 
 #### **Example**
 
-```javascript
+```jsx
 import { useLayoutEffect, useState, useRef } from "react";
 
 function MyComponent() {
@@ -97,7 +97,7 @@ In this example, `useLayoutEffect` is used to measure the width of a DOM element
 
 Imagine you have a case where you need to measure an element's size and apply some styles based on that measurement. If you use `useEffect`, the element might be painted before the styles are applied, causing a layout shift. To avoid this, you can use `useLayoutEffect` to ensure that styles are applied before the paint.
 
-```javascript
+```jsx
 import { useLayoutEffect, useState, useRef } from "react";
 
 function MyComponent() {

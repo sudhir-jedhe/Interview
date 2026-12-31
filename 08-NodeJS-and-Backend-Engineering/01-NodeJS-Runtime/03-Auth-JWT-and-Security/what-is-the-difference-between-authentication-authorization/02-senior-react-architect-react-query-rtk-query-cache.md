@@ -300,7 +300,7 @@ function handleCustomerHover(customerId) {
 
 Usage:
 
-```javascript
+```jsx
 <button
   onMouseEnter={() =>
     handleCustomerHover(customer.id)

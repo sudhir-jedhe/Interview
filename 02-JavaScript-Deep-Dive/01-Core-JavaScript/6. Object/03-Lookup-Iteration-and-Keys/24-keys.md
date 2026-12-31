@@ -265,8 +265,7 @@ const obj = {
 console.log(obj);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -275,9 +274,6 @@ console.log(obj);
   getLang: [Function: getLang]
 }
 ```
-
-
-</details>
 
 ### Explanation
 

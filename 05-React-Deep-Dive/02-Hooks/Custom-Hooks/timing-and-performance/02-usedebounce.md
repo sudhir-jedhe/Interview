@@ -1,6 +1,6 @@
 # useDebounce
 
-```js
+```jsx
 import { useEffect, useState } from "react";
 import { useEffect, useRef, useState } from "react";
 

@@ -60,7 +60,7 @@ userList.addEventListener(
 
 ## Traversal Flow
 
-```text
+```html
 <li>
   ↓ parentElement
 <ul>

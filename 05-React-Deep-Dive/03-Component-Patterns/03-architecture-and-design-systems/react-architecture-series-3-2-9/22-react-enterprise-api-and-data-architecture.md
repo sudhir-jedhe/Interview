@@ -71,7 +71,7 @@ REST · Gateway · Authentication · Microservices
 
 Consider this implementation:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -131,7 +131,7 @@ The same logic becomes duplicated throughout the application.
 
 Separate API communication from UI components.
 
-```
+```text
 src/
 ├── app/
 │   ├── queryClient.js
@@ -169,13 +169,13 @@ src/
 
 Install Axios:
 
-```
+```bash
 npm install axios
 ```
 
 `infrastructure/api/httpClient.js`
 
-```
+```js
 import axios from "axios";
 
 const httpClient = axios.create({
@@ -197,7 +197,7 @@ For a Create React App project, environment variable naming differs. For example
 
 `features/accounts/services/accountService.js`
 
-```
+```js
 import httpClient from
   "../../../infrastructure/api/httpClient";
 
@@ -269,7 +269,7 @@ Common use cases:
 
 Example:
 
-```
+```js
 import httpClient from "./httpClient";
 
 httpClient.interceptors.request.use(
@@ -295,7 +295,7 @@ Now every request made through `httpClient` uses this interceptor.
 
 Instead of writing this repeatedly:
 
-```
+```text
 axios.get("/api/accounts", {
   headers: {
     Authorization: `Bearer ${token}`
@@ -305,7 +305,7 @@ axios.get("/api/accounts", {
 
 You can simply write:
 
-```
+```text
 httpClient.get("/accounts");
 ```
 
@@ -328,7 +328,7 @@ Common use cases:
 
 Example:
 
-```
+```js
 import httpClient from "./httpClient";
 
 httpClient.interceptors.response.use(
@@ -398,7 +398,7 @@ Suppose five API requests receive `401` at almost the same time.
 
 Without coordination:
 
-```
+```text
 Request 1 → 401 → Refresh token
 Request 2 → 401 → Refresh token
 Request 3 → 401 → Refresh token
@@ -412,7 +412,7 @@ A single-flight strategy coordinates requests around one refresh operation.
 
 Illustrative bearer-token implementation:
 
-```
+```js
 import axios from "axios";
 
 import httpClient from "./httpClient";
@@ -501,7 +501,7 @@ The responsibilities are:
 
 ### **A. Install dependencies**
 
-```
+```bash
 npm install axios @tanstack/react-query
 ```
 
@@ -509,7 +509,7 @@ npm install axios @tanstack/react-query
 
 `app/queryClient.js`
 
-```
+```js
 import { QueryClient } from "@tanstack/react-query";
 
 export const queryClient = new QueryClient({
@@ -541,7 +541,7 @@ For operations such as payments, transfers or order creation, use backend-suppor
 
 `main.jsx`
 
-```
+```jsx
 import React from "react";
 import ReactDOM from "react-dom/client";
 
@@ -566,7 +566,7 @@ ReactDOM.createRoot(
 
 `features/accounts/accountKeys.js`
 
-```
+```js
 export const accountKeys = {
   all: ["accounts"],
 
@@ -596,7 +596,7 @@ This prevents inconsistent query keys across components.
 
 For example:
 
-```
+```text
 ["accounts", "list"]
 
 ["accounts", "list", { status: "active" }]
@@ -608,7 +608,7 @@ For example:
 
 `features/accounts/hooks/useAccounts.js`
 
-```
+```js
 import { useQuery } from "@tanstack/react-query";
 
 import { accountService } from
@@ -631,7 +631,7 @@ export function useAccounts(filters = {}) {
 
 ### **F. Consume the hook**
 
-```
+```jsx
 import { useAccounts } from
   "../hooks/useAccounts";
 
@@ -687,7 +687,7 @@ A feature-level custom hook creates a consistent interface.
 
 For example:
 
-```
+```text
 useAccounts();
 
 useAccountById(accountId);
@@ -715,7 +715,7 @@ Request cancellation helps avoid unnecessary network work and prevents outdated 
 
 ### **A. AbortController with Fetch**
 
-```
+```js
 useEffect(() => {
   const controller = new AbortController();
 
@@ -754,7 +754,7 @@ useEffect(() => {
 
 Axios supports the standard `AbortController` signal.
 
-```
+```js
 const controller = new AbortController();
 
 try {
@@ -786,7 +786,7 @@ TanStack Query supplies an `AbortSignal` to the query function.
 
 Pass that signal to Axios:
 
-```
+```js
 export const accountService = {
   getAccounts: async ({ signal }) => {
     const response = await httpClient.get(
@@ -801,7 +801,7 @@ export const accountService = {
 
 Custom hook:
 
-```
+```js
 export function useAccounts() {
   return useQuery({
     queryKey: ["accounts"],
@@ -832,7 +832,7 @@ Retry means automatically attempting a failed API request again.
 
 For example:
 
-```
+```text
 React Application
        |
        v
@@ -869,7 +869,7 @@ Retries are useful for temporary failures, but retrying every error is not a goo
 
 ### **B. TanStack Query retry configuration**
 
-```
+```js
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -900,7 +900,7 @@ The retry count is limited, preventing endless retries.
 
 For enterprise applications, we should avoid retrying errors that cannot succeed without changing the request.
 
-```
+```js
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -935,7 +935,7 @@ This is an example policy. A production retry strategy should also inspect netwo
 
 Some servers respond with:
 
-```
+```text
 HTTP/1.1 429 Too Many Requests
 Retry-After: 10
 ```
@@ -953,7 +953,7 @@ These are different concepts.
 
 Example:
 
-```
+```js
 const httpClient = axios.create({
   baseURL: "/api",
   timeout: 10000
@@ -982,7 +982,7 @@ A safer architecture:
 
 Example:
 
-```
+```text
 await httpClient.post(
   "/payments",
   paymentPayload,
@@ -1004,7 +1004,7 @@ Consider these possible backend responses.
 
 **Validation error:**
 
-```
+```json
 {
   "code": "VALIDATION_ERROR",
   "message": "Invalid payment amount",
@@ -1016,7 +1016,7 @@ Consider these possible backend responses.
 
 **Authentication error:**
 
-```
+```json
 {
   "code": "UNAUTHORIZED",
   "message": "Session expired"
@@ -1025,7 +1025,7 @@ Consider these possible backend responses.
 
 **Server error:**
 
-```
+```json
 {
   "code": "INTERNAL_SERVER_ERROR",
   "message": "Something went wrong"
@@ -1038,7 +1038,7 @@ The frontend should not display raw backend stack traces or technical details to
 
 `infrastructure/api/apiError.js`
 
-```
+```js
 export class ApiError extends Error {
   constructor({
     message,
@@ -1062,7 +1062,7 @@ export class ApiError extends Error {
 
 ### **B. Normalize Axios errors**
 
-```
+```js
 import axios from "axios";
 
 import { ApiError } from "./apiError";
@@ -1107,7 +1107,7 @@ export function normalizeApiError(error) {
 
 ### **C. Integrate normalization into the response interceptor**
 
-```
+```js
 import { normalizeApiError } from "./apiError";
 
 httpClient.interceptors.response.use(
@@ -1132,7 +1132,7 @@ Now components and query hooks can handle consistent errors.
 
 ### **D. Display user-friendly errors**
 
-```
+```js
 function AccountsPage() {
   const { data, isError, error } = useAccounts();
 
@@ -1207,7 +1207,7 @@ Consider an application where the Dashboard and Accounts page both require accou
 
 Without caching:
 
-```
+```text
 Dashboard → GET /accounts
 Accounts  → GET /accounts
 Payments  → GET /accounts
@@ -1215,7 +1215,7 @@ Payments  → GET /accounts
 
 With TanStack Query:
 
-```
+```text
 Dashboard ─────┐
 Accounts ──────┼──> Query Cache ──> Backend
 Payments ──────┘
@@ -1225,7 +1225,7 @@ Components using the same query key can share the same cached query data.
 
 ### **A. Define query keys consistently**
 
-```
+```js
 export const queryKeys = {
   accounts: {
     all: ["accounts"],
@@ -1257,7 +1257,7 @@ export const queryKeys = {
 
 ### **B. Configure cache freshness**
 
-```
+```js
 const { data } = useQuery({
   queryKey: queryKeys.accounts.list({}),
 
@@ -1274,7 +1274,7 @@ The query result is considered fresh for one minute after it is successfully upd
 
 Sometimes you do not need to refetch the entire list.
 
-```
+```js
 queryClient.setQueryData(
   ["accounts", "detail", "ACC-101"],
 
@@ -1293,7 +1293,7 @@ Use this when the new data is known and its structure is consistent with the que
 
 Suppose an account is updated.
 
-```
+```text
 queryClient.invalidateQueries({
   queryKey: ["accounts"]
 });
@@ -1303,7 +1303,7 @@ This marks matching account queries stale.
 
 For a more targeted approach:
 
-```
+```text
 queryClient.invalidateQueries({
   queryKey: ["accounts", "detail", "ACC-101"]
 });
@@ -1313,7 +1313,7 @@ queryClient.invalidateQueries({
 
 A successful payment may affect multiple features.
 
-```
+```js
 async function handlePaymentSuccess(queryClient) {
   await Promise.all([
     queryClient.invalidateQueries({
@@ -1360,13 +1360,13 @@ Instead of downloading all transactions at once, retrieve a limited number per r
 
 Example API:
 
-```
+```text
 GET /api/transactions?page=1&limit=10
 ```
 
 Possible response:
 
-```
+```json
 {
   "data": [
     {
@@ -1391,7 +1391,7 @@ Possible response:
 
 ### **B. Create pagination service**
 
-```
+```js
 export const transactionService = {
   getTransactions: async (params, signal) => {
     const response = await httpClient.get(
@@ -1409,7 +1409,7 @@ export const transactionService = {
 
 ### **C. Create a pagination hook**
 
-```
+```js
 import { useQuery } from "@tanstack/react-query";
 
 export function useTransactions(page, limit) {
@@ -1437,7 +1437,7 @@ This avoids an empty UI between page transitions.
 
 ### **D. Pagination component**
 
-```
+```jsx
 import { useState } from "react";
 
 function TransactionsPage() {
@@ -1499,7 +1499,7 @@ Cursor pagination uses a cursor representing a position in the dataset.
 
 Example:
 
-```
+```text
 GET /api/transactions?limit=10
 
 GET /api/transactions?limit=10&cursor=TXN-110
@@ -1507,7 +1507,7 @@ GET /api/transactions?limit=10&cursor=TXN-110
 
 Example response:
 
-```
+```json
 {
   "data": [
     {
@@ -1531,7 +1531,7 @@ The backend must define a stable ordering and cursor contract.
 
 For transaction feeds or activity timelines, infinite scrolling may be preferable.
 
-```
+```js
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 export function useInfiniteTransactions() {
@@ -1558,7 +1558,7 @@ export function useInfiniteTransactions() {
 
 Consume it:
 
-```
+```jsx
 function TransactionFeed() {
   const {
     data,
@@ -1613,7 +1613,7 @@ It improves perceived performance because the user sees an immediate response.
 
 ### **A. Without optimistic updates**
 
-```
+```text
 User clicks Add Beneficiary
           |
           v
@@ -1631,7 +1631,7 @@ UI updates
 
 ### **B. With optimistic updates**
 
-```
+```text
 User clicks Add Beneficiary
           |
           v
@@ -1653,7 +1653,7 @@ Suppose the user adds a beneficiary.
 
 First, create the service:
 
-```
+```js
 export const beneficiaryService = {
   createBeneficiary: async (payload) => {
     const response = await httpClient.post(
@@ -1668,7 +1668,7 @@ export const beneficiaryService = {
 
 Create the mutation hook:
 
-```
+```js
 import {
   useMutation,
   useQueryClient
@@ -1729,7 +1729,7 @@ export function useCreateBeneficiary() {
 
 Consume it:
 
-```
+```jsx
 function AddBeneficiary() {
   const mutation = useCreateBeneficiary();
 
@@ -1793,7 +1793,7 @@ Enterprise applications frequently have search fields, filters and autocomplete 
 
 Suppose a user types:
 
-```
+```text
 A
 AB
 ABC
@@ -1808,7 +1808,7 @@ Debouncing waits until the user stops typing for a specified duration before tri
 
 Example:
 
-```
+```js
 import { useEffect, useState } from "react";
 
 export function useDebounce(value, delay = 500) {
@@ -1829,7 +1829,7 @@ export function useDebounce(value, delay = 500) {
 
 Use it with TanStack Query:
 
-```
+```jsx
 function TransactionSearch() {
   const [search, setSearch] = useState("");
 
@@ -1888,7 +1888,7 @@ Enterprise APIs may return a backend response structure that is not ideal for th
 
 Example backend response:
 
-```
+```json
 {
   "status": "SUCCESS",
   "result": {
@@ -1901,7 +1901,7 @@ Example backend response:
 
 The frontend may prefer:
 
-```
+```text
 {
   id: "ACC-101",
   accountName: "Savings Account",
@@ -1913,7 +1913,7 @@ Perform transformations in the API service or a dedicated mapper, rather than sp
 
 ### **A. Create a mapper**
 
-```
+```js
 export function mapAccount(apiAccount) {
   return {
     id: apiAccount.account_id,
@@ -1928,7 +1928,7 @@ export function mapAccount(apiAccount) {
 
 ### **B. Apply it in the service**
 
-```
+```js
 export const accountService = {
   getAccounts: async (config = {}) => {
     const response = await httpClient.get(
@@ -1943,7 +1943,7 @@ export const accountService = {
 
 ### **C. TypeScript interfaces**
 
-```
+```ts
 export interface AccountApiResponse {
   account_id: string;
   account_name: string;
@@ -1959,7 +1959,7 @@ export interface Account {
 
 Service:
 
-```
+```js
 export async function getAccounts(
   signal?: AbortSignal
 ): Promise<Account[]> {
@@ -1995,19 +1995,19 @@ API URLs should not be hardcoded in individual services.
 
 `.env.development`
 
-```
+```text
 VITE_API_BASE_URL=https://dev-api.example.com
 ```
 
 `.env.production`
 
-```
+```text
 VITE_API_BASE_URL=https://api.example.com
 ```
 
 HTTP client:
 
-```
+```js
 import axios from "axios";
 
 const httpClient = axios.create({
@@ -2046,13 +2046,13 @@ Mock Service Worker (MSW) allows you to intercept requests and return controlled
 
 Install:
 
-```
+```bash
 npm install -D msw
 ```
 
 Example handler:
 
-```
+```js
 import { http, HttpResponse } from "msw";
 
 export const handlers = [
@@ -2081,7 +2081,7 @@ You can test:
 
 ### **B. Component testing example**
 
-```
+```jsx
 import {
   render,
   screen
@@ -2137,7 +2137,7 @@ Useful metrics include:
 
 ### **Example request correlation ID**
 
-```
+```js
 import { randomUUID } from "crypto";
 
 httpClient.interceptors.request.use((config) => {
@@ -2179,7 +2179,7 @@ Never log sensitive payloads, authorization headers, account numbers or other co
 
 A scalable structure separates infrastructure from feature-specific API operations.
 
-```
+```text
 src/
 │
 ├── app/
@@ -2245,7 +2245,7 @@ src/
 
 For an account API request:
 
-```
+```text
 AccountsPage.jsx
        |
        v

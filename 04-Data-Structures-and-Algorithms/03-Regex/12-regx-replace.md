@@ -43,8 +43,7 @@ console.log(eleminateSameConsecutiveCharacters(testString));
   - `" For"` → The consecutive space is retained.
   - `"Geeks"` → The consecutive "e"s are removed again.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "Geks For Geks";
@@ -53,9 +52,6 @@ console.log(eleminateSameConsecutiveCharacters(testString));
 So, the consecutive duplicate characters have been removed, and the result is `"Geks For Geks"`.
 
 ---
-
-
-</details>
 
 ### Edge Cases
 

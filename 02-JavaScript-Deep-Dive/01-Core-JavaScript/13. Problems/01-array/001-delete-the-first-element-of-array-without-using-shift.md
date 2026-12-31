@@ -27,3 +27,4 @@ function myGFG() {
 }
 
 myGFG();
+```

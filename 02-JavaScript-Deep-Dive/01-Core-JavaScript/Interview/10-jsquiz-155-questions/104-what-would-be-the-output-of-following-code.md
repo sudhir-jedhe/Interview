@@ -19,11 +19,9 @@ var employeeId = "aq123";
 3. aq123 aq123
 4. foo123 undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. foo123 aq123
-
-</details>
 
 ## Call, Apply, Bind
 

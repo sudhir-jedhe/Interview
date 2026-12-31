@@ -14,7 +14,7 @@ However, if child components hold state, if lists are indexed by ID, or if subse
 
 Because `useOptimistic` drops the temporary payload from its queue the exact moment `useActionState` receives the resolved server response, returning the server object directly into the base state performs an atomic swap.
 
-```
+```text
 1. While in flight:
    Base State: []
    Optimistic Queue: [{ id: "temp-123", text: "Hello" }]
@@ -52,7 +52,7 @@ export async function createPostAction(previousPosts, formData) {
 
 If a user can interact with an item *while it is still sending* (e.g., editing or deleting an optimistic comment), the client must send a `clientAssignedId` to the backend. The backend stores or reflects this ID back in the response.
 
-```
+```text
 Client generates `clientAssignedId: "temp-abc"` ──► Server creates DB row ──► Server returns { id: 501, clientAssignedId: "temp-abc" }
 
 ```

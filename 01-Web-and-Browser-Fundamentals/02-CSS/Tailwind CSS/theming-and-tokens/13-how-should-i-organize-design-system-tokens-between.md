@@ -1,6 +1,6 @@
 A scalable design system maintains a strict **three-tier boundary**: Global tokens and Semantic tokens live in Tailwind v4's CSS `@theme`, while Component-specific permutations, structural logic, and state interactions belong exclusively inside component-level **CVA** definitions.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. GLOBAL PRIMITIVES (Raw values: Hex, OKLCH, rem)          │
 │    :root { --blue-600: #2563eb; --radius-xl: 0.75rem; }     │

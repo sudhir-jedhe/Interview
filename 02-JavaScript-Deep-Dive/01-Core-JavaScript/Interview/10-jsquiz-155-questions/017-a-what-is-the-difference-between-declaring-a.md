@@ -14,7 +14,7 @@ function bar() {
 }
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The main difference is that function `foo` is defined at `run-time` and is called a function expression, whereas function `bar` is defined at `parse time` and is called a function statement. To understand it better, let's take a look at the code below :
 
@@ -33,6 +33,4 @@ function bar() {
   console.log("Hi I am inside Foo");
 }
 ```
-
-</details>
 

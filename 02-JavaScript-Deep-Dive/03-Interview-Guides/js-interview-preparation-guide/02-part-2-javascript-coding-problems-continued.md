@@ -501,8 +501,7 @@ Expected output:
 [4, 9, 76, 90]
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function largestFromEachRow(matrix) {
@@ -545,9 +544,6 @@ function largestFromEachRow(matrix) {
 ```
 
 Complexity: O(r × c), where `r` is the number of rows and `c` is the average number of columns.
-
-
-</details>
 
 ## **Important interview follow-ups**
 

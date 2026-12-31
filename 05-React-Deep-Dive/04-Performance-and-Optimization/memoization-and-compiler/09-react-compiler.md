@@ -133,7 +133,7 @@ To confirm that the React Compiler is actively optimizing your components:
 2. Open DevTools and navigate to the **⚛️ Components** tab.
 3. Look for components in the tree that have a **`Memo ✨`** badge next to their name.
 
-```
+```text
 ▼ <App>
     ▼ <Dashboard>
         <UserList> ✨ Memo

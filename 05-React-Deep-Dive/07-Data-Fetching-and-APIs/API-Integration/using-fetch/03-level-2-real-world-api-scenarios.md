@@ -10,7 +10,7 @@ The first API request takes longer than the second. The older response arrives l
 
 **Solution: AbortController + useEffect cleanup**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function SearchUsers({ search }) {
@@ -129,8 +129,7 @@ The example above only handles in-flight deduplication. Add cache expiration and
 
 ## **13. A component unmounts while the request is running. Should the request always be cancelled?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Cancellation depends on whether another consumer still needs the request.
 
@@ -187,9 +186,6 @@ if (subscribers === 0) {
 Cancellation should be based on the shared request lifecycle, not the lifecycle of an individual component.
 
 Libraries such as TanStack Query can manage shared observers and query lifecycles.
-
-
-</details>
 
 ## **14. The API takes 30 seconds to respond. How do you implement timeout handling?**
 
@@ -251,8 +247,7 @@ A customer API sometimes returns HTTP 503 because the backend service is tempora
 
 Instead of immediately showing an error, retry the request.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Exponential backoff increases the delay after every failed attempt.
 
@@ -314,9 +309,6 @@ async function fetchWithRetry(url, retries = 3) {
 * Limit the total retry duration.
 
 **Senior-level point:** Use exponential backoff with jitter to prevent retry storms when multiple clients experience the same backend outage.
-
-
-</details>
 
 ## **16. The API returns partial data. How do you render available data without crashing?**
 
@@ -408,7 +400,7 @@ You want only one active request.
 
 **Solution: Loading state + request guard**
 
-```javascript
+```jsx
 import { useRef, useState } from "react";
 
 function CustomerDashboard() {
@@ -471,7 +463,7 @@ Instead, load 10 records per API request.
 
 **Solution: Append records to existing state.**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function TransactionList() {
@@ -549,7 +541,7 @@ You must ensure that customer 101's response does not overwrite customer 102's d
 
 **Solution: Request ID tracking**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function Customer({ customerId }) {

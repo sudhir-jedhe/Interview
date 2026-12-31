@@ -27,7 +27,7 @@ async function handleUsers() {
 
 **Scenario:** You are developing a user dashboard. When the component loads, you need to call an API and display user information.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserList() {

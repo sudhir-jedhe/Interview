@@ -8,7 +8,7 @@ They are particularly useful for applications that need server-side data access 
 
 ### **Traditional Client Component**
 
-```javascript
+```jsx
 function Products() {
   const [products, setProducts] = useState([]);
 
@@ -65,7 +65,7 @@ The server fetches the data and renders the component.
 
 In frameworks such as Next.js, components are Server Components by default unless marked with `"use client"`.
 
-```javascript
+```jsx
 "use client";
 
 import { useState } from "react";
@@ -152,7 +152,7 @@ Here:
 
 ### **Example: useTransition**
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function Search() {
@@ -259,7 +259,7 @@ React can:
 
 ### **Example: Urgent vs non-urgent updates**
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function ProductSearch({ products }) {

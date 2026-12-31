@@ -7,15 +7,15 @@
 
 - [Autocomplete](Autocomplete/) (`3` notes)
 - [Breadcrumbs-Products](Breadcrumbs-Products/) (`1` notes)
-- [Challenges](Challenges/) (`95` notes)
-- [Machine-Coding-Round](Machine-Coding-Round/) (`65` notes)
+- [Challenges](Challenges/README.md) (`95` notes)
+- [Machine-Coding-Round](Machine-Coding-Round/README.md) (`65` notes)
 - [Task-Tracker](Task-Tracker/) (`2` notes)
 - [brain-teaser-game](brain-teaser-game/) (`2` notes)
-- [editors-and-builders](editors-and-builders/) (`13` notes)
-- [games](games/) (`6` notes)
-- [modals-toasts-and-overlays](modals-toasts-and-overlays/) (`18` notes)
-- [pickers-and-inputs](pickers-and-inputs/) (`38` notes)
-- [tables-and-lists](tables-and-lists/) (`45` notes)
+- [editors-and-builders](editors-and-builders/README.md) (`13` notes)
+- [games](games/README.md) (`6` notes)
+- [modals-toasts-and-overlays](modals-toasts-and-overlays/README.md) (`18` notes)
+- [pickers-and-inputs](pickers-and-inputs/README.md) (`38` notes)
+- [tables-and-lists](tables-and-lists/README.md) (`45` notes)
 - [widgets-and-utilities](widgets-and-utilities/) (`4` notes)
 
 ## Recommended Sequential Study Order

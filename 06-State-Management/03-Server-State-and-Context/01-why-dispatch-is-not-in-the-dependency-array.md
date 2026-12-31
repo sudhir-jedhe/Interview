@@ -16,7 +16,7 @@ In React, the `dispatch` function returned by `useDispatch` (when using `redux` 
 
 ### Example
 
-```javascript
+```jsx
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { fetchData } from "./actions"; // hypothetical action
@@ -55,7 +55,7 @@ For example:
 
 ### Example of Correct Dependency Usage
 
-```javascript
+```jsx
 import { useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { fetchData } from "./actions"; // hypothetical action

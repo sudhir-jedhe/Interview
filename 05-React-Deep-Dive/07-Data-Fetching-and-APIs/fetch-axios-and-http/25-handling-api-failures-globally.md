@@ -6,7 +6,7 @@ In modern React applications, global API error handling is achieved by combining
 
 ## Architecture Overview
 
-```
+```text
                                   [ User Action / Data Fetch ]
                                                │
                                                ▼
@@ -451,7 +451,7 @@ export function clearSentryUser() {
 
 ## Sentry Error Pipeline Summary
 
-```
+```text
    ┌───────────────────────┐         ┌──────────────────────┐         ┌──────────────────────┐
    │ React Render Crash    │ ──────► │ Sentry Error Boundary│ ──────► │ Log Stack Trace +    │
    └───────────────────────┘         └──────────────────────┘         │ Session Replay       │

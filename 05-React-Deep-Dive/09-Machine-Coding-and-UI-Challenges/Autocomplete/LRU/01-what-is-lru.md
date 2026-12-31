@@ -1080,7 +1080,7 @@ Only allow the latest request to update the UI.
 
 Example:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
 

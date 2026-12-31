@@ -2,7 +2,7 @@
 
 ### **Solution 2: Bind a regular function**
 
-```
+```js
 const timer = {
   seconds: 0,
 
@@ -23,7 +23,7 @@ Both approaches preserve the intended context.
 
 ### **Case 1: Arrow function created inside a regular function**
 
-```
+```js
 function User() {
   this.name = "Alex";
 
@@ -45,7 +45,7 @@ The returned arrow function captures `this` from the `User` constructor invocati
 
 Output:
 
-```
+```text
 Alex
 ```
 
@@ -53,7 +53,7 @@ Calling the arrow function with a different `this` cannot change its captured co
 
 ### **Case 2: Arrow function returned from a factory**
 
-```
+```js
 function createUser(name) {
   const user = {
     name
@@ -76,7 +76,7 @@ Notice that this is closure behavior as well as lexical `this` behavior. The ret
 
 ### **Case 3: Arrow function with **`arguments`
 
-```
+```js
 function regularFunction() {
   const arrow = () => {
     console.log(arguments);
@@ -90,7 +90,7 @@ regularFunction(10, 20);
 
 Output:
 
-```
+```text
 [10, 20]
 ```
 
@@ -98,7 +98,7 @@ The arrow function does not have its own `arguments` object. It resolves `argume
 
 For modern code, rest parameters are generally clearer:
 
-```
+```js
 const add = (...args) => {
   return args.reduce((total, value) => total + value, 0);
 };
@@ -109,7 +109,7 @@ console.log(add(10, 20, 30));
 
 ### **Case 4: Arrow functions cannot be constructors**
 
-```
+```js
 const User = (name) => {
   this.name = name;
 };
@@ -123,7 +123,7 @@ Arrow functions are not constructible.
 
 ### **Case 5: Binding an arrow function multiple times**
 
-```
+```js
 const greet = () => {
   console.log(this.name);
 };
@@ -141,7 +141,7 @@ However, the second `bind()` still returns another bound function. It simply can
 
 ### **Case 6: Nested arrow functions**
 
-```
+```js
 const employee = {
   name: "Alex",
 
@@ -170,7 +170,7 @@ Remember the implementations we discussed earlier.
 
 A simplified implementation might use:
 
-```
+```js
 Function.prototype.myCall = function (context, ...args) {
   const fnKey = Symbol("fn");
 
@@ -186,7 +186,7 @@ Function.prototype.myCall = function (context, ...args) {
 
 What happens if the target is an arrow function?
 
-```
+```js
 const greet = () => {
   return this.name;
 };

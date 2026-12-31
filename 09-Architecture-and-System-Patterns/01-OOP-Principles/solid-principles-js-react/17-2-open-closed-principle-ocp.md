@@ -27,7 +27,7 @@ If we keep adding conditions to the same function, it becomes difficult to maint
 
 ### **Example 1: Without OCP**
 
-```
+```js
 function calculateDiscount(customerType, amount) {
   if (customerType === "regular") {
     return amount * 0.05;
@@ -49,7 +49,7 @@ Whenever a new customer type is introduced, we modify the existing function.
 
 ### **Example 2: With OCP using Strategy**
 
-```
+```js
 const discountStrategies = {
   regular(amount) {
     return amount * 0.05;
@@ -77,7 +77,7 @@ function calculateDiscount(customerType, amount) {
 
 To add a new discount type, we extend the strategy registry.
 
-```
+```js
 discountStrategies.employee = amount => amount * 0.20;
 ```
 
@@ -94,7 +94,7 @@ Suppose a React application supports different notification types:
 
 Instead of continuously adding conditional rendering logic, create a component registry.
 
-```
+```jsx
 function SuccessNotification({ message }) {
   return <div className="success">{message}</div>;
 }
@@ -126,7 +126,7 @@ function Notification({ type, message }) {
 
 To extend it:
 
-```
+```jsx
 function InfoNotification({ message }) {
   return <div className="info">{message}</div>;
 }

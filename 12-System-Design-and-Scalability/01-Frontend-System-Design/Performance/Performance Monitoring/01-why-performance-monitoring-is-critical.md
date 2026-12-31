@@ -6,7 +6,7 @@ Unlike synthetic testing (running tests locally or in CI pipelines), production 
 
 ## 1. Why Performance Monitoring Is Critical
 
-```
+```text
   Poor Telemetry         Zero Visibility          Lost Conversions
 ┌────────────────┐      ┌────────────────┐      ┌────────────────┐
 │ Silent Memory  │ ──►  │ Unnoticed INP  │ ──►  │ Cart & Revenue │
@@ -26,7 +26,7 @@ Unlike synthetic testing (running tests locally or in CI pipelines), production 
 
 Performance monitoring operates as a continuous, closed-loop cycle across three distinct engineering phases: **Tracking**, **Analysis**, and **Optimization**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                     THE PERFORMANCE MONITORING LIFECYCLE                    │
 │                                                                             │

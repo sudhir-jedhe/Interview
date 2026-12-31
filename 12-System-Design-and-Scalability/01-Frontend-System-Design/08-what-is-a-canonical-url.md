@@ -140,8 +140,7 @@ For a production application, normalize paths according to your routing policy a
 
 **Interviewer:** Your React e-commerce website has 10,000 product URLs with different filters and tracking parameters. Google is indexing duplicate pages. How would you solve this?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Identify duplicate URL patterns.
 2. Define canonical URL rules for each page type.
@@ -151,9 +150,6 @@ For a production application, normalize paths according to your routing policy a
 6. Ensure internal links and XML sitemap use canonical URLs.
 7. Avoid conflicting canonical tags.
 8. Monitor indexing and canonical selection in Google Search Console.
-
-
-</details>
 
 ## **5. Important interview questions**
 

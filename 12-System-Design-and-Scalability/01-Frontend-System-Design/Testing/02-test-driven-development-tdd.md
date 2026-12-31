@@ -10,7 +10,7 @@ When applied to front-end architecture, TDD acts as an architectural design tool
 
 TDD relies on a short, repeating feedback loop composed of three steps:
 
-```
+```text
             ┌─────────────────────────────────────────┐
             │                                         │
             ▼                                         │

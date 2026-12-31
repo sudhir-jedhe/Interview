@@ -21,8 +21,7 @@ sayHello();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Hello, undefined
@@ -30,9 +29,6 @@ Hello, undefined
 ```
 
 * **Explanation:** When you call `user.greet()`, `this` is bound to the `user` object. However, when you assign `user.greet` to the variable `sayHello`, you are only copying the function reference. Calling `sayHello()` executes it as a regular function in the global scope. In the global object (or Window), `name` is undefined.
-
-
-</details>
 
 ---
 
@@ -61,8 +57,7 @@ profile.arrowFuncProp();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Priya
@@ -74,9 +69,6 @@ undefined
 
 1. `regularFunc` is a standard method, so its `this` is the `profile` object. The `arrowFunc` inside it does not have its own `this`; it inherits it lexically from `regularFunc`. So it logs "Priya".
 2. `arrowFuncProp` is an arrow function declared directly on the object. Arrow functions do not bind `this` to the object they are defined in. They inherit `this` from the outer scope where the object was created (the global scope), where `name` is undefined.
-
-
-</details>
 
 ---
 
@@ -96,8 +88,7 @@ testScope();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -105,9 +96,6 @@ undefined
 ```
 
 * **Explanation:** Inside `testScope`, the declaration `var a` is hoisted to the top of the function scope, but its initialization (`= 20`) is not. This hoisted local variable shadows the global variable `a = 10`. When `console.log(a)` runs, the local `a` exists but hasn't been assigned a value yet, so it is `undefined`.
-
-
-</details>
 
 ---
 
@@ -133,8 +121,7 @@ myFuncs[2]();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -144,9 +131,6 @@ myFuncs[2]();
 ```
 
 * **Explanation:** Because `var` is function-scoped (not block-scoped), there is only one shared variable `i` for the entire `createFunctions` scope. By the time the pushed functions are actually invoked, the loop has finished and `i` has reached `3`. Every closure references that exact same `i`. (Fix: use `let` instead of `var`).
-
-
-</details>
 
 ---
 
@@ -170,8 +154,7 @@ arrowGreet.call(person);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Anil
@@ -180,9 +163,6 @@ undefined
 ```
 
 * **Explanation:** `call`, `apply`, and `bind` are used to explicitly set the `this` context for a function. This works perfectly for `regularGreet`. However, arrow functions **permanently** lock in their `this` value based on their lexical scope at creation. You cannot override an arrow function's `this` using `call`, `apply`, or `bind`.
-
-
-</details>
 
 ---
 
@@ -207,8 +187,7 @@ console.log(double(5));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -217,6 +196,4 @@ console.log(double(5));
 ```
 
 * **Explanation:** Closures do not capture a static snapshot of a variable's value at the time they are created. Instead, they capture a **live reference** to the variable in memory. When the global `multiplier` is changed to `3`, the inner function sees the updated value the next time it is called.
-
-</details>
 

@@ -633,7 +633,7 @@ Requirements:
 
 Написать функцию котороя будет разворачивать буквы в словах предложения, но только лишь буквы цифры и специальные символы должны остаться на месте
 
-```
+```text
 <!-- prettier-ignore-end -->
 // s1tar3t 2 hellow  ->  t1rat3s 2 wolleh
 // s1ta$%r3t 2 hel^low  ->  t1ra$%t3s 2 wol^leh
@@ -989,7 +989,7 @@ for (var i = 0; i < arr.length; i++) {
 
 Write a `matchSum(list, targetValue)` function. Which takes list of numbers and target sum and returns pair of elements which gives target sum.
 
-```
+```text
 <!-- prettier-ignore-end -->
 matchSum([4, 7, 1, 8, 9], 11); // [4, 7]
 ```
@@ -1044,7 +1044,7 @@ Easy part:
 
 Examples:
 
-```
+```text
 <!-- prettier-ignore-end -->
 "{ [ ] ( ) }" -> true
 "{ [ ( ] ) }" -> false
@@ -1057,7 +1057,7 @@ Examples:
 
 Extra: handle also next types of brackes
 
-```
+```jsx
 <!-- prettier-ignore-end -->
 <>
 ''
@@ -1100,7 +1100,7 @@ Your task is to embed a third-party video player library called SimplePlayer
 into your application.
 Here is an extract from the SimplePlayer API documentation:
 
-```
+```text
 <!-- prettier-ignore-end -->
 CLASS:
    SimplePlayer
@@ -1146,7 +1146,7 @@ QUESTIONS:
 
 Given a string S consisting of lowercase English characters determine if you can make it a palindrome by removing at most 1 character.
 
-```
+```text
 <!-- prettier-ignore-end -->
 tacocats -> tacocat
 racercar -> racecar or racrcar

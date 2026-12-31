@@ -64,7 +64,7 @@ React component identity is determined by its **type, key, and position in the p
 
 Imagine a banking dashboard where an administrator switches between customers.
 
-```javascript
+```jsx
 function CustomerDashboard() {
   const [customerId, setCustomerId] = useState("101");
 

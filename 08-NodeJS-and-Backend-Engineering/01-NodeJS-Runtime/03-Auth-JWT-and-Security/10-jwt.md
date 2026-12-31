@@ -10,7 +10,7 @@ A JWT typically consists of three parts:
 
 A JWT is made up of three parts, separated by dots (`.`):
 
-```
+```html
 <Header>.<Payload>.<Signature>
 ```
 
@@ -56,7 +56,7 @@ The signature is used to verify that the sender of the JWT is who it says it is 
 
 Example of how the signature is created:
 
-```
+```text
 HMACSHA256(
   base64UrlEncode(header) + "." +
   base64UrlEncode(payload),
@@ -73,7 +73,7 @@ Let's assume the following header, payload, and secret key:
 
 The encoded JWT might look like this:
 
-```
+```text
 eyJhbGciOiAiSFMyNTYiLCJ0eXAiOiAiSldUIn0.eyJzdWIiOiAiMTIzNDU2Nzg5MCIsICJuYW1lIjogIkpvaG4gRG9lIiwgImlhdCI6IDE1MTYyMzkwMjIsICJleHBpcmVkX3RpbWUiOiAxNzE2MjM5MDIyLCAicm9sZSI6ICJhZG1pbiJ9.Y0QfDbQe9h2NVzOCIKjpHfNd2GxwbbvfWBh9Q2cY5aw
 ```
 

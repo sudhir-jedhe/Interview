@@ -51,7 +51,7 @@ A well-defined structure encourages developers to create reusable components and
 
 Example:
 
-```javascript
+```jsx
 function Button({ children, onClick, variant }) {
   return (
     <button

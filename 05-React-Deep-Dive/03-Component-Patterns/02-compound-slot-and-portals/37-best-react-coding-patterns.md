@@ -96,7 +96,7 @@ function UserList({ users }) {
 
 Multiple components work together through shared context.
 
-```javascript
+```jsx
 const TabsContext = createContext(null);
 
 function Tabs({ children }) {
@@ -176,7 +176,7 @@ function DataProvider({ render }) {
 
 Usage:
 
-```javascript
+```jsx
 <DataProvider
   render={(count, increment) => (
     <button onClick={increment}>
@@ -192,7 +192,7 @@ Usage:
 
 Share application-wide data using Context.
 
-```javascript
+```jsx
 const AuthContext = createContext(null);
 
 function AuthProvider({ children }) {
@@ -208,7 +208,7 @@ function AuthProvider({ children }) {
 
 Usage:
 
-```javascript
+```jsx
 function Profile() {
   const { user } = useContext(AuthContext);
 
@@ -222,7 +222,7 @@ function Profile() {
 
 Centralize complex state transitions using `useReducer`.
 
-```javascript
+```jsx
 function cartReducer(state, action) {
   switch (action.type) {
     case "ADD":
@@ -258,7 +258,7 @@ function Cart() {
 
 React controls the input value through state.
 
-```javascript
+```jsx
 function Login() {
   const [email, setEmail] = useState("");
 

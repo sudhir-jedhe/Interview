@@ -22,7 +22,7 @@ When `React.memo()` is applied to a component, React will only re-render that co
 
 #### **Example:**
 
-```js
+```jsx
 import React, { useState } from 'react';
 
 // Simple component
@@ -84,7 +84,7 @@ The hook returns a memoized value, which is recalculated only when one or more d
 
 #### **Example:**
 
-```js
+```jsx
 import React, { useState, useMemo } from 'react';
 
 const ExpensiveComponent = ({ number }) => {
@@ -128,7 +128,7 @@ The hook returns a memoized version of the callback function that only changes i
 
 #### **Example:**
 
-```js
+```jsx
 import React, { useState, useCallback } from 'react';
 
 const ChildComponent = React.memo(({ onClick }) => {

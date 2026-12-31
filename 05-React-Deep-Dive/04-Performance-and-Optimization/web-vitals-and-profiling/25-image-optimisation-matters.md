@@ -117,8 +117,7 @@ Allow the browser to choose the optimal file based on screen resolution and layo
 
 A web page contains 50 product images, but the user only views the top 3 on initial load. The browser downloads all 50 upfront, blocking critical JS and CSS resources.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use browser-native lazy loading to delay off-screen image requests until the user scrolls nearby:
 
@@ -130,9 +129,6 @@ Use browser-native lazy loading to delay off-screen image requests until the use
 > ⚠️ **Critical Rule for Engineers:** **NEVER lazy-load your Hero / Above-the-Fold / LCP image!** Doing so delays resource discovery and artificially hurts your LCP metric. Always keep LCP images set to `loading="eager"` (or omit the attribute) and consider using `<link rel="preload">`.
 
 ---
-
-
-</details>
 
 ## Specify Dimensions (Preventing CLS)
 
@@ -370,7 +366,7 @@ export function ProductImage({
 
 Understand the difference between these two attributes.
 
-```javascript
+```html
 <img
   src="/images/product-800.webp"
   srcSet="

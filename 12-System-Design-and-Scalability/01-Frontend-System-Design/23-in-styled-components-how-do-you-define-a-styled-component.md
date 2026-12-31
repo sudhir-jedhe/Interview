@@ -84,7 +84,7 @@ function App() {
 
 We can combine React state with Styled Components.
 
-```javascript
+```jsx
 import { useState } from "react";
 import styled from "styled-components";
 

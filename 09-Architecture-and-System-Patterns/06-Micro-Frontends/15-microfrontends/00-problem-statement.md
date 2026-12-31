@@ -62,7 +62,7 @@ Both **Webpack Module Federation** and **single-spa** are industry-standard fram
 
 ## 1. Core Architectural Differences
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       SINGLE-SPA (Lifecycle Framework)                      │
 │                                                                             │
@@ -179,7 +179,7 @@ window.__webpack_share_scopes__.default = {
 
 When a component calls `import('react')`, Webpack's shared runtime interceptor intercepts the request and evaluates the registered candidates in the Share Scope using the **SemVer Satisfaction Rules**:
 
-```
+```text
                        Shared Dependency Request
                                    │
                                    ▼
@@ -265,7 +265,7 @@ Unlike Module Federation (which relies on Webpack/Vite runtime containers), sing
 
 ## The Core Concept: How They Work Together
 
-```
+```text
    Import Map (JSON)
 ┌───────────────────────────────┐
 │ "react": ".../react.min.js"   │

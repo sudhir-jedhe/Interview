@@ -41,7 +41,6 @@ let countInArray = function (inputArr, test) {
   return count;
 };
 
-
 Input:
 const arr = [[1, [2, [3, 4, "foo", { a: 1, b: 2 }]], "bar"]];
 const count = countInArray(arr, (e) => typeof e === "number");
@@ -77,8 +76,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
@@ -95,9 +93,6 @@ Because:
 are even.
 
 ***
-
-
-</details>
 
 # Recursive Solution
 
@@ -146,17 +141,13 @@ const result =
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
 ```
 
 ***
-
-
-</details>
 
 # Example 2: Count Strings
 
@@ -180,8 +171,7 @@ const result =
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
@@ -197,9 +187,6 @@ TypeScript
 ```
 
 ***
-
-
-</details>
 
 # Example 3: Count Numbers Greater Than 5
 
@@ -219,17 +206,13 @@ const result =
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
 ```
 
 ***
-
-
-</details>
 
 # Alternative Using `reduce()`
 
@@ -420,8 +403,7 @@ const evenCount = countElements(
 console.log(evenCount);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
@@ -437,9 +419,6 @@ Matched values:
 
 ***
 
-
-</details>
-
 ## 2. Count Odd Numbers
 
 ```javascript
@@ -451,8 +430,7 @@ const oddCount = countElements(
 console.log(oddCount);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
@@ -468,9 +446,6 @@ Matched values:
 ```
 
 ***
-
-
-</details>
 
 ## 3. Count Strings
 
@@ -493,8 +468,7 @@ const stringCount = countElements(
 console.log(stringCount);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
@@ -510,9 +484,6 @@ TypeScript
 ```
 
 ***
-
-
-</details>
 
 ## 4. Count Numbers Greater Than 10
 
@@ -531,8 +502,7 @@ const result = countElements(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
@@ -547,9 +517,6 @@ Matched values:
 ```
 
 ***
-
-
-</details>
 
 ## 5. Count Booleans
 
@@ -569,17 +536,13 @@ const result = countElements(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 4
 ```
 
 ***
-
-
-</details>
 
 ## 6. Count Truthy Values
 
@@ -598,8 +561,7 @@ const result = countElements(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
@@ -614,9 +576,6 @@ true
 ```
 
 ***
-
-
-</details>
 
 ## 7. Count Objects
 
@@ -643,17 +602,13 @@ const result = countElements(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
 ```
 
 ***
-
-
-</details>
 
 ## 8. Count Names Starting with "S"
 
@@ -674,8 +629,7 @@ const result = countElements(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 3
@@ -690,9 +644,6 @@ Steve
 ```
 
 ***
-
-
-</details>
 
 ## 9. Count React Developers
 
@@ -723,17 +674,13 @@ const result = countElements(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 2
 ```
 
 ***
-
-
-</details>
 
 ## 10. React Usage Example
 
@@ -753,15 +700,11 @@ const reactSkillCount =
 console.log(reactSkillCount);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 2
 ```
-
-
-</details>
 
 ### Interview Tip
 

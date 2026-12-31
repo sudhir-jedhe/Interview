@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[Array-Methods/](Array-Methods/) · [length/](length/) · [reduce/](reduce/) · [what-isarray/](what-isarray/README.md)
+[Array-Methods/](Array-Methods/README.md) · [length/](length/) · [reduce/](reduce/README.md) · [what-isarray/](what-isarray/README.md)
 
 ## Study Sequence
 

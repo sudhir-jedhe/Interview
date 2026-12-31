@@ -70,7 +70,7 @@ Examples:
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 
 function PaymentModal() {
@@ -126,7 +126,7 @@ Server state has additional complexities:
 
 Example:
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Accounts() {
@@ -213,7 +213,7 @@ Use it when state is:
 
 ### **Example: Search input**
 
-```
+```jsx
 import { useState } from "react";
 
 function TransactionSearch() {
@@ -253,7 +253,7 @@ This can introduce prop drilling.
 
 Its API:
 
-```
+```text
 const [state, dispatch] = useReducer(reducer, initialState);
 ```
 
@@ -271,7 +271,7 @@ Consider a payment form with:
 
 Instead of maintaining many independent state setters, we can use a reducer.
 
-```
+```jsx
 import { useReducer } from "react";
 
 const initialState = {
@@ -416,7 +416,7 @@ Context API allows components to access shared values without passing props thro
 
 Consider:
 
-```
+```text
 App
  └── Dashboard
       └── Header
@@ -432,7 +432,7 @@ This is called prop drilling.
 
 ### **Solution: Context API**
 
-```
+```jsx
 import {
   createContext,
   useContext,
@@ -495,7 +495,7 @@ Now `UserAvatar` can access the user without receiving it through intermediate p
 
 Potentially problematic:
 
-```
+```text
 <UserContext.Provider value={{ user, theme, permissions }}>
   {children}
 </UserContext.Provider>
@@ -505,7 +505,7 @@ A new object is created whenever the provider renders.
 
 A better approach can be:
 
-```
+```jsx
 const value = useMemo(
   () => ({ user, theme, permissions }),
   [user, theme, permissions]
@@ -556,7 +556,7 @@ Updated application state
 
 ### **Step 1: Install Redux Toolkit**
 
-```
+```bash
 npm install @reduxjs/toolkit react-redux
 ```
 
@@ -568,7 +568,7 @@ A slice contains:
 - Reducers.
 - Generated action creators.
 
-```
+```js
 import { createSlice } from "@reduxjs/toolkit";
 
 const accountSlice = createSlice({
@@ -596,7 +596,7 @@ export default accountSlice.reducer;
 
 Notice:
 
-```
+```text
 state.balance += action.payload;
 ```
 
@@ -604,7 +604,7 @@ This looks like mutation, but Redux Toolkit uses Immer internally to produce an 
 
 ### **Step 3: Configure the store**
 
-```
+```js
 import { configureStore } from "@reduxjs/toolkit";
 import accountReducer from "./accountSlice";
 
@@ -617,7 +617,7 @@ export const store = configureStore({
 
 ### **Step 4: Provide the store**
 
-```
+```jsx
 import { Provider } from "react-redux";
 import { store } from "./store";
 
@@ -632,7 +632,7 @@ function App() {
 
 ### **Step 5: Use Redux state in components**
 
-```
+```jsx
 import { useSelector, useDispatch } from "react-redux";
 import { deposit, withdraw } from "./accountSlice";
 
@@ -677,7 +677,7 @@ Redux Toolkit includes thunk middleware by default.
 
 It simplifies asynchronous Redux workflows.
 
-```
+```js
 import {
   createAsyncThunk,
   createSlice
@@ -751,13 +751,13 @@ Zustand is useful when you want global client state without introducing Redux-st
 
 ### **Step 1: Install Zustand**
 
-```
+```bash
 npm install zustand
 ```
 
 ### **Step 2: Create a store**
 
-```
+```js
 import { create } from "zustand";
 
 export const useAccountStore = create((set) => ({
@@ -777,7 +777,7 @@ export const useAccountStore = create((set) => ({
 
 ### **Step 3: Use it in a component**
 
-```
+```jsx
 import { useAccountStore } from "./accountStore";
 
 function AccountBalance() {
@@ -857,13 +857,13 @@ It manages:
 
 ### **Step 1: Install**
 
-```
+```bash
 npm install @tanstack/react-query
 ```
 
 ### **Step 2: Configure QueryClient**
 
-```
+```jsx
 import {
   QueryClient,
   QueryClientProvider
@@ -882,7 +882,7 @@ function App() {
 
 ### **Step 3: Fetch accounts using useQuery**
 
-```
+```js
 import { useQuery } from "@tanstack/react-query";
 
 async function fetchAccounts() {
@@ -928,19 +928,19 @@ The query key identifies cached server data.
 
 Example:
 
-```
+```text
 ["accounts"]
 ```
 
 For account-specific data:
 
-```
+```text
 ["account", accountId]
 ```
 
 For transaction filters:
 
-```
+```text
 ["transactions", { accountId, status, page }]
 ```
 
@@ -950,7 +950,7 @@ Query keys should uniquely describe the data being fetched. TanStack Query hashe
 
 `staleTime` controls how long cached data is considered fresh.
 
-```
+```text
 const { data } = useQuery({
   queryKey: ["accounts"],
   queryFn: fetchAccounts,
@@ -964,7 +964,7 @@ Here the data is considered fresh for 60 seconds.
 
 `gcTime` controls how long inactive cached queries remain in memory before garbage collection.
 
-```
+```text
 const { data } = useQuery({
   queryKey: ["accounts"],
   queryFn: fetchAccounts,
@@ -990,7 +990,7 @@ Use `useMutation` for operations that modify server data.
 
 Example: Transfer or payment submission.
 
-```
+```jsx
 import {
   useMutation,
   useQueryClient
@@ -1051,7 +1051,7 @@ After a successful payment, the account balance and transaction history may have
 
 Instead of manually updating every affected component, invalidate the relevant queries.
 
-```
+```text
 queryClient.invalidateQueries({
   queryKey: ["accounts"]
 });
@@ -1091,7 +1091,7 @@ It offers capabilities similar to TanStack Query:
 
 Example:
 
-```
+```js
 import {
   createApi,
   fetchBaseQuery
@@ -1132,7 +1132,7 @@ export const {
 
 Use it in a component:
 
-```
+```js
 function Accounts() {
   const {
     data,
@@ -1194,7 +1194,7 @@ A good architecture does not put everything into one global store.
 
 Consider this component hierarchy:
 
-```
+```text
 App
  ├── Header
  │    └── UserProfile

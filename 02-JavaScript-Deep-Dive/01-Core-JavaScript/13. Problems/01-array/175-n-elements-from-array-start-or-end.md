@@ -40,4 +40,4 @@ takeRight([1, 2, 3], 2); // [2, 3]
 takeRight([1, 2, 3], 0); // []
 takeRight([1, 2, 3], 5); // [1, 2, 3]
 Again, negative values will result in an odd behavior, so you might want to add some validation code to prevent that.
-
+```

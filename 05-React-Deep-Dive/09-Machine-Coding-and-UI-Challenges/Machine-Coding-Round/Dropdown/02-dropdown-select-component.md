@@ -1625,7 +1625,7 @@ To add infinite scroll pagination to your `AsyncMultiSelectDropdown`, you need t
 
 ### Key Architectural Updates
 
-```
+```text
 Scrolls to bottom ──> Sentinel intersecting ──> Trigger loadMore() ──> Append page data to list
 
 ```
@@ -4105,7 +4105,7 @@ Structuring a multi-step form wizard where each step validates against its own Z
 
 ### Architecture Overview
 
-```
+```text
 Step 1 Schema ──┐
 Step 2 Schema ──┼──> Master Combined Schema (for final submission & type safety)
 Step 3 Schema ──┘

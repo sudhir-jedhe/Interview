@@ -21,7 +21,7 @@ Imagine a banking application with a customer registration form containing:
 
 You can manage the form state in a parent component and share it with nested components.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function CustomerForm() {

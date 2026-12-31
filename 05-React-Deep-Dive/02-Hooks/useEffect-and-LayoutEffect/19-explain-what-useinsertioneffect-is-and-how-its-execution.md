@@ -17,7 +17,7 @@ When CSS-in-JS libraries generate styles at runtime, injecting `<style>` tags in
 
 `useInsertionEffect` runs **synchronously during the Mutation sub-phase**, firing before layout effects and before refs are attached.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. MUTATION PHASE (Synchronous)                             │
 │    • DOM nodes inserted / updated / removed                 │

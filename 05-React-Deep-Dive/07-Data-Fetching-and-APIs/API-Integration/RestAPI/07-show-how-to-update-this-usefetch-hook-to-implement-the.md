@@ -8,7 +8,7 @@ The strategy works by immediately returning existing cached data (even if stale)
 
 **1. SWR-Enabled `useFetch.js**`
 
-```javascript
+```jsx
 // src/hooks/useFetch.js
 import { useState, useEffect, useRef, useCallback } from 'react';
 

@@ -150,7 +150,7 @@ export function CommentFeed() {
 
 ## 2. Execution Flow Step-by-Step
 
-```
+```text
 [ User Clicks Submit ]
        │
        ├── 1. handleSubmit fires

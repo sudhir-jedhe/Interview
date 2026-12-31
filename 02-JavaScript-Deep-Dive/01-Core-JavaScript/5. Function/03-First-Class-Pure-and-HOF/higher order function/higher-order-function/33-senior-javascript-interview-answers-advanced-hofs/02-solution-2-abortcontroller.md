@@ -36,7 +36,7 @@ async function searchUsers(query) {
 
 ### **React example**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function SearchUsers({ query }) {

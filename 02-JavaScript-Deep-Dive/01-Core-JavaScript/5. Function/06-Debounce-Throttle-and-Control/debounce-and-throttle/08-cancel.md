@@ -418,7 +418,7 @@ Without debounce, every keystroke triggers an API request.
 
 With debounce, the API request executes after the user stops typing.
 
-```javascript
+```jsx
 import { useEffect, useMemo, useState } from "react";
 
 function debounce(fn, wait) {

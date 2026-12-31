@@ -10,7 +10,7 @@ Handling the runtime properly is the cornerstone of **long-term asset caching** 
 
 During compilation, Webpack attaches individual **Runtime Modules** to the chunk graph based on features used across the application.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                   Webpack Runtime Engine                    │
 ├─────────────────────────────────────────────────────────────┤
@@ -63,7 +63,7 @@ When code triggers `import('./chart.js')`:
 
 In a default single-entry setup, Webpack inlines the runtime bootstrap—**including the Chunk Manifest**—directly into the main entry bundle (`main.[contenthash].js`).
 
-```
+```text
 [ Developer changes src/chart.js ]
                 │
                 ▼
@@ -114,7 +114,7 @@ module.exports = {
 
 #### The Resulting Output Structure
 
-```
+```text
 dist/
 ├── runtime.8b9c1d0a.js       <-- (~2KB) Contains manifest; changes whenever ANY async chunk changes
 ├── vendors.4e5f6a7b.js       <-- Remains cached permanently unless node_modules update

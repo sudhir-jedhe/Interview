@@ -54,7 +54,7 @@ Technically, `undeclared` is not a JavaScript data type or keyword. It describes
 
 When a variable is declared using `let` or `var` without an initial value, its value is `undefined`.
 
-```
+```js
 let userName;
 
 console.log(userName);
@@ -68,7 +68,7 @@ For `var`, the binding is initialized to `undefined` during declaration instanti
 
 For `let` and `const`, the binding exists but remains uninitialized until execution reaches its declaration. This period is called the **Temporal Dead Zone (TDZ)**.
 
-```
+```js
 console.log(userName);
 // ReferenceError
 
@@ -81,7 +81,7 @@ Notice that `userName` is not undeclared here. It exists, but accessing it befor
 
 If a variable has never been declared in an accessible scope, accessing it directly throws a `ReferenceError`.
 
-```
+```js
 console.log(age);
 
 // ReferenceError: age is not defined
@@ -93,7 +93,7 @@ JavaScript searches the scope chain for the identifier `age`. If it cannot find 
 
 One important JavaScript behavior is that `typeof` does not throw an error when applied to an undeclared identifier.
 
-```
+```js
 console.log(typeof paymentMethod);
 
 // "undefined"
@@ -103,7 +103,7 @@ This behavior is useful when checking whether an optional global variable exists
 
 However, there is an important exception: `typeof` still throws a `ReferenceError` when accessing a lexical variable inside its Temporal Dead Zone.
 
-```
+```js
 console.log(typeof userName);
 // ReferenceError
 
@@ -124,7 +124,7 @@ let userName = "John";
 
 These three concepts are frequently asked together in JavaScript interviews.
 
-```
+```js
 let userName;
 let userAge = null;
 
@@ -148,7 +148,7 @@ console.log(userCity); // ReferenceError
 
 Remember:
 
-```
+```text
 typeof null;       // "object"
 typeof undefined;  // "undefined"
 ```
@@ -161,7 +161,7 @@ There is another interesting difference between strict and non-strict JavaScript
 
 ### **Non-strict mode**
 
-```
+```js
 function test() {
   age = 30;
 }
@@ -175,7 +175,7 @@ In non-strict mode, assigning to an unresolvable identifier can create a propert
 
 ### **Strict mode**
 
-```
+```js
 "use strict";
 
 function test() {
@@ -197,7 +197,7 @@ ES modules are automatically strict mode.
 
 Consider:
 
-```
+```js
 var company = "OpenAI";
 
 let employee = "John";
@@ -217,7 +217,7 @@ This is another reason not to treat global object properties and lexical variabl
 
 Consider a React component that receives optional props.
 
-```
+```js
 function Employee({ name }) {
   return (
     <div>
@@ -231,13 +231,13 @@ function Employee({ name }) {
 
 If the parent does not pass `name`, the destructured variable exists and its value is `undefined`.
 
-```
+```jsx
 <Employee />
 ```
 
 But consider:
 
-```
+```js
 function Employee() {
   return <div>{employeeName}</div>;
 }
@@ -275,7 +275,7 @@ In non-strict mode, assignment can create a global object property in applicable
 
 ## **9. Quick Revision**
 
-```
+```js
 let a;
 console.log(a);                 // undefined
 

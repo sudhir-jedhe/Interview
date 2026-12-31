@@ -104,7 +104,7 @@ DOM
 
 Example with TanStack Virtual:
 
-```javascript
+```jsx
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 

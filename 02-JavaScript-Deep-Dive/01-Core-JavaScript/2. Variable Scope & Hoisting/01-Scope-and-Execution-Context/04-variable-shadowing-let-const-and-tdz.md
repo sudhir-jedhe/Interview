@@ -143,7 +143,7 @@ Variable shadowing occurs when an identifier declared in an inner scope has the 
 
 JavaScript resolves the identifier using the **scope chain**, starting from the innermost lexical environment and moving outward.
 
-```
+```js
 const username = "Alice";
 
 {
@@ -179,7 +179,7 @@ Both `let` and `const` are block-scoped.
 
 Each nested block can create a new lexical binding with the same identifier as an outer binding.
 
-```
+```js
 let amount = 1000;
 
 {
@@ -213,7 +213,7 @@ JavaScript follows lexical scope, not dynamic scope.
 
 Consider:
 
-```
+```js
 const value = "Global";
 
 function first() {
@@ -233,7 +233,7 @@ first();
 
 Output:
 
-```
+```text
 Second
 ```
 
@@ -251,7 +251,7 @@ The lookup stops at the first matching identifier.
 
 Function parameters are bindings in the function's parameter environment. A parameter can shadow an outer variable.
 
-```
+```js
 const user = "Alice";
 
 function greet(user) {
@@ -265,7 +265,7 @@ console.log(user);
 
 Output:
 
-```
+```text
 Bob
 Alice
 ```
@@ -276,7 +276,7 @@ The parameter `user` is independent of the outer `user`.
 
 This example is particularly useful for interviews:
 
-```
+```js
 function calculate(value) {
   let value = 100;
 }
@@ -286,7 +286,7 @@ This produces a `SyntaxError` because the parameter and the top-level lexical de
 
 However, a nested block is valid:
 
-```
+```js
 function calculate(value) {
   {
     let value = 100;
@@ -305,7 +305,7 @@ This is one of the most frequently asked JavaScript interview concepts.
 
 ### **A. Legal shadowing: **`var`** with inner **`let`
 
-```
+```js
 var status = "active";
 
 if (true) {
@@ -325,7 +325,7 @@ Why is this legal?
 
 ### **B. Illegal shadowing: outer **`let`** with inner **`var`
 
-```
+```js
 let score = 100;
 
 if (true) {
@@ -339,7 +339,7 @@ Why does this fail?
 
 ### **C. Legal shadowing: outer **`let`** with inner **`let`
 
-```
+```js
 let score = 100;
 
 if (true) {
@@ -370,7 +370,7 @@ console.log(score); // 100
 
 This is a very important interview question.
 
-```
+```js
 const name = "Outer";
 
 {
@@ -414,7 +414,7 @@ Remember: `let`, `const`, and `class` bindings are established during lexical de
 
 A `for` loop using `let` has special per-iteration lexical binding behavior.
 
-```
+```js
 let index = 100;
 
 for (let index = 0; index < 3; index++) {
@@ -426,7 +426,7 @@ console.log(index);
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -437,7 +437,7 @@ The loop's `index` shadows the outer `index`.
 
 Additionally, JavaScript creates per-iteration lexical environments for `let` loop variables, which is why closures can capture different iteration values.
 
-```
+```js
 const callbacks = [];
 
 for (let i = 0; i < 3; i++) {
@@ -449,7 +449,7 @@ callbacks.forEach(callback => callback());
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -457,7 +457,7 @@ Output:
 
 This is different from using `var`:
 
-```
+```js
 const callbacks = [];
 
 for (var i = 0; i < 3; i++) {
@@ -469,7 +469,7 @@ callbacks.forEach(callback => callback());
 
 Output:
 
-```
+```text
 3
 3
 3
@@ -481,7 +481,7 @@ Here, all callbacks close over the same function-scoped `i` binding.
 
 Consider a React component that has a user state and receives API data.
 
-```
+```jsx
 import { useState } from "react";
 
 function UserProfile() {
@@ -508,7 +508,7 @@ Calling `updateUser()` does not update React state. It only creates a local vari
 
 A better implementation is:
 
-```
+```jsx
 import { useState } from "react";
 
 function UserProfile() {
@@ -533,7 +533,7 @@ function UserProfile() {
 
 Use the `no-shadow` rule.
 
-```
+```js
 export default [
   {
     rules: {
@@ -551,7 +551,7 @@ export default [
 
 Example violation:
 
-```
+```js
 const user = "Alice";
 
 function getUser() {

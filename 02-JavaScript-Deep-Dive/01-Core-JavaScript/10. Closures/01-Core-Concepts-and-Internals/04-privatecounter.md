@@ -79,8 +79,7 @@ console.log(counter.value()); // 2.
 3. **Closure**:
    - The methods (`increment`, `decrement`, and `value`) form closures around the `privateCounter` variable, meaning they have access to `privateCounter` even though it's not directly available in the global scope.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 console.log(counter.value()); // 0.
@@ -91,13 +90,10 @@ console.log(counter.value()); // 2.
 
 The output will be:
 
-```
+```text
 0
 2
 ```
-
-
-</details>
 
 ### Summary
 

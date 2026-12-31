@@ -17,7 +17,7 @@ Here are some of the most commonly used semantic tags in HTML5:
 **<header>**
 The `<header>` tag defines the introductory content or navigational links of a section or a page. It typically contains headings, logos, or navigation menus.
 
-```js
+```html
 <header>
   <h1>Welcome to My Blog</h1>
   <nav>
@@ -39,7 +39,7 @@ The `<header>` tag defines the introductory content or navigational links of a s
 **`<footer>`**
 The `<footer>` tag represents the footer of a document or section. It typically contains information such as the copyright, contact information, or links to terms of service and privacy policies.
 
-```js
+```html
 <footer>
   <p>&copy; 2024 My Blog. All rights reserved.</p>
   <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a>
@@ -49,7 +49,7 @@ The `<footer>` tag represents the footer of a document or section. It typically 
 **`<main>`**
 The `<main>` tag defines the main content of a document. This content is unique to the document and excludes things like headers, footers, and sidebars. It's intended to hold the core content of a page.
 
-```js
+```html
 <main>
   <article>
     <h2>Understanding Semantic HTML</h2>
@@ -64,7 +64,7 @@ The `<main>` tag defines the main content of a document. This content is unique 
 **1. `<article>`**
 The `<article>` tag represents independent, self-contained content that could be distributed and reused. It is often used for blog posts, news articles, or forum posts.
 
-```js
+```html
 <article>
   <h2>HTML Semantics for SEO</h2>
   <p>
@@ -77,7 +77,7 @@ The `<article>` tag represents independent, self-contained content that could be
 **5. `<section>`**
 The `<section>` tag represents a section of content within a document. It is typically used to group related content together, like a section in a blog post or a series of articles.
 
-```js
+```html
 <section>
   <h2>Benefits of Semantic HTML</h2>
   <p>Semantic HTML improves readability, SEO, and accessibility.</p>
@@ -87,7 +87,7 @@ The `<section>` tag represents a section of content within a document. It is typ
 **6. `<nav>`**
 The `<nav>` tag is used for defining navigation links. This tag helps browsers and assistive technologies recognize the part of the page dedicated to navigation.
 
-```js
+```html
 <nav>
   <ul>
     <li>
@@ -106,7 +106,7 @@ The `<nav>` tag is used for defining navigation links. This tag helps browsers a
 **7. `<aside>`**
 The `<aside>` tag is used for content that is tangentially related to the content around it. It's often used for sidebars, related links, or additional information that is not central to the main content but still relevant.
 
-```js
+```html
 <aside>
   <h3>Related Articles</h3>
   <ul>
@@ -123,7 +123,7 @@ The `<aside>` tag is used for content that is tangentially related to the conten
 **8. `<figure> & <figcaption>`**
 The `<figure>`tag is used to encapsulate media content, such as images, videos, or illustrations, and the <figcaption> tag is used to provide a caption for the content inside the `<figure>` tag.
 
-```js
+```html
 <figure>
   <img src="seo-image.jpg" alt="SEO Concepts" />
   <figcaption>SEO Best Practices</figcaption>
@@ -133,7 +133,7 @@ The `<figure>`tag is used to encapsulate media content, such as images, videos, 
 **9. `<time>`**
 The `<time>` tag represents a specific period in time, such as a date, time, or duration. It's useful for marking up events or dates to improve SEO and accessibility.
 
-```js
+```html
 <p>
   Event scheduled for <time datetime="2024-05-22">May 22, 2024</time>
 </p>
@@ -142,7 +142,7 @@ The `<time>` tag represents a specific period in time, such as a date, time, or 
 **10. <mark>**
 The `<mark>`tag is used to highlight parts of the content, usually for search results or to emphasize a portion of text.
 
-```js
+```html
 <p>
   Learn about <mark>semantic HTML</mark> for better web development.
 </p>
@@ -151,7 +151,7 @@ The `<mark>`tag is used to highlight parts of the content, usually for search re
 **11. `<details>` and `<summary>`**
 The `<details>` tag is used to create a disclosure widget from which the user can obtain additional information. The <summary> tag is used to define the heading of the details content.
 
-```js
+```html
 <details>
   <summary>Click for more information</summary>
   <p>This is some additional information about semantic HTML.</p>
@@ -170,7 +170,7 @@ The `<details>` tag is used to create a disclosure widget from which the user ca
 Examples of a Full HTML Page Using Semantic Tags:
 Here’s a simple HTML page using semantic tags:
 
-```js
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>

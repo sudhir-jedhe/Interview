@@ -33,7 +33,7 @@ let pyramidComplete = (rows) => {
 
 ### Example output for `pyramidComplete(5)`
 
-```
+```text
     *
    ***
   *****
@@ -68,8 +68,7 @@ function createPyramid(rows) {
 createPyramid(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
     *
@@ -79,9 +78,6 @@ createPyramid(5);
 *********
 
 ```
-
-
-</details>
 
 ---
 
@@ -102,8 +98,7 @@ function createInvertedPyramid(rows) {
 createInvertedPyramid(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 *********
@@ -113,9 +108,6 @@ createInvertedPyramid(5);
     *
 
 ```
-
-
-</details>
 
 ---
 
@@ -133,8 +125,7 @@ function leftHalfPyramid(rows) {
 leftHalfPyramid(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 *
@@ -144,9 +135,6 @@ leftHalfPyramid(5);
 *****
 
 ```
-
-
-</details>
 
 ### Right-Aligned Half Pyramid
 
@@ -162,8 +150,7 @@ function rightHalfPyramid(rows) {
 rightHalfPyramid(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
     *
@@ -173,9 +160,6 @@ rightHalfPyramid(5);
 *****
 
 ```
-
-
-</details>
 
 ---
 
@@ -195,8 +179,7 @@ function numberPyramid(rows) {
 numberPyramid(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
     1
@@ -206,9 +189,6 @@ numberPyramid(5);
 5 5 5 5 5
 
 ```
-
-
-</details>
 
 ### Palindromic Number Pyramid
 
@@ -233,8 +213,7 @@ function palindromePyramid(rows) {
 palindromePyramid(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
     1
@@ -244,9 +223,6 @@ palindromePyramid(5);
 123454321
 
 ```
-
-
-</details>
 
 ---
 
@@ -274,8 +250,7 @@ function createDiamond(rows) {
 createDiamond(5);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
     *
@@ -289,9 +264,6 @@ createDiamond(5);
     *
 
 ```
-
-
-</details>
 
 ---
 

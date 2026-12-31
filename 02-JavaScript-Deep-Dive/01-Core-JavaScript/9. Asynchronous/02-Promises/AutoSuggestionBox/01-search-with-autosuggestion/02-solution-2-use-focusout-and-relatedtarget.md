@@ -21,8 +21,7 @@ For touch and keyboard behavior, test the component across supported browsers an
 
 ## **8. How would you implement pagination or infinite scrolling for suggestions?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For large datasets, loading every suggestion at once is inefficient.
 
@@ -35,9 +34,6 @@ Page 1 → 10 suggestions
 Page 2 → 10 suggestions
 Page 3 → 10 suggestions
 ```
-
-
-</details>
 
 ### **Pagination implementation**
 
@@ -114,15 +110,11 @@ Here, `loadMoreElement` is a sentinel element at the bottom of the suggestion li
 
 ## **9. How would you cache previous search results?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use a JavaScript `Map` to store results by search query.
 
 When the user searches for the same query again, return the cached response instead of calling the API.
-
-
-</details>
 
 ### **Basic implementation**
 
@@ -229,8 +221,7 @@ async function fetchSuggestions(query) {
 
 ## **10. How would you make the component accessible to keyboard and screen-reader users?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An autocomplete should support keyboard interaction and communicate its state to assistive technologies.
 
@@ -246,9 +237,6 @@ Important accessibility features:
 | `role="option"`            | Identifies each suggestion                   |
 | `aria-selected`            | Communicates the active selection            |
 | `aria-activedescendant`    | Identifies the active option                 |
-
-
-</details>
 
 ### **Keyboard interactions**
 

@@ -80,3 +80,4 @@ console.log(
   `Yearly income equals 
 ${yearlyIncome(incomeFigures)}`
 );
+```

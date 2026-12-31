@@ -98,7 +98,7 @@ export default CustomInput;
 
 Parent component:
 
-```javascript
+```jsx
 import { useRef } from "react";
 import CustomInput from "./CustomInput";
 
@@ -156,7 +156,7 @@ function CustomInput({ ref, ...props }) {
 
 Parent:
 
-```javascript
+```jsx
 function Parent() {
   const inputRef = useRef(null);
 
@@ -199,7 +199,7 @@ Use `useImperativeHandle()`.
 
 ### **React 18 approach**
 
-```javascript
+```jsx
 import {
   forwardRef,
   useImperativeHandle,
@@ -225,7 +225,7 @@ const CustomInput = forwardRef((props, ref) => {
 
 Parent:
 
-```javascript
+```jsx
 function Parent() {
   const customRef = useRef(null);
 

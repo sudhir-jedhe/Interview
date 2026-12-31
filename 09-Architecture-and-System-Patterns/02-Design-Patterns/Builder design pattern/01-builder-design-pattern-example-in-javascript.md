@@ -1078,13 +1078,9 @@ Easy to read.
 
 ## Q1: What problem does Builder Pattern solve?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It solves construction of complex objects with many optional properties.
-
-
-</details>
 
 ***
 

@@ -2,7 +2,7 @@
 
 ## Question 22. Difference between `Function`, `Method` and `Constructor` calls in JavaScript
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 If your are familiar with Object-oriented programming, More likely familiar to thinking of functions, methods, and class constructors as three separate things. But In JavaScript, these are just three different usage patterns of one single construct.
 
@@ -56,6 +56,4 @@ emp1.age; // 28
 Unlike function calls and method calls, a constructor call `new Employee('John Doe', 28)` creates a brand new object and passes it as the value of `this`, and implicitly returns the new object as its result.
 
 The primary role of the constructor function is to initialize the object.
-
-</details>
 

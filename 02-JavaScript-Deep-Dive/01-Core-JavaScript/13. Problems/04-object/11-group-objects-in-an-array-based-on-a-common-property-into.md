@@ -161,3 +161,4 @@ fruits.forEach((fruit) => {
 
 const resultArray = Object.values(groupedByColor);
 console.log(resultArray);
+```

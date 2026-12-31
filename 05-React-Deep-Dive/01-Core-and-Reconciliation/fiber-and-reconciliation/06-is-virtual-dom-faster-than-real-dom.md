@@ -8,7 +8,7 @@ However, the Virtual DOM is faster than **naive real DOM updates** because it mi
 
 In the browser, DOM nodes are just JavaScript objects, but updating them triggers a multi-step rendering pipeline:
 
-```
+```text
 [ JavaScript State Update ] ──► [ Recalculate Styles ] ──► [ Layout / Reflow ] ──► [ Paint ] ──► [ Composite ]
 
 ```
@@ -24,7 +24,7 @@ If you update the real DOM naïvely in a loop (e.g., modifying 1,000 table rows 
 
 The Virtual DOM (VDOM) is a lightweight JavaScript representation of the actual DOM stored in memory. It serves as an **abstraction layer** between your code and the browser:
 
-```
+```text
 1. State Change ──► 2. Render New VDOM Tree ──► 3. Diff Against Old VDOM (Reconciliation) ──► 4. Batch Batch-Update Real DOM
 
 ```

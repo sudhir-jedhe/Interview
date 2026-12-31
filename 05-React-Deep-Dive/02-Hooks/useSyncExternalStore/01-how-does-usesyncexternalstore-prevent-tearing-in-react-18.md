@@ -10,7 +10,7 @@
 
 In React 18, the **Render Phase** is asynchronous and interruptible:
 
-```
+```text
 [Start Render] ──▶ Component A reads Store (v1)
                          │
                    [INTERRUPT: External mutation updates Store to v2]
@@ -33,7 +33,7 @@ In React 18, the **Render Phase** is asynchronous and interruptible:
 
 `useSyncExternalStore` uses a three-part mechanism to guarantee snapshot consistency across concurrent render passes:
 
-```
+```text
 [Start Concurrent Render] ──▶ Read getSnapshot()
                                       │
 [Store Mutates Mid-Render] ──▶ getSnapshot() produces a new reference

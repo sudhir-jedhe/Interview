@@ -1,6 +1,6 @@
 ### **Approach 2: HTML **`hidden`** attribute**
 
-```javascript
+```html
 <div hidden={!show}>
   <UserForm />
 </div>
@@ -25,7 +25,7 @@ React uses component type, tree position, and keys to determine whether componen
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [role, setRole] = useState("admin");
 
@@ -53,7 +53,7 @@ When switching from `AdminDashboard` to `UserDashboard`:
 
 Now consider:
 
-```javascript
+```jsx
 function App() {
   const [role, setRole] = useState("admin");
 
@@ -88,7 +88,7 @@ We need to handle four states:
 
 ### **Implementation**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function ProductPage() {

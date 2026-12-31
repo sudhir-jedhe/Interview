@@ -32,7 +32,7 @@ geek();
    - The result is an array containing one match: `["GeeksforGeeks"]`.
    - The output will be:
 
-     ```
+     ```text
      Found 1 match: GeeksforGeeks
      ```
 
@@ -71,7 +71,7 @@ geek();
 4. **Output**:
    - The string `"Geeky@128"` is modified to `"GFG@128"`, and the output will be:
 
-     ```
+     ```text
      New string: GFG@128
      ```
 
@@ -99,13 +99,13 @@ geek();
 
 1. For the first example with `"GeeksforGeeks@_123_$"`:
 
-   ```
+   ```text
    Found 1 match: GeeksforGeeks
    ```
 
 2. For the second example with `"Geeky@128"`:
 
-   ```
+   ```text
    New string: GFG@128
    ```
 

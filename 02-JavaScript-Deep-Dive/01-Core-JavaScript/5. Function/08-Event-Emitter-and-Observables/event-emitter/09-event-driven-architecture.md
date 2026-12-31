@@ -72,7 +72,7 @@ orderService.placeOrder({ id: "ORD-99", itemId: "SKU-102", customerEmail: "dev@e
 
 In backend architectures, distributed services produce and consume events over message brokers (e.g., Redis Pub/Sub, RabbitMQ, Apache Kafka, AWS EventBridge).
 
-```
+```text
 [ Frontend API ] ──(HTTP POST)──> [ Order Service ]
                                          │
                                    (Publishes Event)

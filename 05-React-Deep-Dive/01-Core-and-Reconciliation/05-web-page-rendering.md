@@ -176,7 +176,7 @@ In the `<head>` of your HTML, add `<link>` elements for prefetching:
 
 #### **React Example with Prefetch:**
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 
 function App() {
@@ -233,7 +233,7 @@ Use `<link rel="preload">` in your HTML to preload resources.
 
 #### **React Example with Preload:**
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 
 function App() {

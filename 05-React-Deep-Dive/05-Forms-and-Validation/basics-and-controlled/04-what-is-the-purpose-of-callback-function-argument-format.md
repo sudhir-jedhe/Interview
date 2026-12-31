@@ -67,7 +67,7 @@ That means by the time the queued update actually runs, the variable you capture
 The motivating bug — reading state directly between successive calls
 The classic mistake is calling the setter more than once based on the current state value:
 
-```js
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -89,7 +89,7 @@ The same bug exists in classes — reading this.state.counter between setState c
 
 The fix — pass an updater function
 
-```js
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -117,7 +117,7 @@ If the new value does not depend on the previous state — setName('Alice'), set
 **Class component equivalent**
 The same idea applies in class components, where the updater also receives props:
 
-```js
+```jsx
 class Counter extends React.Component {
   state = { counter: 0 };
 
@@ -283,7 +283,7 @@ The second argument is an array of dependencies. The memoized value will only be
 Expensive calculations
 If you have a function that performs a computationally expensive calculation, you can use useMemo to ensure that this calculation is only performed when necessary. Genuinely expensive work means things like filtering or sorting a large list, parsing a big payload, or running a heavy synchronous algorithm — not trivial arithmetic.
 
-```js
+```jsx
 const filterAndSortLargeList = (items, query) => {
   // Genuinely expensive: scans every item and sorts the result.
   return items
@@ -304,7 +304,7 @@ const MyComponent = ({ items, query }) => {
 Preserving referential equality for memoized children
 This is the most common practical reason to reach for useMemo. Every render produces a new object/array literal, which breaks React.memo (or useEffect dependency) bailouts on a child. Memoizing the value keeps its reference stable across renders.
 
-```js
+```jsx
 const Parent = ({ items }) => {
   // Without useMemo, `sortedItems` would be a new array on every render,
   // and `MemoChild` would re-render even when `items` is unchanged.

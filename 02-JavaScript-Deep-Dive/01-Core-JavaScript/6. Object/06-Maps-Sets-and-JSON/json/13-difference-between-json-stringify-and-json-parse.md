@@ -16,7 +16,7 @@ They are exact inverse operations of each other.
 | **Primary Purpose** | Sending data to a server or saving to storage | Reading data from an API response or storage |
 | **Throws Error?**   | Rarely (only on circular references)          | ✅ Yes (if string is invalid JSON syntax)     |
 
-```
+```text
                        JSON.stringify()
           ┌────────────────────────────────────────┐
           │                                        │

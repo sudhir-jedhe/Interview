@@ -21,7 +21,7 @@ console.log("Array filled with given values [ " + filledArray + " ]");
 
 - **Output:**
 
-  ```
+  ```text
   Given elements:1,2,3,4,5
   Array filled with given values [ 1,2,3,4,5 ]
   ```
@@ -44,7 +44,7 @@ console.log(filledArray);
 
 - **Output:**
 
-  ```
+  ```text
   [5, 5, 5, 5, 5]
   ```
 
@@ -63,7 +63,7 @@ console.log(`Array filled with zero's values is [${filledArray}]`);
 
 - **Output:**
 
-  ```
+  ```text
   Array filled with zero's values is [0,0,0,0,0,0,0,0,0,0]
   ```
 
@@ -85,7 +85,7 @@ console.log(arr2D);
 
 - **Output:**
 
-  ```
+  ```text
   2D array filled with zero's is
   [ [0, 0, 0], [0, 0, 0], [0, 0, 0] ]
   ```

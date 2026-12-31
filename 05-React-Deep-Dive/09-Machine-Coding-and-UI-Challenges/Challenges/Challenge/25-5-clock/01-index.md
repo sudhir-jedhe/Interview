@@ -133,8 +133,6 @@ playButton.addEventListener('click', () => {
 
 resetButton.addEventListener('click', () => timer.reset());
 
-
-
 ```
 
 Would you like me to **convert this Pomodoro Timer into a complete React application using functional components and hooks**, preserving the existing features?
@@ -336,7 +334,7 @@ export function usePomodoroTimer() {
 
 Reusable component for session and break duration.
 
-```javascript
+```jsx
 
 export default function DurationControl({
   title,
@@ -374,7 +372,7 @@ export default function DurationControl({
 
 Displays the current session, countdown, and controls.
 
-```javascript
+```jsx
 
 export default function TimerDisplay({
   mode,
@@ -424,7 +422,7 @@ Place your own notification audio file at `public/sounds/beep.mp3`.
 
 Combines the reusable components and custom hook.
 
-```javascript
+```jsx
 
 import { usePomodoroTimer } from "../hooks/usePomodoroTimer";
 import DurationControl from "./DurationControl";
@@ -625,8 +623,7 @@ Suppose the user clicks Start multiple times.
 
 Without proper protection, multiple intervals could decrement the timer simultaneously.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use a running-state guard and an interval reference.
 
@@ -658,9 +655,6 @@ useEffect(() => {
 ```
 
 **Senior-level point:** Keep timer creation and cleanup in one lifecycle-managed place where possible. A ref guard is useful, but it should not replace correct effect cleanup.
-
-
-</details>
 
 ## **3. Why is useRef preferable to a normal variable for interval IDs?**
 
@@ -2153,7 +2147,7 @@ BroadcastChannel is an optimization for fast notification, not the source of tru
 
 React components should render from synchronized timer state, rather than independently maintaining their own countdown truth.
 
-```javascript
+```jsx
 function TimerDisplay({ timer }) {
   const [remainingMs, setRemainingMs] = useState(0);
 

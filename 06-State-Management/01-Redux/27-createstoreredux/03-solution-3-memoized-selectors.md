@@ -48,7 +48,7 @@ Parameters:
 
 ### **Example**
 
-```javascript
+```jsx
 import { useSyncExternalStore } from "react";
 
 function createCounterStore() {
@@ -126,7 +126,7 @@ Context shares values across a component tree without passing props through ever
 
 Example:
 
-```javascript
+```jsx
 const ThemeContext = createContext("light");
 
 function App() {

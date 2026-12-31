@@ -4,8 +4,7 @@
 console.log(typeof a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "undefined"
@@ -14,7 +13,4 @@ console.log(typeof a);
 Here, `a` was never declared, so `typeof` safely returns `"undefined"`.
 
 ---
-
-
-</details>
 

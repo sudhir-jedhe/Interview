@@ -20,7 +20,7 @@ Let's organize this into interview-ready notes.
 
 Compares values according to their types and equality rules.
 
-```
+```text
 5 === "5"; // false
 10 === 10; // true
 ```

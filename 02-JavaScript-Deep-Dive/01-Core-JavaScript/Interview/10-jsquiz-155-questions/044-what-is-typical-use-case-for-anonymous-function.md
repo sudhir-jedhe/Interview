@@ -2,7 +2,7 @@
 
 ## Question 43 . What is typical use case for anonymous function in JavaScript ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Anonymous functions basically used in following scenario.
 
@@ -64,6 +64,4 @@ If your answer is yes then go and create named function rather anonymous functio
 
 1. It can reduce a bit of code, particularly in recursive function and in callback function.
 2. Avoid needless global namespace pollutions.
-
-</details>
 

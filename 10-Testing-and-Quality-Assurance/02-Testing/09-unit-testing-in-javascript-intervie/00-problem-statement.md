@@ -439,7 +439,7 @@ export async function getTransactions() {
 
 ### **Step 2: Create React component**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import { getTransactions } from "./transactionService";
 

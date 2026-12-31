@@ -10,7 +10,7 @@ Use React DevTools Profiler to identify which components are rendering unnecessa
 
 Example:
 
-```javascript
+```jsx
 function DataProvider({ children }) {
   const [count, setCount] = useState(0);
 
@@ -47,7 +47,7 @@ If profiling identifies expensive work, consider memoization or a custom Hook.
 
 **Example with **`useCallback`**:**
 
-```javascript
+```jsx
 const renderContent = useCallback(
   (count) => <ExpensiveComponent count={count} />,
   []
@@ -82,7 +82,7 @@ function useCart() {
 
 **Reusable UI component:**
 
-```javascript
+```jsx
 function ProductCard({ product, actions }) {
   return (
     <div className="product-card">
@@ -97,7 +97,7 @@ function ProductCard({ product, actions }) {
 
 **Combining them:**
 
-```javascript
+```jsx
 function ProductList({ products }) {
   const { addToCart } = useCart();
 
@@ -129,7 +129,7 @@ This separation improves testability and reuse.
 
 **Answer: Create a generic Button with controlled variants, then build specialized wrappers.**
 
-```javascript
+```jsx
 const buttonVariants = {
   primary: "btn-primary",
   secondary: "btn-secondary",
@@ -199,7 +199,7 @@ For example, with TypeScript, you can use discriminated unions to restrict incom
 
 Example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -221,7 +221,7 @@ The `Layout` may render again, and the child may also render.
 
 ### **Alternative: Pass stable JSX from a component above**
 
-```javascript
+```jsx
 function App() {
   return (
     <Parent content={<ExpensiveComponent />} />
@@ -333,7 +333,7 @@ Also, UI permission checks are not security enforcement. The backend must indepe
 
 ### **Desired API**
 
-```javascript
+```html
 <Select
   value={selectedValue}
   onValueChange={setSelectedValue}

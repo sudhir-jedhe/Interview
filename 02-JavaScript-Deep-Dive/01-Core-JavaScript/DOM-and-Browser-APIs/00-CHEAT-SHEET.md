@@ -8,6 +8,7 @@
 ```text
 window ──▶ Capture Phase (top-down) ──▶ Target Phase ──▶ Bubble Phase (bottom-up) ──▶ window
 ```
+
 - **Event Delegation:** Attach ONE listener on a parent container and inspect `e.target.closest(...)` instead of 1,000 child listeners.
 - `e.stopPropagation()` stops bubbling; `e.preventDefault()` cancels default browser action (form submit, link nav).
 

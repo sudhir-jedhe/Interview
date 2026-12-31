@@ -2,8 +2,7 @@
 
 ## **8. What are Node.js Buffers?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A Buffer is a Node.js object used to handle raw binary data.
 
@@ -17,9 +16,6 @@ JavaScript strings represent text, but many operations involve binary data, such
 - File uploads.
 
 Node.js uses Buffers to work with this binary data.
-
-
-</details>
 
 ### **Example 1: Create a Buffer**
 
@@ -118,8 +114,7 @@ For large files, we should avoid loading the entire file into memory unnecessari
 
 ## **9. What are Node.js Streams?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Streams are used to process data in chunks rather than loading the entire data into memory at once.
 
@@ -131,9 +126,6 @@ They are especially useful for:
 - Network communication.
 - Data transformation.
 - Processing large CSV files.
-
-
-</details>
 
 ### **Without streams**
 
@@ -331,15 +323,11 @@ Instead of retrieving and building the entire file in memory, we can generate th
 
 ## **10. How can we use async/await in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `async/await` is a modern JavaScript syntax for handling asynchronous operations using Promises.
 
 It makes asynchronous code easier to read and maintain.
-
-
-</details>
 
 ### **What is an async function?**
 

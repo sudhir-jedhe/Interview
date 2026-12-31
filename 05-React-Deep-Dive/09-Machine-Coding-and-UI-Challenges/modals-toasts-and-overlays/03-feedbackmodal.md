@@ -1,6 +1,6 @@
 # FeedbackModal
 
-```js
+```jsx
 import "./FeedbackModal.css";
 import React, { useState } from "react";
 

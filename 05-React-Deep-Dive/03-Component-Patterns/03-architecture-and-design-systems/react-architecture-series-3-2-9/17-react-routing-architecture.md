@@ -44,13 +44,13 @@ rfc-editor.org+1
 
 Install:
 
-```
+```bash
 npm install react-router
 ```
 
 For applications following the React Router v6 package convention, you may also encounter:
 
-```
+```bash
 npm install react-router-dom
 ```
 
@@ -60,7 +60,7 @@ Follow the package and import conventions for the React Router version already u
 
 The simplest routing configuration uses `BrowserRouter`, `Routes`, and `Route`.
 
-```
+```jsx
 import {
   BrowserRouter,
   Routes,
@@ -120,7 +120,7 @@ This is especially useful when multiple pages share the same layout.
 
 Suppose the banking application has:
 
-```
+```text
 /dashboard
 /accounts
 /accounts/101
@@ -142,7 +142,7 @@ Instead of repeating the layout in every page, create a parent route.
 
 ### **Parent layout component**
 
-```
+```jsx
 import { Outlet } from "react-router";
 
 function DashboardLayout() {
@@ -170,7 +170,7 @@ function DashboardLayout() {
 
 ### **Nested route configuration**
 
-```
+```jsx
 import {
   BrowserRouter,
   Routes,
@@ -221,7 +221,7 @@ function App() {
 
 For example:
 
-```
+```text
 /dashboard
      |
      v
@@ -236,7 +236,7 @@ DashboardPage
 
 For `/accounts/101`:
 
-```
+```text
 /accounts/101
        |
        v
@@ -263,7 +263,7 @@ Dynamic routes allow route paths to accept variable values.
 
 Example:
 
-```
+```text
 /accounts/101
 /accounts/102
 /accounts/103
@@ -271,7 +271,7 @@ Example:
 
 Instead of defining separate routes, define:
 
-```
+```jsx
 <Route
   path="/accounts/:accountId"
   element={<AccountDetailsPage />}
@@ -282,7 +282,7 @@ Instead of defining separate routes, define:
 
 Use `useParams()`.
 
-```
+```js
 import { useParams } from "react-router";
 
 function AccountDetailsPage() {
@@ -303,20 +303,20 @@ Remember that route parameters are strings. Validate and convert them if the app
 
 ### **Multiple dynamic parameters**
 
-```
+```jsx
 <Route
   path="/customers/:customerId/accounts/:accountId"
   element={<AccountDetailsPage />}
 />
 ```
 
-```
+```text
 const { customerId, accountId } = useParams();
 ```
 
 Example URL:
 
-```
+```text
 /customers/C101/accounts/A501
 ```
 
@@ -328,7 +328,7 @@ React Router versions have different route-pattern capabilities. In current vers
 
 Use a wildcard route for unknown URLs:
 
-```
+```jsx
 <Route path="*" element={<NotFoundPage />} />
 ```
 
@@ -342,7 +342,7 @@ Two routing concepts are particularly useful in enterprise applications.
 
 An index route renders the default child component at the parent's URL.
 
-```
+```js
 const router = createBrowserRouter([
   {
     path: "/dashboard",
@@ -383,7 +383,7 @@ React Router
 
 A layout route creates a parent-child relationship without adding a URL segment.
 
-```
+```js
 const router = createBrowserRouter([
   {
     Component: AuthLayout,
@@ -418,7 +418,7 @@ React Router provides multiple navigation approaches.
 
 Use `Link` for navigation without a full browser page reload.
 
-```
+```jsx
 import { Link } from "react-router";
 
 function Sidebar() {
@@ -436,7 +436,7 @@ function Sidebar() {
 
 `NavLink` provides active-state information, which is useful for navigation menus.
 
-```
+```jsx
 import { NavLink } from "react-router";
 
 function Sidebar() {
@@ -466,7 +466,7 @@ function Sidebar() {
 
 You can also use `end` when a link should be active only for an exact route match.
 
-```
+```jsx
 <NavLink to="/accounts" end>
   Accounts
 </NavLink>
@@ -480,7 +480,7 @@ Use `useNavigate()` for programmatic navigation.
 
 Example: After a successful payment, redirect the user to the payment confirmation page.
 
-```
+```jsx
 import { useNavigate } from "react-router";
 
 function PaymentForm() {
@@ -502,7 +502,7 @@ function PaymentForm() {
 
 Other useful navigation operations:
 
-```
+```text
 navigate("/dashboard");
 
 navigate(-1); // Go back
@@ -518,7 +518,7 @@ navigate("/login", { replace: true });
 
 You can pass temporary state during navigation.
 
-```
+```text
 navigate("/payment-success", {
   state: {
     paymentId: "PAY1001"
@@ -528,7 +528,7 @@ navigate("/payment-success", {
 
 Read it in the destination:
 
-```
+```js
 import { useLocation } from "react-router";
 
 function PaymentSuccess() {
@@ -548,19 +548,19 @@ Path parameters and query parameters serve different purposes.
 
 **Path parameters** identify a resource.
 
-```
+```text
 /accounts/101
 ```
 
 **Query parameters** represent filtering, sorting, searching, or pagination.
 
-```
+```text
 /accounts?type=savings&page=2&status=active
 ```
 
 Use `useSearchParams()`.
 
-```
+```jsx
 import { useSearchParams } from "react-router";
 
 function AccountsPage() {
@@ -616,7 +616,7 @@ Consider a banking application:
 
 ### **A. Authentication guard**
 
-```
+```jsx
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuth } from "./AuthContext";
 
@@ -644,7 +644,7 @@ function RequireAuth() {
 
 ### **B. Permission guard**
 
-```
+```jsx
 import { Navigate, Outlet } from "react-router";
 import { useAuth } from "./AuthContext";
 
@@ -663,7 +663,7 @@ function RequirePermission({ permission }) {
 
 ### **C. Combining route guards**
 
-```
+```js
 const router = createBrowserRouter([
   {
     path: "/login",
@@ -705,7 +705,7 @@ For readability, I generally prefer a reusable wrapper per permission rather tha
 
 For example:
 
-```
+```jsx
 function RequirePaymentPermission() {
   return (
     <RequirePermission permission="payments:create" />
@@ -723,7 +723,7 @@ One of the most useful React Router features is the Data Router architecture.
 
 Traditionally, developers fetch data inside `useEffect()`.
 
-```
+```jsx
 function AccountDetailsPage() {
   const { accountId } = useParams();
 
@@ -752,7 +752,7 @@ A loader is a function that runs when a route is matched for navigation and prov
 
 Example:
 
-```
+```js
 import {
   createBrowserRouter,
   useLoaderData
@@ -811,7 +811,7 @@ The route component receives the loader data through `useLoaderData()`.
 
 Suppose the user opens:
 
-```
+```text
 /customers/101/accounts/501
 ```
 
@@ -839,7 +839,7 @@ React Router also provides actions for route-level data mutations.
 
 Example: Creating a beneficiary.
 
-```
+```jsx
 import {
   createBrowserRouter,
   Form,
@@ -898,7 +898,7 @@ function AddBeneficiaryPage() {
 
 Register the action:
 
-```
+```js
 const router = createBrowserRouter([
   {
     path: "/beneficiaries/new",
@@ -944,7 +944,7 @@ Lazy loading loads a feature when it is needed.
 
 ### **A. React.lazy and Suspense**
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 
 const DashboardPage = lazy(
@@ -980,7 +980,7 @@ React downloads the relevant module when the lazy component is first rendered.
 
 Data routers provide route-level lazy loading.
 
-```
+```js
 import {
   createBrowserRouter
 } from "react-router";
@@ -1024,7 +1024,7 @@ The dynamically imported module can export a component and loader.
 
 For example:
 
-```
+```js
 export async function loader({ request }) {
   const response = await fetch("/api/accounts", {
     signal: request.signal
@@ -1077,7 +1077,7 @@ The application should provide feedback rather than appearing frozen.
 
 React Router provides `useNavigation()` for navigation state.
 
-```
+```jsx
 import {
   Outlet,
   useNavigation
@@ -1117,7 +1117,7 @@ Navigation states include:
 
 ### **Example: Pending submit button**
 
-```
+```jsx
 import { Form, useNavigation } from "react-router";
 
 function BeneficiaryForm() {
@@ -1159,7 +1159,7 @@ React Router supports route error boundaries through `ErrorBoundary` or `errorEl
 
 ### **Example**
 
-```
+```js
 import {
   isRouteErrorResponse,
   useRouteError
@@ -1192,7 +1192,7 @@ function RouteErrorBoundary() {
 
 Configure it:
 
-```
+```js
 const router = createBrowserRouter([
   {
     path: "/accounts/:accountId",
@@ -1225,7 +1225,7 @@ This is useful when you want to check session status before displaying route dat
 
 Example:
 
-```
+```js
 import {
   redirect
 } from "react-router";
@@ -1258,7 +1258,7 @@ async function protectedLoader({ request }) {
 
 Configure the protected route:
 
-```
+```js
 const router = createBrowserRouter([
   {
     path: "/",
@@ -1305,7 +1305,7 @@ Enterprise applications often have deeply nested routes.
 
 Example:
 
-```
+```text
 Dashboard > Accounts > Account Details > Transactions
 ```
 
@@ -1313,7 +1313,7 @@ React Router supports route metadata using the `handle` property. You can combin
 
 ### **Route configuration**
 
-```
+```js
 const router = createBrowserRouter([
   {
     path: "/",
@@ -1345,7 +1345,7 @@ const router = createBrowserRouter([
 
 ### **Breadcrumb component**
 
-```
+```jsx
 import {
   Link,
   useMatches
@@ -1391,7 +1391,7 @@ A feature-based architecture makes routes easier to maintain.
 
 ### **Suggested folder structure**
 
-```
+```text
 src/
 │
 ├── app/
@@ -1453,7 +1453,7 @@ src/
 
 ### **Central router configuration**
 
-```
+```js
 import {
   createBrowserRouter
 } from "react-router";
@@ -1511,7 +1511,7 @@ Feature route files export their own route objects.
 
 Example:
 
-```
+```js
 // features/accounts/routes.jsx
 
 export const accountRoutes = [
@@ -1560,7 +1560,7 @@ React Router offers three major approaches.
 
 ### **Declarative mode**
 
-```
+```jsx
 <BrowserRouter>
   <Routes>
     <Route path="/" element={<Home />} />
@@ -1571,7 +1571,7 @@ React Router offers three major approaches.
 
 ### **Data mode**
 
-```
+```jsx
 const router = createBrowserRouter([
   {
     path: "/accounts",
@@ -1589,7 +1589,7 @@ Framework mode uses route modules and supports features such as automatic route 
 
 Example route configuration:
 
-```
+```js
 import {
   type RouteConfig,
   route,
@@ -1623,7 +1623,7 @@ Large enterprise applications sometimes use microfrontends.
 
 For example:
 
-```
+```text
 Banking Application
        |
        |
@@ -1646,7 +1646,7 @@ There are two common routing approaches.
 
 The shell application owns the main route configuration and loads feature modules.
 
-```
+```text
 /accounts/*
 /payments/*
 /investments/*
@@ -1658,7 +1658,7 @@ The shell owns top-level routes, while individual microfrontends manage their in
 
 Example:
 
-```
+```text
 /payments
     |
     +--- /payments/history
@@ -1692,7 +1692,7 @@ Popular tools:
 
 ### **Testing navigation**
 
-```
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {

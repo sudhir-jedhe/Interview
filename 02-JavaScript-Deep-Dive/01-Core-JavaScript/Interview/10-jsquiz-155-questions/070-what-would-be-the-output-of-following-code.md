@@ -16,9 +16,7 @@
 3. true false
 4. true true
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. false false
-
-</details>
 

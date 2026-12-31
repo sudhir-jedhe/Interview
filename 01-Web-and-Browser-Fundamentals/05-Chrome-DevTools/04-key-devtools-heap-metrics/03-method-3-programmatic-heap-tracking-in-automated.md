@@ -308,7 +308,7 @@ When a React component unmounts, its DOM nodes are removed from the main DOM tre
 * Look for constructors like `Detached HTMLDivElement`, `Detached HTMLButtonElement`, or `Detached Element`.
 * **Red Flag:** If `# Delta` is positive, DOM nodes were removed from the UI but remain locked in memory.
 
-```
+```text
 Constructor               | # Distance | # Delta | Freed Size | Alloc. Size
 ----------------------------------------------------------------------------
 Detached HTMLDivElement   | 8          | +24     | -1.2 KB    | +3.4 KB  <-- LEAK
@@ -335,7 +335,7 @@ To find **why** the object is retained in memory:
 3. Look at the lower pane: the **Retainers** tree.
 4. Read the Retainers tree from top to bottom (or follow the yellow-highlighted retention path) to trace what is keeping the reference alive.
 
-```
+```text
 Object                        | Distance | Retainer Reference
 --------------------------------------------------------------------------------
 Detached HTMLDivElement       | 8        | 

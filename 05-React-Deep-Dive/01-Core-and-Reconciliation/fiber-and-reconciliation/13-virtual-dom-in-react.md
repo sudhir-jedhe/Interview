@@ -70,7 +70,7 @@ Let’s see an example to illustrate how the Virtual DOM works in a React app:
 
 #### Initial Render (Virtual DOM vs Real DOM)
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 const Counter = () => {
@@ -208,7 +208,7 @@ React can update these two versions of the Virtual DOM in parallel, which allows
 
 #### **Example of React's Diffing and Two Virtual DOMs**
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 const Counter = () => {

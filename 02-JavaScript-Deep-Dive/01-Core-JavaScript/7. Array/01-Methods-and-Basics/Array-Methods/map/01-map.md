@@ -572,8 +572,7 @@ const result = arr.map(
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [10, 21, 32]
@@ -588,9 +587,6 @@ Calculation:
 ```
 
 ***
-
-
-</details>
 
 ## Senior JavaScript Interview Answer
 

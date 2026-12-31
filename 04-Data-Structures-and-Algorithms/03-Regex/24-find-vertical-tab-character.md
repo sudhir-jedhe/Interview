@@ -37,7 +37,7 @@ geek();
 
 4. **Output**:
 
-   ```
+   ```text
    No vertical tab character present.
    ```
 
@@ -71,7 +71,7 @@ geek();
 
 4. **Output**:
 
-   ```
+   ```text
    Index of vertical tab character: 5
    ```
 

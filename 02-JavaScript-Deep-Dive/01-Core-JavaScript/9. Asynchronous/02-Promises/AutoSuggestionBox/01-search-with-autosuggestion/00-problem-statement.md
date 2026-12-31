@@ -53,7 +53,7 @@ This is my implementation of how I solved this question.
 
 Reading the problem statement, the first thing I did was create the HTML layout with a search input field where the values can be typed and then a suggestion area below that.
 
-```javascript
+```html
 
 <main>
   <input type="search" id="search" placeholder="Enter your query"/>
@@ -62,7 +62,7 @@ Reading the problem statement, the first thing I did was create the HTML layout 
 
 ```
 
-```javascript
+```css
 
 main{
   width: 500px;
@@ -96,7 +96,6 @@ The next thing is writing the script to handle all the logic. I have wrapped eve
 ```
 
 ```javascript
-
 
 (function(){
   const input = document.getElementById("search");
@@ -823,8 +822,7 @@ These questions test practical JavaScript knowledge around DOM events, asynchron
 
 ## **1. Why is **`input`** better than **`keyup`** for autocomplete?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The `input` event fires whenever the value of an input element changes, regardless of how the value changes.
 
@@ -857,13 +855,9 @@ input.addEventListener("keyup", (event) => {
 
 Note: Setting `input.value` programmatically does not automatically fire an `input` event.
 
-
-</details>
-
 ## **2. What happens if the first API request takes 200 ms and the second takes 20 ms?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This creates an asynchronous race condition.
 
@@ -894,9 +888,6 @@ Execution:
 Incorrect result
 
 **The older response overwrites the newer response.**
-
-
-</details>
 
 ### **Solution: Request ID**
 
@@ -934,17 +925,13 @@ async function fetchSuggestions(value) {
 
 ## **3. Why is debouncing useful for search boxes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Debouncing delays execution of a function until the user stops triggering it for a specified amount of time.
 
 Without debouncing, typing `javascript` can trigger an API request for every character.
 
 With debouncing, the application waits until the user pauses typing.
-
-
-</details>
 
 ### **Implementation**
 
@@ -991,15 +978,11 @@ searchInput.addEventListener("input", (event) => {
 
 ## **4. How would you cancel an API request using AbortController?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `AbortController` allows you to cancel supported asynchronous operations, including `fetch()` requests.
 
 It provides an `AbortSignal` that is passed to the fetch request.
-
-
-</details>
 
 ### **Implementation**
 
@@ -1072,8 +1055,7 @@ For a production autocomplete, combining cancellation with request identity chec
 
 ## **5. Why should API responses be rendered using **`textContent`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because API responses should be treated as untrusted data.
 
@@ -1099,9 +1081,6 @@ element.textContent = suggestion;
 
 The browser treats the value as ordinary text.
 
-
-</details>
-
 ### **Comparison**
 
 ```javascript
@@ -1124,8 +1103,7 @@ li.textContent = suggestion;
 
 ## **6. Why is event delegation useful for dynamically generated suggestions?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Event delegation means attaching one event listener to a parent element instead of attaching separate listeners to every child element.
 
@@ -1161,9 +1139,6 @@ suggestionList.addEventListener("click", (event) => {
 });
 ```
 
-
-</details>
-
 ### **Advantages**
 
 1. One listener handles multiple child elements.
@@ -1175,8 +1150,7 @@ suggestionList.addEventListener("click", (event) => {
 
 ## **7. How do you prevent blur from hiding suggestions before a click is processed?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is a common browser event-ordering problem.
 
@@ -1195,7 +1169,4 @@ click
 ```
 
 If the suggestion list is hidden during blur, the click handler may never receive the intended selection.
-
-
-</details>
 

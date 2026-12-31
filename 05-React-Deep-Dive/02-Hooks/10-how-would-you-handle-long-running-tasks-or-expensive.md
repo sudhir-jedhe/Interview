@@ -28,7 +28,7 @@ JavaScript is single-threaded, meaning heavy data processing, cryptography, mass
 - **How it works:** **Web Workers** run scripts in a completely separate background thread. The worker handles the heavy lifting and communicates back to your React component via asynchronous message passing (`postMessage`).
 - **Best for:** Heavy data crunching, image processing, sorting or filtering hundreds of thousands of records, or heavy client-side computation.
 
-```javascript
+```jsx
 // worker.js (Background thread)
 self.onmessage = function (e) {
   const result = runHeavyAlgorithm(e.data);

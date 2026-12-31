@@ -39,19 +39,20 @@ Context (Rules / Repo Map / Specs)
 ## 4. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Why does decomposing a big task into spec → plan → verified slices dramatically improve agent quality?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Long open-ended edits compound small assumptions and overflow focused context. Specifying interfaces first and verifying each small slice catches mistakes immediately.
-</details>
 
 ### Q2. What belongs in a project rules file vs. a one-off prompt?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Put **durable repo conventions** (architecture, test commands, naming, forbidden patterns) in rules files. Put **task-specific goals, bug logs, and acceptance criteria** in the prompt.
-</details>
 
 ### Q3. What is **RAG** (Retrieval-Augmented Generation) vs. fine-tuning?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 **RAG** fetches up-to-date external facts at query time into the prompt context (cheap to update, auditable citations). **Fine-tuning** alters model weights to teach style/format/domain behavior.
-</details>
+

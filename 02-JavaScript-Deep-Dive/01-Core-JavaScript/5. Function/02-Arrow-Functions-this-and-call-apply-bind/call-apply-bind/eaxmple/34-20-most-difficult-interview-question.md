@@ -23,15 +23,11 @@ another.fn.call({
 });
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John
 ```
-
-
-</details>
 
 ### Why?
 
@@ -49,7 +45,7 @@ A common follow-up question is:
 
 The precedence is:
 
-```
+```text
 new  >  bind  >  call/apply  >  implicit object call  >  default/global
 ```
 

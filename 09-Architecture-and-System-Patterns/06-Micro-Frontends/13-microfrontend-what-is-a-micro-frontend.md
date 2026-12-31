@@ -18,7 +18,7 @@ With Micro-Frontends:
 
 There are four primary patterns for implementing Micro-Frontends. Choosing the right one depends on your performance, routing, and deployment requirements:
 
-```
+```text
                   ┌────────────────────────┐
                   │    Host Application    │
                   │  (Shell / Layout / Router)

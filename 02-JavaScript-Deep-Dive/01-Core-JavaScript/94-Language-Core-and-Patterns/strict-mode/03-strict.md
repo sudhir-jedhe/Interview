@@ -39,7 +39,7 @@ dev = "BFE";
 
 ### **Expected Error Output:**
 
-```
+```text
 Uncaught ReferenceError: dev is not defined
     at a (<anonymous>:3:3)
     at <anonymous>:5:1
@@ -250,7 +250,7 @@ var Infinity = "and beyond";
 
 **Deleting an undeletable property.**
 
-```
+```js
    "use strict";
    const obj = {};
 

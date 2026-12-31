@@ -2,8 +2,7 @@ Here is the complete guide and solution for LeetCode #2666: **Allow One Function
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -29,9 +28,6 @@ var once = function(fn) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

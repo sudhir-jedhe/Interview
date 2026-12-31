@@ -28,7 +28,7 @@ files.forEach((file) => {
 
 ---
 
-```
+```text
 if (path.extname(file) === ".js") {
 ```
 
@@ -36,7 +36,7 @@ if (path.extname(file) === ".js") {
 
 Examples:
 
-```
+```text
 path.extname("app.js");      // ".js"
 
 path.extname("README.md");   // ".md"
@@ -44,7 +44,7 @@ path.extname("README.md");   // ".md"
 
 ---
 
-```
+```js
 const newFileName = path.join(
 
   \_\_dirname,

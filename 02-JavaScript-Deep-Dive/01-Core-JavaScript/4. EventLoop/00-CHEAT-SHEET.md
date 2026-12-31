@@ -27,9 +27,11 @@ Promise.resolve().then(() => {
 });
 setTimeout(() => console.log("C"), 0);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `A B C` — Newly queued microtasks (`B`) execute before the event loop moves on to the macrotask (`C`).
-</details>
+
 ### Trap 2
 ```js
 new Promise((resolve) => {
@@ -39,6 +41,8 @@ new Promise((resolve) => {
 }).then(() => console.log(3));
 console.log(4);
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `1 2 4 3` — The Promise **executor** runs synchronously! Only `.then` callbacks are microtasks.
-</details>
+

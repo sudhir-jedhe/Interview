@@ -12,7 +12,7 @@ The `rel="canonical"` link tells search engines "if you find this content reacha
 
 A single logical page is very often reachable via several distinct URLs without anyone intending it:
 
-```
+```text
 https://example.com/products/running-shoes
 https://example.com/products/running-shoes?utm_source=newsletter
 https://example.com/products/running-shoes?color=red

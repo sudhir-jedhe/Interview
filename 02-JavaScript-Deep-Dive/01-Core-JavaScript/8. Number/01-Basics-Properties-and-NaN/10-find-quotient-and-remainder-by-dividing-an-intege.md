@@ -23,7 +23,7 @@ Geeks();
 
 **Output**:
 
-```
+```text
 quotient = 7
 remainder = 4
 ```
@@ -50,7 +50,7 @@ Geeks();
 
 **Output**:
 
-```
+```text
 quotient = 7
 remainder = 4
 ```
@@ -77,7 +77,7 @@ Geeks();
 
 **Output**:
 
-```
+```text
 quotient = 7
 remainder = 4
 ```

@@ -453,7 +453,7 @@ See [hydrateRoot documentation](https://react.dev/reference/react-dom/client/hyd
 
 Portals allow React children to render into another DOM location without changing their logical position in the React component tree.
 
-```javascript
+```jsx
 import { createPortal } from "react-dom";
 
 function Modal({ children }) {
@@ -493,7 +493,7 @@ See [React DOM API documentation](https://react.dev/reference/react-dom?utm_sour
 
 This is an escape hatch that forces React to synchronously flush pending updates to the DOM.
 
-```javascript
+```jsx
 import { flushSync } from "react-dom";
 
 function Example() {

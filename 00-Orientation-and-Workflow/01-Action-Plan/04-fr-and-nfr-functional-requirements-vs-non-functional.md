@@ -23,7 +23,7 @@ They define the features, business logic and behavior expected from the applicat
 
 **React implementation example:**
 
-```javascript
+```jsx
 function Login() {
   const handleLogin = async () => {
     const response = await loginAPI({

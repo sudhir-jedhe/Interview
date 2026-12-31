@@ -100,7 +100,7 @@ For the given JSON data:
 
 Console Output:
 
-```
+```text
 User Details:
 id: 1
 first_name: Robert

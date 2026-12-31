@@ -14,7 +14,7 @@ If `flex-basis` is a length/percent, use it directly. If `auto`, fall back to th
 
 ## Growing: proportional to `flex-grow` alone
 
-```
+```text
 item's growth share = (item's flex-grow / sum of flex-grow of all items) × free space
 final size = flex-basis + growth share
 ```
@@ -31,7 +31,7 @@ final size = flex-basis + growth share
 
 This is the trap. The browser computes a **scaled shrink factor** per item (`flex-shrink × flex-basis`), and distributes the overflow proportionally to *that*, not to the raw `flex-shrink` values.
 
-```
+```text
 item's scaled shrink factor = item's flex-shrink × item's flex-basis
 item's shrink share = (item's scaled shrink factor / sum of all scaled shrink factors) × overflow amount
 final size = flex-basis − shrink share

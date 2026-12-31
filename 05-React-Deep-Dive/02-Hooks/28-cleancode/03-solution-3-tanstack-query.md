@@ -478,7 +478,7 @@ Problems:
 
 ### **Example**
 
-```javascript
+```jsx
 function SearchBox() {
   const [search, setSearch] = useState("");
 
@@ -498,7 +498,7 @@ Memoization has a cost. It should solve an identified performance problem.
 
 ### **Bad**
 
-```javascript
+```jsx
 function UserProfile({ user }) {
   const fullName = useMemo(
     () => `${user.firstName} ${user.lastName}`,
@@ -517,7 +517,7 @@ If the calculations are trivial and the callback isn't providing a meaningful be
 
 ### **Better**
 
-```javascript
+```jsx
 function UserProfile({ user }) {
   const fullName = `${user.firstName} ${user.lastName}`;
 
@@ -539,7 +539,7 @@ function UserProfile({ user }) {
 
 ### **Important interview scenario**
 
-```javascript
+```jsx
 const Child = React.memo(function Child({ onClick }) {
   console.log("Child rendered");
 
@@ -762,7 +762,7 @@ However, native JavaScript isn't automatically better than a mature library.
 
 For a simple search input:
 
-```javascript
+```jsx
 function Search() {
   const [search, setSearch] = useState("");
 

@@ -223,7 +223,7 @@ const nextState = produce(baseState, (draft) => {
 
 Immer executes this process across three main phases:
 
-```
+```text
 [baseState] ──► (Create Proxy) ──► [draft] ──► (Run Recipe) ──► (Finalize) ──► [nextState]
 
 ```
@@ -373,7 +373,7 @@ Instead of performing a full deep copy of an entire object or array tree wheneve
 
 Imagine a nested state tree representing a application state with two distinct branches: `user` and `settings`.
 
-```
+```text
                     [ Root State (v1) ]
                        /          \
             [ user ]                  [ settings ]
@@ -392,7 +392,7 @@ Structural sharing, by contrast, creates new memory references **only along the 
 2. Create a new `settings` object containing the new `theme` and the **original reference** to `notifications`.
 3. Create a new `Root State (v2)` object containing the new `settings` reference and the **original reference** to `user`.
 
-```
+```text
         [ Root State (v1) ] ───────────────► [ Root State (v2) ] (NEW)
            /          \                        /          \
  [ user ]              [ settings ]   (REUSED)               [ settings ] (NEW)

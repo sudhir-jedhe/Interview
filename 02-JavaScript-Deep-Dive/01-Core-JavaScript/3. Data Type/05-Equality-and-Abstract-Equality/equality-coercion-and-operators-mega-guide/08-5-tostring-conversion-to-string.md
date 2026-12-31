@@ -11,7 +11,7 @@ Common ways to trigger it:
 
 ### **A. Number to String**
 
-```
+```js
 console.log(String(100));
 // "100"
 
@@ -27,7 +27,7 @@ console.log(String(Infinity));
 
 ### **B. Boolean to String**
 
-```
+```js
 console.log(String(true));
 // "true"
 
@@ -37,7 +37,7 @@ console.log(String(false));
 
 ### **C. Null and Undefined**
 
-```
+```js
 console.log(String(null));
 // "null"
 
@@ -49,7 +49,7 @@ console.log(String(undefined));
 
 Arrays normally convert to strings using their `toString()` method, which delegates to joining their elements with commas.
 
-```
+```js
 console.log(String([]));
 // ""
 
@@ -62,7 +62,7 @@ console.log(String(["John", "Mike"]));
 
 ### **E. Object to String**
 
-```
+```js
 console.log(String({}));
 // "[object Object]"
 
@@ -74,7 +74,7 @@ console.log(String({
 
 ### **F. Symbol conversion**
 
-```
+```js
 console.log(String(Symbol("id")));
 // "Symbol(id)"
 

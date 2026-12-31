@@ -4,7 +4,7 @@ Building an **AI Agentic Workflow in React** means moving beyond simple request-
 
 ### Core Architecture of an Agentic React App
 
-```
+```text
 [ User Intent / Prompt ]
           │
           ▼

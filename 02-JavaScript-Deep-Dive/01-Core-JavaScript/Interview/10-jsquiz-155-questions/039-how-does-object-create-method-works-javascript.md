@@ -2,7 +2,7 @@
 
 ## Question 38. How does Object.create method works JavaScript?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The ECMAScript 5 **Object.create()** method is the easiest way for one object to inherit from another, without invoking a constructor function.
 
@@ -51,6 +51,4 @@ employee.displayName(); // "Nishant"
 In the example above, `emp1` is created with it's own value for name, so calling **displayName()** method will display `"John"` instead of `"Nishant"`.
 
 Object created in this manner give you full control over newly created object. You are free to add, remove any properties and method you want.
-
-</details>
 

@@ -1719,7 +1719,7 @@ Currying is useful in React when we want to create reusable handlers by configur
 
 Without currying:
 
-```javascript
+```jsx
 function UserList() {
   const handleDelete = id => {
     console.log("Delete:", id);
@@ -1735,7 +1735,7 @@ function UserList() {
 
 With currying:
 
-```javascript
+```jsx
 function UserList() {
   const handleDelete = id => () => {
     console.log("Delete:", id);
@@ -1762,7 +1762,7 @@ Execution flow:
 
 This is especially useful for large forms with multiple fields.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function UserForm() {

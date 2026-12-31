@@ -18,7 +18,7 @@ Writing inline validation rules across 20+ inputs creates tangled, unmaintainabl
 * **Schema Engines (Zod / Yup / Valibot)**: Centralize validation outside the component tree.
 * **Validation Triggers**: Set validation mode to `onBlur` or `onSubmit`. Avoid `onChange` across 20+ fields to reduce validation passes and keep typing lag-free on low-end devices.
 
-```javascript
+```jsx
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';

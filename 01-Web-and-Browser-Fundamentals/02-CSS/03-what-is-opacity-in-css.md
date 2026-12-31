@@ -361,7 +361,7 @@ Opacity below `1` creates a new stacking context. Therefore, child elements cann
 
 ### **Q15. How would you disable a button visually?**
 
-```
+```css
 
 .button:disabled {
   opacity: 0.5;
@@ -460,7 +460,7 @@ I would define reusable design tokens and component states such as disabled, loa
 
 ### **Challenge 3: Create a semi-transparent modal overlay**
 
-```
+```css
 
 .modal-overlay {
   position: fixed;
@@ -505,7 +505,7 @@ I would define reusable design tokens and component states such as disabled, loa
 
 ### **Challenge 7: Create a fade-out transition**
 
-```
+```css
 
 .fade-out {
   opacity: 0;
@@ -538,91 +538,63 @@ I would define reusable design tokens and component states such as disabled, loa
 
 **Question:** You set `opacity: 0` on a modal, but users cannot click the buttons behind it. How would you fix it?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Opacity only changes visual rendering. It does not disable pointer interactions. I would also disable pointer events and manage keyboard accessibility and modal visibility state.
-
-
-</details>
 
 ### **Scenario 2: Text inside a card becomes transparent**
 
 **Question:** You want only the card background to become transparent, but its text also becomes faded. Why?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The parent has opacity applied, which affects the entire rendered element and its children. I would replace opacity with an alpha background color.
-
-
-</details>
 
 ### **Scenario 3: A dropdown appears behind another component**
 
 **Question:** You applied opacity to a parent container and now the dropdown has unexpected stacking behavior. Why?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Opacity below `1` creates a stacking context. I would inspect the ancestor hierarchy and move the dropdown into an appropriate overlay layer if it needs to appear outside that context.
-
-
-</details>
 
 ### **Scenario 4: A disabled button looks correct but is still clickable**
 
 **Question:** You applied `opacity: 0.5` to a disabled button, but users can still click it. How would you solve this?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Opacity only provides visual feedback. I would use the native `disabled` attribute and style the disabled state using CSS.
-
-
-</details>
 
 ### **Scenario 5: Fade-out animation works but the element remains accessible**
 
 **Question:** An element becomes invisible after an animation, but screen readers can still access it. How would you fix this?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would coordinate the visual transition with the component's accessibility state. Depending on the use case, I would apply `inert`, `aria-hidden` when appropriate, or conditionally unmount the element after the animation completes. I would also manage focus so that it does not remain inside hidden content.
-
-
-</details>
 
 ### **Scenario 6: Dashboard performance degrades with many animated cards**
 
 **Question:** Your dashboard contains hundreds of cards with opacity transitions. What would you investigate?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use Chrome DevTools Performance and rendering tools to inspect animation costs, layer creation and unnecessary repaints. I would avoid animating large numbers of elements unnecessarily and limit transitions to elements where they improve user experience.
-
-
-</details>
 
 ### **Scenario 7: A loading overlay fades in but users can interact with the underlying form**
 
 **Question:** How would you prevent interactions during loading?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would manage loading state in React, disable the relevant form controls and use an appropriate overlay interaction layer. Opacity alone is not sufficient to block interactions.
-
-
-</details>
 
 ## **6. Practical React example – Fade-in and fade-out component**
 
 **Scenario:** A financial dashboard displays a loading overlay while fetching account information.
 
-```js
+```jsx
 
 import { useState } from "react";
 

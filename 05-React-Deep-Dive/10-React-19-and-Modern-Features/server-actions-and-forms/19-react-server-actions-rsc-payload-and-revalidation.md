@@ -6,7 +6,7 @@ React Server Actions, the RSC wire format, cache revalidation, and optimistic up
 
 When a Server Action executes, the server performs the database mutation, invalidates cache entries, re-renders the affected Server Components on the backend, and streams back both the action result and the new **RSC payload** in the exact same HTTP response.
 
-```
+```text
 Client (Browser)                                    Server
   │                                                   │
   ├─ 1. Optimistic Update (Instant UI Change)         │

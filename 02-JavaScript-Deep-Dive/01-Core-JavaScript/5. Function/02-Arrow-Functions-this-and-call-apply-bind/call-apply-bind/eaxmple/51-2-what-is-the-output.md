@@ -11,8 +11,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -29,7 +28,4 @@ function test() {
 ```
 
 ---
-
-
-</details>
 

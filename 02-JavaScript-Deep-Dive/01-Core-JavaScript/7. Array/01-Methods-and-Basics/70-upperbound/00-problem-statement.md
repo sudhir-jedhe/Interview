@@ -50,7 +50,7 @@ console.log(upperBound(arr, 9));  // Output: 5, because there's no element great
 
 ### **Output**
 
-```
+```text
 3   // arr[3] = 7, the smallest element > 5
 2   // arr[2] = 5, the smallest element > 4
 5   // No element > 9, so upper bound is arr.length (5)

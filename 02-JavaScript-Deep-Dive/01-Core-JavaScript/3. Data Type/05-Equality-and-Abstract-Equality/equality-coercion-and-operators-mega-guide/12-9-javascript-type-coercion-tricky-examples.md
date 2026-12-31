@@ -19,56 +19,56 @@ Let's evaluate some frequently asked interview expressions.
 
 ### **Example 1: **`1 + 2 + "3"`
 
-```
+```js
 console.log(1 + 2 + "3");
 // "33"
 ```
 
 Evaluation is left to right:
 
-```
+```text
 1 + 2       // 3
 3 + "3"     // "33"
 ```
 
 ### **Example 2: **`"1" + 2 + 3`
 
-```
+```js
 console.log("1" + 2 + 3);
 // "123"
 ```
 
 Evaluation:
 
-```
+```text
 "1" + 2       // "12"
 "12" + 3      // "123"
 ```
 
 ### **Example 3: **`[] + []`
 
-```
+```js
 console.log([] + []);
 // ""
 ```
 
 Both arrays become empty strings.
 
-```
+```text
 "" + "";
 // ""
 ```
 
 ### **Example 4: **`[] + {}`
 
-```
+```js
 console.log([] + {});
 // "[object Object]"
 ```
 
 Conversion:
 
-```
+```text
 [].toString();
 // ""
 

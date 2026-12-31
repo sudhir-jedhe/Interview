@@ -12,17 +12,13 @@ const obj = {
 show.apply(obj, [10, 20]);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John 10 20
 ```
 
 ---
-
-
-</details>
 
 # 8. Predict the output
 
@@ -34,19 +30,15 @@ function show(a) {
 show.call(null, [1, 2]);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 [1, 2]
 ```
 
 Only one argument is passed.
 
 ---
-
-
-</details>
 
 # 9. What is the output?
 
@@ -58,15 +50,11 @@ function show(...args) {
 show.call(null, ...[1, 2, 3]);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 [1, 2, 3]
 ```
 
 ---
-
-
-</details>
 

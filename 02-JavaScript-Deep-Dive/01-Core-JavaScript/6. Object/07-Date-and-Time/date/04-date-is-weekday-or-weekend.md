@@ -38,10 +38,9 @@ console.log(isWeekday(new Date('2024-01-07'))); // false (Sunday)
 console.log(isWeekend(new Date('2024-01-07'))); // true (Sunday)
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 true   // 2024-01-05 is a weekday (Friday)
 false  // 2024-01-05 is not a weekend
 
@@ -53,6 +52,4 @@ true   // 2024-01-07 is a weekend
 ```
 
 This approach correctly handles weekdays and weekends as intended.
-
-</details>
 

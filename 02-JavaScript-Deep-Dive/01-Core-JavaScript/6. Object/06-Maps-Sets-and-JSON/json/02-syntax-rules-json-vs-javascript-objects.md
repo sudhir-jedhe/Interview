@@ -562,7 +562,7 @@ if (restoredNode) {
 
 If you inspect `localStorage` in DevTools Application tab under `file_system_state`, you will see a compact index-mapped string instead of nested objects:
 
-```text
+```json
 [{"id":"0","title":"1","children":"2","self":"3"},"node-1","Root Folder",["4"],0,{"id":"5","title":"6","parent":"3"},"node-2","Document.pdf"]
 
 ```

@@ -125,7 +125,7 @@ You want to test or support a workflow where a user opens **two separate tabs** 
 * **Using `localStorage`:** Changing data in Tab A updates or overwrites Tab B because `localStorage` is shared across all tabs of the same origin.
 * **Using `sessionStorage`:** Tab A and Tab B maintain **completely isolated session spaces**. Changes in Tab A will *not* leak into or overwrite Tab B.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                      SESSION ISOLATION IN THE BROWSER                       │
 │                                                                             │
@@ -275,7 +275,7 @@ An enterprise dashboard allows users to open multiple items in separate tabs—f
 
 `sessionStorage` enforces **Tab Isolation**. Tab A and Tab B operate in completely separate memory spaces, allowing side-by-side comparative workflows without cross-tab state corruption.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                        TAB-ISOLATED SESSION STORAGE                         │
 │                                                                             │

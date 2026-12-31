@@ -12,7 +12,7 @@ fetch("https://api.example.com/private", { credentials: "include" })
 
 **Answer:**
 
-```
+```text
 failed: Failed to fetch
 ```
 

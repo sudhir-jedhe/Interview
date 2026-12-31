@@ -1,15 +1,11 @@
 # **5. How are Worker Threads different from Clusters?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both Worker Threads and Cluster help Node.js utilize multiple CPU cores, but they use different execution models.
 
 - **Worker Threads:** Run multiple JavaScript threads within a single Node.js process.
 - **Cluster:** Runs multiple independent Node.js processes.
-
-
-</details>
 
 ### **Architecture comparison**
 

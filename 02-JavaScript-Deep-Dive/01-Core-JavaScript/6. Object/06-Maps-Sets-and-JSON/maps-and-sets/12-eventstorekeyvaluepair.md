@@ -599,7 +599,7 @@ Extending an event-driven store to support **async queues** and **priority liste
 
 ### Core Concepts & Architecture
 
-```
+```text
                  emit(key, value)
                         │
                         ▼
@@ -833,7 +833,7 @@ Extending an event-driven store to support **async queues** and **priority liste
 
 ### Core Concepts & Architecture
 
-```
+```text
                  emit(key, value)
                         │
                         ▼

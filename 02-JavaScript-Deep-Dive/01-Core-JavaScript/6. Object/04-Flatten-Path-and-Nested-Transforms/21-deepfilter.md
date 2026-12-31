@@ -127,8 +127,7 @@ const filteredObj = deepFilter(obj, filter);
 console.log(filteredObj);
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 {
@@ -138,9 +137,6 @@ console.log(filteredObj);
   }
 }
 ```
-
-
-</details>
 
 ### How the Function Works
 

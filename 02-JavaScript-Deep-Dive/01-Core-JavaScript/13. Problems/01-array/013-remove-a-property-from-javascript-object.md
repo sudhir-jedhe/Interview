@@ -23,3 +23,4 @@ let p = {
 delete p.age;
 
 console.log(p.name + " is " + p.age + " years old.");
+```

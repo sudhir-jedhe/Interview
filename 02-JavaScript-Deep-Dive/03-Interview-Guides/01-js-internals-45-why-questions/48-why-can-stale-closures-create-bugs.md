@@ -4,7 +4,7 @@
 
 Functions retain access to variables from the render in which they were created.
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

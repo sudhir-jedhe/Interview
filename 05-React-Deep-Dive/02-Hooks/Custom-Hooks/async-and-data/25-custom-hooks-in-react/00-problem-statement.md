@@ -226,7 +226,7 @@ function useCounter() {
 
 Example:
 
-```javascript
+```jsx
 function useCounter() {
   const [count, setCount] = useState(0);
 
@@ -274,7 +274,7 @@ Here:
 
 Yes. A Custom Hook can technically return JSX because JSX is a JavaScript expression.
 
-```javascript
+```jsx
 import { useState } from 'react';
 
 function useMessage() {
@@ -309,7 +309,7 @@ However, this is generally not the recommended design.
 
 **Better approach:** Return data, state, and functions from the Custom Hook. Keep UI rendering inside React components.
 
-```javascript
+```jsx
 function useMessage() {
   const [message, setMessage] = useState('Hello');
 

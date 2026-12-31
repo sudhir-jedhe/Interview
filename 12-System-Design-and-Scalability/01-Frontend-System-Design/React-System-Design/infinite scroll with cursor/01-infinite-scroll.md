@@ -2443,8 +2443,7 @@ Wasteful.
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Store results.
 
@@ -2471,9 +2470,6 @@ const cacheRef = useRef({});
 ```
 
 ---
-
-
-</details>
 
 ## Before API Call
 
@@ -3191,8 +3187,7 @@ generates:
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Debounce.
 
@@ -3229,9 +3224,6 @@ we get:
 ```
 
 ---
-
-
-</details>
 
 # Step 7: API Request
 
@@ -3296,8 +3288,7 @@ Wrong suggestions displayed.
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 AbortController
 
@@ -3318,9 +3309,6 @@ const controller = new AbortController();
 Now only the latest request survives.
 
 ---
-
-
-</details>
 
 # Step 9: Caching Search Results
 
@@ -3618,8 +3606,7 @@ Hide Dropdown
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Create ref.
 
@@ -3667,9 +3654,6 @@ Keep Open    Close
 ```
 
 ---
-
-
-</details>
 
 # Step 15: Accessibility
 

@@ -4,7 +4,7 @@ The JavaScript runtime coordinates synchronous and asynchronous execution using 
 
 ### Core Runtime Architecture
 
-```
+```text
                                   ┌───────────────────────────┐
                                   │        CALL STACK         │
                                   │ [ Function Exec Context ] │
@@ -114,8 +114,7 @@ console.log('7. Synchronous End');
 
 * Runs `3. Microtask inside Macrotask 1`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1. Synchronous Start
@@ -129,9 +128,6 @@ console.log('7. Synchronous End');
 ```
 
 ---
-
-
-</details>
 
 ### Macrotasks vs. Microtasks Comparison
 
@@ -272,8 +268,7 @@ queueMicrotask(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -281,9 +276,6 @@ End
 Promise callback
 Queue microtask
 ```
-
-
-</details>
 
 ### **Why?**
 
@@ -313,8 +305,7 @@ Promise.resolve().then(() => {
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 A
@@ -334,9 +325,6 @@ Explanation:
 6. Newly queued microtask logs `C`.
 
 The microtask queue is drained until empty, including newly scheduled microtasks.
-
-
-</details>
 
 ## **4. Macrotask Queue (Task Queue)**
 
@@ -377,8 +365,7 @@ setTimeout(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -390,9 +377,6 @@ Timer 2
 The synchronous code executes first. The eligible timer callbacks execute later.
 
 Remember that `setTimeout(callback, 0)` means the callback becomes eligible after the minimum delay and scheduling constraints. It does not mean immediate execution.
-
-
-</details>
 
 ## **5. How the Event Loop coordinates everything**
 
@@ -581,8 +565,7 @@ first();
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Start
@@ -591,9 +574,6 @@ C
 End
 B
 ```
-
-
-</details>
 
 ### **Execution explanation**
 
@@ -621,7 +601,7 @@ React 18 with `createRoot` introduced automatic batching for updates from many s
 
 Example:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -654,7 +634,7 @@ React can batch these updates into one render rather than rendering after each s
 
 ### **React transitions**
 
-```javascript
+```jsx
 import { useState, startTransition } from "react";
 
 function Search() {

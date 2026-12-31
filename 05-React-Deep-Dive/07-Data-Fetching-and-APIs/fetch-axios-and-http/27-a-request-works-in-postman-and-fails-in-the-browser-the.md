@@ -33,7 +33,7 @@ Changing the API (or its API Gateway / Reverse Proxy) is necessary when the API 
 
 ### 3. Triage Flowchart: Postman vs. Browser
 
-```
+```text
 [Request Works in Postman, Fails in Browser]
                       │
                       ▼

@@ -48,3 +48,4 @@ console.log(addBinary('1010','1011'));
 
 Output:
 10101
+```

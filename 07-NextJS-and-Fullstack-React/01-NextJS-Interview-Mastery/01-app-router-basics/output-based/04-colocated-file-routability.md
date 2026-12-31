@@ -1,6 +1,6 @@
 # Output: Is `/dashboard/utils` a Route?
 
-```
+```text
 app/
   dashboard/
     page.tsx

@@ -4,7 +4,7 @@ In React 19, the new **`use()` API** lets you read the value of a Promise (or a 
 
 ### The Problem with `useEffect` Fetching vs. `use()`
 
-```
+```text
 The Old Way (useEffect):
 [Component Mounts] ──▶ Paints Empty/Loading ──▶ Fires Effect ──▶ Awaits Data ──▶ setState ──▶ Re-renders (Waterfall)
 - Requires 3 state variables: data, isLoading, error

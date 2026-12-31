@@ -8,7 +8,7 @@ One common way to cancel an API request in React is by using the `AbortControlle
 
 #### Example
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 function MyComponent() {
@@ -75,7 +75,7 @@ If you're using **Axios** for HTTP requests, it has built-in support for canceli
 
 #### Example
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -141,7 +141,7 @@ For more complex use cases, you can use `useRef` to persist the `AbortController
 
 #### Example
 
-```javascript
+```jsx
 import React, { useEffect, useState, useRef } from "react";
 
 function MyComponent() {
@@ -259,7 +259,7 @@ Your breakdown covers the core techniques well. However, there are two crucial m
 
 Axios formally deprecated `axios.CancelToken` (starting in v0.22.0). Modern Axios uses the standard native `AbortController` API instead:
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 

@@ -80,3 +80,4 @@ let N = 35;
 document.write(sumOfDigitsTwoParts(N));
 
 // This code is contributed by Surbhi Tyagi.
+```

@@ -13,7 +13,7 @@ Error boundaries are React class components that catch JavaScript errors anywher
 
 #### Multi-Tiered Placement Strategy
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │  Tier 1: Global Root Boundary (Catch-all fallback)     │
 │  ┌──────────────────────────────────────────────────┐  │

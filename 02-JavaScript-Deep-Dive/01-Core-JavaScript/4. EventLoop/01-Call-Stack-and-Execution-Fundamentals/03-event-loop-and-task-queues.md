@@ -86,8 +86,7 @@ Let's look at the output sequence.
    - Therefore, `3` and `4` are printed.
 5. `setTimeout` for logging `5` is executed last, since it's in the **Macrotask Queue**.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -97,9 +96,6 @@ Let's look at the output sequence.
 2
 5
 ```
-
-
-</details>
 
 ### Explanation of Task Queue Priorities
 
@@ -180,18 +176,14 @@ console.log("End");
 5. All **microtasks** are executed now, so the `Promise` callback runs and `'Promise'` is logged.
 6. Finally, the event loop moves to the **macrotask queue** and executes the `setTimeout` callback, logging `'setTimeout'`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Start
 End
 Promise
 setTimeout
 ```
-
-
-</details>
 
 ### 5. **Why Does This Matter?**
 
@@ -637,7 +629,7 @@ The browser may skip or delay rendering updates, so do not assume an exact wall-
 
 ### **Example: Animate an element**
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function Animation() {

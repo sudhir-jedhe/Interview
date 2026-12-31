@@ -299,7 +299,7 @@ export const ExpandableText: React.FC<ReadMoreProps> = ({
 
 If you are working in static HTML or want a zero-JavaScript solution, you can use a hidden `<input type="checkbox">` alongside Tailwind's `peer` utilities:
 
-```html
+```jsx
 <div className="max-w-md p-4 border rounded-lg shadow-sm">
   <input type="checkbox" id="read-more-toggle" className="peer hidden" />
 

@@ -55,7 +55,7 @@ Custom hooks should always start with `use`.
 
 **Event handler naming**
 
-```javascript
+```jsx
 function UserForm() {
   const handleSubmit = () => {
     console.log("Form submitted");

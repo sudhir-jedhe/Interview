@@ -7,7 +7,7 @@
 </head>
 ```
 
-```
+```text
 # robots.txt — NOTE: /checkout/ is intentionally NOT disallowed here
 User-agent: *
 Disallow: /admin/

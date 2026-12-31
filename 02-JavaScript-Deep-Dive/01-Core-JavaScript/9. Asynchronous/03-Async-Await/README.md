@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[AsyncRequestQueue/](AsyncRequestQueue/) · [Dependent async tasks executor/](Dependent%20async%20tasks%20executor/) · [Execute N async tasks in a race condition/](Execute%20N%20async%20tasks%20in%20a%20race%20condition/) · [N Asyc Task in Series/](N%20Asyc%20Task%20in%20Series/) · [Output/](Output/) · [What is async/](What%20is%20async/) · [executeParallel/](executeParallel/) · [executeTasksInParallel/](executeTasksInParallel/) · [fetchWithAutoRetry/](fetchWithAutoRetry/) · [fetchWithTimeOut/](fetchWithTimeOut/) · [mapLimitAsync/](mapLimitAsync/) · [mapSeriesAsync/](mapSeriesAsync/) · [sync vs async/](sync%20vs%20async/) · [timeLimit/](timeLimit/)
+[AsyncRequestQueue/](AsyncRequestQueue/) · [Dependent async tasks executor/](Dependent%20async%20tasks%20executor/) · [Execute N async tasks in a race condition/](Execute%20N%20async%20tasks%20in%20a%20race%20condition/) · [N Asyc Task in Series/](N%20Asyc%20Task%20in%20Series/) · [Output/](Output/README.md) · [What is async/](What%20is%20async/) · [executeParallel/](executeParallel/) · [executeTasksInParallel/](executeTasksInParallel/) · [fetchWithAutoRetry/](fetchWithAutoRetry/) · [fetchWithTimeOut/](fetchWithTimeOut/) · [mapLimitAsync/](mapLimitAsync/) · [mapSeriesAsync/](mapSeriesAsync/) · [sync vs async/](sync%20vs%20async/) · [timeLimit/](timeLimit/)
 
 ## Study Sequence
 

@@ -20,7 +20,7 @@ require('./a.cjs');
 
 **Answer:**
 
-```
+```text
 a starting
 b starting
 in b, a.done is: false

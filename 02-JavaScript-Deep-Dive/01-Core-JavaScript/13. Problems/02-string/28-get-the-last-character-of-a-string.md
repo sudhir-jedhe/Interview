@@ -58,3 +58,4 @@ let res = str.match(/.$/g);
 
 // Display output
 console.log(res);
+```

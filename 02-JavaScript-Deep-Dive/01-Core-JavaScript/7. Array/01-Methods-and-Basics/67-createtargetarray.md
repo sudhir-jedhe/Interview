@@ -93,7 +93,7 @@ export const createTargetArray = (nums, index) =>
   return target; // Return the final target array
   }
 
-````
+````js
 
 ### `main.js`
 

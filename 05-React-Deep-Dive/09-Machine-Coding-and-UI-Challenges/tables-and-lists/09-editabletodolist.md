@@ -1,6 +1,6 @@
 # editableTodoList
 
-```js
+```jsx
 export default function App() {
     const [todos, setTodos] = useState([]);
     const inputRef = useRef();

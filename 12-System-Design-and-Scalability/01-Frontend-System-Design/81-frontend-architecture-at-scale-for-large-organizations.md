@@ -148,8 +148,7 @@ I'll answer them from a **senior developer / frontend architect perspective**, u
 
 ## **1. Your organization has five React applications, each implementing its own Button, Modal and Table components. How would you create a centralized design system?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create a centralized, reusable React component library and distribute it as an internal npm package.
 
@@ -207,13 +206,9 @@ function PaymentForm() {
 
 **Interview takeaway:** A design system is not just a collection of reusable components. It includes design tokens, implementation standards, documentation, accessibility and governance.
 
-
-</details>
-
 ## **2. How would you publish a shared component library as an npm package?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create an independent React + TypeScript package, configure its build process and publish it to a private npm registry.
 
@@ -308,13 +303,9 @@ I would use semantic versioning:
 | 1.0.0 → 1.1.0  | Backward-compatible feature |
 | 1.0.0 → 2.0.0  | Breaking change             |
 
-
-</details>
-
 ## **3. How would you introduce a breaking change in a shared component without breaking existing applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would follow a backward-compatible migration strategy instead of immediately removing the existing API.
 
@@ -367,13 +358,9 @@ function Button({
 
 **Important:** I would not force all five applications to upgrade simultaneously. Each application should have a planned migration window.
 
-
-</details>
-
 ## **4. How would you use Storybook to improve collaboration between frontend developers and designers?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Storybook provides an isolated environment to develop, test and document UI components independently of the main application.
 
@@ -415,15 +402,11 @@ Designers can review component variants without running the entire React applica
 
 I would also deploy Storybook as a shared internal website so every team can access the latest component documentation.
 
-
-</details>
-
 # **2. Code structure and tech stack**
 
 ## **5. Eight development teams follow different folder structures. How would you standardize them?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would introduce a common project structure and publish it as an engineering standard.
 
@@ -466,13 +449,9 @@ I would follow a feature-based structure rather than grouping every component, h
 
 **Senior-level point:** I would not force every application to have exactly the same structure. Small applications may need less complexity than large applications. The objective is consistency without unnecessary abstraction.
 
-
-</details>
-
 ## **6. How would you enforce TypeScript, ESLint and Prettier standards across all projects?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create shared configuration packages and enforce them at both developer and CI/CD levels.
 
@@ -540,13 +519,9 @@ npm run build
 
 **Important:** Git hooks improve developer experience, but they are not a security boundary. Developers can bypass local hooks. CI checks and branch protection enforce the merge policy.
 
-
-</details>
-
 ## **7. Would you force every application to use the same React version? Explain the trade-offs.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would prefer a standardized React version across applications, but I would not force an immediate upgrade without checking compatibility.
 
@@ -580,13 +555,9 @@ For Module Federation, I would be particularly careful about React sharing. If a
 
 **My approach:** Standardize the supported version range, provide an upgrade path and allow documented exceptions when necessary.
 
-
-</details>
-
 ## **8. How would you introduce a new technology into an existing organization-wide tech stack?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would follow an evaluation and controlled adoption process rather than introducing a new technology directly into all projects.
 
@@ -616,15 +587,11 @@ My approach would be:
 
 I would document the decision using an Architecture Decision Record (ADR), including why the technology was selected and what alternatives were rejected.
 
-
-</details>
-
 # **3. Tooling and CI/CD**
 
 ## **9. How would you create a CLI that generates a React component with its test, styles and TypeScript files?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create an internal CLI tool using Node.js and a package such as `commander` or `yargs`.
 
@@ -718,13 +685,9 @@ This is a simplified example; production tooling should validate names, prevent 
 - Faster onboarding.
 - Reduced human errors.
 
-
-</details>
-
 ## **10. How would you prevent developers from bypassing local Git hooks and merging code with lint or test failures?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would not depend only on Husky because local Git hooks can be bypassed using commands such as:
 
@@ -772,13 +735,9 @@ Merge Allowed / Blocked
 
 Even if someone bypasses Husky, they cannot merge code unless the required CI checks pass.
 
-
-</details>
-
 ## **11. How would you design reusable CI/CD pipeline templates for multiple React applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would create reusable pipeline templates containing common stages, while allowing each application to provide its own configuration.
 
@@ -847,13 +806,9 @@ Each project provides configuration:
 
 I would keep common pipeline logic centrally maintained, but allow application teams to configure application-specific steps.
 
-
-</details>
-
 ## **12. How would you implement preview environments for every pull request?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would configure the CI/CD pipeline to automatically deploy every pull request to a temporary environment and generate a unique URL.
 
@@ -910,15 +865,11 @@ https://pr-102.preview.company.com
 
 For a banking application, I would use synthetic or masked test data, isolated test services and restricted access. Preview environments must never expose production customer information.
 
-
-</details>
-
 # **4. Modularity and architecture**
 
 ## **13. What is the difference between a monolith, monorepo and multiple repositories?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 These terms describe different architectural and repository decisions.
 
@@ -967,13 +918,9 @@ GitHub
 
 A monorepo does not automatically mean a monolith. A monorepo can contain multiple independently buildable and deployable applications.
 
-
-</details>
-
 ## **14. When would you choose a monorepo over micro-frontends?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would choose a monorepo when multiple teams need to maintain related applications and shared packages, but independent runtime deployment is not a strict requirement.
 
@@ -1019,13 +966,9 @@ My preference would be to start with a modular React application or monorepo. I 
 
 **Senior-level point:** These are not mutually exclusive. You can build micro-frontends inside a monorepo.
 
-
-</details>
-
 ## **15. How would you decide the boundaries between frontend applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would divide the frontend based on business capabilities and team ownership rather than splitting it into individual components.
 
@@ -1062,13 +1005,9 @@ However, splitting Payment Button, Payment Form and Payment History into separat
 
 I would also define clear integration contracts between modules and keep authorization and business validation on the backend.
 
-
-</details>
-
 ## **16. How would you independently deploy the Payments application without rebuilding the Dashboard?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use runtime composition through Module Federation or another independently deployable frontend integration strategy.
 
@@ -1172,13 +1111,9 @@ The host must have a dynamic remote loader configured to consume this manifest. 
 - Authentication and authorization.
 - Contract testing.
 
-
-</details>
-
 ## **17. What are the disadvantages of Module Federation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Module Federation supports independent deployment, but it introduces additional runtime and operational complexity.
 
@@ -1211,22 +1146,15 @@ I would:
 
 **My conclusion:** Module Federation is useful when independent deployments provide genuine business value. I would not introduce it just to share a few React components.
 
-
-</details>
-
 # **5. Testing and production**
 
 ## **18. How would you define a common testing strategy for all frontend teams?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would establish a testing pyramid and publish common testing guidelines across the organization.
 
 For React applications, I would define these testing levels:
-
-
-</details>
 
 ## **E2E**
 
@@ -1276,8 +1204,7 @@ I would measure test effectiveness through defect escape rates and critical busi
 
 ## **19. How would you identify which application introduced a production JavaScript error?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement centralized error monitoring using a tool such as Sentry.
 
@@ -1333,13 +1260,9 @@ I can trace the error to the Payments release instead of investigating the entir
 
 **Important:** Source maps should be uploaded securely to the monitoring platform and should not unnecessarily expose source code publicly.
 
-
-</details>
-
 ## **20. How would you monitor Web Vitals across multiple React applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement Real User Monitoring (RUM) across all applications using the `web-vitals` library and a centralized analytics platform.
 
@@ -1411,13 +1334,9 @@ I would also segment metrics by:
 
 **Senior-level point:** I would measure both initial application loading and route-level experience. Lazy loading may improve initial loading but make a remote route slower. Both need to be measured.
 
-
-</details>
-
 ## **21. How would you run production smoke tests without affecting real customer transactions?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement production smoke tests using dedicated test accounts, synthetic data and safe read-only operations wherever possible.
 
@@ -1476,9 +1395,6 @@ I would never run automated smoke tests against real customer accounts or create
 ```
 
 I would also use feature flags and deployment health checks. If critical smoke tests fail, the deployment pipeline should stop further rollout or trigger the predefined rollback process.
-
-
-</details>
 
 # **6. What interviewers expect from a senior developer**
 

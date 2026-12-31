@@ -1,4 +1,4 @@
-```js
+```jsx
 import React, { useState, useEffect } from "react";
 
 const FetchAndDisplayData = () => {
@@ -126,7 +126,7 @@ function onTabChange(next) {
 **Low-level: useEffect + fetch (when and how)**
 Plain useEffect + fetch is a fine fallback for one-off fetches in a small app, or as an escape hatch. But you must handle two things the naive example always gets wrong: race conditions (an older request resolving after a newer one) and HTTP errors (fetch only rejects on network failure — a 500 still resolves).
 
-```js
+```jsx
 import { useEffect, useState } from "react";
 
 function User({ id }) {
@@ -1363,7 +1363,7 @@ For mutations, this hook deliberately disables automatic retries for POST and PA
 
 Basic
 
-```javascript
+```jsx
 
 import { useFetch } from "../hooks/useFetch";
 
@@ -1434,7 +1434,7 @@ function UserList() {
 
 POST
 
-```javascript
+```jsx
 
 import { useState } from "react";
 import { useFetch } from "../hooks/useFetch";
@@ -1506,7 +1506,7 @@ Real-world search
 
 Scenario: A user searches employees by name. Every new search query triggers a new API request.
 
-```javascript
+```jsx
 
 import { useState } from "react";
 import { useFetch } from "../hooks/useFetch";
@@ -1594,7 +1594,7 @@ Dependent API calls
 
 Scenario: Fetch order details only after the user selects an order.
 
-```javascript
+```jsx
 
 function OrderDetails() {
   const [orderId, setOrderId] = useState("");
@@ -1636,7 +1636,7 @@ Different response types
 
 Scenario: An API returns a plain-text server message.
 
-```javascript
+```jsx
 
 function ServerStatus() {
   const {
@@ -1667,7 +1667,7 @@ Manual refetch
 
 Scenario: An administrator updates records and wants to refresh the dashboard without reloading the page.
 
-```javascript
+```jsx
 
 function Dashboard() {
   const {
@@ -1828,7 +1828,7 @@ Without proper handling, the UI might display User 101 even though User 102 was 
 
 **Solution: AbortController + useEffect cleanup**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function UserProfile({ userId }) {
@@ -1901,7 +1901,7 @@ The third request finishes first, but the first request finishes last.
 
 **Solution 1: Request ID tracking**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function EmployeeSearch({ search }) {
@@ -1961,7 +1961,7 @@ function EmployeeSearch({ search }) {
 
 **Solution: AbortController with useEffect cleanup**
 
-```javascript
+```jsx
 function ProductDetails({ productId }) {
   const [product, setProduct] = useState(null);
 
@@ -2138,7 +2138,7 @@ If multiple components use `useProducts()` with the same query key, TanStack Que
 
 **B. Duplicate POST requests – Prevent multiple submissions**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function CreateEmployee() {
@@ -2222,7 +2222,7 @@ Loading all records at once affects performance.
 
 ### **A. Pagination using page and limit**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function EmployeeList() {
@@ -2301,7 +2301,7 @@ function EmployeeList() {
 
 Scenario: Load additional employees automatically when the user reaches the bottom of the list.
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function InfiniteEmployeeList() {
@@ -2412,7 +2412,7 @@ If the API takes two seconds to respond, the user experiences unnecessary delay.
 
 Using TanStack Query:
 
-```javascript
+```jsx
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 function LikePost({ post }) {

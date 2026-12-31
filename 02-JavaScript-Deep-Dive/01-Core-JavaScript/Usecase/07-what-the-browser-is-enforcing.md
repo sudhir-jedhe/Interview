@@ -8,7 +8,7 @@ The browser is enforcing the **Same-Origin Policy (SOP)** via **CORS (Cross-Orig
 
 An **origin** is defined as the combination of **Protocol + Domain + Port** (e.g., `http://localhost:3000` and `[http://api.mysite.com:8080](http://api.mysite.com:8080)` are different origins).
 
-```
+```text
    Browser (http://localhost:3000)
              │
              ├─── 1. Preflight (OPTIONS) ───►  API Server (http://api.mysite.com)
@@ -67,7 +67,7 @@ export default defineConfig({
 
 If you do not control the external API server, deploy a lightweight proxy server (Node.js/Express, Next.js API route, Cloudflare Worker, or NGINX).
 
-```
+```text
 Browser ──(Same Origin)──► Your Server API Route ──(Server-to-Server)──► External API
 
 ```

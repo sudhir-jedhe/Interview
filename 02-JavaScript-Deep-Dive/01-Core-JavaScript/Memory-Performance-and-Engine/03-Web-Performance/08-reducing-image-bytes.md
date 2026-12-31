@@ -145,8 +145,7 @@ Sending one large image to everyone wastes bytes.
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Benefits:
 
@@ -159,9 +158,6 @@ Benefits:
 [\[hostinger.com\]](https://www.hostinger.com/tutorials/how-to-optimize-images)
 
 ---
-
-
-</details>
 
 # 6. Remove Metadata
 
@@ -344,7 +340,7 @@ Compressing an image from 100% to 80% quality is visually indistinguishable to t
 
 Not all images should be loaded the same way.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │   [ Hero / LCP Image ]  -->  loading="eager"           │
 │                              fetchpriority="high"      │
@@ -531,7 +527,7 @@ Cloudflare offers built-in image optimization that requires almost zero infrastr
 1. **Transform Images via URL Format:**
    Cloudflare automatically exposes a `/cdn-cgi/image/` endpoint on your domain.
 
-```
+```text
 https://yourdomain.com/cdn-cgi/image/OPTIONS/path/to/original-image.jpg
 
 ```
@@ -563,7 +559,7 @@ To set up dynamic image transformation on AWS, you use **Amazon CloudFront** as 
 
 AWS provides an officially supported architecture called **Dynamic Image Transformation for Amazon CloudFront** (formerly known as *Serverless Image Handler*).
 
-```
+```text
 [ Client Request ]
        │
        ▼
@@ -673,8 +669,7 @@ Critical bandwith stolen from above-the-fold render
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use native `loading="lazy"` on offscreen images so the browser defers downloading them until the user scrolls close to them.
 
@@ -711,6 +706,4 @@ Notice how `next/image` handles this under the hood—it automatically sets `loa
 <Image src="/thumbnail.webp" alt="Thumbnail" width={300} height={200} />
 
 ```
-
-</details>
 

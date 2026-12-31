@@ -4,8 +4,7 @@ These seven questions focus on production-ready Express.js and REST API architec
 
 ## **1. How do you approach API versioning (URI vs Header vs Content Negotiation)?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 API versioning allows us to introduce changes to an API without breaking existing consumers.
 
@@ -35,9 +34,6 @@ Later, the business requests additional information and a changed response struc
 If we change the existing response directly, older mobile app versions may break.
 
 API versioning helps us support both consumers.
-
-
-</details>
 
 ### **Three approaches to API versioning**
 
@@ -207,17 +203,13 @@ I use API versioning to introduce breaking changes without affecting existing co
 
 ## **2. How do you prevent blocking the event loop when doing heavy work in an Express route?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js executes JavaScript on the main event-loop thread for each process.
 
 If an Express route performs CPU-intensive synchronous operations, the event loop gets blocked.
 
 While blocked, that process cannot execute other JavaScript callbacks and handle other incoming requests promptly.
-
-
-</details>
 
 ### **Example: Blocking Express route**
 

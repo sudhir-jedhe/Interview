@@ -35,8 +35,7 @@ console.log(obj[b].name); // This will also log: "b"
 
 Both log statements output `"b"` because `a` and `b` are treated as the same key (`"[object Object]"`) in the object `obj`, and the second assignment to that key overwrites the first.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 If you need to use objects as keys and retain their distinctiveness, you can use a `Map` instead of a plain object. A `Map` allows objects to be used as keys without converting them to strings.
 
@@ -54,15 +53,12 @@ console.log(obj.get(b).name); // Logs: "b"
 
 Now, the output will correctly be:
 
-```
+```text
 "a"
 "b"
 ```
 
 This is because `Map` uses the objects themselves as keys, preserving their uniqueness.
-
-
-</details>
 
 # **JavaScript Object Properties — Objects as Keys**
 

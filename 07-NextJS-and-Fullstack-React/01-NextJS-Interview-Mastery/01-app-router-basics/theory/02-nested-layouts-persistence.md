@@ -4,7 +4,7 @@ Layouts are the App Router's answer to "why did my sidebar re-mount and lose scr
 
 Consider this structure:
 
-```
+```text
 app/
   layout.tsx              (root layout)
   dashboard/

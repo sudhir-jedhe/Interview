@@ -194,7 +194,7 @@ This implementation provides:
 - Requests can be cancelled on unmount.
 - React Strict Mode is handled through effect cleanup.
 
-```javascript
+```jsx
 
 import React, { useEffect, useState } from "react";
 

@@ -5,12 +5,12 @@
 
 ## Sub-Modules
 
-- [API-Integration](API-Integration/) (`21` notes)
-- [CRUD](CRUD/) (`13` notes)
-- [fetch-axios-and-http](fetch-axios-and-http/) (`40` notes)
+- [API-Integration](API-Integration/README.md) (`21` notes)
+- [CRUD](CRUD/README.md) (`13` notes)
+- [fetch-axios-and-http](fetch-axios-and-http/README.md) (`40` notes)
 - [optimistic-ui-and-mutations](optimistic-ui-and-mutations/) (`1` notes)
-- [pagination-and-infinite-scroll](pagination-and-infinite-scroll/) (`9` notes)
-- [realtime-ws-sse-polling](realtime-ws-sse-polling/) (`11` notes)
+- [pagination-and-infinite-scroll](pagination-and-infinite-scroll/README.md) (`9` notes)
+- [realtime-ws-sse-polling](realtime-ws-sse-polling/README.md) (`11` notes)
 - [tanstack-query-and-swr](tanstack-query-and-swr/) (`4` notes)
 
 ## Recommended Sequential Study Order

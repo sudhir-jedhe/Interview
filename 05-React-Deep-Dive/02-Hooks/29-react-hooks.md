@@ -56,7 +56,7 @@ export function PasswordInput() {
 
 ### Dependency Array Behavior
 
-```
+```text
 useEffect(effectFunction, [dependencies])
 
 ```
@@ -594,7 +594,7 @@ React provides several built-in Hooks.
 
 Used to store and update data inside functional components.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -629,7 +629,7 @@ setCount(prev => prev + 1);
 
 Used for synchronizing a component with external systems, such as APIs, subscriptions, timers and event listeners.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -677,7 +677,7 @@ useEffect(() => {
 
 Allows components to access values from a context provider without passing props through every intermediate component.
 
-```javascript
+```jsx
 import { createContext, useContext } from "react";
 
 const UserContext = createContext(null);
@@ -705,7 +705,7 @@ function Profile() {
 
 `useRef` stores a mutable value that survives re-renders without triggering a re-render when changed.
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function Search() {
@@ -735,7 +735,7 @@ function Search() {
 
 Caches a calculation result between renders until dependencies change.
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function Products({ products }) {
@@ -770,7 +770,7 @@ function Products({ products }) {
 
 Returns the same function reference between renders unless dependencies change.
 
-```javascript
+```jsx
 import { useCallback, useState, memo } from "react";
 
 const Child = memo(function Child({ onClick }) {
@@ -805,7 +805,7 @@ function Parent() {
 
 Useful when state transitions involve multiple actions or related state values.
 
-```javascript
+```jsx
 import { useReducer } from "react";
 
 function reducer(state, action) {
@@ -911,7 +911,7 @@ A custom Hook is a reusable JavaScript function whose name starts with `use` and
 
 Example: Custom API fetching Hook.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function useUsers() {
@@ -1056,7 +1056,7 @@ It depends on how you update the state.
 
 **Scenario A: Using the current state value**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1134,7 +1134,7 @@ useEffect(() => {
 
 **Example: useLayoutEffect**
 
-```javascript
+```jsx
 import { useLayoutEffect, useRef } from "react";
 
 function Tooltip() {
@@ -1161,7 +1161,7 @@ An infinite loop can happen when an Effect updates state, causing another render
 
 **Incorrect example:**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1326,7 +1326,7 @@ You can use `React.memo`, `useCallback`, and `useMemo` where they provide a meas
 
 **Example: Without optimization**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -1356,7 +1356,7 @@ Every time the parent renders, `handleClick` gets a new function reference. The 
 
 **Optimized example:**
 
-```javascript
+```jsx
 const Child = React.memo(function Child({ onClick }) {
   console.log("Child rendered");
 
@@ -1402,7 +1402,7 @@ Use the browser's `AbortController` API.
 
 We should cancel the unnecessary request.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function ProductDetails({ productId }) {
@@ -1470,7 +1470,7 @@ function ProductDetails({ productId }) {
 
 Incorrect:
 
-```javascript
+```jsx
 function Profile({ isLoggedIn }) {
   if (isLoggedIn) {
     const [user, setUser] = useState(null);
@@ -1488,7 +1488,7 @@ If the condition changes, the number or order of Hook calls can change between r
 
 Correct:
 
-```javascript
+```jsx
 function Profile({ isLoggedIn }) {
   const [user, setUser] = useState(null);
 
@@ -1517,7 +1517,7 @@ Both can store values between renders, but their behavior is different.
 
 **useState example:**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1533,7 +1533,7 @@ Updating `count` triggers a render.
 
 **useRef example:**
 
-```javascript
+```jsx
 function Timer() {
   const timerRef = useRef(null);
 
@@ -1581,7 +1581,7 @@ Using multiple `useState` calls can make the update logic difficult to maintain.
 
 **useReducer example:**
 
-```javascript
+```jsx
 import { useReducer } from "react";
 
 const initialState = {
@@ -1691,7 +1691,7 @@ function useCounter() {
 
 Component:
 
-```javascript
+```jsx
 function Counter() {
   const { count, increment } = useCounter();
 
@@ -1721,7 +1721,7 @@ There are several approaches depending on the component relationship and applica
 
 If components share a common parent, maintain the state in that parent and pass it through props.
 
-```javascript
+```jsx
 function App() {
   const [user, setUser] = useState("Sudhir");
 
@@ -1746,7 +1746,7 @@ function Profile({ user }) {
 
 Useful when many components need the same data.
 
-```javascript
+```jsx
 const UserContext = createContext(null);
 
 function App() {
@@ -1797,7 +1797,7 @@ A stale closure happens when a function captures values from an older render and
 
 **Example:**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -1854,7 +1854,7 @@ The interval is recreated whenever `count` changes.
 
 ### **Solution 2: Use useRef**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
   const countRef = useRef(count);
@@ -1910,7 +1910,7 @@ If you update state whenever a response arrives, the oldest request might overwr
 
 ### **Solution: AbortController**
 
-```javascript
+```jsx
 function Search({ query }) {
   const [results, setResults] = useState([]);
 
@@ -2001,7 +2001,7 @@ Total API calls: 1
 
 ### **Implementation using useEffect and setTimeout**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function ProductSearch() {
@@ -2140,7 +2140,7 @@ Build a product search field that:
 
 ### **Complete implementation**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 export default function ProductAutocomplete() {
@@ -2265,7 +2265,7 @@ Build a shopping cart with:
 
 ### **Complete implementation**
 
-```javascript
+```jsx
 import React, { useReducer } from "react";
 
 const initialState = {
@@ -2586,7 +2586,7 @@ A dashboard has a counter and a timer. The timer always shows the initial count,
 
 ### **Problematic implementation**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 function Child({ onClick }) {
@@ -2638,7 +2638,7 @@ function Dashboard() {
 
 ### **Optimized implementation**
 
-```javascript
+```jsx
 import React, {
   memo,
   useCallback,
@@ -2727,7 +2727,7 @@ Create a reusable modal with:
 
 ### **Complete implementation**
 
-```javascript
+```jsx
 import React, { useEffect, useRef, useState } from "react";
 
 function Modal({ isOpen, onClose, children }) {

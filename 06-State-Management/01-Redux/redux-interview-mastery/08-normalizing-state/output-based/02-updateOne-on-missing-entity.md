@@ -15,7 +15,7 @@ console.log(state.entities);
 
 **Answer:**
 
-```
+```text
 [ 'a' ]
 { a: { id: 'a', name: 'Ada' } }
 ```

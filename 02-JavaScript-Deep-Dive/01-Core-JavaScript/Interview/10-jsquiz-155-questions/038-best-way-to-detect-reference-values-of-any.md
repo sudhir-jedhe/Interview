@@ -2,7 +2,7 @@
 
 ## Question 37. Best way to detect reference values of any type in JavaScript ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 In Javascript Object are called as reference type, Any value other then primitive is definitely a reference type. There are several built-in reference type such as **Object**, **Array**, **Function**, **Date**, **null** and **Error**.
 
@@ -46,6 +46,4 @@ console.log(emp1 instanceof Employee); // true
 ```javascript
 console.log(emp1 instanceof Object); // true
 ```
-
-</details>
 

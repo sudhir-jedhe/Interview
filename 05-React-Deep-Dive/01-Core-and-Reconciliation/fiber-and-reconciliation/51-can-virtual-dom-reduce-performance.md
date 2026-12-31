@@ -103,7 +103,7 @@ When a component renders, React normally considers its descendants for reconcili
 
 Example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -208,7 +208,7 @@ Potential bottleneck
 
 Problematic approach:
 
-```javascript
+```jsx
 function MouseTracker() {
   const [position, setPosition] = useState({
     x: 0,
@@ -251,7 +251,7 @@ For a high-frequency interaction, this can create unnecessary rendering work.
 
 **Alternative: use a ref and update the DOM imperatively.**
 
-```javascript
+```jsx
 function MouseTracker() {
   const elementRef = useRef(null);
 
@@ -416,7 +416,7 @@ Consider two approaches:
 
 **React approach:**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -455,13 +455,9 @@ However, in a complex application, manually managing DOM updates, dependencies, 
 
 ## **2. What is the difference between React rendering and DOM updating?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React rendering and DOM updating are two different phases of the React update process.
-
-
-</details>
 
 ### **React rendering**
 
@@ -478,7 +474,7 @@ During the commit phase, React applies necessary changes to the actual DOM.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -519,14 +515,13 @@ Commit phase: apply necessary DOM changes
 
 ## **3. Why can a component render without modifying the DOM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React may execute a component again because its state or props changed, but the resulting UI may be identical to the previous output.
 
 Example:
 
-```javascript
+```jsx
 function UserProfile() {
   const [count, setCount] = useState(0);
 
@@ -553,7 +548,7 @@ However:
 
 Another example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -579,9 +574,6 @@ function Child() {
 
 **Senior-level takeaway:** Rendering is JavaScript computation. DOM updating is a separate commit operation.
 
-
-</details>
-
 ## **4. Does React.memo prevent all component re-renders?**
 
 **Answer: No.**
@@ -600,7 +592,7 @@ const UserCard = React.memo(function UserCard({ user }) {
 
 Parent:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -626,7 +618,7 @@ React.memo sees a different object reference, so `UserCard` renders again.
 
 **Solution: useMemo**
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -660,14 +652,13 @@ Now the object reference remains stable, so the child can skip rendering.
 
 ## **5. Why can Context cause unnecessary rendering?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 When a Context provider's value changes, components consuming that Context are notified and can re-render.
 
 Example:
 
-```javascript
+```jsx
 const AppContext = createContext(null);
 
 function AppProvider({ children }) {
@@ -697,9 +688,6 @@ Because the provider value is a new object:
 ```
 
 React compares Context values using `Object.is`.
-
-
-</details>
 
 ### **Solution 1: Split Context**
 
@@ -787,8 +775,7 @@ Popular libraries:
 
 Important senior-level question
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React Fiber is the internal reconciliation architecture introduced in React 16.
 
@@ -804,9 +791,6 @@ Fiber introduced a more flexible architecture that supports:
 4. Abandoning outdated render work.
 5. Supporting concurrent rendering capabilities.
 
-
-</details>
-
 ### **Example**
 
 Suppose a search application has:
@@ -819,7 +803,7 @@ When the user types, input responsiveness should be more important than updating
 
 React can use transitions to mark the result update as non-urgent.
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function SearchApp({ items }) {
@@ -873,14 +857,13 @@ Also, the browser's main thread must still execute JavaScript and commit DOM cha
 
 ## **8. Why can direct DOM manipulation create inconsistencies in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React maintains its own representation of the UI. If we modify DOM elements directly, the actual DOM may no longer reflect what React expects.
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -924,7 +907,7 @@ A later React update may overwrite the manual change, but React does not guarant
 
 **Better approach:**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -943,9 +926,6 @@ function Counter() {
 Use React state for DOM that React owns.
 
 Use refs for controlled imperative integrations, such as focusing inputs, canvas drawing, and third-party libraries.
-
-
-</details>
 
 ## **9. How would you optimize a dashboard receiving 100 updates per second?**
 
@@ -1055,15 +1035,11 @@ Use:
 
 ## **10. When would you choose a Web Worker instead of React optimization?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A Web Worker is useful when the application performs CPU-intensive JavaScript calculations that block the browser's main thread.
 
 React optimizations reduce unnecessary component rendering. They do not automatically move heavy calculations off the main thread.
-
-
-</details>
 
 ### **Example scenario**
 
@@ -1390,7 +1366,7 @@ I would use `@tanstack/react-virtual` to render only visible rows plus a small o
 
 Example:
 
-```javascript
+```jsx
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRef } from "react";
 
@@ -1476,7 +1452,7 @@ function useDebouncedValue(value, delay = 300) {
 
 Usage:
 
-```javascript
+```jsx
 function TransactionSearch({ onSearch }) {
   const [search, setSearch] = useState("");
 
@@ -1576,7 +1552,7 @@ For exporting 50,000 or more records, I would prefer a backend export job when t
 
 I would isolate each transaction row and prevent unrelated rows from rendering unnecessarily.
 
-```javascript
+```jsx
 const TransactionRow = React.memo(
   function TransactionRow({ transaction, onSelect }) {
     return (
@@ -1592,7 +1568,7 @@ const TransactionRow = React.memo(
 
 Parent:
 
-```javascript
+```jsx
 function Transactions({ transactions }) {
   const handleSelect = useCallback((id) => {
     console.log("Selected:", id);

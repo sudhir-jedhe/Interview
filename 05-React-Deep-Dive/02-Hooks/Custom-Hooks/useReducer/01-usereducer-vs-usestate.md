@@ -222,7 +222,7 @@ export function TaskList() {
 
 ### Why This Prevents Re-renders
 
-```
+```text
                  <TaskProvider>
                        │
        ┌───────────────┴───────────────┐

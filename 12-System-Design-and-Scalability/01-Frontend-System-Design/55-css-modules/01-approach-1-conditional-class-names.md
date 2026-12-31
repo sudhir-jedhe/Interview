@@ -21,7 +21,7 @@
 
 `Button.jsx`
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button({ variant }) {

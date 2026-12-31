@@ -97,14 +97,14 @@ Every element must be properly closed.
 
 Incorrect:
 
-```javascript
+```html
 <img src="profile.png">
 <input type="text">
 ```
 
 Correct:
 
-```javascript
+```html
 <img src="profile.png" />
 <input type="text" />
 ```
@@ -124,7 +124,7 @@ JSX uses camelCase for most DOM properties and event handlers.
 
 Example:
 
-```javascript
+```jsx
 function App() {
   return (
     <button className="primary-btn" onClick={() => console.log("Clicked")}>
@@ -237,7 +237,7 @@ Avoid array indexes as keys when items can be added, removed, or reordered.
 
 ## **Rule 7: Use className instead of class**
 
-```javascript
+```jsx
 function App() {
   return (
     <div className="container">
@@ -284,13 +284,13 @@ Remember:
 
 Incorrect:
 
-```javascript
+```jsx
 <button onClick={handleClick()}>Click</button>
 ```
 
 Correct:
 
-```javascript
+```jsx
 function handleClick() {
   console.log("Button clicked");
 }
@@ -456,7 +456,7 @@ To understand it properly, follow these five stages:
 
 Consider this React component:
 
-```javascript
+```jsx
 function App() {
   const name = "Sudhir";
 
@@ -509,7 +509,7 @@ A React element is a lightweight JavaScript object describing what should appear
 
 For example:
 
-```javascript
+```jsx
 const element = <h1 className="title">Hello</h1>;
 ```
 
@@ -709,13 +709,13 @@ React can preserve the existing DOM nodes and update only the changed text.
 
 Previous:
 
-```javascript
+```html
 <div>Hello</div>
 ```
 
 New:
 
-```javascript
+```html
 <section>Hello</section>
 ```
 
@@ -725,13 +725,13 @@ React treats these as different element types. It replaces the relevant subtree 
 
 Previous:
 
-```javascript
+```jsx
 <button className="primary">Submit</button>
 ```
 
 New:
 
-```javascript
+```jsx
 <button className="secondary">Submit</button>
 ```
 
@@ -816,7 +816,7 @@ Phase 2
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -847,7 +847,7 @@ Once React has completed the required render work and the update is ready to com
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = React.useState(0);
 
@@ -929,7 +929,7 @@ You want the input to remain responsive while the large transaction list updates
 
 React provides `useTransition` for marking certain updates as non-urgent.
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function Dashboard({ transactions }) {
@@ -978,7 +978,7 @@ Important: `useTransition` does not automatically make the filtering calculation
 
 Consider:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -1095,7 +1095,7 @@ These are common follow-up questions interviewers can ask.
 
 Consider this code:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -1391,7 +1391,7 @@ These are conceptual categories. Actual React lane assignments and scheduler pri
 
 ## **2.3 Real-world example**
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function Search({ transactions }) {
@@ -1480,7 +1480,7 @@ All three are related to optimization, but they solve different problems.
 
 Example without memo:
 
-```javascript
+```jsx
 function Child({ name }) {
   console.log("Child rendered");
 
@@ -1538,7 +1538,7 @@ React.memo sees a changed prop reference and normally renders Child again.
 
 Example:
 
-```javascript
+```jsx
 function Dashboard({ transactions }) {
   const [query, setQuery] = useState("");
 
@@ -1572,7 +1572,7 @@ Without useMemo, the filtering calculation runs on every render.
 
 Example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -1643,7 +1643,7 @@ Batching means React groups multiple state updates together and performs fewer r
 
 Consider:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("John");
@@ -1879,7 +1879,7 @@ Latest results are rendered
 
 Example:
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function Search({ transactions }) {
@@ -1931,7 +1931,7 @@ Do not put the controlled input's state update inside a transition. Input update
 
 Example:
 
-```javascript
+```jsx
 import { useState, useDeferredValue, memo } from "react";
 
 function Search({ transactions }) {
@@ -2084,7 +2084,7 @@ When its identity changes, React can unmount the previous component and mount a 
 
 Consider:
 
-```javascript
+```jsx
 function UserList() {
   const [users, setUsers] = useState([
     { id: 1, name: "John" },
@@ -2208,7 +2208,7 @@ Absolutely.
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [version, setVersion] = useState(1);
 
@@ -2234,7 +2234,7 @@ Let's understand this through actual production problems.
 
 Code:
 
-```javascript
+```jsx
 function App() {
   console.log("App rendered");
 
@@ -2268,7 +2268,7 @@ Do not remove Strict Mode simply to hide duplicate logs.
 
 Example:
 
-```javascript
+```jsx
 function App() {
   useEffect(() => {
     console.log("API called");
@@ -2286,7 +2286,7 @@ This helps identify missing cleanup logic.
 
 A safer implementation:
 
-```javascript
+```jsx
 function App() {
   useEffect(() => {
     const controller = new AbortController();
@@ -2330,7 +2330,7 @@ For operations that create or modify server data, use appropriate idempotency an
 
 Consider:
 
-```javascript
+```jsx
 function App() {
   const ref = useRef(null);
   const [count, setCount] = useState(0);
@@ -2347,7 +2347,7 @@ Suppose you need to measure the updated DOM before the browser paints.
 
 Use `useLayoutEffect`:
 
-```javascript
+```jsx
 function App() {
   const ref = useRef(null);
   const [count, setCount] = useState(0);
@@ -2370,7 +2370,7 @@ Use it when layout measurement or synchronous visual correction is genuinely nec
 
 Problem:
 
-```javascript
+```jsx
 function User() {
   const [user, setUser] = useState(null);
 
@@ -2388,7 +2388,7 @@ The request can finish after the component has been unmounted.
 
 A better implementation:
 
-```javascript
+```jsx
 function User() {
   const [user, setUser] = useState(null);
 
@@ -2430,7 +2430,7 @@ This prevents the component from continuing an obsolete request when it unmounts
 
 Consider:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 

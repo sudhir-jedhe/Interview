@@ -15,7 +15,7 @@ Here's a simple accessible navigation menu using React and the appropriate ARIA 
 
 We'll use `nav` for the navigation, `ul` and `li` for the list structure, and `a` for the links.
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 function AccessibleNav() {
@@ -160,7 +160,7 @@ npm install react-focus-lock
 
 For long pages with multiple sections, you can provide a **skip link** at the top to allow keyboard users to skip directly to the main content.
 
-```html
+```jsx
 <a href="#main-content" className="skip-link">Skip to main content</a>
 ```
 

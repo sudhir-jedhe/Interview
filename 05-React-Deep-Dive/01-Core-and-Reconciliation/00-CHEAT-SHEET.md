@@ -14,6 +14,8 @@ Old stack reconciler was recursive & uninterruptible (dropped frames on huge tre
 
 ## 3. Self-Check
 ### Q1. What causes a component's internal `useState` to reset WITHOUT unmounting the parent?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 Changing the component's **`key`** prop (a clean pattern for resetting forms/wizards when switching entity IDs!).
-</details>
+

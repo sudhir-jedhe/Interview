@@ -49,7 +49,7 @@ export default Parent;
 
 #### **Example of Using State in a Functional Component:**
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 function Counter() {
@@ -101,7 +101,7 @@ export default Counter;
 
 Let’s look at a more complex example where we use both props and state.
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 // Parent component

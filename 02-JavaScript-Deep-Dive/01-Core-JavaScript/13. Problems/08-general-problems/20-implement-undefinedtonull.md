@@ -14,3 +14,4 @@ undefinedToNull({ a: undefined, b: "BFE.dev" });
 
 undefinedToNull({ a: ["BFE.dev", undefined, "bigfrontend.dev"] });
 // {a: ['BFE.dev', null, 'bigfrontend.dev']}
+```

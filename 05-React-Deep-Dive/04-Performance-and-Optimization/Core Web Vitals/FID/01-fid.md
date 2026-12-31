@@ -26,7 +26,7 @@ When a user clicks a button while the main thread is busy parsing, compiling, or
 2. The user experiences a delay until the main thread finishes its current task.
 3. Once the main thread is free, it finally processes the event listener attached to the button.
 
-```
+```text
 Main Thread: [ Heavy JS Task Execution (e.g., 250ms) ] -> [ Event Listener Executes ]
                      ▲
 User clicks button here (waits for JS task to finish = FID)

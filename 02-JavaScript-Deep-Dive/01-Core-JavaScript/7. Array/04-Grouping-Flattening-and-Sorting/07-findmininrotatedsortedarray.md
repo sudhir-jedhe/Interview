@@ -65,8 +65,7 @@ At this point, `left == right`, so the loop terminates and returns `nums[left]`,
 - **Time complexity**: \(O(\log n)\), where \(n\) is the length of the array. The algorithm reduces the search space by half in each iteration, making it efficient.
 - **Space complexity**: \(O(1)\), as only a few variables (`left`, `right`, `mid`) are used for the binary search, and no additional space is required.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 const arr = [4, 5, 6, 7, 0, 1, 2];
@@ -74,6 +73,4 @@ console.log(findMinInRotatedSortedArray(arr)); // Output: 0
 ```
 
 The function works as expected, returning `0`, the minimum value in the rotated sorted array.
-
-</details>
 

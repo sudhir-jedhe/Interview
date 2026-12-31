@@ -144,7 +144,7 @@ In these examples:
 
 Let’s put everything together in a simple counter app. The component needs to access the current count (`mapStateToProps`) and dispatch `increment` and `decrement` actions (`mapDispatchToProps`).
 
-```javascript
+```jsx
 // Actions (actions.js)
 export const increment = () => ({ type: 'INCREMENT' });
 export const decrement = () => ({ type: 'DECREMENT' });

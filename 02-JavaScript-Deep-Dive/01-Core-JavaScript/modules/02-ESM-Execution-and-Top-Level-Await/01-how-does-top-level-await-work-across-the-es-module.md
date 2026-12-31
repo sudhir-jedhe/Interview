@@ -10,7 +10,7 @@ In ECMAScript Modules (ESM), execution happens across three distinct phases: **C
 
 Without Top-Level `await`, modules execute in strict **post-order depth-first traversal**: leaf dependencies execute first, and parent modules execute synchronously once all their children have evaluated.
 
-```
+```text
        [ App.js ]
         /      \
   [ Data.js ]  [ Config.js ]
@@ -42,7 +42,7 @@ When a module uses `await` at the top level, the ECMAScript engine:
 
 Consider this dependency graph:
 
-```
+```text
           [ main.js ]
           /         \
     [ auth.js ]   [ config.js ]
@@ -89,7 +89,7 @@ Now that all child dependencies (`auth.js` and `config.js`) have fully evaluated
 
 If two modules have a circular dependency and one contains a Top-Level `await`:
 
-```
+```text
 [ Module A ] ──imports──► [ Module B (awaits A) ]
      ▲                          │
      └────────imports───────────┘

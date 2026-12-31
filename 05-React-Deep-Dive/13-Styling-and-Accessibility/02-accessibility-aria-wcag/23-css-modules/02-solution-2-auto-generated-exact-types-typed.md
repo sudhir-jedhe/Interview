@@ -44,7 +44,7 @@ Both solutions execute at **zero runtime cost** and extract static CSS at build 
 
 ## High-Level Paradigm Comparison
 
-```
+```jsx
 CSS Modules (Scoped Standard CSS)
   JSX/TSX Component <-------- Imports --------> Button.module.css
   <button className={styles.primary}>           .primary {

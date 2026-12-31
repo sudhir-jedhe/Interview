@@ -18,17 +18,13 @@ another.show = obj.show;
 another.show();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 100
 ```
 
 `this` depends on **how the function is called**, not where it was defined.
 
 ---
-
-
-</details>
 

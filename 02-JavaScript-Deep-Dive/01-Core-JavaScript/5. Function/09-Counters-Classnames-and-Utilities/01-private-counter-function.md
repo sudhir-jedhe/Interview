@@ -34,8 +34,7 @@ console.log(counter.retrieve()); // 8
 - The **`increment`** method allows you to increase the value of `count` by a specified amount (defaulting to `1`).
 - The **`retrieve`** method allows you to get the current value of `count`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 2
@@ -46,6 +45,4 @@ This implementation successfully encapsulates the `count` variable and provides 
 
 - **Incrementing** the count by a specified value.
 - **Retrieving** the current count value.
-
-</details>
 

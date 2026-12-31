@@ -1,6 +1,6 @@
 ### **Approach 1: Handle API errors locally**
 
-```javascript
+```jsx
 function Users() {
   const [error, setError] = useState(null);
 

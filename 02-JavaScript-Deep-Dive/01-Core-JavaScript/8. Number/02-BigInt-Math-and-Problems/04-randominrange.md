@@ -43,8 +43,7 @@ console.log(`Random integer between 5 and 5.9: ${randomInt7}`);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 The actual numbers will vary because of randomness, but the output will follow the specified ranges. For example:
 
@@ -59,9 +58,6 @@ Random integer between 5 and 5.9: 5
 ```
 
 ---
-
-
-</details>
 
 ### Explanation
 

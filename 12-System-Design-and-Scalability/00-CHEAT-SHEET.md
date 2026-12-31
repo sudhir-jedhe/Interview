@@ -53,19 +53,20 @@ Client ──▶ CDN / WAF ──▶ Load Balancer ──▶ API Gateway (Auth, 
 ## 5. Self-Check Quiz (Try Before Expanding!)
 
 ### Q1. Why does **cursor-based pagination** beat `OFFSET / LIMIT` for an infinite social feed?
-<details><summary>Show Answer</summary>
 
-New posts shift offsets, causing duplicate/skipped rows across pages. Deep `OFFSET 100000` also forces the DB to scan & discard 100k rows. Cursors jump straight to the index key in $O(\log n)$.
-</details>
+> **Answer:**
+
+New posts shift offsets, causing duplicate/skipped rows across pages. Deep `OFFSET 100000` also forces the DB to scan & discard 100k rows. Cursors jump straight to the index key in `O(log n)`.
 
 ### Q2. A feed renders 50,000 rows and scrolls at 12 FPS. What is the single highest-impact fix?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 **DOM Virtualization (windowing)** — only render the ~20–30 visible rows plus a small overscan buffer, recycling DOM height with transforms/spacers.
-</details>
 
 ### Q3. How do you fix stale API race conditions in an autocomplete input?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
 
 Cancel superseded requests using **`AbortController`** on cleanup/new keystroke, AND/OR track a monotonically increasing request ID and ignore responses that don't match the latest ID.
-</details>
+

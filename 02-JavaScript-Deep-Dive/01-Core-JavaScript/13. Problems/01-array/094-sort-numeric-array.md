@@ -71,3 +71,4 @@ console.log("Sorted Array");
 
 // Print sorted Numeric array
 console.log(arr);
+```

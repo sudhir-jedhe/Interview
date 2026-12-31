@@ -159,7 +159,7 @@ foo();
 
 ### Scope Hierarchy
 
-```
+```text
 [ Global Scope ]
        │
        ▼
@@ -433,8 +433,7 @@ console.log(x, y);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined A
@@ -442,9 +441,6 @@ undefined A
 ```
 
 ---
-
-
-</details>
 
 ### Contrast with `let` / `const`
 
@@ -855,7 +851,7 @@ Although modern JavaScript prefers `let` and `const`, understanding `var` is ess
 
 The biggest difference between `var` and `let`/`const` is how they handle blocks.
 
-```
+```js
 var x = 1;
 
 if (true) {
@@ -873,7 +869,7 @@ console.log(x); // 2
 
 Compare with `let`:
 
-```
+```js
 let x = 1;
 
 if (true) {
@@ -897,7 +893,7 @@ Answer: The variable is accessible outside the `if` block because `var` is not b
 
 A `var` declaration belongs to its enclosing function.
 
-```
+```js
 function foo() {
   var x = 1;
 
@@ -942,7 +938,7 @@ Can access `x` and `y`.
 
 Hoisting means JavaScript processes declarations before executing the code in their scope.
 
-```
+```js
 console.log(a); // undefined
 
 var a = 10;
@@ -952,7 +948,7 @@ console.log(a); // 10
 
 Conceptually, JavaScript handles this as:
 
-```
+```js
 var a;
 
 console.log(a); // undefined
@@ -966,7 +962,7 @@ console.log(a); // 10
 
 ### **Hoisting inside functions**
 
-```
+```js
 function demo() {
   console.log(count); // undefined
 
@@ -984,7 +980,7 @@ This is why accessing a `var` variable before its assignment does not immediatel
 
 Unlike `let` and `const`, `var` allows redeclaration within the same scope.
 
-```
+```js
 var price = 100;
 var price = 200;
 
@@ -993,7 +989,7 @@ console.log(price); // 200
 
 Even this is valid:
 
-```
+```js
 var amount = 100;
 var amount;
 
@@ -1012,7 +1008,7 @@ Because multiple declarations can silently refer to the same variable. This can 
 
 In a classic browser script, a top-level `var` declaration creates a property on the global object.
 
-```
+```js
 var appName = "Finance Portal";
 
 console.log(window.appName); // Finance Portal
@@ -1021,7 +1017,7 @@ console.log(globalThis.appName); // Finance Portal
 
 But this behavior differs in ES modules:
 
-```
+```js
 // app.js (ES module)
 
 var appName = "Finance Portal";
@@ -1037,7 +1033,7 @@ Top-level module declarations are module-scoped.
 
 Function declarations and `var` declarations have interesting hoisting behavior.
 
-```
+```js
 console.log(typeof test); // function
 
 function test() {}
@@ -1051,7 +1047,7 @@ The function declaration takes precedence over the bare `var` declaration during
 
 However:
 
-```
+```js
 var test = 1;
 
 function test() {}
@@ -1065,14 +1061,14 @@ The assignment to `test` happens during execution and replaces the function valu
 
 A `var` declaration cannot conflict with an existing lexical declaration in the same applicable declaration environment.
 
-```
+```js
 var a = 1;
 let a = 2; // SyntaxError
 ```
 
 Also:
 
-```
+```js
 let count = 10;
 
 {
@@ -1082,7 +1078,7 @@ let count = 10;
 
 But this is valid:
 
-```
+```js
 var count = 10;
 
 {
@@ -1098,7 +1094,7 @@ The final example creates a separate block-scoped binding.
 
 A function parameter can share a name with a `var` declaration.
 
-```
+```js
 function calculate(a) {
   var a = 10;
 
@@ -1114,7 +1110,7 @@ The parameter and `var` declaration refer to the same function-level binding in 
 
 Consider this common interview question:
 
-```
+```js
 var x = y,
     y = "A";
 
@@ -1132,7 +1128,7 @@ Output: undefined A
 
 With `let`:
 
-```
+```js
 let x = y,
     y = "A";
 ```
@@ -1143,7 +1139,7 @@ This throws a `ReferenceError` because `y` is still in its Temporal Dead Zone wh
 
 One of the most important `var` interview traps is:
 
-```
+```js
 function demo() {
   var x = y = 1;
 }
@@ -1156,7 +1152,7 @@ console.log(x); // ReferenceError
 
 This is effectively evaluated as:
 
-```
+```js
 function demo() {
   y = 1;
   var x = y;
@@ -1170,7 +1166,7 @@ function demo() {
 
 A safer implementation:
 
-```
+```js
 function demo() {
   const y = 1;
   const x = y;
@@ -1179,7 +1175,7 @@ function demo() {
 
 ### **Implicit global through nested functions**
 
-```
+```js
 var x = 0;
 
 function a() {
@@ -1213,7 +1209,7 @@ In strict mode, `z = 5` throws a `ReferenceError`.
 
 `var` also supports array and object destructuring.
 
-```
+```js
 const result = /(a+)(b+)(c+)/.exec("aaabcc");
 
 var [, a, b, c] = result;
@@ -1240,7 +1236,7 @@ The comma skips the first array element, which contains the full regular-express
 
 One important distinction: `const` prevents reassignment of the binding, not mutation of an object.
 
-```
+```js
 const user = { name: "John" };
 
 user.name = "David"; // Allowed
@@ -1306,8 +1302,7 @@ if (true) {\
 }\
 console.log(x);
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 2\. Both declarations refer to the same function/global-scoped variable.
 
@@ -1358,9 +1353,6 @@ var x = y, y = 'A';\
 console.log(x, y);
 
 Reveal answer
-
-
-</details>
 
 ## **15. Final interview summary**
 

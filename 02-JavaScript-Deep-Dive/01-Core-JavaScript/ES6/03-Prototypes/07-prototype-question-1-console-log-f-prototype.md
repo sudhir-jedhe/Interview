@@ -60,8 +60,7 @@ console.log(c.bar);          // Outputs `3`, because `c` inherits from the new `
 - `console.log(b.bar)` will output `2`, because `b` inherits from the updated `Foo.prototype`.
 - `console.log(c.bar)` will output `3`, because `c` inherits from the newly reassigned `Foo.prototype`.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 1  // console.log(a.bar)
@@ -69,6 +68,4 @@ console.log(c.bar);          // Outputs `3`, because `c` inherits from the new `
 2  // console.log(b.bar)
 3  // console.log(c.bar)
 ```
-
-</details>
 

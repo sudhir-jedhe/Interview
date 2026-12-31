@@ -8,7 +8,7 @@ In Webpack's compilation pipeline, **`SplitChunksPlugin`** and **`ModuleConcaten
 
 Webpack executes module-level and chunk-level optimizations in a strict sequential order during the compilation sealing phase:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. Module Graph Optimization                                │
 │    • ModuleConcatenationPlugin runs here                    │
@@ -53,7 +53,7 @@ If **Module C** inside a concatenated cluster `[Module A -> Module B -> Module C
 3. Module C is extracted as a standalone module wrapped in `__webpack_require__`.
 4. Module A and Module B may remain concatenated together, but their reference to Module C falls back to an external `__webpack_require__('./ModuleC.js')` call.
 
-```
+```text
 Initial Concatenation:
 [ Chunk 1: (Concatenated: A + B + C) ]
 

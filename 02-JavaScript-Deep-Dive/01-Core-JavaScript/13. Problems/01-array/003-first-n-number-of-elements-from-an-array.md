@@ -38,3 +38,4 @@ const n = 4;
 
 const newArray = arr.filter((element, index) => index < n);
 console.log(newArray);
+```

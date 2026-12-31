@@ -14,7 +14,7 @@ When an inner function accesses a variable from an outer scope, V8 must lift tha
 * **All functions declared within the same scope share the exact same `Context` reference.**
 * If **Function A** captures a massive variable `largeData`, and **Function B** only captures a tiny counter `count`, **both functions hold a reference to the same `Context` object containing `largeData**`.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                  Parent Scope (outer())                     │
 │                                                             │
@@ -104,7 +104,7 @@ setInterval(replaceThing, 1000);
 
 #### Memory Retention Chain
 
-```
+```text
 [ theThing ]
     │
     ▼

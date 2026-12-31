@@ -132,7 +132,7 @@ However, they are still callable functions. `call()`, `apply()`, and `bind()` ca
 
 A regular function's `this` depends on how it is invoked.
 
-```
+```js
 function greet() {
   console.log(this.name);
 }
@@ -153,7 +153,7 @@ The same function receives different `this` values depending on the invocation.
 
 ### **Arrow function: lexical **`this`
 
-```
+```js
 const user1 = {
   name: "Alice"
 };
@@ -195,7 +195,7 @@ At the ECMAScript specification level, ordinary functions use a `[[ThisMode]]` t
 
 Arrow functions use:
 
-```
+```text
 [[ThisMode]]: lexical
 ```
 
@@ -207,7 +207,7 @@ They also lack the ordinary construct behavior needed for `new`.
 
 This is a common interview trap.
 
-```
+```js
 const add = (a, b) => {
   return a + b;
 };
@@ -241,7 +241,7 @@ Your example is correct in principle, but the exact output depends on whether th
 
 Consider:
 
-```
+```js
 const user = {
   name: "Alice",
 
@@ -286,7 +286,7 @@ This is one of the most useful applications.
 
 ### **Problem with regular functions**
 
-```
+```js
 const timer = {
   seconds: 0,
 

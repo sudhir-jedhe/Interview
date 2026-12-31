@@ -34,3 +34,4 @@ for (let i in inputStr) {
 }
 
 console.log("Minimum flips needed:", result);
+```

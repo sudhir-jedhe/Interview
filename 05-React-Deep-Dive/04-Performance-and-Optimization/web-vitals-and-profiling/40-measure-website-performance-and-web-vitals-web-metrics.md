@@ -431,7 +431,7 @@ A user searches transactions in a large table.
 
 **Problematic implementation:**
 
-```javascript
+```jsx
 function TransactionList({ transactions }) {
   const [search, setSearch] = useState("");
 
@@ -584,8 +584,7 @@ My approach is to optimize based on actual user interactions, not just the Light
 
 # **1. What is a Long Task in JavaScript, and how does it affect INP?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A Long Task is a JavaScript task that occupies the browser's main thread for more than **50 milliseconds** without yielding.
 
@@ -639,9 +638,6 @@ For example, filtering 50,000 transactions synchronously in a banking dashboard 
 
 I would identify long tasks using Chrome DevTools Performance, then optimize the computation using pagination, virtualization, Web Workers or smaller tasks depending on the bottleneck.
 
-
-</details>
-
 # **2. What is the difference between useDeferredValue and useTransition?**
 
 Both are React performance optimization hooks that help keep the interface responsive during expensive rendering.
@@ -662,7 +658,7 @@ Scenario: User searches transactions.
 
 The input should respond immediately, but the large transaction list can update later.
 
-```javascript
+```jsx
 import {
   useState,
   useDeferredValue,
@@ -709,7 +705,7 @@ function TransactionSearch({ transactions }) {
 
 Scenario: User clicks a button to display a large transaction report.
 
-```javascript
+```jsx
 import {
   useState,
   useTransition
@@ -834,7 +830,7 @@ Libraries:
 
 Example using TanStack Virtual:
 
-```javascript
+```jsx
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 
@@ -930,15 +926,11 @@ I would also use stable keys, optimize expensive components and measure the resu
 
 # **4. How do you identify unnecessary React re-renders?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I use React DevTools Profiler to identify components that render frequently or take too long to render.
 
 A re-render is not necessarily a performance problem. I investigate whether it causes measurable unnecessary work.
-
-
-</details>
 
 ### **Common causes**
 
@@ -953,7 +945,7 @@ A re-render is not necessarily a performance problem. I investigate whether it c
 
 ### **Example of unnecessary re-render**
 
-```javascript
+```jsx
 function Dashboard() {
   const [count, setCount] = useState(0);
 
@@ -986,7 +978,7 @@ Even if the account details have not changed, a memoized `AccountCard` would see
 
 ### **Optimized example**
 
-```javascript
+```jsx
 import {
   useState,
   useMemo,
@@ -1057,17 +1049,13 @@ I don't apply memoization everywhere. I first measure the performance impact, op
 
 # **5. Can a slow API response directly affect INP?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes, but there is an important distinction.
 
 A slow API response does not automatically increase INP by the same amount because INP measures the time from user interaction until the next visual presentation.
 
 However, an API request triggered by an interaction can indirectly affect the user experience and sometimes INP.
-
-
-</details>
 
 ### **Scenario: Banking transaction filter**
 

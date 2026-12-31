@@ -288,7 +288,7 @@ Other safe alternatives:
 
 Consider:
 
-```javascript
+```jsx
 function App() {
   const [show, setShow] = useState(true);
 
@@ -363,7 +363,7 @@ The API can return four different states:
 
 A clean implementation:
 
-```javascript
+```jsx
 function ProductPage() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -600,7 +600,7 @@ When a component is removed from the React tree, React unmounts it and discards 
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [show, setShow] = useState(true);
 

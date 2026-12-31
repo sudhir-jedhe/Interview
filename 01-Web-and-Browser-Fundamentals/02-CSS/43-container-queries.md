@@ -278,7 +278,7 @@ Instead of passing viewport-specific props from React, we can let CSS adapt the 
 
 React component:
 
-```js
+```jsx
 
 function InvestmentCard({ title, amount, percentage }) {
   return (
@@ -407,7 +407,7 @@ For example, the same investment card might appear horizontally in the main dash
 
 **Implementation:**
 
-```js
+```jsx
 
 function InvestmentCard({ title, amount, change }) {
   return (

@@ -11,7 +11,7 @@ var ltrlStr = "Hi I am string literal";
 var objStr = new String("Hi I am string object");
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 We can use typeof operator to test string literal and instanceof operator to test String object.
 
@@ -25,6 +25,4 @@ var objStr = new String("Hi I am string object");
 console.log(isString(ltrlStr)); // true
 console.log(isString(objStr)); // true
 ```
-
-</details>
 

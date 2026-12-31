@@ -6,7 +6,7 @@ Your code looks great! You're implementing a simple function to truncate a sente
 
 This file contains the function `truncateSentence` that performs the truncation logic.
 
-````javascript
+````jsx
 // truncateSentence.js
 export function
 
@@ -267,7 +267,7 @@ export default function App() {
    return words.slice(0, k).join(" "); // Take the first k words and join them into a new string
    }
 
-````
+````js
 
 ### Explanation:
 
@@ -300,7 +300,7 @@ console.log(truncateSentence(s, k)); // Call the function and log the result
 
 When you run the above code, the output will be:
 
-```
+```text
 Hello how are
 ```
 

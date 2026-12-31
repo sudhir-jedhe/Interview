@@ -87,7 +87,7 @@ export default ProtectedDashboard;
 
 #### **Example: `useState` and `useEffect` Hook**
 
-```javascript
+```jsx
 import React, { useState, useEffect } from "react";
 
 const FetchDataComponent = () => {
@@ -147,7 +147,7 @@ A **Custom Hook** is a JavaScript function that starts with `use` and allows you
 
 #### **Example: `useFetch` Custom Hook**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 // Custom Hook for data fetching

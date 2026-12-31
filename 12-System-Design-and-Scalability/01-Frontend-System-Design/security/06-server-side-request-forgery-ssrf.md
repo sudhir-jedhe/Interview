@@ -14,7 +14,7 @@ Consider a modern React/Next.js application with features like:
 
 ### The Vulnerability Architecture
 
-```
+```text
 [ Attacker / Client ]
           │
           │ 1. Request with malicious payload:

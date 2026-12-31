@@ -129,8 +129,7 @@ console.log(JSON.stringify(dir.getRootDirectory(), null, 2));
    - Added some small improvements to the readability and flow of the code.
    - Used `JSON.stringify` with formatting to easily view the final output.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```json
 {
@@ -144,9 +143,6 @@ console.log(JSON.stringify(dir.getRootDirectory(), null, 2));
   }
 }
 ```
-
-
-</details>
 
 ### Explanation of Output
 

@@ -66,7 +66,7 @@ For a notification center, SSE can be sufficient. For chat, collaborative editin
 
 ## **4.4 WebSocket implementation in React**
 
-```
+```js
 import { useEffect, useState } from "react";
 
 export function useNotifications(userId) {
@@ -105,7 +105,7 @@ This is a basic connection example. A production implementation also needs authe
 
 ## **4.5 Notification data structure**
 
-```
+```json
 {
   "id": "notification-101",
   "type": "TRANSACTION_SUCCESS",
@@ -124,7 +124,7 @@ Real-time systems can deliver duplicate events because of retries, reconnections
 
 Use a stable notification ID and deduplicate before updating UI state.
 
-```
+```js
 function addNotification(previous, incoming) {
   const exists = previous.some(
     item => item.id === incoming.id
@@ -149,7 +149,7 @@ A robust design should:
 
 Example backoff:
 
-```
+```js
 function getReconnectDelay(attempt) {
   const base = 1000;
   const max = 30000;

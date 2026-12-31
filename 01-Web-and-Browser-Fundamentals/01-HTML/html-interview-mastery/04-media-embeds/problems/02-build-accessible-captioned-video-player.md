@@ -30,7 +30,7 @@ Build a `<video>` embed for a tutorial video that: shows a poster before playbac
 </video>
 ```
 
-```
+```text
 # tutorial-01-en.vtt
 WEBVTT
 

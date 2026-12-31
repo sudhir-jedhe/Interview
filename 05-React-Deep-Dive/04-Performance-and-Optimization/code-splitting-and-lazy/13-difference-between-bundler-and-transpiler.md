@@ -23,7 +23,7 @@ A **bundler** is a tool that takes multiple files, such as JavaScript, CSS, imag
 
 If you have the following file structure:
 
-```
+```text
 src/
   index.js
   App.js

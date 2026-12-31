@@ -453,7 +453,7 @@ This version also supports array indexes, such as `"users.1.name"`.
 
 ## **4. React state update**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Profile() {

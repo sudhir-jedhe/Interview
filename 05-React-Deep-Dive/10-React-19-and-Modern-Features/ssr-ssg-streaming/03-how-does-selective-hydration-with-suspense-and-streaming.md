@@ -12,7 +12,7 @@ Starting with React 18 and enhanced in React 19, **Streaming SSR** and **Selecti
 
 ### The Three Core Problems of Traditional SSR vs. Modern Streaming
 
-```
+```text
 Traditional SSR Waterfall:
 [Fetch All Data] ──▶ [Send All HTML] ──▶ [Load All JS] ──▶ [Hydrate Everything]
 (Slowest API blocks HTML)               (Slowest JS blocks TTI) (Hydration blocks main thread)
@@ -77,7 +77,7 @@ The most powerful aspect of Selective Hydration is **Interaction Prioritization*
 
 If the user interacts with a component that hasn't finished hydrating yet, React intercepts the interaction, pauses the default hydration queue, and hydrates that specific component immediately:
 
-```
+```text
 Default Queue:        [ Hydrate Navbar ] ──▶ [ Hydrate Sidebar ] ──▶ [ Hydrate Comments ]
                                                   ▲
                                                   │ User clicks a button in `Comments`!

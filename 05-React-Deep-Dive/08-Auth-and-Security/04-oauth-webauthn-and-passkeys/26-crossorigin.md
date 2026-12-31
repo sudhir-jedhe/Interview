@@ -249,8 +249,7 @@ Script error.
 
 The browser masks cross-origin error details when the script wasn't loaded through a successful CORS-enabled request.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```html
 <script
@@ -271,16 +270,13 @@ Now the browser can expose more useful error information, including the message 
 
 MDN+1
 
-
-</details>
-
 # **6. Important React interview connection**
 
 Suppose your React application loads a third-party library dynamically.
 
 You can configure the attribute through JavaScript:
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function ExternalScript() {

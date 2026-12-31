@@ -29,3 +29,4 @@ function promiseWithTimeout(promise, timeoutMs) {
   promiseWithTimeout(delayedPromise, 500)    
     .then(value => console.log(value))      
     .catch(error => console.error(error));  /
+```

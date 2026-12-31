@@ -284,7 +284,7 @@ DOM event propagation occurs in three phases:
 2. **Target Phase**: The event hits the actual element that triggered the interaction.
 3. **Bubbling Phase**: The event propagates back up from the target through ancestors to `window`.
 
-```
+```text
            WINDOW
           │      ▲
 Capture   │      │ Bubbling
@@ -415,7 +415,7 @@ controller.abort();
 
 ### 2. A Portal vs. Anchor Positioning
 
-```
+```text
 Custom Portal (React / DOM Tree Splitting):
 ┌────────────────┐          ┌───────────────────────┐
 │ React Root DOM │          │ <body> / Portal Root  │
@@ -535,7 +535,7 @@ const selectedItem = items.find(i => i.value === value);
 
 ### 1. Architectural Overview
 
-```
+```text
 Custom Dropdown (Radix / Headless UI / Manual ARIA)
 ┌────────────────────────────────────────────────────────┐
 │ Virtual DOM / State Layer                              │
@@ -729,7 +729,7 @@ select.custom-select option::checkmark {
 
 ### 1. Manual Query String vs. `URLSearchParams`
 
-```
+```text
 Manual Template Literal:
 `?q=${query}&status=${status}` ───▶ query = "C&A" ───▶ `?q=C&A&status=active`
                                                         ▲  ▲
@@ -827,7 +827,7 @@ url.toString(); // "https://example.com/api/search?q=term&page=2"
 
 ### 5. `pushState` vs. `replaceState`
 
-```
+```text
 User flows: Page A ──▶ Open Filter Modal ──▶ Apply Filter 1 ──▶ Apply Filter 2 ──▶ Hit Back Button
 
 With pushState:
@@ -854,7 +854,7 @@ Clicking 'Back' goes: [Filter 2] ──▶ [Page A] (Clean, expected navigation)
 
 ### 1. `requestAnimationFrame` vs. `setTimeout`
 
-```
+```text
 Event Loop Step:
 [Macrotask] ──▶ [Microtasks] ──▶ [Check Display Refresh] ──▶ [rAF Callbacks] ──▶ [Layout & Paint]
                                  ▲
@@ -930,7 +930,7 @@ requestIdleCallback((deadline) => {
 * **Debounce:** Delays execution until a period of inactivity passes. Every new trigger resets the countdown timer. Ideal for typeahead search inputs, window resize listeners, and auto-save drafts.
 * **Throttle:** Enforces a maximum execution frequency. Guarantees the function fires at most once per defined time window ($X\text{ ms}$). Ideal for scroll position trackers, drag-and-drop coordinates, and game loop controllers.
 
-```
+```text
 Incoming Events:  | | | | |                 | | |
 Debounce (300ms): ------------------[Fire]  ------------[Fire]
 Throttle (300ms): [Fire]--------[Fire]----  [Fire]--------
@@ -1078,7 +1078,7 @@ const handleScore = () => {
 
 ### 2. `useEffect` vs. Event Handler
 
-```
+```text
 User Action (Click, Keypress, Submit) ──▶ Event Handler (Imperative / Side-effects with user intent)
 State Change committed to DOM         ──▶ useEffect     (Declarative / Synchronizing to external systems)
 
@@ -1130,7 +1130,7 @@ State Change committed to DOM         ──▶ useEffect     (Declarative / Syn
 
 ### 5. Unmounting vs. `<Activity>` (Offscreen)
 
-```
+```text
 Standard Unmount / Mount:
 [Component Active] ──▶ Destroy DOM ──▶ Run Cleanups ──▶ Drop State
 [Component Return] ──▶ Recreate DOM ──▶ Run Effects  ──▶ State Reset to Initial
@@ -1181,7 +1181,7 @@ Standard Unmount / Mount:
 
 ### 3. `<img>` vs. `<picture>`
 
-```
+```html
 <img> (Resolution Switching / Same Crop, Different Displays):
 <img 
   srcset="avatar-1x.webp 1x, avatar-2x.webp 2x" 
@@ -1216,7 +1216,7 @@ Standard Unmount / Mount:
 
 ### 4. `object-fit: cover` vs. `object-fit: contain`
 
-```
+```text
 Container: 200px x 200px (1:1 Square)
 Image:     400px x 200px (2:1 Rectangle)
 
@@ -1309,7 +1309,7 @@ object-fit: contain
 
 ### 3. `<button>` vs. Clickable `<div>`
 
-```
+```jsx
 Native <button>:
 - role="button" automatically declared in accessibility tree
 - Focusable by default (tabIndex = 0)
@@ -1364,7 +1364,7 @@ Clickable <div onClick={...}>:
 
 ### 5. `:focus` vs. `:focus-visible`
 
-```
+```text
 Mouse / Pointer Click:
 - :focus         ──▶ Matches (Shows outline ring on mouse click)
 - :focus-visible ──▶ Ignored (Suppresses outline ring for mouse users)
@@ -1440,7 +1440,7 @@ for (let i = 0; i < cards.length; i++) {
 
 ### 3. `children` vs. `childNodes`
 
-```
+```html
 <div>
   <!-- A comment -->
   Hello World
@@ -1491,7 +1491,7 @@ parent.appendChild(child);
 
 ### 5. `element.style` vs. `getComputedStyle(element)`
 
-```
+```html
 HTML:  <div class="box" style="color: red;"></div>
 CSS:   .box { width: 100px; padding: 10px; }
 
@@ -1529,7 +1529,7 @@ getComputedStyle(el).width ──▶ "100px" (Resolved CSS Cascade)
 
 ### 2. `box-sizing: content-box` vs. `box-sizing: border-box`
 
-```
+```text
 content-box (W = 100px, P = 10px, B = 2px):
 ┌─── 2px border ────────────────────────────┐
 │   ┌─── 10px padding ──────────────────┐   │
@@ -1625,7 +1625,7 @@ $$\text{Inner Content Width} = \text{width} - (\text{padding} + \text{border})$$
 
 ### 1. High-Level Architecture & Protocol Stack
 
-```
+```text
 Server-Sent Events (SSE)           WebSockets (WS)                   WebTransport (WT)
 ┌─────────────────────────┐       ┌─────────────────────────┐       ┌─────────────────────────┐
 │ Text Event Streams      │       │ Full-Duplex Framing     │       │ Bidirectional Streams   │
@@ -1708,7 +1708,7 @@ const stream = await transport.createBidirectionalStream();
 
 ### 4. Decision Matrix
 
-```
+```text
 Is communication unidirectional (Server -> Client)?
 ├── YES ──▶ Use Server-Sent Events (SSE)
 │           (Zero connection overhead, built-in retry, HTTP/2 multiplexed, AI token streaming standard)
@@ -1727,7 +1727,7 @@ Because browsers fail silently on resource-hint mismatches, suboptimal choices d
 
 Both fetch scripts in the background without blocking the HTML parser. The difference lies strictly in **execution timing** and **execution order**.
 
-```
+```js
 [HTML Parsing]  ===============> [Paused] ======> [Complete]
 Normal Script:                    [Fetch + Exec]
 
@@ -1783,7 +1783,7 @@ Controls when browsers instantiate a network request for media and iframes relat
 
 Eliminates network latency to critical cross-origin servers by establishing handshakes before requests are dispatched.
 
-```
+```text
 DNS Lookup -> TCP Handshake -> TLS Negotiation
 [----------------- preconnect -----------------]
 [-- dns-prefetch --]

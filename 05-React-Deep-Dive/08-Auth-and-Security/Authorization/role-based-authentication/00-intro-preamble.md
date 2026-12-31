@@ -96,7 +96,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
 - **Answer:** You can use conditional rendering (`&&`, ternary operators) or build a custom reusable `Can` or `Authorize` component driven by a global state provider (like React Context).
 - **Example using React Context:**
 
-```js
+```jsx
 const AdminButton = () => {
   const { user } = useAuth(); // Custom hook accessing AuthContext
 

@@ -14,15 +14,11 @@ const bound = show.bind(obj);
 new bound();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 ```
-
-
-</details>
 
 ### Why?
 

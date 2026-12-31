@@ -10,7 +10,7 @@ The industry standard library for Node.js and React is **`@simplewebauthn`**, wh
 * **Origin:** The exact protocol, host, and port (e.g. `[https://example.com](https://example.com)` or `http://localhost:5173`).
 * **HTTPS Requirement:** WebAuthn strictly requires HTTPS (except on `localhost`).
 
-```
+```text
 ┌─────────────────┐                                  ┌────────────────────┐
 │  React (Client) │                                  │  Node.js (Server)  │
 └────────┬────────┘                                  └─────────┬──────────┘

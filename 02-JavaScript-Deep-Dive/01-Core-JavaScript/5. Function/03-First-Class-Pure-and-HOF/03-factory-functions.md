@@ -670,8 +670,7 @@ logger.warn("Memory usage is high");
 logger.error("Database connection failed");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 [WARN]: Memory usage is high
@@ -681,9 +680,6 @@ logger.error("Database connection failed");
 Why is the info message not displayed?
 
 Because the configured level is `warn`, so only warning and error messages are allowed.
-
-
-</details>
 
 ### **Different configurations**
 
@@ -744,8 +740,7 @@ limitedGreet(greet, "David");
 limitedGreet(greet, "Sudhir");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Hello John
@@ -753,9 +748,6 @@ Hello Peter
 Hello David
 Execution limit reached
 ```
-
-
-</details>
 
 ### **How it works**
 

@@ -1,6 +1,6 @@
 React executes state updates through a two-phase lifecycle: the **Render Phase** (asynchronous, interruptible reconciliation) and the **Commit Phase** (synchronous, uninterrupted DOM mutations and effect executions).
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. RENDER PHASE (Pausable & Asynchronous)                   │
 │    • beginWork()    ─► Reconcile JSX, compute new state/props│
@@ -77,7 +77,7 @@ Explain the detailed execution timing difference between useEffect and useLayout
 
 The core difference between `useLayoutEffect` and `useEffect` comes down to **when they execute relative to the browser's paint pipeline**.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. MUTATION PHASE (Synchronous)                             │
 │    • DOM nodes mutated, inserted, or removed in the DOM    │

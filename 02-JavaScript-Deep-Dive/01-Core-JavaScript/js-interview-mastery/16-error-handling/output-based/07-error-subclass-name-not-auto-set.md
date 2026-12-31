@@ -13,7 +13,7 @@ console.log(e instanceof AppError, e instanceof Error);
 
 **Answer:**
 
-```
+```text
 Error
 true true
 ```

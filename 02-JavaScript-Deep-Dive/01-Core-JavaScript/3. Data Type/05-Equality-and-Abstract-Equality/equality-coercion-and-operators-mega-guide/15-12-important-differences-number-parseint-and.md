@@ -11,7 +11,7 @@ These are often confused in interviews.
 | `""`        | 0          | NaN          | NaN            |
 | `" 20 "`    | 20         | 20           | 20             |
 
-```
+```js
 console.log(Number("100px"));
 // NaN
 

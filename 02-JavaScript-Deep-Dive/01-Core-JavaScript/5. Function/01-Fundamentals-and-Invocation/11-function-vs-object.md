@@ -478,7 +478,7 @@ console.log(employee.company); // undefined
 
 Consider a React class component:
 
-```javascript
+```jsx
 class UserProfile extends React.Component {
   constructor(props) {
     super(props);

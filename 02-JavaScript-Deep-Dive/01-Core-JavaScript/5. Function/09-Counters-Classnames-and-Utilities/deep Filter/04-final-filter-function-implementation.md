@@ -58,8 +58,7 @@ const isPositive = (num) => typeof num === "number" && num > 0;
 console.log(filter(input1, isPositive));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -74,9 +73,6 @@ console.log(filter(input1, isPositive));
 ```
 
 ---
-
-
-</details>
 
 #### Input 2: Filtering Strings
 
@@ -99,8 +95,7 @@ const isString = (value) => typeof value === "string";
 console.log(filter(input2, isString));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -115,9 +110,6 @@ console.log(filter(input2, isString));
 ```
 
 ---
-
-
-</details>
 
 ### Explanation
 

@@ -86,3 +86,4 @@ const K = 3;
 // Function call
 let ans = KthNonRepeatingChar(s, K);
 console.log(ans);
+```

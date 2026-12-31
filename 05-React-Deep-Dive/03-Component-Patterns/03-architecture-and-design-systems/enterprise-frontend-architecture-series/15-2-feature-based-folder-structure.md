@@ -6,7 +6,7 @@ This is one of the most useful architectural improvements for a growing React ap
 
 ## **2.1 Traditional Folder Structure**
 
-```
+```text
 src/
 |
 |-- components/
@@ -44,7 +44,7 @@ Related functionality is scattered across the application.
 
 Organize files around business domains.
 
-```
+```text
 src/
 |
 |-- app/
@@ -98,7 +98,7 @@ src/
 
 ## **2.3 Example: Payments Feature**
 
-```
+```text
 features/
 |
 |-- payments/
@@ -128,7 +128,7 @@ features/
 
 `paymentApi.js`
 
-```
+```js
 export async function getPayments() {
   const response = await fetch("/api/payments");
 
@@ -142,7 +142,7 @@ export async function getPayments() {
 
 `usePayments.js`
 
-```
+```js
 import { useEffect, useState } from "react";
 import { getPayments } from "../services/paymentApi";
 
@@ -193,7 +193,7 @@ export function usePayments() {
 
 `PaymentsPage.jsx`
 
-```
+```js
 import { usePayments } from "../hooks/usePayments";
 
 function PaymentsPage() {

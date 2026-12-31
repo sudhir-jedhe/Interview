@@ -23,18 +23,14 @@ arr.forEach(() => console.log("Hi"));
    - `forEach` iterates over each index that has a defined value. However, because `arr` is sparse, it will only run the `console.log("Hi")` for the indices that are set (in this case, `10` and `100`).
    - If you want `forEach` to run for each index (including those that are sparse), you would need to use a `for` loop, since `forEach` skips over empty slots in sparse arrays.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 This code will log `Hi` for each non-sparse index in the array. In this case, since we set values at indices `10` and `100`, it will log `"Hi"` two times, one for each of those indices.
 
-```
+```text
 Hi
 Hi
 ```
-
-
-</details>
 
 ### To Iterate Over All Array Indices (Including Sparse)
 

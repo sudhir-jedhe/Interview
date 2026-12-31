@@ -6,7 +6,7 @@ The difference in how circular dependencies behave stems directly from how each 
 
 ### Core Behavioral Difference
 
-```
+```text
 COMMONJS (Runtime Execution):
 A requires B ──► B runs immediately ──► B requires A ──► A returns partial/incomplete exports
 

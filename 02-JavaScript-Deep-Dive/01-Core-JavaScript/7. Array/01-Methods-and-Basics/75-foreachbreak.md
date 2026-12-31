@@ -167,7 +167,7 @@ arr.forEachWithBreak((item, index) => {
 
 This would log:
 
-```
+```text
 1
 2
 3
@@ -205,10 +205,9 @@ arr.forEach(item => {
 });
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 1
 2
@@ -219,9 +218,6 @@ arr.forEach(item => {
 5
 5
 ```
-
-
-</details>
 
 ### **Explanation of the Code:**
 
@@ -270,7 +266,7 @@ console.log("Loop exited");
 
 ### **Output**
 
-```
+```text
 1
 1
 2
@@ -304,7 +300,7 @@ console.log("Loop exited");
 
 ### **Output**
 
-```
+```text
 1
 1
 2

@@ -8,7 +8,7 @@ Understanding the trade-offs between them is essential for designing high-perfor
 
 The **Real DOM** is the browser's official object-oriented representation of an HTML document as a tree structure. Every HTML tag (`<div>`, `<p>`, `<input>`) corresponds to a node in the browser's memory.
 
-```
+```text
    REAL DOM TREE (Managed directly by Browser Engine)
                        [ HTML ]
                           │
@@ -57,7 +57,7 @@ const vdomNode = {
 
 ## 3. The Reconciliation Process (How Virtual DOM Works)
 
-```
+```text
 [ State Change Triggered ]
            │
            v

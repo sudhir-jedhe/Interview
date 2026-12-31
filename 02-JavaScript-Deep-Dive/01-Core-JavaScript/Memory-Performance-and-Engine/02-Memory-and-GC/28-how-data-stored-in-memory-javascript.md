@@ -188,17 +188,13 @@ function third() {
 first();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 First
 Second
 Third
 ```
-
-
-</details>
 
 ### **Call Stack visualization**
 
@@ -269,16 +265,12 @@ console.log(bike.vin);
 console.log(bike.soc);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 EC2832
 94
 ```
-
-
-</details>
 
 ### **What happens internally?**
 
@@ -325,8 +317,7 @@ console.log(age);
 console.log(copiedAge);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 37
@@ -334,9 +325,6 @@ console.log(copiedAge);
 ```
 
 Changing `copiedAge` does not change `age`.
-
-
-</details>
 
 ### **Objects**
 
@@ -358,8 +346,7 @@ console.log(vehicle.status);
 console.log(fleet.status);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 CHARGING
@@ -367,9 +354,6 @@ CHARGING
 ```
 
 Both variables refer to the same object.
-
-
-</details>
 
 ### **Memory visualization**
 
@@ -471,17 +455,13 @@ counter();
 counter();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1
 2
 3
 ```
-
-
-</details>
 
 ### **What happens in memory?**
 
@@ -806,7 +786,7 @@ These resources should be cleaned up when they are no longer required.
 
 ### **Example: Memory leak caused by an event listener**
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function Dashboard() {
@@ -839,7 +819,7 @@ export default Dashboard;
 
 ### **Example: Cleanup an API request**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile() {

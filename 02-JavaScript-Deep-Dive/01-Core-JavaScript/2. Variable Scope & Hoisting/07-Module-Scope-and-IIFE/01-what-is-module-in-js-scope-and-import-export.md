@@ -195,7 +195,7 @@ Each module owns its scope and exposes only explicitly exported functionality.
 
 Module scope means that top-level declarations belong to the module rather than the global object.
 
-```
+```js
 // userService.js
 
 const apiKey = "SECRET_KEY";
@@ -211,7 +211,7 @@ export function getUser() {
 
 Another module:
 
-```
+```js
 // main.js
 
 import { getUser } from "./userService.js";
@@ -238,7 +238,7 @@ console.log(apiKey); // ReferenceError
 
 Consider:
 
-```
+```js
 // script.js
 var a = 10;
 let b = 20;
@@ -248,7 +248,7 @@ In a classic browser script, top-level `var` can become a property of `window`, 
 
 But in an ES module:
 
-```
+```js
 // module.js
 var a = 10;
 let b = 20;
@@ -264,7 +264,7 @@ Even `var` does not become a property of `window` in an ES module.
 
 Named exports allow a module to export multiple values.
 
-```
+```js
 // employeeUtils.js
 
 export const companyName = "ABC Technologies";
@@ -285,7 +285,7 @@ export class Employee {
 
 Importing:
 
-```
+```js
 // main.js
 
 import {
@@ -303,7 +303,7 @@ const employee = new Employee("John");
 
 ### **Renaming named imports**
 
-```
+```text
 import {
   getEmployee as fetchEmployee
 } from "./employeeUtils.js";
@@ -313,7 +313,7 @@ fetchEmployee(101);
 
 You can also rename exports:
 
-```
+```js
 const calculateSalary = () => 50000;
 
 export {
@@ -325,7 +325,7 @@ export {
 
 A module can have only one default export.
 
-```
+```js
 // Employee.js
 
 export default class Employee {
@@ -337,13 +337,13 @@ export default class Employee {
 
 Import:
 
-```
+```js
 import Employee from "./Employee.js";
 ```
 
 Unlike named imports, the local identifier can be different:
 
-```
+```js
 import Staff from "./Employee.js";
 ```
 
@@ -360,7 +360,7 @@ Both imports refer to the same default export.
 
 You can combine both:
 
-```
+```js
 // employeeUtils.js
 
 export const company = "ABC";
@@ -370,7 +370,7 @@ export default function getEmployee() {
 }
 ```
 
-```
+```js
 import getEmployee, { company } from "./employeeUtils.js";
 ```
 
@@ -378,19 +378,19 @@ import getEmployee, { company } from "./employeeUtils.js";
 
 ### **A. Named import**
 
-```
+```js
 import { useState, useEffect } from "react";
 ```
 
 ### **B. Default import**
 
-```
+```js
 import React from "react";
 ```
 
 ### **C. Namespace import**
 
-```
+```js
 import * as MathUtils from "./mathUtils.js";
 
 MathUtils.add(10, 20);
@@ -401,7 +401,7 @@ MathUtils.subtract(20, 10);
 
 Imports a module only for its side effects, without importing a binding.
 
-```
+```text
 import "./styles.css";
 import "./initializeAnalytics.js";
 ```
@@ -412,7 +412,7 @@ For example, `initializeAnalytics.js` might register an event listener when eval
 
 Dynamic import loads a module when needed and returns a Promise.
 
-```
+```js
 async function loadReports() {
   const reports = await import("./reports.js");
 
@@ -429,7 +429,7 @@ It is useful for:
 
 React example:
 
-```
+```jsx
 import { lazy, Suspense } from "react";
 
 const Reports = lazy(() => import("./Reports"));
@@ -453,7 +453,7 @@ ES modules use **live bindings**, not independent copies of exported variables.
 
 Example:
 
-```
+```js
 // counter.js
 
 export let count = 0;
@@ -465,7 +465,7 @@ export function increment() {
 
 Import:
 
-```
+```js
 // main.js
 
 import { count, increment } from "./counter.js";
@@ -483,7 +483,7 @@ Because the importing module accesses the exported binding from the original mod
 
 The imported binding is read-only from the importer's perspective, but it reflects updates made by the exporting module.
 
-```
+```js
 import { count } from "./counter.js";
 
 count = 10; // TypeError
@@ -504,7 +504,7 @@ count = 10; // TypeError
 
 Example:
 
-```
+```js
 // Static
 import { login } from "./auth.js";
 
@@ -526,7 +526,7 @@ A barrel file provides a central entry point for multiple modules.
 
 Folder structure:
 
-```
+```text
 src/
   utils/
     formatDate.js
@@ -538,7 +538,7 @@ src/
 
 `formatDate.js`:
 
-```
+```js
 export function formatDate(date) {
   return date.toISOString();
 }
@@ -546,7 +546,7 @@ export function formatDate(date) {
 
 `formatCurrency.js`:
 
-```
+```js
 export function formatCurrency(amount) {
   return `$${amount.toFixed(2)}`;
 }
@@ -554,14 +554,14 @@ export function formatCurrency(amount) {
 
 `index.js`:
 
-```
+```bash
 export { formatDate } from "./formatDate.js";
 export { formatCurrency } from "./formatCurrency.js";
 ```
 
 Now import from one location:
 
-```
+```text
 import {
   formatDate,
   formatCurrency
@@ -590,7 +590,7 @@ JavaScript has two major module systems.
 
 CommonJS example:
 
-```
+```js
 // math.js
 
 function add(a, b) {
@@ -602,7 +602,7 @@ module.exports = {
 };
 ```
 
-```
+```js
 // app.js
 
 const math = require("./math.js");
@@ -612,7 +612,7 @@ console.log(math.add(10, 20));
 
 ESM equivalent:
 
-```
+```js
 // math.js
 
 export function add(a, b) {
@@ -620,7 +620,7 @@ export function add(a, b) {
 }
 ```
 
-```
+```js
 // app.js
 
 import { add } from "./math.js";
@@ -658,7 +658,7 @@ The module code executes according to the module dependency graph and evaluation
 
 This is why static imports must be declared at the top level and cannot be placed inside an `if` statement or function.
 
-```
+```js
 // Invalid static import
 
 if (true) {
@@ -668,7 +668,7 @@ if (true) {
 
 Use dynamic import instead:
 
-```
+```js
 if (true) {
   const math = await import("./math.js");
 
@@ -682,7 +682,7 @@ A circular dependency occurs when two or more modules depend on each other.
 
 Example:
 
-```
+```js
 // a.js
 import { getB } from "./b.js";
 
@@ -693,7 +693,7 @@ export function getA() {
 console.log(getB());
 ```
 
-```
+```js
 // b.js
 import { getA } from "./a.js";
 
@@ -718,7 +718,7 @@ Circular dependencies are not automatically errors in ESM. However, accessing a 
 
 Consider an enterprise banking application.
 
-```
+```text
 src/
   components/
     Button.jsx
@@ -747,7 +747,7 @@ src/
 
 `accountService.js`:
 
-```
+```js
 export async function getAccounts(signal) {
   const response = await fetch("/api/accounts", {
     signal
@@ -763,7 +763,7 @@ export async function getAccounts(signal) {
 
 `useAccounts.js`:
 
-```
+```js
 import { useEffect, useState } from "react";
 import { getAccounts } from "../services/accountService.js";
 
@@ -805,7 +805,7 @@ export function useAccounts() {
 
 `Dashboard.jsx`:
 
-```
+```js
 import { useAccounts } from "../../hooks/useAccounts.js";
 
 export default function Dashboard() {
@@ -909,7 +909,7 @@ Before ES Modules became standard, developers commonly used the Module Pattern t
 
 ### **Example: Without Module Pattern**
 
-```
+```js
 let balance = 10000;
 
 function deposit(amount) {
@@ -933,7 +933,7 @@ Problem:
 
 ### **Example: With Module Pattern (IIFE)**
 
-```
+```js
 const BankAccount = (function () {
   // Private variable
   let balance = 10000;
@@ -1008,7 +1008,7 @@ It is a function expression that executes immediately after it is created.
 
 Syntax:
 
-```
+```js
 (function () {
   console.log("IIFE executed");
 })();
@@ -1016,7 +1016,7 @@ Syntax:
 
 Arrow function IIFE:
 
-```
+```js
 (() => {
   console.log("Arrow IIFE executed");
 })();
@@ -1033,7 +1033,7 @@ Before ES Modules, JavaScript developers used IIFEs to:
 
 Example:
 
-```
+```js
 (function () {
   const message = "Private variable";
 
@@ -1053,7 +1053,7 @@ A **closure** is created when a function retains access to variables from its le
 
 Example:
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -1113,7 +1113,7 @@ JavaScript provides multiple ways to achieve encapsulation.
 
 ### **A. Function scope**
 
-```
+```js
 function createUser() {
   const password = "secret123";
 
@@ -1134,7 +1134,7 @@ Here, `password` is private because it is function-scoped.
 
 ### **B. Closure-based private variables**
 
-```
+```js
 function createBankAccount(initialBalance) {
   let balance = initialBalance;
 
@@ -1159,7 +1159,7 @@ console.log(account.balance); // undefined
 
 Each invocation creates its own independent private state.
 
-```
+```js
 const account1 = createBankAccount(1000);
 const account2 = createBankAccount(5000);
 
@@ -1171,7 +1171,7 @@ console.log(account2.getBalance()); // 5000
 
 Modern JavaScript supports private class fields.
 
-```
+```js
 class BankAccount {
   #balance = 10000;
 
@@ -1216,7 +1216,7 @@ Instead of defining public methods directly inside the returned object, we defin
 
 Example:
 
-```
+```js
 const EmployeeModule = (function () {
   let employeeName = "John";
 
@@ -1277,7 +1277,7 @@ Here:
 
 Consider this example:
 
-```
+```js
 const CounterModule = (function () {
   let count = 0;
 
@@ -1300,7 +1300,7 @@ This works because both functions close over the same `count` binding.
 
 However, consider a different example:
 
-```
+```js
 const Module = (function () {
   let name = "John";
 
@@ -1323,7 +1323,7 @@ The returned methods work because they reference the same lexical binding.
 
 But be careful when public methods call other functions through the returned object:
 
-```
+```js
 const Module = (function () {
   function privateMethod() {
     return "Original";
@@ -1362,7 +1362,7 @@ ES Modules are a native JavaScript module system with built-in `import` and `exp
 
 `bankAccount.js`
 
-```
+```js
 let balance = 10000;
 
 function validateAmount(amount) {
@@ -1382,7 +1382,7 @@ export function getBalance() {
 
 `main.js`
 
-```
+```js
 import {
   deposit,
   getBalance
@@ -1423,7 +1423,7 @@ Consider two approaches.
 
 **Approach A: Module Pattern**
 
-```
+```js
 const Counter = (function () {
   let count = 0;
 
@@ -1441,7 +1441,7 @@ const Counter = (function () {
 
 **Approach B: ES Module**
 
-```
+```js
 // counter.js
 let count = 0;
 
@@ -1460,7 +1460,7 @@ However, ES Modules are evaluated once per resolved module identity in a given m
 
 The Module Pattern can create independent state each time its factory function executes.
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -1495,7 +1495,7 @@ Suppose an enterprise application needs to manage authentication-related state.
 
 Using the Module Pattern:
 
-```
+```js
 const AuthModule = (function () {
   let currentUser = null;
 
@@ -1529,7 +1529,7 @@ const AuthModule = (function () {
 
 Usage:
 
-```
+```js
 AuthModule.login({
   id: 101,
   email: "john@example.com"
@@ -1550,7 +1550,7 @@ Closures are extremely important in React because event handlers, effects, and c
 
 ### **Example 1: Event handler closure**
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -1572,7 +1572,7 @@ function Counter() {
 
 ### **Example 2: Stale closure problem**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -1594,7 +1594,7 @@ function Counter() {
 
 ### **Correct solution: Functional state update**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Counter() {
@@ -1616,7 +1616,7 @@ The functional updater receives the latest state value rather than relying on th
 
 ### **Example 3: Custom hook using closure**
 
-```
+```js
 import { useState } from "react";
 
 function useCounter(initialValue = 0) {

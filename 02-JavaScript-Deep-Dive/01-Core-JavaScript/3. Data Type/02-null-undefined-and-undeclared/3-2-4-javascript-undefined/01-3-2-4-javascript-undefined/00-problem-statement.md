@@ -14,7 +14,7 @@ It generally represents the absence of an assigned value. JavaScript produces `u
 - Accessing a missing object property.
 - Accessing an array index that does not exist.
 
-```
+```js
 let value;
 
 console.log(value);         // undefined
@@ -29,7 +29,7 @@ console.log(typeof value);  // "undefined"
 
 Variables declared with `let` or `var` but without an initial value evaluate to `undefined` after initialization.
 
-```
+```js
 let count;
 var username;
 
@@ -39,7 +39,7 @@ console.log(username); // undefined
 
 However, `const` requires an initializer.
 
-```
+```js
 const age; // SyntaxError: Missing initializer in const declaration
 ```
 
@@ -49,7 +49,7 @@ const age; // SyntaxError: Missing initializer in const declaration
 - `let` bindings exist but remain uninitialized until execution reaches their declaration.
 - Accessing a `let` variable before initialization causes a Temporal Dead Zone (TDZ) `ReferenceError`.
 
-```
+```js
 console.log(a); // undefined
 var a = 10;
 
@@ -61,7 +61,7 @@ let b = 20;
 
 When a function receives fewer arguments than its declared parameters, the missing parameters receive `undefined`.
 
-```
+```js
 function greet(firstName, lastName) {
   console.log(`Hello ${firstName} ${lastName}`);
 }
@@ -73,7 +73,7 @@ greet("Alice");
 
 You can provide default parameters:
 
-```
+```js
 function greet(firstName, lastName = "Guest") {
   console.log(`Hello ${firstName} ${lastName}`);
 }
@@ -89,7 +89,7 @@ greet("Alice", null);      // Hello Alice null
 
 A function that does not explicitly return a value returns `undefined`.
 
-```
+```js
 function logMessage(message) {
   console.log(message);
 }
@@ -101,7 +101,7 @@ console.log(result); // undefined
 
 Even an explicit empty return produces `undefined`.
 
-```
+```js
 function calculate() {
   return;
 }
@@ -113,7 +113,7 @@ console.log(calculate()); // undefined
 
 Accessing an object property that does not exist returns `undefined`.
 
-```
+```js
 const user = {
   name: "Bob"
 };
@@ -126,7 +126,7 @@ console.log(user.age);  // undefined
 
 Accessing an array index outside its available elements returns `undefined`.
 
-```
+```js
 const colors = ["red", "blue"];
 
 console.log(colors[0]); // red
@@ -137,7 +137,7 @@ console.log(colors[5]); // undefined
 
 An array can contain empty slots, commonly called holes.
 
-```
+```js
 const numbers = [10, , 30];
 
 console.log(numbers[1]); // undefined
@@ -147,7 +147,7 @@ console.log(0 in numbers); // true
 
 An array hole is not exactly the same as an explicitly assigned `undefined`.
 
-```
+```js
 const first = [undefined];
 const second = new Array(1);
 

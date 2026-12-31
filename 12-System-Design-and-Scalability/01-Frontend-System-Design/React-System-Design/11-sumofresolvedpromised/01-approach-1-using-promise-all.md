@@ -22,17 +22,13 @@ const promises = [
 sumResolvedPromises(promises).then(console.log);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```txt
 60
 ```
 
 ---
-
-
-</details>
 
 ## How It Works
 

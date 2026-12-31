@@ -4,7 +4,7 @@ The structure of a Redux app typically revolves around organizing the applicatio
 
 Here is a simplified folder structure for a typical Redux application:
 
-```
+```text
 src/
 ├── assets/               # Static assets like images, fonts, etc.
 ├── components/           # Presentational React components
@@ -126,7 +126,7 @@ This folder contains the **presentational components** (dumb components) of the 
 
 Example (`TodoList.js`):
 
-```javascript
+```jsx
 // src/components/TodoList.js
 
 import React from "react";
@@ -155,7 +155,7 @@ This folder contains **container components** (smart components). These componen
 
 Example (`TodoApp.js`):
 
-```javascript
+```jsx
 // src/containers/TodoApp.js
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";

@@ -23,7 +23,7 @@ The output will be as follows:
 1. **`entries()` method**:
    - This method returns an iterator that produces a sequence of key-value pairs. For the array `[1, 2, 3, 4]`, calling `entries()` will return the following iterator:
 
-     ```
+     ```text
      [[0, 1], [1, 2], [2, 3], [3, 4]]
      ```
 
@@ -38,15 +38,11 @@ The output will be as follows:
    - The second loop starts again from the beginning of the iterator. However, after the first loop, the iterator has already been exhausted because `entries()` returns a one-time iterable object.
    - Since the iterator is already consumed after the first loop, the second loop does not execute any iterations, and nothing is printed in the second loop.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 1;
 ```
-
-
-</details>
 
 ### Why the Output is Only `1`
 
@@ -75,16 +71,12 @@ for (const [, item] of entries2) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 1;
 1;
 ```
-
-
-</details>
 
 ### Summary
 

@@ -1414,16 +1414,12 @@ child.addEventListener("click", event => {
 child.dispatchEvent(new VEvent("click", { bubbles: true }));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Child clicked
 Parent clicked
 ```
-
-
-</details>
 
 ### **Step 4: Test **`stopPropagation()`
 
@@ -2318,7 +2314,7 @@ React components describe what the UI should look like. React creates an interna
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = React.useState(0);
 
@@ -2470,7 +2466,7 @@ user2?.remove();
 
 We update the application data and let React handle the UI update:
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = React.useState([
     { id: 1, name: "Sudhir" },
@@ -3010,7 +3006,7 @@ console.log(div.children[0].tagName);
 
 Avoid:
 
-```javascript
+```html
 <div dangerouslySetInnerHTML={{ __html: userInput }} />
 ```
 
@@ -3018,7 +3014,7 @@ unless the HTML has been appropriately sanitized and its use is intentional.
 
 Prefer:
 
-```javascript
+```html
 <div>{userInput}</div>
 ```
 

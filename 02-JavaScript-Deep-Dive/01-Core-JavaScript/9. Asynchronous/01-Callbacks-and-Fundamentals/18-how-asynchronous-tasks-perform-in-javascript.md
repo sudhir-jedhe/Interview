@@ -28,8 +28,7 @@ setTimeout(function () {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 Start
@@ -79,9 +78,6 @@ Key Methods of a Promise:
 `then()`: Runs when the promise is resolved.
 `catch()`: Runs if the promise is rejected.
 `finally()`: Executes once the promise is settled, regardless of whether it was resolved or rejected.
-
-
-</details>
 
 **3. Async/Await**
 The async/await syntax is a more modern way of working with promises. It makes asynchronous code look and behave more like synchronous code, making it easier to read and maintain.

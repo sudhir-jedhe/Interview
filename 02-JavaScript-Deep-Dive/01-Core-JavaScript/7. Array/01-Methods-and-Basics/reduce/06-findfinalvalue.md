@@ -60,13 +60,10 @@ const original2 = 4;
 console.log(findFinalValue(nums2, original2)); // Output: 4
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 1. `findFinalValue([5, 3, 6, 1, 12], 3)` will return `24`.
 2. `findFinalValue([2, 7, 9], 4)` will return `4`.
 
 This approach effectively simulates the process of doubling the number if it's found in the array, and stops when the number is no longer found.
-
-</details>
 

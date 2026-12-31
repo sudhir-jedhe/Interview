@@ -54,8 +54,7 @@ const updatedUsers = users.map(user => ({
 console.log(updatedUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -76,9 +75,6 @@ console.log(updatedUsers);
 
 ***
 
-
-</details>
-
 ## Example 2: Modify One Object Only
 
 ```javascript
@@ -94,8 +90,7 @@ const updatedUsers = users.map(user =>
 console.log(updatedUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -114,9 +109,6 @@ console.log(updatedUsers);
 
 ***
 
-
-</details>
-
 ## Example 3: Add New Property
 
 ```javascript
@@ -128,8 +120,7 @@ const updatedUsers = users.map(user => ({
 console.log(updatedUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -149,9 +140,6 @@ console.log(updatedUsers);
 ```
 
 ***
-
-
-</details>
 
 ## Example 4: Modify Nested Object
 
@@ -176,8 +164,7 @@ const updatedUsers = users.map(user => ({
 console.log(updatedUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -193,9 +180,6 @@ console.log(updatedUsers);
 ✅ Nested object updated immutably.
 
 ***
-
-
-</details>
 
 ## React State Example
 

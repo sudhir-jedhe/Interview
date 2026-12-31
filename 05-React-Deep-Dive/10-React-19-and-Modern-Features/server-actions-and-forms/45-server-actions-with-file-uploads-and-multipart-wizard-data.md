@@ -10,7 +10,7 @@ The standard architectural pattern decouples **binary file transfer** from **ste
 
 ### Architecture & Data Flow
 
-```
+```text
 [Step 1: Application Metadata]
        │
        ▼ (Server Action via useActionState)

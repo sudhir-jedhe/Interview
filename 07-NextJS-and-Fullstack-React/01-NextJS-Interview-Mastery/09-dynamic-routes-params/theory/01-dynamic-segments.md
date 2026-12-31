@@ -4,7 +4,7 @@ The App Router encodes dynamic routing directly into the filesystem. A folder na
 
 ## `[slug]` — single dynamic segment
 
-```
+```text
 app/blog/[slug]/page.tsx
 ```
 
@@ -12,7 +12,7 @@ This matches exactly one path segment: `/blog/hello-world` matches, with `params
 
 ## `[...slug]` — catch-all segment
 
-```
+```text
 app/docs/[...slug]/page.tsx
 ```
 
@@ -20,7 +20,7 @@ The spread syntax captures **one or more** remaining segments as an array. `/doc
 
 ## `[[...slug]]` — optional catch-all segment
 
-```
+```text
 app/shop/[[...slug]]/page.tsx
 ```
 

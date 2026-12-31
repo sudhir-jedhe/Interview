@@ -296,7 +296,7 @@ const UserProfile = React.memo(() => {
 
 ### Summary Checklist: Should You Use `React.memo`?
 
-```
+```text
 Is the component rendering slow/expensive (complex charts, virtual lists, heavy DOM)?
                                │
             ┌──────────────────┴──────────────────┐
@@ -417,7 +417,7 @@ function ParentDashboard({ userId, theme }) {
 
 ### Summary Checklist
 
-```
+```text
                       Is the calculation visibly lagging or processing thousands of items?
                                                       │
                                    ┌──────────────────┴──────────────────┐
@@ -536,7 +536,7 @@ function ParentDashboard({ userId, theme }) {
 
 ### Quick Decision Guide: When to Use What?
 
-```
+```text
                         What are you trying to optimize?
                                        │
                       ┌────────────────┴────────────────┐

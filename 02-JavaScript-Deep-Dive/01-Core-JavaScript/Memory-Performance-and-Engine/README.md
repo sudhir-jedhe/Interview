@@ -54,7 +54,7 @@ flowchart LR
 8. [08-javascript-engine.md](02-Memory-and-GC/08-javascript-engine.md)
 9. [09-localstoragewithexpiry.md](02-Memory-and-GC/09-localstoragewithexpiry.md)
 10. [10-logout.md](02-Memory-and-GC/10-logout.md)
-- *…plus 21 more files inside [02-Memory-and-GC/](02-Memory-and-GC/)*
+- *…plus 21 more files inside [02-Memory-and-GC/](02-Memory-and-GC/README.md)*
 
 ### Lesson 3 — 03-Web-Performance
 - **Folder Guide:** [03-Web-Performance/README.md](03-Web-Performance/README.md)
@@ -76,7 +76,7 @@ flowchart LR
 3. [05-cors-alt1.md](04-CORS-and-Security/05-cors-alt1.md)
 4. [components_CORSExample.tsx](04-CORS-and-Security/components_CORSExample.tsx)
 5. [components_CORSExplainer.tsx](04-CORS-and-Security/components_CORSExplainer.tsx)
-- **Subfolders:** [02-what-is-cors-and-same-origin-policy/](04-CORS-and-Security/02-what-is-cors-and-same-origin-policy/) · [04-csrf/](04-CORS-and-Security/04-csrf/)
+- **Subfolders:** [02-what-is-cors-and-same-origin-policy/](04-CORS-and-Security/02-what-is-cors-and-same-origin-policy/README.md) · [04-csrf/](04-CORS-and-Security/04-csrf/README.md)
 
 ### Lesson 5 — memory-management-v8-internals
 - **Folder Guide:** [memory-management-v8-internals/README.md](memory-management-v8-internals/README.md)

@@ -336,8 +336,7 @@ Nested callbacks
 
 Long-running JS can block requests.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```text
 Worker Threads
@@ -346,9 +345,6 @@ Queues
 ```
 
 ***
-
-
-</details>
 
 # 12. What is REPL in Node.js?
 
@@ -527,17 +523,13 @@ These are very commonly asked in 5–10+ years interviews.
 
 # 16. What is the most popular Node.js framework used these days?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The most popular framework is:
 
 ```text
 Express.js
 ```
-
-
-</details>
 
 ### Why Express?
 

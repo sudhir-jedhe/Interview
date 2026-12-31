@@ -20,7 +20,7 @@ console.log(`Is ${inputNumber} an integer? ${isInteger}`);
 
 - **Output**:
 
-  ```
+  ```text
   Is 42 an integer? true
   ```
 
@@ -40,7 +40,7 @@ console.log(`Is ${inputNumber} an integer? ${isInteger}`);
 
 - **Output**:
 
-  ```
+  ```text
   Is 3.14 an integer? false
   ```
 
@@ -61,7 +61,7 @@ console.log(`Is ${inputNumber} a float? ${isFloat}`);
 
 - **Output**:
 
-  ```
+  ```text
   Is 123.456 a float? true
   ```
 
@@ -93,7 +93,7 @@ console.log(isFloat(null)); // false
 
 - **Outputs**:
 
-  ```
+  ```text
   isFloat(100); // false (100 is an integer)
   isFloat(100.1); // true (100.1 is a float)
   isFloat(null); // false (null is not a number)

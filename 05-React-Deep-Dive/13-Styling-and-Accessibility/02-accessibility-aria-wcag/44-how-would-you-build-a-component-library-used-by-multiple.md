@@ -6,7 +6,7 @@ Building a multi-team component library requires treating the library as an **in
 
 Avoid coupling opinionated CSS styles directly to primitive logic. Decouple into distinct architectural tiers:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │  Tier 3: Composed Patterns (DatePickers, DataGrids, Shell)  │
 ├─────────────────────────────────────────────────────────────┤

@@ -72,16 +72,12 @@ console.log(gcd(36, 60)); // Output: 12
 
 This method is the most efficient, as it reduces the problem size quickly.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 console.log(gcd(60, 15)); // Output: 15
 console.log(gcd(36, 60)); // Output: 12
 ```
-
-
-</details>
 
 ### Summary of Outputs
 

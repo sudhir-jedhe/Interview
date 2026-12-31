@@ -4,7 +4,7 @@ BigInt has special rules.
 
 JavaScript does not allow implicit mixing of BigInt and Number in arithmetic operations.
 
-```
+```js
 console.log(10n + 20n);
 // 30n
 
@@ -14,7 +14,7 @@ console.log(10n + 20);
 
 Explicit conversion is possible:
 
-```
+```js
 console.log(10n + BigInt(20));
 // 30n
 
@@ -24,7 +24,7 @@ console.log(Number(10n) + 20);
 
 Equality has different rules:
 
-```
+```js
 console.log(10n == 10);
 // true
 

@@ -8,7 +8,7 @@ When a state change occurred, React traversed the entire Virtual DOM tree synchr
 
 ## 1. The Core Architecture: Stack vs. Fiber
 
-```
+```text
 STACK RECONCILER (Pre-React 16)
 [ Main Thread ] ---> [ Synchronous Recursive Tree Traversal (Blocking) ] ---> [ Real DOM Update ]
                      (Cannot be interrupted — blocks user input & animations)
@@ -30,7 +30,7 @@ Every React element has a corresponding Fiber node. Together, they form a **sing
 2. **`sibling`:** Points to the next immediate sibling.
 3. **`return`:** Points back to the parent Fiber node (representing the stack frame to return to upon completion).
 
-```
+```text
                    [ App (Fiber) ]
                           │
                         child
@@ -52,7 +52,7 @@ Because traversal is driven by a linked list rather than recursive function call
 
 To make work interruptible without leaving the user interface in a partially updated, broken state, Fiber splits work into two distinct phases:
 
-```
+```text
 +-----------------------------------------------------------------------+
 | PHASE 1: RENDER / RECONCILIATION PHASE (Async & Interruptible)        |
 |                                                                       |

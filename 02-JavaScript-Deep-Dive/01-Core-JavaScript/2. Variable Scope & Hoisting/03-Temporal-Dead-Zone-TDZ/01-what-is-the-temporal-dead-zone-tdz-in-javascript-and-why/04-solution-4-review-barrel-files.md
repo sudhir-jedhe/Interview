@@ -4,7 +4,7 @@ A common source of unexpected circular dependencies in React projects is `index.
 
 For example:
 
-```
+```text
 // components/index.js
 export { default as UserList } from "./UserList.js";
 export { default as Dashboard } from "./Dashboard.js";
@@ -14,7 +14,7 @@ If `UserList.js` imports `Dashboard` through the barrel while `Dashboard.js` imp
 
 Prefer direct imports where appropriate:
 
-```
+```js
 import UserList from "./UserList.js";
 ```
 
@@ -30,7 +30,7 @@ I would first inspect the module dependency graph to identify circular imports.
 
 For example:
 
-```
+```text
 UserService.js
      |
      v

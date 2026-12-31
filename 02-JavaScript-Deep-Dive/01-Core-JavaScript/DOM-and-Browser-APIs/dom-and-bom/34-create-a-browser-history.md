@@ -515,7 +515,7 @@ The array and pointer approach is ideal for this interview problem because navig
 
 Use React Router rather than maintaining your own browser history.
 
-```javascript
+```jsx
 import {
   BrowserRouter,
   Routes,

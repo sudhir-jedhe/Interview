@@ -66,3 +66,4 @@ mostFrequent(people, p => p.age); // 30
 
 const nums = [1, 2, 3, 1, 2, 1];
 mostFrequent(nums); // 1
+```

@@ -6,7 +6,7 @@ An infinite loop happens when an effect updates state, that update causes a rend
 
 ### **Example: Missing dependency array**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -28,7 +28,7 @@ Why does it happen?
 
 ### **Example: Incorrect dependency**
 
-```javascript
+```jsx
 function Users() {
   const [users, setUsers] = useState([]);
 
@@ -46,7 +46,7 @@ Every update creates a new array reference, so the dependency changes again.
 
 **Approach 1: Avoid unnecessary effects**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -87,7 +87,7 @@ You don't need an effect to keep `fullName` synchronized with `firstName` and `l
 
 Suppose a tooltip must be positioned based on an element's dimensions.
 
-```javascript
+```jsx
 function Tooltip() {
   const ref = useRef(null);
   const [height, setHeight] = useState(0);
@@ -124,7 +124,7 @@ Common strategies:
 
 ### **Example: Context causing excessive re-renders**
 
-```javascript
+```jsx
 const AppContext = createContext(null);
 
 function AppProvider({ children }) {

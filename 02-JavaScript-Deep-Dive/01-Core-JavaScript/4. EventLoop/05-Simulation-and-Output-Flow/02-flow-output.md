@@ -15,18 +15,14 @@ setTimeout(function () {
 console.log(4);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 4
 3
 2
 ```
-
-
-</details>
 
 #### Explanation
 
@@ -52,16 +48,12 @@ setTimeout(function () {
 setTimeout(say, 2000, 4);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 - First: `1` is alerted immediately.
 - Then: `3` is alerted after 1 second.
 - After 2 seconds: `4` is alerted due to the `setTimeout(say, 2000, 4)`.
 - **The issue** is with `setTimeout(say(2), 5000)`. This will immediately call `say(2)` because of the parentheses, which is **not** the desired behavior. It should be `setTimeout(() => say(2), 5000)` to delay the call to `say(2)`.
-
-
-</details>
 
 #### Fixed Code
 
@@ -135,8 +127,7 @@ for (var i = 4; i >= 0; i--) {
 }
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 We need to swap the functions `a` and `b` so that `b` starts with `4` and goes down to `0`, while `a` starts from `0` and goes up to `4`.
 
@@ -159,9 +150,6 @@ for (var i = 0; i < 5; i++) {
 
 ---
 
-
-</details>
-
 ### 5. Recursive Stack Overflow Fix
 
 ```javascript
@@ -179,8 +167,7 @@ var nextListItem = function () {
 
 This recursive approach can cause a **stack overflow** if the list is too large, as each recursive call consumes stack space.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use **tail recursion** or an **iterative approach** to avoid deep recursion. One possible fix is to use a **setTimeout** or **Promise** to defer each iteration:
 
@@ -207,9 +194,6 @@ while (list.length > 0) {
 
 ---
 
-
-</details>
-
 ### 6. Output of Code with `Promise` and `setTimeout`
 
 ```javascript
@@ -222,19 +206,15 @@ while (list.length > 0) {
 })();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1
 5
 3
 4
 2
 ```
-
-
-</details>
 
 #### Explanation
 
@@ -404,8 +384,7 @@ console.log(4);
 
 Correct original answer
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1
@@ -426,9 +405,6 @@ Correct original answer
 **Senior interview point:**
 
 `setTimeout(callback, 0)` does not mean immediate execution. It means the callback becomes eligible after the minimum timer delay, subject to runtime scheduling and other work.
-
-
-</details>
 
 ## **2. Function invocation inside setTimeout**
 
@@ -639,8 +615,7 @@ for (var i = 0; i < 5; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 4
@@ -663,9 +638,6 @@ for (var i = 0; i < 5; i++) {
 - No asynchronous scheduling is involved.
 
 **Interview point:** The function names do not control execution order. The order of function calls and loop execution determines the output.
-
-
-</details>
 
 ## **5. Recursive stack overflow**
 
@@ -1268,8 +1240,7 @@ serialProcess(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 1 start
@@ -1284,9 +1255,6 @@ serialProcess(
 5 end
 Final results: [1, 4, 9, 16, 25]
 ```
-
-
-</details>
 
 ### **How does serial processing work?**
 

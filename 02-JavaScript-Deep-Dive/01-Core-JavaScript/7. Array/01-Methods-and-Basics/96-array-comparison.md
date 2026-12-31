@@ -690,13 +690,9 @@ For a senior React developer interview, focus on three things for every answer:
 
 ## **1. Why does JavaScript compare arrays by reference?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript arrays are objects. When we compare arrays using `===`, JavaScript checks whether both variables point to the same object in memory, not whether their elements are equal.
-
-
-</details>
 
 ### **Example**
 
@@ -740,13 +736,9 @@ If a parent creates a new array on every render, a memoized child may receive a 
 
 ## **2. What is the difference between shallow equality and deep equality?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Shallow equality compares the immediate values or references of elements. Deep equality recursively compares nested structures.
-
-
-</details>
 
 ### **Shallow comparison**
 
@@ -842,13 +834,9 @@ console.log(deepEqual(a, b)); // true
 
 ## **3. Why is **`JSON.stringify()`** not a reliable deep comparison?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `JSON.stringify()` converts supported JavaScript values into JSON text. It does not preserve every JavaScript type or every distinction between values.
-
-
-</details>
 
 ### **Problem 1: Undefined and null**
 
@@ -1212,13 +1200,9 @@ A pair-tracking structure records that a particular object from `a` was compared
 
 ## **7. What is the difference between **`Object.is()`** and **`===`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both compare values, but they behave differently for two special numeric cases: `NaN` and positive/negative zero.
-
-
-</details>
 
 ### **Example**
 
@@ -1275,13 +1259,9 @@ Object.is(0, -0);    // false
 
 ## **8. How do sparse arrays affect **`every()`** and **`map()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A sparse array contains empty slots, also called holes. These are different from elements explicitly containing `undefined`.
-
-
-</details>
 
 ### **Example**
 
@@ -1529,19 +1509,15 @@ This is still a simplified implementation for arrays and ordinary objects. It do
 
 ## **10. How does **`React.memo`** use shallow comparison?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `React.memo` is a higher-order component that can skip rendering a function component when its props have not changed according to its comparison function.
 
 By default, React compares each prop using `Object.is` semantics.
 
-
-</details>
-
 ### **Example without React.memo**
 
-```javascript
+```jsx
 function UserCard({ user }) {
     console.log("UserCard rendered");
 
@@ -1583,7 +1559,7 @@ However, in the previous parent example, the `user` object is recreated on every
 
 ### **Solution: useMemo**
 
-```javascript
+```jsx
 function Parent() {
     const [count, setCount] = React.useState(0);
 
@@ -1692,7 +1668,7 @@ const UserList = React.memo(function UserList({ users }) {
 
 Parent:
 
-```javascript
+```jsx
 function Parent() {
     const [users, setUsers] = React.useState([
         { id: 1, name: "John" },
@@ -2345,7 +2321,7 @@ The new object has a different reference, so React sees that prop as changed.
 
 Use stable references where appropriate:
 
-```javascript
+```jsx
 const product = useMemo(
     () => ({ id: 1, name: "Laptop" }),
     []
@@ -2886,7 +2862,7 @@ function areProductListPropsEqual(prev, next) {
 
 ### **Step 3: Use **`React.memo`
 
-```javascript
+```jsx
 import React, { useCallback } from "react";
 
 const ProductList = React.memo(
@@ -2931,7 +2907,7 @@ const ProductList = React.memo(
 
 ### **Step 4: Parent component**
 
-```javascript
+```jsx
 function ProductPage() {
     const [products, setProducts] = React.useState([
         {

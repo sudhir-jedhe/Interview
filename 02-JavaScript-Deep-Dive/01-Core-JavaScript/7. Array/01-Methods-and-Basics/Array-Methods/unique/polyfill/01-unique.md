@@ -41,7 +41,6 @@ const uniqueSquaredValues = getUniqueValuesInAllArrays(
 // Print the unique squared values.
 console.log(uniqueSquaredValues); // [1, 4, 9, 16, 25, 36, 49, 64, 81]
 
-
 ```
 
 ```js
@@ -89,8 +88,7 @@ const unique = [...new Set(arr)];
 console.log(unique);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5]
@@ -103,9 +101,6 @@ console.log(unique);
 ✅ Most commonly used
 
 ***
-
-
-</details>
 
 # 2. Using `filter()`
 
@@ -120,17 +115,13 @@ const unique = arr.filter(
 console.log(unique);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5]
 ```
 
 ***
-
-
-</details>
 
 # 3. Using `reduce()`
 
@@ -170,8 +161,7 @@ const uniqueNames = [
 console.log(uniqueNames);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -182,9 +172,6 @@ console.log(uniqueNames);
 ```
 
 ***
-
-
-</details>
 
 # 5. Unique Objects by ID
 
@@ -207,8 +194,7 @@ const users = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const uniqueUsers = Array.from(
@@ -223,11 +209,7 @@ const uniqueUsers = Array.from(
 console.log(uniqueUsers);
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -243,9 +225,6 @@ console.log(uniqueUsers);
 ```
 
 ***
-
-
-</details>
 
 # 6. Unique Objects Using `filter()`
 
@@ -383,8 +362,7 @@ const uniqueUsers = [
 console.log(uniqueUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -396,9 +374,6 @@ console.log(uniqueUsers);
 **Note:** The last duplicate wins.
 
 ***
-
-
-</details>
 
 ## Unique by `email`
 
@@ -456,8 +431,7 @@ const locations = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const uniqueLocations = [
@@ -472,11 +446,7 @@ const uniqueLocations = [
 console.log(uniqueLocations);
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -492,9 +462,6 @@ console.log(uniqueLocations);
 ```
 
 ***
-
-
-</details>
 
 # 2. Set vs Filter Performance
 
@@ -802,8 +769,7 @@ const uniqueUsers = [
 console.log(uniqueUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -823,9 +789,6 @@ console.log(uniqueUsers);
 ```
 
 ***
-
-
-</details>
 
 ## 2. Uniqueness with Complex Keys
 
@@ -870,8 +833,7 @@ const uniqueEmployees = [
 console.log(uniqueEmployees);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -889,9 +851,6 @@ console.log(uniqueEmployees);
 ```
 
 ***
-
-
-</details>
 
 ## Generic `uniqueBy` Utility
 
@@ -1164,8 +1123,7 @@ const users = [
 ];
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 const uniqueUsers = [
@@ -1180,11 +1138,7 @@ const uniqueUsers = [
 console.log(uniqueUsers);
 ```
 
-
-</details>
-
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1208,9 +1162,6 @@ console.log(uniqueUsers);
 ```
 
 ***
-
-
-</details>
 
 # Example 2: Unique by Multiple Deep Keys
 
@@ -1405,8 +1356,7 @@ const unique = [
 console.log(unique);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1426,9 +1376,6 @@ console.log(unique);
 ```
 
 ***
-
-
-</details>
 
 # React Example
 
@@ -1584,8 +1531,7 @@ const uniqueUsers = [
 console.log(uniqueUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -1613,9 +1559,6 @@ console.log(uniqueUsers);
 ```
 
 ***
-
-
-</details>
 
 # Generic Deep Path Helper
 

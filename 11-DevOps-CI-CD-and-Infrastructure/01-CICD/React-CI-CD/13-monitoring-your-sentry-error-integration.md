@@ -152,7 +152,7 @@ Sentry.init({
 
 ## Summary Monitoring Dashboard Checklist
 
-```
+```text
   1. Build Pipeline ──────► Source Maps Uploaded (Readable Stack Traces)
                                  │
   2. Runtime Engine ──────► Sentry Error Boundary + Interceptors

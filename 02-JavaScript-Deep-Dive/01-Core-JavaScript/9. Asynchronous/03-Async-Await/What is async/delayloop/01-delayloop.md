@@ -89,7 +89,7 @@ printy();
 
 ### **Expected Output (With 1 Second Delay):**
 
-```
+```text
 0
 1
 2

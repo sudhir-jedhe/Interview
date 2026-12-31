@@ -44,7 +44,7 @@ With three columns rendering in sequence, every single render pass logs `'recomp
 
 ## Fixed version
 
-```javascript
+```jsx
 import { createSelector } from '@reduxjs/toolkit';
 import { useSelector } from 'react-redux';
 import { useMemo } from 'react';

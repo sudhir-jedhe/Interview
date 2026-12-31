@@ -29,3 +29,4 @@ export const checkPasswordStrength = (password) => {
     return "strong";
   }
 };
+```

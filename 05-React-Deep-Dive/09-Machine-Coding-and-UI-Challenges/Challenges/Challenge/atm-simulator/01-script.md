@@ -130,7 +130,7 @@ ATMApplication
 
 This is a frontend learning simulation using local state, not a real banking transaction system.
 
-```javascript
+```jsx
 
 import React, { useState } from "react";
 
@@ -515,7 +515,7 @@ async function handleDeposit() {
 }
 ```
 
-```javascript
+```jsx
 <button
   disabled={isSubmitting}
   onClick={handleDeposit}

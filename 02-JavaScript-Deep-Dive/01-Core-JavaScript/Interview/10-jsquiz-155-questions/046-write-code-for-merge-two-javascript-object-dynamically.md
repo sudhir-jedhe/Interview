@@ -19,7 +19,7 @@ var address = {
 
 Write merge function which will take two object and add all the own property of second object into first object.
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 ```javascript
 merge(person, address);
@@ -52,6 +52,4 @@ function merge(toObj, fromObj) {
   }
 }
 ```
-
-</details>
 

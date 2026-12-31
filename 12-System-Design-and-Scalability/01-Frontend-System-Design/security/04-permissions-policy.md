@@ -8,7 +8,7 @@ Setting a strict **Permissions Policy** acts as a client-side circuit breaker: e
 
 ## 1. Permissions Policy Architecture & System Boundary
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                   PERMISSIONS POLICY CONTROL BOUNDARIES                      │
 │                                                                             │

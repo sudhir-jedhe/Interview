@@ -581,8 +581,7 @@ function* generateEvenNumbers() {
 console.log([...generateEvenNumbers()]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
@@ -594,9 +593,6 @@ console.log([...generateEvenNumbers()]);
 - `yield` returns one value at a time.
 - `i += 2` generates only even numbers.
 - The generator pauses after each `yield`.
-
-
-</details>
 
 # **2. Iterable object from 1 to 5 without a generator**
 
@@ -626,8 +622,7 @@ const numbers = {
 console.log([...numbers]);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5]
@@ -641,9 +636,6 @@ console.log([...numbers]);
 4. `done: true` means iteration has finished.
 
 This demonstrates the iterator protocol without using `function*`.
-
-
-</details>
 
 # **3. Reusable Fibonacci iterable**
 
@@ -674,8 +666,7 @@ for (const value of fibonacci) {
 console.log(firstTen);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
@@ -703,9 +694,6 @@ console.log(getFirstFive(fibonacci));
 console.log(getFirstFive(fibonacci));
 // [0, 1, 1, 2, 3]
 ```
-
-
-</details>
 
 # **4. Implement **`take(iterable, count)`
 

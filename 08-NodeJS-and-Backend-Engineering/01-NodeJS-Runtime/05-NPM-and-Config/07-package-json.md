@@ -45,7 +45,7 @@ The `package.json` file in JavaScript projects, especially those using Node.js o
 
 The versioning in `package.json` follows **Semantic Versioning (SemVer)**, which consists of three parts:
 
-```
+```text
 MAJOR.MINOR.PATCH
 ```
 

@@ -561,8 +561,7 @@ clone[0].profile.city = "Mumbai";
 setUsers(clone);
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The spread operator only performs a **shallow copy** of the array. The nested `profile` object remains shared between the original state and the cloned array. Mutating `profile.city` mutates the existing React state directly, which can lead to unpredictable UI behaviour and memoisation issues.
 
@@ -585,9 +584,6 @@ setUsers(prev =>
 ```
 
 ***
-
-
-</details>
 
 # Senior React Best Practices Cheat Sheet
 
@@ -822,7 +818,7 @@ React.memo detects change.
 
 ### Parent
 
-```javascript
+```jsx
 function Dashboard() {
   const [user, setUser] = useState({
     name: "Sudhir"

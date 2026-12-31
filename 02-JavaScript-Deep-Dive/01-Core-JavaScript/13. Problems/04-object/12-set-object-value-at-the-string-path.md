@@ -155,3 +155,4 @@ const obj = {};
 set(obj, 'a.b.c', 123);
 
 console.log(obj); // { a: { b: { c: 123 } } }
+```

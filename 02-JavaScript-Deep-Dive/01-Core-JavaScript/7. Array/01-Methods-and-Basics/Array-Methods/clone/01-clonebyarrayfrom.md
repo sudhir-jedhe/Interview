@@ -15,17 +15,13 @@ console.log(clonedArr);
 * It performs a **shallow copy**.
 * Changes to `clonedArr` will not affect `arr` (for primitive values).
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 24, 5, 6, 7, 8, 9]
 ```
 
 ***
-
-
-</details>
 
 ### Example 2: Cloning and Transforming Elements
 
@@ -56,17 +52,13 @@ For each element:
 * `4 → 8`
 * `5 → 10`
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [2, 4, 6, 8, 10]
 ```
 
 ***
-
-
-</details>
 
 ### Equivalent Using `map()`
 

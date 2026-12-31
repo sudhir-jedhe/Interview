@@ -28,3 +28,4 @@ function canBeSumofConsec(n) {
 
 let n = 15;
 document.write(canBeSumofConsec(n) ? "true" : "false");
+```

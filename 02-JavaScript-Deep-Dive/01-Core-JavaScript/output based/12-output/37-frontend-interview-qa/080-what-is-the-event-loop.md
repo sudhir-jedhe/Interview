@@ -6,7 +6,7 @@ JavaScript is a single-threaded runtime with a single call stack. The **Event Lo
 
 Its core job is straightforward: **monitor the Call Stack**. When the Call Stack is completely empty, it takes tasks from the queues and pushes them onto the Call Stack to execute.
 
-```
+```js
        +---------------------------------------------+
        |                  CALL STACK                 |
        |  (Executes functions synchronously LIFO)    |

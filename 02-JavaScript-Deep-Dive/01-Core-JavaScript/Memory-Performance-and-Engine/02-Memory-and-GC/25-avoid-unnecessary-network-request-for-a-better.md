@@ -141,7 +141,7 @@ elements.forEach((el, index) => {
 
 This statement needs an important distinction.
 
-```javascript
+```jsx
 <Child style={{ margin: 0 }} onClick={() => handleClick()} />
 ```
 
@@ -219,7 +219,7 @@ These are important topics missing from your original notes.
 
 Consider a search page with 10,000 products.
 
-```javascript
+```jsx
 function ProductPage({ products }) {
   const [search, setSearch] = useState("");
 
@@ -255,7 +255,7 @@ function ProductPage({ products }) {
 
 ### **Improved implementation**
 
-```javascript
+```jsx
 import React, {
   useMemo,
   useState,

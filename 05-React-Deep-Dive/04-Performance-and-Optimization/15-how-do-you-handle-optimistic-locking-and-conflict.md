@@ -7,7 +7,7 @@ Handling multi-tab draft editing without losing data requires two coordinated la
 
 ### Architecture & Conflict Flow
 
-```
+```text
 [Tab A]                                          [Server / Redis / DB]                                     [Tab B]
    │                                                       │                                                  │
    ├── (1) Autosaves: { version: 1, text: "Alpha" } ──────▶│ (Version check: 1 === 1 ✅)                      │

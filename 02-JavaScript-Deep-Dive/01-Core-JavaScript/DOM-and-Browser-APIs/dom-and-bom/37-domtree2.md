@@ -116,8 +116,7 @@ vDocument.appendChild(body);
 console.log(vDocument.render());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```html
 <html>
@@ -138,9 +137,6 @@ console.log(vDocument.render());
 This code dynamically constructs the virtual DOM tree and generates cleanly formatted HTML as a string.
 
 *****************
-
-
-</details>
 
 # `domTree1.md`** vs **`domTree2.md`** – Detailed Code Review**
 

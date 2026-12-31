@@ -78,3 +78,4 @@ const k = 2;
 const kMostFrequent = 
  frequentElements(arr, k); 
 console.log(...kMostFrequent);
+```

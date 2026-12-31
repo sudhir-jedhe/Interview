@@ -12,7 +12,7 @@ A React component can re-render when:
 
 Example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

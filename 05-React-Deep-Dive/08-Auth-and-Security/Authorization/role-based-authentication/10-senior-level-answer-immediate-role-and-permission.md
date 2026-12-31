@@ -282,7 +282,7 @@ const refreshAuthorizationContext = async () => {
 
 The UI automatically updates:
 
-```javascript
+```jsx
 {permissions.includes("users:update") && (
   <button onClick={updateUser}>
     Update User

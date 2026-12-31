@@ -560,75 +560,51 @@ For production applications, TypeScript, runtime schema validation libraries suc
 
 **1. What is the output of typeof null?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 "object". This is a historical JavaScript behavior.
 
 Hide answer
 
-
-</details>
-
 **2. What is the difference between typeof and instanceof?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 typeof checks primitive categories and functions. instanceof checks whether a constructor's prototype appears in an object's prototype chain.
 
 Hide answer
 
-
-</details>
-
 **3. Why should we use Array.isArray() instead of typeof?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because typeof [] returns "object", whereas Array.isArray([]) returns true.
 
 Hide answer
 
-
-</details>
-
 **4. How do you check NaN correctly?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use Number.isNaN(value). Unlike global isNaN(), it does not coerce non-number values.
 
 Hide answer
 
-
-</details>
-
 **5. Is an array a primitive or non-primitive?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 An array is a non-primitive reference value and is an object.
 
 Hide answer
 
-
-</details>
-
 **6. Is a function an object in JavaScript?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Functions are objects in the broader language model, but typeof identifies callable values as function.
 
 Hide answer
-
-
-</details>
 
 **7. How do you check whether a value is a plain object?**
 
@@ -636,39 +612,27 @@ Show answer
 
 **8. Can instanceof identify objects created in another iframe?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Not reliably. Different realms have different constructor identities and prototypes.
 
 Hide answer
 
-
-</details>
-
 **9. What is the difference between == and === when checking null?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 null == undefined is true, whereas null === undefined is false.
 
 Hide answer
 
-
-</details>
-
 **10. Can typeof distinguish Date, Map, Set and Array?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. All return "object". Use appropriate specific checks.
 
 Hide answer
-
-
-</details>
 
 ## **8. Quick revision cheat sheet**
 

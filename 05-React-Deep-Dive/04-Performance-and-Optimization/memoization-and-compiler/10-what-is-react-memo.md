@@ -231,7 +231,7 @@ If a component's props change on almost every render (or if props contain unstab
 
 $$\text{Total Cost} = \text{Cost of Prop Equality Check} + \text{Cost of Full Re-render}$$
 
-```
+```text
                 Parent Renders
                       │
                       ▼

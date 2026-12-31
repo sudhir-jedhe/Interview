@@ -32,7 +32,7 @@ A component re-render does not necessarily mean its DOM is updated.
 
 **Problem:** A parent component updates, causing its children to render again.
 
-```javascript
+```jsx
 function App() {
   const [cart, setCart] = useState([]);
 
@@ -50,7 +50,7 @@ Adding a product updates `App`, so React executes the child components again.
 
 **Solution 1: Move state closer to where it is needed.**
 
-```javascript
+```jsx
 function App() {
   return (
     <>

@@ -1103,15 +1103,11 @@ Examples:
 
 How do you apply DRY in React?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 > I apply DRY by extracting common functionality into reusable components, custom hooks, utility functions, context providers, and service layers. For example, instead of duplicating API loading/error handling logic across pages, I create a `useApi` custom hook. Instead of creating multiple tables or forms, I use configurable reusable components. This improves maintainability, consistency, and reduces bugs across large React applications.
 
 ***
-
-
-</details>
 
 # Quick DRY Checklist for React
 

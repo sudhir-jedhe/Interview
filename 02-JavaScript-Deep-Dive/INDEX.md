@@ -8,32 +8,32 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-Core-JavaScript](01-Core-JavaScript/) | 6,036 | 5,135 | 85% |
-| [02-TMG-JS-Bundle](02-TMG-JS-Bundle/) | 1 | 0 | 0% |
-| [03-Interview-Guides](03-Interview-Guides/) | 263 | 241 | 92% |
-| [04-Advanced-Patterns](04-Advanced-Patterns/) | 7 | 5 | 71% |
+| [01-Core-JavaScript](01-Core-JavaScript/README.md) | 6,036 | 5,135 | 85% |
+| [02-TMG-JS-Bundle](02-TMG-JS-Bundle/README.md) | 1 | 0 | 0% |
+| [03-Interview-Guides](03-Interview-Guides/README.md) | 263 | 241 | 92% |
+| [04-Advanced-Patterns](04-Advanced-Patterns/README.md) | 7 | 5 | 71% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 91 | JavaScript Deep Dive — Master Cheat Sheet |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/1.%20Introduction/00-CHEAT-SHEET.md) | ✅ | 28 | Chapter 1: JavaScript Introduction & Runtime — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 92 | JavaScript Deep Dive — Master Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/1.%20Introduction/00-CHEAT-SHEET.md) | ✅ | 30 | Chapter 1: JavaScript Introduction & Runtime — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-what-is-javascript.md](01-Core-JavaScript/1.%20Introduction/01-what-is-javascript.md) | — | 33 | Core Roles in Web Development |
 | `01-Core-JavaScript` | [02-basic-javascript-syntax-variables-and-data-types-with.md](01-Core-JavaScript/1.%20Introduction/02-basic-javascript-syntax-variables-and-data-types-with.md) | ✅ | 112 | Basic Syntax |
 | `01-Core-JavaScript` | [03-javascript-vs-typescript.md](01-Core-JavaScript/1.%20Introduction/03-javascript-vs-typescript.md) | ✅ | 70 | Type System (Dynamic vs. Static) |
 | `01-Core-JavaScript` | [04-static-typing.md](01-Core-JavaScript/1.%20Introduction/04-static-typing.md) | ✅ | 99 | Core Comparison |
-| `01-Core-JavaScript` | [05-index.md](01-Core-JavaScript/1.%20Introduction/05-index.md) | ✅ | 385 | JavaScript Code Review – Strings, Arithmetic, Even/Odd & Prime Numbers |
+| `01-Core-JavaScript` | [05-index.md](01-Core-JavaScript/1.%20Introduction/05-index.md) | ✅ | 372 | JavaScript Code Review – Strings, Arithmetic, Even/Odd & Prime Numbers |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/1.%20Introduction/README.md) | ✅ | 40 | JavaScript Tutorial — Chapter 1: JavaScript Introduction & Runtime |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/10.%20Closures/00-CHEAT-SHEET.md) | ✅ | 32 | Chapter 10: Closures, Lexical Scope & Memory — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/10.%20Closures/00-CHEAT-SHEET.md) | ✅ | 34 | Chapter 10: Closures, Lexical Scope & Memory — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-what-is-closure-what-are-advantages-and-disadvantages.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/01-what-is-closure-what-are-advantages-and-disadvantages.md) | ✅ | 86 | What is closure . What are advantages and disadvantages, code snippets |
-| `01-Core-JavaScript` | [02-what-is-closure.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/02-what-is-closure.md) | ✅ | 1,683 | What is Closure in JavaScript? |
+| `01-Core-JavaScript` | [02-what-is-closure.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/02-what-is-closure.md) | ✅ | 1,591 | What is Closure in JavaScript? |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/00-problem-statement.md) | ✅ | 30 | Setup Code Example |
 | `01-Core-JavaScript` | [01-method-1-inspecting-via-the-console-scopes.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/01-method-1-inspecting-via-the-console-scopes.md) | ✅ | 36 | Method 1: Inspecting via the Console ([[Scopes]]) |
 | `01-Core-JavaScript` | [02-method-2-inspecting-via-the-sources-panel.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/02-method-2-inspecting-via-the-sources-panel.md) | ✅ | 31 | Method 2: Inspecting via the Sources Panel (Live Scope Chain) |
 | `01-Core-JavaScript` | [03-method-3-auditing-retained-closures-in-memory.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/03-method-3-auditing-retained-closures-in-memory.md) | — | 11 | Method 3: Auditing Retained Closures in Memory Heap Snapshots |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/03-inspect-closures-and-scopes-in-chrome-devtools/README.md) | — | 12 | 03-inspect-closures-and-scopes-in-chrome-devtools — Multiple Solutions (3 Approaches) |
-| `01-Core-JavaScript` | [04-privatecounter.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/04-privatecounter.md) | ✅ | 105 | Explanation of the Code |
+| `01-Core-JavaScript` | [04-privatecounter.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/04-privatecounter.md) | ✅ | 101 | Explanation of the Code |
 | `01-Core-JavaScript` | [05-counter.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/05-counter.md) | ✅ | 120 | Explanation of the Code |
 | `01-Core-JavaScript` | [06-javascript-closure-vs-bind-method.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/06-javascript-closure-vs-bind-method.md) | ✅ | 245 | JavaScript Closure vs bind() Method |
 | `01-Core-JavaScript` | [07-closure-works.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/07-closure-works.md) | ✅ | 234 | Core Principles |
@@ -48,9 +48,9 @@
 | `01-Core-JavaScript` | [13-interview.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/13-interview.md) | ✅ | 793 | What is a closure in JavaScript? |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/10.%20Closures/01-Core-Concepts-and-Internals/README.md) | — | 27 | Core Concepts and Internals |
 | `01-Core-JavaScript` | [1.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/1.md) | ✅ | 78 | First Example - add(x) with Closure: |
-| `01-Core-JavaScript` | [2.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/2.md) | ✅ | 68 | Explanation of the Example |
-| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/3.md) | ✅ | 63 | Explanation of the Example |
-| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/4.md) | ✅ | 414 | How Closures Work in Memory |
+| `01-Core-JavaScript` | [2.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/2.md) | ✅ | 64 | Explanation of the Example |
+| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/3.md) | ✅ | 59 | Explanation of the Example |
+| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/4.md) | ✅ | 391 | How Closures Work in Memory |
 | `01-Core-JavaScript` | [5.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/5.md) | ✅ | 124 | Basic State Encapsulation (Private Counter) |
 | `01-Core-JavaScript` | [6.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/6.md) | ✅ | 188 | Interval / Timer Inside useEffect (Empty Dependency Array) |
 | `01-Core-JavaScript` | [7.md](01-Core-JavaScript/10.%20Closures/02-Numbered-Examples/7.md) | ✅ | 114 | How Compilation Works Under the Hood |
@@ -65,7 +65,7 @@
 | `01-Core-JavaScript` | [06-how-do-you-profile-class-memory-allocations-and-closure.md](01-Core-JavaScript/10.%20Closures/03-Patterns-and-Memory/06-how-do-you-profile-class-memory-allocations-and-closure.md) | ✅ | 150 | Key Concepts: Shallow Size vs. Retained Size |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/10.%20Closures/03-Patterns-and-Memory/README.md) | — | 16 | Patterns and Memory |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/10.%20Closures/README.md) | ✅ | 75 | JavaScript Tutorial — Chapter 10: Closures, Lexical Scope & Memory |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/11.%20Operators/00-CHEAT-SHEET.md) | ✅ | 26 | Chapter 11: Operators, Short-Circuiting & Bitwise — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/11.%20Operators/00-CHEAT-SHEET.md) | ✅ | 28 | Chapter 11: Operators, Short-Circuiting & Bitwise — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-double-not-operator.md](01-Core-JavaScript/11.%20Operators/01-Logical-and-Comparison/01-double-not-operator.md) | ✅ | 78 | Example of falsy values |
 | `01-Core-JavaScript` | [02-logical-or-operator.md](01-Core-JavaScript/11.%20Operators/01-Logical-and-Comparison/02-logical-or-operator.md) | ✅ | 88 | Key Features of the // Operator |
 | `01-Core-JavaScript` | [03-logicaloperator.md](01-Core-JavaScript/11.%20Operators/01-Logical-and-Comparison/03-logicaloperator.md) | ✅ | 82 | Comparison between ?? and //: |
@@ -79,233 +79,233 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/11.%20Operators/02-Bitwise-and-Shifts/README.md) | — | 15 | Bitwise and Shifts |
 | `01-Core-JavaScript` | [01-how-to-evaluate-multiple-expressions-in-one-line.md](01-Core-JavaScript/11.%20Operators/03-typeof-and-Misc/01-how-to-evaluate-multiple-expressions-in-one-line.md) | ✅ | 94 | How to evaluate multiple expressions in one line? |
 | `01-Core-JavaScript` | [02-typeof.md](01-Core-JavaScript/11.%20Operators/03-typeof-and-Misc/02-typeof.md) | ✅ | 140 | Primitive Types Functions |
-| `01-Core-JavaScript` | [03-comma.md](01-Core-JavaScript/11.%20Operators/03-typeof-and-Misc/03-comma.md) | ✅ | 224 | The first code snippet |
+| `01-Core-JavaScript` | [03-comma.md](01-Core-JavaScript/11.%20Operators/03-typeof-and-Misc/03-comma.md) | ✅ | 220 | The first code snippet |
 | `01-Core-JavaScript` | [04-typeof-operator.md](01-Core-JavaScript/11.%20Operators/03-typeof-and-Misc/04-typeof-operator.md) | ✅ | 275 | The typeof Operator |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/11.%20Operators/README.md) | ✅ | 60 | JavaScript Tutorial — Chapter 11: Operators, Short-Circuiting & Bitwise |
 | `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/13.%20Problems/00-CHEAT-SHEET.md) | — | 16 | JavaScript Coding Problems Bank — Quick Cheat Sheet |
-| `01-Core-JavaScript` | [001-delete-the-first-element-of-array-without-using-shift.md](01-Core-JavaScript/13.%20Problems/01-array/001-delete-the-first-element-of-array-without-using-shift.md) | ✅ | 30 | delete-the-first-element-of-array-without-using-shift |
-| `01-Core-JavaScript` | [002-firstnonrepeatcharacter.md](01-Core-JavaScript/13.%20Problems/01-array/002-firstnonrepeatcharacter.md) | ✅ | 30 | firstNonRepeatCharacter |
-| `01-Core-JavaScript` | [003-first-n-number-of-elements-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/003-first-n-number-of-elements-from-an-array.md) | ✅ | 41 | first-n-number-of-elements-from-an-array |
-| `01-Core-JavaScript` | [004-first-non-null-undefined-argument.md](01-Core-JavaScript/13.%20Problems/01-array/004-first-non-null-undefined-argument.md) | ✅ | 83 | first-non-null-undefined-argument |
-| `01-Core-JavaScript` | [005-find-first-or-last-occurrence-of-a-given-number-in-a.md](01-Core-JavaScript/13.%20Problems/01-array/005-find-first-or-last-occurrence-of-a-given-number-in-a.md) | ✅ | 150 | find-first-or-last-occurrence-of-a-given-number-in-a-sorted-array |
-| `01-Core-JavaScript` | [006-find-all-unique-paths-in-a-grid.md](01-Core-JavaScript/13.%20Problems/01-array/006-find-all-unique-paths-in-a-grid.md) | ✅ | 11 | find-all-unique-paths-in-a-grid |
-| `01-Core-JavaScript` | [007-intersection-not-common.md](01-Core-JavaScript/13.%20Problems/01-array/007-intersection-not-common.md) | ✅ | 14 | intersection not common |
-| `01-Core-JavaScript` | [008-truncate-array.md](01-Core-JavaScript/13.%20Problems/01-array/008-truncate-array.md) | ✅ | 21 | truncate array |
-| `01-Core-JavaScript` | [009-leapyear.md](01-Core-JavaScript/13.%20Problems/01-array/009-leapyear.md) | ✅ | 25 | leapYear |
-| `01-Core-JavaScript` | [010-array-includes-value.md](01-Core-JavaScript/13.%20Problems/01-array/010-array-includes-value.md) | ✅ | 18 | array-includes-value |
-| `01-Core-JavaScript` | [011-removevalues.md](01-Core-JavaScript/13.%20Problems/01-array/011-removevalues.md) | ✅ | 19 | removeValues |
-| `01-Core-JavaScript` | [012-elements-of-one-array-which-are-not-present-in-another.md](01-Core-JavaScript/13.%20Problems/01-array/012-elements-of-one-array-which-are-not-present-in-another.md) | ✅ | 23 | elements-of-one-array-which-are-not-present-in-another-array |
-| `01-Core-JavaScript` | [013-remove-a-property-from-javascript-object.md](01-Core-JavaScript/13.%20Problems/01-array/013-remove-a-property-from-javascript-object.md) | ✅ | 26 | remove-a-property-from-javascript-object |
-| `01-Core-JavaScript` | [014-format-a-phone-number-in-human-readable.md](01-Core-JavaScript/13.%20Problems/01-array/014-format-a-phone-number-in-human-readable.md) | ✅ | 29 | format-a-phone-number-in-human-readable |
-| `01-Core-JavaScript` | [015-remove-specific-elements-from-the-left-of-a-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/015-remove-specific-elements-from-the-left-of-a-given-array.md) | ✅ | 20 | remove specific elements from the left of a given array of elements |
-| `01-Core-JavaScript` | [016-mostcommon.md](01-Core-JavaScript/13.%20Problems/01-array/016-mostcommon.md) | ✅ | 28 | mostCommon |
-| `01-Core-JavaScript` | [017-offset-array-elements.md](01-Core-JavaScript/13.%20Problems/01-array/017-offset-array-elements.md) | ✅ | 15 | offset-array-elements |
-| `01-Core-JavaScript` | [018-filter-array-based-on-the-key-and-value.md](01-Core-JavaScript/13.%20Problems/01-array/018-filter-array-based-on-the-key-and-value.md) | ✅ | 28 | Filter array based on the key and value |
-| `01-Core-JavaScript` | [019-print-all-the-unique-2-digit-combinations-of-given-numbers.md](01-Core-JavaScript/13.%20Problems/01-array/019-print-all-the-unique-2-digit-combinations-of-given-numbers.md) | ✅ | 42 | print-all-the-unique-2-digit-combinations-of-given-numbers |
-| `01-Core-JavaScript` | [020-sortedindex.md](01-Core-JavaScript/13.%20Problems/01-array/020-sortedindex.md) | ✅ | 27 | sortedIndex |
+| `01-Core-JavaScript` | [001-delete-the-first-element-of-array-without-using-shift.md](01-Core-JavaScript/13.%20Problems/01-array/001-delete-the-first-element-of-array-without-using-shift.md) | ✅ | 31 | delete-the-first-element-of-array-without-using-shift |
+| `01-Core-JavaScript` | [002-firstnonrepeatcharacter.md](01-Core-JavaScript/13.%20Problems/01-array/002-firstnonrepeatcharacter.md) | ✅ | 31 | firstNonRepeatCharacter |
+| `01-Core-JavaScript` | [003-first-n-number-of-elements-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/003-first-n-number-of-elements-from-an-array.md) | ✅ | 42 | first-n-number-of-elements-from-an-array |
+| `01-Core-JavaScript` | [004-first-non-null-undefined-argument.md](01-Core-JavaScript/13.%20Problems/01-array/004-first-non-null-undefined-argument.md) | ✅ | 84 | first-non-null-undefined-argument |
+| `01-Core-JavaScript` | [005-find-first-or-last-occurrence-of-a-given-number-in-a.md](01-Core-JavaScript/13.%20Problems/01-array/005-find-first-or-last-occurrence-of-a-given-number-in-a.md) | ✅ | 151 | find-first-or-last-occurrence-of-a-given-number-in-a-sorted-array |
+| `01-Core-JavaScript` | [006-find-all-unique-paths-in-a-grid.md](01-Core-JavaScript/13.%20Problems/01-array/006-find-all-unique-paths-in-a-grid.md) | ✅ | 12 | find-all-unique-paths-in-a-grid |
+| `01-Core-JavaScript` | [007-intersection-not-common.md](01-Core-JavaScript/13.%20Problems/01-array/007-intersection-not-common.md) | ✅ | 15 | intersection not common |
+| `01-Core-JavaScript` | [008-truncate-array.md](01-Core-JavaScript/13.%20Problems/01-array/008-truncate-array.md) | ✅ | 22 | truncate array |
+| `01-Core-JavaScript` | [009-leapyear.md](01-Core-JavaScript/13.%20Problems/01-array/009-leapyear.md) | ✅ | 26 | leapYear |
+| `01-Core-JavaScript` | [010-array-includes-value.md](01-Core-JavaScript/13.%20Problems/01-array/010-array-includes-value.md) | ✅ | 19 | array-includes-value |
+| `01-Core-JavaScript` | [011-removevalues.md](01-Core-JavaScript/13.%20Problems/01-array/011-removevalues.md) | ✅ | 20 | removeValues |
+| `01-Core-JavaScript` | [012-elements-of-one-array-which-are-not-present-in-another.md](01-Core-JavaScript/13.%20Problems/01-array/012-elements-of-one-array-which-are-not-present-in-another.md) | ✅ | 24 | elements-of-one-array-which-are-not-present-in-another-array |
+| `01-Core-JavaScript` | [013-remove-a-property-from-javascript-object.md](01-Core-JavaScript/13.%20Problems/01-array/013-remove-a-property-from-javascript-object.md) | ✅ | 27 | remove-a-property-from-javascript-object |
+| `01-Core-JavaScript` | [014-format-a-phone-number-in-human-readable.md](01-Core-JavaScript/13.%20Problems/01-array/014-format-a-phone-number-in-human-readable.md) | ✅ | 30 | format-a-phone-number-in-human-readable |
+| `01-Core-JavaScript` | [015-remove-specific-elements-from-the-left-of-a-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/015-remove-specific-elements-from-the-left-of-a-given-array.md) | ✅ | 21 | remove specific elements from the left of a given array of elements |
+| `01-Core-JavaScript` | [016-mostcommon.md](01-Core-JavaScript/13.%20Problems/01-array/016-mostcommon.md) | ✅ | 29 | mostCommon |
+| `01-Core-JavaScript` | [017-offset-array-elements.md](01-Core-JavaScript/13.%20Problems/01-array/017-offset-array-elements.md) | ✅ | 16 | offset-array-elements |
+| `01-Core-JavaScript` | [018-filter-array-based-on-the-key-and-value.md](01-Core-JavaScript/13.%20Problems/01-array/018-filter-array-based-on-the-key-and-value.md) | ✅ | 29 | Filter array based on the key and value |
+| `01-Core-JavaScript` | [019-print-all-the-unique-2-digit-combinations-of-given-numbers.md](01-Core-JavaScript/13.%20Problems/01-array/019-print-all-the-unique-2-digit-combinations-of-given-numbers.md) | ✅ | 43 | print-all-the-unique-2-digit-combinations-of-given-numbers |
+| `01-Core-JavaScript` | [020-sortedindex.md](01-Core-JavaScript/13.%20Problems/01-array/020-sortedindex.md) | ✅ | 28 | sortedIndex |
 | `01-Core-JavaScript` | [021-merge-two-arrays-and-remove-duplicate-items-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/021-merge-two-arrays-and-remove-duplicate-items-in-javascript.md) | ✅ | 28 | merge two arrays and remove duplicate items in JavaScript |
-| `01-Core-JavaScript` | [022-matrix-in-zigzag-format.md](01-Core-JavaScript/13.%20Problems/01-array/022-matrix-in-zigzag-format.md) | ✅ | 39 | matrix-in-zigzag-format |
-| `01-Core-JavaScript` | [023-returns-a-passed-string-with-letters-in-alphabetical-order.md](01-Core-JavaScript/13.%20Problems/01-array/023-returns-a-passed-string-with-letters-in-alphabetical-order.md) | ✅ | 22 | returns-a-passed-string-with-letters-in-alphabetical-order |
-| `01-Core-JavaScript` | [024-sortascendingbydate.md](01-Core-JavaScript/13.%20Problems/01-array/024-sortascendingbydate.md) | ✅ | 23 | sortAscendingByDate |
-| `01-Core-JavaScript` | [025-lcm.md](01-Core-JavaScript/13.%20Problems/01-array/025-lcm.md) | ✅ | 37 | let lcm = (n1, n2) => { |
-| `01-Core-JavaScript` | [026-check-number-can-expressed-sum-consecutive-numbers.md](01-Core-JavaScript/13.%20Problems/01-array/026-check-number-can-expressed-sum-consecutive-numbers.md) | ✅ | 31 | check-number-can-expressed-sum-consecutive-numbers |
-| `01-Core-JavaScript` | [027-number-is-prime-or-not.md](01-Core-JavaScript/13.%20Problems/01-array/027-number-is-prime-or-not.md) | ✅ | 42 | number-is-prime-or-not |
-| `01-Core-JavaScript` | [028-longest-array-element.md](01-Core-JavaScript/13.%20Problems/01-array/028-longest-array-element.md) | ✅ | 19 | longest-array-element |
-| `01-Core-JavaScript` | [029-minimum-steps-to-convert-x-to-y-by-repeated-division-and.md](01-Core-JavaScript/13.%20Problems/01-array/029-minimum-steps-to-convert-x-to-y-by-repeated-division-and.md) | ✅ | 37 | minimum-steps-to-convert-x-to-y-by-repeated-division-and-multiplication |
-| `01-Core-JavaScript` | [030-remove-all-occurrences-of-a-character-in-a-string.md](01-Core-JavaScript/13.%20Problems/01-array/030-remove-all-occurrences-of-a-character-in-a-string.md) | ✅ | 31 | remove-all-occurrences-of-a-character-in-a-string |
-| `01-Core-JavaScript` | [031-digitalroot.md](01-Core-JavaScript/13.%20Problems/01-array/031-digitalroot.md) | ✅ | 36 | digitalRoot |
-| `01-Core-JavaScript` | [032-get-character-of-specific-position.md](01-Core-JavaScript/13.%20Problems/01-array/032-get-character-of-specific-position.md) | ✅ | 35 | get-character-of-specific-position |
-| `01-Core-JavaScript` | [033-min-flips-of-continuous-characters-to-make-all-characters.md](01-Core-JavaScript/13.%20Problems/01-array/033-min-flips-of-continuous-characters-to-make-all-characters.md) | ✅ | 37 | min-flips-of-continuous-characters-to-make-all-characters-same-in-a-string |
-| `01-Core-JavaScript` | [034-find-non-duplicate-number-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/034-find-non-duplicate-number-in-an-array.md) | ✅ | 45 | find-non-duplicate-number-in-an-array |
-| `01-Core-JavaScript` | [035-comman-element-in-array.md](01-Core-JavaScript/13.%20Problems/01-array/035-comman-element-in-array.md) | ✅ | 33 | comman element in array |
-| `01-Core-JavaScript` | [036-get-the-last-item-of-javascript-object.md](01-Core-JavaScript/13.%20Problems/01-array/036-get-the-last-item-of-javascript-object.md) | ✅ | 46 | get-the-last-item-of-javascript-object |
-| `01-Core-JavaScript` | [037-perfectsquare.md](01-Core-JavaScript/13.%20Problems/01-array/037-perfectsquare.md) | ✅ | 40 | perfectSquare |
-| `01-Core-JavaScript` | [038-markov-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/038-markov-matrix.md) | ✅ | 55 | markov-matrix |
-| `01-Core-JavaScript` | [039-total-number-of-subsets-in-which-the-product-of-the.md](01-Core-JavaScript/13.%20Problems/01-array/039-total-number-of-subsets-in-which-the-product-of-the.md) | ✅ | 40 | total-number-of-subsets-in-which-the-product-of-the-elements-is-even |
-| `01-Core-JavaScript` | [040-remove-multiple-elements-from-array-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/040-remove-multiple-elements-from-array-in-javascript.md) | ✅ | 49 | remove-multiple-elements-from-array-in-javascript |
-| `01-Core-JavaScript` | [041-minimum-sum-choosing-minimum-pairs-array.md](01-Core-JavaScript/13.%20Problems/01-array/041-minimum-sum-choosing-minimum-pairs-array.md) | ✅ | 35 | minimum-sum-choosing-minimum-pairs-array |
-| `01-Core-JavaScript` | [042-absolute-difference-between-diagonals-of-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/042-absolute-difference-between-diagonals-of-matrix.md) | ✅ | 71 | absolute-difference-between-diagonals-of-matrix |
-| `01-Core-JavaScript` | [043-find-the-largest-number-that-can-be-formed-by-changing-at.md](01-Core-JavaScript/13.%20Problems/01-array/043-find-the-largest-number-that-can-be-formed-by-changing-at.md) | ✅ | 38 | find-the-largest-number-that-can-be-formed-by-changing-at-most-k-digits |
-| `01-Core-JavaScript` | [044-swap-variable.md](01-Core-JavaScript/13.%20Problems/01-array/044-swap-variable.md) | ✅ | 46 | swap-variable |
-| `01-Core-JavaScript` | [045-find-the-element-with-k-frequency-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/045-find-the-element-with-k-frequency-in-an-array.md) | ✅ | 46 | find-the-element-with-k-frequency-in-an-array |
-| `01-Core-JavaScript` | [046-find-square-of-a-number-without-using-and-pow.md](01-Core-JavaScript/13.%20Problems/01-array/046-find-square-of-a-number-without-using-and-pow.md) | ✅ | 50 | find-square-of-a-number-without-using-and-pow |
-| `01-Core-JavaScript` | [047-array-after-it-is-right-rotated-k-times.md](01-Core-JavaScript/13.%20Problems/01-array/047-array-after-it-is-right-rotated-k-times.md) | ✅ | 44 | array-after-it-is-right-rotated-k-times |
-| `01-Core-JavaScript` | [048-check-if-string-has-duplicate-letters.md](01-Core-JavaScript/13.%20Problems/01-array/048-check-if-string-has-duplicate-letters.md) | ✅ | 52 | check-if-string-has-duplicate-letters |
-| `01-Core-JavaScript` | [049-find-index-from-a-json-object-with-value.md](01-Core-JavaScript/13.%20Problems/01-array/049-find-index-from-a-json-object-with-value.md) | ✅ | 56 | find index-from-a-json-object-with-value |
-| `01-Core-JavaScript` | [050-delete-middle-element-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/050-delete-middle-element-from-an-array.md) | ✅ | 44 | delete-middle-element-from-an-array |
-| `01-Core-JavaScript` | [051-convert-a-number-into-array.md](01-Core-JavaScript/13.%20Problems/01-array/051-convert-a-number-into-array.md) | ✅ | 46 | convert-a-number-into-array |
-| `01-Core-JavaScript` | [052-sum-and-product-of-all-the-nodes-in-the-linked-list-which.md](01-Core-JavaScript/13.%20Problems/01-array/052-sum-and-product-of-all-the-nodes-in-the-linked-list-which.md) | ✅ | 53 | sum-and-product-of-all-the-nodes-in-the-linked-list-which-are-less-than-k |
-| `01-Core-JavaScript` | [053-havesameelements.md](01-Core-JavaScript/13.%20Problems/01-array/053-havesameelements.md) | ✅ | 44 | haveSameElements |
-| `01-Core-JavaScript` | [054-largest-sum-contiguous-increasing-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/054-largest-sum-contiguous-increasing-subarray.md) | ✅ | 44 | largest-sum-contiguous-increasing-subarray |
-| `01-Core-JavaScript` | [055-superset-subset-of-array.md](01-Core-JavaScript/13.%20Problems/01-array/055-superset-subset-of-array.md) | ✅ | 23 | superset-subset-of-array |
-| `01-Core-JavaScript` | [056-find-missing-characters-to-make-a-string-pangram.md](01-Core-JavaScript/13.%20Problems/01-array/056-find-missing-characters-to-make-a-string-pangram.md) | ✅ | 38 | find-missing-characters-to-make-a-string-pangram |
-| `01-Core-JavaScript` | [057-max-min-value-of-an-attribute-in-an-array-of-objects.md](01-Core-JavaScript/13.%20Problems/01-array/057-max-min-value-of-an-attribute-in-an-array-of-objects.md) | ✅ | 49 | max-min-value-of-an-attribute-in-an-array-of-objects |
-| `01-Core-JavaScript` | [058-remove-duplicate-elements-from-array.md](01-Core-JavaScript/13.%20Problems/01-array/058-remove-duplicate-elements-from-array.md) | ✅ | 45 | remove-duplicate-elements-from-array |
-| `01-Core-JavaScript` | [059-hilbert-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/059-hilbert-matrix.md) | ✅ | 52 | hilbert-matrix |
-| `01-Core-JavaScript` | [060-check-if-binary-tree-has-path-sum.md](01-Core-JavaScript/13.%20Problems/01-array/060-check-if-binary-tree-has-path-sum.md) | ✅ | 40 | check-if-binary-tree-has-path-sum |
-| `01-Core-JavaScript` | [061-print-upper-hessenberg-matrix-of-order-n.md](01-Core-JavaScript/13.%20Problems/01-array/061-print-upper-hessenberg-matrix-of-order-n.md) | ✅ | 40 | print-upper-hessenberg-matrix-of-order-n |
-| `01-Core-JavaScript` | [062-javascript-program-to-rotate-all-odd-numbers-right-and.md](01-Core-JavaScript/13.%20Problems/01-array/062-javascript-program-to-rotate-all-odd-numbers-right-and.md) | ✅ | 48 | javascript-program-to-rotate-all-odd-numbers-right-and-all-even-numbers-left-in-an-array-o |
-| `01-Core-JavaScript` | [063-find-the-nearest-power-of-2-for-every-array-element.md](01-Core-JavaScript/13.%20Problems/01-array/063-find-the-nearest-power-of-2-for-every-array-element.md) | ✅ | 42 | find-the-nearest-power-of-2-for-every-array-element |
-| `01-Core-JavaScript` | [064-check-if-matrix-is-upper-triangular.md](01-Core-JavaScript/13.%20Problems/01-array/064-check-if-matrix-is-upper-triangular.md) | ✅ | 43 | check-if-matrix-is-upper-triangular |
-| `01-Core-JavaScript` | [065-array-of-given-size.md](01-Core-JavaScript/13.%20Problems/01-array/065-array-of-given-size.md) | ✅ | 52 | array-of-given-size |
-| `01-Core-JavaScript` | [066-nth-occurrence-of-a-string-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/066-nth-occurrence-of-a-string-in-javascript.md) | ✅ | 56 | nth-occurrence-of-a-string-in-javascript |
-| `01-Core-JavaScript` | [067-sum-of-all-elements-of-a-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/067-sum-of-all-elements-of-a-given-array.md) | ✅ | 58 | sum-of-all-elements-of-a-given-array |
-| `01-Core-JavaScript` | [068-find-missing-alphabets-to-make-a-string-panagram.md](01-Core-JavaScript/13.%20Problems/01-array/068-find-missing-alphabets-to-make-a-string-panagram.md) | ✅ | 43 | find-missing-alphabets-to-make-a-string-panagram |
-| `01-Core-JavaScript` | [069-range-of-numbers-and-characters.md](01-Core-JavaScript/13.%20Problems/01-array/069-range-of-numbers-and-characters.md) | ✅ | 60 | range-of-numbers-and-characters |
-| `01-Core-JavaScript` | [070-sort-order-keys-in-javascript-objects.md](01-Core-JavaScript/13.%20Problems/01-array/070-sort-order-keys-in-javascript-objects.md) | ✅ | 51 | sort-order-keys-in-javascript-objects |
-| `01-Core-JavaScript` | [071-diagonally-dominant-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/071-diagonally-dominant-matrix.md) | ✅ | 53 | diagonally-dominant-matrix |
-| `01-Core-JavaScript` | [072-loop-through-a-plain-object-with-the-objects-as-members.md](01-Core-JavaScript/13.%20Problems/01-array/072-loop-through-a-plain-object-with-the-objects-as-members.md) | ✅ | 59 | loop-through-a-plain-object-with-the-objects-as-members |
-| `01-Core-JavaScript` | [073-find-element-at-given-index-after-a-number-of-rotations.md](01-Core-JavaScript/13.%20Problems/01-array/073-find-element-at-given-index-after-a-number-of-rotations.md) | ✅ | 52 | find-element-at-given-index-after-a-number-of-rotations |
-| `01-Core-JavaScript` | [074-generate-a-matrix-having-sum-of-secondary-diagonal-equal.md](01-Core-JavaScript/13.%20Problems/01-array/074-generate-a-matrix-having-sum-of-secondary-diagonal-equal.md) | ✅ | 59 | generate-a-matrix-having-sum-of-secondary-diagonal-equal-to-a-perfect-square |
-| `01-Core-JavaScript` | [075-nth-array-element.md](01-Core-JavaScript/13.%20Problems/01-array/075-nth-array-element.md) | ✅ | 24 | nth-array-element |
-| `01-Core-JavaScript` | [076-remove-empty-elements-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/076-remove-empty-elements-from-an-array.md) | ✅ | 54 | Remove empty elements from an array |
-| `01-Core-JavaScript` | [077-search-the-max-value-of-an-attribute-in-an-array-object.md](01-Core-JavaScript/13.%20Problems/01-array/077-search-the-max-value-of-an-attribute-in-an-array-object.md) | ✅ | 91 | search-the-max-value-of-an-attribute-in-an-array-object |
-| `01-Core-JavaScript` | [078-inding-mean-at-every-point-in-javascript-array.md](01-Core-JavaScript/13.%20Problems/01-array/078-inding-mean-at-every-point-in-javascript-array.md) | ✅ | 52 | inding-mean-at-every-point-in-javascript-array |
-| `01-Core-JavaScript` | [079-largest-elements-from-array.md](01-Core-JavaScript/13.%20Problems/01-array/079-largest-elements-from-array.md) | ✅ | 61 | largest-elements-from-array |
-| `01-Core-JavaScript` | [080-max-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/080-max-subarray.md) | ✅ | 44 | max-subarray |
-| `01-Core-JavaScript` | [081-convert-an-array-of-objects-to-a-csv-string-that-contains.md](01-Core-JavaScript/13.%20Problems/01-array/081-convert-an-array-of-objects-to-a-csv-string-that-contains.md) | ✅ | 57 | convert-an-array-of-objects-to-a-csv-string-that-contains-only-the-columns-specified |
-| `01-Core-JavaScript` | [082-find-minimum-rotations-required-to-get-the-same-string.md](01-Core-JavaScript/13.%20Problems/01-array/082-find-minimum-rotations-required-to-get-the-same-string.md) | ✅ | 59 | find-minimum-rotations-required-to-get-the-same-string |
-| `01-Core-JavaScript` | [083-n-largest-elements-from-array.md](01-Core-JavaScript/13.%20Problems/01-array/083-n-largest-elements-from-array.md) | ✅ | 58 | n-largest-elements-from-array- |
-| `01-Core-JavaScript` | [084-check-whether-the-product-of-every-subsequence-is-a.md](01-Core-JavaScript/13.%20Problems/01-array/084-check-whether-the-product-of-every-subsequence-is-a.md) | ✅ | 49 | check-whether-the-product-of-every-subsequence-is-a-perfect-square-or-not |
-| `01-Core-JavaScript` | [085-find-k-most-frequent-elements-in-array.md](01-Core-JavaScript/13.%20Problems/01-array/085-find-k-most-frequent-elements-in-array.md) | ✅ | 60 | find-k-most-frequent-elements-in-array |
-| `01-Core-JavaScript` | [086-split-map-keys-and-values-into-separate-arrays.md](01-Core-JavaScript/13.%20Problems/01-array/086-split-map-keys-and-values-into-separate-arrays.md) | ✅ | 70 | split-map-keys-and-values-into-separate-arrays |
-| `01-Core-JavaScript` | [087-sort-an-associative-array-by-its-values.md](01-Core-JavaScript/13.%20Problems/01-array/087-sort-an-associative-array-by-its-values.md) | ✅ | 75 | sort-an-associative-array-by-its-values |
-| `01-Core-JavaScript` | [088-count-occurrences.md](01-Core-JavaScript/13.%20Problems/01-array/088-count-occurrences.md) | ✅ | 29 | count-occurrences |
-| `01-Core-JavaScript` | [089-count-rotations-required-to-sort-given-array-in-non.md](01-Core-JavaScript/13.%20Problems/01-array/089-count-rotations-required-to-sort-given-array-in-non.md) | ✅ | 61 | -count-rotations-required-to-sort-given-array-in-non-increasing-orde |
-| `01-Core-JavaScript` | [090-create-an-array-of-objects-from-multiple-arrays.md](01-Core-JavaScript/13.%20Problems/01-array/090-create-an-array-of-objects-from-multiple-arrays.md) | ✅ | 63 | create-an-array-of-objects-from-multiple-arrays |
-| `01-Core-JavaScript` | [091-sort-an-array-of-object-by-two-fields-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/091-sort-an-array-of-object-by-two-fields-in-javascript.md) | ✅ | 64 | sort-an-array-of-object-by-two-fields-in-javascript |
-| `01-Core-JavaScript` | [092-splitarrayintochucks.md](01-Core-JavaScript/13.%20Problems/01-array/092-splitarrayintochucks.md) | ✅ | 55 | splitArrayIntoChucks |
-| `01-Core-JavaScript` | [093-find-distinct-ways-to-climb-the-stairs-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/093-find-distinct-ways-to-climb-the-stairs-in-javascript.md) | ✅ | 69 | find-distinct-ways-to-climb-the-stairs-in-javascript |
-| `01-Core-JavaScript` | [094-sort-numeric-array.md](01-Core-JavaScript/13.%20Problems/01-array/094-sort-numeric-array.md) | ✅ | 74 | sort-numeric-array |
-| `01-Core-JavaScript` | [095-rearrange-array-such-that-even-positioned-are-greater.md](01-Core-JavaScript/13.%20Problems/01-array/095-rearrange-array-such-that-even-positioned-are-greater.md) | ✅ | 42 | rearrange-array-such-that-even-positioned-are-greater-than-odd |
-| `01-Core-JavaScript` | [096-next-greater-element-in-the-array.md](01-Core-JavaScript/13.%20Problems/01-array/096-next-greater-element-in-the-array.md) | ✅ | 79 | -next-greater-element-in-the-array |
-| `01-Core-JavaScript` | [097-convert-long-number-into-abbreviated-string.md](01-Core-JavaScript/13.%20Problems/01-array/097-convert-long-number-into-abbreviated-string.md) | ✅ | 63 | convert-long-number-into-abbreviated-string |
-| `01-Core-JavaScript` | [098-find-the-person-who-will-finish-last.md](01-Core-JavaScript/13.%20Problems/01-array/098-find-the-person-who-will-finish-last.md) | ✅ | 64 | find-the-person-who-will-finish-last |
-| `01-Core-JavaScript` | [099-count-of-subsets-with-sum-equal-to-x-using-recursion.md](01-Core-JavaScript/13.%20Problems/01-array/099-count-of-subsets-with-sum-equal-to-x-using-recursion.md) | ✅ | 48 | count-of-subsets-with-sum-equal-to-x-using-recursion |
-| `01-Core-JavaScript` | [100-last-duplicate-element-in-a-sorted-array.md](01-Core-JavaScript/13.%20Problems/01-array/100-last-duplicate-element-in-a-sorted-array.md) | ✅ | 62 | Last duplicate element in a sorted array |
-| `01-Core-JavaScript` | [101-count-of-pairs-in-given-array-having-both-even-or-both.md](01-Core-JavaScript/13.%20Problems/01-array/101-count-of-pairs-in-given-array-having-both-even-or-both.md) | ✅ | 63 | count-of-pairs-in-given-array-having-both-even-or-both-odd-or-sum-as-k |
-| `01-Core-JavaScript` | [102-length-of-an-associative-array.md](01-Core-JavaScript/13.%20Problems/01-array/102-length-of-an-associative-array.md) | ✅ | 70 | length-of-an-associative-array |
-| `01-Core-JavaScript` | [103-sum-of-subsets-of-all-the-subsets-of-an-array-on.md](01-Core-JavaScript/13.%20Problems/01-array/103-sum-of-subsets-of-all-the-subsets-of-an-array-on.md) | ✅ | 63 | sum-of-subsets-of-all-the-subsets-of-an-array-on |
-| `01-Core-JavaScript` | [104-generate-k-digit-numbers-digits-strictly-increasing-order.md](01-Core-JavaScript/13.%20Problems/01-array/104-generate-k-digit-numbers-digits-strictly-increasing-order.md) | ✅ | 54 | generate-k-digit-numbers-digits-strictly-increasing-order |
-| `01-Core-JavaScript` | [105-rotate-the-matrix-right-by-k-times.md](01-Core-JavaScript/13.%20Problems/01-array/105-rotate-the-matrix-right-by-k-times.md) | ✅ | 82 | rotate-the-matrix-right-by-k-times |
-| `01-Core-JavaScript` | [106-check-if-an-array-includes-a-value-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/106-check-if-an-array-includes-a-value-in-javascript.md) | ✅ | 61 | check if an Array includes a value in JavaScript |
-| `01-Core-JavaScript` | [107-sum-of-subsets-of-all-the-subsets-of-an-array-o3n.md](01-Core-JavaScript/13.%20Problems/01-array/107-sum-of-subsets-of-all-the-subsets-of-an-array-o3n.md) | ✅ | 69 | sum-of-subsets-of-all-the-subsets-of-an-array-o3n |
-| `01-Core-JavaScript` | [108-iterate-over-a-callback-n-times-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/108-iterate-over-a-callback-n-times-in-javascript.md) | ✅ | 70 | iterate-over-a-callback-n-times-in-javascript |
-| `01-Core-JavaScript` | [109-count-grouped-elements.md](01-Core-JavaScript/13.%20Problems/01-array/109-count-grouped-elements.md) | ✅ | 36 | count-grouped-elements |
-| `01-Core-JavaScript` | [110-prime-number.md](01-Core-JavaScript/13.%20Problems/01-array/110-prime-number.md) | ✅ | 82 | prime-number |
-| `01-Core-JavaScript` | [111-divide-a-number-into-two-parts-such-that-sum-of-digits-is.md](01-Core-JavaScript/13.%20Problems/01-array/111-divide-a-number-into-two-parts-such-that-sum-of-digits-is.md) | ✅ | 83 | divide-a-number-into-two-parts-such-that-sum-of-digits-is-maximum |
-| `01-Core-JavaScript` | [112-number-of-subarrays-with-given-sum-k.md](01-Core-JavaScript/13.%20Problems/01-array/112-number-of-subarrays-with-given-sum-k.md) | ✅ | 74 | number-of-subarrays-with-given-sum-k |
-| `01-Core-JavaScript` | [113-number-of-vowels-in-a-string.md](01-Core-JavaScript/13.%20Problems/01-array/113-number-of-vowels-in-a-string.md) | ✅ | 69 | number-of-vowels-in-a-string |
-| `01-Core-JavaScript` | [114-count-numbers-up-to-n-that-cannot-be-expressed-as-sum-of.md](01-Core-JavaScript/13.%20Problems/01-array/114-count-numbers-up-to-n-that-cannot-be-expressed-as-sum-of.md) | ✅ | 73 | count-numbers-up-to-n-that-cannot-be-expressed-as-sum-of-at-least-two-consecutive-positive |
-| `01-Core-JavaScript` | [115-create-an-array-of-elements-ungrouping-the-elements-in-an.md](01-Core-JavaScript/13.%20Problems/01-array/115-create-an-array-of-elements-ungrouping-the-elements-in-an.md) | ✅ | 60 | create-an-array-of-elements-ungrouping-the-elements-in-an-array-produced-by-zip |
-| `01-Core-JavaScript` | [116-remove-n-elements-from-the-end-of-a-given-arra.md](01-Core-JavaScript/13.%20Problems/01-array/116-remove-n-elements-from-the-end-of-a-given-arra.md) | ✅ | 74 | remove-n-elements-from-the-end-of-a-given-arra |
-| `01-Core-JavaScript` | [117-involutory-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/117-involutory-matrix.md) | ✅ | 63 | Involutory Matrix |
+| `01-Core-JavaScript` | [022-matrix-in-zigzag-format.md](01-Core-JavaScript/13.%20Problems/01-array/022-matrix-in-zigzag-format.md) | ✅ | 40 | matrix-in-zigzag-format |
+| `01-Core-JavaScript` | [023-returns-a-passed-string-with-letters-in-alphabetical-order.md](01-Core-JavaScript/13.%20Problems/01-array/023-returns-a-passed-string-with-letters-in-alphabetical-order.md) | ✅ | 23 | returns-a-passed-string-with-letters-in-alphabetical-order |
+| `01-Core-JavaScript` | [024-sortascendingbydate.md](01-Core-JavaScript/13.%20Problems/01-array/024-sortascendingbydate.md) | ✅ | 24 | sortAscendingByDate |
+| `01-Core-JavaScript` | [025-lcm.md](01-Core-JavaScript/13.%20Problems/01-array/025-lcm.md) | ✅ | 38 | let lcm = (n1, n2) => { |
+| `01-Core-JavaScript` | [026-check-number-can-expressed-sum-consecutive-numbers.md](01-Core-JavaScript/13.%20Problems/01-array/026-check-number-can-expressed-sum-consecutive-numbers.md) | ✅ | 32 | check-number-can-expressed-sum-consecutive-numbers |
+| `01-Core-JavaScript` | [027-number-is-prime-or-not.md](01-Core-JavaScript/13.%20Problems/01-array/027-number-is-prime-or-not.md) | ✅ | 43 | number-is-prime-or-not |
+| `01-Core-JavaScript` | [028-longest-array-element.md](01-Core-JavaScript/13.%20Problems/01-array/028-longest-array-element.md) | ✅ | 20 | longest-array-element |
+| `01-Core-JavaScript` | [029-minimum-steps-to-convert-x-to-y-by-repeated-division-and.md](01-Core-JavaScript/13.%20Problems/01-array/029-minimum-steps-to-convert-x-to-y-by-repeated-division-and.md) | ✅ | 38 | minimum-steps-to-convert-x-to-y-by-repeated-division-and-multiplication |
+| `01-Core-JavaScript` | [030-remove-all-occurrences-of-a-character-in-a-string.md](01-Core-JavaScript/13.%20Problems/01-array/030-remove-all-occurrences-of-a-character-in-a-string.md) | ✅ | 32 | remove-all-occurrences-of-a-character-in-a-string |
+| `01-Core-JavaScript` | [031-digitalroot.md](01-Core-JavaScript/13.%20Problems/01-array/031-digitalroot.md) | ✅ | 37 | digitalRoot |
+| `01-Core-JavaScript` | [032-get-character-of-specific-position.md](01-Core-JavaScript/13.%20Problems/01-array/032-get-character-of-specific-position.md) | ✅ | 36 | get-character-of-specific-position |
+| `01-Core-JavaScript` | [033-min-flips-of-continuous-characters-to-make-all-characters.md](01-Core-JavaScript/13.%20Problems/01-array/033-min-flips-of-continuous-characters-to-make-all-characters.md) | ✅ | 38 | min-flips-of-continuous-characters-to-make-all-characters-same-in-a-string |
+| `01-Core-JavaScript` | [034-find-non-duplicate-number-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/034-find-non-duplicate-number-in-an-array.md) | ✅ | 46 | find-non-duplicate-number-in-an-array |
+| `01-Core-JavaScript` | [035-comman-element-in-array.md](01-Core-JavaScript/13.%20Problems/01-array/035-comman-element-in-array.md) | ✅ | 34 | comman element in array |
+| `01-Core-JavaScript` | [036-get-the-last-item-of-javascript-object.md](01-Core-JavaScript/13.%20Problems/01-array/036-get-the-last-item-of-javascript-object.md) | ✅ | 47 | get-the-last-item-of-javascript-object |
+| `01-Core-JavaScript` | [037-perfectsquare.md](01-Core-JavaScript/13.%20Problems/01-array/037-perfectsquare.md) | ✅ | 41 | perfectSquare |
+| `01-Core-JavaScript` | [038-markov-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/038-markov-matrix.md) | ✅ | 56 | markov-matrix |
+| `01-Core-JavaScript` | [039-total-number-of-subsets-in-which-the-product-of-the.md](01-Core-JavaScript/13.%20Problems/01-array/039-total-number-of-subsets-in-which-the-product-of-the.md) | ✅ | 41 | total-number-of-subsets-in-which-the-product-of-the-elements-is-even |
+| `01-Core-JavaScript` | [040-remove-multiple-elements-from-array-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/040-remove-multiple-elements-from-array-in-javascript.md) | ✅ | 48 | remove-multiple-elements-from-array-in-javascript |
+| `01-Core-JavaScript` | [041-minimum-sum-choosing-minimum-pairs-array.md](01-Core-JavaScript/13.%20Problems/01-array/041-minimum-sum-choosing-minimum-pairs-array.md) | ✅ | 36 | minimum-sum-choosing-minimum-pairs-array |
+| `01-Core-JavaScript` | [042-absolute-difference-between-diagonals-of-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/042-absolute-difference-between-diagonals-of-matrix.md) | ✅ | 72 | absolute-difference-between-diagonals-of-matrix |
+| `01-Core-JavaScript` | [043-find-the-largest-number-that-can-be-formed-by-changing-at.md](01-Core-JavaScript/13.%20Problems/01-array/043-find-the-largest-number-that-can-be-formed-by-changing-at.md) | ✅ | 39 | find-the-largest-number-that-can-be-formed-by-changing-at-most-k-digits |
+| `01-Core-JavaScript` | [044-swap-variable.md](01-Core-JavaScript/13.%20Problems/01-array/044-swap-variable.md) | ✅ | 47 | swap-variable |
+| `01-Core-JavaScript` | [045-find-the-element-with-k-frequency-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/045-find-the-element-with-k-frequency-in-an-array.md) | ✅ | 47 | find-the-element-with-k-frequency-in-an-array |
+| `01-Core-JavaScript` | [046-find-square-of-a-number-without-using-and-pow.md](01-Core-JavaScript/13.%20Problems/01-array/046-find-square-of-a-number-without-using-and-pow.md) | ✅ | 51 | find-square-of-a-number-without-using-and-pow |
+| `01-Core-JavaScript` | [047-array-after-it-is-right-rotated-k-times.md](01-Core-JavaScript/13.%20Problems/01-array/047-array-after-it-is-right-rotated-k-times.md) | ✅ | 45 | array-after-it-is-right-rotated-k-times |
+| `01-Core-JavaScript` | [048-check-if-string-has-duplicate-letters.md](01-Core-JavaScript/13.%20Problems/01-array/048-check-if-string-has-duplicate-letters.md) | ✅ | 53 | check-if-string-has-duplicate-letters |
+| `01-Core-JavaScript` | [049-find-index-from-a-json-object-with-value.md](01-Core-JavaScript/13.%20Problems/01-array/049-find-index-from-a-json-object-with-value.md) | ✅ | 57 | find index-from-a-json-object-with-value |
+| `01-Core-JavaScript` | [050-delete-middle-element-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/050-delete-middle-element-from-an-array.md) | ✅ | 45 | delete-middle-element-from-an-array |
+| `01-Core-JavaScript` | [051-convert-a-number-into-array.md](01-Core-JavaScript/13.%20Problems/01-array/051-convert-a-number-into-array.md) | ✅ | 47 | convert-a-number-into-array |
+| `01-Core-JavaScript` | [052-sum-and-product-of-all-the-nodes-in-the-linked-list-which.md](01-Core-JavaScript/13.%20Problems/01-array/052-sum-and-product-of-all-the-nodes-in-the-linked-list-which.md) | ✅ | 54 | sum-and-product-of-all-the-nodes-in-the-linked-list-which-are-less-than-k |
+| `01-Core-JavaScript` | [053-havesameelements.md](01-Core-JavaScript/13.%20Problems/01-array/053-havesameelements.md) | ✅ | 45 | haveSameElements |
+| `01-Core-JavaScript` | [054-largest-sum-contiguous-increasing-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/054-largest-sum-contiguous-increasing-subarray.md) | ✅ | 45 | largest-sum-contiguous-increasing-subarray |
+| `01-Core-JavaScript` | [055-superset-subset-of-array.md](01-Core-JavaScript/13.%20Problems/01-array/055-superset-subset-of-array.md) | ✅ | 24 | superset-subset-of-array |
+| `01-Core-JavaScript` | [056-find-missing-characters-to-make-a-string-pangram.md](01-Core-JavaScript/13.%20Problems/01-array/056-find-missing-characters-to-make-a-string-pangram.md) | ✅ | 39 | find-missing-characters-to-make-a-string-pangram |
+| `01-Core-JavaScript` | [057-max-min-value-of-an-attribute-in-an-array-of-objects.md](01-Core-JavaScript/13.%20Problems/01-array/057-max-min-value-of-an-attribute-in-an-array-of-objects.md) | ✅ | 50 | max-min-value-of-an-attribute-in-an-array-of-objects |
+| `01-Core-JavaScript` | [058-remove-duplicate-elements-from-array.md](01-Core-JavaScript/13.%20Problems/01-array/058-remove-duplicate-elements-from-array.md) | ✅ | 46 | remove-duplicate-elements-from-array |
+| `01-Core-JavaScript` | [059-hilbert-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/059-hilbert-matrix.md) | ✅ | 53 | hilbert-matrix |
+| `01-Core-JavaScript` | [060-check-if-binary-tree-has-path-sum.md](01-Core-JavaScript/13.%20Problems/01-array/060-check-if-binary-tree-has-path-sum.md) | ✅ | 41 | check-if-binary-tree-has-path-sum |
+| `01-Core-JavaScript` | [061-print-upper-hessenberg-matrix-of-order-n.md](01-Core-JavaScript/13.%20Problems/01-array/061-print-upper-hessenberg-matrix-of-order-n.md) | ✅ | 41 | print-upper-hessenberg-matrix-of-order-n |
+| `01-Core-JavaScript` | [062-javascript-program-to-rotate-all-odd-numbers-right-and.md](01-Core-JavaScript/13.%20Problems/01-array/062-javascript-program-to-rotate-all-odd-numbers-right-and.md) | ✅ | 49 | javascript-program-to-rotate-all-odd-numbers-right-and-all-even-numbers-left-in-an-array-o |
+| `01-Core-JavaScript` | [063-find-the-nearest-power-of-2-for-every-array-element.md](01-Core-JavaScript/13.%20Problems/01-array/063-find-the-nearest-power-of-2-for-every-array-element.md) | ✅ | 43 | find-the-nearest-power-of-2-for-every-array-element |
+| `01-Core-JavaScript` | [064-check-if-matrix-is-upper-triangular.md](01-Core-JavaScript/13.%20Problems/01-array/064-check-if-matrix-is-upper-triangular.md) | ✅ | 44 | check-if-matrix-is-upper-triangular |
+| `01-Core-JavaScript` | [065-array-of-given-size.md](01-Core-JavaScript/13.%20Problems/01-array/065-array-of-given-size.md) | ✅ | 53 | array-of-given-size |
+| `01-Core-JavaScript` | [066-nth-occurrence-of-a-string-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/066-nth-occurrence-of-a-string-in-javascript.md) | ✅ | 57 | nth-occurrence-of-a-string-in-javascript |
+| `01-Core-JavaScript` | [067-sum-of-all-elements-of-a-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/067-sum-of-all-elements-of-a-given-array.md) | ✅ | 59 | sum-of-all-elements-of-a-given-array |
+| `01-Core-JavaScript` | [068-find-missing-alphabets-to-make-a-string-panagram.md](01-Core-JavaScript/13.%20Problems/01-array/068-find-missing-alphabets-to-make-a-string-panagram.md) | ✅ | 44 | find-missing-alphabets-to-make-a-string-panagram |
+| `01-Core-JavaScript` | [069-range-of-numbers-and-characters.md](01-Core-JavaScript/13.%20Problems/01-array/069-range-of-numbers-and-characters.md) | ✅ | 61 | range-of-numbers-and-characters |
+| `01-Core-JavaScript` | [070-sort-order-keys-in-javascript-objects.md](01-Core-JavaScript/13.%20Problems/01-array/070-sort-order-keys-in-javascript-objects.md) | ✅ | 52 | sort-order-keys-in-javascript-objects |
+| `01-Core-JavaScript` | [071-diagonally-dominant-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/071-diagonally-dominant-matrix.md) | ✅ | 54 | diagonally-dominant-matrix |
+| `01-Core-JavaScript` | [072-loop-through-a-plain-object-with-the-objects-as-members.md](01-Core-JavaScript/13.%20Problems/01-array/072-loop-through-a-plain-object-with-the-objects-as-members.md) | ✅ | 60 | loop-through-a-plain-object-with-the-objects-as-members |
+| `01-Core-JavaScript` | [073-find-element-at-given-index-after-a-number-of-rotations.md](01-Core-JavaScript/13.%20Problems/01-array/073-find-element-at-given-index-after-a-number-of-rotations.md) | ✅ | 53 | find-element-at-given-index-after-a-number-of-rotations |
+| `01-Core-JavaScript` | [074-generate-a-matrix-having-sum-of-secondary-diagonal-equal.md](01-Core-JavaScript/13.%20Problems/01-array/074-generate-a-matrix-having-sum-of-secondary-diagonal-equal.md) | ✅ | 60 | generate-a-matrix-having-sum-of-secondary-diagonal-equal-to-a-perfect-square |
+| `01-Core-JavaScript` | [075-nth-array-element.md](01-Core-JavaScript/13.%20Problems/01-array/075-nth-array-element.md) | ✅ | 25 | nth-array-element |
+| `01-Core-JavaScript` | [076-remove-empty-elements-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/076-remove-empty-elements-from-an-array.md) | ✅ | 55 | Remove empty elements from an array |
+| `01-Core-JavaScript` | [077-search-the-max-value-of-an-attribute-in-an-array-object.md](01-Core-JavaScript/13.%20Problems/01-array/077-search-the-max-value-of-an-attribute-in-an-array-object.md) | ✅ | 92 | search-the-max-value-of-an-attribute-in-an-array-object |
+| `01-Core-JavaScript` | [078-inding-mean-at-every-point-in-javascript-array.md](01-Core-JavaScript/13.%20Problems/01-array/078-inding-mean-at-every-point-in-javascript-array.md) | ✅ | 53 | inding-mean-at-every-point-in-javascript-array |
+| `01-Core-JavaScript` | [079-largest-elements-from-array.md](01-Core-JavaScript/13.%20Problems/01-array/079-largest-elements-from-array.md) | ✅ | 62 | largest-elements-from-array |
+| `01-Core-JavaScript` | [080-max-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/080-max-subarray.md) | ✅ | 45 | max-subarray |
+| `01-Core-JavaScript` | [081-convert-an-array-of-objects-to-a-csv-string-that-contains.md](01-Core-JavaScript/13.%20Problems/01-array/081-convert-an-array-of-objects-to-a-csv-string-that-contains.md) | ✅ | 58 | convert-an-array-of-objects-to-a-csv-string-that-contains-only-the-columns-specified |
+| `01-Core-JavaScript` | [082-find-minimum-rotations-required-to-get-the-same-string.md](01-Core-JavaScript/13.%20Problems/01-array/082-find-minimum-rotations-required-to-get-the-same-string.md) | ✅ | 60 | find-minimum-rotations-required-to-get-the-same-string |
+| `01-Core-JavaScript` | [083-n-largest-elements-from-array.md](01-Core-JavaScript/13.%20Problems/01-array/083-n-largest-elements-from-array.md) | ✅ | 59 | n-largest-elements-from-array- |
+| `01-Core-JavaScript` | [084-check-whether-the-product-of-every-subsequence-is-a.md](01-Core-JavaScript/13.%20Problems/01-array/084-check-whether-the-product-of-every-subsequence-is-a.md) | ✅ | 50 | check-whether-the-product-of-every-subsequence-is-a-perfect-square-or-not |
+| `01-Core-JavaScript` | [085-find-k-most-frequent-elements-in-array.md](01-Core-JavaScript/13.%20Problems/01-array/085-find-k-most-frequent-elements-in-array.md) | ✅ | 61 | find-k-most-frequent-elements-in-array |
+| `01-Core-JavaScript` | [086-split-map-keys-and-values-into-separate-arrays.md](01-Core-JavaScript/13.%20Problems/01-array/086-split-map-keys-and-values-into-separate-arrays.md) | ✅ | 71 | split-map-keys-and-values-into-separate-arrays |
+| `01-Core-JavaScript` | [087-sort-an-associative-array-by-its-values.md](01-Core-JavaScript/13.%20Problems/01-array/087-sort-an-associative-array-by-its-values.md) | ✅ | 76 | sort-an-associative-array-by-its-values |
+| `01-Core-JavaScript` | [088-count-occurrences.md](01-Core-JavaScript/13.%20Problems/01-array/088-count-occurrences.md) | ✅ | 30 | count-occurrences |
+| `01-Core-JavaScript` | [089-count-rotations-required-to-sort-given-array-in-non.md](01-Core-JavaScript/13.%20Problems/01-array/089-count-rotations-required-to-sort-given-array-in-non.md) | ✅ | 62 | -count-rotations-required-to-sort-given-array-in-non-increasing-orde |
+| `01-Core-JavaScript` | [090-create-an-array-of-objects-from-multiple-arrays.md](01-Core-JavaScript/13.%20Problems/01-array/090-create-an-array-of-objects-from-multiple-arrays.md) | ✅ | 64 | create-an-array-of-objects-from-multiple-arrays |
+| `01-Core-JavaScript` | [091-sort-an-array-of-object-by-two-fields-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/091-sort-an-array-of-object-by-two-fields-in-javascript.md) | ✅ | 65 | sort-an-array-of-object-by-two-fields-in-javascript |
+| `01-Core-JavaScript` | [092-splitarrayintochucks.md](01-Core-JavaScript/13.%20Problems/01-array/092-splitarrayintochucks.md) | ✅ | 56 | splitArrayIntoChucks |
+| `01-Core-JavaScript` | [093-find-distinct-ways-to-climb-the-stairs-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/093-find-distinct-ways-to-climb-the-stairs-in-javascript.md) | ✅ | 70 | find-distinct-ways-to-climb-the-stairs-in-javascript |
+| `01-Core-JavaScript` | [094-sort-numeric-array.md](01-Core-JavaScript/13.%20Problems/01-array/094-sort-numeric-array.md) | ✅ | 75 | sort-numeric-array |
+| `01-Core-JavaScript` | [095-rearrange-array-such-that-even-positioned-are-greater.md](01-Core-JavaScript/13.%20Problems/01-array/095-rearrange-array-such-that-even-positioned-are-greater.md) | ✅ | 43 | rearrange-array-such-that-even-positioned-are-greater-than-odd |
+| `01-Core-JavaScript` | [096-next-greater-element-in-the-array.md](01-Core-JavaScript/13.%20Problems/01-array/096-next-greater-element-in-the-array.md) | ✅ | 80 | -next-greater-element-in-the-array |
+| `01-Core-JavaScript` | [097-convert-long-number-into-abbreviated-string.md](01-Core-JavaScript/13.%20Problems/01-array/097-convert-long-number-into-abbreviated-string.md) | ✅ | 64 | convert-long-number-into-abbreviated-string |
+| `01-Core-JavaScript` | [098-find-the-person-who-will-finish-last.md](01-Core-JavaScript/13.%20Problems/01-array/098-find-the-person-who-will-finish-last.md) | ✅ | 65 | find-the-person-who-will-finish-last |
+| `01-Core-JavaScript` | [099-count-of-subsets-with-sum-equal-to-x-using-recursion.md](01-Core-JavaScript/13.%20Problems/01-array/099-count-of-subsets-with-sum-equal-to-x-using-recursion.md) | ✅ | 49 | count-of-subsets-with-sum-equal-to-x-using-recursion |
+| `01-Core-JavaScript` | [100-last-duplicate-element-in-a-sorted-array.md](01-Core-JavaScript/13.%20Problems/01-array/100-last-duplicate-element-in-a-sorted-array.md) | ✅ | 63 | Last duplicate element in a sorted array |
+| `01-Core-JavaScript` | [101-count-of-pairs-in-given-array-having-both-even-or-both.md](01-Core-JavaScript/13.%20Problems/01-array/101-count-of-pairs-in-given-array-having-both-even-or-both.md) | ✅ | 64 | count-of-pairs-in-given-array-having-both-even-or-both-odd-or-sum-as-k |
+| `01-Core-JavaScript` | [102-length-of-an-associative-array.md](01-Core-JavaScript/13.%20Problems/01-array/102-length-of-an-associative-array.md) | ✅ | 71 | length-of-an-associative-array |
+| `01-Core-JavaScript` | [103-sum-of-subsets-of-all-the-subsets-of-an-array-on.md](01-Core-JavaScript/13.%20Problems/01-array/103-sum-of-subsets-of-all-the-subsets-of-an-array-on.md) | ✅ | 64 | sum-of-subsets-of-all-the-subsets-of-an-array-on |
+| `01-Core-JavaScript` | [104-generate-k-digit-numbers-digits-strictly-increasing-order.md](01-Core-JavaScript/13.%20Problems/01-array/104-generate-k-digit-numbers-digits-strictly-increasing-order.md) | ✅ | 55 | generate-k-digit-numbers-digits-strictly-increasing-order |
+| `01-Core-JavaScript` | [105-rotate-the-matrix-right-by-k-times.md](01-Core-JavaScript/13.%20Problems/01-array/105-rotate-the-matrix-right-by-k-times.md) | ✅ | 83 | rotate-the-matrix-right-by-k-times |
+| `01-Core-JavaScript` | [106-check-if-an-array-includes-a-value-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/106-check-if-an-array-includes-a-value-in-javascript.md) | ✅ | 62 | check if an Array includes a value in JavaScript |
+| `01-Core-JavaScript` | [107-sum-of-subsets-of-all-the-subsets-of-an-array-o3n.md](01-Core-JavaScript/13.%20Problems/01-array/107-sum-of-subsets-of-all-the-subsets-of-an-array-o3n.md) | ✅ | 70 | sum-of-subsets-of-all-the-subsets-of-an-array-o3n |
+| `01-Core-JavaScript` | [108-iterate-over-a-callback-n-times-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/108-iterate-over-a-callback-n-times-in-javascript.md) | ✅ | 71 | iterate-over-a-callback-n-times-in-javascript |
+| `01-Core-JavaScript` | [109-count-grouped-elements.md](01-Core-JavaScript/13.%20Problems/01-array/109-count-grouped-elements.md) | ✅ | 37 | count-grouped-elements |
+| `01-Core-JavaScript` | [110-prime-number.md](01-Core-JavaScript/13.%20Problems/01-array/110-prime-number.md) | ✅ | 83 | prime-number |
+| `01-Core-JavaScript` | [111-divide-a-number-into-two-parts-such-that-sum-of-digits-is.md](01-Core-JavaScript/13.%20Problems/01-array/111-divide-a-number-into-two-parts-such-that-sum-of-digits-is.md) | ✅ | 84 | divide-a-number-into-two-parts-such-that-sum-of-digits-is-maximum |
+| `01-Core-JavaScript` | [112-number-of-subarrays-with-given-sum-k.md](01-Core-JavaScript/13.%20Problems/01-array/112-number-of-subarrays-with-given-sum-k.md) | ✅ | 75 | number-of-subarrays-with-given-sum-k |
+| `01-Core-JavaScript` | [113-number-of-vowels-in-a-string.md](01-Core-JavaScript/13.%20Problems/01-array/113-number-of-vowels-in-a-string.md) | ✅ | 70 | number-of-vowels-in-a-string |
+| `01-Core-JavaScript` | [114-count-numbers-up-to-n-that-cannot-be-expressed-as-sum-of.md](01-Core-JavaScript/13.%20Problems/01-array/114-count-numbers-up-to-n-that-cannot-be-expressed-as-sum-of.md) | ✅ | 74 | count-numbers-up-to-n-that-cannot-be-expressed-as-sum-of-at-least-two-consecutive-positive |
+| `01-Core-JavaScript` | [115-create-an-array-of-elements-ungrouping-the-elements-in-an.md](01-Core-JavaScript/13.%20Problems/01-array/115-create-an-array-of-elements-ungrouping-the-elements-in-an.md) | ✅ | 61 | create-an-array-of-elements-ungrouping-the-elements-in-an-array-produced-by-zip |
+| `01-Core-JavaScript` | [116-remove-n-elements-from-the-end-of-a-given-arra.md](01-Core-JavaScript/13.%20Problems/01-array/116-remove-n-elements-from-the-end-of-a-given-arra.md) | ✅ | 75 | remove-n-elements-from-the-end-of-a-given-arra |
+| `01-Core-JavaScript` | [117-involutory-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/117-involutory-matrix.md) | ✅ | 64 | Involutory Matrix |
 | `01-Core-JavaScript` | [118-havesamecontents.md](01-Core-JavaScript/13.%20Problems/01-array/118-havesamecontents.md) | ✅ | 28 | haveSameContents |
-| `01-Core-JavaScript` | [119-valid-palindrome.md](01-Core-JavaScript/13.%20Problems/01-array/119-valid-palindrome.md) | ✅ | 79 | valid-palindrome |
-| `01-Core-JavaScript` | [120-subset-with-sum-closest-to-zero.md](01-Core-JavaScript/13.%20Problems/01-array/120-subset-with-sum-closest-to-zero.md) | ✅ | 77 | subset-with-sum-closest-to-zero |
-| `01-Core-JavaScript` | [121-check-if-two-strings-are-equal-with-backspace-characters.md](01-Core-JavaScript/13.%20Problems/01-array/121-check-if-two-strings-are-equal-with-backspace-characters.md) | ✅ | 64 | check-if-two-strings-are-equal-with-backspace-characters |
-| `01-Core-JavaScript` | [122-divide-array-in-two-subsets-such-that-sum-of-square-of.md](01-Core-JavaScript/13.%20Problems/01-array/122-divide-array-in-two-subsets-such-that-sum-of-square-of.md) | ✅ | 67 | divide-array-in-two-subsets-such-that-sum-of-square-of-sum-of-both-subsets-is-maximum |
-| `01-Core-JavaScript` | [123-find-the-correct-position-to-insert-an-element-in-the.md](01-Core-JavaScript/13.%20Problems/01-array/123-find-the-correct-position-to-insert-an-element-in-the.md) | ✅ | 71 | find-the-correct-position-to-insert-an-element-in-the-array |
-| `01-Core-JavaScript` | [124-number-expressed-sum-five-consecutive-integers.md](01-Core-JavaScript/13.%20Problems/01-array/124-number-expressed-sum-five-consecutive-integers.md) | ✅ | 88 | number-expressed-sum-five-consecutive-integers |
-| `01-Core-JavaScript` | [125-remove-smallest-and-largest-elements-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/125-remove-smallest-and-largest-elements-from-an-array.md) | ✅ | 63 | Remove Smallest and Largest Elements from an Array |
-| `01-Core-JavaScript` | [126-find-maximum-number-of-pieces-in-n-cuts.md](01-Core-JavaScript/13.%20Problems/01-array/126-find-maximum-number-of-pieces-in-n-cuts.md) | ✅ | 75 | find-maximum-number-of-pieces-in-n-cuts |
-| `01-Core-JavaScript` | [127-equally-divide-into-two-sets-such-that-one-set-has.md](01-Core-JavaScript/13.%20Problems/01-array/127-equally-divide-into-two-sets-such-that-one-set-has.md) | ✅ | 52 | equally-divide-into-two-sets-such-that-one-set-has-maximum-distinct-elements |
-| `01-Core-JavaScript` | [128-count-distinct-occurrences-as-a-subsequence.md](01-Core-JavaScript/13.%20Problems/01-array/128-count-distinct-occurrences-as-a-subsequence.md) | ✅ | 75 | count-distinct-occurrences-as-a-subsequence |
-| `01-Core-JavaScript` | [129-singleoccurrence.md](01-Core-JavaScript/13.%20Problems/01-array/129-singleoccurrence.md) | ✅ | 85 | singleOccurence |
-| `01-Core-JavaScript` | [130-matrix-z-form.md](01-Core-JavaScript/13.%20Problems/01-array/130-matrix-z-form.md) | ✅ | 97 | matrix-z-form |
+| `01-Core-JavaScript` | [119-valid-palindrome.md](01-Core-JavaScript/13.%20Problems/01-array/119-valid-palindrome.md) | ✅ | 80 | valid-palindrome |
+| `01-Core-JavaScript` | [120-subset-with-sum-closest-to-zero.md](01-Core-JavaScript/13.%20Problems/01-array/120-subset-with-sum-closest-to-zero.md) | ✅ | 78 | subset-with-sum-closest-to-zero |
+| `01-Core-JavaScript` | [121-check-if-two-strings-are-equal-with-backspace-characters.md](01-Core-JavaScript/13.%20Problems/01-array/121-check-if-two-strings-are-equal-with-backspace-characters.md) | ✅ | 65 | check-if-two-strings-are-equal-with-backspace-characters |
+| `01-Core-JavaScript` | [122-divide-array-in-two-subsets-such-that-sum-of-square-of.md](01-Core-JavaScript/13.%20Problems/01-array/122-divide-array-in-two-subsets-such-that-sum-of-square-of.md) | ✅ | 68 | divide-array-in-two-subsets-such-that-sum-of-square-of-sum-of-both-subsets-is-maximum |
+| `01-Core-JavaScript` | [123-find-the-correct-position-to-insert-an-element-in-the.md](01-Core-JavaScript/13.%20Problems/01-array/123-find-the-correct-position-to-insert-an-element-in-the.md) | ✅ | 72 | find-the-correct-position-to-insert-an-element-in-the-array |
+| `01-Core-JavaScript` | [124-number-expressed-sum-five-consecutive-integers.md](01-Core-JavaScript/13.%20Problems/01-array/124-number-expressed-sum-five-consecutive-integers.md) | ✅ | 89 | number-expressed-sum-five-consecutive-integers |
+| `01-Core-JavaScript` | [125-remove-smallest-and-largest-elements-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/125-remove-smallest-and-largest-elements-from-an-array.md) | ✅ | 64 | Remove Smallest and Largest Elements from an Array |
+| `01-Core-JavaScript` | [126-find-maximum-number-of-pieces-in-n-cuts.md](01-Core-JavaScript/13.%20Problems/01-array/126-find-maximum-number-of-pieces-in-n-cuts.md) | ✅ | 76 | find-maximum-number-of-pieces-in-n-cuts |
+| `01-Core-JavaScript` | [127-equally-divide-into-two-sets-such-that-one-set-has.md](01-Core-JavaScript/13.%20Problems/01-array/127-equally-divide-into-two-sets-such-that-one-set-has.md) | ✅ | 53 | equally-divide-into-two-sets-such-that-one-set-has-maximum-distinct-elements |
+| `01-Core-JavaScript` | [128-count-distinct-occurrences-as-a-subsequence.md](01-Core-JavaScript/13.%20Problems/01-array/128-count-distinct-occurrences-as-a-subsequence.md) | ✅ | 76 | count-distinct-occurrences-as-a-subsequence |
+| `01-Core-JavaScript` | [129-singleoccurrence.md](01-Core-JavaScript/13.%20Problems/01-array/129-singleoccurrence.md) | ✅ | 86 | singleOccurence |
+| `01-Core-JavaScript` | [130-matrix-z-form.md](01-Core-JavaScript/13.%20Problems/01-array/130-matrix-z-form.md) | ✅ | 98 | matrix-z-form |
 | `01-Core-JavaScript` | [131-comparing-arrays-with.md](01-Core-JavaScript/13.%20Problems/01-array/131-comparing-arrays-with.md) | ✅ | 66 | Direct Array Comparison: arr1 > arr2 |
-| `01-Core-JavaScript` | [132-removechars.md](01-Core-JavaScript/13.%20Problems/01-array/132-removechars.md) | ✅ | 92 | removeChars |
-| `01-Core-JavaScript` | [133-bifurcate-array-split.md](01-Core-JavaScript/13.%20Problems/01-array/133-bifurcate-array-split.md) | ✅ | 39 | bifurcate-array-split |
-| `01-Core-JavaScript` | [134-removed-elements-of-a-given-array-until-the-passed.md](01-Core-JavaScript/13.%20Problems/01-array/134-removed-elements-of-a-given-array-until-the-passed.md) | ✅ | 73 | removed-elements-of-a-given-array-until-the-passed-function-returns-true |
-| `01-Core-JavaScript` | [135-maximizing-stock-profit-with-cooldown.md](01-Core-JavaScript/13.%20Problems/01-array/135-maximizing-stock-profit-with-cooldown.md) | ✅ | 55 | maximizing-stock-profit-with-cooldown |
-| `01-Core-JavaScript` | [136-object-by-id-in-an-array-of-objects.md](01-Core-JavaScript/13.%20Problems/01-array/136-object-by-id-in-an-array-of-objects.md) | ✅ | 88 | object-by-id-in-an-array-of-objects |
-| `01-Core-JavaScript` | [137-program-to-count-inversions-of-size-three-in-a-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/137-program-to-count-inversions-of-size-three-in-a-given-array.md) | ✅ | 70 | program-to-count-inversions-of-size-three-in-a-given-array |
-| `01-Core-JavaScript` | [138-count-of-subsets-with-sum-equal-to-x-set-2.md](01-Core-JavaScript/13.%20Problems/01-array/138-count-of-subsets-with-sum-equal-to-x-set-2.md) | ✅ | 84 | count-of-subsets-with-sum-equal-to-x-set-2 |
-| `01-Core-JavaScript` | [139-set-matrix-zeroes.md](01-Core-JavaScript/13.%20Problems/01-array/139-set-matrix-zeroes.md) | ✅ | 79 | set-matrix-zeroes |
-| `01-Core-JavaScript` | [140-find-k-most-occurrences-in-the-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/140-find-k-most-occurrences-in-the-given-array.md) | ✅ | 81 | find-k-most-occurrences-in-the-given-array |
-| `01-Core-JavaScript` | [141-take-elements-by-condition-from-array-start-or-end.md](01-Core-JavaScript/13.%20Problems/01-array/141-take-elements-by-condition-from-array-start-or-end.md) | ✅ | 32 | take-elements-by-condition-from-array-start-or-end |
-| `01-Core-JavaScript` | [142-find-the-longest-common-prefix.md](01-Core-JavaScript/13.%20Problems/01-array/142-find-the-longest-common-prefix.md) | ✅ | 89 | find-the-longest-common-prefix |
-| `01-Core-JavaScript` | [143-find-the-missing-number-in-a-given-integer-array-of-1-to.md](01-Core-JavaScript/13.%20Problems/01-array/143-find-the-missing-number-in-a-given-integer-array-of-1-to.md) | ✅ | 68 | find-the-missing-number-in-a-given-integer-array-of-1-to-100 |
-| `01-Core-JavaScript` | [144-sum-of-subsets-nearest-to-k-possible-from-two-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/144-sum-of-subsets-nearest-to-k-possible-from-two-given-array.md) | ✅ | 82 | sum-of-subsets-nearest-to-k-possible-from-two-given-array |
-| `01-Core-JavaScript` | [145-kronecker-product-of-two-matrices.md](01-Core-JavaScript/13.%20Problems/01-array/145-kronecker-product-of-two-matrices.md) | ✅ | 84 | kronecker-product-of-two-matrices |
-| `01-Core-JavaScript` | [146-remove-falsy-values-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/146-remove-falsy-values-from-an-array.md) | ✅ | 83 | -remove-falsy-values-from-an-array |
-| `01-Core-JavaScript` | [147-reverse-an-array-in-groups-of-given-size.md](01-Core-JavaScript/13.%20Problems/01-array/147-reverse-an-array-in-groups-of-given-size.md) | ✅ | 96 | reverse-an-array-in-groups-of-given-size |
-| `01-Core-JavaScript` | [148-insertion-index-in-sorted-array.md](01-Core-JavaScript/13.%20Problems/01-array/148-insertion-index-in-sorted-array.md) | ✅ | 38 | insertion-index-in-sorted-array |
-| `01-Core-JavaScript` | [149-matrix-reverse-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/149-matrix-reverse-spiral-form.md) | ✅ | 105 | -matrix-reverse-spiral-form |
-| `01-Core-JavaScript` | [150-maximum-number-of-subsets-an-array-can-be-split-into-such.md](01-Core-JavaScript/13.%20Problems/01-array/150-maximum-number-of-subsets-an-array-can-be-split-into-such.md) | ✅ | 86 | maximum-number-of-subsets-an-array-can-be-split-into-such-that-product-of-their-minimums-w |
-| `01-Core-JavaScript` | [151-print-array-after-it-is-right-rotated-k-times.md](01-Core-JavaScript/13.%20Problems/01-array/151-print-array-after-it-is-right-rotated-k-times.md) | ✅ | 106 | print-array-after-it-is-right-rotated-k-times |
-| `01-Core-JavaScript` | [152-find-all-autobiographical-numbers-with-given-number-of.md](01-Core-JavaScript/13.%20Problems/01-array/152-find-all-autobiographical-numbers-with-given-number-of.md) | ✅ | 95 | find-all-autobiographical-numbers-with-given-number-of-digits |
-| `01-Core-JavaScript` | [153-produce.md](01-Core-JavaScript/13.%20Problems/01-array/153-produce.md) | ✅ | 99 | produce |
-| `01-Core-JavaScript` | [154-array-min-max.md](01-Core-JavaScript/13.%20Problems/01-array/154-array-min-max.md) | ✅ | 37 | array-min-max |
-| `01-Core-JavaScript` | [155-flatten-binary-tree-to-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/155-flatten-binary-tree-to-linked-list.md) | ✅ | 111 | flatten-binary-tree-to-linked-list |
-| `01-Core-JavaScript` | [156-binary-tree-is-symmetric.md](01-Core-JavaScript/13.%20Problems/01-array/156-binary-tree-is-symmetric.md) | ✅ | 96 | binary-tree-is-symmetric |
-| `01-Core-JavaScript` | [157-find-second-most-repeated-word-in-a-sequence.md](01-Core-JavaScript/13.%20Problems/01-array/157-find-second-most-repeated-word-in-a-sequence.md) | ✅ | 94 | find-second-most-repeated-word-in-a-sequence |
-| `01-Core-JavaScript` | [158-minimize-operations-to-make-both-arrays-equal-by.md](01-Core-JavaScript/13.%20Problems/01-array/158-minimize-operations-to-make-both-arrays-equal-by.md) | ✅ | 66 | minimize-operations-to-make-both-arrays-equal-by-decrementing-a-value-from-either-or-both |
-| `01-Core-JavaScript` | [159-create-an-array-of-unique-values-from-multiple-arrays.md](01-Core-JavaScript/13.%20Problems/01-array/159-create-an-array-of-unique-values-from-multiple-arrays.md) | ✅ | 87 | create-an-array-of-unique-values-from-multiple-arrays-using-set-object |
-| `01-Core-JavaScript` | [160-merge-two-sorted-arrays-into-a-single-sorted-array.md](01-Core-JavaScript/13.%20Problems/01-array/160-merge-two-sorted-arrays-into-a-single-sorted-array.md) | ✅ | 84 | merge-two-sorted-arrays-into-a-single-sorted-array |
-| `01-Core-JavaScript` | [161-top-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/161-top-view-of-a-binary-tree.md) | ✅ | 83 | top-view-of-a-binary-tree |
-| `01-Core-JavaScript` | [162-3sum-closest.md](01-Core-JavaScript/13.%20Problems/01-array/162-3sum-closest.md) | ✅ | 101 | 3sum-closest |
-| `01-Core-JavaScript` | [163-right-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/163-right-view-of-a-binary-tree.md) | ✅ | 115 | right-view-of-a-binary-tree |
-| `01-Core-JavaScript` | [164-reverse-a-doubly-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/164-reverse-a-doubly-linked-list.md) | ✅ | 130 | reverse-a-doubly-linked-list |
-| `01-Core-JavaScript` | [165-matrix-in-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/165-matrix-in-spiral-form.md) | ✅ | 122 | matrix-in-spiral-form |
-| `01-Core-JavaScript` | [166-remove-objects-from-associative-array-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/166-remove-objects-from-associative-array-in-javascript.md) | ✅ | 113 | remove-objects-from-associative-array-in-javascript |
-| `01-Core-JavaScript` | [167-minimum-operations-for-adjacent-e-and-e1-pairing.md](01-Core-JavaScript/13.%20Problems/01-array/167-minimum-operations-for-adjacent-e-and-e1-pairing.md) | ✅ | 105 | minimum-operations-for-adjacent-e-and-e1-pairing |
-| `01-Core-JavaScript` | [168-minimum-cost-to-buy-all-items-at-least-once.md](01-Core-JavaScript/13.%20Problems/01-array/168-minimum-cost-to-buy-all-items-at-least-once.md) | ✅ | 76 | minimum-cost-to-buy-all-items-at-least-once |
-| `01-Core-JavaScript` | [169-count-distinct-occurrences-as-a-subsequence.md](01-Core-JavaScript/13.%20Problems/01-array/169-count-distinct-occurrences-as-a-subsequence.md) | ✅ | 82 | Count Distinct Occurrences as a Subsequence |
-| `01-Core-JavaScript` | [170-maximum-sum-two-non-overlapping-subarrays-of-given-size.md](01-Core-JavaScript/13.%20Problems/01-array/170-maximum-sum-two-non-overlapping-subarrays-of-given-size.md) | ✅ | 86 | maximum-sum-two-non-overlapping-subarrays-of-given-size |
-| `01-Core-JavaScript` | [171-find-smallest-value-represented-sum-subset-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/171-find-smallest-value-represented-sum-subset-given-array.md) | ✅ | 88 | find-smallest-value-represented-sum-subset-given-array |
-| `01-Core-JavaScript` | [172-minimize-cost-to-convert-all-occurrences-of-each-distinct.md](01-Core-JavaScript/13.%20Problems/01-array/172-minimize-cost-to-convert-all-occurrences-of-each-distinct.md) | ✅ | 93 | minimize-cost-to-convert-all-occurrences-of-each-distinct-character-to-lowercase-or-upperc |
-| `01-Core-JavaScript` | [173-print-a-hollow-triangle-inside-a-triangle.md](01-Core-JavaScript/13.%20Problems/01-array/173-print-a-hollow-triangle-inside-a-triangle.md) | ✅ | 98 | print-a-hollow-triangle-inside-a-triangle |
-| `01-Core-JavaScript` | [174-k-nearest-neighbors.md](01-Core-JavaScript/13.%20Problems/01-array/174-k-nearest-neighbors.md) | ✅ | 52 | k-nearest-neighbors |
+| `01-Core-JavaScript` | [132-removechars.md](01-Core-JavaScript/13.%20Problems/01-array/132-removechars.md) | ✅ | 93 | removeChars |
+| `01-Core-JavaScript` | [133-bifurcate-array-split.md](01-Core-JavaScript/13.%20Problems/01-array/133-bifurcate-array-split.md) | ✅ | 40 | bifurcate-array-split |
+| `01-Core-JavaScript` | [134-removed-elements-of-a-given-array-until-the-passed.md](01-Core-JavaScript/13.%20Problems/01-array/134-removed-elements-of-a-given-array-until-the-passed.md) | ✅ | 74 | removed-elements-of-a-given-array-until-the-passed-function-returns-true |
+| `01-Core-JavaScript` | [135-maximizing-stock-profit-with-cooldown.md](01-Core-JavaScript/13.%20Problems/01-array/135-maximizing-stock-profit-with-cooldown.md) | ✅ | 56 | maximizing-stock-profit-with-cooldown |
+| `01-Core-JavaScript` | [136-object-by-id-in-an-array-of-objects.md](01-Core-JavaScript/13.%20Problems/01-array/136-object-by-id-in-an-array-of-objects.md) | ✅ | 89 | object-by-id-in-an-array-of-objects |
+| `01-Core-JavaScript` | [137-program-to-count-inversions-of-size-three-in-a-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/137-program-to-count-inversions-of-size-three-in-a-given-array.md) | ✅ | 71 | program-to-count-inversions-of-size-three-in-a-given-array |
+| `01-Core-JavaScript` | [138-count-of-subsets-with-sum-equal-to-x-set-2.md](01-Core-JavaScript/13.%20Problems/01-array/138-count-of-subsets-with-sum-equal-to-x-set-2.md) | ✅ | 85 | count-of-subsets-with-sum-equal-to-x-set-2 |
+| `01-Core-JavaScript` | [139-set-matrix-zeroes.md](01-Core-JavaScript/13.%20Problems/01-array/139-set-matrix-zeroes.md) | ✅ | 80 | set-matrix-zeroes |
+| `01-Core-JavaScript` | [140-find-k-most-occurrences-in-the-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/140-find-k-most-occurrences-in-the-given-array.md) | ✅ | 82 | find-k-most-occurrences-in-the-given-array |
+| `01-Core-JavaScript` | [141-take-elements-by-condition-from-array-start-or-end.md](01-Core-JavaScript/13.%20Problems/01-array/141-take-elements-by-condition-from-array-start-or-end.md) | ✅ | 33 | take-elements-by-condition-from-array-start-or-end |
+| `01-Core-JavaScript` | [142-find-the-longest-common-prefix.md](01-Core-JavaScript/13.%20Problems/01-array/142-find-the-longest-common-prefix.md) | ✅ | 90 | find-the-longest-common-prefix |
+| `01-Core-JavaScript` | [143-find-the-missing-number-in-a-given-integer-array-of-1-to.md](01-Core-JavaScript/13.%20Problems/01-array/143-find-the-missing-number-in-a-given-integer-array-of-1-to.md) | ✅ | 69 | find-the-missing-number-in-a-given-integer-array-of-1-to-100 |
+| `01-Core-JavaScript` | [144-sum-of-subsets-nearest-to-k-possible-from-two-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/144-sum-of-subsets-nearest-to-k-possible-from-two-given-array.md) | ✅ | 83 | sum-of-subsets-nearest-to-k-possible-from-two-given-array |
+| `01-Core-JavaScript` | [145-kronecker-product-of-two-matrices.md](01-Core-JavaScript/13.%20Problems/01-array/145-kronecker-product-of-two-matrices.md) | ✅ | 85 | kronecker-product-of-two-matrices |
+| `01-Core-JavaScript` | [146-remove-falsy-values-from-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/146-remove-falsy-values-from-an-array.md) | ✅ | 84 | -remove-falsy-values-from-an-array |
+| `01-Core-JavaScript` | [147-reverse-an-array-in-groups-of-given-size.md](01-Core-JavaScript/13.%20Problems/01-array/147-reverse-an-array-in-groups-of-given-size.md) | ✅ | 97 | reverse-an-array-in-groups-of-given-size |
+| `01-Core-JavaScript` | [148-insertion-index-in-sorted-array.md](01-Core-JavaScript/13.%20Problems/01-array/148-insertion-index-in-sorted-array.md) | ✅ | 39 | insertion-index-in-sorted-array |
+| `01-Core-JavaScript` | [149-matrix-reverse-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/149-matrix-reverse-spiral-form.md) | ✅ | 106 | -matrix-reverse-spiral-form |
+| `01-Core-JavaScript` | [150-maximum-number-of-subsets-an-array-can-be-split-into-such.md](01-Core-JavaScript/13.%20Problems/01-array/150-maximum-number-of-subsets-an-array-can-be-split-into-such.md) | ✅ | 87 | maximum-number-of-subsets-an-array-can-be-split-into-such-that-product-of-their-minimums-w |
+| `01-Core-JavaScript` | [151-print-array-after-it-is-right-rotated-k-times.md](01-Core-JavaScript/13.%20Problems/01-array/151-print-array-after-it-is-right-rotated-k-times.md) | ✅ | 107 | print-array-after-it-is-right-rotated-k-times |
+| `01-Core-JavaScript` | [152-find-all-autobiographical-numbers-with-given-number-of.md](01-Core-JavaScript/13.%20Problems/01-array/152-find-all-autobiographical-numbers-with-given-number-of.md) | ✅ | 96 | find-all-autobiographical-numbers-with-given-number-of-digits |
+| `01-Core-JavaScript` | [153-produce.md](01-Core-JavaScript/13.%20Problems/01-array/153-produce.md) | ✅ | 101 | produce |
+| `01-Core-JavaScript` | [154-array-min-max.md](01-Core-JavaScript/13.%20Problems/01-array/154-array-min-max.md) | ✅ | 38 | array-min-max |
+| `01-Core-JavaScript` | [155-flatten-binary-tree-to-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/155-flatten-binary-tree-to-linked-list.md) | ✅ | 112 | flatten-binary-tree-to-linked-list |
+| `01-Core-JavaScript` | [156-binary-tree-is-symmetric.md](01-Core-JavaScript/13.%20Problems/01-array/156-binary-tree-is-symmetric.md) | ✅ | 97 | binary-tree-is-symmetric |
+| `01-Core-JavaScript` | [157-find-second-most-repeated-word-in-a-sequence.md](01-Core-JavaScript/13.%20Problems/01-array/157-find-second-most-repeated-word-in-a-sequence.md) | ✅ | 95 | find-second-most-repeated-word-in-a-sequence |
+| `01-Core-JavaScript` | [158-minimize-operations-to-make-both-arrays-equal-by.md](01-Core-JavaScript/13.%20Problems/01-array/158-minimize-operations-to-make-both-arrays-equal-by.md) | ✅ | 67 | minimize-operations-to-make-both-arrays-equal-by-decrementing-a-value-from-either-or-both |
+| `01-Core-JavaScript` | [159-create-an-array-of-unique-values-from-multiple-arrays.md](01-Core-JavaScript/13.%20Problems/01-array/159-create-an-array-of-unique-values-from-multiple-arrays.md) | ✅ | 88 | create-an-array-of-unique-values-from-multiple-arrays-using-set-object |
+| `01-Core-JavaScript` | [160-merge-two-sorted-arrays-into-a-single-sorted-array.md](01-Core-JavaScript/13.%20Problems/01-array/160-merge-two-sorted-arrays-into-a-single-sorted-array.md) | ✅ | 85 | merge-two-sorted-arrays-into-a-single-sorted-array |
+| `01-Core-JavaScript` | [161-top-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/161-top-view-of-a-binary-tree.md) | ✅ | 84 | top-view-of-a-binary-tree |
+| `01-Core-JavaScript` | [162-3sum-closest.md](01-Core-JavaScript/13.%20Problems/01-array/162-3sum-closest.md) | ✅ | 102 | 3sum-closest |
+| `01-Core-JavaScript` | [163-right-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/163-right-view-of-a-binary-tree.md) | ✅ | 116 | right-view-of-a-binary-tree |
+| `01-Core-JavaScript` | [164-reverse-a-doubly-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/164-reverse-a-doubly-linked-list.md) | ✅ | 131 | reverse-a-doubly-linked-list |
+| `01-Core-JavaScript` | [165-matrix-in-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/165-matrix-in-spiral-form.md) | ✅ | 123 | matrix-in-spiral-form |
+| `01-Core-JavaScript` | [166-remove-objects-from-associative-array-in-javascript.md](01-Core-JavaScript/13.%20Problems/01-array/166-remove-objects-from-associative-array-in-javascript.md) | ✅ | 114 | remove-objects-from-associative-array-in-javascript |
+| `01-Core-JavaScript` | [167-minimum-operations-for-adjacent-e-and-e1-pairing.md](01-Core-JavaScript/13.%20Problems/01-array/167-minimum-operations-for-adjacent-e-and-e1-pairing.md) | ✅ | 106 | minimum-operations-for-adjacent-e-and-e1-pairing |
+| `01-Core-JavaScript` | [168-minimum-cost-to-buy-all-items-at-least-once.md](01-Core-JavaScript/13.%20Problems/01-array/168-minimum-cost-to-buy-all-items-at-least-once.md) | ✅ | 77 | minimum-cost-to-buy-all-items-at-least-once |
+| `01-Core-JavaScript` | [169-count-distinct-occurrences-as-a-subsequence.md](01-Core-JavaScript/13.%20Problems/01-array/169-count-distinct-occurrences-as-a-subsequence.md) | ✅ | 83 | Count Distinct Occurrences as a Subsequence |
+| `01-Core-JavaScript` | [170-maximum-sum-two-non-overlapping-subarrays-of-given-size.md](01-Core-JavaScript/13.%20Problems/01-array/170-maximum-sum-two-non-overlapping-subarrays-of-given-size.md) | ✅ | 87 | maximum-sum-two-non-overlapping-subarrays-of-given-size |
+| `01-Core-JavaScript` | [171-find-smallest-value-represented-sum-subset-given-array.md](01-Core-JavaScript/13.%20Problems/01-array/171-find-smallest-value-represented-sum-subset-given-array.md) | ✅ | 89 | find-smallest-value-represented-sum-subset-given-array |
+| `01-Core-JavaScript` | [172-minimize-cost-to-convert-all-occurrences-of-each-distinct.md](01-Core-JavaScript/13.%20Problems/01-array/172-minimize-cost-to-convert-all-occurrences-of-each-distinct.md) | ✅ | 94 | minimize-cost-to-convert-all-occurrences-of-each-distinct-character-to-lowercase-or-upperc |
+| `01-Core-JavaScript` | [173-print-a-hollow-triangle-inside-a-triangle.md](01-Core-JavaScript/13.%20Problems/01-array/173-print-a-hollow-triangle-inside-a-triangle.md) | ✅ | 99 | print-a-hollow-triangle-inside-a-triangle |
+| `01-Core-JavaScript` | [174-k-nearest-neighbors.md](01-Core-JavaScript/13.%20Problems/01-array/174-k-nearest-neighbors.md) | ✅ | 53 | k-nearest-neighbors |
 | `01-Core-JavaScript` | [175-n-elements-from-array-start-or-end.md](01-Core-JavaScript/13.%20Problems/01-array/175-n-elements-from-array-start-or-end.md) | ✅ | 44 | n-elements-from-array-start-or-end |
-| `01-Core-JavaScript` | [176-left-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/176-left-view-of-a-binary-tree.md) | ✅ | 137 | left-view-of-a-binary-tree |
-| `01-Core-JavaScript` | [177-array-or-string-permutations.md](01-Core-JavaScript/13.%20Problems/01-array/177-array-or-string-permutations.md) | ✅ | 55 | array-or-string-permutations |
+| `01-Core-JavaScript` | [176-left-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/176-left-view-of-a-binary-tree.md) | ✅ | 138 | left-view-of-a-binary-tree |
+| `01-Core-JavaScript` | [177-array-or-string-permutations.md](01-Core-JavaScript/13.%20Problems/01-array/177-array-or-string-permutations.md) | ✅ | 56 | array-or-string-permutations |
 | `01-Core-JavaScript` | [178-sort-an-array-in-ascending-order.md](01-Core-JavaScript/13.%20Problems/01-array/178-sort-an-array-in-ascending-order.md) | ✅ | 104 | Built-in Method (Array.prototype.sort) |
-| `01-Core-JavaScript` | [179-find-array-sum-using-bitwise-or-after-splitting-given.md](01-Core-JavaScript/13.%20Problems/01-array/179-find-array-sum-using-bitwise-or-after-splitting-given.md) | ✅ | 106 | find-array-sum-using-bitwise-or-after-splitting-given-array-in-two-halves-after-k-circular |
-| `01-Core-JavaScript` | [180-count-ways-to-split-array-into-two-subsets-having.md](01-Core-JavaScript/13.%20Problems/01-array/180-count-ways-to-split-array-into-two-subsets-having.md) | ✅ | 119 | count-ways-to-split-array-into-two-subsets-having-difference-between-their-sum-equal-to-k |
+| `01-Core-JavaScript` | [179-find-array-sum-using-bitwise-or-after-splitting-given.md](01-Core-JavaScript/13.%20Problems/01-array/179-find-array-sum-using-bitwise-or-after-splitting-given.md) | ✅ | 107 | find-array-sum-using-bitwise-or-after-splitting-given-array-in-two-halves-after-k-circular |
+| `01-Core-JavaScript` | [180-count-ways-to-split-array-into-two-subsets-having.md](01-Core-JavaScript/13.%20Problems/01-array/180-count-ways-to-split-array-into-two-subsets-having.md) | ✅ | 120 | count-ways-to-split-array-into-two-subsets-having-difference-between-their-sum-equal-to-k |
 | `01-Core-JavaScript` | [181-find-max-product-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/181-find-max-product-in-an-array.md) | ✅ | 102 | Problem 1: Maximum Product of Two Numbers (Pair) |
-| `01-Core-JavaScript` | [182-find-the-largest-divisor-subset-in-the-array.md](01-Core-JavaScript/13.%20Problems/01-array/182-find-the-largest-divisor-subset-in-the-array.md) | ✅ | 118 | find-the-largest-divisor-subset-in-the-array |
-| `01-Core-JavaScript` | [183-bottom-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/183-bottom-view-of-a-binary-tree.md) | ✅ | 92 | bottom-view-of-a-binary-tree |
+| `01-Core-JavaScript` | [182-find-the-largest-divisor-subset-in-the-array.md](01-Core-JavaScript/13.%20Problems/01-array/182-find-the-largest-divisor-subset-in-the-array.md) | ✅ | 119 | find-the-largest-divisor-subset-in-the-array |
+| `01-Core-JavaScript` | [183-bottom-view-of-a-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/183-bottom-view-of-a-binary-tree.md) | ✅ | 93 | bottom-view-of-a-binary-tree |
 | `01-Core-JavaScript` | [184-find-second-largest-element-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/184-find-second-largest-element-in-an-array.md) | ✅ | 107 | find-second-largest-element-in-an-array |
 | `01-Core-JavaScript` | [185-balanced-parentheses.md](01-Core-JavaScript/13.%20Problems/01-array/185-balanced-parentheses.md) | ✅ | 132 | Balanced Parentheses |
-| `01-Core-JavaScript` | [186-print-matrix-elements-diagonally-in-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/186-print-matrix-elements-diagonally-in-spiral-form.md) | ✅ | 115 | print-matrix-elements-diagonally-in-spiral-form |
-| `01-Core-JavaScript` | [187-kth-element-spiral-form-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/187-kth-element-spiral-form-matrix.md) | ✅ | 136 | -kth-element-spiral-form-matrix |
-| `01-Core-JavaScript` | [188-maximum-product-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/188-maximum-product-subarray.md) | ✅ | 122 | maximum-product-subarray |
-| `01-Core-JavaScript` | [189-find-number-x-whose-sum-digits-equal-n.md](01-Core-JavaScript/13.%20Problems/01-array/189-find-number-x-whose-sum-digits-equal-n.md) | ✅ | 104 | find-number-x-whose-sum-digits-equal-n |
+| `01-Core-JavaScript` | [186-print-matrix-elements-diagonally-in-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/186-print-matrix-elements-diagonally-in-spiral-form.md) | ✅ | 116 | print-matrix-elements-diagonally-in-spiral-form |
+| `01-Core-JavaScript` | [187-kth-element-spiral-form-matrix.md](01-Core-JavaScript/13.%20Problems/01-array/187-kth-element-spiral-form-matrix.md) | ✅ | 137 | -kth-element-spiral-form-matrix |
+| `01-Core-JavaScript` | [188-maximum-product-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/188-maximum-product-subarray.md) | ✅ | 123 | maximum-product-subarray |
+| `01-Core-JavaScript` | [189-find-number-x-whose-sum-digits-equal-n.md](01-Core-JavaScript/13.%20Problems/01-array/189-find-number-x-whose-sum-digits-equal-n.md) | ✅ | 105 | find-number-x-whose-sum-digits-equal-n |
 | `01-Core-JavaScript` | [190-productexceptself.md](01-Core-JavaScript/13.%20Problems/01-array/190-productexceptself.md) | ✅ | 99 | Productexceptself |
-| `01-Core-JavaScript` | [191-find-next-smaller-element.md](01-Core-JavaScript/13.%20Problems/01-array/191-find-next-smaller-element.md) | ✅ | 120 | Find Next Smaller Element |
-| `01-Core-JavaScript` | [192-find-duplicate-elements-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/192-find-duplicate-elements-in-an-array.md) | ✅ | 104 | Find Duplicate Elements in an Array |
-| `01-Core-JavaScript` | [193-remove-elements-from-a-javascript-array.md](01-Core-JavaScript/13.%20Problems/01-array/193-remove-elements-from-a-javascript-array.md) | ✅ | 123 | remove-elements-from-a-javascript-array |
-| `01-Core-JavaScript` | [194-partition-an-array-of-non-negative-integers-into-two.md](01-Core-JavaScript/13.%20Problems/01-array/194-partition-an-array-of-non-negative-integers-into-two.md) | ✅ | 116 | partition-an-array-of-non-negative-integers-into-two-subsets-such-that-average-of-both-the |
-| `01-Core-JavaScript` | [195-k-th-largest-sum-contiguous-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/195-k-th-largest-sum-contiguous-subarray.md) | ✅ | 143 | k th Largest Sum Contiguous Subarray |
-| `01-Core-JavaScript` | [196-find-inorder-predecessor-of-a-given-key-in-a-bs.md](01-Core-JavaScript/13.%20Problems/01-array/196-find-inorder-predecessor-of-a-given-key-in-a-bs.md) | ✅ | 160 | find-inorder-predecessor-of-a-given-key-in-a-bs |
-| `01-Core-JavaScript` | [197-mostfrequent.md](01-Core-JavaScript/13.%20Problems/01-array/197-mostfrequent.md) | ✅ | 69 | mostFrequent |
-| `01-Core-JavaScript` | [198-sum-of-elements-in-1st-array-such-that-number-of-elements.md](01-Core-JavaScript/13.%20Problems/01-array/198-sum-of-elements-in-1st-array-such-that-number-of-elements.md) | ✅ | 134 | sum-of-elements-in-1st-array-such-that-number-of-elements-less-than-or-equal-to-them-in-2n |
-| `01-Core-JavaScript` | [199-find-distinct-subset-subsequence-sums-array.md](01-Core-JavaScript/13.%20Problems/01-array/199-find-distinct-subset-subsequence-sums-array.md) | ✅ | 134 | find-distinct-subset-subsequence-sums-array |
-| `01-Core-JavaScript` | [200-longest-palindrome.md](01-Core-JavaScript/13.%20Problems/01-array/200-longest-palindrome.md) | ✅ | 128 | longest palindrome |
-| `01-Core-JavaScript` | [201-largest-three-elements-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/201-largest-three-elements-in-an-array.md) | ✅ | 121 | largest-three-elements-in-an-array |
-| `01-Core-JavaScript` | [202-rotate-matrix-180-degree.md](01-Core-JavaScript/13.%20Problems/01-array/202-rotate-matrix-180-degree.md) | ✅ | 178 | rotate-matrix-180-degree |
-| `01-Core-JavaScript` | [203-number-of-substrings-with-each-character-occurring-even.md](01-Core-JavaScript/13.%20Problems/01-array/203-number-of-substrings-with-each-character-occurring-even.md) | ✅ | 143 | number-of-substrings-with-each-character-occurring-even-time |
-| `01-Core-JavaScript` | [204-unique-values-in-array-remove-duplicates.md](01-Core-JavaScript/13.%20Problems/01-array/204-unique-values-in-array-remove-duplicates.md) | ✅ | 69 | unique-values-in-array-remove-duplicates |
-| `01-Core-JavaScript` | [205-rotate-square-matrix-by-90-degrees.md](01-Core-JavaScript/13.%20Problems/01-array/205-rotate-square-matrix-by-90-degrees.md) | ✅ | 168 | rotate square matrix by 90 degrees |
-| `01-Core-JavaScript` | [206-find-height-and-width-of-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/206-find-height-and-width-of-binary-tree.md) | ✅ | 156 | find-height-and-width-of-binary-tree |
-| `01-Core-JavaScript` | [207-palindrome-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/207-palindrome-linked-list.md) | ✅ | 193 | -palindrome-linked-list |
-| `01-Core-JavaScript` | [208-matrix-in-spiral-form-using-direction-tracking-method.md](01-Core-JavaScript/13.%20Problems/01-array/208-matrix-in-spiral-form-using-direction-tracking-method.md) | ✅ | 159 | matrix in spiral form using direction tracking method |
-| `01-Core-JavaScript` | [209-array-rotation.md](01-Core-JavaScript/13.%20Problems/01-array/209-array-rotation.md) | ✅ | 157 | array-rotation |
-| `01-Core-JavaScript` | [210-rotate-a-matrix-by-90-degree-in-clockwise-direction.md](01-Core-JavaScript/13.%20Problems/01-array/210-rotate-a-matrix-by-90-degree-in-clockwise-direction.md) | ✅ | 210 | rotate-a-matrix-by-90-degree-in-clockwise-direction-without-using-any-extra-space |
-| `01-Core-JavaScript` | [211-doubly-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/211-doubly-linked-list.md) | ✅ | 217 | doubly-linked-list |
-| `01-Core-JavaScript` | [212-serialize-and-deserialize-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/212-serialize-and-deserialize-binary-tree.md) | ✅ | 196 | serialize-and-deserialize-binary-tree |
+| `01-Core-JavaScript` | [191-find-next-smaller-element.md](01-Core-JavaScript/13.%20Problems/01-array/191-find-next-smaller-element.md) | ✅ | 121 | Find Next Smaller Element |
+| `01-Core-JavaScript` | [192-find-duplicate-elements-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/192-find-duplicate-elements-in-an-array.md) | ✅ | 105 | Find Duplicate Elements in an Array |
+| `01-Core-JavaScript` | [193-remove-elements-from-a-javascript-array.md](01-Core-JavaScript/13.%20Problems/01-array/193-remove-elements-from-a-javascript-array.md) | ✅ | 124 | remove-elements-from-a-javascript-array |
+| `01-Core-JavaScript` | [194-partition-an-array-of-non-negative-integers-into-two.md](01-Core-JavaScript/13.%20Problems/01-array/194-partition-an-array-of-non-negative-integers-into-two.md) | ✅ | 117 | partition-an-array-of-non-negative-integers-into-two-subsets-such-that-average-of-both-the |
+| `01-Core-JavaScript` | [195-k-th-largest-sum-contiguous-subarray.md](01-Core-JavaScript/13.%20Problems/01-array/195-k-th-largest-sum-contiguous-subarray.md) | ✅ | 144 | k th Largest Sum Contiguous Subarray |
+| `01-Core-JavaScript` | [196-find-inorder-predecessor-of-a-given-key-in-a-bs.md](01-Core-JavaScript/13.%20Problems/01-array/196-find-inorder-predecessor-of-a-given-key-in-a-bs.md) | ✅ | 161 | find-inorder-predecessor-of-a-given-key-in-a-bs |
+| `01-Core-JavaScript` | [197-mostfrequent.md](01-Core-JavaScript/13.%20Problems/01-array/197-mostfrequent.md) | ✅ | 70 | mostFrequent |
+| `01-Core-JavaScript` | [198-sum-of-elements-in-1st-array-such-that-number-of-elements.md](01-Core-JavaScript/13.%20Problems/01-array/198-sum-of-elements-in-1st-array-such-that-number-of-elements.md) | ✅ | 135 | sum-of-elements-in-1st-array-such-that-number-of-elements-less-than-or-equal-to-them-in-2n |
+| `01-Core-JavaScript` | [199-find-distinct-subset-subsequence-sums-array.md](01-Core-JavaScript/13.%20Problems/01-array/199-find-distinct-subset-subsequence-sums-array.md) | ✅ | 135 | find-distinct-subset-subsequence-sums-array |
+| `01-Core-JavaScript` | [200-longest-palindrome.md](01-Core-JavaScript/13.%20Problems/01-array/200-longest-palindrome.md) | ✅ | 129 | longest palindrome |
+| `01-Core-JavaScript` | [201-largest-three-elements-in-an-array.md](01-Core-JavaScript/13.%20Problems/01-array/201-largest-three-elements-in-an-array.md) | ✅ | 122 | largest-three-elements-in-an-array |
+| `01-Core-JavaScript` | [202-rotate-matrix-180-degree.md](01-Core-JavaScript/13.%20Problems/01-array/202-rotate-matrix-180-degree.md) | ✅ | 179 | rotate-matrix-180-degree |
+| `01-Core-JavaScript` | [203-number-of-substrings-with-each-character-occurring-even.md](01-Core-JavaScript/13.%20Problems/01-array/203-number-of-substrings-with-each-character-occurring-even.md) | ✅ | 144 | number-of-substrings-with-each-character-occurring-even-time |
+| `01-Core-JavaScript` | [204-unique-values-in-array-remove-duplicates.md](01-Core-JavaScript/13.%20Problems/01-array/204-unique-values-in-array-remove-duplicates.md) | ✅ | 70 | unique-values-in-array-remove-duplicates |
+| `01-Core-JavaScript` | [205-rotate-square-matrix-by-90-degrees.md](01-Core-JavaScript/13.%20Problems/01-array/205-rotate-square-matrix-by-90-degrees.md) | ✅ | 169 | rotate square matrix by 90 degrees |
+| `01-Core-JavaScript` | [206-find-height-and-width-of-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/206-find-height-and-width-of-binary-tree.md) | ✅ | 158 | find-height-and-width-of-binary-tree |
+| `01-Core-JavaScript` | [207-palindrome-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/207-palindrome-linked-list.md) | ✅ | 194 | -palindrome-linked-list |
+| `01-Core-JavaScript` | [208-matrix-in-spiral-form-using-direction-tracking-method.md](01-Core-JavaScript/13.%20Problems/01-array/208-matrix-in-spiral-form-using-direction-tracking-method.md) | ✅ | 160 | matrix in spiral form using direction tracking method |
+| `01-Core-JavaScript` | [209-array-rotation.md](01-Core-JavaScript/13.%20Problems/01-array/209-array-rotation.md) | ✅ | 158 | array-rotation |
+| `01-Core-JavaScript` | [210-rotate-a-matrix-by-90-degree-in-clockwise-direction.md](01-Core-JavaScript/13.%20Problems/01-array/210-rotate-a-matrix-by-90-degree-in-clockwise-direction.md) | ✅ | 211 | rotate-a-matrix-by-90-degree-in-clockwise-direction-without-using-any-extra-space |
+| `01-Core-JavaScript` | [211-doubly-linked-list.md](01-Core-JavaScript/13.%20Problems/01-array/211-doubly-linked-list.md) | ✅ | 218 | doubly-linked-list |
+| `01-Core-JavaScript` | [212-serialize-and-deserialize-binary-tree.md](01-Core-JavaScript/13.%20Problems/01-array/212-serialize-and-deserialize-binary-tree.md) | ✅ | 197 | serialize-and-deserialize-binary-tree |
 | `01-Core-JavaScript` | [213-generateotp.md](01-Core-JavaScript/13.%20Problems/01-array/213-generateotp.md) | ✅ | 371 | Generateotp |
-| `01-Core-JavaScript` | [214-given-2dmatrix-in-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/214-given-2dmatrix-in-spiral-form.md) | ✅ | 442 | given-2Dmatrix-in-spiral-form |
-| `01-Core-JavaScript` | [215-print-matrix-in-l-pattern.md](01-Core-JavaScript/13.%20Problems/01-array/215-print-matrix-in-l-pattern.md) | ✅ | 112 | print-matrix-in-l-pattern |
-| `01-Core-JavaScript` | [216-implement-a-function-that-accept-array-and-condition-and.md](01-Core-JavaScript/13.%20Problems/01-array/216-implement-a-function-that-accept-array-and-condition-and.md) | ✅ | 41 | implement-a-function-that-accept-array-and-condition-and-returns-boolean-values |
-| `01-Core-JavaScript` | [217-perfect-sum-problem.md](01-Core-JavaScript/13.%20Problems/01-array/217-perfect-sum-problem.md) | ✅ | 63 | perfect-sum-problem |
-| `01-Core-JavaScript` | [218-print-square-star-pattern.md](01-Core-JavaScript/13.%20Problems/01-array/218-print-square-star-pattern.md) | ✅ | 88 | print-square-star-pattern |
-| `01-Core-JavaScript` | [219-subset-sum-problem-where-array-sum-is-at-most-n.md](01-Core-JavaScript/13.%20Problems/01-array/219-subset-sum-problem-where-array-sum-is-at-most-n.md) | ✅ | 94 | subset-sum-problem-where-array-sum-is-at-most-n |
-| `01-Core-JavaScript` | [220-invert-a-binary-tree-recursive-and-iterative-solutions.md](01-Core-JavaScript/13.%20Problems/01-array/220-invert-a-binary-tree-recursive-and-iterative-solutions.md) | ✅ | 229 | invert-a-binary-tree-recursive-and-iterative-solutions |
-| `01-Core-JavaScript` | [221-check-if-two-stacks-are-equal.md](01-Core-JavaScript/13.%20Problems/01-array/221-check-if-two-stacks-are-equal.md) | ✅ | 52 | check-if-two-stacks-are-equal |
-| `01-Core-JavaScript` | [222-print-all-the-quadruplets-with-given-4-sum-algorithm.md](01-Core-JavaScript/13.%20Problems/01-array/222-print-all-the-quadruplets-with-given-4-sum-algorithm.md) | ✅ | 56 | print-all-the-quadruplets-with-given-4-sum-algorithm |
-| `01-Core-JavaScript` | [223-stack-with-max-and-min-function.md](01-Core-JavaScript/13.%20Problems/01-array/223-stack-with-max-and-min-function.md) | ✅ | 89 | stack-with-max-and-min-function |
+| `01-Core-JavaScript` | [214-given-2dmatrix-in-spiral-form.md](01-Core-JavaScript/13.%20Problems/01-array/214-given-2dmatrix-in-spiral-form.md) | ✅ | 443 | given-2Dmatrix-in-spiral-form |
+| `01-Core-JavaScript` | [215-print-matrix-in-l-pattern.md](01-Core-JavaScript/13.%20Problems/01-array/215-print-matrix-in-l-pattern.md) | ✅ | 113 | print-matrix-in-l-pattern |
+| `01-Core-JavaScript` | [216-implement-a-function-that-accept-array-and-condition-and.md](01-Core-JavaScript/13.%20Problems/01-array/216-implement-a-function-that-accept-array-and-condition-and.md) | ✅ | 42 | implement-a-function-that-accept-array-and-condition-and-returns-boolean-values |
+| `01-Core-JavaScript` | [217-perfect-sum-problem.md](01-Core-JavaScript/13.%20Problems/01-array/217-perfect-sum-problem.md) | ✅ | 64 | perfect-sum-problem |
+| `01-Core-JavaScript` | [218-print-square-star-pattern.md](01-Core-JavaScript/13.%20Problems/01-array/218-print-square-star-pattern.md) | ✅ | 89 | print-square-star-pattern |
+| `01-Core-JavaScript` | [219-subset-sum-problem-where-array-sum-is-at-most-n.md](01-Core-JavaScript/13.%20Problems/01-array/219-subset-sum-problem-where-array-sum-is-at-most-n.md) | ✅ | 95 | subset-sum-problem-where-array-sum-is-at-most-n |
+| `01-Core-JavaScript` | [220-invert-a-binary-tree-recursive-and-iterative-solutions.md](01-Core-JavaScript/13.%20Problems/01-array/220-invert-a-binary-tree-recursive-and-iterative-solutions.md) | ✅ | 230 | invert-a-binary-tree-recursive-and-iterative-solutions |
+| `01-Core-JavaScript` | [221-check-if-two-stacks-are-equal.md](01-Core-JavaScript/13.%20Problems/01-array/221-check-if-two-stacks-are-equal.md) | ✅ | 53 | check-if-two-stacks-are-equal |
+| `01-Core-JavaScript` | [222-print-all-the-quadruplets-with-given-4-sum-algorithm.md](01-Core-JavaScript/13.%20Problems/01-array/222-print-all-the-quadruplets-with-given-4-sum-algorithm.md) | ✅ | 57 | print-all-the-quadruplets-with-given-4-sum-algorithm |
+| `01-Core-JavaScript` | [223-stack-with-max-and-min-function.md](01-Core-JavaScript/13.%20Problems/01-array/223-stack-with-max-and-min-function.md) | ✅ | 90 | stack-with-max-and-min-function |
 | `01-Core-JavaScript` | [01-add-two-numbers-ii-where-digits-are-not-stored-in-reverse.md](01-Core-JavaScript/13.%20Problems/01-array/AddTwoNumber/01-add-two-numbers-ii-where-digits-are-not-stored-in-reverse.md) | ✅ | 138 | Problem Overview |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/01-array/AddTwoNumber/02-add-two-numbers/00-problem-statement.md) | ✅ | 79 | 2. Add Two Numbers |
 | `01-Core-JavaScript` | [01-approach-1-standard-iterative-traversal-with-dummy.md](01-Core-JavaScript/13.%20Problems/01-array/AddTwoNumber/02-add-two-numbers/01-approach-1-standard-iterative-traversal-with-dummy.md) | ✅ | 41 | Approach 1: Standard Iterative Traversal with Dummy Node (Optimal) |
@@ -315,105 +315,105 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/01-array/README.md) | — | 237 | array |
 | `01-Core-JavaScript` | [01-two-sum.md](01-Core-JavaScript/13.%20Problems/01-array/twoSum/01-two-sum.md) | — | 127 | 1.two sum |
 | `01-Core-JavaScript` | [02-problemstatement.md](01-Core-JavaScript/13.%20Problems/01-array/twoSum/02-problemstatement.md) | — | 16 | problemStatement |
-| `01-Core-JavaScript` | [01-remove-first-and-last-characters-from-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/01-remove-first-and-last-characters-from-a-string.md) | ✅ | 27 | remove-first-and-last-characters-from-a-string |
-| `01-Core-JavaScript` | [02-extract-first-word-from-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/02-extract-first-word-from-a-string.md) | ✅ | 32 | extract-first-word-from-a-string |
-| `01-Core-JavaScript` | [03-nonreapeatingfirstcharacter.md](01-Core-JavaScript/13.%20Problems/02-string/03-nonreapeatingfirstcharacter.md) | ✅ | 62 | nonReapeatingFirstCharacter |
+| `01-Core-JavaScript` | [01-remove-first-and-last-characters-from-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/01-remove-first-and-last-characters-from-a-string.md) | ✅ | 28 | remove-first-and-last-characters-from-a-string |
+| `01-Core-JavaScript` | [02-extract-first-word-from-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/02-extract-first-word-from-a-string.md) | ✅ | 33 | extract-first-word-from-a-string |
+| `01-Core-JavaScript` | [03-nonreapeatingfirstcharacter.md](01-Core-JavaScript/13.%20Problems/02-string/03-nonreapeatingfirstcharacter.md) | ✅ | 63 | nonReapeatingFirstCharacter |
 | `01-Core-JavaScript` | [04-reverse-word-in-statement-remove-white-spaces.md](01-Core-JavaScript/13.%20Problems/02-string/04-reverse-word-in-statement-remove-white-spaces.md) | — | 4 | reverse_word_in_statement_remove_white_spaces.md |
-| `01-Core-JavaScript` | [05-remove-portion-of-a-string-after-certain-character.md](01-Core-JavaScript/13.%20Problems/02-string/05-remove-portion-of-a-string-after-certain-character.md) | ✅ | 13 | remove-portion-of-a-string-after-certain-character |
-| `01-Core-JavaScript` | [06-capitalizeword.md](01-Core-JavaScript/13.%20Problems/02-string/06-capitalizeword.md) | ✅ | 15 | capitalizeWord |
-| `01-Core-JavaScript` | [07-converttoslug.md](01-Core-JavaScript/13.%20Problems/02-string/07-converttoslug.md) | ✅ | 18 | convertToSlug |
-| `01-Core-JavaScript` | [08-stringreverse.md](01-Core-JavaScript/13.%20Problems/02-string/08-stringreverse.md) | ✅ | 23 | stringReverse |
-| `01-Core-JavaScript` | [09-get-value-of-a-string-after-last-slash.md](01-Core-JavaScript/13.%20Problems/02-string/09-get-value-of-a-string-after-last-slash.md) | ✅ | 33 | -get-value-of-a-string-after-last-slash |
-| `01-Core-JavaScript` | [10-replace-multiple-spaces-with-single-space.md](01-Core-JavaScript/13.%20Problems/02-string/10-replace-multiple-spaces-with-single-space.md) | ✅ | 26 | replace-multiple-spaces-with-single-space |
-| `01-Core-JavaScript` | [11-removeduplicate.md](01-Core-JavaScript/13.%20Problems/02-string/11-removeduplicate.md) | ✅ | 35 | removeDuplicate |
-| `01-Core-JavaScript` | [12-random-password.md](01-Core-JavaScript/13.%20Problems/02-string/12-random-password.md) | ✅ | 30 | random-password |
-| `01-Core-JavaScript` | [13-sortstrings.md](01-Core-JavaScript/13.%20Problems/02-string/13-sortstrings.md) | ✅ | 18 | sortStrings |
-| `01-Core-JavaScript` | [14-get-character-array-from-string.md](01-Core-JavaScript/13.%20Problems/02-string/14-get-character-array-from-string.md) | ✅ | 37 | get-character-array-from-string- |
-| `01-Core-JavaScript` | [15-findindexof.md](01-Core-JavaScript/13.%20Problems/02-string/15-findindexof.md) | ✅ | 32 | findIndexOf |
-| `01-Core-JavaScript` | [16-last-n-characters-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/16-last-n-characters-of-a-string.md) | ✅ | 34 | last-n-characters-of-a-string |
-| `01-Core-JavaScript` | [17-getinitials.md](01-Core-JavaScript/13.%20Problems/02-string/17-getinitials.md) | ✅ | 23 | getInitials |
-| `01-Core-JavaScript` | [18-remove-punctuation-from-text.md](01-Core-JavaScript/13.%20Problems/02-string/18-remove-punctuation-from-text.md) | ✅ | 33 | remove-punctuation-from-text |
-| `01-Core-JavaScript` | [19-remove-last-character-from-the-string.md](01-Core-JavaScript/13.%20Problems/02-string/19-remove-last-character-from-the-string.md) | ✅ | 41 | remove-last-character-from-the-string |
-| `01-Core-JavaScript` | [20-count-of-palindromic-strings-possible-by-swapping-of-a.md](01-Core-JavaScript/13.%20Problems/02-string/20-count-of-palindromic-strings-possible-by-swapping-of-a.md) | ✅ | 43 | count-of-palindromic-strings-possible-by-swapping-of-a-pair-of-characters |
-| `01-Core-JavaScript` | [21-string-to-jadencase.md](01-Core-JavaScript/13.%20Problems/02-string/21-string-to-jadencase.md) | ✅ | 47 | string-to-jadencase |
-| `01-Core-JavaScript` | [22-globally-replace-a-forward-slash.md](01-Core-JavaScript/13.%20Problems/02-string/22-globally-replace-a-forward-slash.md) | ✅ | 50 | globally-replace-a-forward-slash |
-| `01-Core-JavaScript` | [23-find-lexicographically-next-string-dictionary-or.md](01-Core-JavaScript/13.%20Problems/02-string/23-find-lexicographically-next-string-dictionary-or.md) | ✅ | 47 | find Lexicographically next String dictionary or alphabetical order |
-| `01-Core-JavaScript` | [24-check-if-a-string-contains-a-valid-url-format-in.md](01-Core-JavaScript/13.%20Problems/02-string/24-check-if-a-string-contains-a-valid-url-format-in.md) | ✅ | 41 | check-if-a-string-contains-a-valid-url-format-in-javascript |
-| `01-Core-JavaScript` | [25-find-the-length-of-longest-balanced-subsequence.md](01-Core-JavaScript/13.%20Problems/02-string/25-find-the-length-of-longest-balanced-subsequence.md) | ✅ | 59 | find-the-length-of-longest-balanced-subsequence |
-| `01-Core-JavaScript` | [26-find-smallest-string-with-whose-characters-all-given.md](01-Core-JavaScript/13.%20Problems/02-string/26-find-smallest-string-with-whose-characters-all-given.md) | ✅ | 49 | find-smallest-string-with-whose-characters-all-given-strings-can-be-generated |
-| `01-Core-JavaScript` | [27-replace-all-occurrences-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/27-replace-all-occurrences-of-a-string.md) | ✅ | 42 | replace-all-occurrences-of-a-string |
-| `01-Core-JavaScript` | [28-get-the-last-character-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/28-get-the-last-character-of-a-string.md) | ✅ | 61 | get-the-last-character-of-a-string |
+| `01-Core-JavaScript` | [05-remove-portion-of-a-string-after-certain-character.md](01-Core-JavaScript/13.%20Problems/02-string/05-remove-portion-of-a-string-after-certain-character.md) | ✅ | 14 | remove-portion-of-a-string-after-certain-character |
+| `01-Core-JavaScript` | [06-capitalizeword.md](01-Core-JavaScript/13.%20Problems/02-string/06-capitalizeword.md) | ✅ | 16 | capitalizeWord |
+| `01-Core-JavaScript` | [07-converttoslug.md](01-Core-JavaScript/13.%20Problems/02-string/07-converttoslug.md) | ✅ | 19 | convertToSlug |
+| `01-Core-JavaScript` | [08-stringreverse.md](01-Core-JavaScript/13.%20Problems/02-string/08-stringreverse.md) | ✅ | 24 | stringReverse |
+| `01-Core-JavaScript` | [09-get-value-of-a-string-after-last-slash.md](01-Core-JavaScript/13.%20Problems/02-string/09-get-value-of-a-string-after-last-slash.md) | ✅ | 34 | -get-value-of-a-string-after-last-slash |
+| `01-Core-JavaScript` | [10-replace-multiple-spaces-with-single-space.md](01-Core-JavaScript/13.%20Problems/02-string/10-replace-multiple-spaces-with-single-space.md) | ✅ | 27 | replace-multiple-spaces-with-single-space |
+| `01-Core-JavaScript` | [11-removeduplicate.md](01-Core-JavaScript/13.%20Problems/02-string/11-removeduplicate.md) | ✅ | 36 | removeDuplicate |
+| `01-Core-JavaScript` | [12-random-password.md](01-Core-JavaScript/13.%20Problems/02-string/12-random-password.md) | ✅ | 31 | random-password |
+| `01-Core-JavaScript` | [13-sortstrings.md](01-Core-JavaScript/13.%20Problems/02-string/13-sortstrings.md) | ✅ | 19 | sortStrings |
+| `01-Core-JavaScript` | [14-get-character-array-from-string.md](01-Core-JavaScript/13.%20Problems/02-string/14-get-character-array-from-string.md) | ✅ | 38 | get-character-array-from-string- |
+| `01-Core-JavaScript` | [15-findindexof.md](01-Core-JavaScript/13.%20Problems/02-string/15-findindexof.md) | ✅ | 33 | findIndexOf |
+| `01-Core-JavaScript` | [16-last-n-characters-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/16-last-n-characters-of-a-string.md) | ✅ | 35 | last-n-characters-of-a-string |
+| `01-Core-JavaScript` | [17-getinitials.md](01-Core-JavaScript/13.%20Problems/02-string/17-getinitials.md) | ✅ | 24 | getInitials |
+| `01-Core-JavaScript` | [18-remove-punctuation-from-text.md](01-Core-JavaScript/13.%20Problems/02-string/18-remove-punctuation-from-text.md) | ✅ | 34 | remove-punctuation-from-text |
+| `01-Core-JavaScript` | [19-remove-last-character-from-the-string.md](01-Core-JavaScript/13.%20Problems/02-string/19-remove-last-character-from-the-string.md) | ✅ | 42 | remove-last-character-from-the-string |
+| `01-Core-JavaScript` | [20-count-of-palindromic-strings-possible-by-swapping-of-a.md](01-Core-JavaScript/13.%20Problems/02-string/20-count-of-palindromic-strings-possible-by-swapping-of-a.md) | ✅ | 44 | count-of-palindromic-strings-possible-by-swapping-of-a-pair-of-characters |
+| `01-Core-JavaScript` | [21-string-to-jadencase.md](01-Core-JavaScript/13.%20Problems/02-string/21-string-to-jadencase.md) | ✅ | 48 | string-to-jadencase |
+| `01-Core-JavaScript` | [22-globally-replace-a-forward-slash.md](01-Core-JavaScript/13.%20Problems/02-string/22-globally-replace-a-forward-slash.md) | ✅ | 51 | globally-replace-a-forward-slash |
+| `01-Core-JavaScript` | [23-find-lexicographically-next-string-dictionary-or.md](01-Core-JavaScript/13.%20Problems/02-string/23-find-lexicographically-next-string-dictionary-or.md) | ✅ | 48 | find Lexicographically next String dictionary or alphabetical order |
+| `01-Core-JavaScript` | [24-check-if-a-string-contains-a-valid-url-format-in.md](01-Core-JavaScript/13.%20Problems/02-string/24-check-if-a-string-contains-a-valid-url-format-in.md) | ✅ | 42 | check-if-a-string-contains-a-valid-url-format-in-javascript |
+| `01-Core-JavaScript` | [25-find-the-length-of-longest-balanced-subsequence.md](01-Core-JavaScript/13.%20Problems/02-string/25-find-the-length-of-longest-balanced-subsequence.md) | ✅ | 60 | find-the-length-of-longest-balanced-subsequence |
+| `01-Core-JavaScript` | [26-find-smallest-string-with-whose-characters-all-given.md](01-Core-JavaScript/13.%20Problems/02-string/26-find-smallest-string-with-whose-characters-all-given.md) | ✅ | 50 | find-smallest-string-with-whose-characters-all-given-strings-can-be-generated |
+| `01-Core-JavaScript` | [27-replace-all-occurrences-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/27-replace-all-occurrences-of-a-string.md) | ✅ | 43 | replace-all-occurrences-of-a-string |
+| `01-Core-JavaScript` | [28-get-the-last-character-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/28-get-the-last-character-of-a-string.md) | ✅ | 62 | get-the-last-character-of-a-string |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/02-string/29-interleave-str1-and-str2/00-problem-statement.md) | — | 7 | Problem Statement |
 | `01-Core-JavaScript` | [01-method-1-using-a-simple-for-loop.md](01-Core-JavaScript/13.%20Problems/02-string/29-interleave-str1-and-str2/01-method-1-using-a-simple-for-loop.md) | ✅ | 26 | Method 1: Using a simple for loop (Clean & Readable) |
 | `01-Core-JavaScript` | [02-method-2-using-array-methods-map-join.md](01-Core-JavaScript/13.%20Problems/02-string/29-interleave-str1-and-str2/02-method-2-using-array-methods-map-join.md) | ✅ | 21 | Method 2: Using Array Methods (map & join) |
 | `01-Core-JavaScript` | [03-method-3-using-reduce-one-liner.md](01-Core-JavaScript/13.%20Problems/02-string/29-interleave-str1-and-str2/03-method-3-using-reduce-one-liner.md) | ✅ | 20 | Method 3: Using reduce (One-liner) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/02-string/29-interleave-str1-and-str2/README.md) | — | 12 | 29-interleave-str1-and-str2 — Multiple Solutions (3 Approaches) |
-| `01-Core-JavaScript` | [30-check-if-a-string-contains-uppercase-lowercase-special.md](01-Core-JavaScript/13.%20Problems/02-string/30-check-if-a-string-contains-uppercase-lowercase-special.md) | ✅ | 41 | check-if-a-string-contains-uppercase-lowercase-special-characters-and-numeric-values |
-| `01-Core-JavaScript` | [31-count-the-occurrences-of-a-specific-character-in-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/31-count-the-occurrences-of-a-specific-character-in-a-string.md) | ✅ | 54 | count-the-occurrences-of-a-specific-character-in-a-string |
-| `01-Core-JavaScript` | [32-convert-string-to-24.md](01-Core-JavaScript/13.%20Problems/02-string/32-convert-string-to-24.md) | ✅ | 53 | Convert String to 24 |
-| `01-Core-JavaScript` | [33-truncate-a-string-to-a-certain-length-and-add-ellipsis.md](01-Core-JavaScript/13.%20Problems/02-string/33-truncate-a-string-to-a-certain-length-and-add-ellipsis.md) | ✅ | 48 | truncate-a-string-to-a-certain-length-and-add-ellipsis |
-| `01-Core-JavaScript` | [34-count-occurrences-of-all-items-array.md](01-Core-JavaScript/13.%20Problems/02-string/34-count-occurrences-of-all-items-array.md) | ✅ | 73 | Count occurrences of all items array |
-| `01-Core-JavaScript` | [35-generate-all-combinations-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/35-generate-all-combinations-of-a-string.md) | ✅ | 57 | generate-all-combinations-of-a-string |
-| `01-Core-JavaScript` | [36-find-kth-non-repeating-character-in-string.md](01-Core-JavaScript/13.%20Problems/02-string/36-find-kth-non-repeating-character-in-string.md) | ✅ | 89 | find-kth-non-repeating-character-in-string |
-| `01-Core-JavaScript` | [37-mirror-characters-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/37-mirror-characters-of-a-string.md) | ✅ | 84 | mirror-characters-of-a-string |
-| `01-Core-JavaScript` | [38-check-if-a-string-can-be-formed-from-another-string-by-at.md](01-Core-JavaScript/13.%20Problems/02-string/38-check-if-a-string-can-be-formed-from-another-string-by-at.md) | ✅ | 70 | check-if-a-string-can-be-formed-from-another-string-by-at-most-x-circular-clockwise-shifts |
-| `01-Core-JavaScript` | [39-modify-string-by-replacing-characters-by-alphabets-whose.md](01-Core-JavaScript/13.%20Problems/02-string/39-modify-string-by-replacing-characters-by-alphabets-whose.md) | ✅ | 64 | modify-string-by-replacing-characters-by-alphabets-whose-distance-from-that-character-is-e |
-| `01-Core-JavaScript` | [40-convert-given-strings-into-t-by-replacing-characters-in.md](01-Core-JavaScript/13.%20Problems/02-string/40-convert-given-strings-into-t-by-replacing-characters-in.md) | ✅ | 74 | convert-given-strings-into-t-by-replacing-characters-in-between-strings-any-number-of-time |
-| `01-Core-JavaScript` | [41-modify-a-string-by-circularly-shifting-each-character-to.md](01-Core-JavaScript/13.%20Problems/02-string/41-modify-a-string-by-circularly-shifting-each-character-to.md) | ✅ | 80 | modify-a-string-by-circularly-shifting-each-character-to-the-right-by-respective-frequenci |
-| `01-Core-JavaScript` | [42-longest-string-in-an-array.md](01-Core-JavaScript/13.%20Problems/02-string/42-longest-string-in-an-array.md) | ✅ | 98 | longest-string-in-an-array |
-| `01-Core-JavaScript` | [43-shortest-common-supersequence.md](01-Core-JavaScript/13.%20Problems/02-string/43-shortest-common-supersequence.md) | ✅ | 113 | shortest-common-supersequence |
-| `01-Core-JavaScript` | [44-check-two-given-strings-are-isomorphic.md](01-Core-JavaScript/13.%20Problems/02-string/44-check-two-given-strings-are-isomorphic.md) | ✅ | 130 | check-two-given-strings-are-isomorphic |
-| `01-Core-JavaScript` | [45-find-all-strings-that-match-specific-pattern-in-a.md](01-Core-JavaScript/13.%20Problems/02-string/45-find-all-strings-that-match-specific-pattern-in-a.md) | ✅ | 78 | Find all Strings that Match Specific Pattern in a Dictionary' |
+| `01-Core-JavaScript` | [30-check-if-a-string-contains-uppercase-lowercase-special.md](01-Core-JavaScript/13.%20Problems/02-string/30-check-if-a-string-contains-uppercase-lowercase-special.md) | ✅ | 42 | check-if-a-string-contains-uppercase-lowercase-special-characters-and-numeric-values |
+| `01-Core-JavaScript` | [31-count-the-occurrences-of-a-specific-character-in-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/31-count-the-occurrences-of-a-specific-character-in-a-string.md) | ✅ | 55 | count-the-occurrences-of-a-specific-character-in-a-string |
+| `01-Core-JavaScript` | [32-convert-string-to-24.md](01-Core-JavaScript/13.%20Problems/02-string/32-convert-string-to-24.md) | ✅ | 54 | Convert String to 24 |
+| `01-Core-JavaScript` | [33-truncate-a-string-to-a-certain-length-and-add-ellipsis.md](01-Core-JavaScript/13.%20Problems/02-string/33-truncate-a-string-to-a-certain-length-and-add-ellipsis.md) | ✅ | 49 | truncate-a-string-to-a-certain-length-and-add-ellipsis |
+| `01-Core-JavaScript` | [34-count-occurrences-of-all-items-array.md](01-Core-JavaScript/13.%20Problems/02-string/34-count-occurrences-of-all-items-array.md) | ✅ | 74 | Count occurrences of all items array |
+| `01-Core-JavaScript` | [35-generate-all-combinations-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/35-generate-all-combinations-of-a-string.md) | ✅ | 58 | generate-all-combinations-of-a-string |
+| `01-Core-JavaScript` | [36-find-kth-non-repeating-character-in-string.md](01-Core-JavaScript/13.%20Problems/02-string/36-find-kth-non-repeating-character-in-string.md) | ✅ | 90 | find-kth-non-repeating-character-in-string |
+| `01-Core-JavaScript` | [37-mirror-characters-of-a-string.md](01-Core-JavaScript/13.%20Problems/02-string/37-mirror-characters-of-a-string.md) | ✅ | 85 | mirror-characters-of-a-string |
+| `01-Core-JavaScript` | [38-check-if-a-string-can-be-formed-from-another-string-by-at.md](01-Core-JavaScript/13.%20Problems/02-string/38-check-if-a-string-can-be-formed-from-another-string-by-at.md) | ✅ | 71 | check-if-a-string-can-be-formed-from-another-string-by-at-most-x-circular-clockwise-shifts |
+| `01-Core-JavaScript` | [39-modify-string-by-replacing-characters-by-alphabets-whose.md](01-Core-JavaScript/13.%20Problems/02-string/39-modify-string-by-replacing-characters-by-alphabets-whose.md) | ✅ | 65 | modify-string-by-replacing-characters-by-alphabets-whose-distance-from-that-character-is-e |
+| `01-Core-JavaScript` | [40-convert-given-strings-into-t-by-replacing-characters-in.md](01-Core-JavaScript/13.%20Problems/02-string/40-convert-given-strings-into-t-by-replacing-characters-in.md) | ✅ | 75 | convert-given-strings-into-t-by-replacing-characters-in-between-strings-any-number-of-time |
+| `01-Core-JavaScript` | [41-modify-a-string-by-circularly-shifting-each-character-to.md](01-Core-JavaScript/13.%20Problems/02-string/41-modify-a-string-by-circularly-shifting-each-character-to.md) | ✅ | 81 | modify-a-string-by-circularly-shifting-each-character-to-the-right-by-respective-frequenci |
+| `01-Core-JavaScript` | [42-longest-string-in-an-array.md](01-Core-JavaScript/13.%20Problems/02-string/42-longest-string-in-an-array.md) | ✅ | 99 | longest-string-in-an-array |
+| `01-Core-JavaScript` | [43-shortest-common-supersequence.md](01-Core-JavaScript/13.%20Problems/02-string/43-shortest-common-supersequence.md) | ✅ | 114 | shortest-common-supersequence |
+| `01-Core-JavaScript` | [44-check-two-given-strings-are-isomorphic.md](01-Core-JavaScript/13.%20Problems/02-string/44-check-two-given-strings-are-isomorphic.md) | ✅ | 131 | check-two-given-strings-are-isomorphic |
+| `01-Core-JavaScript` | [45-find-all-strings-that-match-specific-pattern-in-a.md](01-Core-JavaScript/13.%20Problems/02-string/45-find-all-strings-that-match-specific-pattern-in-a.md) | ✅ | 79 | Find all Strings that Match Specific Pattern in a Dictionary' |
 | `01-Core-JavaScript` | [46-find-all-strings-that-match-specific-pattern-in-a.md](01-Core-JavaScript/13.%20Problems/02-string/46-find-all-strings-that-match-specific-pattern-in-a.md) | ✅ | 157 | find-all-strings-that-match-specific-pattern-in-a-dictionary |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/02-string/README.md) | — | 56 | string |
-| `01-Core-JavaScript` | [01-random.md](01-Core-JavaScript/13.%20Problems/03-number/01-random.md) | ✅ | 7 | random |
-| `01-Core-JavaScript` | [02-generate-a-n-digit-number.md](01-Core-JavaScript/13.%20Problems/03-number/02-generate-a-n-digit-number.md) | ✅ | 13 | generate-a-n-digit-number |
-| `01-Core-JavaScript` | [03-random-color.md](01-Core-JavaScript/13.%20Problems/03-number/03-random-color.md) | ✅ | 23 | random color |
-| `01-Core-JavaScript` | [04-parse-float-with-two-decimal-places.md](01-Core-JavaScript/13.%20Problems/03-number/04-parse-float-with-two-decimal-places.md) | ✅ | 23 | parse-float-with-two-decimal-places |
-| `01-Core-JavaScript` | [05-add-float-numbers.md](01-Core-JavaScript/13.%20Problems/03-number/05-add-float-numbers.md) | ✅ | 28 | add-float-numbers |
-| `01-Core-JavaScript` | [06-chainableadd.md](01-Core-JavaScript/13.%20Problems/03-number/06-chainableadd.md) | ✅ | 27 | chainableAdd |
-| `01-Core-JavaScript` | [07-convert-integer-array-to-string-array.md](01-Core-JavaScript/13.%20Problems/03-number/07-convert-integer-array-to-string-array.md) | ✅ | 35 | convert-integer-array-to-string-array |
-| `01-Core-JavaScript` | [08-random-number-in-given-range.md](01-Core-JavaScript/13.%20Problems/03-number/08-random-number-in-given-range.md) | ✅ | 37 | random-number-in-given-range |
-| `01-Core-JavaScript` | [09-binary-representation-of-next-numbe.md](01-Core-JavaScript/13.%20Problems/03-number/09-binary-representation-of-next-numbe.md) | ✅ | 50 | binary-representation-of-next-numbe |
-| `01-Core-JavaScript` | [10-integer-is-positive-negative-or-zero.md](01-Core-JavaScript/13.%20Problems/03-number/10-integer-is-positive-negative-or-zero.md) | ✅ | 54 | integer-is-positive-negative-or-zero |
-| `01-Core-JavaScript` | [11-add-two-binary-numbers.md](01-Core-JavaScript/13.%20Problems/03-number/11-add-two-binary-numbers.md) | ✅ | 51 | add two binary numbers |
-| `01-Core-JavaScript` | [12-convert-float-decimal-to-octal-numbe.md](01-Core-JavaScript/13.%20Problems/03-number/12-convert-float-decimal-to-octal-numbe.md) | ✅ | 63 | convert-float-decimal-to-octal-numbe |
+| `01-Core-JavaScript` | [01-random.md](01-Core-JavaScript/13.%20Problems/03-number/01-random.md) | ✅ | 8 | random |
+| `01-Core-JavaScript` | [02-generate-a-n-digit-number.md](01-Core-JavaScript/13.%20Problems/03-number/02-generate-a-n-digit-number.md) | ✅ | 14 | generate-a-n-digit-number |
+| `01-Core-JavaScript` | [03-random-color.md](01-Core-JavaScript/13.%20Problems/03-number/03-random-color.md) | ✅ | 24 | random color |
+| `01-Core-JavaScript` | [04-parse-float-with-two-decimal-places.md](01-Core-JavaScript/13.%20Problems/03-number/04-parse-float-with-two-decimal-places.md) | ✅ | 24 | parse-float-with-two-decimal-places |
+| `01-Core-JavaScript` | [05-add-float-numbers.md](01-Core-JavaScript/13.%20Problems/03-number/05-add-float-numbers.md) | ✅ | 29 | add-float-numbers |
+| `01-Core-JavaScript` | [06-chainableadd.md](01-Core-JavaScript/13.%20Problems/03-number/06-chainableadd.md) | ✅ | 28 | chainableAdd |
+| `01-Core-JavaScript` | [07-convert-integer-array-to-string-array.md](01-Core-JavaScript/13.%20Problems/03-number/07-convert-integer-array-to-string-array.md) | ✅ | 36 | convert-integer-array-to-string-array |
+| `01-Core-JavaScript` | [08-random-number-in-given-range.md](01-Core-JavaScript/13.%20Problems/03-number/08-random-number-in-given-range.md) | ✅ | 38 | random-number-in-given-range |
+| `01-Core-JavaScript` | [09-binary-representation-of-next-numbe.md](01-Core-JavaScript/13.%20Problems/03-number/09-binary-representation-of-next-numbe.md) | ✅ | 51 | binary-representation-of-next-numbe |
+| `01-Core-JavaScript` | [10-integer-is-positive-negative-or-zero.md](01-Core-JavaScript/13.%20Problems/03-number/10-integer-is-positive-negative-or-zero.md) | ✅ | 55 | integer-is-positive-negative-or-zero |
+| `01-Core-JavaScript` | [11-add-two-binary-numbers.md](01-Core-JavaScript/13.%20Problems/03-number/11-add-two-binary-numbers.md) | ✅ | 52 | add two binary numbers |
+| `01-Core-JavaScript` | [12-convert-float-decimal-to-octal-numbe.md](01-Core-JavaScript/13.%20Problems/03-number/12-convert-float-decimal-to-octal-numbe.md) | ✅ | 64 | convert-float-decimal-to-octal-numbe |
 | `01-Core-JavaScript` | [13-convert-decimal-to-binary.md](01-Core-JavaScript/13.%20Problems/03-number/13-convert-decimal-to-binary.md) | ✅ | 78 | convert-decimal-to-binary |
-| `01-Core-JavaScript` | [14-integertoroman.md](01-Core-JavaScript/13.%20Problems/03-number/14-integertoroman.md) | ✅ | 142 | integerToRoman |
-| `01-Core-JavaScript` | [15-armstrong.md](01-Core-JavaScript/13.%20Problems/03-number/15-armstrong.md) | ✅ | 143 | Armstrong |
+| `01-Core-JavaScript` | [14-integertoroman.md](01-Core-JavaScript/13.%20Problems/03-number/14-integertoroman.md) | ✅ | 144 | integerToRoman |
+| `01-Core-JavaScript` | [15-armstrong.md](01-Core-JavaScript/13.%20Problems/03-number/15-armstrong.md) | ✅ | 144 | Armstrong |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/03-number/README.md) | — | 25 | number |
-| `01-Core-JavaScript` | [01-compare-two-objects-to-determine-the-first-object.md](01-Core-JavaScript/13.%20Problems/04-object/01-compare-two-objects-to-determine-the-first-object.md) | ✅ | 162 | compare-two-objects-to-determine-the-first-object-contains-equivalent-property-values-to-t |
-| `01-Core-JavaScript` | [02-omit.md](01-Core-JavaScript/13.%20Problems/04-object/02-omit.md) | ✅ | 25 | omit |
-| `01-Core-JavaScript` | [03-change-values-in-an-array-when-doing-foreach-loop.md](01-Core-JavaScript/13.%20Problems/04-object/03-change-values-in-an-array-when-doing-foreach-loop.md) | ✅ | 35 | change-values-in-an-array-when-doing-foreach-loop |
-| `01-Core-JavaScript` | [04-getcreditcardprovider.md](01-Core-JavaScript/13.%20Problems/04-object/04-getcreditcardprovider.md) | ✅ | 33 | getCreditCardProvider |
-| `01-Core-JavaScript` | [05-sort-an-object-array-by-dat.md](01-Core-JavaScript/13.%20Problems/04-object/05-sort-an-object-array-by-dat.md) | ✅ | 37 | sort-an-object-array-by-dat |
-| `01-Core-JavaScript` | [06-stringify.md](01-Core-JavaScript/13.%20Problems/04-object/06-stringify.md) | ✅ | 46 | stringify |
-| `01-Core-JavaScript` | [07-camelise-object.md](01-Core-JavaScript/13.%20Problems/04-object/07-camelise-object.md) | ✅ | 56 | camelise-object |
-| `01-Core-JavaScript` | [08-get-a-key-in-a-javascript-object-by-its-value.md](01-Core-JavaScript/13.%20Problems/04-object/08-get-a-key-in-a-javascript-object-by-its-value.md) | ✅ | 69 | get-a-key-in-a-javascript-object-by-its-value |
-| `01-Core-JavaScript` | [09-call-the-map-method-only-if-the-element-is-an-arra.md](01-Core-JavaScript/13.%20Problems/04-object/09-call-the-map-method-only-if-the-element-is-an-arra.md) | ✅ | 68 | call-the-map-method-only-if-the-element-is-an-arra |
-| `01-Core-JavaScript` | [10-count-number-of-sub-string-occurrence-in-a-string.md](01-Core-JavaScript/13.%20Problems/04-object/10-count-number-of-sub-string-occurrence-in-a-string.md) | ✅ | 74 | count-number-of-sub-string-occurrence-in-a-string |
-| `01-Core-JavaScript` | [11-group-objects-in-an-array-based-on-a-common-property-into.md](01-Core-JavaScript/13.%20Problems/04-object/11-group-objects-in-an-array-based-on-a-common-property-into.md) | ✅ | 164 | group objects in an array based on a common property into an array of arrays |
-| `01-Core-JavaScript` | [12-set-object-value-at-the-string-path.md](01-Core-JavaScript/13.%20Problems/04-object/12-set-object-value-at-the-string-path.md) | ✅ | 158 | set-object-value-at-the-string-path |
-| `01-Core-JavaScript` | [13-custom-string-tokenizer.md](01-Core-JavaScript/13.%20Problems/04-object/13-custom-string-tokenizer.md) | ✅ | 186 | custom string tokenizer |
+| `01-Core-JavaScript` | [01-compare-two-objects-to-determine-the-first-object.md](01-Core-JavaScript/13.%20Problems/04-object/01-compare-two-objects-to-determine-the-first-object.md) | ✅ | 163 | compare-two-objects-to-determine-the-first-object-contains-equivalent-property-values-to-t |
+| `01-Core-JavaScript` | [02-omit.md](01-Core-JavaScript/13.%20Problems/04-object/02-omit.md) | ✅ | 26 | omit |
+| `01-Core-JavaScript` | [03-change-values-in-an-array-when-doing-foreach-loop.md](01-Core-JavaScript/13.%20Problems/04-object/03-change-values-in-an-array-when-doing-foreach-loop.md) | ✅ | 36 | change-values-in-an-array-when-doing-foreach-loop |
+| `01-Core-JavaScript` | [04-getcreditcardprovider.md](01-Core-JavaScript/13.%20Problems/04-object/04-getcreditcardprovider.md) | ✅ | 34 | getCreditCardProvider |
+| `01-Core-JavaScript` | [05-sort-an-object-array-by-dat.md](01-Core-JavaScript/13.%20Problems/04-object/05-sort-an-object-array-by-dat.md) | ✅ | 38 | sort-an-object-array-by-dat |
+| `01-Core-JavaScript` | [06-stringify.md](01-Core-JavaScript/13.%20Problems/04-object/06-stringify.md) | ✅ | 47 | stringify |
+| `01-Core-JavaScript` | [07-camelise-object.md](01-Core-JavaScript/13.%20Problems/04-object/07-camelise-object.md) | ✅ | 57 | camelise-object |
+| `01-Core-JavaScript` | [08-get-a-key-in-a-javascript-object-by-its-value.md](01-Core-JavaScript/13.%20Problems/04-object/08-get-a-key-in-a-javascript-object-by-its-value.md) | ✅ | 70 | get-a-key-in-a-javascript-object-by-its-value |
+| `01-Core-JavaScript` | [09-call-the-map-method-only-if-the-element-is-an-arra.md](01-Core-JavaScript/13.%20Problems/04-object/09-call-the-map-method-only-if-the-element-is-an-arra.md) | ✅ | 69 | call-the-map-method-only-if-the-element-is-an-arra |
+| `01-Core-JavaScript` | [10-count-number-of-sub-string-occurrence-in-a-string.md](01-Core-JavaScript/13.%20Problems/04-object/10-count-number-of-sub-string-occurrence-in-a-string.md) | ✅ | 75 | count-number-of-sub-string-occurrence-in-a-string |
+| `01-Core-JavaScript` | [11-group-objects-in-an-array-based-on-a-common-property-into.md](01-Core-JavaScript/13.%20Problems/04-object/11-group-objects-in-an-array-based-on-a-common-property-into.md) | ✅ | 165 | group objects in an array based on a common property into an array of arrays |
+| `01-Core-JavaScript` | [12-set-object-value-at-the-string-path.md](01-Core-JavaScript/13.%20Problems/04-object/12-set-object-value-at-the-string-path.md) | ✅ | 159 | set-object-value-at-the-string-path |
+| `01-Core-JavaScript` | [13-custom-string-tokenizer.md](01-Core-JavaScript/13.%20Problems/04-object/13-custom-string-tokenizer.md) | ✅ | 187 | custom string tokenizer |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/04-object/README.md) | — | 23 | object |
 | `01-Core-JavaScript` | [01-habitlist.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/01-habitlist.md) | — | 63 | HabitList |
-| `01-Core-JavaScript` | [02-emoji.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/02-emoji.md) | ✅ | 37 | Explanation |
-| `01-Core-JavaScript` | [03-program-to-find-friend-of-friends.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/03-program-to-find-friend-of-friends.md) | ✅ | 63 | Improved version |
+| `01-Core-JavaScript` | [02-emoji.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/02-emoji.md) | ✅ | 33 | Explanation |
+| `01-Core-JavaScript` | [03-program-to-find-friend-of-friends.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/03-program-to-find-friend-of-friends.md) | ✅ | 59 | Improved version |
 | `01-Core-JavaScript` | [04-keyboardrowfindwords.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/04-keyboardrowfindwords.md) | ✅ | 136 | Keyboardrowfindwords |
 | `01-Core-JavaScript` | [05-incrementintegerarray.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/05-incrementintegerarray.md) | ✅ | 105 | Increment Integer Code |
 | `01-Core-JavaScript` | [06-runningsum.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/06-runningsum.md) | ✅ | 121 | Version 1: Manual Loop Approach |
 | `01-Core-JavaScript` | [07-sumofmultiples.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/07-sumofmultiples.md) | ✅ | 114 | Explanation of the Code |
 | `01-Core-JavaScript` | [08-smallernumbersthancurrent.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/08-smallernumbersthancurrent.md) | ✅ | 106 | Smallernumbersthancurrent |
 | `01-Core-JavaScript` | [09-sum.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/09-sum.md) | ✅ | 95 | Explanation |
-| `01-Core-JavaScript` | [10-sumoddlengthsubarrays.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/10-sumoddlengthsubarrays.md) | ✅ | 100 | Issues |
+| `01-Core-JavaScript` | [10-sumoddlengthsubarrays.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/10-sumoddlengthsubarrays.md) | ✅ | 96 | Issues |
 | `01-Core-JavaScript` | [11-sumrangearray.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/11-sumrangearray.md) | ✅ | 111 | Understanding the NumArray class implementation |
 | `01-Core-JavaScript` | [12-findpercentageofstudent.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/12-findpercentageofstudent.md) | ✅ | 133 | Findpercentageofstudent |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/00-problem-statement.md) | — | 10 | Problem Explanation |
-| `01-Core-JavaScript` | [01-approach-1-using-xor-operation-for-problem.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/01-approach-1-using-xor-operation-for-problem.md) | ✅ | 34 | Approach 1: Using XOR Operation (For Problem 1 - Single Number Appears Once) |
-| `01-Core-JavaScript` | [02-approach-2-for-the-problem-where-every.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/02-approach-2-for-the-problem-where-every.md) | ✅ | 47 | Approach 2: For the Problem Where Every Element Appears Three Times Except One |
-| `01-Core-JavaScript` | [03-approach-3-find-two-single-numbers-different.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/03-approach-3-find-two-single-numbers-different.md) | ✅ | 56 | Approach 3: Find Two Single Numbers (Different Scenario) |
+| `01-Core-JavaScript` | [01-approach-1-using-xor-operation-for-problem.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/01-approach-1-using-xor-operation-for-problem.md) | ✅ | 30 | Approach 1: Using XOR Operation (For Problem 1 - Single Number Appears Once) |
+| `01-Core-JavaScript` | [02-approach-2-for-the-problem-where-every.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/02-approach-2-for-the-problem-where-every.md) | ✅ | 43 | Approach 2: For the Problem Where Every Element Appears Three Times Except One |
+| `01-Core-JavaScript` | [03-approach-3-find-two-single-numbers-different.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/03-approach-3-find-two-single-numbers-different.md) | ✅ | 52 | Approach 3: Find Two Single Numbers (Different Scenario) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/13-singlenumber/README.md) | — | 12 | 13-singlenumber — Multiple Solutions (3 Approaches) |
-| `01-Core-JavaScript` | [14-prefixcount.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/14-prefixcount.md) | ✅ | 183 | prefixCount Function |
+| `01-Core-JavaScript` | [14-prefixcount.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/14-prefixcount.md) | ✅ | 179 | prefixCount Function |
 | `01-Core-JavaScript` | [15-movezeros.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/15-movezeros.md) | ✅ | 143 | First Approach: Two-pass approach with index tracking |
 | `01-Core-JavaScript` | [16-gettop3searchfromgoogle.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/16-gettop3searchfromgoogle.md) | ✅ | 125 | Explanation of the Functions |
 | `01-Core-JavaScript` | [17-maxmeeting.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/17-maxmeeting.md) | ✅ | 139 | Problem Overview: |
@@ -423,7 +423,7 @@
 | `01-Core-JavaScript` | [21-grdigame.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/21-grdigame.md) | ✅ | 213 | Architecture & State Modeling |
 | `01-Core-JavaScript` | [22-credit-card-validation.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/22-credit-card-validation.md) | ✅ | 239 | validateCardNumber Function |
 | `01-Core-JavaScript` | [23-modeling-money-currency-exchange-rates.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/23-modeling-money-currency-exchange-rates.md) | ✅ | 189 | Key Concepts |
-| `01-Core-JavaScript` | [24-pascaltriangle.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/24-pascaltriangle.md) | ✅ | 355 | generatePascalsTriangle function |
+| `01-Core-JavaScript` | [24-pascaltriangle.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/24-pascaltriangle.md) | ✅ | 343 | generatePascalsTriangle function |
 | `01-Core-JavaScript` | [25-parkingsystem.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/25-parkingsystem.md) | ✅ | 288 | Class Explanation: |
 | `01-Core-JavaScript` | [26-movezeroes.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/26-movezeroes.md) | ✅ | 268 | First Approach: Two-pointer approach (in-place) |
 | `01-Core-JavaScript` | [27-findmeetingslotinterval.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/27-findmeetingslotinterval.md) | ✅ | 471 | 27-findmeetingslotinterval |
@@ -444,8 +444,8 @@
 | `01-Core-JavaScript` | [35-blankvalue.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/35-blankvalue.md) | ✅ | 1,235 | 1. Falsy Values Check (isFalsy) |
 | `01-Core-JavaScript` | [36-collatz-sequence.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/36-collatz-sequence.md) | ✅ | 2,360 | Explanation of the Two Versions of Collatz |
 | `01-Core-JavaScript` | [37-star-pattern.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/37-star-pattern.md) | ✅ | 267 | star pattern |
-| `01-Core-JavaScript` | [38-in-memory-filesystem-library.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/38-in-memory-filesystem-library.md) | ✅ | 166 | Improved Solution |
-| `01-Core-JavaScript` | [39-problem-solving-quiz.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/39-problem-solving-quiz.md) | ✅ | 1,003 | Closures: Create a Counter Function Using Closures |
+| `01-Core-JavaScript` | [38-in-memory-filesystem-library.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/38-in-memory-filesystem-library.md) | ✅ | 162 | Improved Solution |
+| `01-Core-JavaScript` | [39-problem-solving-quiz.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/39-problem-solving-quiz.md) | ✅ | 999 | Closures: Create a Counter Function Using Closures |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/05-coding-problems/README.md) | — | 49 | coding problems |
 | `01-Core-JavaScript` | [01-firstbadversion.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/01-firstbadversion.md) | ✅ | 81 | Key Points |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/02-firstduplicate/00-problem-statement.md) | — | 5 | Problem Statement |
@@ -459,14 +459,14 @@
 | `01-Core-JavaScript` | [05-luckynumbers.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/05-luckynumbers.md) | ✅ | 64 | luckyNumbers |
 | `01-Core-JavaScript` | [06-sortonlypositive.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/06-sortonlypositive.md) | ✅ | 73 | Sortonlypositive |
 | `01-Core-JavaScript` | [07-getfibonacci.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/07-getfibonacci.md) | ✅ | 86 | Function Explanation: |
-| `01-Core-JavaScript` | [08-getparams.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/08-getparams.md) | ✅ | 82 | Code |
+| `01-Core-JavaScript` | [08-getparams.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/08-getparams.md) | ✅ | 78 | Code |
 | `01-Core-JavaScript` | [09-longestworkingemployee.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/09-longestworkingemployee.md) | ✅ | 119 | Longestworkingemployee |
 | `01-Core-JavaScript` | [10-lru-chrome-storage-eviction.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/10-lru-chrome-storage-eviction.md) | ✅ | 125 | lru-chrome-storage-eviction |
 | `01-Core-JavaScript` | [11-sortoddeven.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/11-sortoddeven.md) | ✅ | 75 | Key points to address: |
 | `01-Core-JavaScript` | [12-isboomerangnotinstraightline.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/12-isboomerangnotinstraightline.md) | ✅ | 84 | Issue in Your Current Implementation |
-| `01-Core-JavaScript` | [13-frequencystringsort.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/13-frequencystringsort.md) | ✅ | 133 | Explanation |
+| `01-Core-JavaScript` | [13-frequencystringsort.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/13-frequencystringsort.md) | ✅ | 125 | Explanation |
 | `01-Core-JavaScript` | [14-isvalidmatrix.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/14-isvalidmatrix.md) | ✅ | 109 | Updated Code |
-| `01-Core-JavaScript` | [15-aggregateskillendorsements.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/15-aggregateskillendorsements.md) | ✅ | 133 | Problem Description |
+| `01-Core-JavaScript` | [15-aggregateskillendorsements.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/15-aggregateskillendorsements.md) | ✅ | 129 | Problem Description |
 | `01-Core-JavaScript` | [16-getmindistancetarge.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/16-getmindistancetarge.md) | ✅ | 94 | Code Explanation |
 | `01-Core-JavaScript` | [17-isvalidmatrixnbyn.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/17-isvalidmatrixnbyn.md) | ✅ | 120 | Updated Code Explanation |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/18-gettags/00-problem-statement.md) | — | 5 | Problem Statement |
@@ -476,7 +476,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/18-gettags/README.md) | — | 12 | 18-gettags — Multiple Solutions (3 Approaches) |
 | `01-Core-JavaScript` | [19-findwordskeyboardrow.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/19-findwordskeyboardrow.md) | ✅ | 96 | Corrected Code |
 | `01-Core-JavaScript` | [20-isvalidmountainarray.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/20-isvalidmountainarray.md) | ✅ | 82 | Updated isValidMountainArray Function |
-| `01-Core-JavaScript` | [21-finalpositionofsnakeinmatrix.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/21-finalpositionofsnakeinmatrix.md) | ✅ | 142 | Problem Breakdown |
+| `01-Core-JavaScript` | [21-finalpositionofsnakeinmatrix.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/21-finalpositionofsnakeinmatrix.md) | ✅ | 138 | Problem Breakdown |
 | `01-Core-JavaScript` | [22-iscapslock.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/22-iscapslock.md) | ✅ | 93 | Updated Code |
 | `01-Core-JavaScript` | [23-valid-anagram.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/23-valid-anagram.md) | ✅ | 99 | Approach 1: Sorting and Comparing |
 | `01-Core-JavaScript` | [24-ascendingsequence.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/24-ascendingsequence.md) | ✅ | 143 | The ascendingSequence function you've written generates an array of integers starting from |
@@ -490,8 +490,8 @@
 | `01-Core-JavaScript` | [32-two-sum.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/32-two-sum.md) | ✅ | 126 | Brute Force Solution |
 | `01-Core-JavaScript` | [33-measureexecutiontime.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/33-measureexecutiontime.md) | ✅ | 248 | Measure Function Execution Time (JavaScript Interview) |
 | `01-Core-JavaScript` | [34-fibonacci.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/34-fibonacci.md) | ✅ | 159 | Iterative Solution (Normal Solution) |
-| `01-Core-JavaScript` | [35-filterrows.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/35-filterrows.md) | ✅ | 156 | Filterrows |
-| `01-Core-JavaScript` | [36-flattenthunk.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/36-flattenthunk.md) | ✅ | 116 | Problem Breakdown |
+| `01-Core-JavaScript` | [35-filterrows.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/35-filterrows.md) | ✅ | 153 | Filterrows |
+| `01-Core-JavaScript` | [36-flattenthunk.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/36-flattenthunk.md) | ✅ | 112 | Problem Breakdown |
 | `01-Core-JavaScript` | [37-fizzbuzz.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/37-fizzbuzz.md) | ✅ | 155 | First Implementation (Multiple if statements) |
 | `01-Core-JavaScript` | [38-finddisappearednumbers.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/38-finddisappearednumbers.md) | ✅ | 126 | Problem Explanation |
 | `01-Core-JavaScript` | [39-animateright.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/39-animateright.md) | ✅ | 112 | animateRight Function: |
@@ -515,8 +515,8 @@
 | `01-Core-JavaScript` | [53-get-images.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/53-get-images.md) | ✅ | 191 | Extracting All Images with getElementsByTagName() |
 | `01-Core-JavaScript` | [54-arithmetictriplets.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/54-arithmetictriplets.md) | ✅ | 235 | Solution Walkthrough: |
 | `01-Core-JavaScript` | [55-7.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/55-7.md) | ✅ | 188 | Verbatim Code from the Image |
-| `01-Core-JavaScript` | [56-parseint.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/56-parseint.md) | ✅ | 221 | parseInt(" 1") |
-| `01-Core-JavaScript` | [57-countcharacters.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/57-countcharacters.md) | ✅ | 246 | countCharacters.js |
+| `01-Core-JavaScript` | [56-parseint.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/56-parseint.md) | ✅ | 217 | parseInt(" 1") |
+| `01-Core-JavaScript` | [57-countcharacters.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/57-countcharacters.md) | ✅ | 238 | countCharacters.js |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/58-countcomments/00-problem-statement.md) | ✅ | 281 | Count Total Comments (Nested Comments Interview Question) |
 | `01-Core-JavaScript` | [01-method-1-clean-recursive-function-mathcal-o.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/58-countcomments/01-method-1-clean-recursive-function-mathcal-o.md) | ✅ | 32 | Method 1: Clean Recursive Function ($\mathcal{O}(n)$ Time) |
 | `01-Core-JavaScript` | [02-method-2-functional-one-liner-using-array.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/58-countcomments/02-method-2-functional-one-liner-using-array.md) | ✅ | 51 | Method 2: Functional One-Liner using Array.prototype.reduce() |
@@ -530,91 +530,91 @@
 | `01-Core-JavaScript` | [64-1.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/64-1.md) | ✅ | 1,025 | 1. Return Sum of Two Numbers |
 | `01-Core-JavaScript` | [65-lru-cach.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/65-lru-cach.md) | ✅ | 1,541 | About evictions & splay treesWhat about webassembly?Saving one pointer arrayAbout arbitrar |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/06-problems-extra/README.md) | — | 75 | problems extra |
-| `01-Core-JavaScript` | [01-gettimeleft.md](01-Core-JavaScript/13.%20Problems/08-general-problems/01-gettimeleft.md) | ✅ | 10 | getTimeLeft |
-| `01-Core-JavaScript` | [02-validatepasswords.md](01-Core-JavaScript/13.%20Problems/08-general-problems/02-validatepasswords.md) | ✅ | 13 | validatePasswords |
-| `01-Core-JavaScript` | [03-getrandomcolor.md](01-Core-JavaScript/13.%20Problems/08-general-problems/03-getrandomcolor.md) | ✅ | 16 | getRandomColor |
-| `01-Core-JavaScript` | [04-checkpasswordstrength.md](01-Core-JavaScript/13.%20Problems/08-general-problems/04-checkpasswordstrength.md) | ✅ | 32 | checkPasswordStrength |
-| `01-Core-JavaScript` | [05-capitaliseallwords.md](01-Core-JavaScript/13.%20Problems/08-general-problems/05-capitaliseallwords.md) | ✅ | 26 | capitaliseAllWords |
-| `01-Core-JavaScript` | [06-calculator.md](01-Core-JavaScript/13.%20Problems/08-general-problems/06-calculator.md) | ✅ | 35 | calculator |
+| `01-Core-JavaScript` | [01-gettimeleft.md](01-Core-JavaScript/13.%20Problems/08-general-problems/01-gettimeleft.md) | ✅ | 11 | getTimeLeft |
+| `01-Core-JavaScript` | [02-validatepasswords.md](01-Core-JavaScript/13.%20Problems/08-general-problems/02-validatepasswords.md) | ✅ | 14 | validatePasswords |
+| `01-Core-JavaScript` | [03-getrandomcolor.md](01-Core-JavaScript/13.%20Problems/08-general-problems/03-getrandomcolor.md) | ✅ | 17 | getRandomColor |
+| `01-Core-JavaScript` | [04-checkpasswordstrength.md](01-Core-JavaScript/13.%20Problems/08-general-problems/04-checkpasswordstrength.md) | ✅ | 33 | checkPasswordStrength |
+| `01-Core-JavaScript` | [05-capitaliseallwords.md](01-Core-JavaScript/13.%20Problems/08-general-problems/05-capitaliseallwords.md) | ✅ | 27 | capitaliseAllWords |
+| `01-Core-JavaScript` | [06-calculator.md](01-Core-JavaScript/13.%20Problems/08-general-problems/06-calculator.md) | ✅ | 36 | calculator |
 | `01-Core-JavaScript` | [07-allprimesfromton.md](01-Core-JavaScript/13.%20Problems/08-general-problems/07-allprimesfromton.md) | ✅ | 58 | allPrimesfromToN |
-| `01-Core-JavaScript` | [08-getdomain.md](01-Core-JavaScript/13.%20Problems/08-general-problems/08-getdomain.md) | ✅ | 32 | getDomain |
-| `01-Core-JavaScript` | [09-format-license-key.md](01-Core-JavaScript/13.%20Problems/08-general-problems/09-format-license-key.md) | ✅ | 52 | format-license-key |
+| `01-Core-JavaScript` | [08-getdomain.md](01-Core-JavaScript/13.%20Problems/08-general-problems/08-getdomain.md) | ✅ | 33 | getDomain |
+| `01-Core-JavaScript` | [09-format-license-key.md](01-Core-JavaScript/13.%20Problems/08-general-problems/09-format-license-key.md) | ✅ | 53 | format-license-key |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/13.%20Problems/08-general-problems/10-filter-out-odd-numbers-and-square/00-problem-statement.md) | — | 5 | Problem Statement |
 | `01-Core-JavaScript` | [01-method-1-chaining-filter-and-map-most.md](01-Core-JavaScript/13.%20Problems/08-general-problems/10-filter-out-odd-numbers-and-square/01-method-1-chaining-filter-and-map-most.md) | ✅ | 19 | Method 1: Chaining filter() and map() (Most Readable) |
 | `01-Core-JavaScript` | [02-method-2-single-pass-with-reduce-best.md](01-Core-JavaScript/13.%20Problems/08-general-problems/10-filter-out-odd-numbers-and-square/02-method-2-single-pass-with-reduce-best.md) | ✅ | 24 | Method 2: Single Pass with reduce() (Best Performance) |
 | `01-Core-JavaScript` | [03-method-3-flatmap.md](01-Core-JavaScript/13.%20Problems/08-general-problems/10-filter-out-odd-numbers-and-square/03-method-3-flatmap.md) | ✅ | 16 | Method 3: flatMap() |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/08-general-problems/10-filter-out-odd-numbers-and-square/README.md) | — | 12 | 10-filter-out-odd-numbers-and-square — Multiple Solutions (3 Approaches) |
-| `01-Core-JavaScript` | [11-validateemailaddress.md](01-Core-JavaScript/13.%20Problems/08-general-problems/11-validateemailaddress.md) | ✅ | 53 | validateEmailAddress |
+| `01-Core-JavaScript` | [11-validateemailaddress.md](01-Core-JavaScript/13.%20Problems/08-general-problems/11-validateemailaddress.md) | ✅ | 54 | validateEmailAddress |
 | `01-Core-JavaScript` | [12-nfinite-currying-for-addition.md](01-Core-JavaScript/13.%20Problems/08-general-problems/12-nfinite-currying-for-addition.md) | ✅ | 72 | Pattern 1: Terminated by an Empty Call () (Most Common) |
-| `01-Core-JavaScript` | [13-getelementbyclassname.md](01-Core-JavaScript/13.%20Problems/08-general-problems/13-getelementbyclassname.md) | ✅ | 77 | getElementByClassName |
-| `01-Core-JavaScript` | [14-convert-a-negative-number-to-positive.md](01-Core-JavaScript/13.%20Problems/08-general-problems/14-convert-a-negative-number-to-positive.md) | ✅ | 114 | convert-a-negative-number-to-positiv |
-| `01-Core-JavaScript` | [15-twosum.md](01-Core-JavaScript/13.%20Problems/08-general-problems/15-twosum.md) | ✅ | 70 | twoSum |
-| `01-Core-JavaScript` | [16-find-two-numbers-that-sum-up-to-0.md](01-Core-JavaScript/13.%20Problems/08-general-problems/16-find-two-numbers-that-sum-up-to-0.md) | ✅ | 144 | Find-two-numbers-that-sum-up-to-0 |
-| `01-Core-JavaScript` | [17-reverse-last-k-elements-in-a-queue.md](01-Core-JavaScript/13.%20Problems/08-general-problems/17-reverse-last-k-elements-in-a-queue.md) | ✅ | 156 | reverse-last-k-elements-in-a-queue |
-| `01-Core-JavaScript` | [18-longest-repeated-subsequence.md](01-Core-JavaScript/13.%20Problems/08-general-problems/18-longest-repeated-subsequence.md) | ✅ | 156 | longest-repeated-subsequence |
-| `01-Core-JavaScript` | [19-find-most-frequent-word-in-para.md](01-Core-JavaScript/13.%20Problems/08-general-problems/19-find-most-frequent-word-in-para.md) | ✅ | 153 | find most frequent word.in para |
-| `01-Core-JavaScript` | [20-implement-undefinedtonull.md](01-Core-JavaScript/13.%20Problems/08-general-problems/20-implement-undefinedtonull.md) | ✅ | 17 | implement undefinedToNull |
-| `01-Core-JavaScript` | [21-print-the-chess-board-pattern.md](01-Core-JavaScript/13.%20Problems/08-general-problems/21-print-the-chess-board-pattern.md) | ✅ | 42 | -print-the-chess-board-pattern |
-| `01-Core-JavaScript` | [22-implement-counter.md](01-Core-JavaScript/13.%20Problems/08-general-problems/22-implement-counter.md) | ✅ | 47 | implement counter |
-| `01-Core-JavaScript` | [23-implement-a-function-to-read-a-field-inside-a-nested.md](01-Core-JavaScript/13.%20Problems/08-general-problems/23-implement-a-function-to-read-a-field-inside-a-nested.md) | ✅ | 176 | implement-a-function-to-read-a-field-inside-a-nested-object |
+| `01-Core-JavaScript` | [13-getelementbyclassname.md](01-Core-JavaScript/13.%20Problems/08-general-problems/13-getelementbyclassname.md) | ✅ | 78 | getElementByClassName |
+| `01-Core-JavaScript` | [14-convert-a-negative-number-to-positive.md](01-Core-JavaScript/13.%20Problems/08-general-problems/14-convert-a-negative-number-to-positive.md) | ✅ | 115 | convert-a-negative-number-to-positiv |
+| `01-Core-JavaScript` | [15-twosum.md](01-Core-JavaScript/13.%20Problems/08-general-problems/15-twosum.md) | ✅ | 71 | twoSum |
+| `01-Core-JavaScript` | [16-find-two-numbers-that-sum-up-to-0.md](01-Core-JavaScript/13.%20Problems/08-general-problems/16-find-two-numbers-that-sum-up-to-0.md) | ✅ | 145 | Find-two-numbers-that-sum-up-to-0 |
+| `01-Core-JavaScript` | [17-reverse-last-k-elements-in-a-queue.md](01-Core-JavaScript/13.%20Problems/08-general-problems/17-reverse-last-k-elements-in-a-queue.md) | ✅ | 157 | reverse-last-k-elements-in-a-queue |
+| `01-Core-JavaScript` | [18-longest-repeated-subsequence.md](01-Core-JavaScript/13.%20Problems/08-general-problems/18-longest-repeated-subsequence.md) | ✅ | 157 | longest-repeated-subsequence |
+| `01-Core-JavaScript` | [19-find-most-frequent-word-in-para.md](01-Core-JavaScript/13.%20Problems/08-general-problems/19-find-most-frequent-word-in-para.md) | ✅ | 154 | find most frequent word.in para |
+| `01-Core-JavaScript` | [20-implement-undefinedtonull.md](01-Core-JavaScript/13.%20Problems/08-general-problems/20-implement-undefinedtonull.md) | ✅ | 18 | implement undefinedToNull |
+| `01-Core-JavaScript` | [21-print-the-chess-board-pattern.md](01-Core-JavaScript/13.%20Problems/08-general-problems/21-print-the-chess-board-pattern.md) | ✅ | 43 | -print-the-chess-board-pattern |
+| `01-Core-JavaScript` | [22-implement-counter.md](01-Core-JavaScript/13.%20Problems/08-general-problems/22-implement-counter.md) | ✅ | 48 | implement counter |
+| `01-Core-JavaScript` | [23-implement-a-function-to-read-a-field-inside-a-nested.md](01-Core-JavaScript/13.%20Problems/08-general-problems/23-implement-a-function-to-read-a-field-inside-a-nested.md) | ✅ | 177 | implement-a-function-to-read-a-field-inside-a-nested-object |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/08-general-problems/README.md) | — | 37 | general problems |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/13.%20Problems/README.md) | ✅ | 171 | JavaScript Tutorial — JavaScript Coding Problems Bank |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/00-CHEAT-SHEET.md) | ✅ | 127 | JavaScript Scope, var/let/const, TDZ & Hoisting — Interactive Cheat Sheet |
-| `01-Core-JavaScript` | [01-what-is-scope.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/01-what-is-scope.md) | ✅ | 600 | JavaScript Scope – Senior React Developer Interview Preparation |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/00-CHEAT-SHEET.md) | ✅ | 128 | JavaScript Scope, var/let/const, TDZ & Hoisting — Interactive Cheat Sheet |
+| `01-Core-JavaScript` | [01-what-is-scope.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/01-what-is-scope.md) | ✅ | 552 | JavaScript Scope – Senior React Developer Interview Preparation |
 | `01-Core-JavaScript` | [02-lexical-scope-and-scope-chain.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/02-lexical-scope-and-scope-chain.md) | ✅ | 882 | How It Works: Definition Site vs. Call Site |
-| `01-Core-JavaScript` | [03-variable-shadowing-basics.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/03-variable-shadowing-basics.md) | ✅ | 552 | Basic Example: Block & Function Shadowing |
+| `01-Core-JavaScript` | [03-variable-shadowing-basics.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/03-variable-shadowing-basics.md) | ✅ | 548 | Basic Example: Block & Function Shadowing |
 | `01-Core-JavaScript` | [04-variable-shadowing-let-const-and-tdz.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/04-variable-shadowing-let-const-and-tdz.md) | ✅ | 697 | Basic Mechanism with let and const |
-| `01-Core-JavaScript` | [05-execution-context-and-call-stack.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/05-execution-context-and-call-stack.md) | ✅ | 2,389 | Execution Context in JavaScript |
+| `01-Core-JavaScript` | [05-execution-context-and-call-stack.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/05-execution-context-and-call-stack.md) | ✅ | 2,345 | Execution Context in JavaScript |
 | `01-Core-JavaScript` | [06-creation-phase-vs-execution-phase.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/06-creation-phase-vs-execution-phase.md) | ✅ | 617 | 1. Summary Table: Creation vs. Execution Phase |
-| `01-Core-JavaScript` | [07-execution-context-and-lexical-environments-deep-dive.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/07-execution-context-and-lexical-environments-deep-dive.md) | ✅ | 3,364 | 1. The Execution Context (The Container) |
+| `01-Core-JavaScript` | [07-execution-context-and-lexical-environments-deep-dive.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/07-execution-context-and-lexical-environments-deep-dive.md) | ✅ | 3,360 | 1. The Execution Context (The Container) |
 | `01-Core-JavaScript` | [08-global-environment-record-vs-globalThis.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/08-global-environment-record-vs-globalThis.md) | ✅ | 117 | Structural Architecture |
-| `01-Core-JavaScript` | [09-ecmascript-global-identifier-lookup.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/09-ecmascript-global-identifier-lookup.md) | ✅ | 126 | The Global Environment Record Architecture |
+| `01-Core-JavaScript` | [09-ecmascript-global-identifier-lookup.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/09-ecmascript-global-identifier-lookup.md) | ✅ | 127 | The Global Environment Record Architecture |
 | `01-Core-JavaScript` | [10-v8-lexical-vs-variable-environment.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/10-v8-lexical-vs-variable-environment.md) | ✅ | 812 | 1. Specification Definition: The Conceptual Difference |
-| `01-Core-JavaScript` | [JAVASCRIPT-MASTER-LEARNING-GUIDE.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/JAVASCRIPT-MASTER-LEARNING-GUIDE.md) | ✅ | 748 | JavaScript Master Learning Guide — Scope, Execution Model, Closures & Senior React |
+| `01-Core-JavaScript` | [JAVASCRIPT-MASTER-LEARNING-GUIDE.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/JAVASCRIPT-MASTER-LEARNING-GUIDE.md) | ✅ | 732 | JavaScript Master Learning Guide — Scope, Execution Model, Closures & Senior React |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/01-Scope-and-Execution-Context/README.md) | — | 40 | 01 — Scope & Execution Context (Sequential Learning Curve) |
-| `01-Core-JavaScript` | [01-what-is-var-let-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/01-what-is-var-let-const.md) | ✅ | 815 | What is var let const |
+| `01-Core-JavaScript` | [01-what-is-var-let-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/01-what-is-var-let-const.md) | ✅ | 731 | What is var let const |
 | `01-Core-JavaScript` | [02-explain-why-declaring-let-or-const-inside-multiple-switch.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-explain-why-declaring-let-or-const-inside-multiple-switch.md) | ✅ | 622 | 1. Why Duplicate let / const Throws a SyntaxError |
 | `01-Core-JavaScript` | [01-var-let-const-fundamentals.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/01-var-let-const-fundamentals.md) | ✅ | 85 | 01 — var, let, and const Fundamentals |
 | `01-Core-JavaScript` | [02-hoisting-and-tdz.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/02-hoisting-and-tdz.md) | ✅ | 78 | 02 — Hoisting and Temporal Dead Zone (TDZ) |
 | `01-Core-JavaScript` | [03-block-scope-and-var-leaks.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/03-block-scope-and-var-leaks.md) | ✅ | 94 | 03 — Block Scope, var Leaks, and switch Statement Traps |
 | `01-Core-JavaScript` | [04-global-environment-and-undeclared.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/04-global-environment-and-undeclared.md) | ✅ | 80 | 04 — Global Environment Record, globalThis & Undeclared Variables |
 | `01-Core-JavaScript` | [05-loops-and-per-iteration-env.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/05-loops-and-per-iteration-env.md) | ✅ | 93 | 05 — Loops & Per-Iteration Lexical Environments |
-| `01-Core-JavaScript` | [06-interview-qa-and-output-traps.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/06-interview-qa-and-output-traps.md) | ✅ | 177 | 06 — Interview Q&A, Output Traps & Senior React Scenarios |
+| `01-Core-JavaScript` | [06-interview-qa-and-output-traps.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/06-interview-qa-and-output-traps.md) | ✅ | 165 | 06 — Interview Q&A, Output Traps & Senior React Scenarios |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/02-variables-scope-and-hoisting/README.md) | ✅ | 40 | 02 — Variables, Block Scope, TDZ & Hoisting (Consolidated Progressive Module) |
 | `01-Core-JavaScript` | [03-let-inside-switch-block-scope.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/03-let-inside-switch-block-scope.md) | ✅ | 83 | Understanding Block Scope with let in switch |
 | `01-Core-JavaScript` | [04-javascript-var-let-and-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/04-javascript-var-let-and-const.md) | ✅ | 233 | Fact Check: Are let and const Hoisted? |
 | `01-Core-JavaScript` | [05-why-let-and-const-are-not-added-to-global-scope-variable.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/05-why-let-and-const-are-not-added-to-global-scope-variable.md) | ✅ | 446 | How the Engine Separates Them Under the Hood |
-| `01-Core-JavaScript` | [06-var-ignores-block-scope.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/06-var-ignores-block-scope.md) | ✅ | 704 | Core Comparison Matrix |
+| `01-Core-JavaScript` | [06-var-ignores-block-scope.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/06-var-ignores-block-scope.md) | ✅ | 672 | Core Comparison Matrix |
 | `01-Core-JavaScript` | [07-compare-let-var-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/07-compare-let-var-const.md) | ✅ | 829 | 1. Function Declarations (Fully Hoisted) |
 | `01-Core-JavaScript` | [08-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/08-const.md) | ✅ | 946 | The const Declaration |
 | `01-Core-JavaScript` | [09-undeclaredvariable.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/09-undeclaredvariable.md) | ✅ | 937 | First Version: Implicit Global Variables |
 | `01-Core-JavaScript` | [10-how-do-you-configure-the-no-shadow-and-no-shadow.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/10-how-do-you-configure-the-no-shadow-and-no-shadow.md) | ✅ | 801 | 1. The Two Shadowing Rules Explained |
-| `01-Core-JavaScript` | [11-var.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/11-var.md) | ✅ | 1,381 | JavaScript var Statement |
+| `01-Core-JavaScript` | [11-var.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/11-var.md) | ✅ | 1,373 | JavaScript var Statement |
 | `01-Core-JavaScript` | [12-let.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/12-let.md) | ✅ | 1,367 | The let Declaration |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/00-problem-statement.md) | ✅ | 235 | The Problem in ES5 (Shared Scope) |
-| `01-Core-JavaScript` | [01-approach-1-function-factory.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/01-approach-1-function-factory.md) | ✅ | 40 | Approach 1: Function factory |
-| `01-Core-JavaScript` | [02-approach-2-passing-arguments-directly-to-settimeout.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/02-approach-2-passing-arguments-directly-to-settimeout.md) | ✅ | 29 | Approach 2: Passing arguments directly to setTimeout |
-| `01-Core-JavaScript` | [03-approach-3-using-bind.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/03-approach-3-using-bind.md) | ✅ | 308 | Approach 3: Using bind() |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/00-problem-statement.md) | ✅ | 227 | The Problem in ES5 (Shared Scope) |
+| `01-Core-JavaScript` | [01-approach-1-function-factory.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/01-approach-1-function-factory.md) | ✅ | 36 | Approach 1: Function factory |
+| `01-Core-JavaScript` | [02-approach-2-passing-arguments-directly-to-settimeout.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/02-approach-2-passing-arguments-directly-to-settimeout.md) | ✅ | 25 | Approach 2: Passing arguments directly to setTimeout |
+| `01-Core-JavaScript` | [03-approach-3-using-bind.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/03-approach-3-using-bind.md) | ✅ | 304 | Approach 3: Using bind() |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/13-how-did-the-iife-immediately-invoked-function-expression/README.md) | — | 12 | 13-how-did-the-iife-immediately-invoked-function-expression — Multiple Solutions (3 Approa |
 | `01-Core-JavaScript` | [14-explain-how-block-scoping-and-let-bindings-work-under-the.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/14-explain-how-block-scoping-and-let-bindings-work-under-the.md) | ✅ | 142 | The Classic Problem: var in a for Loop |
-| `01-Core-JavaScript` | [15-how-does-the-javascript-engine-create-a-new-per-iteration.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/15-how-does-the-javascript-engine-create-a-new-per-iteration.md) | ✅ | 603 | Step-by-Step Execution Lifecycle Under the Hood |
+| `01-Core-JavaScript` | [15-how-does-the-javascript-engine-create-a-new-per-iteration.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/15-how-does-the-javascript-engine-create-a-new-per-iteration.md) | ✅ | 591 | Step-by-Step Execution Lifecycle Under the Hood |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/02-var-let-const-and-Block-Scope/README.md) | — | 26 | var let const and Block Scope |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/00-problem-statement.md) | ✅ | 941 | Visualizing the Lifecycle: var vs. let / const |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/00-problem-statement.md) | ✅ | 937 | Visualizing the Lifecycle: var vs. let / const |
 | `01-Core-JavaScript` | [01-solution-1-move-shared-constants-into-a.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/01-solution-1-move-shared-constants-into-a.md) | ✅ | 29 | Solution 1: Move shared constants into a separate module |
 | `01-Core-JavaScript` | [02-solution-2-avoid-accessing-imports-at-module.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/02-solution-2-avoid-accessing-imports-at-module.md) | ✅ | 27 | Solution 2: Avoid accessing imports at module top level |
 | `01-Core-JavaScript` | [03-solution-3-use-dependency-injection.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/03-solution-3-use-dependency-injection.md) | ✅ | 19 | Solution 3: Use dependency injection |
 | `01-Core-JavaScript` | [04-solution-4-review-barrel-files.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/04-solution-4-review-barrel-files.md) | ✅ | 155 | Solution 4: Review barrel files |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why/README.md) | — | 13 | 01-what-is-the-temporal-dead-zone-tdz-in-javascript-and-why — Multiple Solutions (4 Approa |
 | `01-Core-JavaScript` | [02-temporal-dead-zone.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/02-temporal-dead-zone.md) | ✅ | 868 | 1. When does the TDZ start and end? |
-| `01-Core-JavaScript` | [03-temporal-deadzone.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/03-temporal-deadzone.md) | ✅ | 1,588 | Temporal Dead Zone (TDZ) in JavaScript |
+| `01-Core-JavaScript` | [03-temporal-deadzone.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/03-temporal-deadzone.md) | ✅ | 1,516 | Temporal Dead Zone (TDZ) in JavaScript |
 | `01-Core-JavaScript` | [04-temporal-dead-zone.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/04-temporal-dead-zone.md) | ✅ | 927 | Example of the |
 | `01-Core-JavaScript` | [05-explain-the-temporal-dead-zone-tdz-in-javascript-with.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/05-explain-the-temporal-dead-zone-tdz-in-javascript-with.md) | ✅ | 848 | Why Does the TDZ Exist? |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/03-Temporal-Dead-Zone-TDZ/README.md) | — | 15 | Temporal Dead Zone TDZ |
-| `01-Core-JavaScript` | [01-what-is-hoisting.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/01-what-is-hoisting.md) | ✅ | 1,567 | 1. Hoisting and Variable Declarations |
-| `01-Core-JavaScript` | [02-what-is-hoisting.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/02-what-is-hoisting.md) | ✅ | 2,579 | 1. ### What is Hoisting |
+| `01-Core-JavaScript` | [01-what-is-hoisting.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/01-what-is-hoisting.md) | ✅ | 1,511 | 1. Hoisting and Variable Declarations |
+| `01-Core-JavaScript` | [02-what-is-hoisting.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/02-what-is-hoisting.md) | ✅ | 2,375 | 1. ### What is Hoisting |
 | `01-Core-JavaScript` | [03-hoisting-mechanics-for-functions-classes-and-vars.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/03-hoisting-mechanics-for-functions-classes-and-vars.md) | ✅ | 585 | Core Comparison Matrix |
 | `01-Core-JavaScript` | [04-explain-how-function-declarations-hoist-inside-if-blocks.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/04-explain-how-function-declarations-hoist-inside-if-blocks.md) | ✅ | 597 | 1. Side-by-Side Comparison |
-| `01-Core-JavaScript` | [05-tricky-js-hoisting-interview-questions-var-let-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/05-tricky-js-hoisting-interview-questions-var-let-const.md) | ✅ | 620 | Puzzle 1: Function Declaration vs. var Precedence & Reassignment |
+| `01-Core-JavaScript` | [05-tricky-js-hoisting-interview-questions-var-let-const.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/05-tricky-js-hoisting-interview-questions-var-let-const.md) | ✅ | 604 | Puzzle 1: Function Declaration vs. var Precedence & Reassignment |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/2-6-2-hoisting-example-1/00-intro-preamble.md) | ✅ | 370 | Example Demonstrations |
 | `01-Core-JavaScript` | [01-2-6-2-hoisting-example-1-advanced-javascript.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/2-6-2-hoisting-example-1/01-2-6-2-hoisting-example-1-advanced-javascript.md) | ✅ | 792 | 2.6.2. Hoisting Example 1 – Advanced JavaScript Interview Preparation |
 | `01-Core-JavaScript` | [02-2-5-correct.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/04-Hoisting-Mechanics/2-6-2-hoisting-example-1/02-2-5-correct.md) | — | 7 | 2/5 correct |
@@ -634,30 +634,30 @@
 | `01-Core-JavaScript` | [04-to-prevent-an-object-or-array-from-being-mutated-in.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/05-Mutability-and-Property-Descriptors/04-to-prevent-an-object-or-array-from-being-mutated-in.md) | ✅ | 1,422 | To prevent an object or array from being mutated in JavaScript, you have three primary app |
 | `01-Core-JavaScript` | [01-explain-how-javascript-labeled-statements-and-labeled.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/06-Statements-and-Resource-Management/01-explain-how-javascript-labeled-statements-and-labeled.md) | ✅ | 767 | 1. Labeled Loops vs. Labeled Block Statements |
 | `01-Core-JavaScript` | [02-js-explicit-resource-management-using-await-using-try.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/06-Statements-and-Resource-Management/02-js-explicit-resource-management-using-await-using-try.md) | ✅ | 464 | 1. Core Building Blocks |
-| `01-Core-JavaScript` | [03-ecmascript-completion-records-in-try-catch-finally-catch.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/06-Statements-and-Resource-Management/03-ecmascript-completion-records-in-try-catch-finally-catch.md) | ✅ | 842 | 1. How try / catch / finally Processes Completion Records |
+| `01-Core-JavaScript` | [03-ecmascript-completion-records-in-try-catch-finally-catch.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/06-Statements-and-Resource-Management/03-ecmascript-completion-records-in-try-catch-finally-catch.md) | ✅ | 826 | 1. How try / catch / finally Processes Completion Records |
 | `01-Core-JavaScript` | [01-what-is-module-in-js-scope-and-import-export.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/01-what-is-module-in-js-scope-and-import-export.md) | ✅ | 1,749 | 1. Module Scope (Zero Global Pollution) |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/00-intro-preamble.md) | ✅ | 77 | Pattern Comparison |
-| `01-Core-JavaScript` | [01-2-13-wrap-code-in-es-modules-iifes-or-scoped.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/01-2-13-wrap-code-in-es-modules-iifes-or-scoped.md) | ✅ | 471 | 2.13 – Wrap Code in ES Modules, IIFEs, or Scoped Functions Instead of Declaring Variables  |
+| `01-Core-JavaScript` | [01-2-13-wrap-code-in-es-modules-iifes-or-scoped.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/01-2-13-wrap-code-in-es-modules-iifes-or-scoped.md) | ✅ | 467 | 2.13 – Wrap Code in ES Modules, IIFEs, or Scoped Functions Instead of Declaring Variables  |
 | `01-Core-JavaScript` | [02-2-14-javascript-module-pattern-revealing-module.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/02-2-14-javascript-module-pattern-revealing-module.md) | ✅ | 271 | 2.14 – JavaScript Module Pattern, Revealing Module Pattern, Closures, Private Variables, a |
-| `01-Core-JavaScript` | [03-1.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/03-1.md) | ✅ | 583 | 4. How are Private Variables Different from Public Variables? |
+| `01-Core-JavaScript` | [03-1.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/03-1.md) | ✅ | 563 | 4. How are Private Variables Different from Public Variables? |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/07-Module-Scope-and-IIFE/2-13-wrap-code-in-es-modules-iifes-immediately-invoked-function/README.md) | — | 11 | 2.13 — Wrap Code in ES Modules, IIFEs & Revealing Module Pattern |
 | `01-Core-JavaScript` | [01-interview.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/08-Output-and-Interview/01-interview.md) | ✅ | 818 | 1. What happens when you access a var variable before declaration? |
 | `01-Core-JavaScript` | [1.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/08-Output-and-Interview/Output/1.md) | ✅ | 84 | Case 1: |
 | `01-Core-JavaScript` | [2.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/08-Output-and-Interview/Output/2.md) | ✅ | 353 | Outputs and Explanations |
-| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/08-Output-and-Interview/Output/3.md) | ✅ | 34 | Explanation |
+| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/08-Output-and-Interview/Output/3.md) | ✅ | 30 | Explanation |
 | `01-Core-JavaScript` | [4.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/08-Output-and-Interview/Output/4.md) | ✅ | 58 | Why This Happens: Function-Scope Hoisting & Shadowing |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/2.%20Variable%20Scope%20%26%20Hoisting/README.md) | ✅ | 98 | JavaScript Tutorial — Chapter 2: Scope, var/let/const, TDZ & Hoisting |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/3.%20Data%20Type/00-CHEAT-SHEET.md) | — | 34 | Chapter 3: Data Types, Coercion & Equality — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/3.%20Data%20Type/00-CHEAT-SHEET.md) | — | 38 | Chapter 3: Data Types, Coercion & Equality — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-what-do-you-mean-by-primitive-data-type.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/01-what-do-you-mean-by-primitive-data-type.md) | ✅ | 244 | Core Characteristics |
-| `01-Core-JavaScript` | [02-javascript-object-data-type.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/02-javascript-object-data-type.md) | ✅ | 898 | 1. Plain Object (Object) |
-| `01-Core-JavaScript` | [03-isnan.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/03-isnan.md) | ✅ | 8 | isNaN |
-| `01-Core-JavaScript` | [04-boolean.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/04-boolean.md) | ✅ | 19 | boolean |
+| `01-Core-JavaScript` | [02-javascript-object-data-type.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/02-javascript-object-data-type.md) | ✅ | 894 | 1. Plain Object (Object) |
+| `01-Core-JavaScript` | [03-isnan.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/03-isnan.md) | ✅ | 9 | isNaN |
+| `01-Core-JavaScript` | [04-boolean.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/04-boolean.md) | ✅ | 20 | boolean |
 | `01-Core-JavaScript` | [05-numeric-separators.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/05-numeric-separators.md) | ✅ | 221 | Common Use Cases and Formats |
 | `01-Core-JavaScript` | [06-bigint.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/06-bigint.md) | ✅ | 452 | The Problem It Solves: The Safe Integer Limit |
-| `01-Core-JavaScript` | [07-boolean.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/07-boolean.md) | ✅ | 578 | 1. Using Array.prototype.some() with Boolean as the Callback |
+| `01-Core-JavaScript` | [07-boolean.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/07-boolean.md) | ✅ | 574 | 1. Using Array.prototype.some() with Boolean as the Callback |
 | `01-Core-JavaScript` | [08-javascript-nan.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/08-javascript-nan.md) | ✅ | 654 | 1. What Produces NaN? |
 | `01-Core-JavaScript` | [09-data-types.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/09-data-types.md) | ✅ | 900 | 1. String |
-| `01-Core-JavaScript` | [10-falsy.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/10-falsy.md) | ✅ | 1,136 | 1. console.log(!!""); |
+| `01-Core-JavaScript` | [10-falsy.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/10-falsy.md) | ✅ | 1,132 | 1. console.log(!!""); |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/3-2-javascript-primitives/00-intro-preamble.md) | ✅ | 81 | The 7 Primitive Types |
 | `01-Core-JavaScript` | [01-3-2-javascript-primitive-data-types-complete-guide.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/3-2-javascript-primitives/01-3-2-javascript-primitive-data-types-complete-guide.md) | ✅ | 490 | 3.2 JavaScript Primitive Data Types – Complete Guide |
 | `01-Core-JavaScript` | [02-2-6-correct.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/3-2-javascript-primitives/02-2-6-correct.md) | — | 17 | 2 / 6 correct |
@@ -667,8 +667,8 @@
 | `01-Core-JavaScript` | [06-4-6-correct.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/3-2-javascript-primitives/06-4-6-correct.md) | — | 7 | 4 / 6 correct |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/3-2-javascript-primitives/README.md) | — | 14 | JavaScript Primitive Data Types (Split Parts) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/01-Data-Types-and-Primitives/README.md) | — | 24 | Data Types and Primitives |
-| `01-Core-JavaScript` | [01-null.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/01-null.md) | ✅ | 10 | null |
-| `01-Core-JavaScript` | [02-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/02-undefined.md) | ✅ | 12 | undefined |
+| `01-Core-JavaScript` | [01-null.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/01-null.md) | ✅ | 11 | null |
+| `01-Core-JavaScript` | [02-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/02-undefined.md) | ✅ | 13 | undefined |
 | `01-Core-JavaScript` | [03-undeclared-and-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/03-undeclared-and-undefined.md) | — | 10 | undeclared and undefined |
 | `01-Core-JavaScript` | [04-null-and-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/04-null-and-undefined.md) | — | 18 | null and undefined |
 | `01-Core-JavaScript` | [05-undeclared-undefined-null.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/05-undeclared-undefined-null.md) | ✅ | 30 | undeclared-undefined-null |
@@ -676,8 +676,8 @@
 | `01-Core-JavaScript` | [07-null-key-differences-between-null-and-und.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/07-null-key-differences-between-null-and-und.md) | ✅ | 268 | Key Differences Between null and undefined |
 | `01-Core-JavaScript` | [08-difference-between-undefined-and-undeclared.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/08-difference-between-undefined-and-undeclared.md) | ✅ | 296 | 1. undefined (Declared, but empty) |
 | `01-Core-JavaScript` | [09-explain-the-difference-between-null-and-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/09-explain-the-difference-between-null-and-undefined.md) | ✅ | 431 | 3.2.3 Difference Between null and undefined in JavaScript |
-| `01-Core-JavaScript` | [10-null-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/10-null-undefined.md) | ✅ | 620 | 1. console.log(JSON.stringify([1, 2, null, 3])); |
-| `01-Core-JavaScript` | [11-undefined-vs-not-defined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/11-undefined-vs-not-defined.md) | ✅ | 678 | Explanation of "undefined" vs "not defined" in JavaScript |
+| `01-Core-JavaScript` | [10-null-undefined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/10-null-undefined.md) | ✅ | 616 | 1. console.log(JSON.stringify([1, 2, null, 3])); |
+| `01-Core-JavaScript` | [11-undefined-vs-not-defined.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/11-undefined-vs-not-defined.md) | ✅ | 646 | Explanation of "undefined" vs "not defined" in JavaScript |
 | `01-Core-JavaScript` | [12-null-undefined-undeclared-variable.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/12-null-undefined-undeclared-variable.md) | ✅ | 1,040 | 3.2.5. JavaScript null, undefined, and Undeclared Variables |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-4-javascript-undefined/00-intro-preamble.md) | ✅ | 153 | Common Scenarios Where undefined Appears |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-4-javascript-undefined/01-3-2-4-javascript-undefined/00-problem-statement.md) | ✅ | 167 | 3.2.4. JavaScript undefined |
@@ -700,7 +700,7 @@
 | `01-Core-JavaScript` | [11-2-8.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-4-javascript-undefined/11-2-8.md) | — | 6 | 2 / 8 |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-4-javascript-undefined/README.md) | — | 20 | 3.2.4. JavaScript undefined |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-6-undefined-to-null/00-intro-preamble.md) | ✅ | 115 | Explanation |
-| `01-Core-JavaScript` | [01-3-2-6-javascript-convert-undefined-to-null-in.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-6-undefined-to-null/01-3-2-6-javascript-convert-undefined-to-null-in.md) | ✅ | 616 | 3.2.6. JavaScript — Convert undefined to null in Nested Objects and Arrays |
+| `01-Core-JavaScript` | [01-3-2-6-javascript-convert-undefined-to-null-in.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-6-undefined-to-null/01-3-2-6-javascript-convert-undefined-to-null-in.md) | ✅ | 612 | 3.2.6. JavaScript — Convert undefined to null in Nested Objects and Arrays |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/3-2-6-undefined-to-null/README.md) | — | 9 | Convert undefined to null in JavaScript (Split Parts) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/02-null-undefined-and-undeclared/README.md) | — | 26 | null undefined and undeclared |
 | `01-Core-JavaScript` | [01-pass-by-reference-or-pass-by-value.md](01-Core-JavaScript/3.%20Data%20Type/03-Value-vs-Reference/01-pass-by-reference-or-pass-by-value.md) | ✅ | 486 | JavaScript's Pass-by-Value Mechanism |
@@ -713,7 +713,7 @@
 | `01-Core-JavaScript` | [02-note.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/02-note.md) | ✅ | 63 | [] == ![] |
 | `01-Core-JavaScript` | [03-+.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/03-%2B.md) | ✅ | 41 | Why This Happens (Step-by-Step Coercion) |
 | `01-Core-JavaScript` | [04-coercion-notes.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/04-coercion-notes.md) | ✅ | 71 | Initial Comparison: |
-| `01-Core-JavaScript` | [05-boxing.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/05-boxing.md) | ✅ | 64 | Step-by-Step Explanation |
+| `01-Core-JavaScript` | [05-boxing.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/05-boxing.md) | ✅ | 60 | Step-by-Step Explanation |
 | `01-Core-JavaScript` | [06-autoboxing-in-javascript.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/06-autoboxing-in-javascript.md) | ✅ | 106 | What is Autoboxing in JavaScript? |
 | `01-Core-JavaScript` | [07-javascript-type-coercion.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/07-javascript-type-coercion.md) | ✅ | 145 | Implicit Type Coercion Rules |
 | `01-Core-JavaScript` | [08-javascript-type-conversion.md](01-Core-JavaScript/3.%20Data%20Type/04-Type-Coercion-and-Conversion/08-javascript-type-conversion.md) | ✅ | 400 | Converting Strings to Numbers |
@@ -757,48 +757,48 @@
 | `01-Core-JavaScript` | [25-15-interactive-interview-practice.md](01-Core-JavaScript/3.%20Data%20Type/05-Equality-and-Abstract-Equality/equality-coercion-and-operators-mega-guide/25-15-interactive-interview-practice.md) | — | 129 | 15. Interactive Interview Practice |
 | `01-Core-JavaScript` | [26-3-10-correct.md](01-Core-JavaScript/3.%20Data%20Type/05-Equality-and-Abstract-Equality/equality-coercion-and-operators-mega-guide/26-3-10-correct.md) | — | 29 | 3 / 10 correct |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/05-Equality-and-Abstract-Equality/equality-coercion-and-operators-mega-guide/README.md) | — | 35 | Equality-Coercion-and-Operators-Mega-Guide |
-| `01-Core-JavaScript` | [01-instanceof.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/01-instanceof.md) | ✅ | 133 | Concept of instanceof in JavaScript |
+| `01-Core-JavaScript` | [01-instanceof.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/01-instanceof.md) | ✅ | 129 | Concept of instanceof in JavaScript |
 | `01-Core-JavaScript` | [02-detecttype.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/02-detecttype.md) | ✅ | 166 | Function Breakdown |
 | `01-Core-JavaScript` | [03-primitive-instanceof.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/03-primitive-instanceof.md) | ✅ | 455 | Explanation of Each Part |
 | `01-Core-JavaScript` | [04-difference-between-instanceof-and-typeof.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/04-difference-between-instanceof-and-typeof.md) | ✅ | 497 | 1. Quick Comparison Matrix |
-| `01-Core-JavaScript` | [05-typechecking.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/05-typechecking.md) | ✅ | 689 | Primitive Type Checking |
+| `01-Core-JavaScript` | [05-typechecking.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/05-typechecking.md) | ✅ | 653 | Primitive Type Checking |
 | `01-Core-JavaScript` | [06-detectdatatype.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/06-detectdatatype.md) | ✅ | 3,281 | Detectdatatype |
 | `01-Core-JavaScript` | [07-instanceof-javascript-quiz-and-explanation.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/07-instanceof-javascript-quiz-and-explanation.md) | ✅ | 173 | JavaScript Quiz and Explanation |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/06-Type-Checking-and-instanceof/README.md) | — | 17 | Type Checking and instanceof |
-| `01-Core-JavaScript` | [1.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/1.md) | ✅ | 86 | console.log("2" + 1 + 1) |
+| `01-Core-JavaScript` | [1.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/1.md) | ✅ | 82 | console.log("2" + 1 + 1) |
 | `01-Core-JavaScript` | [10.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/10.md) | — | 4 | 10.md |
 | `01-Core-JavaScript` | [3.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/3.md) | ✅ | 43 | Expression: a && b |
-| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/4.md) | ✅ | 132 | Original Code |
+| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/4.md) | ✅ | 128 | Original Code |
 | `01-Core-JavaScript` | [7.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/7.md) | ✅ | 98 | Code with console.log(z); and no declaration |
-| `01-Core-JavaScript` | [9.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/9.md) | ✅ | 56 | Issues in the code |
+| `01-Core-JavaScript` | [9.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/9.md) | ✅ | 52 | Issues in the code |
 | `01-Core-JavaScript` | [Interview.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/Interview.md) | ✅ | 538 | Usage of typeof Operator on Different Types of Values |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/07-Output-Traps-and-Interview/README.md) | — | 17 | Output Traps and Interview |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/3.%20Data%20Type/README.md) | ✅ | 125 | JavaScript Tutorial — Chapter 3: Data Types, Coercion & Equality |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/4.%20EventLoop/00-CHEAT-SHEET.md) | ✅ | 45 | Chapter 4: Event Loop, Call Stack & Microtasks — Quick Cheat Sheet |
-| `01-Core-JavaScript` | [01-event-loop-basics.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/01-event-loop-basics.md) | ✅ | 2,796 | Event Loop Execution Order |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/4.%20EventLoop/00-CHEAT-SHEET.md) | ✅ | 49 | Chapter 4: Event Loop, Call Stack & Microtasks — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [01-event-loop-basics.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/01-event-loop-basics.md) | ✅ | 2,652 | Event Loop Execution Order |
 | `01-Core-JavaScript` | [02-javascript-event-loop.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/02-javascript-event-loop.md) | ✅ | 884 | JavaScript Event Loop — Complete Senior-Level Explanation |
-| `01-Core-JavaScript` | [03-event-loop-and-task-queues.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/03-event-loop-and-task-queues.md) | ✅ | 755 | The Event Loop and Task Queues in JavaScript |
-| `01-Core-JavaScript` | [04-event-loop-single-vs-multi-threaded.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/04-event-loop-single-vs-multi-threaded.md) | ✅ | 988 | Is JavaScript Single-threaded or Multi-threaded? |
-| `01-Core-JavaScript` | [05-event-loop-complete-guide.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/05-event-loop-complete-guide.md) | ✅ | 3,266 | JavaScript Event Loop |
-| `01-Core-JavaScript` | [06-what-is-a-call-stack-in-javascript.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/06-what-is-a-call-stack-in-javascript.md) | ✅ | 288 | What is a Call Stack in JavaScript? |
-| `01-Core-JavaScript` | [07-explain-how-the-javascript-event-loop-call-stack.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/07-explain-how-the-javascript-event-loop-call-stack.md) | ✅ | 844 | 1. The Core Components |
-| `01-Core-JavaScript` | [08-explain-how-javascript-execution-context-call-stack-and.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/08-explain-how-javascript-execution-context-call-stack-and.md) | ✅ | 1,283 | 1. Execution Context (EC) |
+| `01-Core-JavaScript` | [03-event-loop-and-task-queues.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/03-event-loop-and-task-queues.md) | ✅ | 747 | The Event Loop and Task Queues in JavaScript |
+| `01-Core-JavaScript` | [04-event-loop-single-vs-multi-threaded.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/04-event-loop-single-vs-multi-threaded.md) | ✅ | 984 | Is JavaScript Single-threaded or Multi-threaded? |
+| `01-Core-JavaScript` | [05-event-loop-complete-guide.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/05-event-loop-complete-guide.md) | ✅ | 3,178 | JavaScript Event Loop |
+| `01-Core-JavaScript` | [06-what-is-a-call-stack-in-javascript.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/06-what-is-a-call-stack-in-javascript.md) | ✅ | 276 | What is a Call Stack in JavaScript? |
+| `01-Core-JavaScript` | [07-explain-how-the-javascript-event-loop-call-stack.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/07-explain-how-the-javascript-event-loop-call-stack.md) | ✅ | 820 | 1. The Core Components |
+| `01-Core-JavaScript` | [08-explain-how-javascript-execution-context-call-stack-and.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/08-explain-how-javascript-execution-context-call-stack-and.md) | ✅ | 1,243 | 1. Execution Context (EC) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/4.%20EventLoop/01-Call-Stack-and-Execution-Fundamentals/README.md) | — | 18 | Call Stack and Execution Fundamentals |
 | `01-Core-JavaScript` | [01-explain-microtasks-vs-macrotasks-with-a-real-example.md](01-Core-JavaScript/4.%20EventLoop/02-Microtasks-vs-Macrotasks/01-explain-microtasks-vs-macrotasks-with-a-real-example.md) | ✅ | 182 | What are Microtasks vs Macrotasks in JavaScript? |
-| `01-Core-JavaScript` | [02-microtasks-have-higher-priority-than-macrotasks.md](01-Core-JavaScript/4.%20EventLoop/02-Microtasks-vs-Macrotasks/02-microtasks-have-higher-priority-than-macrotasks.md) | ✅ | 359 | Priority Execution Order |
-| `01-Core-JavaScript` | [03-how-do-microtasks-macrotasks-and-the-event-loop.md](01-Core-JavaScript/4.%20EventLoop/02-Microtasks-vs-Macrotasks/03-how-do-microtasks-macrotasks-and-the-event-loop.md) | ✅ | 776 | Core Runtime Architecture |
+| `01-Core-JavaScript` | [02-microtasks-have-higher-priority-than-macrotasks.md](01-Core-JavaScript/4.%20EventLoop/02-Microtasks-vs-Macrotasks/02-microtasks-have-higher-priority-than-macrotasks.md) | ✅ | 347 | Priority Execution Order |
+| `01-Core-JavaScript` | [03-how-do-microtasks-macrotasks-and-the-event-loop.md](01-Core-JavaScript/4.%20EventLoop/02-Microtasks-vs-Macrotasks/03-how-do-microtasks-macrotasks-and-the-event-loop.md) | ✅ | 756 | Core Runtime Architecture |
 | `01-Core-JavaScript` | [01-what-are-the-key-architectural-differences-between-the.md](01-Core-JavaScript/4.%20EventLoop/03-Browser-vs-NodeJS-Event-Loop/01-what-are-the-key-architectural-differences-between-the.md) | — | 42 | What are the key architectural differences between the Node.js event loop and the browser  |
-| `01-Core-JavaScript` | [02-queuemicrotask-vs-settimeout-fn-0-node-js-process.md](01-Core-JavaScript/4.%20EventLoop/03-Browser-vs-NodeJS-Event-Loop/02-queuemicrotask-vs-settimeout-fn-0-node-js-process.md) | ✅ | 467 | Comparison Matrix |
-| `01-Core-JavaScript` | [03-node-js-process-nexttick-vs-promise-microtasks.md](01-Core-JavaScript/4.%20EventLoop/03-Browser-vs-NodeJS-Event-Loop/03-node-js-process-nexttick-vs-promise-microtasks.md) | ✅ | 599 | The Internal Queue Architecture |
-| `01-Core-JavaScript` | [01-how-does-the-prioritized-task-scheduling-api-scheduler.md](01-Core-JavaScript/4.%20EventLoop/04-Task-Scheduling-APIs/01-how-does-the-prioritized-task-scheduling-api-scheduler.md) | ✅ | 548 | The Three Priority Levels |
+| `01-Core-JavaScript` | [02-queuemicrotask-vs-settimeout-fn-0-node-js-process.md](01-Core-JavaScript/4.%20EventLoop/03-Browser-vs-NodeJS-Event-Loop/02-queuemicrotask-vs-settimeout-fn-0-node-js-process.md) | ✅ | 459 | Comparison Matrix |
+| `01-Core-JavaScript` | [03-node-js-process-nexttick-vs-promise-microtasks.md](01-Core-JavaScript/4.%20EventLoop/03-Browser-vs-NodeJS-Event-Loop/03-node-js-process-nexttick-vs-promise-microtasks.md) | ✅ | 587 | The Internal Queue Architecture |
+| `01-Core-JavaScript` | [01-how-does-the-prioritized-task-scheduling-api-scheduler.md](01-Core-JavaScript/4.%20EventLoop/04-Task-Scheduling-APIs/01-how-does-the-prioritized-task-scheduling-api-scheduler.md) | ✅ | 544 | The Three Priority Levels |
 | `01-Core-JavaScript` | [02-how-does-scheduler-yield-work-as-a-modern-alternative-to.md](01-Core-JavaScript/4.%20EventLoop/04-Task-Scheduling-APIs/02-how-does-scheduler-yield-work-as-a-modern-alternative-to.md) | ✅ | 619 | The Problem with setTimeout(fn, 0) for Yielding |
 | `01-Core-JavaScript` | [01-custom-event-loop-simulation.md](01-Core-JavaScript/4.%20EventLoop/05-Simulation-and-Output-Flow/01-custom-event-loop-simulation.md) | ✅ | 1,145 | Custom Event Loop Simulation Example |
-| `01-Core-JavaScript` | [02-flow-output.md](01-Core-JavaScript/4.%20EventLoop/05-Simulation-and-Output-Flow/02-flow-output.md) | ✅ | 1,435 | 1. What is the output? |
+| `01-Core-JavaScript` | [02-flow-output.md](01-Core-JavaScript/4.%20EventLoop/05-Simulation-and-Output-Flow/02-flow-output.md) | ✅ | 1,403 | 1. What is the output? |
 | `01-Core-JavaScript` | [09-javascript-event-loop-and-asynchronous-javascript.md](01-Core-JavaScript/4.%20EventLoop/event-loop-and-async-deep-dive/09-javascript-event-loop-and-asynchronous-javascript.md) | ✅ | 1,324 | JavaScript Event Loop and Asynchronous JavaScript |
 | `01-Core-JavaScript` | [10-1-4-correct.md](01-Core-JavaScript/4.%20EventLoop/event-loop-and-async-deep-dive/10-1-4-correct.md) | — | 7 | 1/4 correct |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/4.%20EventLoop/event-loop-and-async-deep-dive/README.md) | — | 9 | JavaScript Event Loop & Asynchronous Deep Dive |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/4.%20EventLoop/README.md) | ✅ | 82 | JavaScript Tutorial — Chapter 4: Event Loop, Call Stack & Microtasks |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/5.%20Function/00-CHEAT-SHEET.md) | ✅ | 34 | Chapter 5: Functions, this, HOFs, Currying & Debounce — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/5.%20Function/00-CHEAT-SHEET.md) | ✅ | 36 | Chapter 5: Functions, this, HOFs, Currying & Debounce — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-what-is-difference-between-argument-and-parameter-in.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/01-what-is-difference-between-argument-and-parameter-in.md) | ✅ | 80 | Difference Between Argument and Parameter in JavaScript |
 | `01-Core-JavaScript` | [02-what-is-the-arguments-object.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/02-what-is-the-arguments-object.md) | ✅ | 583 | Understanding the arguments Object and Its Limitations |
 | `01-Core-JavaScript` | [03-what-is-function.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/03-what-is-function.md) | ✅ | 2,731 | Part 1: Beginner Functions |
@@ -810,13 +810,13 @@
 | `01-Core-JavaScript` | [02-solution-2-enhanced-approach-with-validation.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/07-length/02-solution-2-enhanced-approach-with-validation.md) | ✅ | 76 | Solution 2: Enhanced Approach (With Validation) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/07-length/README.md) | — | 11 | 07-length — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [08-name.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/08-name.md) | ✅ | 86 | The foo and bar Function Example |
-| `01-Core-JavaScript` | [09-nestedfunction.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/09-nestedfunction.md) | ✅ | 357 | Example |
+| `01-Core-JavaScript` | [09-nestedfunction.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/09-nestedfunction.md) | ✅ | 349 | Example |
 | `01-Core-JavaScript` | [10-sharecode.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/10-sharecode.md) | ✅ | 129 | Basic Function Definitions and Function Calls |
 | `01-Core-JavaScript` | [11-function-vs-object.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/11-function-vs-object.md) | ✅ | 575 | Functions in JavaScript |
-| `01-Core-JavaScript` | [12-arguments.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/12-arguments.md) | ✅ | 689 | 1. Function log(a, b, c, d) |
-| `01-Core-JavaScript` | [13-function.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/13-function.md) | ✅ | 2,670 | 1. Function Returning Another Function |
-| `01-Core-JavaScript` | [01-arguments.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/default-parameters/01-arguments.md) | ✅ | 1,285 | Parameters vs Arguments in JavaScript |
-| `01-Core-JavaScript` | [02-defaultfunctionparameter.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/default-parameters/02-defaultfunctionparameter.md) | ✅ | 1,478 | The Code |
+| `01-Core-JavaScript` | [12-arguments.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/12-arguments.md) | ✅ | 673 | 1. Function log(a, b, c, d) |
+| `01-Core-JavaScript` | [13-function.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/13-function.md) | ✅ | 2,666 | 1. Function Returning Another Function |
+| `01-Core-JavaScript` | [01-arguments.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/default-parameters/01-arguments.md) | ✅ | 1,281 | Parameters vs Arguments in JavaScript |
+| `01-Core-JavaScript` | [02-defaultfunctionparameter.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/default-parameters/02-defaultfunctionparameter.md) | ✅ | 1,474 | The Code |
 | `01-Core-JavaScript` | [03-defaultparameterrequired.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/default-parameters/03-defaultparameterrequired.md) | ✅ | 676 | Code Breakdown |
 | `01-Core-JavaScript` | [04-defaultparameter.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/default-parameters/04-defaultparameter.md) | ✅ | 1,368 | Before ES6 - Handling Missing Parameters |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/01-Fundamentals-and-Invocation/README.md) | — | 27 | Fundamentals and Invocation |
@@ -835,7 +835,7 @@
 | `01-Core-JavaScript` | [03-this-binding.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/03-this-binding.md) | ✅ | 1,124 | JavaScript this Binding: Senior Interview Scenarios |
 | `01-Core-JavaScript` | [04-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/04-bind.md) | ✅ | 1,027 | Explanation of Custom bind Implementations |
 | `01-Core-JavaScript` | [05-this-vs-global.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/05-this-vs-global.md) | ✅ | 1,147 | 1. this in the Global Scope |
-| `01-Core-JavaScript` | [06-when-to-use.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/06-when-to-use.md) | ✅ | 1,034 | 1. call() |
+| `01-Core-JavaScript` | [06-when-to-use.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/06-when-to-use.md) | ✅ | 1,030 | 1. call() |
 | `01-Core-JavaScript` | [07-call.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/07-call.md) | ✅ | 1,150 | Problem Breakdown |
 | `01-Core-JavaScript` | [08-difference.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/08-difference.md) | ✅ | 1,292 | 1. call() Method |
 | `01-Core-JavaScript` | [09-implementation.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/09-implementation.md) | ✅ | 713 | implementation |
@@ -856,56 +856,56 @@
 | `01-Core-JavaScript` | [11-11-what-is-partial-application-using-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/11-11-what-is-partial-application-using-bind.md) | ✅ | 23 | 11. What is partial application using bind()? |
 | `01-Core-JavaScript` | [12-12-what-happens-if-thisarg-is-null-or-undefined.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/12-12-what-happens-if-thisarg-is-null-or-undefined.md) | ✅ | 34 | 12. What happens if thisArg is null or undefined? |
 | `01-Core-JavaScript` | [13-14-can-call-accept-an-array.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/13-14-can-call-accept-an-array.md) | ✅ | 33 | 14. Can call() accept an array? |
-| `01-Core-JavaScript` | [14-15-real-interview-question.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/14-15-real-interview-question.md) | ✅ | 33 | 15. Real Interview Question |
-| `01-Core-JavaScript` | [15-16-tricky-interview-question.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/15-16-tricky-interview-question.md) | ✅ | 29 | 16. Tricky Interview Question |
+| `01-Core-JavaScript` | [14-15-real-interview-question.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/14-15-real-interview-question.md) | ✅ | 29 | 15. Real Interview Question |
+| `01-Core-JavaScript` | [15-16-tricky-interview-question.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/15-16-tricky-interview-question.md) | ✅ | 25 | 16. Tricky Interview Question |
 | `01-Core-JavaScript` | [16-17-which-method-is-used-in-event-handlers.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/16-17-which-method-is-used-in-event-handlers.md) | ✅ | 34 | 17. Which method is used in event handlers? |
-| `01-Core-JavaScript` | [17-1-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/17-1-what-is-the-output.md) | ✅ | 33 | 1. What is the output? |
-| `01-Core-JavaScript` | [18-2-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/18-2-what-is-the-output.md) | ✅ | 41 | 2. What is the output? |
-| `01-Core-JavaScript` | [19-3-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/19-3-what-is-the-output.md) | ✅ | 27 | 3. What is the output? |
-| `01-Core-JavaScript` | [20-4-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/20-4-what-is-the-output.md) | ✅ | 27 | 4. What is the output? |
-| `01-Core-JavaScript` | [21-5-predict-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/21-5-predict-the-output.md) | ✅ | 31 | 5. Predict the output |
-| `01-Core-JavaScript` | [22-6-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/22-6-what-is-the-output.md) | ✅ | 33 | 6. What is the output? |
-| `01-Core-JavaScript` | [23-7-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/23-7-what-is-the-output.md) | ✅ | 73 | 7. What is the output? |
-| `01-Core-JavaScript` | [24-10-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/24-10-what-is-the-output.md) | ✅ | 31 | 10. What is the output? |
-| `01-Core-JavaScript` | [25-11-can-bind-be-called-multiple-times.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/25-11-can-bind-be-called-multiple-times.md) | ✅ | 31 | 11. Can bind() be called multiple times? |
-| `01-Core-JavaScript` | [26-12-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/26-12-what-is-the-output.md) | ✅ | 29 | 12. What is the output? |
-| `01-Core-JavaScript` | [27-13-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/27-13-what-is-the-output.md) | ✅ | 35 | 13. What is the output? |
-| `01-Core-JavaScript` | [28-14-predict-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/28-14-predict-the-output.md) | ✅ | 33 | 14. Predict the output |
-| `01-Core-JavaScript` | [29-15-constructor-+-bind-very-popular.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/29-15-constructor-%2B-bind-very-popular.md) | ✅ | 33 | 15. Constructor + bind (Very Popular) |
-| `01-Core-JavaScript` | [30-16-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/30-16-what-is-the-output.md) | ✅ | 33 | 16. What is the output? |
+| `01-Core-JavaScript` | [17-1-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/17-1-what-is-the-output.md) | ✅ | 29 | 1. What is the output? |
+| `01-Core-JavaScript` | [18-2-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/18-2-what-is-the-output.md) | ✅ | 37 | 2. What is the output? |
+| `01-Core-JavaScript` | [19-3-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/19-3-what-is-the-output.md) | ✅ | 23 | 3. What is the output? |
+| `01-Core-JavaScript` | [20-4-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/20-4-what-is-the-output.md) | ✅ | 23 | 4. What is the output? |
+| `01-Core-JavaScript` | [21-5-predict-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/21-5-predict-the-output.md) | ✅ | 27 | 5. Predict the output |
+| `01-Core-JavaScript` | [22-6-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/22-6-what-is-the-output.md) | ✅ | 29 | 6. What is the output? |
+| `01-Core-JavaScript` | [23-7-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/23-7-what-is-the-output.md) | ✅ | 61 | 7. What is the output? |
+| `01-Core-JavaScript` | [24-10-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/24-10-what-is-the-output.md) | ✅ | 27 | 10. What is the output? |
+| `01-Core-JavaScript` | [25-11-can-bind-be-called-multiple-times.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/25-11-can-bind-be-called-multiple-times.md) | ✅ | 27 | 11. Can bind() be called multiple times? |
+| `01-Core-JavaScript` | [26-12-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/26-12-what-is-the-output.md) | ✅ | 25 | 12. What is the output? |
+| `01-Core-JavaScript` | [27-13-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/27-13-what-is-the-output.md) | ✅ | 31 | 13. What is the output? |
+| `01-Core-JavaScript` | [28-14-predict-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/28-14-predict-the-output.md) | ✅ | 29 | 14. Predict the output |
+| `01-Core-JavaScript` | [29-15-constructor-+-bind-very-popular.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/29-15-constructor-%2B-bind-very-popular.md) | ✅ | 29 | 15. Constructor + bind (Very Popular) |
+| `01-Core-JavaScript` | [30-16-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/30-16-what-is-the-output.md) | ✅ | 29 | 16. What is the output? |
 | `01-Core-JavaScript` | [31-17-implement-your-own-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/31-17-implement-your-own-bind.md) | ✅ | 17 | 17. Implement your own bind() |
 | `01-Core-JavaScript` | [32-18-implement-your-own-call.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/32-18-implement-your-own-call.md) | ✅ | 21 | 18. Implement your own call() |
 | `01-Core-JavaScript` | [33-19-implement-your-own-apply.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/33-19-implement-your-own-apply.md) | ✅ | 21 | 19. Implement your own apply() |
-| `01-Core-JavaScript` | [34-20-most-difficult-interview-question.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/34-20-most-difficult-interview-question.md) | ✅ | 76 | 20. Most Difficult Interview Question |
-| `01-Core-JavaScript` | [35-1-nested-function.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/35-1-nested-function.md) | ✅ | 63 | 1. Nested Function |
-| `01-Core-JavaScript` | [36-2-method-extraction.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/36-2-method-extraction.md) | ✅ | 31 | 2. Method Extraction |
-| `01-Core-JavaScript` | [37-3-settimeout.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/37-3-settimeout.md) | ✅ | 43 | 3. setTimeout |
-| `01-Core-JavaScript` | [38-4-bind-vs-call.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/38-4-bind-vs-call.md) | ✅ | 35 | 4. bind() vs call() |
-| `01-Core-JavaScript` | [39-5-arrow-function-inside-object.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/39-5-arrow-function-inside-object.md) | ✅ | 29 | 5. Arrow Function Inside Object |
-| `01-Core-JavaScript` | [40-6-arrow-returning-arrow.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/40-6-arrow-returning-arrow.md) | ✅ | 35 | 6. Arrow Returning Arrow |
-| `01-Core-JavaScript` | [41-7-constructor-+-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/41-7-constructor-%2B-bind.md) | ✅ | 31 | 7. Constructor + bind() |
-| `01-Core-JavaScript` | [42-8-multiple-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/42-8-multiple-bind.md) | ✅ | 33 | 8. Multiple bind() |
-| `01-Core-JavaScript` | [43-9-object-reference-trick.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/43-9-object-reference-trick.md) | ✅ | 34 | 9. Object Reference Trick |
-| `01-Core-JavaScript` | [44-10-chained-assignment.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/44-10-chained-assignment.md) | ✅ | 31 | 10. Chained Assignment |
-| `01-Core-JavaScript` | [45-11-destructuring.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/45-11-destructuring.md) | ✅ | 31 | 11. Destructuring |
-| `01-Core-JavaScript` | [46-12-callback.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/46-12-callback.md) | ✅ | 31 | 12. Callback |
-| `01-Core-JavaScript` | [47-13-array-method.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/47-13-array-method.md) | ✅ | 39 | 13. Array Method |
-| `01-Core-JavaScript` | [48-14-call-on-arrow-function.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/48-14-call-on-arrow-function.md) | ✅ | 25 | 14. call() on Arrow Function |
-| `01-Core-JavaScript` | [49-15-the-hardest-one.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/49-15-the-hardest-one.md) | ✅ | 58 | 15. The Hardest One |
-| `01-Core-JavaScript` | [50-1-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/50-1-what-is-the-output.md) | ✅ | 29 | 1. What is the output? |
-| `01-Core-JavaScript` | [51-2-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/51-2-what-is-the-output.md) | ✅ | 36 | 2. What is the output? |
-| `01-Core-JavaScript` | [52-3-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/52-3-what-is-the-output.md) | ✅ | 92 | 3. What is the output? |
-| `01-Core-JavaScript` | [53-7-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/53-7-what-is-the-output.md) | ✅ | 25 | 7. What is the output? |
-| `01-Core-JavaScript` | [54-8-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/54-8-what-is-the-output.md) | ✅ | 119 | 8. What is the output? |
-| `01-Core-JavaScript` | [55-13-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/55-13-what-is-the-output.md) | ✅ | 81 | 13. What is the output? |
-| `01-Core-JavaScript` | [56-16-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/56-16-what-is-the-output.md) | ✅ | 34 | 16. What is the output? |
-| `01-Core-JavaScript` | [57-17-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/57-17-what-is-the-output.md) | ✅ | 31 | 17. What is the output? |
-| `01-Core-JavaScript` | [58-18-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/58-18-what-is-the-output.md) | ✅ | 30 | 18. What is the output? |
-| `01-Core-JavaScript` | [59-19-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/59-19-what-is-the-output.md) | ✅ | 23 | 19. What is the output? |
-| `01-Core-JavaScript` | [60-20-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/60-20-what-is-the-output.md) | ✅ | 21 | 20. What is the output? |
-| `01-Core-JavaScript` | [61-21-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/61-21-what-is-the-output.md) | ✅ | 27 | 21. What is the output? |
-| `01-Core-JavaScript` | [62-22-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/62-22-what-is-the-output.md) | ✅ | 83 | 22. What is the output? |
-| `01-Core-JavaScript` | [63-25-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/63-25-what-is-the-output.md) | ✅ | 44 | 25. What is the output? |
+| `01-Core-JavaScript` | [34-20-most-difficult-interview-question.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/34-20-most-difficult-interview-question.md) | ✅ | 72 | 20. Most Difficult Interview Question |
+| `01-Core-JavaScript` | [35-1-nested-function.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/35-1-nested-function.md) | ✅ | 59 | 1. Nested Function |
+| `01-Core-JavaScript` | [36-2-method-extraction.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/36-2-method-extraction.md) | ✅ | 27 | 2. Method Extraction |
+| `01-Core-JavaScript` | [37-3-settimeout.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/37-3-settimeout.md) | ✅ | 39 | 3. setTimeout |
+| `01-Core-JavaScript` | [38-4-bind-vs-call.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/38-4-bind-vs-call.md) | ✅ | 31 | 4. bind() vs call() |
+| `01-Core-JavaScript` | [39-5-arrow-function-inside-object.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/39-5-arrow-function-inside-object.md) | ✅ | 25 | 5. Arrow Function Inside Object |
+| `01-Core-JavaScript` | [40-6-arrow-returning-arrow.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/40-6-arrow-returning-arrow.md) | ✅ | 31 | 6. Arrow Returning Arrow |
+| `01-Core-JavaScript` | [41-7-constructor-+-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/41-7-constructor-%2B-bind.md) | ✅ | 27 | 7. Constructor + bind() |
+| `01-Core-JavaScript` | [42-8-multiple-bind.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/42-8-multiple-bind.md) | ✅ | 29 | 8. Multiple bind() |
+| `01-Core-JavaScript` | [43-9-object-reference-trick.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/43-9-object-reference-trick.md) | ✅ | 30 | 9. Object Reference Trick |
+| `01-Core-JavaScript` | [44-10-chained-assignment.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/44-10-chained-assignment.md) | ✅ | 27 | 10. Chained Assignment |
+| `01-Core-JavaScript` | [45-11-destructuring.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/45-11-destructuring.md) | ✅ | 27 | 11. Destructuring |
+| `01-Core-JavaScript` | [46-12-callback.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/46-12-callback.md) | ✅ | 27 | 12. Callback |
+| `01-Core-JavaScript` | [47-13-array-method.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/47-13-array-method.md) | ✅ | 35 | 13. Array Method |
+| `01-Core-JavaScript` | [48-14-call-on-arrow-function.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/48-14-call-on-arrow-function.md) | ✅ | 21 | 14. call() on Arrow Function |
+| `01-Core-JavaScript` | [49-15-the-hardest-one.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/49-15-the-hardest-one.md) | ✅ | 54 | 15. The Hardest One |
+| `01-Core-JavaScript` | [50-1-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/50-1-what-is-the-output.md) | ✅ | 25 | 1. What is the output? |
+| `01-Core-JavaScript` | [51-2-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/51-2-what-is-the-output.md) | ✅ | 32 | 2. What is the output? |
+| `01-Core-JavaScript` | [52-3-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/52-3-what-is-the-output.md) | ✅ | 76 | 3. What is the output? |
+| `01-Core-JavaScript` | [53-7-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/53-7-what-is-the-output.md) | ✅ | 21 | 7. What is the output? |
+| `01-Core-JavaScript` | [54-8-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/54-8-what-is-the-output.md) | ✅ | 99 | 8. What is the output? |
+| `01-Core-JavaScript` | [55-13-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/55-13-what-is-the-output.md) | ✅ | 69 | 13. What is the output? |
+| `01-Core-JavaScript` | [56-16-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/56-16-what-is-the-output.md) | ✅ | 30 | 16. What is the output? |
+| `01-Core-JavaScript` | [57-17-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/57-17-what-is-the-output.md) | ✅ | 27 | 17. What is the output? |
+| `01-Core-JavaScript` | [58-18-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/58-18-what-is-the-output.md) | ✅ | 26 | 18. What is the output? |
+| `01-Core-JavaScript` | [59-19-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/59-19-what-is-the-output.md) | ✅ | 19 | 19. What is the output? |
+| `01-Core-JavaScript` | [60-20-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/60-20-what-is-the-output.md) | ✅ | 17 | 20. What is the output? |
+| `01-Core-JavaScript` | [61-21-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/61-21-what-is-the-output.md) | ✅ | 23 | 21. What is the output? |
+| `01-Core-JavaScript` | [62-22-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/62-22-what-is-the-output.md) | ✅ | 71 | 22. What is the output? |
+| `01-Core-JavaScript` | [63-25-what-is-the-output.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/63-25-what-is-the-output.md) | ✅ | 40 | 25. What is the output? |
 | `01-Core-JavaScript` | [64-javascript-call-apply-bind-function-borrowing-and.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/64-javascript-call-apply-bind-function-borrowing-and.md) | ✅ | 764 | JavaScript call(), apply(), bind(), Function Borrowing, and this — Complete Interview Note |
 | `01-Core-JavaScript` | [65-implement-mycall-myapply-and-constructor-compatible.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/65-implement-mycall-myapply-and-constructor-compatible.md) | ✅ | 729 | Implement myCall(), myApply(), and constructor-compatible myBind() from scratch |
 | `01-Core-JavaScript` | [66-implement-map-filter-reduce-and-flat-from-scratch.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/eaxmple/66-implement-map-filter-reduce-and-flat-from-scratch.md) | ✅ | 34 | Implement map(), filter(), reduce(), and flat() from scratch |
@@ -925,26 +925,26 @@
 | `01-Core-JavaScript` | [02-what-are-all-the-differences-between-lexical-this-in.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/02-what-are-all-the-differences-between-lexical-this-in.md) | ✅ | 174 | Core Comparison Matrix |
 | `01-Core-JavaScript` | [03-what-is-the-this-keyword-in-javascript.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/03-what-is-the-this-keyword-in-javascript.md) | ✅ | 473 | What is the this keyword in JavaScript? |
 | `01-Core-JavaScript` | [04-rule.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/04-rule.md) | — | 15 | rule |
-| `01-Core-JavaScript` | [05-this-2.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/05-this-2.md) | ✅ | 68 | Code Breakdown |
-| `01-Core-JavaScript` | [06-this-3.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/06-this-3.md) | ✅ | 90 | Problem Explanation |
-| `01-Core-JavaScript` | [07-this-1.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/07-this-1.md) | ✅ | 65 | Code Explanation |
-| `01-Core-JavaScript` | [08-this-6.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/08-this-6.md) | ✅ | 118 | Code |
-| `01-Core-JavaScript` | [09-this-5.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/09-this-5.md) | ✅ | 125 | Code |
-| `01-Core-JavaScript` | [10-this-4.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/10-this-4.md) | ✅ | 126 | First Example |
-| `01-Core-JavaScript` | [11-this-7.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/11-this-7.md) | ✅ | 157 | Code |
+| `01-Core-JavaScript` | [05-this-2.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/05-this-2.md) | ✅ | 64 | Code Breakdown |
+| `01-Core-JavaScript` | [06-this-3.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/06-this-3.md) | ✅ | 86 | Problem Explanation |
+| `01-Core-JavaScript` | [07-this-1.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/07-this-1.md) | ✅ | 61 | Code Explanation |
+| `01-Core-JavaScript` | [08-this-6.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/08-this-6.md) | ✅ | 114 | Code |
+| `01-Core-JavaScript` | [09-this-5.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/09-this-5.md) | ✅ | 121 | Code |
+| `01-Core-JavaScript` | [10-this-4.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/10-this-4.md) | ✅ | 122 | First Example |
+| `01-Core-JavaScript` | [11-this-7.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/11-this-7.md) | ✅ | 153 | Code |
 | `01-Core-JavaScript` | [12-this.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/12-this.md) | ✅ | 137 | Key Rules for the this Keyword: |
-| `01-Core-JavaScript` | [13-this-8.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/13-this-8.md) | ✅ | 332 | Code |
+| `01-Core-JavaScript` | [13-this-8.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/13-this-8.md) | ✅ | 328 | Code |
 | `01-Core-JavaScript` | [14-how-this-works-in-context.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/14-how-this-works-in-context.md) | ✅ | 294 | Global Context (Outside Any Function) |
-| `01-Core-JavaScript` | [15-how-this-work-in-js.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/15-how-this-work-in-js.md) | ✅ | 296 | How this Works in JavaScript |
+| `01-Core-JavaScript` | [15-how-this-work-in-js.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/15-how-this-work-in-js.md) | ✅ | 292 | How this Works in JavaScript |
 | `01-Core-JavaScript` | [16-javascript-this-complete-interview-guide.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/16-javascript-this-complete-interview-guide.md) | ✅ | 590 | JavaScript this — Complete Interview Guide |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/02-Arrow-Functions-this-and-call-apply-bind/this-keyword/README.md) | — | 26 | this keyword |
 | `01-Core-JavaScript` | [01-what-is-functional-programming.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/01-what-is-functional-programming.md) | ✅ | 33 | What is Functional Programming |
 | `01-Core-JavaScript` | [02-filterbyfn.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/02-filterbyfn.md) | ✅ | 351 | Code Analysis |
-| `01-Core-JavaScript` | [03-factory-functions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/03-factory-functions.md) | ✅ | 898 | Factory Functions in JavaScript |
+| `01-Core-JavaScript` | [03-factory-functions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/03-factory-functions.md) | ✅ | 890 | Factory Functions in JavaScript |
 | `01-Core-JavaScript` | [04-functional-programming.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/04-functional-programming.md) | ✅ | 984 | 31. Memoize a function taking a single argument |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/callback%20function/01-what-is-callback-function/00-problem-statement.md) | ✅ | 841 | Callback Functions in JavaScript |
 | `01-Core-JavaScript` | [01-solution-1-promises.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/callback%20function/01-what-is-callback-function/01-solution-1-promises.md) | ✅ | 18 | Solution 1: Promises |
-| `01-Core-JavaScript` | [02-solution-2-async-await.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/callback%20function/01-what-is-callback-function/02-solution-2-async-await.md) | ✅ | 372 | Solution 2: Async/await |
+| `01-Core-JavaScript` | [02-solution-2-async-await.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/callback%20function/01-what-is-callback-function/02-solution-2-async-await.md) | ✅ | 368 | Solution 2: Async/await |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/callback%20function/01-what-is-callback-function/README.md) | — | 11 | 01-what-is-callback-function — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [02-difference.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/callback%20function/02-difference.md) | ✅ | 382 | 1. Callback |
 | `01-Core-JavaScript` | [01-why-are-functions-called-first-class-objects.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/first%20class%20function/01-why-are-functions-called-first-class-objects.md) | ✅ | 118 | Functions can be assigned to variables |
@@ -952,20 +952,20 @@
 | `01-Core-JavaScript` | [01-what-is-a-higher-order-function-in-javascript.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/01-what-is-a-higher-order-function-in-javascript.md) | ✅ | 146 | What is a Higher-Order Function in JavaScript |
 | `01-Core-JavaScript` | [02-what-are-the-remaining-valid-use-cases-for-iifes-in.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/02-what-are-the-remaining-valid-use-cases-for-iifes-in.md) | ✅ | 523 | Complex Inline State & Constant Initialization |
 | `01-Core-JavaScript` | [03-iife-pattern-to-fix-var-scoping-issues.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/03-iife-pattern-to-fix-var-scoping-issues.md) | ✅ | 921 | 1. Fixing the Classic Asynchronous Loop Trap |
-| `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/00-intro-preamble.md) | ✅ | 123 | Higher-Order Functions |
+| `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/00-intro-preamble.md) | ✅ | 119 | Higher-Order Functions |
 | `01-Core-JavaScript` | [01-1-what-is-a-higher-order-function-hof.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/01-1-what-is-a-higher-order-function-hof.md) | ✅ | 79 | 1. What is a Higher-Order Function (HOF)? |
 | `01-Core-JavaScript` | [02-2-common-javascript-higher-order-functions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/02-2-common-javascript-higher-order-functions.md) | ✅ | 71 | 2. Common JavaScript Higher-Order Functions |
 | `01-Core-JavaScript` | [03-3-react-example-using-first-class-functions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/03-3-react-example-using-first-class-functions.md) | ✅ | 67 | 3. React Example Using First-Class Functions |
 | `01-Core-JavaScript` | [04-4-react-example-hof-event-handler.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/04-4-react-example-hof-event-handler.md) | ✅ | 47 | 4. React Example: HOF Event Handler |
 | `01-Core-JavaScript` | [05-5-real-react-examples.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/05-5-real-react-examples.md) | ✅ | 44 | 5. Real React Examples |
 | `01-Core-JavaScript` | [06-6-first-class-functions-vs-higher-order-functions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/06-6-first-class-functions-vs-higher-order-functions.md) | ✅ | 25 | 6. First-Class Functions vs Higher-Order Functions |
-| `01-Core-JavaScript` | [07-common-interview-questions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/07-common-interview-questions.md) | ✅ | 72 | Common Interview Questions |
+| `01-Core-JavaScript` | [07-common-interview-questions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/07-common-interview-questions.md) | ✅ | 64 | Common Interview Questions |
 | `01-Core-JavaScript` | [08-senior-react-interview-answer.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/08-senior-react-interview-answer.md) | ✅ | 27 | Senior React Interview Answer |
-| `01-Core-JavaScript` | [09-react-example-1-event-handler-hof.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/09-react-example-1-event-handler-hof.md) | ✅ | 63 | React Example 1: Event Handler HOF |
+| `01-Core-JavaScript` | [09-react-example-1-event-handler-hof.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/09-react-example-1-event-handler-hof.md) | ✅ | 59 | React Example 1: Event Handler HOF |
 | `01-Core-JavaScript` | [10-react-example-2-authentication-hof.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/10-react-example-2-authentication-hof.md) | ✅ | 45 | React Example 2: Authentication HOF |
 | `01-Core-JavaScript` | [11-react-example-3-logging-wrapper.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/11-react-example-3-logging-wrapper.md) | ✅ | 38 | React Example 3: Logging Wrapper |
 | `01-Core-JavaScript` | [12-react-example-4-array-methods.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/12-react-example-4-array-methods.md) | ✅ | 38 | React Example 4: Array Methods |
-| `01-Core-JavaScript` | [13-most-asked-higher-order-function-interview-questions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/13-most-asked-higher-order-function-interview-questions.md) | ✅ | 183 | Most Asked Higher-Order Function Interview Questions |
+| `01-Core-JavaScript` | [13-most-asked-higher-order-function-interview-questions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/13-most-asked-higher-order-function-interview-questions.md) | ✅ | 179 | Most Asked Higher-Order Function Interview Questions |
 | `01-Core-JavaScript` | [14-senior-react-interview-answer.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/14-senior-react-interview-answer.md) | — | 7 | Senior React Interview Answer |
 | `01-Core-JavaScript` | [15-higher-order-functions-hof-in-javascript-senior.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/15-higher-order-functions-hof-in-javascript-senior.md) | ✅ | 374 | Higher-Order Functions (HOF) in JavaScript – Senior Developer Interview Guide |
 | `01-Core-JavaScript` | [16-8-senior-javascript-interview-questions.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/16-8-senior-javascript-interview-questions.md) | ✅ | 64 | 8. Senior JavaScript Interview Questions |
@@ -990,27 +990,27 @@
 | `01-Core-JavaScript` | [02-solution-2-abortcontroller.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/33-senior-javascript-interview-answers-advanced-hofs/02-solution-2-abortcontroller.md) | ✅ | 606 | Solution 2: AbortController |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/33-senior-javascript-interview-answers-advanced-hofs/README.md) | — | 11 | 33-senior-javascript-interview-answers-advanced-hofs — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/higher%20order%20function/higher-order-function/README.md) | — | 42 | higher order function |
-| `01-Core-JavaScript` | [01-what-is-pure-function.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/pure%20function/01-what-is-pure-function.md) | ✅ | 1,558 | Impure Function |
+| `01-Core-JavaScript` | [01-what-is-pure-function.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/pure%20function/01-what-is-pure-function.md) | ✅ | 1,554 | Impure Function |
 | `01-Core-JavaScript` | [02-pure-function-vs-impure.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/pure%20function/02-pure-function-vs-impure.md) | ✅ | 189 | ○ Explanation |
-| `01-Core-JavaScript` | [01-unary-function.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/unary%20function/01-unary-function.md) | ✅ | 970 | Example of a Unary Function |
+| `01-Core-JavaScript` | [01-unary-function.md](01-Core-JavaScript/5.%20Function/03-First-Class-Pure-and-HOF/unary%20function/01-unary-function.md) | ✅ | 950 | Example of a Unary Function |
 | `01-Core-JavaScript` | [01-syntax-mechanics.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/01-syntax-mechanics.md) | ✅ | 385 | Syntax & Mechanics |
 | `01-Core-JavaScript` | [02-generator-to-array.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/02-generator-to-array.md) | ✅ | 503 | Code Explanation |
 | `01-Core-JavaScript` | [03-index-of-substrings.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/03-index-of-substrings.md) | ✅ | 494 | Here's the complete and well-commented code for the indexOfSubstrings generator function,  |
 | `01-Core-JavaScript` | [04-generator-for-range.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/04-generator-for-range.md) | ✅ | 680 | 1. Generator Function for Ranges |
 | `01-Core-JavaScript` | [05-generate-while-condition.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/05-generate-while-condition.md) | ✅ | 512 | How generateWhile Works |
 | `01-Core-JavaScript` | [06-daterangegenerator.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/06-daterangegenerator.md) | ✅ | 706 | Explanation of the Code |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/07-generate-values-repeatedly/00-problem-statement.md) | ✅ | 913 | Explanation of the Provided Code |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/07-generate-values-repeatedly/00-problem-statement.md) | ✅ | 909 | Explanation of the Provided Code |
 | `01-Core-JavaScript` | [01-solution-1-use-an-object-to-indicate.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/07-generate-values-repeatedly/01-solution-1-use-an-object-to-indicate.md) | ✅ | 42 | Solution 1: Use an object to indicate an update |
 | `01-Core-JavaScript` | [02-solution-2-use-a-unique-symbol-as.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/07-generate-values-repeatedly/02-solution-2-use-a-unique-symbol-as.md) | ✅ | 138 | Solution 2: Use a unique Symbol as a sentinel |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/07-generate-values-repeatedly/README.md) | — | 11 | 07-generate-values-repeatedly — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [08-generatorfunction.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/08-generatorfunction.md) | ✅ | 1,232 | 1. Generator Function for Ranges |
-| `01-Core-JavaScript` | [09-walk-through-objec.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/09-walk-through-objec.md) | ✅ | 1,393 | Here is the complete implementation of the walkThrough generator function along with an ex |
-| `01-Core-JavaScript` | [10-rangegenerator.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/10-rangegenerator.md) | ✅ | 1,765 | Code Breakdown |
-| `01-Core-JavaScript` | [11-objects-iterable.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/11-objects-iterable.md) | ✅ | 1,586 | Making Objects Iterable with Generators in JavaScript |
+| `01-Core-JavaScript` | [08-generatorfunction.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/08-generatorfunction.md) | ✅ | 1,220 | 1. Generator Function for Ranges |
+| `01-Core-JavaScript` | [09-walk-through-objec.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/09-walk-through-objec.md) | ✅ | 1,373 | Here is the complete implementation of the walkThrough generator function along with an ex |
+| `01-Core-JavaScript` | [10-rangegenerator.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/10-rangegenerator.md) | ✅ | 1,749 | Code Breakdown |
+| `01-Core-JavaScript` | [11-objects-iterable.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/11-objects-iterable.md) | ✅ | 1,558 | Making Objects Iterable with Generators in JavaScript |
 | `01-Core-JavaScript` | [12-enumerable-vs-iterable.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/12-enumerable-vs-iterable.md) | ✅ | 2,011 | Enumerable vs Iterable |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/Generator/README.md) | — | 22 | Generator |
 | `01-Core-JavaScript` | [01-how-bundlers-utilize-pure-annotations-with-iifes.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/IIFE/01-how-bundlers-utilize-pure-annotations-with-iifes.md) | ✅ | 410 | The Fundamental Problem: Top-Level Side Effects |
-| `01-Core-JavaScript` | [02-iffe-function.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/IIFE/02-iffe-function.md) | ✅ | 3,181 | 1. Basic IIFE |
+| `01-Core-JavaScript` | [02-iffe-function.md](01-Core-JavaScript/5.%20Function/04-IIFE-and-Generators/IIFE/02-iffe-function.md) | ✅ | 3,153 | 1. Basic IIFE |
 | `01-Core-JavaScript` | [01-returns-sum-of-the-previous-values.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/01-returns-sum-of-the-previous-values.md) | ✅ | 96 | How the Code Works |
 | `01-Core-JavaScript` | [02-partially-apply-function.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/02-partially-apply-function.md) | ✅ | 99 | partial (Left Partial Application) |
 | `01-Core-JavaScript` | [03-pipe.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/03-pipe.md) | ✅ | 163 | Basic pipe Implementation (with functions in sequence) |
@@ -1035,11 +1035,11 @@
 | `01-Core-JavaScript` | [03-5.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/03-5.md) | ✅ | 12 | const createTask = (title) => (description) => { |
 | `01-Core-JavaScript` | [04-infinitesumcurry.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/04-infinitesumcurry.md) | ✅ | 355 | Infinite Sum Currying in JavaScript — valueOf() and toString() |
 | `01-Core-JavaScript` | [05-previousvalue.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/05-previousvalue.md) | ✅ | 307 | How It Works |
-| `01-Core-JavaScript` | [06-code-explanation.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/06-code-explanation.md) | ✅ | 425 | Code Explanation |
+| `01-Core-JavaScript` | [06-code-explanation.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/06-code-explanation.md) | ✅ | 421 | Code Explanation |
 | `01-Core-JavaScript` | [07-why-do-we-need-currying-in-javascript.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/07-why-do-we-need-currying-in-javascript.md) | ✅ | 669 | Why do we need Currying in JavaScript? |
 | `01-Core-JavaScript` | [08-infinite-currying.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/08-infinite-currying.md) | ✅ | 678 | Pattern 1: Terminating with an Empty Call () (Most Common in Interviews) |
 | `01-Core-JavaScript` | [09-filterby.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/09-filterby.md) | ✅ | 517 | Here's an updated version of the filterBy function with additional enhancements for more f |
-| `01-Core-JavaScript` | [10-dynamic.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/10-dynamic.md) | ✅ | 889 | Problem 1 |
+| `01-Core-JavaScript` | [10-dynamic.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/10-dynamic.md) | ✅ | 877 | Problem 1 |
 | `01-Core-JavaScript` | [11-currywithplaceholder.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/11-currywithplaceholder.md) | ✅ | 778 | First Approach: Custom Placeholder Logic with Shift Mechanism |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/12-infinite-currying-with-method-chaining/00-problem-statement.md) | — | 9 | Problem Statement |
 | `01-Core-JavaScript` | [01-approach-1-callable-function-with-method-properties.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/12-infinite-currying-with-method-chaining/01-approach-1-callable-function-with-method-properties.md) | ✅ | 76 | Approach 1: Callable Function with Method Properties (Hybrid Currying + Chaining) |
@@ -1050,9 +1050,9 @@
 | `01-Core-JavaScript` | [15-create-a-currying-function-which-adds-all-the-numbers.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/15-create-a-currying-function-which-adds-all-the-numbers.md) | ✅ | 516 | addSub(1,2)(3)(4,5,6)(7,9)(); // 1+2+3+4+5+6 = 21 |
 | `01-Core-JavaScript` | [16-how-do-i-implement-a-generic-curry-helper-that-auto.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/16-how-do-i-implement-a-generic-curry-helper-that-auto.md) | ✅ | 569 | Implementation |
 | `01-Core-JavaScript` | [17-recursive-sum-implementation-first-approach.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/17-recursive-sum-implementation-first-approach.md) | ✅ | 486 | 1. Recursive Sum Implementation (First Approach) |
-| `01-Core-JavaScript` | [18-solution-code.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/18-solution-code.md) | ✅ | 565 | Explanation |
+| `01-Core-JavaScript` | [18-solution-code.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/18-solution-code.md) | ✅ | 561 | Explanation |
 | `01-Core-JavaScript` | [19-how-do-i-implement-a-curry-function-in-javascript-with.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/19-how-do-i-implement-a-curry-function-in-javascript-with.md) | ✅ | 565 | Implementation |
-| `01-Core-JavaScript` | [20-here-is-the-full-code-for-the-currying-implementation.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/20-here-is-the-full-code-for-the-currying-implementation.md) | ✅ | 589 | Here is the full code for the currying implementation with your sum function: |
+| `01-Core-JavaScript` | [20-here-is-the-full-code-for-the-currying-implementation.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/20-here-is-the-full-code-for-the-currying-implementation.md) | ✅ | 585 | Here is the full code for the currying implementation with your sum function: |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/currying/README.md) | — | 30 | currying |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/05-Currying-Partial-and-Composition/README.md) | — | 23 | Currying Partial and Composition |
 | `01-Core-JavaScript` | [01-generate-values-repeatedly.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/01-generate-values-repeatedly.md) | ✅ | 82 | Repeating a Single Value |
@@ -1063,13 +1063,13 @@
 | `01-Core-JavaScript` | [06-sampling.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/06-sampling.md) | ✅ | 174 | Function Breakdown |
 | `01-Core-JavaScript` | [07-callbacklimit.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/07-callbacklimit.md) | ✅ | 510 | Explanation of the Code: |
 | `01-Core-JavaScript` | [08-cycle.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/08-cycle.md) | ✅ | 568 | 1. First Implementation: |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/00-problem-statement.md) | ✅ | 259 | Here is the complete guide and solution for LeetCode #2666: Allow One Function Call (imple |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/00-problem-statement.md) | ✅ | 255 | Here is the complete guide and solution for LeetCode #2666: Allow One Function Call (imple |
 | `01-Core-JavaScript` | [01-approach-1-nullifying-the-function-reference.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/01-approach-1-nullifying-the-function-reference.md) | ✅ | 44 | Approach 1: Nullifying the function reference |
-| `01-Core-JavaScript` | [02-approach-2-preserve-this-context.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/02-approach-2-preserve-this-context.md) | ✅ | 333 | Approach 2: Preserve this context |
+| `01-Core-JavaScript` | [02-approach-2-preserve-this-context.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/02-approach-2-preserve-this-context.md) | ✅ | 325 | Approach 2: Preserve this context |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/README.md) | — | 11 | 09-allow-one-function-call-in-javascript — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [10-callbacklimitatmostonce.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/10-callbacklimitatmostonce.md) | ✅ | 1,017 | Explanation of the Code: |
-| `01-Core-JavaScript` | [11-design-a-function-with-cycle-functionality-for-given-list.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/11-design-a-function-with-cycle-functionality-for-given-list.md) | ✅ | 1,403 | Complete Implementation with Improvements |
-| `01-Core-JavaScript` | [12-implement-a-function-that-accepts-a-callback-and.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/12-implement-a-function-that-accepts-a-callback-and.md) | ✅ | 41 | Implement a function that accepts a callback and restricts its invocation to at most N tim |
+| `01-Core-JavaScript` | [11-design-a-function-with-cycle-functionality-for-given-list.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/11-design-a-function-with-cycle-functionality-for-given-list.md) | ✅ | 1,399 | Complete Implementation with Improvements |
+| `01-Core-JavaScript` | [12-implement-a-function-that-accepts-a-callback-and.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/12-implement-a-function-that-accepts-a-callback-and.md) | ✅ | 42 | Implement a function that accepts a callback and restricts its invocation to at most N tim |
 | `01-Core-JavaScript` | [01-fixing-search-api-overload-with-debouncing.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/01-fixing-search-api-overload-with-debouncing.md) | ✅ | 54 | Fixing Search API Overload with Debouncing |
 | `01-Core-JavaScript` | [02-throttle.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/02-throttle.md) | ✅ | 169 | Key Concept of Throttling |
 | `01-Core-JavaScript` | [03-throttle-ii-add-leading-and-trailing-options-cancellation.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/03-throttle-ii-add-leading-and-trailing-options-cancellation.md) | ✅ | 232 | Execution Mechanics & Invariants |
@@ -1081,12 +1081,12 @@
 | `01-Core-JavaScript` | [09-leadingtrailing.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/09-leadingtrailing.md) | ✅ | 562 | Debounce with Leading and Trailing Options |
 | `01-Core-JavaScript` | [10-debounce.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/10-debounce.md) | ✅ | 628 | Basic Debounce Function |
 | `01-Core-JavaScript` | [11-debounce-promise.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/11-debounce-promise.md) | ✅ | 609 | Debounce Promise |
-| `01-Core-JavaScript` | [12-index.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/12-index.md) | ✅ | 1,556 | Debounce Implementation |
+| `01-Core-JavaScript` | [12-index.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/12-index.md) | ✅ | 1,524 | Debounce Implementation |
 | `01-Core-JavaScript` | [13-optimizing-page-scroll-performance-with-throttling.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/13-optimizing-page-scroll-performance-with-throttling.md) | ✅ | 81 | Optimizing Page Scroll Performance with Throttling |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/debounce-and-throttle/README.md) | — | 23 | debounce and throttle |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/06-Debounce-Throttle-and-Control/README.md) | — | 26 | Debounce Throttle and Control |
 | `01-Core-JavaScript` | [01-recursion.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/01-recursion.md) | ✅ | 161 | Recursion and the Fibonacci Sequence |
-| `01-Core-JavaScript` | [01-memoize1.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/01-memoize1.md) | ✅ | 133 | Memoize1 |
+| `01-Core-JavaScript` | [01-memoize1.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/01-memoize1.md) | ✅ | 129 | Memoize1 |
 | `01-Core-JavaScript` | [02-memoizeapi.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/02-memoizeapi.md) | ✅ | 130 | Improved Memoized Fetch Function with TTL |
 | `01-Core-JavaScript` | [03-memoize.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/03-memoize.md) | ✅ | 199 | What is Memoization? |
 | `01-Core-JavaScript` | [04-memoizeone.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/04-memoizeone.md) | ✅ | 207 | Memoization with Default Shallow Comparison |
@@ -1105,10 +1105,10 @@
 | `01-Core-JavaScript` | [12-senior-react-interview-answer.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/12-senior-react-interview-answer.md) | — | 15 | Senior React Interview Answer |
 | `01-Core-JavaScript` | [13-1-usememo-vs-usecallback.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/13-1-usememo-vs-usecallback.md) | ✅ | 45 | 1. useMemo vs useCallback |
 | `01-Core-JavaScript` | [14-quick-comparison.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/14-quick-comparison.md) | — | 12 | Quick Comparison |
-| `01-Core-JavaScript` | [15-example-usememo.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/15-example-usememo.md) | ✅ | 79 | Example: useMemo |
-| `01-Core-JavaScript` | [16-example-usecallback.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/16-example-usecallback.md) | ✅ | 60 | Example: useCallback |
+| `01-Core-JavaScript` | [15-example-usememo.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/15-example-usememo.md) | ✅ | 75 | Example: useMemo |
+| `01-Core-JavaScript` | [16-example-usecallback.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/16-example-usecallback.md) | ✅ | 56 | Example: useCallback |
 | `01-Core-JavaScript` | [17-2-react-memo-example.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/17-2-react-memo-example.md) | ✅ | 126 | 2. React.memo Example |
-| `01-Core-JavaScript` | [18-3-common-memoization-interview-questions.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/18-3-common-memoization-interview-questions.md) | ✅ | 133 | 3. Common Memoization Interview Questions |
+| `01-Core-JavaScript` | [18-3-common-memoization-interview-questions.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/18-3-common-memoization-interview-questions.md) | ✅ | 117 | 3. Common Memoization Interview Questions |
 | `01-Core-JavaScript` | [19-senior-react-interview-answer.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/19-senior-react-interview-answer.md) | ✅ | 25 | Senior React Interview Answer |
 | `01-Core-JavaScript` | [20-memoization-in-javascript-and-react-complete.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/20-memoization-in-javascript-and-react-complete.md) | — | 11 | Memoization in JavaScript and React – Complete Interview Explanation |
 | `01-Core-JavaScript` | [21-1-what-is-memoization.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/21-1-what-is-memoization.md) | ✅ | 96 | 1. What is memoization? |
@@ -1144,15 +1144,15 @@
 | `01-Core-JavaScript` | [47-13-final-mental-model.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/47-13-final-mental-model.md) | — | 29 | 13. Final mental model |
 | `01-Core-JavaScript` | [48-14-interview-practice-test-your-understanding.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/48-14-interview-practice-test-your-understanding.md) | — | 147 | 14. Interview practice – Test your understanding |
 | `01-Core-JavaScript` | [49-5-10.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/49-5-10.md) | — | 7 | 5/10 |
-| `01-Core-JavaScript` | [50-react-concurrent-rendering-batching-flushsync.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/50-react-concurrent-rendering-batching-flushsync.md) | ✅ | 1,077 | React Concurrent Rendering, Batching, flushSync, useTransition, useDeferredValue, and the  |
+| `01-Core-JavaScript` | [50-react-concurrent-rendering-batching-flushsync.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/50-react-concurrent-rendering-batching-flushsync.md) | ✅ | 1,073 | React Concurrent Rendering, Batching, flushSync, useTransition, useDeferredValue, and the  |
 | `01-Core-JavaScript` | [51-3-10.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/51-3-10.md) | — | 18 | 3/10 |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/07-Memoization-and-Recursion/memoization/memoization/README.md) | — | 60 | memoization |
-| `01-Core-JavaScript` | [01-observable-subject.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/01-observable-subject.md) | ✅ | 230 | Observables and Subjects in RxJS |
+| `01-Core-JavaScript` | [01-observable-subject.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/01-observable-subject.md) | ✅ | 226 | Observables and Subjects in RxJS |
 | `01-Core-JavaScript` | [02-listento.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/02-listento.md) | ✅ | 204 | Basic Implementation |
 | `01-Core-JavaScript` | [03-observablefrom.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/03-observablefrom.md) | ✅ | 186 | The from Function |
 | `01-Core-JavaScript` | [04-create-an-observable.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/04-create-an-observable.md) | ✅ | 3,551 | Requirements |
 | `01-Core-JavaScript` | [01-optimized-code-with-improvements.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/01-optimized-code-with-improvements.md) | ✅ | 540 | Optimized Code with Improvements |
-| `01-Core-JavaScript` | [02-corrected-code.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/02-corrected-code.md) | ✅ | 580 | Corrected Code |
+| `01-Core-JavaScript` | [02-corrected-code.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/02-corrected-code.md) | ✅ | 572 | Corrected Code |
 | `01-Core-JavaScript` | [03-eventemitter3.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/03-eventemitter3.md) | ✅ | 595 | Issues and Enhancements |
 | `01-Core-JavaScript` | [04-index.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/04-index.md) | ✅ | 827 | 04-index |
 | `01-Core-JavaScript` | [05-eventemmiter1.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/05-eventemmiter1.md) | ✅ | 843 | Modern ES6 Class Implementation |
@@ -1161,15 +1161,15 @@
 | `01-Core-JavaScript` | [08-implementation.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/08-implementation.md) | ✅ | 591 | Implementation |
 | `01-Core-JavaScript` | [09-event-driven-architecture.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/09-event-driven-architecture.md) | ✅ | 702 | Core Concepts |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/08-Event-Emitter-and-Observables/event-emitter/README.md) | — | 23 | event emitter |
-| `01-Core-JavaScript` | [01-private-counter-function.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/01-private-counter-function.md) | ✅ | 52 | Private Counter Function |
-| `01-Core-JavaScript` | [02-range.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/02-range.md) | ✅ | 70 | Goal |
-| `01-Core-JavaScript` | [03-incrementfunction.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/03-incrementfunction.md) | ✅ | 136 | First Implementation: |
-| `01-Core-JavaScript` | [04-increment.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/04-increment.md) | ✅ | 121 | Code Breakdown |
-| `01-Core-JavaScript` | [05-improvefunctionexcludeitems.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/05-improvefunctionexcludeitems.md) | ✅ | 195 | Improvefunctionexcludeitems |
-| `01-Core-JavaScript` | [06-increment-counter.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/06-increment-counter.md) | ✅ | 151 | Increment Counter |
+| `01-Core-JavaScript` | [01-private-counter-function.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/01-private-counter-function.md) | ✅ | 49 | Private Counter Function |
+| `01-Core-JavaScript` | [02-range.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/02-range.md) | ✅ | 67 | Goal |
+| `01-Core-JavaScript` | [03-incrementfunction.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/03-incrementfunction.md) | ✅ | 128 | First Implementation: |
+| `01-Core-JavaScript` | [04-increment.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/04-increment.md) | ✅ | 117 | Code Breakdown |
+| `01-Core-JavaScript` | [05-improvefunctionexcludeitems.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/05-improvefunctionexcludeitems.md) | ✅ | 189 | Improvefunctionexcludeitems |
+| `01-Core-JavaScript` | [06-increment-counter.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/06-increment-counter.md) | ✅ | 147 | Increment Counter |
 | `01-Core-JavaScript` | [07-count-function.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/07-count-function.md) | ✅ | 289 | Please create a function count(), when called it should return how many times it has been  |
-| `01-Core-JavaScript` | [08-aggregatevalues.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/08-aggregatevalues.md) | ✅ | 1,029 | Breakdown of how the function works |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/09-createhelloworld/00-problem-statement.md) | ✅ | 2,027 | createHelloWorld function |
+| `01-Core-JavaScript` | [08-aggregatevalues.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/08-aggregatevalues.md) | ✅ | 997 | Breakdown of how the function works |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/09-createhelloworld/00-problem-statement.md) | ✅ | 2,023 | createHelloWorld function |
 | `01-Core-JavaScript` | [01-solution-1-partial-application.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/09-createhelloworld/01-solution-1-partial-application.md) | ✅ | 29 | Solution 1: Partial application |
 | `01-Core-JavaScript` | [02-solution-2-use-an-initial-multi-argument.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/09-createhelloworld/02-solution-2-use-an-initial-multi-argument.md) | ✅ | 32 | Solution 2: Use an initial multi-argument function |
 | `01-Core-JavaScript` | [03-solution-3-use-an-object-as-the.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/09-createhelloworld/03-solution-3-use-an-object-as-the.md) | ✅ | 123 | Solution 3: Use an object as the pipeline input |
@@ -1178,9 +1178,9 @@
 | `01-Core-JavaScript` | [01-approach-1-throw-an-error.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/10-counter/01-approach-1-throw-an-error.md) | ✅ | 25 | Approach 1: Throw an error |
 | `01-Core-JavaScript` | [02-approach-2-use-bigint.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/10-counter/02-approach-2-use-bigint.md) | ✅ | 791 | Approach 2: Use BigInt |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/10-counter/README.md) | — | 11 | 10-counter — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [01-with-reduce.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/01-with-reduce.md) | ✅ | 121 | With Reduce |
+| `01-Core-JavaScript` | [01-with-reduce.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/01-with-reduce.md) | ✅ | 122 | With Reduce |
 | `01-Core-JavaScript` | [02-joinedclassnames.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/02-joinedclassnames.md) | ✅ | 168 | First Implementation (joinClassNames) |
-| `01-Core-JavaScript` | [03-index.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/03-index.md) | ✅ | 473 | Approach |
+| `01-Core-JavaScript` | [03-index.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/03-index.md) | ✅ | 465 | Approach |
 | `01-Core-JavaScript` | [04-innerrecursivehelper1.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/04-innerrecursivehelper1.md) | ✅ | 435 | Key Concepts |
 | `01-Core-JavaScript` | [05-innerrecursivehelper2.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/05-innerrecursivehelper2.md) | ✅ | 492 | Breakdown of Key Elements |
 | `01-Core-JavaScript` | [06-recursive.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/06-recursive.md) | ✅ | 640 | Key Features |
@@ -1189,28 +1189,28 @@
 | `01-Core-JavaScript` | [09-classnames.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/09-classnames.md) | ✅ | 1,011 | Classnames Function Problem |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/classnames/README.md) | — | 19 | classnames |
 | `01-Core-JavaScript` | [01-system-design.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/01-system-design.md) | ✅ | 514 | Implementation |
-| `01-Core-JavaScript` | [02-full-code.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/02-full-code.md) | ✅ | 651 | Full Code |
+| `01-Core-JavaScript` | [02-full-code.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/02-full-code.md) | ✅ | 647 | Full Code |
 | `01-Core-JavaScript` | [03-code-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/03-code-implementation.md) | ✅ | 552 | Code Implementation |
-| `01-Core-JavaScript` | [04-final-filter-function-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/04-final-filter-function-implementation.md) | ✅ | 507 | Final filter Function Implementation |
-| `01-Core-JavaScript` | [05-code-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/05-code-implementation.md) | ✅ | 1,474 | Code Implementation |
-| `01-Core-JavaScript` | [06-code-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/06-code-implementation.md) | ✅ | 1,662 | Code Implementation |
+| `01-Core-JavaScript` | [04-final-filter-function-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/04-final-filter-function-implementation.md) | ✅ | 499 | Final filter Function Implementation |
+| `01-Core-JavaScript` | [05-code-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/05-code-implementation.md) | ✅ | 1,430 | Code Implementation |
+| `01-Core-JavaScript` | [06-code-implementation.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/06-code-implementation.md) | ✅ | 1,618 | Code Implementation |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/deep%20Filter/README.md) | — | 16 | deep Filter |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/README.md) | — | 24 | Counters Classnames and Utilities |
 | `01-Core-JavaScript` | [01-utils.md](01-Core-JavaScript/5.%20Function/09-Counters-Classnames-and-Utilities/utils/01-utils.md) | ✅ | 131 | Utility Functions Implementation |
 | `01-Core-JavaScript` | [01-interview.md](01-Core-JavaScript/5.%20Function/10-Interview-and-Practice/01-interview.md) | ✅ | 25 | How does this behave in different JavaScript contexts? |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/5.%20Function/README.md) | ✅ | 140 | JavaScript Tutorial — Chapter 5: Functions, this, HOFs, Currying & Debounce |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/6.%20Object/00-CHEAT-SHEET.md) | — | 32 | Chapter 6: Objects, Descriptors, Cloning, Map/Set & Proxy — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/6.%20Object/00-CHEAT-SHEET.md) | — | 34 | Chapter 6: Objects, Descriptors, Cloning, Map/Set & Proxy — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-what-are-wrapper-objects.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/01-what-are-wrapper-objects.md) | ✅ | 115 | Primitive Values and Wrapper Objects |
 | `01-Core-JavaScript` | [02-difference-between-object-and-array.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/02-difference-between-object-and-array.md) | ✅ | 97 | Key Differences Matrix |
 | `01-Core-JavaScript` | [03-types-of-objects.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/03-types-of-objects.md) | ✅ | 207 | Plain Object (Object Literal) |
 | `01-Core-JavaScript` | [04-emptyobject.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/04-emptyobject.md) | ✅ | 155 | Using Object.entries() (ECMAScript 7+) |
 | `01-Core-JavaScript` | [05-isobject.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/05-isobject.md) | ✅ | 164 | The is Function |
 | `01-Core-JavaScript` | [06-difference-between-object-assign-and-the-spread-operator.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/06-difference-between-object-assign-and-the-spread-operator.md) | ✅ | 155 | Quick Comparison Matrix |
-| `01-Core-JavaScript` | [07-objectkey.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/07-objectkey.md) | ✅ | 256 | Step-by-step explanation |
+| `01-Core-JavaScript` | [07-objectkey.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/07-objectkey.md) | ✅ | 252 | Step-by-step explanation |
 | `01-Core-JavaScript` | [08-global-property-deletion-vs-declared-variable-deletion.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/08-global-property-deletion-vs-declared-variable-deletion.md) | ✅ | 232 | Inspecting the Property Descriptors |
 | `01-Core-JavaScript` | [09-undefined-to-null.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/09-undefined-to-null.md) | ✅ | 204 | Approach Breakdown |
-| `01-Core-JavaScript` | [10-property.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/10-property.md) | ✅ | 397 | Breakdown of the code |
-| `01-Core-JavaScript` | [11-reference.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/11-reference.md) | ✅ | 592 | The Code |
+| `01-Core-JavaScript` | [10-property.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/10-property.md) | ✅ | 393 | Breakdown of the code |
+| `01-Core-JavaScript` | [11-reference.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/11-reference.md) | ✅ | 583 | The Code |
 | `01-Core-JavaScript` | [12-shallowcopy.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/12-shallowcopy.md) | ✅ | 415 | Shallow Copy |
 | `01-Core-JavaScript` | [13-completeassign.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/13-completeassign.md) | ✅ | 421 | Understanding completeAssign() |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/14-remove-object-property/00-problem-statement.md) | ✅ | 176 | Explanation of Methods to Remove Properties from an Object |
@@ -1220,10 +1220,10 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/14-remove-object-property/README.md) | — | 12 | 14-remove-object-property — Multiple Solutions (3 Approaches) |
 | `01-Core-JavaScript` | [15-createobject.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/15-createobject.md) | ✅ | 672 | Object Literal |
 | `01-Core-JavaScript` | [16-array-vs-object.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/16-array-vs-object.md) | ✅ | 653 | Definition: |
-| `01-Core-JavaScript` | [17-enum.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/17-enum.md) | ✅ | 884 | The Problem: Creating an Enum in JavaScript |
-| `01-Core-JavaScript` | [18-object.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/18-object.md) | ✅ | 1,736 | 1. Different Ways of Creating an Object in JavaScript |
+| `01-Core-JavaScript` | [17-enum.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/17-enum.md) | ✅ | 880 | The Problem: Creating an Enum in JavaScript |
+| `01-Core-JavaScript` | [18-object.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/18-object.md) | ✅ | 1,732 | 1. Different Ways of Creating an Object in JavaScript |
 | `01-Core-JavaScript` | [19-index.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/19-index.md) | ✅ | 1,591 | 1. Display all the keys and values of a nested object |
-| `01-Core-JavaScript` | [20-object1.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/20-object1.md) | ✅ | 3,652 | Object Creation / Object Definitions in JavaScript |
+| `01-Core-JavaScript` | [20-object1.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/20-object1.md) | ✅ | 3,628 | Object Creation / Object Definitions in JavaScript |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/01-Fundamentals-and-Creation/README.md) | — | 30 | Fundamentals and Creation |
 | `01-Core-JavaScript` | [01-deep-freeze-object.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/01-deep-freeze-object.md) | ✅ | 248 | Deep Freeze Function (deepFreeze) |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/02-conditionallyaddproperty/00-problem-statement.md) | ✅ | 181 | Explanation of the Code |
@@ -1236,7 +1236,7 @@
 | `01-Core-JavaScript` | [04-property-descriptor.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/04-property-descriptor.md) | ✅ | 434 | Step-by-Step Breakdown |
 | `01-Core-JavaScript` | [05-deletenestedproperty.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/05-deletenestedproperty.md) | ✅ | 548 | 1. Delete Nested Property (Mutates Original Object) |
 | `01-Core-JavaScript` | [06-seal.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/06-seal.md) | ✅ | 401 | Object.seal() |
-| `01-Core-JavaScript` | [07-defineproperty.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/07-defineproperty.md) | ✅ | 408 | First Code Example: Object.defineProperty on an Array |
+| `01-Core-JavaScript` | [07-defineproperty.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/07-defineproperty.md) | ✅ | 404 | First Code Example: Object.defineProperty on an Array |
 | `01-Core-JavaScript` | [08-how-do-accessor-descriptors-get-and-set-interact-with.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/08-how-do-accessor-descriptors-get-and-set-interact-with.md) | ✅ | 639 | The Accessor Descriptor Model |
 | `01-Core-JavaScript` | [09-property-enumerability.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/09-property-enumerability.md) | ✅ | 510 | Explanation of Non-Enumerable Properties |
 | `01-Core-JavaScript` | [10-explain-property-descriptors-in-javascript-value-writable.md](01-Core-JavaScript/6.%20Object/02-Properties-Descriptors-and-Immutability/10-explain-property-descriptors-in-javascript-value-writable.md) | ✅ | 678 | The Four Attributes of a Data Descriptor |
@@ -1281,10 +1281,10 @@
 | `01-Core-JavaScript` | [18-keyexists.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/18-keyexists.md) | ✅ | 442 | 1. Using the in operator |
 | `01-Core-JavaScript` | [19-iterate-object-properties.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/19-iterate-object-properties.md) | ✅ | 519 | 1. Iterate over object properties using forOwn |
 | `01-Core-JavaScript` | [20-entries.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/20-entries.md) | ✅ | 621 | 1. iterateObject() function |
-| `01-Core-JavaScript` | [21-objectiterator.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/21-objectiterator.md) | ✅ | 515 | 1. Creating an Iterable Object using a Generator (myObject) |
-| `01-Core-JavaScript` | [22-forin.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/22-forin.md) | ✅ | 595 | 1. Iterating over an Object (for...in loop) |
+| `01-Core-JavaScript` | [21-objectiterator.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/21-objectiterator.md) | ✅ | 507 | 1. Creating an Iterable Object using a Generator (myObject) |
+| `01-Core-JavaScript` | [22-forin.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/22-forin.md) | ✅ | 583 | 1. Iterating over an Object (for...in loop) |
 | `01-Core-JavaScript` | [23-what-s-the-difference-between-the-in-operator-and-the.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/23-what-s-the-difference-between-the-in-operator-and-the.md) | ✅ | 455 | Difference Between in Operator and hasOwnProperty Method |
-| `01-Core-JavaScript` | [24-keys.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/24-keys.md) | ✅ | 734 | function isObject(object) { |
+| `01-Core-JavaScript` | [24-keys.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/24-keys.md) | ✅ | 730 | function isObject(object) { |
 | `01-Core-JavaScript` | [25-find-matching-keys.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/25-find-matching-keys.md) | ✅ | 518 | 1. Find All Matching Keys (findKeys) |
 | `01-Core-JavaScript` | [26-hasownproperty.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/26-hasownproperty.md) | ✅ | 780 | Example Code |
 | `01-Core-JavaScript` | [27-propertyexists.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/27-propertyexists.md) | ✅ | 842 | Explanation of the Code |
@@ -1293,9 +1293,9 @@
 | `01-Core-JavaScript` | [30-detect-undefined-object-property.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/30-detect-undefined-object-property.md) | ✅ | 1,919 | Understanding the Difference Between undefined and Non-Existent Properties in JavaScript |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/03-Lookup-Iteration-and-Keys/README.md) | — | 40 | Lookup Iteration and Keys |
 | `01-Core-JavaScript` | [01-multiplecriteria.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/01-multiplecriteria.md) | ✅ | 58 | Improved Solution with Multiple Criteria |
-| `01-Core-JavaScript` | [02-filterobjectbyvalueorindex.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/02-filterobjectbyvalueorindex.md) | ✅ | 81 | Key Points |
+| `01-Core-JavaScript` | [02-filterobjectbyvalueorindex.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/02-filterobjectbyvalueorindex.md) | ✅ | 77 | Key Points |
 | `01-Core-JavaScript` | [03-recursive-object-filter.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/03-recursive-object-filter.md) | ✅ | 225 | Implementation |
-| `01-Core-JavaScript` | [04-nest-objects.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/04-nest-objects.md) | ✅ | 184 | Complete Code |
+| `01-Core-JavaScript` | [04-nest-objects.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/04-nest-objects.md) | ✅ | 180 | Complete Code |
 | `01-Core-JavaScript` | [05-match-object-properties.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/05-match-object-properties.md) | ✅ | 151 | Comparing JavaScript Objects for Equality |
 | `01-Core-JavaScript` | [06-get.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/06-get.md) | ✅ | 218 | Key Features to Implement |
 | `01-Core-JavaScript` | [07-flattenobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/07-flattenobject.md) | ✅ | 297 | Recursive Flattening with Dot Notation (First Example) |
@@ -1305,30 +1305,30 @@
 | `01-Core-JavaScript` | [11-lodash-get.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/11-lodash-get.md) | ✅ | 252 | customGet Function Explanation: |
 | `01-Core-JavaScript` | [12-lodash-set.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/12-lodash-set.md) | ✅ | 283 | How set Works: |
 | `01-Core-JavaScript` | [13-setvaluebypath.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/13-setvaluebypath.md) | ✅ | 290 | setValueByPath Function |
-| `01-Core-JavaScript` | [14-remove-cycle-from-the-object.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/14-remove-cycle-from-the-object.md) | ✅ | 609 | getCircularReplacer |
+| `01-Core-JavaScript` | [14-remove-cycle-from-the-object.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/14-remove-cycle-from-the-object.md) | ✅ | 601 | getCircularReplacer |
 | `01-Core-JavaScript` | [15-object-path-by-key.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/15-object-path-by-key.md) | ✅ | 320 | getObjectValue function |
-| `01-Core-JavaScript` | [16-objectintoarrayofobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/16-objectintoarrayofobject.md) | ✅ | 466 | 1. Converting an Object to an Array of Objects (listify) |
-| `01-Core-JavaScript` | [17-groupbykey.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/17-groupbykey.md) | ✅ | 477 | Explanation |
+| `01-Core-JavaScript` | [16-objectintoarrayofobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/16-objectintoarrayofobject.md) | ✅ | 458 | 1. Converting an Object to an Array of Objects (listify) |
+| `01-Core-JavaScript` | [17-groupbykey.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/17-groupbykey.md) | ✅ | 469 | Explanation |
 | `01-Core-JavaScript` | [18-replaceemptystrings.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/18-replaceemptystrings.md) | ✅ | 524 | Explanation of replaceEmptyStrings Function |
-| `01-Core-JavaScript` | [19-compact-an-object-by-removing-falsy-values.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/19-compact-an-object-by-removing-falsy-values.md) | ✅ | 984 | const compactObject = (val) => { |
+| `01-Core-JavaScript` | [19-compact-an-object-by-removing-falsy-values.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/19-compact-an-object-by-removing-falsy-values.md) | ✅ | 952 | const compactObject = (val) => { |
 | `01-Core-JavaScript` | [20-filter-records-by-blacklisted-property-value-pairs.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/20-filter-records-by-blacklisted-property-value-pairs.md) | ✅ | 463 | 1. The Standard JavaScript Implementation |
-| `01-Core-JavaScript` | [21-deepfilter.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/21-deepfilter.md) | ✅ | 478 | Your current implementation |
+| `01-Core-JavaScript` | [21-deepfilter.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/21-deepfilter.md) | ✅ | 474 | Your current implementation |
 | `01-Core-JavaScript` | [22-squashobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/22-squashobject.md) | ✅ | 531 | Flatten Object Using Recursion |
-| `01-Core-JavaScript` | [23-unwind-object.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/23-unwind-object.md) | ✅ | 596 | Explanation of unwind function: |
+| `01-Core-JavaScript` | [23-unwind-object.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/23-unwind-object.md) | ✅ | 584 | Explanation of unwind function: |
 | `01-Core-JavaScript` | [24-find-by-value-deep-in-a-nested-object-array.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/24-find-by-value-deep-in-a-nested-object-array.md) | ✅ | 673 | Issues in the Original Code |
-| `01-Core-JavaScript` | [25-flatten-a-nested-object.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/25-flatten-a-nested-object.md) | ✅ | 791 | Key Concepts |
+| `01-Core-JavaScript` | [25-flatten-a-nested-object.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/25-flatten-a-nested-object.md) | ✅ | 787 | Key Concepts |
 | `01-Core-JavaScript` | [26-flatten-a-object-key.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/26-flatten-a-object-key.md) | ✅ | 843 | 1. Flattening an Object (First Method) |
 | `01-Core-JavaScript` | [27-transformvalues.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/27-transformvalues.md) | ✅ | 745 | Explanation of Functions: transformValues and transformObject |
 | `01-Core-JavaScript` | [28-get-nested-object-value.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/28-get-nested-object-value.md) | ✅ | 799 | 1. deepGet Function |
-| `01-Core-JavaScript` | [29-validatekeywitharrayobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/29-validatekeywitharrayobject.md) | ✅ | 1,235 | Validate if all keys in the object are present in the specified array |
-| `01-Core-JavaScript` | [30-groupby.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/30-groupby.md) | ✅ | 1,526 | JavaScript Implementation |
-| `01-Core-JavaScript` | [31-compactobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/31-compactobject.md) | ✅ | 1,806 | Here is the complete guide and solution for LeetCode #2705: Compact Object (recursively re |
+| `01-Core-JavaScript` | [29-validatekeywitharrayobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/29-validatekeywitharrayobject.md) | ✅ | 1,231 | Validate if all keys in the object are present in the specified array |
+| `01-Core-JavaScript` | [30-groupby.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/30-groupby.md) | ✅ | 1,522 | JavaScript Implementation |
+| `01-Core-JavaScript` | [31-compactobject.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/31-compactobject.md) | ✅ | 1,802 | Here is the complete guide and solution for LeetCode #2705: Compact Object (recursively re |
 | `01-Core-JavaScript` | [32-includes.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/32-includes.md) | ✅ | 1,964 | 1. Check if an Object has a Given Value (Including Nested Objects) |
-| `01-Core-JavaScript` | [33-convert-entity-relation-array-to-object-in-javascript.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/33-convert-entity-relation-array-to-object-in-javascript.md) | ✅ | 2,941 | Given an array with two entries, parent and child relation, convert the array to a relatio |
-| `01-Core-JavaScript` | [34-implement-a-function-to-safely-access-deeply-nested.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/34-implement-a-function-to-safely-access-deeply-nested.md) | ✅ | 22 | Implement a function to safely access deeply-nested properties in JavaScript objects |
+| `01-Core-JavaScript` | [33-convert-entity-relation-array-to-object-in-javascript.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/33-convert-entity-relation-array-to-object-in-javascript.md) | ✅ | 2,871 | Given an array with two entries, parent and child relation, convert the array to a relatio |
+| `01-Core-JavaScript` | [34-implement-a-function-to-safely-access-deeply-nested.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/34-implement-a-function-to-safely-access-deeply-nested.md) | ✅ | 23 | Implement a function to safely access deeply-nested properties in JavaScript objects |
 | `01-Core-JavaScript` | [35-how-do-i-implement-a-deepmap-function-to-recursively.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/35-how-do-i-implement-a-deepmap-function-to-recursively.md) | ✅ | 217 | Implementation |
 | `01-Core-JavaScript` | [36-how-do-i-implement-composite-blacklist-filtering-where.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/36-how-do-i-implement-composite-blacklist-filtering-where.md) | ✅ | 530 | 1. The Implementation |
-| `01-Core-JavaScript` | [01-combine-object-arrays.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/combineArrayOfObject/01-combine-object-arrays.md) | ✅ | 1,064 | Corrected Solution |
+| `01-Core-JavaScript` | [01-combine-object-arrays.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/combineArrayOfObject/01-combine-object-arrays.md) | ✅ | 1,060 | Corrected Solution |
 | `01-Core-JavaScript` | [01-compact-arrays-and-objects-guide.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/compact/01-compact-arrays-and-objects-guide.md) | ✅ | 2,971 | 1. Remove Falsy Values from an Object |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/04-Flatten-Path-and-Nested-Transforms/README.md) | — | 50 | Flatten Path and Nested Transforms |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/01-isequal/00-problem-statement.md) | — | 24 | Key Requirements |
@@ -1339,12 +1339,12 @@
 | `01-Core-JavaScript` | [03-compare.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/03-compare.md) | ✅ | 505 | Issue with JSON.stringify-based equality |
 | `01-Core-JavaScript` | [01-structuredclone-basic-array-clone.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/01-structuredclone-basic-array-clone.md) | ✅ | 749 | Basic Array Clone |
 | `01-Core-JavaScript` | [02-what-are-the-differences-between-shallow-copy-and-deep.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/02-what-are-the-differences-between-shallow-copy-and-deep.md) | ✅ | 384 | 10. What are the differences between shallow copy and deep copy? |
-| `01-Core-JavaScript` | [03-index.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/03-index.md) | ✅ | 89 | Index |
+| `01-Core-JavaScript` | [03-index.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/03-index.md) | ✅ | 81 | Index |
 | `01-Core-JavaScript` | [04-structuredclone-what-is-structuredclone.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/04-structuredclone-what-is-structuredclone.md) | ✅ | 144 | What is structuredClone()? |
 | `01-Core-JavaScript` | [05-shallow-copy-vs-deep-copy.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/05-shallow-copy-vs-deep-copy.md) | ✅ | 139 | Shallow Copy |
 | `01-Core-JavaScript` | [06-recursiion.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/06-recursiion.md) | ✅ | 182 | Using Object.entries() and Recursion |
 | `01-Core-JavaScript` | [07-deepclone.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/07-deepclone.md) | ✅ | 253 | Deep Clone with WeakMap for Circular References |
-| `01-Core-JavaScript` | [08-shallow-deep-copy.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/08-shallow-deep-copy.md) | ✅ | 222 | Shallow Copy |
+| `01-Core-JavaScript` | [08-shallow-deep-copy.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/08-shallow-deep-copy.md) | ✅ | 202 | Shallow Copy |
 | `01-Core-JavaScript` | [09-stringify.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/09-stringify.md) | ✅ | 251 | Advantages of JSON.parse(JSON.stringify(...)) |
 | `01-Core-JavaScript` | [10-structuredclone.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/10-structuredclone.md) | ✅ | 355 | Initial Code |
 | `01-Core-JavaScript` | [11-deepcopycirclularreference.md](01-Core-JavaScript/6.%20Object/05-Deep-Clone-Merge-and-Equality/deep-clone/11-deepcopycirclularreference.md) | ✅ | 613 | Function Definition and Edge Case Check: |
@@ -1392,9 +1392,9 @@
 | `01-Core-JavaScript` | [05-iterateby.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/05-iterateby.md) | ✅ | 123 | Eager Arrays vs. Lazy Iterator Helpers |
 | `01-Core-JavaScript` | [06-groupby.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/06-groupby.md) | ✅ | 126 | Quick Comparison: Object.groupBy vs. Map.groupBy vs. reduce |
 | `01-Core-JavaScript` | [07-javascript-sets.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/07-javascript-sets.md) | ✅ | 243 | Key Characteristics of Set |
-| `01-Core-JavaScript` | [08-timelimitedcache.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/08-timelimitedcache.md) | ✅ | 320 | Time-Limited Cache Implementation |
+| `01-Core-JavaScript` | [08-timelimitedcache.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/08-timelimitedcache.md) | ✅ | 316 | Time-Limited Cache Implementation |
 | `01-Core-JavaScript` | [09-javascript-map-methods.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/09-javascript-map-methods.md) | ✅ | 725 | Instance Properties |
-| `01-Core-JavaScript` | [10-doctinary.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/10-doctinary.md) | ✅ | 739 | Problem |
+| `01-Core-JavaScript` | [10-doctinary.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/10-doctinary.md) | ✅ | 731 | Problem |
 | `01-Core-JavaScript` | [11-key-differences-map-vs-plain-object.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/11-key-differences-map-vs-plain-object.md) | ✅ | 738 | Key Differences: Map vs. Plain Object ({}) |
 | `01-Core-JavaScript` | [12-eventstorekeyvaluepair.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/12-eventstorekeyvaluepair.md) | ✅ | 1,060 | Implement Event-Driven Key-Value Store |
 | `01-Core-JavaScript` | [13-map.md](01-Core-JavaScript/6.%20Object/06-Maps-Sets-and-JSON/maps-and-sets/13-map.md) | ✅ | 1,243 | A Map in JavaScript is a built-in data structure that stores key-value pairs and remembers |
@@ -1405,14 +1405,14 @@
 | `01-Core-JavaScript` | [01-first-last-date-of-month.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/01-first-last-date-of-month.md) | ✅ | 69 | Explanation |
 | `01-Core-JavaScript` | [02-getcolontimefromdate.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/02-getcolontimefromdate.md) | ✅ | 26 | Explanation |
 | `01-Core-JavaScript` | [03-isleapyear.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/03-isleapyear.md) | ✅ | 35 | Explanation |
-| `01-Core-JavaScript` | [04-date-is-weekday-or-weekend.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/04-date-is-weekday-or-weekend.md) | ✅ | 59 | Corrected version |
+| `01-Core-JavaScript` | [04-date-is-weekday-or-weekend.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/04-date-is-weekday-or-weekend.md) | ✅ | 56 | Corrected version |
 | `01-Core-JavaScript` | [05-daysinmonth.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/05-daysinmonth.md) | ✅ | 59 | Explanation |
-| `01-Core-JavaScript` | [06-date-to-unix-timestamp.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/06-date-to-unix-timestamp.md) | ✅ | 83 | Function 1: toTimestamp |
+| `01-Core-JavaScript` | [06-date-to-unix-timestamp.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/06-date-to-unix-timestamp.md) | ✅ | 79 | Function 1: toTimestamp |
 | `01-Core-JavaScript` | [07-nextday.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/07-nextday.md) | ✅ | 65 | Explanation of the nextDay method |
 | `01-Core-JavaScript` | [08-sleep.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/08-sleep.md) | ✅ | 65 | delay function using setTimeout: |
-| `01-Core-JavaScript` | [09-min-max-date.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/09-min-max-date.md) | ✅ | 86 | minDate function |
+| `01-Core-JavaScript` | [09-min-max-date.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/09-min-max-date.md) | ✅ | 82 | minDate function |
 | `01-Core-JavaScript` | [10-isdatevalid.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/10-isdatevalid.md) | ✅ | 84 | Key Concepts |
-| `01-Core-JavaScript` | [11-date-yesterday-today-tomorrow.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/11-date-yesterday-today-tomorrow.md) | ✅ | 125 | today Function: |
+| `01-Core-JavaScript` | [11-date-yesterday-today-tomorrow.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/11-date-yesterday-today-tomorrow.md) | ✅ | 121 | today Function: |
 | `01-Core-JavaScript` | [12-dayago.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/12-dayago.md) | ✅ | 101 | daysAgo(n) |
 | `01-Core-JavaScript` | [13-daterange.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/13-daterange.md) | ✅ | 114 | Daterange |
 | `01-Core-JavaScript` | [14-day-week-month-quarter-of-year.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/14-day-week-month-quarter-of-year.md) | ✅ | 76 | Day of the Year |
@@ -1420,20 +1420,20 @@
 | `01-Core-JavaScript` | [16-issamedate.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/16-issamedate.md) | ✅ | 77 | isSameDate function |
 | `01-Core-JavaScript` | [17-getting-the-current-date-and-time.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/17-getting-the-current-date-and-time.md) | ✅ | 117 | Getting the Current Date and Time |
 | `01-Core-JavaScript` | [18-formatedtime.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/18-formatedtime.md) | ✅ | 124 | Here’s the corrected and improved version of your code |
-| `01-Core-JavaScript` | [19-isinsidebusinesshours.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/19-isinsidebusinesshours.md) | ✅ | 116 | Problem |
+| `01-Core-JavaScript` | [19-isinsidebusinesshours.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/19-isinsidebusinesshours.md) | ✅ | 112 | Problem |
 | `01-Core-JavaScript` | [20-iso-format-date-with-timezone.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/20-iso-format-date-with-timezone.md) | ✅ | 129 | toISOString function |
 | `01-Core-JavaScript` | [21-add-minutes-hours-days-to-date.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/21-add-minutes-hours-days-to-date.md) | ✅ | 116 | Add Hours to a Date |
 | `01-Core-JavaScript` | [22-datedifferencein.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/22-datedifferencein.md) | ✅ | 172 | Date Difference in Seconds: |
 | `01-Core-JavaScript` | [23-current-date.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/23-current-date.md) | ✅ | 228 | Example Output |
 | `01-Core-JavaScript` | [24-comaparedates.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/24-comaparedates.md) | ✅ | 272 | 1. Comparing Dates with getTime() |
 | `01-Core-JavaScript` | [25-customdatepicker.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/25-customdatepicker.md) | ✅ | 295 | Customdatepicker |
-| `01-Core-JavaScript` | [26-date.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/26-date.md) | ✅ | 1,409 | 1. Find Difference Between Two Dates |
-| `01-Core-JavaScript` | [27-dates.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/27-dates.md) | ✅ | 4,050 | JavaScript Date Object – Complete Interview Guide |
+| `01-Core-JavaScript` | [26-date.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/26-date.md) | ✅ | 1,405 | 1. Find Difference Between Two Dates |
+| `01-Core-JavaScript` | [27-dates.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/27-dates.md) | ✅ | 4,046 | JavaScript Date Object – Complete Interview Guide |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/07-Date-and-Time/date/README.md) | — | 37 | date |
 | `01-Core-JavaScript` | [01-optionalchaining.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/01-optionalchaining.md) | ✅ | 265 | Without Optional Chaining |
 | `01-Core-JavaScript` | [02-object-as-array-proxy.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/02-object-as-array-proxy.md) | ✅ | 398 | Original Code with Explanation |
 | `01-Core-JavaScript` | [03-proxy.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/03-proxy.md) | ✅ | 672 | Explanation and Solution Breakdown |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/04-chaining/00-problem-statement.md) | ✅ | 203 | Explanation |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/04-chaining/00-problem-statement.md) | ✅ | 199 | Explanation |
 | `01-Core-JavaScript` | [01-approach-1-class-methods-returning-this-via.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/04-chaining/01-approach-1-class-methods-returning-this-via.md) | ✅ | 81 | Approach 1: Class Methods Returning this via Promises (Standard Async Chaining) |
 | `01-Core-JavaScript` | [02-approach-2-fluent-queue-pipeline-synchronous-chaining.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/04-chaining/02-approach-2-fluent-queue-pipeline-synchronous-chaining.md) | ✅ | 61 | Approach 2: Fluent Queue Pipeline (Synchronous Chaining, Async Execution) |
 | `01-Core-JavaScript` | [03-approach-3-proxy-thenable-chain-advanced-fluent.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/04-chaining/03-approach-3-proxy-thenable-chain-advanced-fluent.md) | ✅ | 804 | Approach 3: Proxy / Thenable Chain (Advanced Fluent API) |
@@ -1445,7 +1445,7 @@
 | `01-Core-JavaScript` | [02-option-2-using-factory-functions-functional-style.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/chaining/01-chaining/02-option-2-using-factory-functions-functional-style.md) | ✅ | 854 | Option 2: Using Factory Functions (Functional Style) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/chaining/01-chaining/README.md) | — | 11 | 01-chaining — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [01-array-destructuring.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/destructuring/01-array-destructuring.md) | ✅ | 39 | Explanation |
-| `01-Core-JavaScript` | [02-expression-destructuring.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/destructuring/02-expression-destructuring.md) | ✅ | 746 | Issue |
+| `01-Core-JavaScript` | [02-expression-destructuring.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/destructuring/02-expression-destructuring.md) | ✅ | 738 | Issue |
 | `01-Core-JavaScript` | [01-how-do-i-incorporate-exponential-backoff-and-retry.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/proxy/01-how-do-i-incorporate-exponential-backoff-and-retry.md) | ✅ | 229 | The Retry Helper with Jitter & Exponential Backoff |
 | `01-Core-JavaScript` | [02-how-can-i-use-an-es6-proxy-to-create-an-infinite-chaining.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/proxy/02-how-can-i-use-an-es6-proxy-to-create-an-infinite-chaining.md) | ✅ | 165 | Implementation |
 | `01-Core-JavaScript` | [03-how-does-the-membrane-pattern-isolate-object-graphs-using.md](01-Core-JavaScript/6.%20Object/08-Destructuring-Chaining-and-Proxy/proxy/03-how-does-the-membrane-pattern-isolate-object-graphs-using.md) | ✅ | 163 | Core Concept: The Membrane Boundary |
@@ -1466,7 +1466,7 @@
 | `01-Core-JavaScript` | [05-4-6-correct.md](01-Core-JavaScript/6.%20Object/clone-and-references-series/05-4-6-correct.md) | — | 28 | 4 / 6 correct |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/clone-and-references-series/README.md) | — | 11 | JavaScript Shallow/Deep Clone & Object References |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/6.%20Object/README.md) | ✅ | 172 | JavaScript Tutorial — Chapter 6: Objects, Descriptors, Cloning, Map/Set & Proxy |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/7.%20Array/00-CHEAT-SHEET.md) | ✅ | 25 | Chapter 7: Arrays, Iteration, Polyfills & Transforms — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/7.%20Array/00-CHEAT-SHEET.md) | ✅ | 27 | Chapter 7: Arrays, Iteration, Polyfills & Transforms — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-join-array-into-string.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/01-join-array-into-string.md) | ✅ | 107 | How Intl.ListFormat Works |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/02-shufflefirstandlast/00-problem-statement.md) | ✅ | 230 | Example Code |
 | `01-Core-JavaScript` | [01-approach-1-destructuring-assignment.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/02-shufflefirstandlast/01-approach-1-destructuring-assignment.md) | ✅ | 29 | Approach 1 – Destructuring assignment |
@@ -1481,20 +1481,20 @@
 | `01-Core-JavaScript` | [05-finding-all-missing-numbers-i.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/05-finding-all-missing-numbers-i.md) | ✅ | 46 | How to Find Missing Numbers Programmatically |
 | `01-Core-JavaScript` | [06-for-each-right.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/06-for-each-right.md) | ✅ | 38 | Code |
 | `01-Core-JavaScript` | [07-negativenumbers.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/07-negativenumbers.md) | ✅ | 60 | Get ALL negative numbers (filter) |
-| `01-Core-JavaScript` | [08-find-sum-of-prices-of-product.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/08-find-sum-of-prices-of-product.md) | ✅ | 42 | JavaScript Code |
-| `01-Core-JavaScript` | [09-new-array-1-2-vs-array-2.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/09-new-array-1-2-vs-array-2.md) | ✅ | 77 | Let's break down and explain both new Array(1, 2) and Array(2) in JavaScript |
+| `01-Core-JavaScript` | [08-find-sum-of-prices-of-product.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/08-find-sum-of-prices-of-product.md) | ✅ | 39 | JavaScript Code |
+| `01-Core-JavaScript` | [09-new-array-1-2-vs-array-2.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/09-new-array-1-2-vs-array-2.md) | ✅ | 69 | Let's break down and explain both new Array(1, 2) and Array(2) in JavaScript |
 | `01-Core-JavaScript` | [10-push.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/10-push.md) | ✅ | 45 | Step-by-Step Breakdown |
-| `01-Core-JavaScript` | [11-new-array-2-empty-slots.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/11-new-array-2-empty-slots.md) | ✅ | 78 | Corrected Code |
-| `01-Core-JavaScript` | [12-last.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/12-last.md) | ✅ | 101 | Last |
-| `01-Core-JavaScript` | [13-sparse-arrays-empty-slots.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/13-sparse-arrays-empty-slots.md) | ✅ | 63 | Corrected Code |
+| `01-Core-JavaScript` | [11-new-array-2-empty-slots.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/11-new-array-2-empty-slots.md) | ✅ | 70 | Corrected Code |
+| `01-Core-JavaScript` | [12-last.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/12-last.md) | ✅ | 97 | Last |
+| `01-Core-JavaScript` | [13-sparse-arrays-empty-slots.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/13-sparse-arrays-empty-slots.md) | ✅ | 59 | Corrected Code |
 | `01-Core-JavaScript` | [14-isarray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/14-isarray.md) | ✅ | 59 | Explanation of customIsArray |
 | `01-Core-JavaScript` | [15-how-do-you-check-if-a-value-is-in-an-array-in-javascript.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/15-how-do-you-check-if-a-value-is-in-an-array-in-javascript.md) | ✅ | 54 | Using .includes() |
-| `01-Core-JavaScript` | [16-join-two-arrays-by-id.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/16-join-two-arrays-by-id.md) | ✅ | 115 | Join Two Arrays By Id |
-| `01-Core-JavaScript` | [17-findlast.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/17-findlast.md) | ✅ | 75 | Explanation of customFindLast |
-| `01-Core-JavaScript` | [18-how-do-you-divide-the-given-array-into-2-parts-in.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/18-how-do-you-divide-the-given-array-into-2-parts-in.md) | ✅ | 144 | Divide an array into two equal parts |
+| `01-Core-JavaScript` | [16-join-two-arrays-by-id.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/16-join-two-arrays-by-id.md) | ✅ | 111 | Join Two Arrays By Id |
+| `01-Core-JavaScript` | [17-findlast.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/17-findlast.md) | ✅ | 71 | Explanation of customFindLast |
+| `01-Core-JavaScript` | [18-how-do-you-divide-the-given-array-into-2-parts-in.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/18-how-do-you-divide-the-given-array-into-2-parts-in.md) | ✅ | 140 | Divide an array into two equal parts |
 | `01-Core-JavaScript` | [19-frequency.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/19-frequency.md) | ✅ | 89 | Explanation of Frequency Counter Solutions |
 | `01-Core-JavaScript` | [20-include.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/20-include.md) | ✅ | 73 | Custom .includes() Implementation: |
-| `01-Core-JavaScript` | [21-findlastindex.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/21-findlastindex.md) | ✅ | 103 | Explanation of customFindLastIndex |
+| `01-Core-JavaScript` | [21-findlastindex.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/21-findlastindex.md) | ✅ | 99 | Explanation of customFindLastIndex |
 | `01-Core-JavaScript` | [22-from.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/22-from.md) | ✅ | 105 | Explanation of the Code |
 | `01-Core-JavaScript` | [23-dorightwhile.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/23-dorightwhile.md) | ✅ | 90 | Dorightwhile |
 | `01-Core-JavaScript` | [24-createnegativearrayproxy.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/24-createnegativearrayproxy.md) | ✅ | 87 | Explanation |
@@ -1506,13 +1506,13 @@
 | `01-Core-JavaScript` | [30-equal.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/30-equal.md) | ✅ | 87 | First Implementation (Using a for Loop) |
 | `01-Core-JavaScript` | [31-toggle-array-element.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/31-toggle-array-element.md) | ✅ | 91 | Toggling an Element in an Array |
 | `01-Core-JavaScript` | [32-lastindexof.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/32-lastindexof.md) | ✅ | 92 | Custom lastIndexOf Method Implementation |
-| `01-Core-JavaScript` | [33-deepmap.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/33-deepmap.md) | ✅ | 150 | How it works |
+| `01-Core-JavaScript` | [33-deepmap.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/33-deepmap.md) | ✅ | 146 | How it works |
 | `01-Core-JavaScript` | [34-find.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/34-find.md) | ✅ | 129 | Custom find Method |
 | `01-Core-JavaScript` | [35-duplicatezeros.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/35-duplicatezeros.md) | ✅ | 81 | Explanation of Code: |
 | `01-Core-JavaScript` | [36-empty.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/36-empty.md) | ✅ | 83 | Reassigning the array to an empty array (a = []) |
 | `01-Core-JavaScript` | [37-excelconverttotitle.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/37-excelconverttotitle.md) | ✅ | 120 | Explanation of the Functions |
 | `01-Core-JavaScript` | [38-checkdistances.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/38-checkdistances.md) | ✅ | 105 | How the Function Works |
-| `01-Core-JavaScript` | [39-find-largest-subarray-with-equal-numbers-of-0s-and-1s.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/39-find-largest-subarray-with-equal-numbers-of-0s-and-1s.md) | ✅ | 139 | First Implementation: Brute-force Approach |
+| `01-Core-JavaScript` | [39-find-largest-subarray-with-equal-numbers-of-0s-and-1s.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/39-find-largest-subarray-with-equal-numbers-of-0s-and-1s.md) | ✅ | 135 | First Implementation: Brute-force Approach |
 | `01-Core-JavaScript` | [40-foreach.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/40-foreach.md) | ✅ | 129 | Custom forEach Implementation and Example Usage |
 | `01-Core-JavaScript` | [41-shiftgrid2darray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/41-shiftgrid2darray.md) | ✅ | 197 | Explanation of the shiftGrid function |
 | `01-Core-JavaScript` | [42-findindex.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/42-findindex.md) | ✅ | 149 | Basic findIndex Implementation |
@@ -1523,8 +1523,8 @@
 | `01-Core-JavaScript` | [04-approach-4-using-reduce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/43-intersection/04-approach-4-using-reduce.md) | ✅ | 27 | Approach 4: Using reduce() |
 | `01-Core-JavaScript` | [05-approach-5-using-set-with-a-map.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/43-intersection/05-approach-5-using-set-with-a-map.md) | ✅ | 35 | Approach 5: Using Set with a Map for More Efficiency |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/43-intersection/README.md) | — | 14 | 43-intersection — Multiple Solutions (5 Approaches) |
-| `01-Core-JavaScript` | [44-pyramid.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/44-pyramid.md) | ✅ | 315 | Pyramid |
-| `01-Core-JavaScript` | [45-single-row-keyboard.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/45-single-row-keyboard.md) | ✅ | 130 | Problem Understanding |
+| `01-Core-JavaScript` | [44-pyramid.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/44-pyramid.md) | ✅ | 287 | Pyramid |
+| `01-Core-JavaScript` | [45-single-row-keyboard.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/45-single-row-keyboard.md) | ✅ | 126 | Problem Understanding |
 | `01-Core-JavaScript` | [46-plusone.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/46-plusone.md) | ✅ | 116 | First Approach (Original with Direct Increment and Carry Handling) |
 | `01-Core-JavaScript` | [47-findmissingandrepeatedvalues.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/47-findmissingandrepeatedvalues.md) | ✅ | 115 | Function 1: findMissingAndRepeatedValues |
 | `01-Core-JavaScript` | [48-excelsheetcolumnnumber.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/48-excelsheetcolumnnumber.md) | ✅ | 136 | Explanation of Both titleToNumber Functions |
@@ -1533,9 +1533,9 @@
 | `01-Core-JavaScript` | [02-approach-2-frequency-counting-and-rebuilding-the.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/49-smallestpossiblenumber/02-approach-2-frequency-counting-and-rebuilding-the.md) | ✅ | 70 | Approach 2: Frequency Counting and Rebuilding the Number |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/49-smallestpossiblenumber/README.md) | — | 11 | 49-smallestpossiblenumber — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [50-none.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/50-none.md) | ✅ | 128 | Function Description |
-| `01-Core-JavaScript` | [51-chunck.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/51-chunck.md) | ✅ | 270 | Chunck |
+| `01-Core-JavaScript` | [51-chunck.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/51-chunck.md) | ✅ | 262 | Chunck |
 | `01-Core-JavaScript` | [52-remove-elements-from-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/52-remove-elements-from-array.md) | ✅ | 158 | Using slice and concat |
-| `01-Core-JavaScript` | [54-ceaser.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/54-ceaser.md) | ✅ | 190 | Input: |
+| `01-Core-JavaScript` | [54-ceaser.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/54-ceaser.md) | ✅ | 185 | Input: |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/55-countmaxfrequencyelements/00-problem-statement.md) | — | 11 | Problem Statement |
 | `01-Core-JavaScript` | [01-solution-1-using-map.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/55-countmaxfrequencyelements/01-solution-1-using-map.md) | ✅ | 55 | Solution 1: Using Map |
 | `01-Core-JavaScript` | [02-solution-2-using-object-to-count-frequencies.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/55-countmaxfrequencyelements/02-solution-2-using-object-to-count-frequencies.md) | ✅ | 94 | Solution 2: Using Object to Count Frequencies |
@@ -1552,12 +1552,12 @@
 | `01-Core-JavaScript` | [65-lettercombinationtophonenumber.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/65-lettercombinationtophonenumber.md) | ✅ | 159 | First Implementation (Using Backtracking) |
 | `01-Core-JavaScript` | [66-foreach-vs-forof.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/66-foreach-vs-forof.md) | ✅ | 163 | Syntax |
 | `01-Core-JavaScript` | [67-createtargetarray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/67-createtargetarray.md) | ✅ | 228 | createTargetArray.js |
-| `01-Core-JavaScript` | [68-find-all-the-cities-belonging-to-all-the-states-in-a.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/68-find-all-the-cities-belonging-to-all-the-states-in-a.md) | ✅ | 280 | Find All The Cities Belonging To All The States In A |
+| `01-Core-JavaScript` | [68-find-all-the-cities-belonging-to-all-the-states-in-a.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/68-find-all-the-cities-belonging-to-all-the-states-in-a.md) | ✅ | 276 | Find All The Cities Belonging To All The States In A |
 | `01-Core-JavaScript` | [69-missingnumber.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/69-missingnumber.md) | ✅ | 326 | Approach |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/70-upperbound/00-problem-statement.md) | ✅ | 130 | Upper Bound Definition |
 | `01-Core-JavaScript` | [01-approach-1-linear-search.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/70-upperbound/01-approach-1-linear-search.md) | ✅ | 21 | Approach 1: Linear search |
 | `01-Core-JavaScript` | [02-approach-2-binary-search-with-a-candidate.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/70-upperbound/02-approach-2-binary-search-with-a-candidate.md) | ✅ | 31 | Approach 2: Binary search with a candidate answer |
-| `01-Core-JavaScript` | [03-approach-3-javascript-built-in-insertion-point.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/70-upperbound/03-approach-3-javascript-built-in-insertion-point.md) | ✅ | 243 | Approach 3: JavaScript built-in insertion-point approach |
+| `01-Core-JavaScript` | [03-approach-3-javascript-built-in-insertion-point.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/70-upperbound/03-approach-3-javascript-built-in-insertion-point.md) | ✅ | 183 | Approach 3: JavaScript built-in insertion-point approach |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/70-upperbound/README.md) | — | 12 | 70-upperbound — Multiple Solutions (3 Approaches) |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/71-separatenumbersandchars/00-problem-statement.md) | — | 7 | Problem Statement |
 | `01-Core-JavaScript` | [01-option-1-standard-regex-letters-vs-digits.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/71-separatenumbersandchars/01-option-1-standard-regex-letters-vs-digits.md) | ✅ | 27 | Option 1: Standard Regex (Letters vs. Digits) |
@@ -1567,14 +1567,14 @@
 | `01-Core-JavaScript` | [72-rest.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/72-rest.md) | ✅ | 431 | Explanation: |
 | `01-Core-JavaScript` | [73-array-includes-any-or-all-values.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/73-array-includes-any-or-all-values.md) | ✅ | 348 | 1. Check if an Array Includes Any Values from Another Array |
 | `01-Core-JavaScript` | [74-with.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/74-with.md) | ✅ | 516 | 1. Basic Syntax & Usage |
-| `01-Core-JavaScript` | [75-foreachbreak.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/75-foreachbreak.md) | ✅ | 325 | Why forEach Doesn't Support break: |
+| `01-Core-JavaScript` | [75-foreachbreak.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/75-foreachbreak.md) | ✅ | 321 | Why forEach Doesn't Support break: |
 | `01-Core-JavaScript` | [76-cleardigits.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/76-cleardigits.md) | ✅ | 429 | 1. clearDigits(s) — Remove all digits |
 | `01-Core-JavaScript` | [77-static-instance-methods.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/77-static-instance-methods.md) | ✅ | 531 | 1. Static Methods |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/00-problem-statement.md) | ✅ | 306 | Understanding Sparse Arrays in JavaScript |
 | `01-Core-JavaScript` | [01-approach-1-array-literal.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/01-approach-1-array-literal.md) | ✅ | 11 | Approach 1: Array literal |
 | `01-Core-JavaScript` | [02-approach-2-using-new-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/02-approach-2-using-new-array.md) | ✅ | 15 | Approach 2: Using new Array() |
 | `01-Core-JavaScript` | [03-approach-3-assigning-values-at-distant-indexes.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/03-approach-3-assigning-values-at-distant-indexes.md) | ✅ | 19 | Approach 3: Assigning values at distant indexes |
-| `01-Core-JavaScript` | [04-approach-4-using-delete.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/04-approach-4-using-delete.md) | ✅ | 237 | Approach 4: Using delete |
+| `01-Core-JavaScript` | [04-approach-4-using-delete.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/04-approach-4-using-delete.md) | ✅ | 238 | Approach 4: Using delete |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/78-sparse/README.md) | — | 13 | 78-sparse — Multiple Solutions (4 Approaches) |
 | `01-Core-JavaScript` | [79-reorder-array-with-new-indexes.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/79-reorder-array-with-new-indexes.md) | ✅ | 631 | 1. Approach with swapping elements until the array is sorted |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/80-slice/00-problem-statement.md) | ✅ | 271 | Key Points |
@@ -1607,7 +1607,7 @@
 | `01-Core-JavaScript` | [03-solution-3-react-memo.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/88-check-array-values-are-truthy/03-solution-3-react-memo.md) | ✅ | 19 | Solution 3 – React.memo |
 | `01-Core-JavaScript` | [04-solution-4-usememo.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/88-check-array-values-are-truthy/04-solution-4-usememo.md) | ✅ | 49 | Solution 4 – useMemo |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/88-check-array-values-are-truthy/README.md) | — | 13 | 88-check-array-values-are-truthy — Multiple Solutions (4 Approaches) |
-| `01-Core-JavaScript` | [89-array-map-vs-foreach.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/89-array-map-vs-foreach.md) | ✅ | 1,267 | Understanding Array.prototype.map() vs. Array.prototype.forEach() |
+| `01-Core-JavaScript` | [89-array-map-vs-foreach.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/89-array-map-vs-foreach.md) | ✅ | 1,255 | Understanding Array.prototype.map() vs. Array.prototype.forEach() |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/90-updating-objects-immutably/00-problem-statement.md) | ✅ | 1,173 | 1. Updating Objects Immutably |
 | `01-Core-JavaScript` | [01-solution-1-implement-a-maximum-cache-size.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/90-updating-objects-immutably/01-solution-1-implement-a-maximum-cache-size.md) | ✅ | 45 | Solution 1: Implement a maximum cache size |
 | `01-Core-JavaScript` | [02-solution-2-use-weakmap.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/90-updating-objects-immutably/02-solution-2-use-weakmap.md) | ✅ | 25 | Solution 2: Use WeakMap |
@@ -1623,7 +1623,7 @@
 | `01-Core-JavaScript` | [04-solution-4-avoid-unnecessary-closures.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/94-array-with-event-listeners/04-solution-4-avoid-unnecessary-closures.md) | ✅ | 778 | Solution 4: Avoid unnecessary closures |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/94-array-with-event-listeners/README.md) | — | 13 | 94-array-with-event-listeners — Multiple Solutions (4 Approaches) |
 | `01-Core-JavaScript` | [95-buidpreorderinorder.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/95-buidpreorderinorder.md) | ✅ | 2,921 | class TreeNode { |
-| `01-Core-JavaScript` | [96-array-comparison.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/96-array-comparison.md) | ✅ | 3,039 | Problem: Comparing Arrays in JavaScript |
+| `01-Core-JavaScript` | [96-array-comparison.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/96-array-comparison.md) | ✅ | 3,015 | Problem: Comparing Arrays in JavaScript |
 | `01-Core-JavaScript` | [97-create-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/97-create-array.md) | ✅ | 170 | Array Literal ([]) |
 | `01-Core-JavaScript` | [01-what-is-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/01-what-is-array.md) | ✅ | 363 | Description |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/02-find-the-common-element-from-the-two-array/00-problem-statement.md) | — | 7 | Problem Statement |
@@ -1633,35 +1633,35 @@
 | `01-Core-JavaScript` | [04-method-4-for-pre-sorted-arrays-two.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/02-find-the-common-element-from-the-two-array/04-method-4-for-pre-sorted-arrays-two.md) | ✅ | 36 | Method 4: For Pre-Sorted Arrays (Two Pointers) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/02-find-the-common-element-from-the-two-array/README.md) | — | 13 | 02-find-the-common-element-from-the-two-array — Multiple Solutions (4 Approaches) |
 | `01-Core-JavaScript` | [03-arraybuffer.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/03-arraybuffer.md) | ✅ | 387 | Constructor |
-| `01-Core-JavaScript` | [04-compare-methods.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/04-compare-methods.md) | ✅ | 1,424 | for loop |
+| `01-Core-JavaScript` | [04-compare-methods.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/04-compare-methods.md) | ✅ | 1,412 | for loop |
 | `01-Core-JavaScript` | [05-interview.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/05-interview.md) | — | 18 | What is the difference between slice() and splice() in JavaScript? |
 | `01-Core-JavaScript` | [01-append.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/append/01-append.md) | ✅ | 140 | Code Breakdown |
-| `01-Core-JavaScript` | [01-customat.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/at/polyfill/01-customat.md) | ✅ | 77 | Key Observations |
+| `01-Core-JavaScript` | [01-customat.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/at/polyfill/01-customat.md) | ✅ | 73 | Key Observations |
 | `01-Core-JavaScript` | [01-customarrayclass.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/classes/polyfill/01-customarrayclass.md) | ✅ | 53 | CustomArray |
 | `01-Core-JavaScript` | [02-classarray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/classes/polyfill/02-classarray.md) | ✅ | 94 | Array class |
-| `01-Core-JavaScript` | [01-clonebyarrayfrom.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/01-clonebyarrayfrom.md) | ✅ | 145 | The code demonstrates two common uses of Array.from() in JavaScript |
-| `01-Core-JavaScript` | [02-clonebypush.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/02-clonebypush.md) | ✅ | 244 | Clone Array Using push() |
-| `01-Core-JavaScript` | [03-clonebyslice.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/03-clonebyslice.md) | ✅ | 340 | 1. Using slice() to Clone Arrays |
-| `01-Core-JavaScript` | [04-clonebyspread.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/04-clonebyspread.md) | ✅ | 488 | Clone Array Using Spread Operator (...) |
-| `01-Core-JavaScript` | [05-jsonparse.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/05-jsonparse.md) | ✅ | 748 | Clone Using JSON.parse() + JSON.stringify() |
+| `01-Core-JavaScript` | [01-clonebyarrayfrom.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/01-clonebyarrayfrom.md) | ✅ | 137 | The code demonstrates two common uses of Array.from() in JavaScript |
+| `01-Core-JavaScript` | [02-clonebypush.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/02-clonebypush.md) | ✅ | 232 | Clone Array Using push() |
+| `01-Core-JavaScript` | [03-clonebyslice.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/03-clonebyslice.md) | ✅ | 336 | 1. Using slice() to Clone Arrays |
+| `01-Core-JavaScript` | [04-clonebyspread.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/04-clonebyspread.md) | ✅ | 484 | Clone Array Using Spread Operator (...) |
+| `01-Core-JavaScript` | [05-jsonparse.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/05-jsonparse.md) | ✅ | 736 | Clone Using JSON.parse() + JSON.stringify() |
 | `01-Core-JavaScript` | [06-clonebyarrayof.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/06-clonebyarrayof.md) | ✅ | 695 | What Array.of() Does |
-| `01-Core-JavaScript` | [07-clonebymap.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/07-clonebymap.md) | ✅ | 786 | 1. Cloning Primitive Arrays with map() |
-| `01-Core-JavaScript` | [08-objextassign.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/08-objextassign.md) | ✅ | 830 | Clone Object Using Object.assign() |
-| `01-Core-JavaScript` | [09-clonebyconcat.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/09-clonebyconcat.md) | ✅ | 1,099 | Yes ✅. concat() is another classic way to clone an array |
-| `01-Core-JavaScript` | [10-clone.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/10-clone.md) | ✅ | 2,897 | 1. Shallow Copy vs Deep Copy |
+| `01-Core-JavaScript` | [07-clonebymap.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/07-clonebymap.md) | ✅ | 778 | 1. Cloning Primitive Arrays with map() |
+| `01-Core-JavaScript` | [08-objextassign.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/08-objextassign.md) | ✅ | 822 | Clone Object Using Object.assign() |
+| `01-Core-JavaScript` | [09-clonebyconcat.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/09-clonebyconcat.md) | ✅ | 1,095 | Yes ✅. concat() is another classic way to clone an array |
+| `01-Core-JavaScript` | [10-clone.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/10-clone.md) | ✅ | 2,865 | 1. Shallow Copy vs Deep Copy |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/clone/README.md) | — | 24 | clone |
 | `01-Core-JavaScript` | [01-customarrayclass.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/concat/polyfill/01-customarrayclass.md) | ✅ | 54 | Custom Array Class |
-| `01-Core-JavaScript` | [02-custoconcat.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/concat/polyfill/02-custoconcat.md) | ✅ | 314 | custom concat |
+| `01-Core-JavaScript` | [02-custoconcat.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/concat/polyfill/02-custoconcat.md) | ✅ | 298 | custom concat |
 | `01-Core-JavaScript` | [01-constructor.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/createArray/01-constructor.md) | ✅ | 386 | Creating Arrays in JavaScript |
 | `01-Core-JavaScript` | [01-index.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/fill/example/01-index.md) | ✅ | 87 | Code Snippet 1: Using Array.apply() |
 | `01-Core-JavaScript` | [01-customfill.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/fill/polyfill/01-customfill.md) | ✅ | 70 | Explanation of the Code |
-| `01-Core-JavaScript` | [01-filter.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/01-filter.md) | ✅ | 2,251 | Key Features of filter() |
+| `01-Core-JavaScript` | [01-filter.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/01-filter.md) | ✅ | 2,239 | Key Features of filter() |
 | `01-Core-JavaScript` | [01-find-positive-numbers.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/01-find-positive-numbers.md) | ✅ | 38 | Code Explanation |
 | `01-Core-JavaScript` | [02-find-all-item-with-data-type-number.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/02-find-all-item-with-data-type-number.md) | ✅ | 41 | Find All Item With Data Type Number |
 | `01-Core-JavaScript` | [03-remove-false-value.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/03-remove-false-value.md) | ✅ | 61 | Using an Anonymous Function in filter: |
 | `01-Core-JavaScript` | [04-gymsesion.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/04-gymsesion.md) | ✅ | 66 | Gymsesion |
 | `01-Core-JavaScript` | [05-check-number-is-in-given-range.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/05-check-number-is-in-given-range.md) | ✅ | 69 | Explanation |
-| `01-Core-JavaScript` | [06-filter-data-from-multidimentional-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/06-filter-data-from-multidimentional-array.md) | ✅ | 101 | Filter Data From Multidimentional Array |
+| `01-Core-JavaScript` | [06-filter-data-from-multidimentional-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/06-filter-data-from-multidimentional-array.md) | ✅ | 93 | Filter Data From Multidimentional Array |
 | `01-Core-JavaScript` | [07-enumarable-vs-non-enumerable.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/07-enumarable-vs-non-enumerable.md) | ✅ | 110 | Enumerable vs Non-Enumerable Properties |
 | `01-Core-JavaScript` | [08-find-all-data-from-object-based-on-key-values-match.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/08-find-all-data-from-object-based-on-key-values-match.md) | ✅ | 115 | Find All Data From Object Based On Key Values Match |
 | `01-Core-JavaScript` | [09-remove-duplicate-from-array.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/filter/Example/09-remove-duplicate-from-array.md) | ✅ | 120 | Using Set |
@@ -1677,50 +1677,50 @@
 | `01-Core-JavaScript` | [02-uppercase.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/forEach/example/02-uppercase.md) | ✅ | 87 | Using Array.prototype.map |
 | `01-Core-JavaScript` | [01-what-is-the-difference-between-slice-and-splice-in.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/interview/01-what-is-the-difference-between-slice-and-splice-in.md) | ✅ | 34 | What is the difference between slice() and splice() in JavaScript? |
 | `01-Core-JavaScript` | [01-iterate.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/01-iterate.md) | ✅ | 268 | Array Iteration Methods in JavaScript |
-| `01-Core-JavaScript` | [01-iterate.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/2D-Array/01-iterate.md) | ✅ | 263 | Sample Array |
-| `01-Core-JavaScript` | [02-construct2darray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/2D-Array/02-construct2darray.md) | ✅ | 605 | Code Explanation |
+| `01-Core-JavaScript` | [01-iterate.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/2D-Array/01-iterate.md) | ✅ | 247 | Sample Array |
+| `01-Core-JavaScript` | [02-construct2darray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/2D-Array/02-construct2darray.md) | ✅ | 601 | Code Explanation |
 | `01-Core-JavaScript` | [01-for-of.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/for-of/01-for-of.md) | ✅ | 8 | for-of |
 | `01-Core-JavaScript` | [01-for.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/for/01-for.md) | ✅ | 8 | for (let i = 0; i < arr.length; i++) { |
 | `01-Core-JavaScript` | [01-for-each.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/iterate/forEach/01-for-each.md) | ✅ | 6 | for-Each |
-| `01-Core-JavaScript` | [01-map.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/01-map.md) | ✅ | 598 | Custom map() Polyfill (Interview Question) |
-| `01-Core-JavaScript` | [01-transfornnametouppercase.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/01-transfornnametouppercase.md) | ✅ | 1,281 | Example 1: Array of Strings |
-| `01-Core-JavaScript` | [02-create-a-new-array-with-modified-objects.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/02-create-a-new-array-with-modified-objects.md) | ✅ | 471 | function addContinentProperty(objectsArray, continent) { |
-| `01-Core-JavaScript` | [03-implement-a-js-function-that-maps-an-array-of-items-with.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/03-implement-a-js-function-that-maps-an-array-of-items-with.md) | ✅ | 749 | Implement a js function that maps an array of items with an asynchronous |
-| `01-Core-JavaScript` | [04-implement-maplimit-with-chunk-async.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/04-implement-maplimit-with-chunk-async.md) | ✅ | 1,706 | async function mapWithChunksAsync(array, mapper, chunkSize) { |
-| `01-Core-JavaScript` | [05-implement-a-custom-maplimit-function-that-takes-4.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/05-implement-a-custom-maplimit-function-that-takes-4.md) | ✅ | 1,636 | implement a custom mapLimit function that takes 4 arguments |
+| `01-Core-JavaScript` | [01-map.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/01-map.md) | ✅ | 594 | Custom map() Polyfill (Interview Question) |
+| `01-Core-JavaScript` | [01-transfornnametouppercase.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/01-transfornnametouppercase.md) | ✅ | 1,253 | Example 1: Array of Strings |
+| `01-Core-JavaScript` | [02-create-a-new-array-with-modified-objects.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/02-create-a-new-array-with-modified-objects.md) | ✅ | 455 | function addContinentProperty(objectsArray, continent) { |
+| `01-Core-JavaScript` | [03-implement-a-js-function-that-maps-an-array-of-items-with.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/03-implement-a-js-function-that-maps-an-array-of-items-with.md) | ✅ | 737 | Implement a js function that maps an array of items with an asynchronous |
+| `01-Core-JavaScript` | [04-implement-maplimit-with-chunk-async.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/04-implement-maplimit-with-chunk-async.md) | ✅ | 1,694 | async function mapWithChunksAsync(array, mapper, chunkSize) { |
+| `01-Core-JavaScript` | [05-implement-a-custom-maplimit-function-that-takes-4.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/05-implement-a-custom-maplimit-function-that-takes-4.md) | ✅ | 1,619 | implement a custom mapLimit function that takes 4 arguments |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/example/README.md) | — | 15 | example |
 | `01-Core-JavaScript` | [01-custommapusingreduce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/polyfill/01-custommapusingreduce.md) | ✅ | 19 | customMapUsingReduce |
 | `01-Core-JavaScript` | [02-custommapusingfor-in-push.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/polyfill/02-custommapusingfor-in-push.md) | ✅ | 21 | customMapUsingFor-In-push |
 | `01-Core-JavaScript` | [03-custommap.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/polyfill/03-custommap.md) | ✅ | 51 | customMap |
 | `01-Core-JavaScript` | [04-mapfunction.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/map/polyfill/04-mapfunction.md) | ✅ | 167 | Mapfunction |
-| `01-Core-JavaScript` | [01-custompop.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/pop/polyfill/01-custompop.md) | ✅ | 583 | Array.prototype.customPop = function () { |
-| `01-Core-JavaScript` | [01-countinnestedarray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/Problems/01-countinnestedarray.md) | ✅ | 317 | Countinnestedarray |
-| `01-Core-JavaScript` | [02-countinarraybasedoncallbackasnumber.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/Problems/02-countinarraybasedoncallbackasnumber.md) | ✅ | 779 | Given a nested array and a callback function, count all the elements that pass the test in |
+| `01-Core-JavaScript` | [01-custompop.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/pop/polyfill/01-custompop.md) | ✅ | 571 | Array.prototype.customPop = function () { |
+| `01-Core-JavaScript` | [01-countinnestedarray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/Problems/01-countinnestedarray.md) | ✅ | 301 | Countinnestedarray |
+| `01-Core-JavaScript` | [02-countinarraybasedoncallbackasnumber.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/Problems/02-countinarraybasedoncallbackasnumber.md) | ✅ | 722 | Given a nested array and a callback function, count all the elements that pass the test in |
 | `01-Core-JavaScript` | [03-create-arraywrapper-class-with-add-sum-of-two-instance.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/Problems/03-create-arraywrapper-class-with-add-sum-of-two-instance.md) | ✅ | 201 | Create Arraywrapper Class With Add Sum Of Two Instance |
 | `01-Core-JavaScript` | [01-remove-false-value.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/push/Example/01-remove-false-value.md) | ✅ | 39 | remove-false-value |
 | `01-Core-JavaScript` | [02-split-array-into-chuck-size.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/push/Example/02-split-array-into-chuck-size.md) | ✅ | 63 | split-array-into-chuck-size |
-| `01-Core-JavaScript` | [01-custompush.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/push/Polyfill/01-custompush.md) | ✅ | 564 | ❌ Problems in First Implementation |
+| `01-Core-JavaScript` | [01-custompush.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/push/Polyfill/01-custompush.md) | ✅ | 556 | ❌ Problems in First Implementation |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/README.md) | — | 19 | Array Methods |
-| `01-Core-JavaScript` | [01-remove-false-values.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/example/01-remove-false-values.md) | ✅ | 322 | 1. Using Object.entries() + filter() |
-| `01-Core-JavaScript` | [02-aggregate-parent-child-relation.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/example/02-aggregate-parent-child-relation.md) | ✅ | 830 | aggregate parent / child relation |
-| `01-Core-JavaScript` | [03-aggregate-array-of-object-based-on-common-key-data.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/example/03-aggregate-array-of-object-based-on-common-key-data.md) | ✅ | 1,066 | const aggregate = (arr, on, who) => { |
+| `01-Core-JavaScript` | [01-remove-false-values.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/example/01-remove-false-values.md) | ✅ | 294 | 1. Using Object.entries() + filter() |
+| `01-Core-JavaScript` | [02-aggregate-parent-child-relation.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/example/02-aggregate-parent-child-relation.md) | ✅ | 797 | aggregate parent / child relation |
+| `01-Core-JavaScript` | [03-aggregate-array-of-object-based-on-common-key-data.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/example/03-aggregate-array-of-object-based-on-common-key-data.md) | ✅ | 1,025 | const aggregate = (arr, on, who) => { |
 | `01-Core-JavaScript` | [01-customreduce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduce/polyfill/01-customreduce.md) | ✅ | 67 | customReduce |
 | `01-Core-JavaScript` | [01-composebyreduceright.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduceRight/01-composebyreduceright.md) | ✅ | 35 | composeByReduceRight |
-| `01-Core-JavaScript` | [02-compose.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduceRight/02-compose.md) | ✅ | 936 | Basic Compose Implementation |
-| `01-Core-JavaScript` | [01-toreversed.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/toReversed/01-toreversed.md) | ✅ | 771 | Array.prototype.toReversed() |
-| `01-Core-JavaScript` | [01-tostring.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/toString/01-tostring.md) | ✅ | 979 | arr.toString() in JavaScript |
-| `01-Core-JavaScript` | [01-transpose.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/transpose/01-transpose.md) | ✅ | 902 | export function transpose(matrix) { |
-| `01-Core-JavaScript` | [01-unique.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/unique/polyfill/01-unique.md) | ✅ | 1,873 | function getUniqueValuesInAllArrays(arrays, iteratee) { |
+| `01-Core-JavaScript` | [02-compose.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/reduceRight/02-compose.md) | ✅ | 912 | Basic Compose Implementation |
+| `01-Core-JavaScript` | [01-toreversed.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/toReversed/01-toreversed.md) | ✅ | 746 | Array.prototype.toReversed() |
+| `01-Core-JavaScript` | [01-tostring.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/toString/01-tostring.md) | ✅ | 955 | arr.toString() in JavaScript |
+| `01-Core-JavaScript` | [01-transpose.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/transpose/01-transpose.md) | ✅ | 874 | export function transpose(matrix) { |
+| `01-Core-JavaScript` | [01-unique.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/unique/polyfill/01-unique.md) | ✅ | 1,816 | function getUniqueValuesInAllArrays(arrays, iteratee) { |
 | `01-Core-JavaScript` | [01-unshift.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/Array-Methods/unShift/polyfill/01-unshift.md) | ✅ | 32 | custom shift |
-| `01-Core-JavaScript` | [01-1.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/length/Output/01-1.md) | ✅ | 30 | Explanation |
+| `01-Core-JavaScript` | [01-1.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/length/Output/01-1.md) | ✅ | 27 | Explanation |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/README.md) | — | 110 | Methods and Basics |
 | `01-Core-JavaScript` | [01-what-is-reduce-when-to-use.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/01-what-is-reduce-when-to-use.md) | ✅ | 115 | Using Destructuring Assignment |
-| `01-Core-JavaScript` | [02-arrayoffunctionsequem-nce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/02-arrayoffunctionsequem-nce.md) | ✅ | 65 | Arrayoffunctionsequem Nce |
+| `01-Core-JavaScript` | [02-arrayoffunctionsequem-nce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/02-arrayoffunctionsequem-nce.md) | ✅ | 62 | Arrayoffunctionsequem Nce |
 | `01-Core-JavaScript` | [03-multiplyall.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/03-multiplyall.md) | ✅ | 41 | Explanation |
-| `01-Core-JavaScript` | [04-eggcount.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/04-eggcount.md) | ✅ | 64 | Explanation |
-| `01-Core-JavaScript` | [05-customreduce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/05-customreduce.md) | ✅ | 61 | Code Explanation |
-| `01-Core-JavaScript` | [06-findfinalvalue.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/06-findfinalvalue.md) | ✅ | 73 | Plan |
-| `01-Core-JavaScript` | [07-seggregation.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/07-seggregation.md) | ✅ | 68 | Explanation of the Code |
+| `01-Core-JavaScript` | [04-eggcount.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/04-eggcount.md) | ✅ | 61 | Explanation |
+| `01-Core-JavaScript` | [05-customreduce.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/05-customreduce.md) | ✅ | 58 | Code Explanation |
+| `01-Core-JavaScript` | [06-findfinalvalue.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/06-findfinalvalue.md) | ✅ | 70 | Plan |
+| `01-Core-JavaScript` | [07-seggregation.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/07-seggregation.md) | ✅ | 64 | Explanation of the Code |
 | `01-Core-JavaScript` | [08-maxelementfromarray.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/08-maxelementfromarray.md) | ✅ | 123 | Finding Maximum and Minimum Elements in an Array |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/reduce/README.md) | — | 18 | reduce |
 | `01-Core-JavaScript` | [01-what-is-an-array-in-javascript.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/01-what-is-an-array-in-javascript.md) | ✅ | 260 | What is an Array in JavaScript? |
@@ -1756,11 +1756,11 @@
 | `01-Core-JavaScript` | [18-final-senior-interview-revision.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/18-final-senior-interview-revision.md) | — | 21 | Final senior interview revision |
 | `01-Core-JavaScript` | [19-senior-backend-system-design-interview-answers.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/19-senior-backend-system-design-interview-answers.md) | ✅ | 1,245 | Senior Backend & System Design Interview Answers |
 | `01-Core-JavaScript` | [20-advanced-system-design-follow-up-questions.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/20-advanced-system-design-follow-up-questions.md) | ✅ | 1,034 | Advanced System Design Follow-up Questions |
-| `01-Core-JavaScript` | [21-2-5l.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/21-2-5l.md) | — | 19 | ₹2.5L |
+| `01-Core-JavaScript` | [21-2-5l.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/21-2-5l.md) | — | 20 | ₹2.5L |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/01-Methods-and-Basics/what-isarray/README.md) | — | 29 | what isarray |
-| `01-Core-JavaScript` | [01-flat-iterator.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/01-flat-iterator.md) | ✅ | 58 | Explanation |
+| `01-Core-JavaScript` | [01-flat-iterator.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/01-flat-iterator.md) | ✅ | 54 | Explanation |
 | `01-Core-JavaScript` | [02-rangeiterator.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/02-rangeiterator.md) | ✅ | 67 | Updated Code |
-| `01-Core-JavaScript` | [03-iterators.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/03-iterators.md) | ✅ | 152 | LinkedList Class Example |
+| `01-Core-JavaScript` | [03-iterators.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/03-iterators.md) | ✅ | 144 | LinkedList Class Example |
 | `01-Core-JavaScript` | [04-makeiterator.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/04-makeiterator.md) | ✅ | 113 | Custom Iterator for an Object |
 | `01-Core-JavaScript` | [05-arrayiterator.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/05-arrayiterator.md) | ✅ | 154 | JavaScript Iterators |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/Iterator/06-built-in-iterables/00-problem-statement.md) | ✅ | 78 | Built-in Iterables |
@@ -1785,13 +1785,13 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/02-Loops-and-Iterators/loops/README.md) | — | 22 | loops |
 | `01-Core-JavaScript` | [01-percentile-of-matches.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/01-percentile-of-matches.md) | ✅ | 55 | Percentile Of Matches |
 | `01-Core-JavaScript` | [02-powerset.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/02-powerset.md) | ✅ | 71 | Explanation of the Code |
-| `01-Core-JavaScript` | [03-filterrow.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/03-filterrow.md) | ✅ | 89 | Function Breakdown |
+| `01-Core-JavaScript` | [03-filterrow.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/03-filterrow.md) | ✅ | 85 | Function Breakdown |
 | `01-Core-JavaScript` | [04-rgb-to-array-or-object.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/04-rgb-to-array-or-object.md) | ✅ | 78 | Converting rgb() to an Array |
 | `01-Core-JavaScript` | [05-pluck.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/05-pluck.md) | ✅ | 76 | Pluck a single value for each object |
 | `01-Core-JavaScript` | [06-isempty.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/06-isempty.md) | ✅ | 67 | Explanation of isEmpty function |
 | `01-Core-JavaScript` | [07-removeobjectfromarray.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/07-removeobjectfromarray.md) | ✅ | 77 | Using delete |
-| `01-Core-JavaScript` | [08-function-based-array-indexing.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/08-function-based-array-indexing.md) | ✅ | 120 | indexBy Function Explanation |
-| `01-Core-JavaScript` | [09-exclude-items.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/09-exclude-items.md) | ✅ | 299 | Problem 1: Exclude Items from Array |
+| `01-Core-JavaScript` | [08-function-based-array-indexing.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/08-function-based-array-indexing.md) | ✅ | 108 | indexBy Function Explanation |
+| `01-Core-JavaScript` | [09-exclude-items.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/09-exclude-items.md) | ✅ | 271 | Problem 1: Exclude Items from Array |
 | `01-Core-JavaScript` | [10-sematicversioning.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/10-sematicversioning.md) | ✅ | 231 | Compare Semantic Versions (JavaScript Interview) |
 | `01-Core-JavaScript` | [11-filter-elements-from-array.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/11-filter-elements-from-array.md) | ✅ | 96 | Problem Understanding |
 | `01-Core-JavaScript` | [12-tictactoewinner.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/12-tictactoewinner.md) | ✅ | 108 | Breakdown of the Function |
@@ -1799,7 +1799,7 @@
 | `01-Core-JavaScript` | [01-option-1-using-foreach-direct-straightforward.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/13-filter-array-elements-greater-than-2/01-option-1-using-foreach-direct-straightforward.md) | ✅ | 23 | Option 1: Using forEach (Direct & Straightforward) |
 | `01-Core-JavaScript` | [02-option-2-using-map-filter.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/13-filter-array-elements-greater-than-2/02-option-2-using-map-filter.md) | ✅ | 51 | Option 2: Using map + filter |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/13-filter-array-elements-greater-than-2/README.md) | — | 11 | 13-filter-array-elements-greater-than-2 — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [14-mplementing-function-composition-where-functions-are.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/14-mplementing-function-composition-where-functions-are.md) | ✅ | 225 | mplementing function composition where functions are evaluated from right to left) |
+| `01-Core-JavaScript` | [14-mplementing-function-composition-where-functions-are.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/14-mplementing-function-composition-where-functions-are.md) | ✅ | 217 | mplementing function composition where functions are evaluated from right to left) |
 | `01-Core-JavaScript` | [15-map-array-to-object.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/15-map-array-to-object.md) | ✅ | 126 | Mapping an Array of Primitives to an Object |
 | `01-Core-JavaScript` | [16-evencount.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/16-evencount.md) | ✅ | 198 | Using reduce() Method (as you already have) |
 | `01-Core-JavaScript` | [17-prefixcommonarray.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/17-prefixcommonarray.md) | ✅ | 123 | prefixCommonArray |
@@ -1816,7 +1816,7 @@
 | `01-Core-JavaScript` | [28-readbypath.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/28-readbypath.md) | ✅ | 234 | Readbypath |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/29-arrayofarrayintoarrayofobject/00-problem-statement.md) | ✅ | 51 | Converting Arrays of Arrays to Arrays of Objects |
 | `01-Core-JavaScript` | [01-option-1-using-destructuring-in-the-map.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/29-arrayofarrayintoarrayofobject/01-option-1-using-destructuring-in-the-map.md) | ✅ | 24 | Option 1: Using Destructuring in the map Method |
-| `01-Core-JavaScript` | [02-option-2-using-a-separate-variable-to.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/29-arrayofarrayintoarrayofobject/02-option-2-using-a-separate-variable-to.md) | ✅ | 462 | Conclusion |
+| `01-Core-JavaScript` | [02-option-2-using-a-separate-variable-to.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/29-arrayofarrayintoarrayofobject/02-option-2-using-a-separate-variable-to.md) | ✅ | 458 | Conclusion |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/29-arrayofarrayintoarrayofobject/README.md) | — | 11 | 29-arrayofarrayintoarrayofobject — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [30-array-ranking.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/30-array-ranking.md) | ✅ | 476 | Calculate the Ranking of a JavaScript Array |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/31-transpose-matrix/00-problem-statement.md) | ✅ | 164 | Explanation: |
@@ -1846,8 +1846,8 @@
 | `01-Core-JavaScript` | [36-to-separate-characters-numbers-and-operators-from-an-array.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/36-to-separate-characters-numbers-and-operators-from-an-array.md) | ✅ | 516 | To separate characters, numbers, and operators from an array, you can use Array.prototype. |
 | `01-Core-JavaScript` | [37-canthreepartsequalsum.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/37-canthreepartsequalsum.md) | ✅ | 1,026 | export function canThreePartsEqualSum(arr) { |
 | `01-Core-JavaScript` | [38-occurrence.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/38-occurrence.md) | ✅ | 989 | 1. Using a Map |
-| `01-Core-JavaScript` | [39-apply-transform-over-each-element-in-array.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/39-apply-transform-over-each-element-in-array.md) | ✅ | 1,471 | Explanation |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/40-cartesian-product-of-arrays/00-problem-statement.md) | ✅ | 1,287 | Explanation of the Code |
+| `01-Core-JavaScript` | [39-apply-transform-over-each-element-in-array.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/39-apply-transform-over-each-element-in-array.md) | ✅ | 1,467 | Explanation |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/40-cartesian-product-of-arrays/00-problem-statement.md) | ✅ | 1,279 | Explanation of the Code |
 | `01-Core-JavaScript` | [01-solution-1-virtualization-recommended.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/40-cartesian-product-of-arrays/01-solution-1-virtualization-recommended.md) | ✅ | 95 | Solution 1 – Virtualization (recommended) |
 | `01-Core-JavaScript` | [02-solution-2-pagination.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/40-cartesian-product-of-arrays/02-solution-2-pagination.md) | ✅ | 22 | Solution 2 – Pagination |
 | `01-Core-JavaScript` | [03-solution-3-react-memo.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/40-cartesian-product-of-arrays/03-solution-3-react-memo.md) | ✅ | 19 | Solution 3 – React.memo |
@@ -1856,12 +1856,12 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/03-Polyfills-and-Transforms/README.md) | — | 50 | Polyfills and Transforms |
 | `01-Core-JavaScript` | [01-what-is-the-difference-between-let-and-var.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/01-what-is-the-difference-between-let-and-var.md) | ✅ | 29 | What is the difference between let and var |
 | `01-Core-JavaScript` | [02-largestnumber.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/02-largestnumber.md) | ✅ | 54 | largestNumber |
-| `01-Core-JavaScript` | [03-print-all-the-unique-2-digit-combinations-of-given-numbers.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/03-print-all-the-unique-2-digit-combinations-of-given-numbers.md) | ✅ | 84 | Code |
+| `01-Core-JavaScript` | [03-print-all-the-unique-2-digit-combinations-of-given-numbers.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/03-print-all-the-unique-2-digit-combinations-of-given-numbers.md) | ✅ | 81 | Code |
 | `01-Core-JavaScript` | [04-heightchecker.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/04-heightchecker.md) | ✅ | 76 | heightChecker.js |
 | `01-Core-JavaScript` | [05-reduceright.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/05-reduceright.md) | ✅ | 103 | reduceRight Explanation |
 | `01-Core-JavaScript` | [06-flatmap.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/06-flatmap.md) | ✅ | 109 | Flatmap |
-| `01-Core-JavaScript` | [07-findmininrotatedsortedarray.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/07-findmininrotatedsortedarray.md) | ✅ | 80 | Findmininrotatedsortedarray |
-| `01-Core-JavaScript` | [08-flattendeeplynested.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/08-flattendeeplynested.md) | ✅ | 135 | Flattendeeplynested |
+| `01-Core-JavaScript` | [07-findmininrotatedsortedarray.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/07-findmininrotatedsortedarray.md) | ✅ | 77 | Findmininrotatedsortedarray |
+| `01-Core-JavaScript` | [08-flattendeeplynested.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/08-flattendeeplynested.md) | ✅ | 131 | Flattendeeplynested |
 | `01-Core-JavaScript` | [09-issorted.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/09-issorted.md) | ✅ | 71 | Let's break it down |
 | `01-Core-JavaScript` | [10-largestuniquenumber.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/10-largestuniquenumber.md) | ✅ | 95 | Problem Explanation |
 | `01-Core-JavaScript` | [11-partition.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/11-partition.md) | ✅ | 84 | Partition Array into Two Arrays |
@@ -1879,7 +1879,7 @@
 | `01-Core-JavaScript` | [23-lodash-chunk.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/23-lodash-chunk.md) | ✅ | 140 | customChunk Function Explanation: |
 | `01-Core-JavaScript` | [24-flat.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/24-flat.md) | ✅ | 173 | Using Array.prototype.flat() (Built-in) |
 | `01-Core-JavaScript` | [25-uniquemorserepresentations.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/25-uniquemorserepresentations.md) | ✅ | 164 | Problem Breakdown |
-| `01-Core-JavaScript` | [26-combinationsumarray.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/26-combinationsumarray.md) | ✅ | 179 | The combinationSum Function Explanation |
+| `01-Core-JavaScript` | [26-combinationsumarray.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/26-combinationsumarray.md) | ✅ | 171 | The combinationSum Function Explanation |
 | `01-Core-JavaScript` | [27-grouped.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/27-grouped.md) | ✅ | 167 | Spec-Compliant Object.groupBy Polyfill (ES2024) |
 | `01-Core-JavaScript` | [28-jsontomatrix.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/28-jsontomatrix.md) | ✅ | 192 | Code Walkthrough |
 | `01-Core-JavaScript` | [29-range.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/29-range.md) | ✅ | 186 | Simple Range with Defaults |
@@ -1899,7 +1899,7 @@
 | `01-Core-JavaScript` | [05-approach-5-using-reduceright.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/35-toreversed/05-approach-5-using-reduceright.md) | ✅ | 302 | Approach 5: Using reduceRight() |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/35-toreversed/README.md) | — | 14 | 35-toreversed — Multiple Solutions (5 Approaches) |
 | `01-Core-JavaScript` | [36-arrayoptionalchainin-g.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/36-arrayoptionalchainin-g.md) | ✅ | 533 | First Version: Using Optional Chaining (?.) |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/37-uniqueoccurrences/00-problem-statement.md) | ✅ | 191 | Code |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/37-uniqueoccurrences/00-problem-statement.md) | ✅ | 187 | Code |
 | `01-Core-JavaScript` | [01-approach-2-map-frequency-array.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/37-uniqueoccurrences/01-approach-2-map-frequency-array.md) | ✅ | 36 | Approach 2: Map + frequency array |
 | `01-Core-JavaScript` | [02-approach-3-map-sorting.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/37-uniqueoccurrences/02-approach-3-map-sorting.md) | ✅ | 47 | Approach 3: Map + sorting |
 | `01-Core-JavaScript` | [03-approach-4-object-set.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/37-uniqueoccurrences/03-approach-4-object-set.md) | ✅ | 243 | Approach 4: Object + Set |
@@ -1911,7 +1911,7 @@
 | `01-Core-JavaScript` | [03-approach-3-object-prototype-tostring.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/39-typecheck-array/03-approach-3-object-prototype-tostring.md) | ✅ | 27 | Approach 3: Object.prototype.toString() |
 | `01-Core-JavaScript` | [04-approach-4-constructor-comparison.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/39-typecheck-array/04-approach-4-constructor-comparison.md) | ✅ | 235 | Approach 4: Constructor comparison |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/39-typecheck-array/README.md) | — | 13 | 39-typecheck-array — Multiple Solutions (4 Approaches) |
-| `01-Core-JavaScript` | [40-collection1.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/40-collection1.md) | ✅ | 551 | Concatenate two arrays or duplicate if only one is passed |
+| `01-Core-JavaScript` | [40-collection1.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/40-collection1.md) | ✅ | 539 | Concatenate two arrays or duplicate if only one is passed |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/41-array-stable-sort/00-problem-statement.md) | ✅ | 238 | Stable Sorting in JavaScript |
 | `01-Core-JavaScript` | [01-approach-1-native-stable-sort-recommended.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/41-array-stable-sort/01-approach-1-native-stable-sort-recommended.md) | ✅ | 26 | Approach 1: Native stable sort (recommended) |
 | `01-Core-JavaScript` | [02-approach-2-decorate-sort-undecorate-your-approach.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/41-array-stable-sort/02-approach-2-decorate-sort-undecorate-your-approach.md) | ✅ | 23 | Approach 2: Decorate-sort-undecorate (your approach) |
@@ -1928,16 +1928,16 @@
 | `01-Core-JavaScript` | [02-approach-2-using-index-calculation.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/44-rotatearray/02-approach-2-using-index-calculation.md) | ✅ | 582 | Approach 2: Using Index Calculation |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/44-rotatearray/README.md) | — | 11 | 44-rotatearray — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [45-search-in-rotated-sorted-array.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/45-search-in-rotated-sorted-array.md) | ✅ | 505 | Problem Recap |
-| `01-Core-JavaScript` | [46-separateduplicatesandunique.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/46-separateduplicatesandunique.md) | ✅ | 589 | 1. Using reduce with an accumulator (Object-based counting) |
+| `01-Core-JavaScript` | [46-separateduplicatesandunique.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/46-separateduplicatesandunique.md) | ✅ | 585 | 1. Using reduce with an accumulator (Object-based counting) |
 | `01-Core-JavaScript` | [47-rotatematrixclockwise.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/47-rotatematrixclockwise.md) | ✅ | 646 | Clockwise Rotation (rotateMatrixClockWise) |
-| `01-Core-JavaScript` | [48-splitingroup.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/48-splitingroup.md) | ✅ | 556 | function splitArrayIntoGroups(array, groupSize) { |
+| `01-Core-JavaScript` | [48-splitingroup.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/48-splitingroup.md) | ✅ | 552 | function splitArrayIntoGroups(array, groupSize) { |
 | `01-Core-JavaScript` | [49-sumdigitdifferences.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/49-sumdigitdifferences.md) | ✅ | 625 | First Function: sumDigitDifferences(a, b) |
 | `01-Core-JavaScript` | [50-shuffle.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/50-shuffle.md) | ✅ | 682 | Explanation of Shuffling Techniques in JavaScript |
 | `01-Core-JavaScript` | [51-array-sample-shuffle-weighted-selection.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/51-array-sample-shuffle-weighted-selection.md) | ✅ | 582 | Sampling, Shuffling, and Weighted Selection in JavaScript Arrays |
 | `01-Core-JavaScript` | [52-sortfeatures.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/52-sortfeatures.md) | ✅ | 506 | Here's a breakdown and explanation of your code snippets, and I will also present a slight |
 | `01-Core-JavaScript` | [53-unique.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/53-unique.md) | ✅ | 787 | 1. uniqueElements(arr) |
 | `01-Core-JavaScript` | [54-split-array-into-chunks.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/54-split-array-into-chunks.md) | ✅ | 705 | 1. Splitting an Array into Chunks of a Given Size |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/55-sortby/00-problem-statement.md) | ✅ | 572 | function sortBy(collection, property) { |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/55-sortby/00-problem-statement.md) | ✅ | 565 | function sortBy(collection, property) { |
 | `01-Core-JavaScript` | [01-approach-1-built-in-sort-with-a.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/55-sortby/01-approach-1-built-in-sort-with-a.md) | ✅ | 43 | Approach 1 – Built-in sort with a callback |
 | `01-Core-JavaScript` | [02-approach-2-precompute-keys-schwartzian-transform.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/55-sortby/02-approach-2-precompute-keys-schwartzian-transform.md) | ✅ | 50 | Approach 2 – Precompute keys (Schwartzian Transform) |
 | `01-Core-JavaScript` | [03-approach-3-using-tosorted.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/55-sortby/03-approach-3-using-tosorted.md) | ✅ | 15 | Approach 3 – Using toSorted() |
@@ -1945,7 +1945,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/55-sortby/README.md) | — | 13 | 55-sortby — Multiple Solutions (4 Approaches) |
 | `01-Core-JavaScript` | [56-sum.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/56-sum.md) | ✅ | 1,148 | Given an integer array nums, return all the triplets [nums[i], nums[j], |
 | `01-Core-JavaScript` | [01-array-prototype-split-by-delimiter-predicate-mirrors.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/chunk_split/01-array-prototype-split-by-delimiter-predicate-mirrors.md) | ✅ | 184 | Array.prototype.split by Delimiter / Predicate (Mirrors String.prototype.split) |
-| `01-Core-JavaScript` | [01-countby.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/countBy/01-countby.md) | ✅ | 588 | First Implementation |
+| `01-Core-JavaScript` | [01-countby.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/countBy/01-countby.md) | ✅ | 564 | First Implementation |
 | `01-Core-JavaScript` | [01-find-vs-filter.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/difference/01-find-vs-filter.md) | ✅ | 60 | Code Comparison |
 | `01-Core-JavaScript` | [02-slice-and-splice.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/difference/02-slice-and-splice.md) | ✅ | 97 | Detailed Explanation |
 | `01-Core-JavaScript` | [03-difference-between-array-from-and-array-of.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/difference/03-difference-between-array-from-and-array-of.md) | ✅ | 100 | Quick Comparison Matrix |
@@ -1961,7 +1961,7 @@
 | `01-Core-JavaScript` | [05-iterative2.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/05-iterative2.md) | ✅ | 99 | Solution 2: Iterative Solution with Array.prototype.some |
 | `01-Core-JavaScript` | [06-generator.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/06-generator.md) | ✅ | 122 | Generator-Based Solution |
 | `01-Core-JavaScript` | [07-flattennestedstructure.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/07-flattennestedstructure.md) | ✅ | 170 | Flattennestedstructure |
-| `01-Core-JavaScript` | [08-arrayinplace.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/08-arrayinplace.md) | ✅ | 151 | Solution 4: Flatten the array in-place |
+| `01-Core-JavaScript` | [08-arrayinplace.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/08-arrayinplace.md) | ✅ | 147 | Solution 4: Flatten the array in-place |
 | `01-Core-JavaScript` | [09-flattenwithprefix.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/09-flattenwithprefix.md) | ✅ | 257 | Flattening an Array of Objects (First Example) |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/10-solution/00-problem-statement.md) | — | 9 | Problem Overview: |
 | `01-Core-JavaScript` | [01-solution-1-using-reduce-and-concat.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/10-solution/01-solution-1-using-reduce-and-concat.md) | ✅ | 50 | Solution 1: Using reduce and concat |
@@ -1970,7 +1970,7 @@
 | `01-Core-JavaScript` | [11-iterative-approach-stack-based-safe-for-deep-nesting.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/11-iterative-approach-stack-based-safe-for-deep-nesting.md) | ✅ | 124 | Iterative Approach (Stack-Based, Safe for Deep Nesting) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/flatten/README.md) | — | 21 | flatten |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/04-Grouping-Flattening-and-Sorting/README.md) | — | 70 | Grouping Flattening and Sorting |
-| `01-Core-JavaScript` | [01-formatlist.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/01-formatlist.md) | ✅ | 89 | Explanation |
+| `01-Core-JavaScript` | [01-formatlist.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/01-formatlist.md) | ✅ | 85 | Explanation |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/02-countdigitsvsletters/00-problem-statement.md) | — | 9 | Problem Statement |
 | `01-Core-JavaScript` | [01-option-1-regex-with-match-cleanest-fast.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/02-countdigitsvsletters/01-option-1-regex-with-match-cleanest-fast.md) | ✅ | 32 | Option 1: Regex with match() (Cleanest & Fast) |
 | `01-Core-JavaScript` | [02-option-2-for-of-loop-include-all.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/02-countdigitsvsletters/02-option-2-for-of-loop-include-all.md) | ✅ | 38 | Option 2: for...of Loop (Include All Non-Digit Characters) |
@@ -1990,13 +1990,13 @@
 | `01-Core-JavaScript` | [11-setzeroes.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/11-setzeroes.md) | ✅ | 247 | Setzeroes |
 | `01-Core-JavaScript` | [12-isvalidsuduku.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/12-isvalidsuduku.md) | ✅ | 237 | Isvalidsuduku |
 | `01-Core-JavaScript` | [13-destructuring.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/13-destructuring.md) | ✅ | 294 | Basic Array Destructuring |
-| `01-Core-JavaScript` | [14-arraywrapper.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/14-arraywrapper.md) | ✅ | 305 | Key Observations |
+| `01-Core-JavaScript` | [14-arraywrapper.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/14-arraywrapper.md) | ✅ | 297 | Key Observations |
 | `01-Core-JavaScript` | [15-proxy-array-negative-index.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/15-proxy-array-negative-index.md) | ✅ | 389 | Key Concepts |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/16-productexceptself/00-problem-statement.md) | — | 11 | Explanation of the productExceptSelf function |
-| `01-Core-JavaScript` | [01-approach-1-using-left-and-right-arrays.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/16-productexceptself/01-approach-1-using-left-and-right-arrays.md) | ✅ | 57 | Approach 1: Using Left and Right Arrays |
-| `01-Core-JavaScript` | [02-approach-2-optimized-solution-using-a-single.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/16-productexceptself/02-approach-2-optimized-solution-using-a-single.md) | ✅ | 373 | Approach 2: Optimized Solution (Using a Single Result Array) |
+| `01-Core-JavaScript` | [01-approach-1-using-left-and-right-arrays.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/16-productexceptself/01-approach-1-using-left-and-right-arrays.md) | ✅ | 53 | Approach 1: Using Left and Right Arrays |
+| `01-Core-JavaScript` | [02-approach-2-optimized-solution-using-a-single.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/16-productexceptself/02-approach-2-optimized-solution-using-a-single.md) | ✅ | 369 | Approach 2: Optimized Solution (Using a Single Result Array) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/16-productexceptself/README.md) | — | 11 | 16-productexceptself — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/17-toggle/00-problem-statement.md) | ✅ | 121 | How the function works |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/17-toggle/00-problem-statement.md) | ✅ | 117 | How the function works |
 | `01-Core-JavaScript` | [01-approach-1-using-a-closure-and-modulo.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/17-toggle/01-approach-1-using-a-closure-and-modulo.md) | ✅ | 23 | Approach 1: Using a closure and modulo (recommended) |
 | `01-Core-JavaScript` | [02-approach-2-using-a-closure-and-conditional.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/17-toggle/02-approach-2-using-a-closure-and-conditional.md) | ✅ | 31 | Approach 2: Using a closure and conditional reset |
 | `01-Core-JavaScript` | [03-approach-3-using-an-iterator.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/17-toggle/03-approach-3-using-an-iterator.md) | ✅ | 31 | Approach 3: Using an iterator |
@@ -2010,7 +2010,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/19-transformarray/README.md) | — | 12 | 19-transformarray — Multiple Solutions (3 Approaches) |
 | `01-Core-JavaScript` | [20-splitarray.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/20-splitarray.md) | ✅ | 473 | Splitarray |
 | `01-Core-JavaScript` | [21-canmakesquare.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/21-canmakesquare.md) | ✅ | 1,112 | function canMakeSquare(grid: string[][]): boolean { |
-| `01-Core-JavaScript` | [22-array-iterator.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/22-array-iterator.md) | ✅ | 1,285 | Here is the code you provided, formatted in Markdown along with an explanation: |
+| `01-Core-JavaScript` | [22-array-iterator.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/22-array-iterator.md) | ✅ | 1,277 | Here is the code you provided, formatted in Markdown along with an explanation: |
 | `01-Core-JavaScript` | [23-wordbreak.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/23-wordbreak.md) | ✅ | 1,762 | s = "applepenapple"; |
 | `01-Core-JavaScript` | [1.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/Poker/1.md) | ✅ | 183 | Sure! Here's the complete code for determining the best poker hands from a list of hands,  |
 | `01-Core-JavaScript` | [10.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/Poker/10.md) | — | 131 | const cardValues = [ |
@@ -2025,16 +2025,16 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/Poker/README.md) | — | 20 | Poker |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/05-Interview-Problems-and-Games/README.md) | — | 37 | Interview Problems and Games |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/7.%20Array/README.md) | ✅ | 108 | JavaScript Tutorial — Chapter 7: Arrays, Iteration, Polyfills & Transforms |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/8.%20Number/00-CHEAT-SHEET.md) | ✅ | 19 | Chapter 8A: Numbers, NaN, Precision & BigInt — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/8.%20Number/00-CHEAT-SHEET.md) | ✅ | 21 | Chapter 8A: Numbers, NaN, Precision & BigInt — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-what-is-nan-and-how-to-check-if-a-value-is-nan.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/01-what-is-nan-and-how-to-check-if-a-value-is-nan.md) | ✅ | 93 | JavaScript's isNaN method |
 | `01-Core-JavaScript` | [02-basic-instance-methods.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/02-basic-instance-methods.md) | ✅ | 82 | Basic Instance Methods |
 | `01-Core-JavaScript` | [03-isnumberinteger.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/03-isnumberinteger.md) | ✅ | 41 | Explanation |
 | `01-Core-JavaScript` | [04-write-a-function-that-will-increment-the-number-by-1-or.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/04-write-a-function-that-will-increment-the-number-by-1-or.md) | ✅ | 59 | Stateless Function with Default Parameter (Simplest) |
 | `01-Core-JavaScript` | [05-ishappy.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/05-ishappy.md) | ✅ | 62 | Ishappy |
-| `01-Core-JavaScript` | [06-perfectnumber.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/06-perfectnumber.md) | ✅ | 78 | Perfectnumber |
-| `01-Core-JavaScript` | [07-isnan.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/07-isnan.md) | ✅ | 72 | Code Analysis and Outputs |
+| `01-Core-JavaScript` | [06-perfectnumber.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/06-perfectnumber.md) | ✅ | 75 | Perfectnumber |
+| `01-Core-JavaScript` | [07-isnan.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/07-isnan.md) | ✅ | 69 | Code Analysis and Outputs |
 | `01-Core-JavaScript` | [08-clamp.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/08-clamp.md) | ✅ | 63 | Code |
-| `01-Core-JavaScript` | [09-generaterange.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/09-generaterange.md) | ✅ | 92 | Code |
+| `01-Core-JavaScript` | [09-generaterange.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/09-generaterange.md) | ✅ | 89 | Code |
 | `01-Core-JavaScript` | [10-find-quotient-and-remainder-by-dividing-an-intege.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/10-find-quotient-and-remainder-by-dividing-an-intege.md) | ✅ | 99 | Using Math.floor |
 | `01-Core-JavaScript` | [11-convert-a-negative-number-to-positive.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/11-convert-a-negative-number-to-positive.md) | ✅ | 98 | Explanation of Methods to Convert Negative Numbers to Positive |
 | `01-Core-JavaScript` | [12-percentageformatter.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/12-percentageformatter.md) | ✅ | 92 | Using Intl.NumberFormat for percentages |
@@ -2058,13 +2058,13 @@
 | `01-Core-JavaScript` | [26-properties.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/26-properties.md) | ✅ | 134 | Quick Reference Summary |
 | `01-Core-JavaScript` | [27-reverseinteger.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/27-reverseinteger.md) | ✅ | 122 | First Implementation: reverseInteger |
 | `01-Core-JavaScript` | [28-number-vs-parseint.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/28-number-vs-parseint.md) | ✅ | 143 | Number |
-| `01-Core-JavaScript` | [29-nan.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/29-nan.md) | ✅ | 235 | Example Code |
+| `01-Core-JavaScript` | [29-nan.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/29-nan.md) | ✅ | 224 | Example Code |
 | `01-Core-JavaScript` | [30-methods.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/30-methods.md) | ✅ | 223 | Basic Number Methods (Instance Methods) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20Number/01-Basics-Properties-and-NaN/README.md) | — | 40 | Basics Properties and NaN |
 | `01-Core-JavaScript` | [01-pad-a-single-digit-number-with-a-leading-zero.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/01-pad-a-single-digit-number-with-a-leading-zero.md) | ✅ | 85 | Using padStart() (Modern & Recommended) |
 | `01-Core-JavaScript` | [02-adddigits.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/02-adddigits.md) | ✅ | 61 | What is the Digital Root? |
 | `01-Core-JavaScript` | [03-round-off-a-number-to-the-next-multiple-of-5.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/03-round-off-a-number-to-the-next-multiple-of-5.md) | ✅ | 72 | Explanation of the Code |
-| `01-Core-JavaScript` | [04-randominrange.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/04-randominrange.md) | ✅ | 80 | Code |
+| `01-Core-JavaScript` | [04-randominrange.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/04-randominrange.md) | ✅ | 76 | Code |
 | `01-Core-JavaScript` | [05-lcm.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/05-lcm.md) | ✅ | 118 | Explanation of LCM and GCD Implementation |
 | `01-Core-JavaScript` | [06-check-if-a-number-is-float-or-integer.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/06-check-if-a-number-is-float-or-integer.md) | ✅ | 110 | Code Explanation |
 | `01-Core-JavaScript` | [07-round-to-2-decimal.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/07-round-to-2-decimal.md) | ✅ | 76 | Using toFixed Method |
@@ -2076,7 +2076,7 @@
 | `01-Core-JavaScript` | [13-bigint.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/13-bigint.md) | ✅ | 163 | Why BigInt is Needed |
 | `01-Core-JavaScript` | [14-implement-a-js-function-to-check-if-a-number-falls.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/14-implement-a-js-function-to-check-if-a-number-falls.md) | ✅ | 126 | Explanation of the Code Snippets |
 | `01-Core-JavaScript` | [01-randomhexcolorcode.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/01-randomhexcolorcode.md) | ✅ | 64 | How the Code Works |
-| `01-Core-JavaScript` | [02-gcd.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/02-gcd.md) | ✅ | 99 | Subtraction-based Euclidean Algorithm (First Implementation) |
+| `01-Core-JavaScript` | [02-gcd.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/02-gcd.md) | ✅ | 95 | Subtraction-based Euclidean Algorithm (First Implementation) |
 | `01-Core-JavaScript` | [03-romantointeger.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/03-romantointeger.md) | ✅ | 112 | Function Logic |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/04-mathsqrt/00-problem-statement.md) | — | 5 | Problem Statement |
 | `01-Core-JavaScript` | [01-implementation-1-using-binary-search.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/04-mathsqrt/01-implementation-1-using-binary-search.md) | ✅ | 39 | Implementation 1: Using Binary Search |
@@ -2086,7 +2086,7 @@
 | `01-Core-JavaScript` | [06-distributecandies.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/06-distributecandies.md) | ✅ | 90 | Problem Breakdown |
 | `01-Core-JavaScript` | [07-random.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/07-random.md) | ✅ | 161 | randomNumber(min, max) |
 | `01-Core-JavaScript` | [08-math-pow.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/08-math-pow.md) | ✅ | 148 | Analyzing the Power Function Implementations |
-| `01-Core-JavaScript` | [09-math.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/09-math.md) | ✅ | 906 | 1. Reverse a Number |
+| `01-Core-JavaScript` | [09-math.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/09-math.md) | ✅ | 894 | 1. Reverse a Number |
 | `01-Core-JavaScript` | [10-colorformatconversionrgbhslhsb-js.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/10-colorformatconversionrgbhslhsb-js.md) | ✅ | 336 | RGB to Hexadecimal (Hex) |
 | `01-Core-JavaScript` | [11-clamp.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/11-clamp.md) | ✅ | 571 | 1. Clamp a Number |
 | `01-Core-JavaScript` | [12-isfinite.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/12-isfinite.md) | ✅ | 661 | Behavior of isFinite() |
@@ -2094,7 +2094,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/math/README.md) | — | 23 | math |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20Number/02-BigInt-Math-and-Problems/README.md) | — | 28 | BigInt Math and Problems |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20Number/README.md) | ✅ | 66 | JavaScript Tutorial — Chapter 8A: Numbers, NaN, Precision & BigInt |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/8.%20String/00-CHEAT-SHEET.md) | ✅ | 24 | Chapter 8B: Strings, Methods & Text Problems — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/8.%20String/00-CHEAT-SHEET.md) | ✅ | 26 | Chapter 8B: Strings, Methods & Text Problems — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-firstuniqchar.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/01-firstuniqchar.md) | ✅ | 114 | Firstuniqchar |
 | `01-Core-JavaScript` | [02-what-is-the-difference-between-declaring-normal-string.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/02-what-is-the-difference-between-declaring-normal-string.md) | ✅ | 108 | Type Check (typeof) |
 | `01-Core-JavaScript` | [03-splitwordsbyseparator.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/03-splitwordsbyseparator.md) | ✅ | 52 | Code Analysis |
@@ -2112,7 +2112,7 @@
 | `01-Core-JavaScript` | [01-approach-1-sliding-window-with-word-count.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/14-findsubstring/01-approach-1-sliding-window-with-word-count.md) | ✅ | 86 | Approach 1: Sliding Window with Word Count Map |
 | `01-Core-JavaScript` | [02-approach-2-sliding-window-with-have-map.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/14-findsubstring/02-approach-2-sliding-window-with-have-map.md) | ✅ | 72 | Approach 2: Sliding Window with have Map |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/14-findsubstring/README.md) | — | 11 | 14-findsubstring — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [15-repeatecharacters.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/15-repeatecharacters.md) | ✅ | 513 | 1. Find First Repeating Character |
+| `01-Core-JavaScript` | [15-repeatecharacters.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/15-repeatecharacters.md) | ✅ | 445 | 1. Find First Repeating Character |
 | `01-Core-JavaScript` | [16-trim.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/16-trim.md) | ✅ | 251 | Trim |
 | `01-Core-JavaScript` | [17-repeat.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/17-repeat.md) | ✅ | 222 | Repeat |
 | `01-Core-JavaScript` | [18-startswith.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/18-startswith.md) | ✅ | 273 | Startswith |
@@ -2127,7 +2127,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/23-customtrim/README.md) | — | 12 | 23-customtrim — Multiple Solutions (3 Approaches) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/01-Methods-Search-and-Basics/README.md) | — | 33 | Methods Search and Basics |
 | `01-Core-JavaScript` | [01-capitalizefirstletter.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/01-capitalizefirstletter.md) | ✅ | 85 | Handling Multiple Consecutive Underscores |
-| `01-Core-JavaScript` | [02-capitalize-first-letter-of-string.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/02-capitalize-first-letter-of-string.md) | ✅ | 2,415 | Method 1: Array Destructuring with Rest Syntax |
+| `01-Core-JavaScript` | [02-capitalize-first-letter-of-string.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/02-capitalize-first-letter-of-string.md) | ✅ | 2,407 | Method 1: Array Destructuring with Rest Syntax |
 | `01-Core-JavaScript` | [03-remove-all-whitespace-from-the-string.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/03-remove-all-whitespace-from-the-string.md) | ✅ | 61 | Remove All Whitespace From The String |
 | `01-Core-JavaScript` | [04-formatmoney.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/04-formatmoney.md) | ✅ | 93 | Formatmoney |
 | `01-Core-JavaScript` | [05-totitlecase.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/05-totitlecase.md) | ✅ | 113 | Totitlecase |
@@ -2136,11 +2136,11 @@
 | `01-Core-JavaScript` | [08-highlighttext.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/08-highlighttext.md) | ✅ | 152 | Explanation of the Two Methods |
 | `01-Core-JavaScript` | [09-convert-float-to-string.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/09-convert-float-to-string.md) | ✅ | 324 | Convert Float To String |
 | `01-Core-JavaScript` | [10-touppercase.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/10-touppercase.md) | ✅ | 385 | Touppercase |
-| `01-Core-JavaScript` | [11-compress.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/11-compress.md) | ✅ | 637 | String Compression and Decompression (JavaScript Interview) |
+| `01-Core-JavaScript` | [11-compress.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/11-compress.md) | ✅ | 629 | String Compression and Decompression (JavaScript Interview) |
 | `01-Core-JavaScript` | [12-truncate.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/12-truncate.md) | ✅ | 334 | Truncate |
 | `01-Core-JavaScript` | [13-truncatesentence.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/13-truncatesentence.md) | ✅ | 569 | truncateSentence.js File: |
 | `01-Core-JavaScript` | [14-compress-a-string.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/14-compress-a-string.md) | ✅ | 1,785 | 1. String Compression |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/15-creditcardmask/00-problem-statement.md) | ✅ | 274 | function isNumeric(val) { |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/15-creditcardmask/00-problem-statement.md) | ✅ | 266 | function isNumeric(val) { |
 | `01-Core-JavaScript` | [01-implementation-1.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/15-creditcardmask/01-implementation-1.md) | ✅ | 25 | Implementation 1 |
 | `01-Core-JavaScript` | [02-implementation-2.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/15-creditcardmask/02-implementation-2.md) | ✅ | 20 | Implementation 2 |
 | `01-Core-JavaScript` | [03-implementation-3.md](01-Core-JavaScript/8.%20String/02-Formatting-and-Transforms/15-creditcardmask/03-implementation-3.md) | ✅ | 60 | Implementation 3 |
@@ -2152,7 +2152,7 @@
 | `01-Core-JavaScript` | [01-method-1-the-string-concatenation-trick-mathcal.md](01-Core-JavaScript/8.%20String/03-String-Problems/01-find-the-index-of-the-first-occurrence-in-a-string/01-method-1-the-string-concatenation-trick-mathcal.md) | ✅ | 41 | Method 1: The String Concatenation Trick ($\mathcal{O}(N)$ Time) |
 | `01-Core-JavaScript` | [02-method-2-the-kmp-prefix-table-approach.md](01-Core-JavaScript/8.%20String/03-String-Problems/01-find-the-index-of-the-first-occurrence-in-a-string/02-method-2-the-kmp-prefix-table-approach.md) | ✅ | 208 | Method 2: The KMP Prefix Table Approach ($\mathcal{O}(N)$ Time, $\mathcal{O}(N)$ Space) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/03-String-Problems/01-find-the-index-of-the-first-occurrence-in-a-string/README.md) | — | 11 | 01-find-the-index-of-the-first-occurrence-in-a-string — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [02-frequency.md](01-Core-JavaScript/8.%20String/03-String-Problems/02-frequency.md) | ✅ | 77 | frequency |
+| `01-Core-JavaScript` | [02-frequency.md](01-Core-JavaScript/8.%20String/03-String-Problems/02-frequency.md) | ✅ | 78 | frequency |
 | `01-Core-JavaScript` | [03-resvesesentence.md](01-Core-JavaScript/8.%20String/03-String-Problems/03-resvesesentence.md) | ✅ | 68 | Resvesesentence |
 | `01-Core-JavaScript` | [04-string-immutability.md](01-Core-JavaScript/8.%20String/03-String-Problems/04-string-immutability.md) | ✅ | 56 | What Happens Under the Hood |
 | `01-Core-JavaScript` | [05-lengthoflastword.md](01-Core-JavaScript/8.%20String/03-String-Problems/05-lengthoflastword.md) | ✅ | 70 | Code Analysis & Walkthrough |
@@ -2196,7 +2196,7 @@
 | `01-Core-JavaScript` | [02-option-2-sorting-approach-o-n-log.md](01-Core-JavaScript/8.%20String/03-String-Problems/26-areanagrams/02-option-2-sorting-approach-o-n-log.md) | ✅ | 103 | Option 2: Sorting Approach ($O(N \log N)$) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/03-String-Problems/26-areanagrams/README.md) | — | 11 | 26-areanagrams — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [27-compare.md](01-Core-JavaScript/8.%20String/03-String-Problems/27-compare.md) | ✅ | 148 | Compare |
-| `01-Core-JavaScript` | [28-string.md](01-Core-JavaScript/8.%20String/03-String-Problems/28-string.md) | ✅ | 185 | Part 1: String Mutation |
+| `01-Core-JavaScript` | [28-string.md](01-Core-JavaScript/8.%20String/03-String-Problems/28-string.md) | ✅ | 173 | Part 1: String Mutation |
 | `01-Core-JavaScript` | [29-generatepassphrase.md](01-Core-JavaScript/8.%20String/03-String-Problems/29-generatepassphrase.md) | ✅ | 156 | Complete JavaScript Implementation |
 | `01-Core-JavaScript` | [30-detectcapital.md](01-Core-JavaScript/8.%20String/03-String-Problems/30-detectcapital.md) | ✅ | 163 | Detectcapital |
 | `01-Core-JavaScript` | [31-string-to-words.md](01-Core-JavaScript/8.%20String/03-String-Problems/31-string-to-words.md) | ✅ | 122 | String To Words |
@@ -2222,7 +2222,7 @@
 | `01-Core-JavaScript` | [02-method-2-pure-greedy-reverse-substrings-no.md](01-Core-JavaScript/8.%20String/03-String-Problems/42-distringmatch/02-method-2-pure-greedy-reverse-substrings-no.md) | ✅ | 179 | Method 2: Pure Greedy / Reverse Substrings (No Stack) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/03-String-Problems/42-distringmatch/README.md) | — | 11 | 42-distringmatch — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [43-caseconversion.md](01-Core-JavaScript/8.%20String/03-String-Problems/43-caseconversion.md) | ✅ | 403 | Caseconversion |
-| `01-Core-JavaScript` | [44-parsequerystring.md](01-Core-JavaScript/8.%20String/03-String-Problems/44-parsequerystring.md) | ✅ | 555 | First Version (Using URLSearchParams) |
+| `01-Core-JavaScript` | [44-parsequerystring.md](01-Core-JavaScript/8.%20String/03-String-Problems/44-parsequerystring.md) | ✅ | 547 | First Version (Using URLSearchParams) |
 | `01-Core-JavaScript` | [45-strongpasswordcheckerii.md](01-Core-JavaScript/8.%20String/03-String-Problems/45-strongpasswordcheckerii.md) | ✅ | 606 | Strongpasswordcheckerii |
 | `01-Core-JavaScript` | [46-validatestringsinarray.md](01-Core-JavaScript/8.%20String/03-String-Problems/46-validatestringsinarray.md) | ✅ | 728 | Validatestringsinarray |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/8.%20String/03-String-Problems/47-faulty-keyboard/00-problem-statement.md) | ✅ | 353 | Problem Statement |
@@ -2233,7 +2233,7 @@
 | `01-Core-JavaScript` | [49-pasephonenumber.md](01-Core-JavaScript/8.%20String/03-String-Problems/49-pasephonenumber.md) | ✅ | 1,058 | Steps in parsePhoneNumber function |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/03-String-Problems/README.md) | — | 59 | String Problems |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/8.%20String/README.md) | ✅ | 84 | JavaScript Tutorial — Chapter 8B: Strings, Methods & Text Problems |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/9.%20Asynchronous/00-CHEAT-SHEET.md) | ✅ | 35 | Chapter 9: Callbacks, Promises, async/await & Timers — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/9.%20Asynchronous/00-CHEAT-SHEET.md) | ✅ | 37 | Chapter 9: Callbacks, Promises, async/await & Timers — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-asynchronous-functions.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/01-asynchronous-functions.md) | ✅ | 921 | Syntax & Core Rules |
 | `01-Core-JavaScript` | [02-print-hello-world-with-the-delay-of-three-seconds.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/02-print-hello-world-with-the-delay-of-three-seconds.md) | ✅ | 29 | Using setTimeout (Standard Callback) |
 | `01-Core-JavaScript` | [03-mouseenter-vs-mousehover.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/03-mouseenter-vs-mousehover.md) | — | 13 | mouseEnter vs mouseHover |
@@ -2244,23 +2244,23 @@
 | `01-Core-JavaScript` | [08-request-only-required.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/08-request-only-required.md) | — | 30 | Request Only Required Fields (Backend Payload Reduction) |
 | `01-Core-JavaScript` | [09-sequential-dependemcy.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/09-sequential-dependemcy.md) | ✅ | 61 | How to Execute Sequentially (Chained Dependencies) |
 | `01-Core-JavaScript` | [10-createpausablecounter.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/10-createpausablecounter.md) | ✅ | 113 | Implementation |
-| `01-Core-JavaScript` | [11-run-async-functions-in-parallel-sequence-result.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/11-run-async-functions-in-parallel-sequence-result.md) | ✅ | 141 | Batch Collection (Promise.all / Promise.allSettled) |
+| `01-Core-JavaScript` | [11-run-async-functions-in-parallel-sequence-result.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/11-run-async-functions-in-parallel-sequence-result.md) | ✅ | 133 | Batch Collection (Promise.all / Promise.allSettled) |
 | `01-Core-JavaScript` | [12-how-to-run-async-callbacks-sequentially-in-javascript.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/12-how-to-run-async-callbacks-sequentially-in-javascript.md) | ✅ | 155 | The Modern Way: Promisify + for...of Loop (Recommended) |
 | `01-Core-JavaScript` | [13-arallel-execution-vs-sequential-execution-in-async-js.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/13-arallel-execution-vs-sequential-execution-in-async-js.md) | ✅ | 126 | Comparison Overview |
 | `01-Core-JavaScript` | [14-module-graph-execution-deadlock.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/14-module-graph-execution-deadlock.md) | ✅ | 122 | Module Graph Execution Deadlock |
 | `01-Core-JavaScript` | [15-how-to-run-async-functions-in-parallel-efficiently.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/15-how-to-run-async-functions-in-parallel-efficiently.md) | ✅ | 113 | Small to Medium Workloads (< 20-50 tasks): Native Combinators |
 | `01-Core-JavaScript` | [16-for-await-of.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/16-for-await-of.md) | ✅ | 148 | How for await...of Works Under the Hood |
 | `01-Core-JavaScript` | [17-how-to-return-results-in-sequence-without-blocking.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/17-how-to-return-results-in-sequence-without-blocking.md) | ✅ | 165 | Pattern 1: Async Generator (Streams in Sequence) |
-| `01-Core-JavaScript` | [18-how-asynchronous-tasks-perform-in-javascript.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/18-how-asynchronous-tasks-perform-in-javascript.md) | ✅ | 148 | How Asynchronous Tasks Perform in JavaScript |
+| `01-Core-JavaScript` | [18-how-asynchronous-tasks-perform-in-javascript.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/18-how-asynchronous-tasks-perform-in-javascript.md) | ✅ | 144 | How Asynchronous Tasks Perform in JavaScript |
 | `01-Core-JavaScript` | [19-prevent-multiple-api-calls.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/19-prevent-multiple-api-calls.md) | ✅ | 128 | Disabling the Button During Request (Recommended for UI) |
-| `01-Core-JavaScript` | [20-taskrunner.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/20-taskrunner.md) | ✅ | 244 | Key Requirements |
+| `01-Core-JavaScript` | [20-taskrunner.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/20-taskrunner.md) | ✅ | 240 | Key Requirements |
 | `01-Core-JavaScript` | [21-to-prevent-redundant-api-calls.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/21-to-prevent-redundant-api-calls.md) | ✅ | 225 | The Industry Standard: React Query (TanStack Query) |
 | `01-Core-JavaScript` | [22-asynchronous-programming.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/22-asynchronous-programming.md) | ✅ | 356 | Implement Promise.any and Promise.allSettled |
 | `01-Core-JavaScript` | [23-async-and-defer.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/23-async-and-defer.md) | ✅ | 167 | async Attribute |
 | `01-Core-JavaScript` | [24-asynchronous-callbacks.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/24-asynchronous-callbacks.md) | ✅ | 455 | Synchronous vs. Asynchronous Callbacks |
 | `01-Core-JavaScript` | [25-asynccode.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/25-asynccode.md) | ✅ | 656 | 1. Synchronous vs Asynchronous Functions |
 | `01-Core-JavaScript` | [26-callapiwithpagination.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/26-callapiwithpagination.md) | ✅ | 836 | Problem Understanding: |
-| `01-Core-JavaScript` | [27-asynchronous.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/27-asynchronous.md) | ✅ | 1,519 | Working with Promises: resolve and reject in JavaScript |
+| `01-Core-JavaScript` | [27-asynchronous.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/27-asynchronous.md) | ✅ | 1,503 | Working with Promises: resolve and reject in JavaScript |
 | `01-Core-JavaScript` | [29-create-a-function-which-takes-call-backs-and-run-it-after.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/29-create-a-function-which-takes-call-backs-and-run-it-after.md) | ✅ | 40 | Using a Standard Callback |
 | `01-Core-JavaScript` | [30-run-async-functions-in-parallel-sequential-output.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/30-run-async-functions-in-parallel-sequential-output.md) | ✅ | 141 | Pattern 1: for await...of on Pre-Fired Promises (Direct & Clean) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/01-Callbacks-and-Fundamentals/README.md) | — | 40 | Callbacks and Fundamentals |
@@ -2272,12 +2272,12 @@
 | `01-Core-JavaScript` | [06-addtwopromises.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/06-addtwopromises.md) | ✅ | 24 | addTwoPromises |
 | `01-Core-JavaScript` | [07-when-do-you-use-promise-any-promise-all-promise-race-and.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/07-when-do-you-use-promise-any-promise-all-promise-race-and.md) | — | 35 | When do you use Promise.any, Promise.all, Promise.race, and Promise.allSettled? |
 | `01-Core-JavaScript` | [08-promisee-executor.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/08-promisee-executor.md) | — | 53 | promisee.executor |
-| `01-Core-JavaScript` | [09-batch.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/09-batch.md) | ✅ | 45 | batch |
+| `01-Core-JavaScript` | [09-batch.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/09-batch.md) | ✅ | 46 | batch |
 | `01-Core-JavaScript` | [10-promise-then-catch-order-matters.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/10-promise-then-catch-order-matters.md) | ✅ | 19 | promise-then-catch-order-matters |
 | `01-Core-JavaScript` | [11-promise-then-finally.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/11-promise-then-finally.md) | ✅ | 41 | promise-then-finally |
 | `01-Core-JavaScript` | [12-screnario.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/12-screnario.md) | — | 56 | screnario |
 | `01-Core-JavaScript` | [13-execute-promise-chaining-functions-in-sequence-without.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/13-execute-promise-chaining-functions-in-sequence-without.md) | ✅ | 65 | Execute Promise chaining Functions in Sequence without termination |
-| `01-Core-JavaScript` | [14-iff-async-await.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/14-iff-async-await.md) | ✅ | 58 | Explanation |
+| `01-Core-JavaScript` | [14-iff-async-await.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/14-iff-async-await.md) | ✅ | 54 | Explanation |
 | `01-Core-JavaScript` | [15-chainablepromise.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/15-chainablepromise.md) | ✅ | 84 | How can you combine method chaining with Promise.all to run steps concurrently in JavaScri |
 | `01-Core-JavaScript` | [16-promiseinsequence.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/16-promiseinsequence.md) | ✅ | 75 | Key Elements |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/17-how-do-you-limit-concurrent-executions-when-running-an/00-problem-statement.md) | — | 7 | Problem Statement |
@@ -2301,18 +2301,18 @@
 | `01-Core-JavaScript` | [31-allsettled.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/31-allsettled.md) | ✅ | 118 | Quick Comparison of Promise Combinators |
 | `01-Core-JavaScript` | [32-how-do-you-deduplicate-concurrent-in-flight-promise.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/32-how-do-you-deduplicate-concurrent-in-flight-promise.md) | ✅ | 174 | Implementation: Generic In-Flight Coalescer |
 | `01-Core-JavaScript` | [33-how-do-you-re-run-only-failed-tasks-from-promise.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/33-how-do-you-re-run-only-failed-tasks-from-promise.md) | ✅ | 161 | Implementation |
-| `01-Core-JavaScript` | [34-taskrunner.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/34-taskrunner.md) | ✅ | 408 | Asynchronous Task Runner with Concurrency Control |
+| `01-Core-JavaScript` | [34-taskrunner.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/34-taskrunner.md) | ✅ | 404 | Asynchronous Task Runner with Concurrency Control |
 | `01-Core-JavaScript` | [35-promisify.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/35-promisify.md) | ✅ | 203 | promisify |
 | `01-Core-JavaScript` | [36-promises2.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/36-promises2.md) | ✅ | 503 | The image shows a Promise Polyfill Test Suite with 18 test cases covering: |
 | `01-Core-JavaScript` | [37-apiwrapperwithretry.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/37-apiwrapperwithretry.md) | ✅ | 440 | Implement a Timeout-Based API Wrapper with Optional Retry |
 | `01-Core-JavaScript` | [38-how-do-you-add-token-bucket-rate-limiting-to-a-priority.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/38-how-do-you-add-token-bucket-rate-limiting-to-a-priority.md) | ✅ | 244 | Implementation: PriorityRateLimitedQueue |
 | `01-Core-JavaScript` | [39-scenarios.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/39-scenarios.md) | ✅ | 316 | 1. Promise.all — Does rejection cancel remaining promises? |
-| `01-Core-JavaScript` | [40-promise1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/40-promise1.md) | ✅ | 219 | Code Example |
+| `01-Core-JavaScript` | [40-promise1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/40-promise1.md) | ✅ | 203 | Code Example |
 | `01-Core-JavaScript` | [41-asyncawait-vs-promise.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/41-asyncawait-vs-promise.md) | ✅ | 328 | Core Comparison |
 | `01-Core-JavaScript` | [42-product-of-array-except-self.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/42-product-of-array-except-self.md) | ✅ | 510 | Product Of Array Except Self |
 | `01-Core-JavaScript` | [43-asynchronous-promises.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/43-asynchronous-promises.md) | ✅ | 384 | The 3 States of a Promise |
 | `01-Core-JavaScript` | [44-running-asynchronous-tasks-in-parallel.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/44-running-asynchronous-tasks-in-parallel.md) | ✅ | 339 | Sequential vs. Parallel Execution |
-| `01-Core-JavaScript` | [45-promise.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/45-promise.md) | ✅ | 965 | promise |
+| `01-Core-JavaScript` | [45-promise.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/45-promise.md) | ✅ | 966 | promise |
 | `01-Core-JavaScript` | [46-how-can-i-use-an-es6-proxy-to-create-an-asynchronous.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/46-how-can-i-use-an-es6-proxy-to-create-an-asynchronous.md) | ✅ | 168 | Implementation |
 | `01-Core-JavaScript` | [47-show-how-to-implement-promise-allsettled-promise-race-and.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/47-show-how-to-implement-promise-allsettled-promise-race-and.md) | ✅ | 182 | Implementation |
 | `01-Core-JavaScript` | [48-implement-an-abortcontroller-cancellation-pattern-across.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/48-implement-an-abortcontroller-cancellation-pattern-across.md) | ✅ | 194 | Implementation: Cancelable Async Queue |
@@ -2322,10 +2322,10 @@
 | `01-Core-JavaScript` | [52-interview.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/52-interview.md) | ✅ | 22 | Explain how promises can be chained in JavaScript |
 | `01-Core-JavaScript` | [53-output.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/53-output.md) | ✅ | 111 | Output Problems: The Event Loop & Promises |
 | `01-Core-JavaScript` | [54-thiscontextquiz.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/54-thiscontextquiz.md) | ✅ | 240 | Thiscontextquiz |
-| `01-Core-JavaScript` | [55-javascript-promise-interview-preparation-roadmap-alt.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/55-javascript-promise-interview-preparation-roadmap-alt.md) | ✅ | 2,918 | JavaScript Promise – Interview Preparation Roadmap |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/AutoSuggestionBox/01-search-with-autosuggestion/00-problem-statement.md) | ✅ | 1,202 | The problem statement reads as: |
+| `01-Core-JavaScript` | [55-javascript-promise-interview-preparation-roadmap-alt.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/55-javascript-promise-interview-preparation-roadmap-alt.md) | ✅ | 2,914 | JavaScript Promise – Interview Preparation Roadmap |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/AutoSuggestionBox/01-search-with-autosuggestion/00-problem-statement.md) | ✅ | 1,173 | The problem statement reads as: |
 | `01-Core-JavaScript` | [01-solution-1-prevent-default-on-pointerdown.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/AutoSuggestionBox/01-search-with-autosuggestion/01-solution-1-prevent-default-on-pointerdown.md) | ✅ | 15 | Solution 1: Prevent default on pointerdown |
-| `01-Core-JavaScript` | [02-solution-2-use-focusout-and-relatedtarget.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/AutoSuggestionBox/01-search-with-autosuggestion/02-solution-2-use-focusout-and-relatedtarget.md) | ✅ | 735 | Solution 2: Use focusout and relatedTarget |
+| `01-Core-JavaScript` | [02-solution-2-use-focusout-and-relatedtarget.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/AutoSuggestionBox/01-search-with-autosuggestion/02-solution-2-use-focusout-and-relatedtarget.md) | ✅ | 723 | Solution 2: Use focusout and relatedTarget |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/AutoSuggestionBox/01-search-with-autosuggestion/README.md) | — | 11 | 01-search-with-autosuggestion — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [01-delayall.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/delayAll/01-delayall.md) | ✅ | 196 | Delayall |
 | `01-Core-JavaScript` | [01-promise-order.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/ExecutionOrderDemo/01-promise-order.md) | ✅ | 540 | Promise Order |
@@ -2337,53 +2337,53 @@
 | `01-Core-JavaScript` | [4.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/output/4.md) | ✅ | 213 | 4.md&#x20;– Promise Multiple Resolve and Reject Calls |
 | `01-Core-JavaScript` | [5.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/output/5.md) | ✅ | 180 | 5.md&#x20;– Synchronous Error vs Promise Rejection |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/output/README.md) | — | 15 | output |
-| `01-Core-JavaScript` | [01-pausesleep.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/pauseFunction/01-pausesleep.md) | ✅ | 740 | Implement a function that pauses for a specified duration before resuming execution |
+| `01-Core-JavaScript` | [01-pausesleep.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/pauseFunction/01-pausesleep.md) | ✅ | 702 | pauseSleep.md – Implement Sleep / Pause Function in JavaScript |
 | `01-Core-JavaScript` | [01-promise-then-callbacks-ii.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Chain/01-promise-then-callbacks-ii.md) | ✅ | 621 | Promise Then Callbacks Ii |
-| `01-Core-JavaScript` | [02-promise-then-callbacks.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Chain/02-promise-then-callbacks.md) | ✅ | 691 | Promise.resolve(1) |
-| `01-Core-JavaScript` | [01-design.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Pool/01-design.md) | ✅ | 45 | design |
-| `01-Core-JavaScript` | [02-promisepool.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Pool/02-promisepool.md) | ✅ | 206 | PromisePool |
+| `01-Core-JavaScript` | [02-promise-then-callbacks.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Chain/02-promise-then-callbacks.md) | ✅ | 667 | Promise.resolve(1) |
+| `01-Core-JavaScript` | [01-design.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Pool/01-design.md) | ✅ | 46 | design |
+| `01-Core-JavaScript` | [02-promisepool.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise%20Pool/02-promisepool.md) | ✅ | 207 | PromisePool |
 | `01-Core-JavaScript` | [promise-comparisons-and-async-deep-dive.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise-comparisons-and-async-deep-dive.md) | ✅ | 1,828 | Promise.all vs Promise.allSettled |
-| `01-Core-JavaScript` | [01-4.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/01-4.md) | ✅ | 15 | const p1 = new Promise((resolve) => setTimeout(resolve, 100, 100)); |
-| `01-Core-JavaScript` | [02-6.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/02-6.md) | ✅ | 26 | Promise.all = (promises) => { |
-| `01-Core-JavaScript` | [03-8.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/03-8.md) | ✅ | 26 | function all(promises) { |
-| `01-Core-JavaScript` | [04-9.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/04-9.md) | ✅ | 30 | function all(promises) { |
-| `01-Core-JavaScript` | [05-5.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/05-5.md) | ✅ | 35 | const axios = require("axios"); |
-| `01-Core-JavaScript` | [06-read-faqs-section-on-the-left-for-more-information-on.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/06-read-faqs-section-on-the-left-for-more-information-on.md) | ✅ | 38 | Read FAQs section on the left for more information on how to use the editor |
-| `01-Core-JavaScript` | [07-2.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/07-2.md) | ✅ | 50 | @param {Array} iterable |
-| `01-Core-JavaScript` | [08-asyncawait.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/08-asyncawait.md) | ✅ | 72 | asyncAwait |
-| `01-Core-JavaScript` | [09-1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/09-1.md) | ✅ | 75 | 09-1 |
-| `01-Core-JavaScript` | [10-index.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/10-index.md) | ✅ | 143 | index |
-| `01-Core-JavaScript` | [11-user-implement-custom-promise-all.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/11-user-implement-custom-promise-all.md) | ✅ | 58 | /User Implement custom promise.all  / |
-| `01-Core-JavaScript` | [12-outputbased.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/12-outputbased.md) | ✅ | 165 | outputBased |
+| `01-Core-JavaScript` | [01-4.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/01-4.md) | ✅ | 16 | const p1 = new Promise((resolve) => setTimeout(resolve, 100, 100)); |
+| `01-Core-JavaScript` | [02-6.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/02-6.md) | ✅ | 27 | Promise.all = (promises) => { |
+| `01-Core-JavaScript` | [03-8.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/03-8.md) | ✅ | 27 | function all(promises) { |
+| `01-Core-JavaScript` | [04-9.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/04-9.md) | ✅ | 31 | function all(promises) { |
+| `01-Core-JavaScript` | [05-5.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/05-5.md) | ✅ | 36 | const axios = require("axios"); |
+| `01-Core-JavaScript` | [06-read-faqs-section-on-the-left-for-more-information-on.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/06-read-faqs-section-on-the-left-for-more-information-on.md) | ✅ | 39 | Read FAQs section on the left for more information on how to use the editor |
+| `01-Core-JavaScript` | [07-2.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/07-2.md) | ✅ | 51 | @param {Array} iterable |
+| `01-Core-JavaScript` | [08-asyncawait.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/08-asyncawait.md) | ✅ | 73 | asyncAwait |
+| `01-Core-JavaScript` | [09-1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/09-1.md) | ✅ | 76 | 09-1 |
+| `01-Core-JavaScript` | [10-index.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/10-index.md) | ✅ | 144 | index |
+| `01-Core-JavaScript` | [11-user-implement-custom-promise-all.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/11-user-implement-custom-promise-all.md) | ✅ | 59 | /User Implement custom promise.all  / |
+| `01-Core-JavaScript` | [12-outputbased.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/12-outputbased.md) | ✅ | 166 | outputBased |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/README.md) | — | 26 | promise.all |
-| `01-Core-JavaScript` | [01-trendingstocks.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/trendingStocks/01-trendingstocks.md) | ✅ | 46 | trendingStocks |
+| `01-Core-JavaScript` | [01-trendingstocks.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.all/trendingStocks/01-trendingstocks.md) | ✅ | 47 | trendingStocks |
 | `01-Core-JavaScript` | [01-allsettled.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.allSettled/01-allsettled.md) | ✅ | 261 | allSettled |
 | `01-Core-JavaScript` | [01-index.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.any/01-index.md) | ✅ | 236 | index |
-| `01-Core-JavaScript` | [02-output.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.any/02-output.md) | ✅ | 51 | output |
-| `01-Core-JavaScript` | [01-promise-finally.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/01-promise-finally.md) | ✅ | 21 | promise.finally |
-| `01-Core-JavaScript` | [02-edgetest.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/02-edgetest.md) | ✅ | 52 | edgeTest |
-| `01-Core-JavaScript` | [03-test.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/03-test.md) | ✅ | 58 | test |
-| `01-Core-JavaScript` | [04-1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/04-1.md) | ✅ | 249 | Promise.prototype.finally = function (callback) { |
+| `01-Core-JavaScript` | [02-output.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.any/02-output.md) | ✅ | 52 | output |
+| `01-Core-JavaScript` | [01-promise-finally.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/01-promise-finally.md) | ✅ | 22 | promise.finally |
+| `01-Core-JavaScript` | [02-edgetest.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/02-edgetest.md) | ✅ | 53 | edgeTest |
+| `01-Core-JavaScript` | [03-test.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/03-test.md) | ✅ | 59 | test |
+| `01-Core-JavaScript` | [04-1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.Finally/04-1.md) | ✅ | 250 | Promise.prototype.finally = function (callback) { |
 | `01-Core-JavaScript` | [01-promisemerge.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.merge/01-promisemerge.md) | — | 4 | promiseMerge.md |
-| `01-Core-JavaScript` | [02-promise-merge.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.merge/02-promise-merge.md) | ✅ | 190 | promise.merge |
-| `01-Core-JavaScript` | [1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/1.md) | ✅ | 35 | function race(arr) { |
-| `01-Core-JavaScript` | [2.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/2.md) | ✅ | 20 | function race(arr) { |
-| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/3.md) | ✅ | 20 | function race(arr) { |
-| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/4.md) | ✅ | 17 | function race(arr) { |
-| `01-Core-JavaScript` | [5.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/5.md) | ✅ | 17 | function race(arr) { |
-| `01-Core-JavaScript` | [index.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/index.md) | ✅ | 29 | index |
-| `01-Core-JavaScript` | [promiseRace.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/promiseRace.md) | ✅ | 39 | promiseRace |
+| `01-Core-JavaScript` | [02-promise-merge.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.merge/02-promise-merge.md) | ✅ | 192 | promise.merge |
+| `01-Core-JavaScript` | [1.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/1.md) | ✅ | 36 | function race(arr) { |
+| `01-Core-JavaScript` | [2.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/2.md) | ✅ | 21 | function race(arr) { |
+| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/3.md) | ✅ | 21 | function race(arr) { |
+| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/4.md) | ✅ | 18 | function race(arr) { |
+| `01-Core-JavaScript` | [5.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/5.md) | ✅ | 18 | function race(arr) { |
+| `01-Core-JavaScript` | [index.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/index.md) | ✅ | 30 | index |
+| `01-Core-JavaScript` | [promiseRace.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/promiseRace.md) | ✅ | 40 | promiseRace |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/promise.race/README.md) | — | 17 | promise.race |
-| `01-Core-JavaScript` | [01-promise-reject.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.reject/01-promise-reject.md) | ✅ | 47 | promise.reject |
+| `01-Core-JavaScript` | [01-promise-reject.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.reject/01-promise-reject.md) | ✅ | 48 | promise.reject |
 | `01-Core-JavaScript` | [02-how-ro-handle-data-if-promice-rejected.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.reject/02-how-ro-handle-data-if-promice-rejected.md) | ✅ | 123 | Using .catch() with a Promise |
-| `01-Core-JavaScript` | [01-promise-resolve.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.resolve/01-promise-resolve.md) | ✅ | 30 | promise.resolve |
+| `01-Core-JavaScript` | [01-promise-resolve.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promise.resolve/01-promise-resolve.md) | ✅ | 31 | promise.resolve |
 | `01-Core-JavaScript` | [01-await.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/Promises%20and%20async/01-await.md) | ✅ | 221 | Syntax |
-| `01-Core-JavaScript` | [01-promisewithtimeout.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/PromiseWithTimeoutDemo/01-promisewithtimeout.md) | ✅ | 32 | promiseWithTimeout |
+| `01-Core-JavaScript` | [01-promisewithtimeout.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/PromiseWithTimeoutDemo/01-promisewithtimeout.md) | ✅ | 33 | promiseWithTimeout |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/README.md) | — | 69 | Promises |
 | `01-Core-JavaScript` | [01-resolve-promise-after-amount-of-time.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/resolve%20Promise%20after%20time/01-resolve-promise-after-amount-of-time.md) | ✅ | 16 | resolve-promise-after-amount-of-time |
 | `01-Core-JavaScript` | [01-promise-retry.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/retry/01-promise-retry.md) | — | 4 | Promise retry.md |
-| `01-Core-JavaScript` | [02-retries-promises-n-number-of-times-with-a-delay-between.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/retry/02-retries-promises-n-number-of-times-with-a-delay-between.md) | ✅ | 158 | retries promises N number of times with a delay between each call |
-| `01-Core-JavaScript` | [01-async-await-with-foreach-loop.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/01-async-await-with-foreach-loop.md) | ✅ | 53 | async-await-with-foreach-loop |
+| `01-Core-JavaScript` | [02-retries-promises-n-number-of-times-with-a-delay-between.md](01-Core-JavaScript/9.%20Asynchronous/02-Promises/retry/02-retries-promises-n-number-of-times-with-a-delay-between.md) | ✅ | 159 | retries promises N number of times with a delay between each call |
+| `01-Core-JavaScript` | [01-async-await-with-foreach-loop.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/01-async-await-with-foreach-loop.md) | ✅ | 54 | async-await-with-foreach-loop |
 | `01-Core-JavaScript` | [02-xhr.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/02-xhr.md) | ✅ | 70 | Here's how you can make an asynchronous XMLHttpRequest (XHR) to get data from the server a |
 | `01-Core-JavaScript` | [03-async-toplevel.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/03-async-toplevel.md) | ✅ | 123 | Example with top-level await |
 | `01-Core-JavaScript` | [04-the-original-source-code.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/04-the-original-source-code.md) | ✅ | 161 | The Original Source Code |
@@ -2392,9 +2392,9 @@
 | `01-Core-JavaScript` | [07-async-reject-function.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/07-async-reject-function.md) | ✅ | 216 | async reject function |
 | `01-Core-JavaScript` | [08-asyncfetch.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/08-asyncfetch.md) | ✅ | 426 | Basic Async Fetcher |
 | `01-Core-JavaScript` | [09-handling-race-conditions-in-javascript.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/09-handling-race-conditions-in-javascript.md) | ✅ | 240 | Handling Race Conditions in JavaScript |
-| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/10-async-return/00-problem-statement.md) | ✅ | 233 | Code Breakdown |
+| `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/10-async-return/00-problem-statement.md) | ✅ | 225 | Code Breakdown |
 | `01-Core-JavaScript` | [01-option-1-using-await-inside-an-async.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/10-async-return/01-option-1-using-await-inside-an-async.md) | ✅ | 13 | Option 1: Using await inside an async function |
-| `01-Core-JavaScript` | [02-option-2-using-then-to-handle-the.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/10-async-return/02-option-2-using-then-to-handle-the.md) | ✅ | 143 | Option 2: Using .then() to handle the resolved value |
+| `01-Core-JavaScript` | [02-option-2-using-then-to-handle-the.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/10-async-return/02-option-2-using-then-to-handle-the.md) | ✅ | 139 | Option 2: Using .then() to handle the resolved value |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/10-async-return/README.md) | — | 11 | 10-async-return — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [11-renameextensition.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/11-renameextensition.md) | ✅ | 690 | What the code does |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/12-asyncsequence/00-problem-statement.md) | — | 21 | Key Points |
@@ -2405,9 +2405,9 @@
 | `01-Core-JavaScript` | [13-asyncparallel.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/13-asyncparallel.md) | ✅ | 804 | Key Requirements |
 | `01-Core-JavaScript` | [14-asyncrace.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/14-asyncrace.md) | ✅ | 1,289 | Requirements |
 | `01-Core-JavaScript` | [15-async-array-loops.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/15-async-array-loops.md) | ✅ | 1,464 | 1. Using for or for...of Loop with await |
-| `01-Core-JavaScript` | [16-interview.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/16-interview.md) | ✅ | 15 | Explain how async and await work in JavaScript |
+| `01-Core-JavaScript` | [16-interview.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/16-interview.md) | ✅ | 16 | Explain how async and await work in JavaScript |
 | `01-Core-JavaScript` | [01-example.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/AsyncRequestQueue/01-example.md) | ✅ | 19 | example |
-| `01-Core-JavaScript` | [02-index.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/AsyncRequestQueue/02-index.md) | ✅ | 217 | AsyncRequestQueue Class |
+| `01-Core-JavaScript` | [02-index.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/AsyncRequestQueue/02-index.md) | ✅ | 213 | AsyncRequestQueue Class |
 | `01-Core-JavaScript` | [01-dependent-async-tasks-executor.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/Dependent%20async%20tasks%20executor/01-dependent-async-tasks-executor.md) | ✅ | 132 | Dependent async tasks executor |
 | `01-Core-JavaScript` | [01-example.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/Execute%20N%20async%20tasks%20in%20a%20race%20condition/01-example.md) | ✅ | 26 | example |
 | `01-Core-JavaScript` | [02-execute-n-async-tasks-in-a-race-condition.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/Execute%20N%20async%20tasks%20in%20a%20race%20condition/02-execute-n-async-tasks-in-a-race-condition.md) | ✅ | 186 | Race Condition with Tasks (Simple Example) |
@@ -2419,9 +2419,9 @@
 | `01-Core-JavaScript` | [02-fetchwithautoretry.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/fetchWithAutoRetry/02-fetchwithautoretry.md) | ✅ | 219 | First Implementation (Recursive with async/await): |
 | `01-Core-JavaScript` | [01-example.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/fetchWithTimeOut/01-example.md) | ✅ | 27 | example |
 | `01-Core-JavaScript` | [02-fetchwithtimeout.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/fetchWithTimeOut/02-fetchwithtimeout.md) | ✅ | 139 | Explanation of the Code: |
-| `01-Core-JavaScript` | [01-maplimit-async.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/mapLimitAsync/01-maplimit-async.md) | ✅ | 175 | Here's how to implement the mapLimit function |
+| `01-Core-JavaScript` | [01-maplimit-async.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/mapLimitAsync/01-maplimit-async.md) | ✅ | 168 | Here's how to implement the mapLimit function |
 | `01-Core-JavaScript` | [01-example.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/mapSeriesAsync/01-example.md) | ✅ | 32 | example |
-| `01-Core-JavaScript` | [02-mapseriesasync.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/mapSeriesAsync/02-mapseriesasync.md) | ✅ | 195 | Key Requirements: |
+| `01-Core-JavaScript` | [02-mapseriesasync.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/mapSeriesAsync/02-mapseriesasync.md) | ✅ | 187 | Key Requirements: |
 | `01-Core-JavaScript` | [01-example.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/N%20Asyc%20Task%20in%20Series/01-example.md) | ✅ | 38 | example |
 | `01-Core-JavaScript` | [02-n-asyc-task-in-series.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/N%20Asyc%20Task%20in%20Series/02-n-asyc-task-in-series.md) | ✅ | 224 | Run tasks in series using async/await: |
 | `01-Core-JavaScript` | [1.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/Output/1.md) | — | 20 | const work = () => { |
@@ -2437,7 +2437,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/README.md) | — | 30 | Async Await |
 | `01-Core-JavaScript` | [01-syncvsasync.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/sync%20vs%20async/01-syncvsasync.md) | ✅ | 162 | What are Async and Sync Operations in JavaScript? |
 | `01-Core-JavaScript` | [01-exmaple.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/timeLimit/01-exmaple.md) | ✅ | 37 | exmaple |
-| `01-Core-JavaScript` | [02-timelimitedasyncfunction.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/timeLimit/02-timelimitedasyncfunction.md) | ✅ | 260 | Implementation of timeLimit |
+| `01-Core-JavaScript` | [02-timelimitedasyncfunction.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/timeLimit/02-timelimitedasyncfunction.md) | ✅ | 256 | Implementation of timeLimit |
 | `01-Core-JavaScript` | [01-await-and-how-does-it-work.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/What%20is%20async/01-await-and-how-does-it-work.md) | ✅ | 84 | await and How does it work |
 | `01-Core-JavaScript` | [02-async-programming-approches.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/What%20is%20async/02-async-programming-approches.md) | ✅ | 82 | Callback Approach |
 | `01-Core-JavaScript` | [03-top-level-await.md](01-Core-JavaScript/9.%20Asynchronous/03-Async-Await/What%20is%20async/03-top-level-await.md) | ✅ | 52 | Advantages of Top-Level await |
@@ -2454,16 +2454,16 @@
 | `01-Core-JavaScript` | [02-method-2-using-recursive-settimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/02-print-numbers-from-10-to-1-with-a-delay-of-one-second/02-method-2-using-recursive-settimeout.md) | ✅ | 21 | Method 2: Using Recursive setTimeout |
 | `01-Core-JavaScript` | [03-method-3-using-async-await-and-promises.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/02-print-numbers-from-10-to-1-with-a-delay-of-one-second/03-method-3-using-async-await-and-promises.md) | ✅ | 18 | Method 3: Using async/await and Promises |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/02-print-numbers-from-10-to-1-with-a-delay-of-one-second/README.md) | — | 12 | 02-print-numbers-from-10-to-1-with-a-delay-of-one-second — Multiple Solutions (3 Approache |
-| `01-Core-JavaScript` | [03-timeout-cancellation.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/03-timeout-cancellation.md) | ✅ | 135 | Timeout Cancellation |
+| `01-Core-JavaScript` | [03-timeout-cancellation.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/03-timeout-cancellation.md) | ✅ | 131 | Timeout Cancellation |
 | `01-Core-JavaScript` | [04-pause.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/04-pause.md) | ✅ | 92 | The pause Function: |
-| `01-Core-JavaScript` | [05-interval-cancellation.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/05-interval-cancellation.md) | ✅ | 148 | Interval Cancellation |
+| `01-Core-JavaScript` | [05-interval-cancellation.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/05-interval-cancellation.md) | ✅ | 144 | Interval Cancellation |
 | `01-Core-JavaScript` | [06-sleep.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/06-sleep.md) | ✅ | 89 | How to Create a Sleep Function: |
-| `01-Core-JavaScript` | [07-promises-vs-settimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/07-promises-vs-settimeout.md) | ✅ | 122 | Core Difference: Microtasks vs. Macrotasks |
+| `01-Core-JavaScript` | [07-promises-vs-settimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/07-promises-vs-settimeout.md) | ✅ | 118 | Core Difference: Microtasks vs. Macrotasks |
 | `01-Core-JavaScript` | [08-faketimer.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/08-faketimer.md) | ✅ | 99 | Issues and Fixes |
 | `01-Core-JavaScript` | [09-1.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/09-1.md) | ✅ | 139 | / ========================================================================== |
 | `01-Core-JavaScript` | [10-resumableinterval.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/10-resumableinterval.md) | ✅ | 196 | Code Breakdown |
-| `01-Core-JavaScript` | [11-settimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/11-settimeout.md) | ✅ | 320 | First Snippet: Changing the Function Inside setTimeout |
-| `01-Core-JavaScript` | [12-pausetimer.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/12-pausetimer.md) | ✅ | 422 | Code Breakdown |
+| `01-Core-JavaScript` | [11-settimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/11-settimeout.md) | ✅ | 296 | First Snippet: Changing the Function Inside setTimeout |
+| `01-Core-JavaScript` | [12-pausetimer.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/12-pausetimer.md) | ✅ | 418 | Code Breakdown |
 | `01-Core-JavaScript` | [13-cancelinterval.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/13-cancelinterval.md) | ✅ | 882 | Explanation of the Code: |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/14-create-an-interval/00-problem-statement.md) | ✅ | 955 | Key Points |
 | `01-Core-JavaScript` | [01-solution-1-track-active-timers.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/14-create-an-interval/01-solution-1-track-active-timers.md) | — | 9 | Solution 1: Track active timers |
@@ -2473,10 +2473,10 @@
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/15-clearalltimeout/00-problem-statement.md) | — | 7 | Problem Statement |
 | `01-Core-JavaScript` | [01-solution-1-using-set-to-track-timers.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/15-clearalltimeout/01-solution-1-using-set-to-track-timers.md) | ✅ | 46 | Solution 1: Using Set to Track Timers |
 | `01-Core-JavaScript` | [02-solution-2-using-array-to-track-timer.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/15-clearalltimeout/02-solution-2-using-array-to-track-timer.md) | ✅ | 30 | Solution 2: Using Array to Track Timer IDs |
-| `01-Core-JavaScript` | [03-solution-3-using-a-global-array-to.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/15-clearalltimeout/03-solution-3-using-a-global-array-to.md) | ✅ | 1,174 | Solution 3: Using a Global Array to Track Timers |
+| `01-Core-JavaScript` | [03-solution-3-using-a-global-array-to.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/15-clearalltimeout/03-solution-3-using-a-global-array-to.md) | ✅ | 1,170 | Solution 3: Using a Global Array to Track Timers |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/15-clearalltimeout/README.md) | — | 12 | 15-clearalltimeout — Multiple Solutions (3 Approaches) |
 | `01-Core-JavaScript` | [16-cancellable.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/16-cancellable.md) | ✅ | 1,460 | Key Points to Consider |
-| `01-Core-JavaScript` | [17-canceltimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/17-canceltimeout.md) | ✅ | 1,797 | function mySetTimeout(callback, delay) { |
+| `01-Core-JavaScript` | [17-canceltimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/17-canceltimeout.md) | ✅ | 1,781 | function mySetTimeout(callback, delay) { |
 | `01-Core-JavaScript` | [18-interview.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/18-interview.md) | ✅ | 436 | JavaScript Timers & Event Loop Masterclass |
 | `01-Core-JavaScript` | [01-asynccodebysettimeout.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/asyncCodeBySetTimeOut/01-asynccodebysettimeout.md) | ✅ | 32 | asyncCodeBySetTimeOut |
 | `01-Core-JavaScript` | [01-cancellable.md](01-Core-JavaScript/9.%20Asynchronous/04-Timers-and-Timeouts/Cancellable%20Interval/01-cancellable.md) | ✅ | 29 | Cancellable |
@@ -2519,7 +2519,7 @@
 | `01-Core-JavaScript` | [16-lazyman.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/16-lazyman.md) | ✅ | 278 | Lazyman |
 | `01-Core-JavaScript` | [17-how-do-you-add-global-abortcontroller-support-to-an.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/17-how-do-you-add-global-abortcontroller-support-to-an.md) | ✅ | 206 | Implementation |
 | `01-Core-JavaScript` | [18-for-a-logged-in-user-the-absolute-best-practic.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/18-for-a-logged-in-user-the-absolute-best-practic.md) | ✅ | 205 | Backend Database (The Source of Truth) |
-| `01-Core-JavaScript` | [19-middlewaresystem.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/19-middlewaresystem.md) | ✅ | 351 | Plan |
+| `01-Core-JavaScript` | [19-middlewaresystem.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/19-middlewaresystem.md) | ✅ | 347 | Plan |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/20-mockserver/00-problem-statement.md) | ✅ | 133 | Random Boolean Generator (getRandomBool) |
 | `01-Core-JavaScript` | [01-approach-1-node-js-express-mock-server.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/20-mockserver/01-approach-1-node-js-express-mock-server.md) | ✅ | 107 | Approach 1: Node.js Express Mock Server |
 | `01-Core-JavaScript` | [02-approach-2-mock-service-worker-msw-for.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/20-mockserver/02-approach-2-mock-service-worker-msw-for.md) | ✅ | 41 | Approach 2: Mock Service Worker (MSW) for Client-Side Testing |
@@ -2535,7 +2535,7 @@
 | `01-Core-JavaScript` | [26-how-do-you-implement-an-lfu-least-frequently-used-cache.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/26-how-do-you-implement-an-lfu-least-frequently-used-cache.md) | ✅ | 170 | Implementation |
 | `01-Core-JavaScript` | [27-how-do-you-implement-cancellation-with-abortcontroller.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/27-how-do-you-implement-cancellation-with-abortcontroller.md) | ✅ | 160 | Implementation: The Abort-Aware Async Generator |
 | `01-Core-JavaScript` | [28-how-do-you-implement-a-stale-while-revalidate-swr-caching.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/28-how-do-you-implement-a-stale-while-revalidate-swr-caching.md) | ✅ | 184 | Key State Transitions |
-| `01-Core-JavaScript` | [29-how-do-you-implement-the-stale-while-revalidate-swr.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/29-how-do-you-implement-the-stale-while-revalidate-swr.md) | ✅ | 208 | Implementation |
+| `01-Core-JavaScript` | [29-how-do-you-implement-the-stale-while-revalidate-swr.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/29-how-do-you-implement-the-stale-while-revalidate-swr.md) | ✅ | 204 | Implementation |
 | `01-Core-JavaScript` | [30-how-do-you-add-an-abortcontroller-cancellation-pattern-to.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/30-how-do-you-add-an-abortcontroller-cancellation-pattern-to.md) | ✅ | 218 | Implementation: CancelableConcurrentQueue |
 | `01-Core-JavaScript` | [31-how-do-you-implement-an-async-in-memory-cache-that.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/31-how-do-you-implement-an-async-in-memory-cache-that.md) | ✅ | 134 | Implementation |
 | `01-Core-JavaScript` | [32-how-do-you-implement-an-in-memory-cache-with-time-to-live.md](01-Core-JavaScript/9.%20Asynchronous/05-Scheduling-Caching-and-Abort/32-how-do-you-implement-an-in-memory-cache-with-time-to-live.md) | ✅ | 167 | Implementation (Hybrid: Passive + Periodic Active Sweep) |
@@ -2545,7 +2545,7 @@
 | `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/94-Language-Core-and-Patterns/00-CHEAT-SHEET.md) | — | 15 | Language Core, Strict Mode, Errors & Patterns — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-how-do-you-iterate-over-object-properties-and-array-items.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/01-how-do-you-iterate-over-object-properties-and-array-items.md) | ✅ | 98 | Iterating Over Array Items |
 | `01-Core-JavaScript` | [02-what-happen-if-the-keys-are-same-and-we-have-to-concate.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/02-what-happen-if-the-keys-are-same-and-we-have-to-concate.md) | ✅ | 108 | Default Overwriting Behavior |
-| `01-Core-JavaScript` | [03-swap-key-value.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/03-swap-key-value.md) | ✅ | 159 | Problem statement |
+| `01-Core-JavaScript` | [03-swap-key-value.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/03-swap-key-value.md) | ✅ | 151 | Problem statement |
 | `01-Core-JavaScript` | [04-switch.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/04-switch.md) | ✅ | 157 | Code Breakdown |
 | `01-Core-JavaScript` | [05-how-do-i-convert-javascript-objects-into-maps-to-handle.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/05-how-do-i-convert-javascript-objects-into-maps-to-handle.md) | ✅ | 163 | Converting Objects to Maps and Vice Versa |
 | `01-Core-JavaScript` | [06-empty-vs-undefined.md](01-Core-JavaScript/94-Language-Core-and-Patterns/data-structures-and-objects/06-empty-vs-undefined.md) | ✅ | 113 | The Code Output Answer |
@@ -2568,7 +2568,7 @@
 | `01-Core-JavaScript` | [07-javascript-proxy.md](01-Core-JavaScript/94-Language-Core-and-Patterns/design-patterns-and-oop/07-javascript-proxy.md) | ✅ | 612 | Syntax & Core Terminology |
 | `01-Core-JavaScript` | [08-oop-concepts-in-javascript.md](01-Core-JavaScript/94-Language-Core-and-Patterns/design-patterns-and-oop/08-oop-concepts-in-javascript.md) | ✅ | 920 | Classes and Objects in JavaScript |
 | `01-Core-JavaScript` | [09-modular-pattern-in-js.md](01-Core-JavaScript/94-Language-Core-and-Patterns/design-patterns-and-oop/09-modular-pattern-in-js.md) | ✅ | 323 | IIFE (Immediately Invoked Function Expression) |
-| `01-Core-JavaScript` | [10-what-are-all-the-different-javascript-design-patterns.md](01-Core-JavaScript/94-Language-Core-and-Patterns/design-patterns-and-oop/10-what-are-all-the-different-javascript-design-patterns.md) | ✅ | 1,646 | 1. Creational Design Patterns |
+| `01-Core-JavaScript` | [10-what-are-all-the-different-javascript-design-patterns.md](01-Core-JavaScript/94-Language-Core-and-Patterns/design-patterns-and-oop/10-what-are-all-the-different-javascript-design-patterns.md) | ✅ | 1,642 | 1. Creational Design Patterns |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/94-Language-Core-and-Patterns/design-patterns-and-oop/README.md) | — | 20 | design patterns and oop |
 | `01-Core-JavaScript` | [01-syntax-error.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/01-syntax-error.md) | ✅ | 117 | Missing or Mismatched Brackets and Parentheses |
 | `01-Core-JavaScript` | [02-logical-errors.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/02-logical-errors.md) | ✅ | 29 | Logical Errors |
@@ -2578,7 +2578,7 @@
 | `01-Core-JavaScript` | [06-range-errors.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/06-range-errors.md) | ✅ | 100 | Infinite Recursion (Maximum Call Stack Exceeded) |
 | `01-Core-JavaScript` | [07-improve-application-wide-error-handling-rethrowing.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/07-improve-application-wide-error-handling-rethrowing.md) | ✅ | 150 | Basic Pattern: Wrapping and Rethrowing |
 | `01-Core-JavaScript` | [08-compare-javascript-s-three-error-chaining-mechanisms.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/08-compare-javascript-s-three-error-chaining-mechanisms.md) | ✅ | 166 | Side-by-Side Comparison |
-| `01-Core-JavaScript` | [09-difference-between-throw-and-try-catch.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/09-difference-between-throw-and-try-catch.md) | ✅ | 396 | 1. Quick Comparison Matrix |
+| `01-Core-JavaScript` | [09-difference-between-throw-and-try-catch.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/09-difference-between-throw-and-try-catch.md) | ✅ | 392 | 1. Quick Comparison Matrix |
 | `01-Core-JavaScript` | [10-exception-handling-and-logging.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/10-exception-handling-and-logging.md) | ✅ | 681 | Exception Handling and Logging in JavaScript |
 | `01-Core-JavaScript` | [11-all-error.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/11-all-error.md) | ✅ | 2,341 | AggregateError, Error, InternalError & URIError |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/94-Language-Core-and-Patterns/error-handling/README.md) | — | 21 | error handling |
@@ -2592,12 +2592,12 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/94-Language-Core-and-Patterns/language-syntax-and-operators/README.md) | — | 17 | language syntax and operators |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/94-Language-Core-and-Patterns/README.md) | ✅ | 112 | JavaScript Tutorial — Language Core, Strict Mode, Errors & Patterns |
 | `01-Core-JavaScript` | [01-what-is-a-strict-mode.md](01-Core-JavaScript/94-Language-Core-and-Patterns/strict-mode/01-what-is-a-strict-mode.md) | ✅ | 121 | Strict Mode in JavaScript |
-| `01-Core-JavaScript` | [02-what-are-all-the-runtime-assignment-and-scoping.md](01-Core-JavaScript/94-Language-Core-and-Patterns/strict-mode/02-what-are-all-the-runtime-assignment-and-scoping.md) | ✅ | 190 | Core Assignment & Scoping Differences Matrix |
+| `01-Core-JavaScript` | [02-what-are-all-the-runtime-assignment-and-scoping.md](01-Core-JavaScript/94-Language-Core-and-Patterns/strict-mode/02-what-are-all-the-runtime-assignment-and-scoping.md) | ✅ | 191 | Core Assignment & Scoping Differences Matrix |
 | `01-Core-JavaScript` | [03-strict.md](01-Core-JavaScript/94-Language-Core-and-Patterns/strict-mode/03-strict.md) | ✅ | 293 | Code Breakdown |
 | `01-Core-JavaScript` | [04-how-does-javascript-strict-mode-allow-v8-turbofan-to.md](01-Core-JavaScript/94-Language-Core-and-Patterns/strict-mode/04-how-does-javascript-strict-mode-allow-v8-turbofan-to.md) | ✅ | 111 | Elimination of Scope Mutation (with and eval) |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/DOM-and-Browser-APIs/00-CHEAT-SHEET.md) | ✅ | 21 | DOM, BOM, Events, Storage & Web Workers — Quick Cheat Sheet |
-| `01-Core-JavaScript` | [01-resize-observer-api.md](01-Core-JavaScript/DOM-and-Browser-APIs/01-resize-observer-api.md) | ✅ | 41 | ResizeObserver API — Complete Interview Guide |
-| `01-Core-JavaScript` | [02-intersection-and-mutation-observers-guide.md](01-Core-JavaScript/DOM-and-Browser-APIs/02-intersection-and-mutation-observers-guide.md) | ✅ | 54 | IntersectionObserver & MutationObserver — Quick Guide |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/DOM-and-Browser-APIs/00-CHEAT-SHEET.md) | ✅ | 22 | DOM, BOM, Events, Storage & Web Workers — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [01-resize-observer-api.md](01-Core-JavaScript/DOM-and-Browser-APIs/01-resize-observer-api.md) | ✅ | 40 | ResizeObserver API — Complete Interview Guide |
+| `01-Core-JavaScript` | [02-intersection-and-mutation-observers-guide.md](01-Core-JavaScript/DOM-and-Browser-APIs/02-intersection-and-mutation-observers-guide.md) | ✅ | 53 | IntersectionObserver & MutationObserver — Quick Guide |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/DOM-and-Browser-APIs/concurrency-and-web-workers/11-javascript-concurrency-and-web-workers/00-problem-statement.md) | ✅ | 692 | JavaScript Concurrency and Web Workers |
 | `01-Core-JavaScript` | [01-solution-1-abortcontroller.md](01-Core-JavaScript/DOM-and-Browser-APIs/concurrency-and-web-workers/11-javascript-concurrency-and-web-workers/01-solution-1-abortcontroller.md) | ✅ | 36 | Solution 1: AbortController |
 | `01-Core-JavaScript` | [02-solution-2-request-id.md](01-Core-JavaScript/DOM-and-Browser-APIs/concurrency-and-web-workers/11-javascript-concurrency-and-web-workers/02-solution-2-request-id.md) | ✅ | 610 | Solution 2: Request ID |
@@ -2607,7 +2607,7 @@
 | `01-Core-JavaScript` | [01-method-1-remove.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/01-javascript-dom/01-method-1-remove.md) | ✅ | 11 | Method 1: remove() |
 | `01-Core-JavaScript` | [02-method-2-removechild.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/01-javascript-dom/02-method-2-removechild.md) | ✅ | 2,337 | Method 2: removeChild() |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/01-javascript-dom/README.md) | — | 11 | 01-javascript-dom — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [02-findelementsbystyle.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/02-findelementsbystyle.md) | ✅ | 21 | findElementsByStyle |
+| `01-Core-JavaScript` | [02-findelementsbystyle.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/02-findelementsbystyle.md) | ✅ | 22 | findElementsByStyle |
 | `01-Core-JavaScript` | [03-identicaldomtrees.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/03-identicaldomtrees.md) | — | 53 | identicalDOMTrees |
 | `01-Core-JavaScript` | [04-how-to-structure-the-head.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/04-how-to-structure-the-head.md) | ✅ | 65 | How To Structure The Head |
 | `01-Core-JavaScript` | [05-numequivdominopairs.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/05-numequivdominopairs.md) | ✅ | 140 | Breakdown of the Approach |
@@ -2624,7 +2624,7 @@
 | `01-Core-JavaScript` | [02-method-2-pure-vanilla-js-react-wrapper.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/10-listen-click-outside-event/02-method-2-pure-vanilla-js-react-wrapper.md) | ✅ | 68 | Method 2: Pure Vanilla JS / React Wrapper Component |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/10-listen-click-outside-event/README.md) | — | 11 | 10-listen-click-outside-event — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [11-show-me-the-mathematical-formula-to-calculate-size-adjust.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/11-show-me-the-mathematical-formula-to-calculate-size-adjust.md) | ✅ | 108 | Key OpenType Font Metrics |
-| `01-Core-JavaScript` | [12-virtualdomcreateelement.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/12-virtualdomcreateelement.md) | ✅ | 127 | Complete Code |
+| `01-Core-JavaScript` | [12-virtualdomcreateelement.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/12-virtualdomcreateelement.md) | ✅ | 124 | Complete Code |
 | `01-Core-JavaScript` | [13-web-history-api.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/13-web-history-api.md) | ✅ | 142 | How the History Stack Works |
 | `01-Core-JavaScript` | [14-htmltojson.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/14-htmltojson.md) | ✅ | 141 | Code Implementation |
 | `01-Core-JavaScript` | [15-virtualdom-parsehtml.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/15-virtualdom-parsehtml.md) | ✅ | 150 | Complete Code |
@@ -2655,30 +2655,30 @@
 | `01-Core-JavaScript` | [33-javascript-html-dom-elements.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/33-javascript-html-dom-elements.md) | ✅ | 267 | 1. Finding / Selecting Elements |
 | `01-Core-JavaScript` | [34-create-a-browser-history.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/34-create-a-browser-history.md) | ✅ | 672 | 1. First Implementation (BrowserHistory with history array and pointer) |
 | `01-Core-JavaScript` | [35-javascript-window-the-browser-object-model.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/35-javascript-window-the-browser-object-model.md) | ✅ | 504 | Javascript Window The Browser Object Model |
-| `01-Core-JavaScript` | [36-css-selector-generator.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/36-css-selector-generator.md) | ✅ | 765 | Approach 1: DFS with nth-child Selector |
-| `01-Core-JavaScript` | [37-domtree2.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/37-domtree2.md) | ✅ | 827 | Explanation |
-| `01-Core-JavaScript` | [38-domtree1.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/38-domtree1.md) | ✅ | 815 | Code Implementation |
+| `01-Core-JavaScript` | [36-css-selector-generator.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/36-css-selector-generator.md) | ✅ | 761 | Approach 1: DFS with nth-child Selector |
+| `01-Core-JavaScript` | [37-domtree2.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/37-domtree2.md) | ✅ | 823 | Explanation |
+| `01-Core-JavaScript` | [38-domtree1.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/38-domtree1.md) | ✅ | 811 | Code Implementation |
 | `01-Core-JavaScript` | [39-create-browser-history.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/39-create-browser-history.md) | ✅ | 1,427 | class BrowserHistory { |
-| `01-Core-JavaScript` | [40-dom.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/40-dom.md) | ✅ | 2,567 | Top DOM Interview Questions |
+| `01-Core-JavaScript` | [40-dom.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/40-dom.md) | ✅ | 2,547 | Top DOM Interview Questions |
 | `01-Core-JavaScript` | [41-javascript-html-dom-navigation.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/41-javascript-html-dom-navigation.md) | ✅ | 1,443 | The DOM Node Tree Structure |
-| `01-Core-JavaScript` | [42-generateselector.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/42-generateselector.md) | ✅ | 3,491 | Code Explanation |
-| `01-Core-JavaScript` | [43-domapi.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/43-domapi.md) | ✅ | 3,625 | Here’s the complete implementation, including an example that demonstrates how dynamic con |
+| `01-Core-JavaScript` | [42-generateselector.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/42-generateselector.md) | ✅ | 3,447 | Code Explanation |
+| `01-Core-JavaScript` | [43-domapi.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/43-domapi.md) | ✅ | 3,621 | Here’s the complete implementation, including an example that demonstrates how dynamic con |
 | `01-Core-JavaScript` | [44-how-do-you-combine-font-display-preloading-and-size.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/44-how-do-you-combine-font-display-preloading-and-size.md) | ✅ | 106 | Step 1: Preload the Critical Font File |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/00-intro-preamble.md) | ✅ | 118 | Difference Between Attributes and Properties in HTML and JavaScript |
 | `01-Core-JavaScript` | [01-difference-between-attributes-and-properties.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/01-difference-between-attributes-and-properties.md) | — | 17 | Difference Between Attributes and Properties |
-| `01-Core-JavaScript` | [02-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/02-example.md) | ✅ | 37 | Example |
-| `01-Core-JavaScript` | [03-what-happens-after-user-changes-input.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/03-what-happens-after-user-changes-input.md) | ✅ | 45 | What Happens After User Changes Input? |
+| `01-Core-JavaScript` | [02-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/02-example.md) | ✅ | 33 | Example |
+| `01-Core-JavaScript` | [03-what-happens-after-user-changes-input.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/03-what-happens-after-user-changes-input.md) | ✅ | 41 | What Happens After User Changes Input? |
 | `01-Core-JavaScript` | [04-attribute-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/04-attribute-example.md) | ✅ | 29 | Attribute Example |
 | `01-Core-JavaScript` | [05-property-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/05-property-example.md) | ✅ | 35 | Property Example |
-| `01-Core-JavaScript` | [06-boolean-attributes.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/06-boolean-attributes.md) | ✅ | 68 | Boolean Attributes |
+| `01-Core-JavaScript` | [06-boolean-attributes.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/06-boolean-attributes.md) | ✅ | 64 | Boolean Attributes |
 | `01-Core-JavaScript` | [07-updating-attribute-vs-property.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/07-updating-attribute-vs-property.md) | ✅ | 22 | Updating Attribute vs Property |
-| `01-Core-JavaScript` | [08-common-interview-question.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/08-common-interview-question.md) | ✅ | 38 | Common Interview Question |
+| `01-Core-JavaScript` | [08-common-interview-question.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/08-common-interview-question.md) | ✅ | 34 | Common Interview Question |
 | `01-Core-JavaScript` | [09-react-perspective.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/09-react-perspective.md) | ✅ | 24 | React Perspective |
 | `01-Core-JavaScript` | [10-interview-summary.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/10-interview-summary.md) | ✅ | 37 | Interview Summary |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/attribute-and-a-property/README.md) | — | 19 | attribute and a property |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/DOM-and-Browser-APIs/dom-and-bom/README.md) | — | 58 | dom and bom |
 | `01-Core-JavaScript` | [01-what-are-events.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/01-what-are-events.md) | ✅ | 125 | HTML Events |
-| `01-Core-JavaScript` | [02-what-are-event-bubbling-capturing-and-delegation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/02-what-are-event-bubbling-capturing-and-delegation.md) | ✅ | 678 | What are Event Bubbling, Capturing, and Delegation in JavaScript? |
+| `01-Core-JavaScript` | [02-what-are-event-bubbling-capturing-and-delegation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/02-what-are-event-bubbling-capturing-and-delegation.md) | ✅ | 670 | What are Event Bubbling, Capturing, and Delegation in JavaScript? |
 | `01-Core-JavaScript` | [03-module-1-event-foundations-registration.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/03-module-1-event-foundations-registration.md) | ✅ | 1,450 | Module 1: Event Foundations & Registration |
 | `01-Core-JavaScript` | [04-event-bubbling.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/04-event-bubbling.md) | — | 12 | What is event bubbling in JavaScript? |
 | `01-Core-JavaScript` | [05-event-target-vs-event-currenttarget.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/05-event-target-vs-event-currenttarget.md) | — | 18 | event.target vs event.currentTarget |
@@ -2687,7 +2687,7 @@
 | `01-Core-JavaScript` | [08-react-event-or-synthetic-events-means-what.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/08-react-event-or-synthetic-events-means-what.md) | ✅ | 69 | Why React Uses Synthetic Events |
 | `01-Core-JavaScript` | [09-event-delegation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/09-event-delegation.md) | ✅ | 94 | How Event Bubbling Powers Delegation |
 | `01-Core-JavaScript` | [10-e-target-vs-e-currenttarget-in-event-bubbling.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/10-e-target-vs-e-currenttarget-in-event-bubbling.md) | ✅ | 69 | 1. e.target vs. e.currentTarget in Event Bubbling |
-| `01-Core-JavaScript` | [11-eventemitter.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/11-eventemitter.md) | ✅ | 188 | Eventemitter |
+| `01-Core-JavaScript` | [11-eventemitter.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/11-eventemitter.md) | ✅ | 184 | Eventemitter |
 | `01-Core-JavaScript` | [12-compareevents.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/12-compareevents.md) | — | 91 | Client-Server Real-Time Communication Protocols |
 | `01-Core-JavaScript` | [13-server-sent-events.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/13-server-sent-events.md) | ✅ | 125 | How SSE Works: |
 | `01-Core-JavaScript` | [14-explain-how-to-create-dispatch-and-listen-to-customevents.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/14-explain-how-to-create-dispatch-and-listen-to-customevents.md) | ✅ | 150 | The 3-Step Custom Event Workflow |
@@ -2722,27 +2722,27 @@
 | `01-Core-JavaScript` | [12-senior-react-interview-answer.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/12-senior-react-interview-answer.md) | ✅ | 15 | Senior React Interview Answer |
 | `01-Core-JavaScript` | [13-event-delegation-benefits-in-react.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/13-event-delegation-benefits-in-react.md) | ✅ | 82 | Event Delegation Benefits in React |
 | `01-Core-JavaScript` | [14-event-delegation-example-table-rows.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/14-event-delegation-example-table-rows.md) | ✅ | 44 | Event Delegation Example (Table Rows) |
-| `01-Core-JavaScript` | [15-stoppropagation-in-react.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/15-stoppropagation-in-react.md) | ✅ | 116 | stopPropagation in React |
+| `01-Core-JavaScript` | [15-stoppropagation-in-react.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/15-stoppropagation-in-react.md) | ✅ | 108 | stopPropagation in React |
 | `01-Core-JavaScript` | [16-real-world-react-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/16-real-world-react-example.md) | ✅ | 62 | Real-World React Example |
 | `01-Core-JavaScript` | [17-interview-answer.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/17-interview-answer.md) | ✅ | 31 | Interview Answer |
-| `01-Core-JavaScript` | [18-1-event-stoppropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/18-1-event-stoppropagation.md) | ✅ | 68 | 1. event.stopPropagation() |
-| `01-Core-JavaScript` | [19-2-event-stopimmediatepropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/19-2-event-stopimmediatepropagation.md) | ✅ | 98 | 2. event.stopImmediatePropagation() |
-| `01-Core-JavaScript` | [20-3-event-preventdefault.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/20-3-event-preventdefault.md) | ✅ | 57 | 3. event.preventDefault() |
+| `01-Core-JavaScript` | [18-1-event-stoppropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/18-1-event-stoppropagation.md) | ✅ | 64 | 1. event.stopPropagation() |
+| `01-Core-JavaScript` | [19-2-event-stopimmediatepropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/19-2-event-stopimmediatepropagation.md) | ✅ | 94 | 2. event.stopImmediatePropagation() |
+| `01-Core-JavaScript` | [20-3-event-preventdefault.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/20-3-event-preventdefault.md) | ✅ | 53 | 3. event.preventDefault() |
 | `01-Core-JavaScript` | [21-form-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/21-form-example.md) | ✅ | 51 | Form Example |
 | `01-Core-JavaScript` | [22-visual-comparison.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/22-visual-comparison.md) | ✅ | 49 | Visual Comparison |
 | `01-Core-JavaScript` | [23-react-example-combining-all-three.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/23-react-example-combining-all-three.md) | ✅ | 54 | React Example Combining All Three |
 | `01-Core-JavaScript` | [24-interview-summary.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/24-interview-summary.md) | ✅ | 35 | Interview Summary |
-| `01-Core-JavaScript` | [25-1-react-example-using-stopimmediatepropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/25-1-react-example-using-stopimmediatepropagation.md) | ✅ | 106 | 1. React Example Using stopImmediatePropagation() |
+| `01-Core-JavaScript` | [25-1-react-example-using-stopimmediatepropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/25-1-react-example-using-stopimmediatepropagation.md) | ✅ | 102 | 1. React Example Using stopImmediatePropagation() |
 | `01-Core-JavaScript` | [26-2-when-to-use-preventdefault-in-forms.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/26-2-when-to-use-preventdefault-in-forms.md) | ✅ | 114 | 2. When to Use preventDefault() in Forms |
-| `01-Core-JavaScript` | [27-3-stoppropagation-vs-preventdefault.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/27-3-stoppropagation-vs-preventdefault.md) | ✅ | 91 | 3. stopPropagation vs preventDefault |
+| `01-Core-JavaScript` | [27-3-stoppropagation-vs-preventdefault.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/27-3-stoppropagation-vs-preventdefault.md) | ✅ | 83 | 3. stopPropagation vs preventDefault |
 | `01-Core-JavaScript` | [28-visual-difference.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/28-visual-difference.md) | ✅ | 33 | Visual Difference |
-| `01-Core-JavaScript` | [29-combined-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/29-combined-example.md) | ✅ | 56 | Combined Example |
+| `01-Core-JavaScript` | [29-combined-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/29-combined-example.md) | ✅ | 52 | Combined Example |
 | `01-Core-JavaScript` | [30-interview-comparison-table.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/30-interview-comparison-table.md) | — | 11 | Interview Comparison Table |
 | `01-Core-JavaScript` | [31-senior-react-interview-answer.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/31-senior-react-interview-answer.md) | ✅ | 30 | Senior React Interview Answer |
-| `01-Core-JavaScript` | [32-1-example-with-multiple-handlers-using.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/32-1-example-with-multiple-handlers-using.md) | ✅ | 74 | 1. Example with Multiple Handlers Using stopImmediatePropagation() |
+| `01-Core-JavaScript` | [32-1-example-with-multiple-handlers-using.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/32-1-example-with-multiple-handlers-using.md) | ✅ | 70 | 1. Example with Multiple Handlers Using stopImmediatePropagation() |
 | `01-Core-JavaScript` | [33-real-world-react-example.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/33-real-world-react-example.md) | ✅ | 21 | Real World React Example |
 | `01-Core-JavaScript` | [34-2-preventdefault-in-custom-form-validation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/34-2-preventdefault-in-custom-form-validation.md) | ✅ | 131 | 2. preventDefault() in Custom Form Validation |
-| `01-Core-JavaScript` | [35-3-stoppropagation-vs-stopimmediatepropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/35-3-stoppropagation-vs-stopimmediatepropagation.md) | ✅ | 106 | 3. stopPropagation() vs stopImmediatePropagation() |
+| `01-Core-JavaScript` | [35-3-stoppropagation-vs-stopimmediatepropagation.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/35-3-stoppropagation-vs-stopimmediatepropagation.md) | ✅ | 98 | 3. stopPropagation() vs stopImmediatePropagation() |
 | `01-Core-JavaScript` | [36-visual-comparison.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/36-visual-comparison.md) | ✅ | 40 | Visual Comparison |
 | `01-Core-JavaScript` | [37-comparison-table.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/37-comparison-table.md) | — | 13 | Comparison Table |
 | `01-Core-JavaScript` | [38-senior-react-interview-answer.md](01-Core-JavaScript/DOM-and-Browser-APIs/events/eventFlow/event-flow/38-senior-react-interview-answer.md) | ✅ | 30 | Senior React Interview Answer |
@@ -2786,12 +2786,12 @@
 | `01-Core-JavaScript` | [04-offloading-service-worker.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/service-worker/04-offloading-service-worker.md) | ✅ | 133 | Strategy 1: Offload to a Web Worker (The Best Solution for CPU-Heavy Tasks) |
 | `01-Core-JavaScript` | [05-web-workers-and-service-workers.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/service-worker/05-web-workers-and-service-workers.md) | ✅ | 309 | Web Workers And Service Workers |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/service-worker/README.md) | — | 15 | service worker |
-| `01-Core-JavaScript` | [shared-array-buffer-and-atomics-guide.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/shared-array-buffer-and-atomics-guide.md) | ✅ | 35 | SharedArrayBuffer & Atomics — True Multi-Threading in JS |
+| `01-Core-JavaScript` | [shared-array-buffer-and-atomics-guide.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/shared-array-buffer-and-atomics-guide.md) | ✅ | 34 | SharedArrayBuffer & Atomics — True Multi-Threading in JS |
 | `01-Core-JavaScript` | [01-worker.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/worker/01-worker.md) | ✅ | 24 | worker |
 | `01-Core-JavaScript` | [02-main.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/worker/02-main.md) | ✅ | 43 | main |
 | `01-Core-JavaScript` | [03-design.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/worker/03-design.md) | ✅ | 190 | Split the Text into Chunks |
 | `01-Core-JavaScript` | [04-javascript-web-workers.md](01-Core-JavaScript/DOM-and-Browser-APIs/workers/worker/04-javascript-web-workers.md) | ✅ | 1,007 | Core Architecture & Constraints |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/ES6/00-CHEAT-SHEET.md) | — | 22 | ES6+ (2012–2025), Classes & Prototypes — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/ES6/00-CHEAT-SHEET.md) | — | 24 | ES6+ (2012–2025), Classes & Prototypes — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-es-2016.md](01-Core-JavaScript/ES6/01-ES-Versions-2012-to-2025/01-es-2016.md) | ✅ | 53 | Code Examples |
 | `01-Core-JavaScript` | [02-es-2023.md](01-Core-JavaScript/ES6/01-ES-Versions-2012-to-2025/02-es-2023.md) | ✅ | 125 | Key Features Overview |
 | `01-Core-JavaScript` | [03-es-2017.md](01-Core-JavaScript/ES6/01-ES-Versions-2012-to-2025/03-es-2017.md) | ✅ | 160 | Key Features Overview |
@@ -2807,32 +2807,32 @@
 | `01-Core-JavaScript` | [02-what-is-class.md](01-Core-JavaScript/ES6/02-Classes/02-what-is-class.md) | ✅ | 160 | ES5 Prototype-Based Inheritance |
 | `01-Core-JavaScript` | [03-what-are-the-pros-and-cons-of-using-factory-functions-vs.md](01-Core-JavaScript/ES6/02-Classes/03-what-are-the-pros-and-cons-of-using-factory-functions-vs.md) | ✅ | 286 | Feature Comparison |
 | `01-Core-JavaScript` | [04-what-does-the-new-keyword-do.md](01-Core-JavaScript/ES6/02-Classes/04-what-does-the-new-keyword-do.md) | ✅ | 27 | What does the new keyword do |
-| `01-Core-JavaScript` | [05-hashsetstoreclass.md](01-Core-JavaScript/ES6/02-Classes/05-hashsetstoreclass.md) | ✅ | 110 | Hashsetstoreclass |
+| `01-Core-JavaScript` | [05-hashsetstoreclass.md](01-Core-JavaScript/ES6/02-Classes/05-hashsetstoreclass.md) | ✅ | 105 | Hashsetstoreclass |
 | `01-Core-JavaScript` | [06-inheritance.md](01-Core-JavaScript/ES6/02-Classes/06-inheritance.md) | ✅ | 68 | Code Breakdown |
 | `01-Core-JavaScript` | [07-class-turtule.md](01-Core-JavaScript/ES6/02-Classes/07-class-turtule.md) | ✅ | 96 | Class Turtule |
 | `01-Core-JavaScript` | [08-symbols-vs-private-class-fields-in-js.md](01-Core-JavaScript/ES6/02-Classes/08-symbols-vs-private-class-fields-in-js.md) | ✅ | 109 | Core Comparison Matrix |
 | `01-Core-JavaScript` | [09-backbone-model-class.md](01-Core-JavaScript/ES6/02-Classes/09-backbone-model-class.md) | ✅ | 128 | Key improvements |
 | `01-Core-JavaScript` | [10-how-do-private-methods-private-getters-setters-and.md](01-Core-JavaScript/ES6/02-Classes/10-how-do-private-methods-private-getters-setters-and.md) | ✅ | 181 | Private Instance Methods |
 | `01-Core-JavaScript` | [11-disablelogger.md](01-Core-JavaScript/ES6/02-Classes/11-disablelogger.md) | ✅ | 142 | Summary of Each Approach |
-| `01-Core-JavaScript` | [12-designatm.md](01-Core-JavaScript/ES6/02-Classes/12-designatm.md) | ✅ | 129 | Requirements |
+| `01-Core-JavaScript` | [12-designatm.md](01-Core-JavaScript/ES6/02-Classes/12-designatm.md) | ✅ | 125 | Requirements |
 | `01-Core-JavaScript` | [13-designtodolist.md](01-Core-JavaScript/ES6/02-Classes/13-designtodolist.md) | ✅ | 189 | The Task class |
 | `01-Core-JavaScript` | [14-new.md](01-Core-JavaScript/ES6/02-Classes/14-new.md) | ✅ | 203 | Original myNew Code |
-| `01-Core-JavaScript` | [15-static-variable-vs-instance-variable.md](01-Core-JavaScript/ES6/02-Classes/15-static-variable-vs-instance-variable.md) | ✅ | 211 | Static Variables |
+| `01-Core-JavaScript` | [15-static-variable-vs-instance-variable.md](01-Core-JavaScript/ES6/02-Classes/15-static-variable-vs-instance-variable.md) | ✅ | 203 | Static Variables |
 | `01-Core-JavaScript` | [16-when-and-why-do-we-use-super.md](01-Core-JavaScript/ES6/02-Classes/16-when-and-why-do-we-use-super.md) | ✅ | 196 | When and Why Do We Use super? |
 | `01-Core-JavaScript` | [17-inheritance-and-context.md](01-Core-JavaScript/ES6/02-Classes/17-inheritance-and-context.md) | ✅ | 405 | Output and Fix for hello() |
-| `01-Core-JavaScript` | [18-createnewoperator.md](01-Core-JavaScript/ES6/02-Classes/18-createnewoperator.md) | ✅ | 345 | Steps to Implement myNew |
+| `01-Core-JavaScript` | [18-createnewoperator.md](01-Core-JavaScript/ES6/02-Classes/18-createnewoperator.md) | ✅ | 341 | Steps to Implement myNew |
 | `01-Core-JavaScript` | [19-constructor.md](01-Core-JavaScript/ES6/02-Classes/19-constructor.md) | ✅ | 476 | Explanation of Constructor Behavior in JavaScript Classes |
 | `01-Core-JavaScript` | [20-class.md](01-Core-JavaScript/ES6/02-Classes/20-class.md) | ✅ | 1,191 | 1. IncrementCounter (Private Field) |
-| `01-Core-JavaScript` | [21-class-1-inheritance-and-method-overriding.md](01-Core-JavaScript/ES6/02-Classes/21-class-1-inheritance-and-method-overriding.md) | ✅ | 690 | Inheritance and Method Overriding |
-| `01-Core-JavaScript` | [22-in-memory-search-engine.md](01-Core-JavaScript/ES6/02-Classes/22-in-memory-search-engine.md) | ✅ | 243 | In Memory Search Engine |
+| `01-Core-JavaScript` | [21-class-1-inheritance-and-method-overriding.md](01-Core-JavaScript/ES6/02-Classes/21-class-1-inheritance-and-method-overriding.md) | ✅ | 678 | Inheritance and Method Overriding |
+| `01-Core-JavaScript` | [22-in-memory-search-engine.md](01-Core-JavaScript/ES6/02-Classes/22-in-memory-search-engine.md) | ✅ | 239 | In Memory Search Engine |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/ES6/02-Classes/README.md) | — | 32 | Classes |
 | `01-Core-JavaScript` | [01-prototype-overview.md](01-Core-JavaScript/ES6/03-Prototypes/01-prototype-overview.md) | ✅ | 599 | Overview |
 | `01-Core-JavaScript` | [02-prototypechain.md](01-Core-JavaScript/ES6/03-Prototypes/02-prototypechain.md) | — | 6 | prototypeChain |
 | `01-Core-JavaScript` | [03-how-javascript-s-prototype-chain-works.md](01-Core-JavaScript/ES6/03-Prototypes/03-how-javascript-s-prototype-chain-works.md) | ✅ | 61 | How JavaScript Finds Methods (The Prototype Chain Concept) |
-| `01-Core-JavaScript` | [04-filter-elements-from-array-without-using-array-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/04-filter-elements-from-array-without-using-array-prototype.md) | ✅ | 119 | Filter Elements from Array without using Array.prototype.filter |
+| `01-Core-JavaScript` | [04-filter-elements-from-array-without-using-array-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/04-filter-elements-from-array-without-using-array-prototype.md) | ✅ | 115 | Filter Elements from Array without using Array.prototype.filter |
 | `01-Core-JavaScript` | [05-types-of-args.md](01-Core-JavaScript/ES6/03-Prototypes/05-types-of-args.md) | ✅ | 114 | Positional Arguments |
-| `01-Core-JavaScript` | [06-prototype-constructor.md](01-Core-JavaScript/ES6/03-Prototypes/06-prototype-constructor.md) | ✅ | 107 | lowerCase Method |
-| `01-Core-JavaScript` | [07-prototype-question-1-console-log-f-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/07-prototype-question-1-console-log-f-prototype.md) | ✅ | 75 | Question 1: console.log(f.prototype); |
+| `01-Core-JavaScript` | [06-prototype-constructor.md](01-Core-JavaScript/ES6/03-Prototypes/06-prototype-constructor.md) | ✅ | 99 | lowerCase Method |
+| `01-Core-JavaScript` | [07-prototype-question-1-console-log-f-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/07-prototype-question-1-console-log-f-prototype.md) | ✅ | 72 | Question 1: console.log(f.prototype); |
 | `01-Core-JavaScript` | [08-overridesetter.md](01-Core-JavaScript/ES6/03-Prototypes/08-overridesetter.md) | ✅ | 136 | Code Breakdown |
 | `01-Core-JavaScript` | [09-whats-protype.md](01-Core-JavaScript/ES6/03-Prototypes/09-whats-protype.md) | ✅ | 127 | Core Concepts |
 | `01-Core-JavaScript` | [10-string-prototype-trim.md](01-Core-JavaScript/ES6/03-Prototypes/10-string-prototype-trim.md) | ✅ | 116 | Using Regular Expressions (trim using replace) |
@@ -2841,23 +2841,23 @@
 | `01-Core-JavaScript` | [02-solution-2-parallel-execution-use-map-promise.md](01-Core-JavaScript/ES6/03-Prototypes/11-await-does-not-work-as-expected-inside-array-prototype/02-solution-2-parallel-execution-use-map-promise.md) | ✅ | 30 | Solution 2: Parallel Execution (Use map() + Promise.all()) |
 | `01-Core-JavaScript` | [03-solution-3-controlled-batch-concurrency-execution-using.md](01-Core-JavaScript/ES6/03-Prototypes/11-await-does-not-work-as-expected-inside-array-prototype/03-solution-3-controlled-batch-concurrency-execution-using.md) | ✅ | 30 | Solution 3: Controlled Batch/Concurrency Execution (Using p-limit pattern) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/ES6/03-Prototypes/11-await-does-not-work-as-expected-inside-array-prototype/README.md) | — | 12 | 11-await-does-not-work-as-expected-inside-array-prototype — Multiple Solutions (3 Approach |
-| `01-Core-JavaScript` | [12-inherit-setter-getter.md](01-Core-JavaScript/ES6/03-Prototypes/12-inherit-setter-getter.md) | ✅ | 156 | Code Breakdown |
+| `01-Core-JavaScript` | [12-inherit-setter-getter.md](01-Core-JavaScript/ES6/03-Prototypes/12-inherit-setter-getter.md) | ✅ | 152 | Code Breakdown |
 | `01-Core-JavaScript` | [13-null-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/13-null-prototype.md) | ✅ | 150 | Objects with No Prototype (null Prototype Objects) |
-| `01-Core-JavaScript` | [14-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/14-prototype.md) | ✅ | 186 | Corrected Code |
+| `01-Core-JavaScript` | [14-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/14-prototype.md) | ✅ | 182 | Corrected Code |
 | `01-Core-JavaScript` | [15-isprototypeof.md](01-Core-JavaScript/ES6/03-Prototypes/15-isprototypeof.md) | ✅ | 188 | Understanding Object.isPrototypeOf() |
 | `01-Core-JavaScript` | [16-prototype-1-the-core-mechanics-prototype-vs-pr.md](01-Core-JavaScript/ES6/03-Prototypes/16-prototype-1-the-core-mechanics-prototype-vs-pr.md) | ✅ | 184 | The Core Mechanics: prototype vs __proto__ |
 | `01-Core-JavaScript` | [17-how-does-prototypical-inheritance-work.md](01-Core-JavaScript/ES6/03-Prototypes/17-how-does-prototypical-inheritance-work.md) | ✅ | 250 | The Lookup Mechanism |
 | `01-Core-JavaScript` | [18-prototype1.md](01-Core-JavaScript/ES6/03-Prototypes/18-prototype1.md) | ✅ | 284 | What is prototype in JavaScript? |
 | `01-Core-JavaScript` | [19-core-conceptual-questions.md](01-Core-JavaScript/ES6/03-Prototypes/19-core-conceptual-questions.md) | ✅ | 485 | Core Conceptual Questions |
 | `01-Core-JavaScript` | [20-inheritance.md](01-Core-JavaScript/ES6/03-Prototypes/20-inheritance.md) | ✅ | 566 | Object-Oriented Programming (OOP) - Classical vs Prototypal Inheritance |
-| `01-Core-JavaScript` | [21-customextends.md](01-Core-JavaScript/ES6/03-Prototypes/21-customextends.md) | ✅ | 461 | Understanding myExtends Implementation |
+| `01-Core-JavaScript` | [21-customextends.md](01-Core-JavaScript/ES6/03-Prototypes/21-customextends.md) | ✅ | 457 | Understanding myExtends Implementation |
 | `01-Core-JavaScript` | [00-problem-statement.md](01-Core-JavaScript/ES6/03-Prototypes/22-object-create/00-problem-statement.md) | ✅ | 315 | 1. Using a Constructor Function |
 | `01-Core-JavaScript` | [01-approach-1-constructor-function.md](01-Core-JavaScript/ES6/03-Prototypes/22-object-create/01-approach-1-constructor-function.md) | ✅ | 49 | Approach 1: Constructor function |
 | `01-Core-JavaScript` | [02-approach-2-direct-proto-assignment.md](01-Core-JavaScript/ES6/03-Prototypes/22-object-create/02-approach-2-direct-proto-assignment.md) | ✅ | 26 | Approach 2: Direct proto assignment |
 | `01-Core-JavaScript` | [03-approach-3-object-literal-with-proto.md](01-Core-JavaScript/ES6/03-Prototypes/22-object-create/03-approach-3-object-literal-with-proto.md) | ✅ | 33 | Approach 3: Object literal with proto |
 | `01-Core-JavaScript` | [04-approach-4-function-constructor.md](01-Core-JavaScript/ES6/03-Prototypes/22-object-create/04-approach-4-function-constructor.md) | ✅ | 253 | Approach 4: Function constructor |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/ES6/03-Prototypes/22-object-create/README.md) | — | 13 | 22-object-create — Multiple Solutions (4 Approaches) |
-| `01-Core-JavaScript` | [23-prototype-in-javascript.md](01-Core-JavaScript/ES6/03-Prototypes/23-prototype-in-javascript.md) | ✅ | 819 | Prototype in JavaScript |
+| `01-Core-JavaScript` | [23-prototype-in-javascript.md](01-Core-JavaScript/ES6/03-Prototypes/23-prototype-in-javascript.md) | ✅ | 779 | Prototype in JavaScript |
 | `01-Core-JavaScript` | [24-prototype-design-pattern.md](01-Core-JavaScript/ES6/03-Prototypes/24-prototype-design-pattern.md) | ✅ | 165 | What is the Prototype Design Pattern in JavaScript? |
 | `01-Core-JavaScript` | [25-how-to-create-an-object-without-a-prototype.md](01-Core-JavaScript/ES6/03-Prototypes/25-how-to-create-an-object-without-a-prototype.md) | ✅ | 612 | 1. Creating an Object with a Default Prototype |
 | `01-Core-JavaScript` | [26-what-are-the-performance-and-memory-differences-between.md](01-Core-JavaScript/ES6/03-Prototypes/26-what-are-the-performance-and-memory-differences-between.md) | ✅ | 178 | Core Architectural Difference |
@@ -2867,7 +2867,7 @@
 | `01-Core-JavaScript` | [02-decorator.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/02-decorator.md) | ✅ | 236 | Structure of a Stage 3 Decorator Function |
 | `01-Core-JavaScript` | [01-symbol-methods-and-its-properties.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/01-symbol-methods-and-its-properties.md) | ✅ | 136 | Static Methods (Global Symbol Registry) |
 | `01-Core-JavaScript` | [02-how-does-explicit-resource-management-with-using-and.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/02-how-does-explicit-resource-management-with-using-and.md) | ✅ | 209 | The Problem It Solves: try...finally Boilerplate |
-| `01-Core-JavaScript` | [03-symbol.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/03-symbol.md) | ✅ | 202 | Code |
+| `01-Core-JavaScript` | [03-symbol.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/03-symbol.md) | ✅ | 198 | Code |
 | `01-Core-JavaScript` | [04-explain-all-well-known-symbols-in-javascript-like-symbol.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/04-explain-all-well-known-symbols-in-javascript-like-symbol.md) | ✅ | 253 | Iteration Symbols |
 | `01-Core-JavaScript` | [05-what-is-a-symbol.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/05-what-is-a-symbol.md) | ✅ | 489 | What is a Symbol? |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/ES6/04-Symbols-and-Decorators/Symbol/README.md) | — | 15 | Symbol |
@@ -2878,30 +2878,30 @@
 | `01-Core-JavaScript` | [05-what-are-typedarrays-and-when-would-you-use-them.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/05-what-are-typedarrays-and-when-would-you-use-them.md) | ✅ | 313 | What are TypedArrays and when would you use them in JavaScript? |
 | `01-Core-JavaScript` | [06-spread-rest-syntax.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/06-spread-rest-syntax.md) | ✅ | 272 | Understanding the Spread Syntax (...) and Rest Syntax (...) in JavaScript |
 | `01-Core-JavaScript` | [07-what-is-array-destructuring.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/07-what-is-array-destructuring.md) | ✅ | 396 | What is Array Destructuring? |
-| `01-Core-JavaScript` | [08-iterable.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/08-iterable.md) | ✅ | 94 | Iterable |
+| `01-Core-JavaScript` | [08-iterable.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/08-iterable.md) | ✅ | 86 | Iterable |
 | `01-Core-JavaScript` | [09-export.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/09-export.md) | ✅ | 128 | export |
 | `01-Core-JavaScript` | [10-for-of-for-in.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/10-for-of-for-in.md) | ✅ | 101 | Quick Comparison Table |
 | `01-Core-JavaScript` | [11-default-parameter-rest-parameter.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/11-default-parameter-rest-parameter.md) | ✅ | 122 | Default Parameters |
 | `01-Core-JavaScript` | [12-import.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/12-import.md) | ✅ | 92 | Default Import |
 | `01-Core-JavaScript` | [13-hashtable.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/13-hashtable.md) | ✅ | 94 | Completed HashTable Implementation |
 | `01-Core-JavaScript` | [14-templatingenginerender.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/14-templatingenginerender.md) | ✅ | 111 | Issues |
-| `01-Core-JavaScript` | [15-constructor.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/15-constructor.md) | ✅ | 130 | Code Explanation |
+| `01-Core-JavaScript` | [15-constructor.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/15-constructor.md) | ✅ | 122 | Code Explanation |
 | `01-Core-JavaScript` | [16-iterarors.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/16-iterarors.md) | ✅ | 151 | The Core Protocols: Iterable vs. Iterator |
-| `01-Core-JavaScript` | [17-geneartor.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/17-geneartor.md) | ✅ | 230 | Explanation of Each Example |
+| `01-Core-JavaScript` | [17-geneartor.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/17-geneartor.md) | ✅ | 210 | Explanation of Each Example |
 | `01-Core-JavaScript` | [18-spreadoperator.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/18-spreadoperator.md) | ✅ | 202 | Code Walkthrough |
 | `01-Core-JavaScript` | [19-tagged-template-literals.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/19-tagged-template-literals.md) | ✅ | 168 | How Tagged Template Literals Work in Plain JavaScript |
 | `01-Core-JavaScript` | [20-conditionally-import-modules-in-javascript.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/20-conditionally-import-modules-in-javascript.md) | ✅ | 154 | Default Import (basic) |
 | `01-Core-JavaScript` | [21-currency.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/21-currency.md) | ✅ | 222 | Full Implementation with Code |
 | `01-Core-JavaScript` | [22-hashset.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/22-hashset.md) | ✅ | 250 | MyHashSet (Array-based) |
 | `01-Core-JavaScript` | [23-class-vs-function.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/23-class-vs-function.md) | ✅ | 193 | Direct Comparison Matrix |
-| `01-Core-JavaScript` | [24-spred-vs-rest.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/24-spred-vs-rest.md) | ✅ | 311 | Core Comparison |
+| `01-Core-JavaScript` | [24-spred-vs-rest.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/24-spred-vs-rest.md) | ✅ | 294 | Core Comparison |
 | `01-Core-JavaScript` | [25-how-does-structured-clone-differ-from-json-serialization.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/25-how-does-structured-clone-differ-from-json-serialization.md) | ✅ | 323 | How does Structured Clone differ from JSON Serialization in JavaScript? |
 | `01-Core-JavaScript` | [26-import-export.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/26-import-export.md) | ✅ | 361 | Quick Syntax Overview |
 | `01-Core-JavaScript` | [27-rest-operator.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/27-rest-operator.md) | ✅ | 313 | Rest Operator (...) |
 | `01-Core-JavaScript` | [28-spread-operator-tricks.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/28-spread-operator-tricks.md) | ✅ | 333 | 3 Ways to Use the JavaScript Spread Operator with Arrays |
 | `01-Core-JavaScript` | [29-destructuring.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/29-destructuring.md) | ✅ | 517 | Array Destructuring |
 | `01-Core-JavaScript` | [30-new-js-feature.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/30-new-js-feature.md) | ✅ | 445 | Pattern Matching |
-| `01-Core-JavaScript` | [31-spread-operator.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/31-spread-operator.md) | ✅ | 660 | Spread with Arrays |
+| `01-Core-JavaScript` | [31-spread-operator.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/31-spread-operator.md) | ✅ | 633 | Spread with Arrays |
 | `01-Core-JavaScript` | [32-es6-features.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/32-es6-features.md) | ✅ | 725 | ES6+ Features with Examples |
 | `01-Core-JavaScript` | [33-generatots.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/33-generatots.md) | ✅ | 508 | How Generators Work Under the Hood |
 | `01-Core-JavaScript` | [34-top-level-await.md](01-Core-JavaScript/ES6/05-ES6-Features-and-Syntax/34-top-level-await.md) | ✅ | 595 | Key Mechanics: How it Works Under the Hood |
@@ -2934,7 +2934,7 @@
 | `01-Core-JavaScript` | [02-throatllingapicallinbatch.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/APIBatchRequester/02-throatllingapicallinbatch.md) | ✅ | 120 | Throatllingapicallinbatch |
 | `01-Core-JavaScript` | [01-cached-api-call-with-expiry-time.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/cached-api-call-with-expiry-time/01-cached-api-call-with-expiry-time.md) | ✅ | 1,253 | Steps Explained |
 | `01-Core-JavaScript` | [01-example.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/fetchAllApis_Api_Confirmation/01-example.md) | ✅ | 31 | example |
-| `01-Core-JavaScript` | [02-fetchallapis-api-confirmation.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/fetchAllApis_Api_Confirmation/02-fetchallapis-api-confirmation.md) | ✅ | 114 | Complete Implementation of fetchAllApis |
+| `01-Core-JavaScript` | [02-fetchallapis-api-confirmation.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/fetchAllApis_Api_Confirmation/02-fetchallapis-api-confirmation.md) | ✅ | 111 | Complete Implementation of fetchAllApis |
 | `01-Core-JavaScript` | [01-getapiwithmerging.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/getAPIWithMerging/01-getapiwithmerging.md) | ✅ | 184 | Getapiwithmerging |
 | `01-Core-JavaScript` | [01-mergesameapis.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/mergeSameApi/01-mergesameapis.md) | ✅ | 97 | Enhanced mergeIdenticalAPICalls with Expiry and Size Limit |
 | `01-Core-JavaScript` | [01-optimize-api.md](01-Core-JavaScript/Fetch%20API/03-Caching-Batching-and-Merging/optimizeApi/01-optimize-api.md) | ✅ | 342 | API Pagination |
@@ -3022,125 +3022,125 @@
 | `01-Core-JavaScript` | [08-interview-14.md](01-Core-JavaScript/Interview/08-interview-14.md) | ✅ | 1,557 | Concurrency Control: Request Deduplication & Task Queuing |
 | `01-Core-JavaScript` | [09-jsinterview.md](01-Core-JavaScript/Interview/09-jsinterview.md) | ✅ | 2,525 | Q1: What is the object type? |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/00-intro-preamble.md) | — | 14 | 123-JavaScript-Interview-Questions |
-| `01-Core-JavaScript` | [001-what-s-the-difference-between-undefined-and-not.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/001-what-s-the-difference-between-undefined-and-not.md) | ✅ | 39 | Question 1. What's the difference between undefined and not defined in JavaScript |
-| `01-Core-JavaScript` | [002-for-which-value-of-x-the-results-of.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/002-for-which-value-of-x-the-results-of.md) | ✅ | 21 | Question 2. For which value of x the results of the following statements are not the same? |
-| `01-Core-JavaScript` | [003-what-is-the-drawback-of-declaring-methods-directly.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/003-what-is-the-drawback-of-declaring-methods-directly.md) | ✅ | 36 | Question 3. What is the drawback of declaring methods directly in JavaScript objects? |
-| `01-Core-JavaScript` | [004-what-is-closure-in-javascript-can-you-provide.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/004-what-is-closure-in-javascript-can-you-provide.md) | ✅ | 67 | Question 4. What is “closure” in javascript? Can you provide an example? |
-| `01-Core-JavaScript` | [005-write-a-mul-function-which-will-work-properly.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/005-write-a-mul-function-which-will-work-properly.md) | ✅ | 36 | Question 5. Write a mul function which will work properly when invoked with following synt |
-| `01-Core-JavaScript` | [006-how-to-empty-an-array-in-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/006-how-to-empty-an-array-in-javascript.md) | ✅ | 78 | Question 6. How to empty an array in JavaScript? |
-| `01-Core-JavaScript` | [007-how-to-check-if-an-object-is-an.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/007-how-to-check-if-an-object-is-an.md) | ✅ | 68 | Question 7. How to check if an object is an array or not? |
-| `01-Core-JavaScript` | [008-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/008-what-will-be-the-output-of-the-following.md) | ✅ | 20 | Question 8. What will be the output of the following code? |
-| `01-Core-JavaScript` | [009-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/009-what-will-be-the-output-of-the-following.md) | ✅ | 21 | Question 9. What will be the output of the following code? |
-| `01-Core-JavaScript` | [010-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/010-what-will-be-the-output-of-the-following.md) | ✅ | 21 | Question 10. What will be the output of the following code? |
-| `01-Core-JavaScript` | [011-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/011-what-will-be-the-output-of-the-following.md) | ✅ | 21 | Question 11. What will be the output of the following code? |
-| `01-Core-JavaScript` | [012-what-is-undefined-x-1-in-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/012-what-is-undefined-x-1-in-javascript.md) | ✅ | 21 | Question 12. What is undefined x 1 in JavaScript |
-| `01-Core-JavaScript` | [013-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/013-what-will-be-the-output-of-the-following.md) | ✅ | 18 | Question 13. What will be the output of the following code? |
-| `01-Core-JavaScript` | [014-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/014-what-will-be-the-output-of-the-following.md) | ✅ | 26 | Question 14. What will be the output of the following code? |
-| `01-Core-JavaScript` | [015-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/015-what-will-be-the-output-of-the-following.md) | ✅ | 25 | Question 15. What will be the output of the following code? |
-| `01-Core-JavaScript` | [016-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/016-what-will-be-the-output-of-the-following.md) | ✅ | 51 | Question 16. What will be the output of the following code? |
-| `01-Core-JavaScript` | [017-a-what-is-the-difference-between-declaring-a.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/017-a-what-is-the-difference-between-declaring-a.md) | ✅ | 39 | Question 17a. What is the difference between declaring a function in the formats listed be |
-| `01-Core-JavaScript` | [018-b-what-is-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/018-b-what-is-the-output-of-the-following.md) | ✅ | 28 | Question 17b. What is the output of the following? |
-| `01-Core-JavaScript` | [019-in-which-case-the-function-definition-is-not.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/019-in-which-case-the-function-definition-is-not.md) | ✅ | 44 | Question 18. In which case the function definition is not hoisted in JavaScript? |
-| `01-Core-JavaScript` | [020-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/020-what-will-be-the-output-of-the-following.md) | ✅ | 36 | Question 19. What will be the output of the following code? |
-| `01-Core-JavaScript` | [021-what-s-the-difference-between-typeof-and-instanceof.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/021-what-s-the-difference-between-typeof-and-instanceof.md) | ✅ | 31 | Question 20. What’s the difference between typeof and instanceof? |
-| `01-Core-JavaScript` | [022-calculate-the-length-of-the-associative-array.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/022-calculate-the-length-of-the-associative-array.md) | ✅ | 59 | Question 21. Calculate the length of the associative array |
-| `01-Core-JavaScript` | [023-difference-between-function-method-and-constructor-calls-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/023-difference-between-function-method-and-constructor-calls-in.md) | ✅ | 62 | Question 22. Difference between Function, Method and Constructor calls in JavaScript |
-| `01-Core-JavaScript` | [024-what-would-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/024-what-would-be-the-output-of-the-following.md) | ✅ | 36 | Question 23. What would be the output of the following code? |
-| `01-Core-JavaScript` | [025-what-are-service-workers-and-when-can-you.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/025-what-are-service-workers-and-when-can-you.md) | — | 15 | Question 24. What are Service Workers and when can you use them? |
-| `01-Core-JavaScript` | [026-what-is-the-difference-between-a-method-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/026-what-is-the-difference-between-a-method-and.md) | ✅ | 93 | Question 25. What is the difference between a method and a function in javascript? |
-| `01-Core-JavaScript` | [027-what-is-iife-immediately-invoked-function-expression-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/027-what-is-iife-immediately-invoked-function-expression-and.md) | ✅ | 82 | Question 26. What is IIFE (Immediately Invoked Function Expression) and how it can be usef |
-| `01-Core-JavaScript` | [028-describe-singleton-pattern-in-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/028-describe-singleton-pattern-in-javascript.md) | ✅ | 107 | Question 27. Describe Singleton Pattern In JavaScript |
-| `01-Core-JavaScript` | [029-what-are-the-ways-of-creating-objects-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/029-what-are-the-ways-of-creating-objects-in.md) | ✅ | 74 | Question 28. What are the ways of creating objects in JavaScript ? |
-| `01-Core-JavaScript` | [030-write-a-function-called-deepclone-which-takes-an.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/030-write-a-function-called-deepclone-which-takes-an.md) | ✅ | 45 | Question 29. Write a function called deepClone which takes an object and creates a object |
-| `01-Core-JavaScript` | [031-best-way-to-detect-undefined-object-property-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/031-best-way-to-detect-undefined-object-property-in.md) | ✅ | 38 | Question 30. Best way to detect undefined object property in JavaScript |
-| `01-Core-JavaScript` | [032-write-a-function-called-clone-which-takes-an.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/032-write-a-function-called-clone-which-takes-an.md) | ✅ | 26 | Question 31. Write a function called Clone which takes an object and creates a object copy |
-| `01-Core-JavaScript` | [033-what-are-promises-and-how-they-are-useful.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/033-what-are-promises-and-how-they-are-useful.md) | — | 22 | Question 32. What are promises and how they are useful? |
-| `01-Core-JavaScript` | [034-how-to-check-whether-a-key-exist-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/034-how-to-check-whether-a-key-exist-in.md) | ✅ | 47 | Question 33. How to check whether a key exist in a JavaScript object or not |
-| `01-Core-JavaScript` | [035-what-is-nan-why-do-we-need-it.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/035-what-is-nan-why-do-we-need-it.md) | ✅ | 32 | Question 34. What is NaN, why do we need it, and when can it break the page? |
-| `01-Core-JavaScript` | [036-fix-the-bug-using-es5-only.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/036-fix-the-bug-using-es5-only.md) | ✅ | 47 | Question 35. Fix the bug using ES5 only |
-| `01-Core-JavaScript` | [037-how-to-check-if-the-value-of-a.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/037-how-to-check-if-the-value-of-a.md) | ✅ | 99 | Question 36. How to check if the value of a variable in an array? |
-| `01-Core-JavaScript` | [038-best-way-to-detect-reference-values-of-any.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/038-best-way-to-detect-reference-values-of-any.md) | ✅ | 52 | Question 37. Best way to detect reference values of any type in JavaScript ? |
-| `01-Core-JavaScript` | [039-how-does-object-create-method-works-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/039-how-does-object-create-method-works-javascript.md) | ✅ | 57 | Question 38. How does Object.create method works JavaScript? |
-| `01-Core-JavaScript` | [040-how-to-use-constructor-functions-for-inheritance-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/040-how-to-use-constructor-functions-for-inheritance-in.md) | ✅ | 69 | Question 39. How to use constructor functions for inheritance in JavaScript? |
-| `01-Core-JavaScript` | [041-how-we-can-prevent-modification-of-object-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/041-how-we-can-prevent-modification-of-object-in.md) | ✅ | 115 | Question 40. How we can prevent modification of object in JavaScript ? |
-| `01-Core-JavaScript` | [042-write-a-log-function-which-will-add-prefix.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/042-write-a-log-function-which-will-add-prefix.md) | ✅ | 34 | Question 41. Write a log function which will add prefix (your message) to every message yo |
-| `01-Core-JavaScript` | [043-write-a-function-which-will-test-string-as.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/043-write-a-function-which-will-test-string-as.md) | ✅ | 31 | Question 42 . Write a function which will test string as a literal and as an object ? |
-| `01-Core-JavaScript` | [044-what-is-typical-use-case-for-anonymous-function.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/044-what-is-typical-use-case-for-anonymous-function.md) | ✅ | 70 | Question 43 . What is typical use case for anonymous function in JavaScript ? |
-| `01-Core-JavaScript` | [045-how-to-set-a-default-parameter-value.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/045-how-to-set-a-default-parameter-value.md) | ✅ | 96 | Question 44 . How to set a default parameter value ? |
-| `01-Core-JavaScript` | [046-write-code-for-merge-two-javascript-object-dynamically.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/046-write-code-for-merge-two-javascript-object-dynamically.md) | ✅ | 58 | Question 45. Write code for merge two JavaScript Object dynamically |
-| `01-Core-JavaScript` | [047-what-is-non-enumerable-property-in-javascript-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/047-what-is-non-enumerable-property-in-javascript-and.md) | ✅ | 55 | Question 46. What is non-enumerable property in JavaScript and how you can create one? |
-| `01-Core-JavaScript` | [048-what-is-function-binding.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/048-what-is-function-binding.md) | ✅ | 47 | Question 47. What is Function binding ? |
-| `01-Core-JavaScript` | [049-how-to-replace-callbackhell-with-promise-or-async.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/049-how-to-replace-callbackhell-with-promise-or-async.md) | ✅ | 153 | 48. How to replace callbackhell with Promise or Async/Await with examples ? |
-| `01-Core-JavaScript` | [050-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/050-what-would-be-the-output-of-following-code.md) | ✅ | 19 | What would be the output of following code? |
-| `01-Core-JavaScript` | [051-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/051-what-would-be-the-output-of-following-code.md) | ✅ | 19 | What would be the output of following code? |
-| `01-Core-JavaScript` | [052-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/052-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code? |
-| `01-Core-JavaScript` | [053-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/053-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code? |
-| `01-Core-JavaScript` | [054-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/054-what-would-be-the-output-of-following-code.md) | ✅ | 21 | What would be the output of following code? |
-| `01-Core-JavaScript` | [055-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/055-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code? |
-| `01-Core-JavaScript` | [056-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/056-what-would-be-the-output-of-following-code.md) | ✅ | 49 | What would be the output of following code? |
-| `01-Core-JavaScript` | [057-console-log-employeeid.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/057-console-log-employeeid.md) | — | 16 | console.log(employeeId) |
-| `01-Core-JavaScript` | [058-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/058-what-would-be-the-output-of-following-code.md) | ✅ | 21 | What would be the output of following code? |
-| `01-Core-JavaScript` | [059-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/059-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code? |
-| `01-Core-JavaScript` | [060-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/060-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code? |
-| `01-Core-JavaScript` | [061-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/061-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
-| `01-Core-JavaScript` | [062-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/062-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code? |
-| `01-Core-JavaScript` | [063-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/063-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code? |
-| `01-Core-JavaScript` | [064-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/064-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code? |
-| `01-Core-JavaScript` | [065-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/065-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code? |
-| `01-Core-JavaScript` | [066-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/066-what-would-be-the-output-of-following-code.md) | ✅ | 33 | What would be the output of following code? |
-| `01-Core-JavaScript` | [067-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/067-what-would-be-the-output-of-following-code.md) | ✅ | 35 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [068-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/068-what-would-be-the-output-of-following-code.md) | ✅ | 35 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [069-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/069-what-would-be-the-output-of-following-code.md) | ✅ | 31 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [070-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/070-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [071-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/071-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [072-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/072-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [073-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/073-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [074-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/074-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [075-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/075-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [076-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/076-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [077-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/077-what-would-be-the-output-of-following-code.md) | ✅ | 32 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [078-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/078-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code? |
-| `01-Core-JavaScript` | [079-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/079-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code? |
-| `01-Core-JavaScript` | [080-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/080-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
-| `01-Core-JavaScript` | [081-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/081-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
-| `01-Core-JavaScript` | [082-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/082-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
-| `01-Core-JavaScript` | [083-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/083-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code? |
-| `01-Core-JavaScript` | [084-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/084-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
-| `01-Core-JavaScript` | [085-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/085-what-would-be-the-output-of-following-code.md) | ✅ | 32 | What would be the output of following code? |
-| `01-Core-JavaScript` | [086-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/086-what-would-be-the-output-of-following-code.md) | ✅ | 45 | What would be the output of following code? |
-| `01-Core-JavaScript` | [087-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/087-what-would-be-the-output-of-following-code.md) | ✅ | 47 | What would be the output of following code? |
-| `01-Core-JavaScript` | [088-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/088-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
-| `01-Core-JavaScript` | [089-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/089-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code? |
-| `01-Core-JavaScript` | [090-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/090-what-would-be-the-output-of-following-code.md) | ✅ | 34 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [091-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/091-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [092-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/092-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [093-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/093-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [094-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/094-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [095-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/095-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [096-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/096-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [097-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/097-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [098-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/098-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [099-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/099-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [100-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/100-what-would-be-the-output-of-following-code.md) | ✅ | 37 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [101-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/101-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [102-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/102-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [103-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/103-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [104-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/104-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [105-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/105-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [106-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/106-what-would-be-the-output-of-following-code.md) | ✅ | 38 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [107-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/107-what-would-be-the-output-of-following-code.md) | ✅ | 39 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [108-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/108-what-would-be-the-output-of-following-code.md) | ✅ | 39 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [109-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/109-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [001-what-s-the-difference-between-undefined-and-not.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/001-what-s-the-difference-between-undefined-and-not.md) | ✅ | 37 | Question 1. What's the difference between undefined and not defined in JavaScript |
+| `01-Core-JavaScript` | [002-for-which-value-of-x-the-results-of.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/002-for-which-value-of-x-the-results-of.md) | ✅ | 19 | Question 2. For which value of x the results of the following statements are not the same? |
+| `01-Core-JavaScript` | [003-what-is-the-drawback-of-declaring-methods-directly.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/003-what-is-the-drawback-of-declaring-methods-directly.md) | ✅ | 34 | Question 3. What is the drawback of declaring methods directly in JavaScript objects? |
+| `01-Core-JavaScript` | [004-what-is-closure-in-javascript-can-you-provide.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/004-what-is-closure-in-javascript-can-you-provide.md) | ✅ | 65 | Question 4. What is “closure” in javascript? Can you provide an example? |
+| `01-Core-JavaScript` | [005-write-a-mul-function-which-will-work-properly.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/005-write-a-mul-function-which-will-work-properly.md) | ✅ | 34 | Question 5. Write a mul function which will work properly when invoked with following synt |
+| `01-Core-JavaScript` | [006-how-to-empty-an-array-in-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/006-how-to-empty-an-array-in-javascript.md) | ✅ | 76 | Question 6. How to empty an array in JavaScript? |
+| `01-Core-JavaScript` | [007-how-to-check-if-an-object-is-an.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/007-how-to-check-if-an-object-is-an.md) | ✅ | 66 | Question 7. How to check if an object is an array or not? |
+| `01-Core-JavaScript` | [008-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/008-what-will-be-the-output-of-the-following.md) | ✅ | 18 | Question 8. What will be the output of the following code? |
+| `01-Core-JavaScript` | [009-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/009-what-will-be-the-output-of-the-following.md) | ✅ | 19 | Question 9. What will be the output of the following code? |
+| `01-Core-JavaScript` | [010-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/010-what-will-be-the-output-of-the-following.md) | ✅ | 19 | Question 10. What will be the output of the following code? |
+| `01-Core-JavaScript` | [011-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/011-what-will-be-the-output-of-the-following.md) | ✅ | 20 | Question 11. What will be the output of the following code? |
+| `01-Core-JavaScript` | [012-what-is-undefined-x-1-in-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/012-what-is-undefined-x-1-in-javascript.md) | ✅ | 20 | Question 12. What is undefined x 1 in JavaScript |
+| `01-Core-JavaScript` | [013-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/013-what-will-be-the-output-of-the-following.md) | ✅ | 17 | Question 13. What will be the output of the following code? |
+| `01-Core-JavaScript` | [014-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/014-what-will-be-the-output-of-the-following.md) | ✅ | 24 | Question 14. What will be the output of the following code? |
+| `01-Core-JavaScript` | [015-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/015-what-will-be-the-output-of-the-following.md) | ✅ | 23 | Question 15. What will be the output of the following code? |
+| `01-Core-JavaScript` | [016-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/016-what-will-be-the-output-of-the-following.md) | ✅ | 49 | Question 16. What will be the output of the following code? |
+| `01-Core-JavaScript` | [017-a-what-is-the-difference-between-declaring-a.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/017-a-what-is-the-difference-between-declaring-a.md) | ✅ | 37 | Question 17a. What is the difference between declaring a function in the formats listed be |
+| `01-Core-JavaScript` | [018-b-what-is-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/018-b-what-is-the-output-of-the-following.md) | ✅ | 26 | Question 17b. What is the output of the following? |
+| `01-Core-JavaScript` | [019-in-which-case-the-function-definition-is-not.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/019-in-which-case-the-function-definition-is-not.md) | ✅ | 42 | Question 18. In which case the function definition is not hoisted in JavaScript? |
+| `01-Core-JavaScript` | [020-what-will-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/020-what-will-be-the-output-of-the-following.md) | ✅ | 34 | Question 19. What will be the output of the following code? |
+| `01-Core-JavaScript` | [021-what-s-the-difference-between-typeof-and-instanceof.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/021-what-s-the-difference-between-typeof-and-instanceof.md) | ✅ | 29 | Question 20. What’s the difference between typeof and instanceof? |
+| `01-Core-JavaScript` | [022-calculate-the-length-of-the-associative-array.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/022-calculate-the-length-of-the-associative-array.md) | ✅ | 57 | Question 21. Calculate the length of the associative array |
+| `01-Core-JavaScript` | [023-difference-between-function-method-and-constructor-calls-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/023-difference-between-function-method-and-constructor-calls-in.md) | ✅ | 60 | Question 22. Difference between Function, Method and Constructor calls in JavaScript |
+| `01-Core-JavaScript` | [024-what-would-be-the-output-of-the-following.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/024-what-would-be-the-output-of-the-following.md) | ✅ | 34 | Question 23. What would be the output of the following code? |
+| `01-Core-JavaScript` | [025-what-are-service-workers-and-when-can-you.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/025-what-are-service-workers-and-when-can-you.md) | — | 13 | Question 24. What are Service Workers and when can you use them? |
+| `01-Core-JavaScript` | [026-what-is-the-difference-between-a-method-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/026-what-is-the-difference-between-a-method-and.md) | ✅ | 91 | Question 25. What is the difference between a method and a function in javascript? |
+| `01-Core-JavaScript` | [027-what-is-iife-immediately-invoked-function-expression-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/027-what-is-iife-immediately-invoked-function-expression-and.md) | ✅ | 80 | Question 26. What is IIFE (Immediately Invoked Function Expression) and how it can be usef |
+| `01-Core-JavaScript` | [028-describe-singleton-pattern-in-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/028-describe-singleton-pattern-in-javascript.md) | ✅ | 105 | Question 27. Describe Singleton Pattern In JavaScript |
+| `01-Core-JavaScript` | [029-what-are-the-ways-of-creating-objects-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/029-what-are-the-ways-of-creating-objects-in.md) | ✅ | 72 | Question 28. What are the ways of creating objects in JavaScript ? |
+| `01-Core-JavaScript` | [030-write-a-function-called-deepclone-which-takes-an.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/030-write-a-function-called-deepclone-which-takes-an.md) | ✅ | 43 | Question 29. Write a function called deepClone which takes an object and creates a object |
+| `01-Core-JavaScript` | [031-best-way-to-detect-undefined-object-property-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/031-best-way-to-detect-undefined-object-property-in.md) | ✅ | 36 | Question 30. Best way to detect undefined object property in JavaScript |
+| `01-Core-JavaScript` | [032-write-a-function-called-clone-which-takes-an.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/032-write-a-function-called-clone-which-takes-an.md) | ✅ | 24 | Question 31. Write a function called Clone which takes an object and creates a object copy |
+| `01-Core-JavaScript` | [033-what-are-promises-and-how-they-are-useful.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/033-what-are-promises-and-how-they-are-useful.md) | — | 20 | Question 32. What are promises and how they are useful? |
+| `01-Core-JavaScript` | [034-how-to-check-whether-a-key-exist-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/034-how-to-check-whether-a-key-exist-in.md) | ✅ | 45 | Question 33. How to check whether a key exist in a JavaScript object or not |
+| `01-Core-JavaScript` | [035-what-is-nan-why-do-we-need-it.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/035-what-is-nan-why-do-we-need-it.md) | ✅ | 30 | Question 34. What is NaN, why do we need it, and when can it break the page? |
+| `01-Core-JavaScript` | [036-fix-the-bug-using-es5-only.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/036-fix-the-bug-using-es5-only.md) | ✅ | 45 | Question 35. Fix the bug using ES5 only |
+| `01-Core-JavaScript` | [037-how-to-check-if-the-value-of-a.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/037-how-to-check-if-the-value-of-a.md) | ✅ | 97 | Question 36. How to check if the value of a variable in an array? |
+| `01-Core-JavaScript` | [038-best-way-to-detect-reference-values-of-any.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/038-best-way-to-detect-reference-values-of-any.md) | ✅ | 50 | Question 37. Best way to detect reference values of any type in JavaScript ? |
+| `01-Core-JavaScript` | [039-how-does-object-create-method-works-javascript.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/039-how-does-object-create-method-works-javascript.md) | ✅ | 55 | Question 38. How does Object.create method works JavaScript? |
+| `01-Core-JavaScript` | [040-how-to-use-constructor-functions-for-inheritance-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/040-how-to-use-constructor-functions-for-inheritance-in.md) | ✅ | 67 | Question 39. How to use constructor functions for inheritance in JavaScript? |
+| `01-Core-JavaScript` | [041-how-we-can-prevent-modification-of-object-in.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/041-how-we-can-prevent-modification-of-object-in.md) | ✅ | 113 | Question 40. How we can prevent modification of object in JavaScript ? |
+| `01-Core-JavaScript` | [042-write-a-log-function-which-will-add-prefix.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/042-write-a-log-function-which-will-add-prefix.md) | ✅ | 32 | Question 41. Write a log function which will add prefix (your message) to every message yo |
+| `01-Core-JavaScript` | [043-write-a-function-which-will-test-string-as.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/043-write-a-function-which-will-test-string-as.md) | ✅ | 29 | Question 42 . Write a function which will test string as a literal and as an object ? |
+| `01-Core-JavaScript` | [044-what-is-typical-use-case-for-anonymous-function.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/044-what-is-typical-use-case-for-anonymous-function.md) | ✅ | 68 | Question 43 . What is typical use case for anonymous function in JavaScript ? |
+| `01-Core-JavaScript` | [045-how-to-set-a-default-parameter-value.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/045-how-to-set-a-default-parameter-value.md) | ✅ | 94 | Question 44 . How to set a default parameter value ? |
+| `01-Core-JavaScript` | [046-write-code-for-merge-two-javascript-object-dynamically.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/046-write-code-for-merge-two-javascript-object-dynamically.md) | ✅ | 56 | Question 45. Write code for merge two JavaScript Object dynamically |
+| `01-Core-JavaScript` | [047-what-is-non-enumerable-property-in-javascript-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/047-what-is-non-enumerable-property-in-javascript-and.md) | ✅ | 53 | Question 46. What is non-enumerable property in JavaScript and how you can create one? |
+| `01-Core-JavaScript` | [048-what-is-function-binding.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/048-what-is-function-binding.md) | ✅ | 45 | Question 47. What is Function binding ? |
+| `01-Core-JavaScript` | [049-how-to-replace-callbackhell-with-promise-or-async.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/049-how-to-replace-callbackhell-with-promise-or-async.md) | ✅ | 151 | 48. How to replace callbackhell with Promise or Async/Await with examples ? |
+| `01-Core-JavaScript` | [050-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/050-what-would-be-the-output-of-following-code.md) | ✅ | 17 | What would be the output of following code? |
+| `01-Core-JavaScript` | [051-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/051-what-would-be-the-output-of-following-code.md) | ✅ | 17 | What would be the output of following code? |
+| `01-Core-JavaScript` | [052-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/052-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code? |
+| `01-Core-JavaScript` | [053-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/053-what-would-be-the-output-of-following-code.md) | ✅ | 20 | What would be the output of following code? |
+| `01-Core-JavaScript` | [054-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/054-what-would-be-the-output-of-following-code.md) | ✅ | 19 | What would be the output of following code? |
+| `01-Core-JavaScript` | [055-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/055-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
+| `01-Core-JavaScript` | [056-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/056-what-would-be-the-output-of-following-code.md) | ✅ | 47 | What would be the output of following code? |
+| `01-Core-JavaScript` | [057-console-log-employeeid.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/057-console-log-employeeid.md) | — | 14 | console.log(employeeId) |
+| `01-Core-JavaScript` | [058-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/058-what-would-be-the-output-of-following-code.md) | ✅ | 19 | What would be the output of following code? |
+| `01-Core-JavaScript` | [059-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/059-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code? |
+| `01-Core-JavaScript` | [060-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/060-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code? |
+| `01-Core-JavaScript` | [061-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/061-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code? |
+| `01-Core-JavaScript` | [062-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/062-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code? |
+| `01-Core-JavaScript` | [063-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/063-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code? |
+| `01-Core-JavaScript` | [064-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/064-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code? |
+| `01-Core-JavaScript` | [065-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/065-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code? |
+| `01-Core-JavaScript` | [066-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/066-what-would-be-the-output-of-following-code.md) | ✅ | 31 | What would be the output of following code? |
+| `01-Core-JavaScript` | [067-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/067-what-would-be-the-output-of-following-code.md) | ✅ | 33 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [068-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/068-what-would-be-the-output-of-following-code.md) | ✅ | 33 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [069-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/069-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [070-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/070-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [071-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/071-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [072-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/072-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [073-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/073-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [074-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/074-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [075-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/075-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [076-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/076-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [077-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/077-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [078-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/078-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code? |
+| `01-Core-JavaScript` | [079-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/079-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code? |
+| `01-Core-JavaScript` | [080-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/080-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code? |
+| `01-Core-JavaScript` | [081-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/081-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code? |
+| `01-Core-JavaScript` | [082-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/082-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code? |
+| `01-Core-JavaScript` | [083-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/083-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code? |
+| `01-Core-JavaScript` | [084-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/084-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code? |
+| `01-Core-JavaScript` | [085-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/085-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code? |
+| `01-Core-JavaScript` | [086-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/086-what-would-be-the-output-of-following-code.md) | ✅ | 43 | What would be the output of following code? |
+| `01-Core-JavaScript` | [087-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/087-what-would-be-the-output-of-following-code.md) | ✅ | 45 | What would be the output of following code? |
+| `01-Core-JavaScript` | [088-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/088-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code? |
+| `01-Core-JavaScript` | [089-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/089-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code? |
+| `01-Core-JavaScript` | [090-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/090-what-would-be-the-output-of-following-code.md) | ✅ | 32 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [091-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/091-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [092-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/092-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [093-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/093-what-would-be-the-output-of-following-code.md) | ✅ | 26 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [094-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/094-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [095-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/095-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [096-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/096-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [097-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/097-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [098-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/098-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [099-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/099-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [100-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/100-what-would-be-the-output-of-following-code.md) | ✅ | 35 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [101-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/101-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [102-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/102-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [103-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/103-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [104-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/104-what-would-be-the-output-of-following-code.md) | ✅ | 28 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [105-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/105-what-would-be-the-output-of-following-code.md) | ✅ | 24 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [106-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/106-what-would-be-the-output-of-following-code.md) | ✅ | 36 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [107-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/107-what-would-be-the-output-of-following-code.md) | ✅ | 37 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [108-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/108-what-would-be-the-output-of-following-code.md) | ✅ | 37 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [109-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/109-what-would-be-the-output-of-following-code.md) | ✅ | 22 | What would be the output of following code ? |
 | `01-Core-JavaScript` | [110-suggest-your-question.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/110-suggest-your-question.md) | — | 7 | Suggest your question |
-| `01-Core-JavaScript` | [111-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/111-what-would-be-the-output-of-following-code.md) | ✅ | 31 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [112-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/112-what-would-be-the-output-of-following-code.md) | ✅ | 55 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [113-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/113-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [114-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/114-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [115-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/115-what-would-be-the-output-of-following-code.md) | ✅ | 25 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [116-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/116-what-would-be-the-output-of-following-code.md) | ✅ | 32 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [117-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/117-what-would-be-the-output-of-following-code.md) | ✅ | 31 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [118-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/118-what-would-be-the-output-of-following-code.md) | ✅ | 31 | What would be the output of following code ? |
-| `01-Core-JavaScript` | [119-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/119-what-would-be-the-output-of-following-code.md) | ✅ | 102 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [111-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/111-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [112-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/112-what-would-be-the-output-of-following-code.md) | ✅ | 53 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [113-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/113-what-would-be-the-output-of-following-code.md) | ✅ | 27 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [114-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/114-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [115-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/115-what-would-be-the-output-of-following-code.md) | ✅ | 23 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [116-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/116-what-would-be-the-output-of-following-code.md) | ✅ | 30 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [117-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/117-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [118-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/118-what-would-be-the-output-of-following-code.md) | ✅ | 29 | What would be the output of following code ? |
+| `01-Core-JavaScript` | [119-what-would-be-the-output-of-following-code.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/119-what-would-be-the-output-of-following-code.md) | ✅ | 100 | What would be the output of following code ? |
 | `01-Core-JavaScript` | [120-explain-the-differences-between-and.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/120-explain-the-differences-between-and.md) | ✅ | 17 | Explain the differences between == and ===. |
 | `01-Core-JavaScript` | [121-what-is-event-delegation-and-how-does-it.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/121-what-is-event-delegation-and-how-does-it.md) | ✅ | 24 | What is event delegation, and how does it function in JavaScript? |
 | `01-Core-JavaScript` | [122-can-you-provide-an-illustration-of-how-es6.md](01-Core-JavaScript/Interview/10-jsquiz-155-questions/122-can-you-provide-an-illustration-of-how-es6.md) | ✅ | 29 | Can you provide an illustration of how ES6 has altered the approach to working with this i |
@@ -3831,7 +3831,7 @@
 | `01-Core-JavaScript` | [350-does-javascript-uses-mixins.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/350-does-javascript-uses-mixins.md) | ✅ | 38 | Does Javascript Uses Mixins |
 | `01-Core-JavaScript` | [351-what-is-a-thunk-function.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/351-what-is-a-thunk-function.md) | ✅ | 17 | ⬆ Back to Top |
 | `01-Core-JavaScript` | [352-what-are-asynchronous-thunks.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/352-what-are-asynchronous-thunks.md) | ✅ | 27 | What Are Asynchronous Thunks |
-| `01-Core-JavaScript` | [353-what-is-the-output-of-below-function-calls.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/353-what-is-the-output-of-below-function-calls.md) | ✅ | 32 | Code snippet: |
+| `01-Core-JavaScript` | [353-what-is-the-output-of-below-function-calls.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/353-what-is-the-output-of-below-function-calls.md) | ✅ | 28 | Code snippet: |
 | `01-Core-JavaScript` | [354-how-to-remove-all-line-breaks-from-a.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/354-how-to-remove-all-line-breaks-from-a.md) | ✅ | 17 | ⬆ Back to Top |
 | `01-Core-JavaScript` | [355-what-is-the-difference-between-reflow-and-repaint.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/355-what-is-the-difference-between-reflow-and-repaint.md) | — | 9 | ⬆ Back to Top |
 | `01-Core-JavaScript` | [356-what-happens-with-negating-an-array.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/356-what-happens-with-negating-an-array.md) | ✅ | 13 | ⬆ Back to Top |
@@ -3948,7 +3948,7 @@
 | `01-Core-JavaScript` | [467-what-is-the-difference-between-substring-and-substr.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/467-what-is-the-difference-between-substring-and-substr.md) | ✅ | 21 | What Is The Difference Between Substring And Substr |
 | `01-Core-JavaScript` | [468-how-to-find-the-number-of-parameters-expected.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/468-how-to-find-the-number-of-parameters-expected.md) | ✅ | 58 | How To Find The Number Of Parameters Expected |
 | `01-Core-JavaScript` | [469-what-is-globalthis-and-what-is-the-importance.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/469-what-is-globalthis-and-what-is-the-importance.md) | ✅ | 25 | What Is Globalthis And What Is The Importance |
-| `01-Core-JavaScript` | [470-what-are-the-array-mutation-methods.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/470-what-are-the-array-mutation-methods.md) | ✅ | 2,985 | What Are The Array Mutation Methods |
+| `01-Core-JavaScript` | [470-what-are-the-array-mutation-methods.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/470-what-are-the-array-mutation-methods.md) | ✅ | 2,947 | What Are The Array Mutation Methods |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Interview/13-js-470-interview-qa/README.md) | — | 479 | 470 JavaScript Interview Questions & Answers |
 | `01-Core-JavaScript` | [01-learningroadmap.md](01-Core-JavaScript/Interview/career-and-guides/01-learningroadmap.md) | — | 171 | learningRoadMap |
 | `01-Core-JavaScript` | [02-architect-blogs.md](01-Core-JavaScript/Interview/career-and-guides/02-architect-blogs.md) | — | 177 | Architect Blogs |
@@ -4661,8 +4661,8 @@
 | `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/Memory-Performance-and-Engine/00-CHEAT-SHEET.md) | — | 15 | JS Engine (V8), Memory, GC, Perf & CORS — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-javascript-compilation.md](01-Core-JavaScript/Memory-Performance-and-Engine/01-JS-Engine/01-javascript-compilation.md) | ✅ | 121 | Javascript Compilation |
 | `01-Core-JavaScript` | [02-how-javascript-work-with-js-engine.md](01-Core-JavaScript/Memory-Performance-and-Engine/01-JS-Engine/02-how-javascript-work-with-js-engine.md) | ✅ | 146 | The Three Main Actors |
-| `01-Core-JavaScript` | [typed-arrays-arraybuffer-and-dataview.md](01-Core-JavaScript/Memory-Performance-and-Engine/01-JS-Engine/typed-arrays-arraybuffer-and-dataview.md) | ✅ | 38 | ArrayBuffer, TypedArray & DataView — Binary Data in JS |
-| `01-Core-JavaScript` | [01-bit-floating-point-numbers.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/01-bit-floating-point-numbers.md) | ✅ | 47 | IEEE 754 Double-Precision Floating-Point Numbers in JavaScript |
+| `01-Core-JavaScript` | [typed-arrays-arraybuffer-and-dataview.md](01-Core-JavaScript/Memory-Performance-and-Engine/01-JS-Engine/typed-arrays-arraybuffer-and-dataview.md) | ✅ | 37 | ArrayBuffer, TypedArray & DataView — Binary Data in JS |
+| `01-Core-JavaScript` | [01-bit-floating-point-numbers.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/01-bit-floating-point-numbers.md) | ✅ | 46 | IEEE 754 Double-Precision Floating-Point Numbers in JavaScript |
 | `01-Core-JavaScript` | [02-logoutfrocrosstab.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/02-logoutfrocrosstab.md) | ✅ | 123 | Create a Global Cross-Tab Logout Hook |
 | `01-Core-JavaScript` | [03-hashsha.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/03-hashsha.md) | ✅ | 98 | Browser Implementation (crypto.subtle API) |
 | `01-Core-JavaScript` | [04-javascript-weakmap.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/04-javascript-weakmap.md) | ✅ | 148 | How Weak References Work |
@@ -4684,14 +4684,14 @@
 | `01-Core-JavaScript` | [20-how-do-you-profile-and-debug-interaction-to-next-paint.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/20-how-do-you-profile-and-debug-interaction-to-next-paint.md) | ✅ | 102 | Step-by-Step INP Profiling Workflow |
 | `01-Core-JavaScript` | [21-explain-stack-vs-heap-memory-allocation.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/21-explain-stack-vs-heap-memory-allocation.md) | ✅ | 106 | High-Level Comparison |
 | `01-Core-JavaScript` | [22-how-does-agoric-s-ses-secure-ecmascript-use-compartments.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/22-how-does-agoric-s-ses-secure-ecmascript-use-compartments.md) | ✅ | 151 | How does Agoric's SES (Secure ECMAScript) use Compartments and Object.freeze for determini |
-| `01-Core-JavaScript` | [23-what-causes-memory-leaks-in-js-apps-how-do-you-detect-them.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/23-what-causes-memory-leaks-in-js-apps-how-do-you-detect-them.md) | ✅ | 429 | What causes memory leaks in JavaScript apps? How do you detect them? |
+| `01-Core-JavaScript` | [23-what-causes-memory-leaks-in-js-apps-how-do-you-detect-them.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/23-what-causes-memory-leaks-in-js-apps-how-do-you-detect-them.md) | ✅ | 413 | What causes memory leaks in JavaScript apps? How do you detect them? |
 | `01-Core-JavaScript` | [24-memory-leakage.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/24-memory-leakage.md) | ✅ | 354 | How a Proxy Intercepts Array Operations |
 | `01-Core-JavaScript` | [25-avoid-unnecessary-network-request-for-a-better.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/25-avoid-unnecessary-network-request-for-a-better.md) | ✅ | 427 | 1. Main-Thread Execution Bottlenecks |
-| `01-Core-JavaScript` | [26-js-garbage-collection-and-memory-management.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/26-js-garbage-collection-and-memory-management.md) | ✅ | 441 | Reachability and the Tri-color Marking Paradigm |
+| `01-Core-JavaScript` | [26-js-garbage-collection-and-memory-management.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/26-js-garbage-collection-and-memory-management.md) | ✅ | 433 | Reachability and the Tri-color Marking Paradigm |
 | `01-Core-JavaScript` | [27-javascript-garbage-collection.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/27-javascript-garbage-collection.md) | ✅ | 1,090 | JavaScript Garbage Collection — V8 Master Guide |
-| `01-Core-JavaScript` | [28-how-data-stored-in-memory-javascript.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/28-how-data-stored-in-memory-javascript.md) | ✅ | 980 | The Two Core Memory Regions |
+| `01-Core-JavaScript` | [28-how-data-stored-in-memory-javascript.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/28-how-data-stored-in-memory-javascript.md) | ✅ | 960 | The Two Core Memory Regions |
 | `01-Core-JavaScript` | [29-sub-vs-observer-pattern-prevent-node-js-eventemitter.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/29-sub-vs-observer-pattern-prevent-node-js-eventemitter.md) | ✅ | 985 | 1. Observer Pattern vs. Publish-Subscribe (Pub/Sub) |
-| `01-Core-JavaScript` | [finalization-registry-and-weakref-guide.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/finalization-registry-and-weakref-guide.md) | ✅ | 41 | WeakRef & FinalizationRegistry — Senior Memory Guide |
+| `01-Core-JavaScript` | [finalization-registry-and-weakref-guide.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/finalization-registry-and-weakref-guide.md) | ✅ | 40 | WeakRef & FinalizationRegistry — Senior Memory Guide |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Memory-Performance-and-Engine/02-Memory-and-GC/README.md) | — | 39 | Memory and GC |
 | `01-Core-JavaScript` | [01-web-vital-matrices.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/01-web-vital-matrices.md) | ✅ | 174 | web vital matrices |
 | `01-Core-JavaScript` | [02-reducing-the-size-of-your-javascript-bundlle.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/02-reducing-the-size-of-your-javascript-bundlle.md) | ✅ | 205 | Code Splitting |
@@ -4700,7 +4700,7 @@
 | `01-Core-JavaScript` | [05-responsive-images-srcset-sizes-and-picture.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/05-responsive-images-srcset-sizes-and-picture.md) | ✅ | 349 | Responsive Images: srcset, sizes, and <picture> |
 | `01-Core-JavaScript` | [06-prioritising-critical-images.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/06-prioritising-critical-images.md) | ✅ | 530 | Prioritising Critical Images |
 | `01-Core-JavaScript` | [07-optimizing-css-delivery.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/07-optimizing-css-delivery.md) | ✅ | 411 | Critical CSS |
-| `01-Core-JavaScript` | [08-reducing-image-bytes.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/08-reducing-image-bytes.md) | ✅ | 717 | Reducing Image Bytes (Frontend Performance Fundamentals) |
+| `01-Core-JavaScript` | [08-reducing-image-bytes.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/08-reducing-image-bytes.md) | ✅ | 710 | Reducing Image Bytes (Frontend Performance Fundamentals) |
 | `01-Core-JavaScript` | [09-web-performance-optimization.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/09-web-performance-optimization.md) | ✅ | 121 | Track Key Metrics |
 | `01-Core-JavaScript` | [10-production-performance.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/10-production-performance.md) | ✅ | 121 | Production Performance |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Memory-Performance-and-Engine/03-Web-Performance/README.md) | — | 20 | Web Performance |
@@ -4716,7 +4716,7 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Memory-Performance-and-Engine/04-CORS-and-Security/04-csrf/README.md) | — | 11 | 04-csrf — Multiple Solutions (2 Approaches) |
 | `01-Core-JavaScript` | [05-cors-alt1.md](01-Core-JavaScript/Memory-Performance-and-Engine/04-CORS-and-Security/05-cors-alt1.md) | ✅ | 2,408 | CORS Overview |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Memory-Performance-and-Engine/04-CORS-and-Security/README.md) | — | 15 | CORS and Security |
-| `01-Core-JavaScript` | [07-javascript-memory-management-and-v8-internals.md](01-Core-JavaScript/Memory-Performance-and-Engine/memory-management-v8-internals/07-javascript-memory-management-and-v8-internals.md) | ✅ | 1,051 | JavaScript Memory Management and V8 Internals |
+| `01-Core-JavaScript` | [07-javascript-memory-management-and-v8-internals.md](01-Core-JavaScript/Memory-Performance-and-Engine/memory-management-v8-internals/07-javascript-memory-management-and-v8-internals.md) | ✅ | 1,039 | JavaScript Memory Management and V8 Internals |
 | `01-Core-JavaScript` | [08-3-6-correct.md](01-Core-JavaScript/Memory-Performance-and-Engine/memory-management-v8-internals/08-3-6-correct.md) | — | 7 | 3/6 correct |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Memory-Performance-and-Engine/memory-management-v8-internals/README.md) | — | 9 | JavaScript Memory Management & V8 Internals |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/Memory-Performance-and-Engine/README.md) | ✅ | 91 | JavaScript Tutorial — JS Engine (V8), Memory, GC, Perf & CORS |
@@ -4766,7 +4766,7 @@
 | `01-Core-JavaScript` | [12-javascript-modules-and-bundlers-complete-senior.md](01-Core-JavaScript/modules/modules-and-bundlers-senior-guide/12-javascript-modules-and-bundlers-complete-senior.md) | ✅ | 1,959 | JavaScript Modules and Bundlers — Complete Senior Developer Guide |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/modules/modules-and-bundlers-senior-guide/README.md) | — | 8 | JavaScript Modules & Bundlers Senior Guide |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/modules/README.md) | ✅ | 93 | JavaScript Tutorial — Modules: ESM, CJS, Dynamic Import & Bundlers |
-| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/output%20based/00-CHEAT-SHEET.md) | ✅ | 25 | Output-Based JavaScript Traps — Quick Cheat Sheet |
+| `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/output%20based/00-CHEAT-SHEET.md) | ✅ | 27 | Output-Based JavaScript Traps — Quick Cheat Sheet |
 | `01-Core-JavaScript` | [01-41.md](01-Core-JavaScript/output%20based/01-41.md) | — | 0 | *(empty file)* |
 | `01-Core-JavaScript` | [02-explanation-how-closures-work.md](01-Core-JavaScript/output%20based/02-explanation-how-closures-work.md) | ✅ | 32 | Explanation How Closures Work |
 | `01-Core-JavaScript` | [03-console-log-application-started.md](01-Core-JavaScript/output%20based/03-console-log-application-started.md) | — | 47 | 29-console-log-application-started |
@@ -4774,38 +4774,38 @@
 | `01-Core-JavaScript` | [05-in-sloppy-mode-default.md](01-Core-JavaScript/output%20based/05-in-sloppy-mode-default.md) | ✅ | 37 | In Sloppy Mode (Default) |
 | `01-Core-JavaScript` | [06-breakdown.md](01-Core-JavaScript/output%20based/06-breakdown.md) | ✅ | 56 | Breakdown |
 | `01-Core-JavaScript` | [07-object-construction.md](01-Core-JavaScript/output%20based/07-object-construction.md) | ✅ | 50 | Object Construction |
-| `01-Core-JavaScript` | [08-step-by-step-execution-trace.md](01-Core-JavaScript/output%20based/08-step-by-step-execution-trace.md) | ✅ | 63 | Step By Step Execution Trace |
-| `01-Core-JavaScript` | [09-case-1-var-magic-1-declared-before-the-function-call.md](01-Core-JavaScript/output%20based/09-case-1-var-magic-1-declared-before-the-function-call.md) | ✅ | 72 | Case 1: var magic = 1 declared before the function call |
+| `01-Core-JavaScript` | [08-step-by-step-execution-trace.md](01-Core-JavaScript/output%20based/08-step-by-step-execution-trace.md) | ✅ | 60 | Step By Step Execution Trace |
+| `01-Core-JavaScript` | [09-case-1-var-magic-1-declared-before-the-function-call.md](01-Core-JavaScript/output%20based/09-case-1-var-magic-1-declared-before-the-function-call.md) | ✅ | 64 | Case 1: var magic = 1 declared before the function call |
 | `01-Core-JavaScript` | [10-why-it-fails.md](01-Core-JavaScript/output%20based/10-why-it-fails.md) | ✅ | 77 | Why it Fails |
 | `01-Core-JavaScript` | [11-what-happens-with-console-log-obj-c.md](01-Core-JavaScript/output%20based/11-what-happens-with-console-log-obj-c.md) | ✅ | 63 | What Happens With Console Log Obj C |
 | `01-Core-JavaScript` | [01-basicjs.md](01-Core-JavaScript/output%20based/12-output/01-basicjs.md) | ✅ | 507 | Event Delegation |
 | `01-Core-JavaScript` | [02-networking.md](01-Core-JavaScript/output%20based/12-output/02-networking.md) | — | 16 | networking |
-| `01-Core-JavaScript` | [03-code-snippet.md](01-Core-JavaScript/output%20based/12-output/03-code-snippet.md) | ✅ | 37 | Code Snippet |
-| `01-Core-JavaScript` | [04-why-this-happens.md](01-Core-JavaScript/output%20based/12-output/04-why-this-happens.md) | ✅ | 48 | Code Snippet |
+| `01-Core-JavaScript` | [03-code-snippet.md](01-Core-JavaScript/output%20based/12-output/03-code-snippet.md) | ✅ | 33 | Code Snippet |
+| `01-Core-JavaScript` | [04-why-this-happens.md](01-Core-JavaScript/output%20based/12-output/04-why-this-happens.md) | ✅ | 44 | Code Snippet |
 | `01-Core-JavaScript` | [05-original-code-snippet.md](01-Core-JavaScript/output%20based/12-output/05-original-code-snippet.md) | ✅ | 58 | Original Code Snippet |
-| `01-Core-JavaScript` | [06-code-snippet.md](01-Core-JavaScript/output%20based/12-output/06-code-snippet.md) | ✅ | 47 | Code Snippet |
-| `01-Core-JavaScript` | [07-code-snippet.md](01-Core-JavaScript/output%20based/12-output/07-code-snippet.md) | ✅ | 54 | Code Snippet |
+| `01-Core-JavaScript` | [06-code-snippet.md](01-Core-JavaScript/output%20based/12-output/06-code-snippet.md) | ✅ | 44 | Code Snippet |
+| `01-Core-JavaScript` | [07-code-snippet.md](01-Core-JavaScript/output%20based/12-output/07-code-snippet.md) | ✅ | 50 | Code Snippet |
 | `01-Core-JavaScript` | [08-explanation.md](01-Core-JavaScript/output%20based/12-output/08-explanation.md) | ✅ | 34 | Explanation |
 | `01-Core-JavaScript` | [09-using-var.md](01-Core-JavaScript/output%20based/12-output/09-using-var.md) | ✅ | 68 | Using var |
 | `01-Core-JavaScript` | [10-step-by-step-explanation.md](01-Core-JavaScript/output%20based/12-output/10-step-by-step-explanation.md) | ✅ | 51 | Step By Step Explanation |
 | `01-Core-JavaScript` | [11-equivalent-code.md](01-Core-JavaScript/output%20based/12-output/11-equivalent-code.md) | ✅ | 48 | Equivalent Code |
 | `01-Core-JavaScript` | [12-question-what-is-the-value-of-foo.md](01-Core-JavaScript/output%20based/12-output/12-question-what-is-the-value-of-foo.md) | ✅ | 119 | 05-question-what-is-the-value-of-foo |
-| `01-Core-JavaScript` | [13-code-snippet.md](01-Core-JavaScript/output%20based/12-output/13-code-snippet.md) | ✅ | 132 | Code Snippet |
+| `01-Core-JavaScript` | [13-code-snippet.md](01-Core-JavaScript/output%20based/12-output/13-code-snippet.md) | ✅ | 120 | Code Snippet |
 | `01-Core-JavaScript` | [14-left-vs-right-join.md](01-Core-JavaScript/output%20based/12-output/14-left-vs-right-join.md) | ✅ | 85 | Example |
 | `01-Core-JavaScript` | [15-step-by-step-execution-breakdown.md](01-Core-JavaScript/output%20based/12-output/15-step-by-step-execution-breakdown.md) | ✅ | 101 | Step By Step Execution Breakdown |
-| `01-Core-JavaScript` | [16-array.md](01-Core-JavaScript/output%20based/12-output/16-array.md) | ✅ | 223 | Scenario 1: Array Mutation & The Destructive Spread Trap |
-| `01-Core-JavaScript` | [17-step-by-step-explanation.md](01-Core-JavaScript/output%20based/12-output/17-step-by-step-explanation.md) | ✅ | 206 | Step By Step Explanation |
-| `01-Core-JavaScript` | [18-code-snippet.md](01-Core-JavaScript/output%20based/12-output/18-code-snippet.md) | ✅ | 272 | Code Snippet |
-| `01-Core-JavaScript` | [19-quirks.md](01-Core-JavaScript/output%20based/12-output/19-quirks.md) | ✅ | 362 | Quirks |
+| `01-Core-JavaScript` | [16-array.md](01-Core-JavaScript/output%20based/12-output/16-array.md) | ✅ | 204 | Scenario 1: Array Mutation & The Destructive Spread Trap |
+| `01-Core-JavaScript` | [17-step-by-step-explanation.md](01-Core-JavaScript/output%20based/12-output/17-step-by-step-explanation.md) | ✅ | 198 | Step By Step Explanation |
+| `01-Core-JavaScript` | [18-code-snippet.md](01-Core-JavaScript/output%20based/12-output/18-code-snippet.md) | ✅ | 256 | Code Snippet |
+| `01-Core-JavaScript` | [19-quirks.md](01-Core-JavaScript/output%20based/12-output/19-quirks.md) | ✅ | 363 | Quirks |
 | `01-Core-JavaScript` | [20-what-is-the-difference-between-undefined-and-not-defined.md](01-Core-JavaScript/output%20based/12-output/20-what-is-the-difference-between-undefined-and-not-defined.md) | — | 184 | 07-what-is-the-difference-between-undefined-and-not-defined |
 | `01-Core-JavaScript` | [21-css.md](01-Core-JavaScript/output%20based/12-output/21-css.md) | ✅ | 357 | CSS Selector Specificity |
 | `01-Core-JavaScript` | [22-unary-+-logical-not.md](01-Core-JavaScript/output%20based/12-output/22-unary-%2B-logical-not.md) | ✅ | 811 | 24-1-unary-+-logical-not |
 | `01-Core-JavaScript` | [23-accesibility.md](01-Core-JavaScript/output%20based/12-output/23-accesibility.md) | — | 218 | General Accessibility Questions |
 | `01-Core-JavaScript` | [24-html.md](01-Core-JavaScript/output%20based/12-output/24-html.md) | ✅ | 230 | What does a doctype do? |
-| `01-Core-JavaScript` | [25-scenario-1-the-temporal-dead-zone-tdz-vs-shadowing.md](01-Core-JavaScript/output%20based/12-output/25-scenario-1-the-temporal-dead-zone-tdz-vs-shadowing.md) | ✅ | 783 | Scenario 1: The Temporal Dead Zone (TDZ) vs. Shadowing |
+| `01-Core-JavaScript` | [25-scenario-1-the-temporal-dead-zone-tdz-vs-shadowing.md](01-Core-JavaScript/output%20based/12-output/25-scenario-1-the-temporal-dead-zone-tdz-vs-shadowing.md) | ✅ | 737 | Scenario 1: The Temporal Dead Zone (TDZ) vs. Shadowing |
 | `01-Core-JavaScript` | [26-generalquestion.md](01-Core-JavaScript/output%20based/12-output/26-generalquestion.md) | ✅ | 299 | What did you learn yesterday/this week? |
-| `01-Core-JavaScript` | [27-hr-and-technical-manageral.md](01-Core-JavaScript/output%20based/12-output/27-hr-and-technical-manageral.md) | — | 559 | Contributing |
-| `01-Core-JavaScript` | [28-cleaned-code-snippet.md](01-Core-JavaScript/output%20based/12-output/28-cleaned-code-snippet.md) | ✅ | 1,009 | Cleaned Code Snippet |
+| `01-Core-JavaScript` | [27-hr-and-technical-manageral.md](01-Core-JavaScript/output%20based/12-output/27-hr-and-technical-manageral.md) | — | 560 | Contributing |
+| `01-Core-JavaScript` | [28-cleaned-code-snippet.md](01-Core-JavaScript/output%20based/12-output/28-cleaned-code-snippet.md) | ✅ | 1,005 | Cleaned Code Snippet |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/output%20based/12-output/29-output-traps-80-programs/00-intro-preamble.md) | — | 7 | Intro Preamble |
 | `01-Core-JavaScript` | [01-modern-alternative-to-get-last-array-element.md](01-Core-JavaScript/output%20based/12-output/29-output-traps-80-programs/01-modern-alternative-to-get-last-array-element.md) | ✅ | 15 | Modern Alternative to Get Last Array Element (8.58.40 PM.png) |
 | `01-Core-JavaScript` | [02-destructuring-string-properties.md](01-Core-JavaScript/output%20based/12-output/29-output-traps-80-programs/02-destructuring-string-properties.md) | ✅ | 16 | Destructuring String Properties (9.00.29 PM.png) |
@@ -4894,7 +4894,7 @@
 | `01-Core-JavaScript` | [33-the-output-will-be.md](01-Core-JavaScript/output%20based/12-output/33-the-output-will-be.md) | ✅ | 38 | The Output Will Be |
 | `01-Core-JavaScript` | [34-interview-questions-for-front-end-developers.md](01-Core-JavaScript/output%20based/12-output/34-interview-questions-for-front-end-developers.md) | ✅ | 597 | 09-interview-questions-for-front-end-developers |
 | `01-Core-JavaScript` | [35-interview-algorithm-questions-in-javascript.md](01-Core-JavaScript/output%20based/12-output/35-interview-algorithm-questions-in-javascript.md) | ✅ | 752 | Interview Algorithm Questions in Javascript() {...} |
-| `01-Core-JavaScript` | [36-javascript-quiz-mdash-with-answers.md](01-Core-JavaScript/output%20based/12-output/36-javascript-quiz-mdash-with-answers.md) | ✅ | 751 | JavaScript Quiz &mdash; with Answers |
+| `01-Core-JavaScript` | [36-javascript-quiz-mdash-with-answers.md](01-Core-JavaScript/output%20based/12-output/36-javascript-quiz-mdash-with-answers.md) | ✅ | 743 | JavaScript Quiz &mdash; with Answers |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/output%20based/12-output/37-frontend-interview-qa/00-intro-preamble.md) | — | 27 | Table of Contents |
 | `01-Core-JavaScript` | [001-differences-between-null-and-undefined.md](01-Core-JavaScript/output%20based/12-output/37-frontend-interview-qa/001-differences-between-null-and-undefined.md) | — | 19 | Differences between null and undefined |
 | `01-Core-JavaScript` | [002-differences-between-and.md](01-Core-JavaScript/output%20based/12-output/37-frontend-interview-qa/002-differences-between-and.md) | — | 19 | Differences between == and === |
@@ -5027,21 +5027,21 @@
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/output%20based/12-output/37-frontend-interview-qa/README.md) | — | 133 | Frontend Output & Interview Q&A Bank |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/output%20based/12-output/README.md) | — | 49 | output |
 | `01-Core-JavaScript` | [01-2.md](01-Core-JavaScript/output%20based/12-output/tryCatch/01-2.md) | — | 16 | function func() { |
-| `01-Core-JavaScript` | [02-1.md](01-Core-JavaScript/output%20based/12-output/tryCatch/02-1.md) | ✅ | 34 | var a = "a"; |
+| `01-Core-JavaScript` | [02-1.md](01-Core-JavaScript/output%20based/12-output/tryCatch/02-1.md) | ✅ | 35 | var a = "a"; |
 | `01-Core-JavaScript` | [12-the-code-snippet-shown-in-the-image-is.md](01-Core-JavaScript/output%20based/12-the-code-snippet-shown-in-the-image-is.md) | ✅ | 100 | The Code Snippet Shown In The Image Is |
-| `01-Core-JavaScript` | [13-the-context-loss-implicit-binding.md](01-Core-JavaScript/output%20based/13-the-context-loss-implicit-binding.md) | ✅ | 223 | The Context Loss (Implicit Binding) |
-| `01-Core-JavaScript` | [14-the-synchronous-promise-executor.md](01-Core-JavaScript/output%20based/14-the-synchronous-promise-executor.md) | ✅ | 243 | The Synchronous Promise Executor |
-| `01-Core-JavaScript` | [15-if-you-hesitate-here-revisit-javascript-s-number-system.md](01-Core-JavaScript/output%20based/15-if-you-hesitate-here-revisit-javascript-s-number-system.md) | ✅ | 176 | If You Hesitate Here Revisit Javascript S Number System |
-| `01-Core-JavaScript` | [16-sets-and-object-references.md](01-Core-JavaScript/output%20based/16-sets-and-object-references.md) | ✅ | 270 | Sets and Object References |
-| `01-Core-JavaScript` | [17-scope-accidental-globals.md](01-Core-JavaScript/output%20based/17-scope-accidental-globals.md) | ✅ | 369 | Scope & Accidental Globals |
+| `01-Core-JavaScript` | [13-the-context-loss-implicit-binding.md](01-Core-JavaScript/output%20based/13-the-context-loss-implicit-binding.md) | ✅ | 200 | The Context Loss (Implicit Binding) |
+| `01-Core-JavaScript` | [14-the-synchronous-promise-executor.md](01-Core-JavaScript/output%20based/14-the-synchronous-promise-executor.md) | ✅ | 220 | The Synchronous Promise Executor |
+| `01-Core-JavaScript` | [15-if-you-hesitate-here-revisit-javascript-s-number-system.md](01-Core-JavaScript/output%20based/15-if-you-hesitate-here-revisit-javascript-s-number-system.md) | ✅ | 163 | If You Hesitate Here Revisit Javascript S Number System |
+| `01-Core-JavaScript` | [16-sets-and-object-references.md](01-Core-JavaScript/output%20based/16-sets-and-object-references.md) | ✅ | 243 | Sets and Object References |
+| `01-Core-JavaScript` | [17-scope-accidental-globals.md](01-Core-JavaScript/output%20based/17-scope-accidental-globals.md) | ✅ | 322 | Scope & Accidental Globals |
 | `01-Core-JavaScript` | [18-the-array-filter-narrowing-failure-the-is-keyword.md](01-Core-JavaScript/output%20based/18-the-array-filter-narrowing-failure-the-is-keyword.md) | ✅ | 198 | The Array.filter Narrowing Failure (The is Keyword) |
-| `01-Core-JavaScript` | [19-the-useeffect-fetching-race-condition.md](01-Core-JavaScript/output%20based/19-the-useeffect-fetching-race-condition.md) | ✅ | 216 | The useEffect Fetching Race Condition |
+| `01-Core-JavaScript` | [19-the-useeffect-fetching-race-condition.md](01-Core-JavaScript/output%20based/19-the-useeffect-fetching-race-condition.md) | ✅ | 199 | The useEffect Fetching Race Condition |
 | `01-Core-JavaScript` | [20-the-uncleared-event-listener-the-spa-ghost.md](01-Core-JavaScript/output%20based/20-the-uncleared-event-listener-the-spa-ghost.md) | ✅ | 216 | The Uncleared Event Listener (The SPA Ghost) |
 | `01-Core-JavaScript` | [21-the-infinite-useeffect-loop-referential-inequality.md](01-Core-JavaScript/output%20based/21-the-infinite-useeffect-loop-referential-inequality.md) | ✅ | 233 | The Infinite useEffect Loop (Referential Inequality) |
-| `01-Core-JavaScript` | [22-the-stale-usecallback-closure.md](01-Core-JavaScript/output%20based/22-the-stale-usecallback-closure.md) | ✅ | 268 | The Stale useCallback Closure |
-| `01-Core-JavaScript` | [23-live-vs-static-dom-collections.md](01-Core-JavaScript/output%20based/23-live-vs-static-dom-collections.md) | ✅ | 335 | Live vs. Static DOM Collections |
+| `01-Core-JavaScript` | [22-the-stale-usecallback-closure.md](01-Core-JavaScript/output%20based/22-the-stale-usecallback-closure.md) | ✅ | 246 | The Stale useCallback Closure |
+| `01-Core-JavaScript` | [23-live-vs-static-dom-collections.md](01-Core-JavaScript/output%20based/23-live-vs-static-dom-collections.md) | ✅ | 299 | Live vs. Static DOM Collections |
 | `01-Core-JavaScript` | [24-part-1-var-let-and-const.md](01-Core-JavaScript/output%20based/24-part-1-var-let-and-const.md) | ✅ | 714 | Part 1: var, let, and const |
-| `01-Core-JavaScript` | [26-the-code-in-question.md](01-Core-JavaScript/output%20based/26-the-code-in-question.md) | ✅ | 684 | The Code in Question |
+| `01-Core-JavaScript` | [26-the-code-in-question.md](01-Core-JavaScript/output%20based/26-the-code-in-question.md) | ✅ | 644 | The Code in Question |
 | `01-Core-JavaScript` | [27-part-1-block-scoping-let-const-tdz.md](01-Core-JavaScript/output%20based/27-part-1-block-scoping-let-const-tdz.md) | — | 333 | Part 1: Block Scoping (let, const, TDZ) |
 | `01-Core-JavaScript` | [00-intro-preamble.md](01-Core-JavaScript/output%20based/28-output-traps-47-programs/00-intro-preamble.md) | — | 7 | Intro Preamble |
 | `01-Core-JavaScript` | [01-function-overwriting-vs-variable-assignment.md](01-Core-JavaScript/output%20based/28-output-traps-47-programs/01-function-overwriting-vs-variable-assignment.md) | ✅ | 35 | Function Overwriting vs Variable Assignment (Screenshot 2026-08-24 at 5.41.51 AM) |
@@ -5293,152 +5293,152 @@
 | `01-Core-JavaScript` | [01-solution-1-typeof-check-standard.md](01-Core-JavaScript/output%20based/34-solution-1-typeof-check-standard/01-solution-1-typeof-check-standard.md) | ✅ | 20 | Solution 1: typeof check (Standard) |
 | `01-Core-JavaScript` | [02-solution-2-typeof-nan-check-safer.md](01-Core-JavaScript/output%20based/34-solution-1-typeof-check-standard/02-solution-2-typeof-nan-check-safer.md) | ✅ | 60 | Solution 2: typeof + NaN check (Safer) |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/output%20based/34-solution-1-typeof-check-standard/README.md) | — | 11 | 34-solution-1-typeof-check-standard — Multiple Solutions (2 Approaches) |
-| `01-Core-JavaScript` | [35-the-singleton-pattern-state-sharing.md](01-Core-JavaScript/output%20based/35-the-singleton-pattern-state-sharing.md) | ✅ | 277 | The Singleton Pattern (State Sharing) |
-| `01-Core-JavaScript` | [36-the-shallow-copy-trap-spread-operator.md](01-Core-JavaScript/output%20based/36-the-shallow-copy-trap-spread-operator.md) | ✅ | 218 | The Shallow Copy Trap (Spread Operator) |
-| `01-Core-JavaScript` | [37-the-stateful-regex-trap-the-g-flag.md](01-Core-JavaScript/output%20based/37-the-stateful-regex-trap-the-g-flag.md) | ✅ | 232 | The Stateful Regex Trap (The g flag) |
+| `01-Core-JavaScript` | [35-the-singleton-pattern-state-sharing.md](01-Core-JavaScript/output%20based/35-the-singleton-pattern-state-sharing.md) | ✅ | 254 | The Singleton Pattern (State Sharing) |
+| `01-Core-JavaScript` | [36-the-shallow-copy-trap-spread-operator.md](01-Core-JavaScript/output%20based/36-the-shallow-copy-trap-spread-operator.md) | ✅ | 195 | The Shallow Copy Trap (Spread Operator) |
+| `01-Core-JavaScript` | [37-the-stateful-regex-trap-the-g-flag.md](01-Core-JavaScript/output%20based/37-the-stateful-regex-trap-the-g-flag.md) | ✅ | 205 | The Stateful Regex Trap (The g flag) |
 | `01-Core-JavaScript` | [38-the-asynchronous-loop-trap-closures.md](01-Core-JavaScript/output%20based/38-the-asynchronous-loop-trap-closures.md) | ✅ | 223 | The Asynchronous Loop Trap (Closures) |
 | `01-Core-JavaScript` | [39-the-try-catch-return-trap.md](01-Core-JavaScript/output%20based/39-the-try-catch-return-trap.md) | ✅ | 211 | The try/catch Return Trap |
-| `01-Core-JavaScript` | [40-the-foreach-async-trap.md](01-Core-JavaScript/output%20based/40-the-foreach-async-trap.md) | ✅ | 348 | The forEach Async Trap |
-| `01-Core-JavaScript` | [41-the-state-snapshot-closure-trap.md](01-Core-JavaScript/output%20based/41-the-state-snapshot-closure-trap.md) | ✅ | 330 | The State Snapshot (Closure Trap) |
-| `01-Core-JavaScript` | [42-the-stale-closure-the-classic-setinterval-trap.md](01-Core-JavaScript/output%20based/42-the-stale-closure-the-classic-setinterval-trap.md) | ✅ | 317 | The Stale Closure (The Classic setInterval Trap) |
+| `01-Core-JavaScript` | [40-the-foreach-async-trap.md](01-Core-JavaScript/output%20based/40-the-foreach-async-trap.md) | ✅ | 310 | The forEach Async Trap |
+| `01-Core-JavaScript` | [41-the-state-snapshot-closure-trap.md](01-Core-JavaScript/output%20based/41-the-state-snapshot-closure-trap.md) | ✅ | 299 | The State Snapshot (Closure Trap) |
+| `01-Core-JavaScript` | [42-the-stale-closure-the-classic-setinterval-trap.md](01-Core-JavaScript/output%20based/42-the-stale-closure-the-classic-setinterval-trap.md) | ✅ | 293 | The Stale Closure (The Classic setInterval Trap) |
 | `01-Core-JavaScript` | [43-the-try-catch-return-trap.md](01-Core-JavaScript/output%20based/43-the-try-catch-return-trap.md) | ✅ | 378 | The try/catch Return Trap |
-| `01-Core-JavaScript` | [1.md](01-Core-JavaScript/output%20based/output/1.md) | ✅ | 165 | console.log(1) |
+| `01-Core-JavaScript` | [1.md](01-Core-JavaScript/output%20based/output/1.md) | ✅ | 157 | console.log(1) |
 | `01-Core-JavaScript` | [10.md](01-Core-JavaScript/output%20based/output/10.md) | ✅ | 34 | File 10 |
-| `01-Core-JavaScript` | [100.md](01-Core-JavaScript/output%20based/output/100.md) | ✅ | 54 | File 100 |
-| `01-Core-JavaScript` | [101.md](01-Core-JavaScript/output%20based/output/101.md) | ✅ | 46 | File 101 |
-| `01-Core-JavaScript` | [102.md](01-Core-JavaScript/output%20based/output/102.md) | ✅ | 68 | File 102 |
-| `01-Core-JavaScript` | [103.md](01-Core-JavaScript/output%20based/output/103.md) | ✅ | 66 | File 103 |
-| `01-Core-JavaScript` | [104.md](01-Core-JavaScript/output%20based/output/104.md) | ✅ | 66 | File 104 |
-| `01-Core-JavaScript` | [105.md](01-Core-JavaScript/output%20based/output/105.md) | ✅ | 54 | File 105 |
-| `01-Core-JavaScript` | [106.md](01-Core-JavaScript/output%20based/output/106.md) | ✅ | 57 | File 106 |
-| `01-Core-JavaScript` | [107.md](01-Core-JavaScript/output%20based/output/107.md) | ✅ | 49 | File 107 |
-| `01-Core-JavaScript` | [108.md](01-Core-JavaScript/output%20based/output/108.md) | ✅ | 53 | File 108 |
+| `01-Core-JavaScript` | [100.md](01-Core-JavaScript/output%20based/output/100.md) | ✅ | 50 | File 100 |
+| `01-Core-JavaScript` | [101.md](01-Core-JavaScript/output%20based/output/101.md) | ✅ | 42 | File 101 |
+| `01-Core-JavaScript` | [102.md](01-Core-JavaScript/output%20based/output/102.md) | ✅ | 64 | File 102 |
+| `01-Core-JavaScript` | [103.md](01-Core-JavaScript/output%20based/output/103.md) | ✅ | 62 | File 103 |
+| `01-Core-JavaScript` | [104.md](01-Core-JavaScript/output%20based/output/104.md) | ✅ | 62 | File 104 |
+| `01-Core-JavaScript` | [105.md](01-Core-JavaScript/output%20based/output/105.md) | ✅ | 50 | File 105 |
+| `01-Core-JavaScript` | [106.md](01-Core-JavaScript/output%20based/output/106.md) | ✅ | 53 | File 106 |
+| `01-Core-JavaScript` | [107.md](01-Core-JavaScript/output%20based/output/107.md) | ✅ | 45 | File 107 |
+| `01-Core-JavaScript` | [108.md](01-Core-JavaScript/output%20based/output/108.md) | ✅ | 49 | File 108 |
 | `01-Core-JavaScript` | [109.md](01-Core-JavaScript/output%20based/output/109.md) | ✅ | 13 | File 109 |
-| `01-Core-JavaScript` | [11.md](01-Core-JavaScript/output%20based/output/11.md) | ✅ | 87 | File 11 |
-| `01-Core-JavaScript` | [110.md](01-Core-JavaScript/output%20based/output/110.md) | ✅ | 51 | File 110 |
-| `01-Core-JavaScript` | [111.md](01-Core-JavaScript/output%20based/output/111.md) | ✅ | 50 | File 111 |
-| `01-Core-JavaScript` | [112.md](01-Core-JavaScript/output%20based/output/112.md) | ✅ | 54 | File 112 |
-| `01-Core-JavaScript` | [113.md](01-Core-JavaScript/output%20based/output/113.md) | ✅ | 45 | File 113 |
-| `01-Core-JavaScript` | [114.md](01-Core-JavaScript/output%20based/output/114.md) | ✅ | 56 | File 114 |
-| `01-Core-JavaScript` | [115.md](01-Core-JavaScript/output%20based/output/115.md) | ✅ | 53 | File 115 |
-| `01-Core-JavaScript` | [116.md](01-Core-JavaScript/output%20based/output/116.md) | ✅ | 38 | File 116 |
-| `01-Core-JavaScript` | [117.md](01-Core-JavaScript/output%20based/output/117.md) | ✅ | 63 | File 117 |
-| `01-Core-JavaScript` | [118.md](01-Core-JavaScript/output%20based/output/118.md) | ✅ | 56 | File 118 |
-| `01-Core-JavaScript` | [119.md](01-Core-JavaScript/output%20based/output/119.md) | ✅ | 68 | File 119 |
-| `01-Core-JavaScript` | [12.md](01-Core-JavaScript/output%20based/output/12.md) | ✅ | 80 | File 12 |
-| `01-Core-JavaScript` | [120.md](01-Core-JavaScript/output%20based/output/120.md) | ✅ | 63 | File 120 |
-| `01-Core-JavaScript` | [121.md](01-Core-JavaScript/output%20based/output/121.md) | ✅ | 77 | File 121 |
-| `01-Core-JavaScript` | [122.md](01-Core-JavaScript/output%20based/output/122.md) | ✅ | 55 | File 122 |
-| `01-Core-JavaScript` | [123.md](01-Core-JavaScript/output%20based/output/123.md) | ✅ | 61 | File 123 |
-| `01-Core-JavaScript` | [124.md](01-Core-JavaScript/output%20based/output/124.md) | ✅ | 39 | File 124 |
-| `01-Core-JavaScript` | [125.md](01-Core-JavaScript/output%20based/output/125.md) | ✅ | 59 | File 125 |
-| `01-Core-JavaScript` | [126.md](01-Core-JavaScript/output%20based/output/126.md) | ✅ | 47 | File 126 |
-| `01-Core-JavaScript` | [127.md](01-Core-JavaScript/output%20based/output/127.md) | ✅ | 44 | File 127 |
-| `01-Core-JavaScript` | [128.md](01-Core-JavaScript/output%20based/output/128.md) | ✅ | 79 | File 128 |
-| `01-Core-JavaScript` | [129.md](01-Core-JavaScript/output%20based/output/129.md) | ✅ | 119 | File 129 |
-| `01-Core-JavaScript` | [13.md](01-Core-JavaScript/output%20based/output/13.md) | ✅ | 88 | File 13 |
-| `01-Core-JavaScript` | [130.md](01-Core-JavaScript/output%20based/output/130.md) | ✅ | 62 | const promise = Promise.resolve() |
-| `01-Core-JavaScript` | [131.md](01-Core-JavaScript/output%20based/output/131.md) | ✅ | 59 | async function a() { |
-| `01-Core-JavaScript` | [132.md](01-Core-JavaScript/output%20based/output/132.md) | ✅ | 28 | console.log(('b' + 'a' + + 'b' + 'a').toLowerCase()) |
-| `01-Core-JavaScript` | [133.md](01-Core-JavaScript/output%20based/output/133.md) | ✅ | 57 | const obj = {} |
-| `01-Core-JavaScript` | [134.md](01-Core-JavaScript/output%20based/output/134.md) | ✅ | 54 | const items = [ |
-| `01-Core-JavaScript` | [135.md](01-Core-JavaScript/output%20based/output/135.md) | ✅ | 69 | const str = "BFE👍" |
+| `01-Core-JavaScript` | [11.md](01-Core-JavaScript/output%20based/output/11.md) | ✅ | 83 | File 11 |
+| `01-Core-JavaScript` | [110.md](01-Core-JavaScript/output%20based/output/110.md) | ✅ | 47 | File 110 |
+| `01-Core-JavaScript` | [111.md](01-Core-JavaScript/output%20based/output/111.md) | ✅ | 45 | File 111 |
+| `01-Core-JavaScript` | [112.md](01-Core-JavaScript/output%20based/output/112.md) | ✅ | 50 | File 112 |
+| `01-Core-JavaScript` | [113.md](01-Core-JavaScript/output%20based/output/113.md) | ✅ | 41 | File 113 |
+| `01-Core-JavaScript` | [114.md](01-Core-JavaScript/output%20based/output/114.md) | ✅ | 52 | File 114 |
+| `01-Core-JavaScript` | [115.md](01-Core-JavaScript/output%20based/output/115.md) | ✅ | 49 | File 115 |
+| `01-Core-JavaScript` | [116.md](01-Core-JavaScript/output%20based/output/116.md) | ✅ | 34 | File 116 |
+| `01-Core-JavaScript` | [117.md](01-Core-JavaScript/output%20based/output/117.md) | ✅ | 59 | File 117 |
+| `01-Core-JavaScript` | [118.md](01-Core-JavaScript/output%20based/output/118.md) | ✅ | 51 | File 118 |
+| `01-Core-JavaScript` | [119.md](01-Core-JavaScript/output%20based/output/119.md) | ✅ | 64 | File 119 |
+| `01-Core-JavaScript` | [12.md](01-Core-JavaScript/output%20based/output/12.md) | ✅ | 76 | File 12 |
+| `01-Core-JavaScript` | [120.md](01-Core-JavaScript/output%20based/output/120.md) | ✅ | 59 | File 120 |
+| `01-Core-JavaScript` | [121.md](01-Core-JavaScript/output%20based/output/121.md) | ✅ | 73 | File 121 |
+| `01-Core-JavaScript` | [122.md](01-Core-JavaScript/output%20based/output/122.md) | ✅ | 51 | File 122 |
+| `01-Core-JavaScript` | [123.md](01-Core-JavaScript/output%20based/output/123.md) | ✅ | 57 | File 123 |
+| `01-Core-JavaScript` | [124.md](01-Core-JavaScript/output%20based/output/124.md) | ✅ | 35 | File 124 |
+| `01-Core-JavaScript` | [125.md](01-Core-JavaScript/output%20based/output/125.md) | ✅ | 55 | File 125 |
+| `01-Core-JavaScript` | [126.md](01-Core-JavaScript/output%20based/output/126.md) | ✅ | 43 | File 126 |
+| `01-Core-JavaScript` | [127.md](01-Core-JavaScript/output%20based/output/127.md) | ✅ | 40 | File 127 |
+| `01-Core-JavaScript` | [128.md](01-Core-JavaScript/output%20based/output/128.md) | ✅ | 75 | File 128 |
+| `01-Core-JavaScript` | [129.md](01-Core-JavaScript/output%20based/output/129.md) | ✅ | 115 | File 129 |
+| `01-Core-JavaScript` | [13.md](01-Core-JavaScript/output%20based/output/13.md) | ✅ | 84 | File 13 |
+| `01-Core-JavaScript` | [130.md](01-Core-JavaScript/output%20based/output/130.md) | ✅ | 58 | const promise = Promise.resolve() |
+| `01-Core-JavaScript` | [131.md](01-Core-JavaScript/output%20based/output/131.md) | ✅ | 55 | async function a() { |
+| `01-Core-JavaScript` | [132.md](01-Core-JavaScript/output%20based/output/132.md) | ✅ | 24 | console.log(('b' + 'a' + + 'b' + 'a').toLowerCase()) |
+| `01-Core-JavaScript` | [133.md](01-Core-JavaScript/output%20based/output/133.md) | ✅ | 53 | const obj = {} |
+| `01-Core-JavaScript` | [134.md](01-Core-JavaScript/output%20based/output/134.md) | ✅ | 50 | const items = [ |
+| `01-Core-JavaScript` | [135.md](01-Core-JavaScript/output%20based/output/135.md) | ✅ | 65 | const str = "BFE👍" |
 | `01-Core-JavaScript` | [136.md](01-Core-JavaScript/output%20based/output/136.md) | ✅ | 18 | let x = 0; |
-| `01-Core-JavaScript` | [14.md](01-Core-JavaScript/output%20based/output/14.md) | ✅ | 147 | File 14 |
-| `01-Core-JavaScript` | [15.md](01-Core-JavaScript/output%20based/output/15.md) | ✅ | 119 | File 15 |
-| `01-Core-JavaScript` | [16.md](01-Core-JavaScript/output%20based/output/16.md) | ✅ | 109 | File 16 |
-| `01-Core-JavaScript` | [17.md](01-Core-JavaScript/output%20based/output/17.md) | ✅ | 78 | File 17 |
-| `01-Core-JavaScript` | [18.md](01-Core-JavaScript/output%20based/output/18.md) | ✅ | 49 | File 18 |
-| `01-Core-JavaScript` | [19.md](01-Core-JavaScript/output%20based/output/19.md) | ✅ | 144 | File 19 |
-| `01-Core-JavaScript` | [2.md](01-Core-JavaScript/output%20based/output/2.md) | ✅ | 99 | new Promise((resolve, reject) => { |
-| `01-Core-JavaScript` | [20.md](01-Core-JavaScript/output%20based/output/20.md) | ✅ | 66 | File 20 |
-| `01-Core-JavaScript` | [21.md](01-Core-JavaScript/output%20based/output/21.md) | ✅ | 94 | File 21 |
-| `01-Core-JavaScript` | [22.md](01-Core-JavaScript/output%20based/output/22.md) | ✅ | 52 | File 22 |
-| `01-Core-JavaScript` | [23.md](01-Core-JavaScript/output%20based/output/23.md) | ✅ | 105 | File 23 |
-| `01-Core-JavaScript` | [24.md](01-Core-JavaScript/output%20based/output/24.md) | ✅ | 97 | File 24 |
-| `01-Core-JavaScript` | [25.md](01-Core-JavaScript/output%20based/output/25.md) | ✅ | 110 | File 25 |
-| `01-Core-JavaScript` | [26.md](01-Core-JavaScript/output%20based/output/26.md) | ✅ | 73 | File 26 |
-| `01-Core-JavaScript` | [27.md](01-Core-JavaScript/output%20based/output/27.md) | ✅ | 56 | File 27 |
-| `01-Core-JavaScript` | [28.md](01-Core-JavaScript/output%20based/output/28.md) | ✅ | 55 | File 28 |
-| `01-Core-JavaScript` | [29.md](01-Core-JavaScript/output%20based/output/29.md) | ✅ | 61 | File 29 |
-| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/output%20based/output/3.md) | ✅ | 126 | Promise.resolve(1) |
-| `01-Core-JavaScript` | [30.md](01-Core-JavaScript/output%20based/output/30.md) | ✅ | 108 | File 30 |
-| `01-Core-JavaScript` | [31.md](01-Core-JavaScript/output%20based/output/31.md) | ✅ | 106 | File 31 |
-| `01-Core-JavaScript` | [32.md](01-Core-JavaScript/output%20based/output/32.md) | ✅ | 105 | File 32 |
-| `01-Core-JavaScript` | [33.md](01-Core-JavaScript/output%20based/output/33.md) | ✅ | 76 | File 33 |
-| `01-Core-JavaScript` | [34.md](01-Core-JavaScript/output%20based/output/34.md) | ✅ | 161 | File 34 |
-| `01-Core-JavaScript` | [35.md](01-Core-JavaScript/output%20based/output/35.md) | ✅ | 97 | File 35 |
-| `01-Core-JavaScript` | [36.md](01-Core-JavaScript/output%20based/output/36.md) | ✅ | 123 | File 36 |
-| `01-Core-JavaScript` | [37.md](01-Core-JavaScript/output%20based/output/37.md) | ✅ | 44 | File 37 |
-| `01-Core-JavaScript` | [38.md](01-Core-JavaScript/output%20based/output/38.md) | ✅ | 50 | File 38 |
-| `01-Core-JavaScript` | [39.md](01-Core-JavaScript/output%20based/output/39.md) | ✅ | 49 | File 39 |
-| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/output%20based/output/4.md) | ✅ | 151 | Promise.resolve(1) |
-| `01-Core-JavaScript` | [40.md](01-Core-JavaScript/output%20based/output/40.md) | ✅ | 53 | File 40 |
-| `01-Core-JavaScript` | [41.md](01-Core-JavaScript/output%20based/output/41.md) | ✅ | 74 | File 41 |
-| `01-Core-JavaScript` | [42.md](01-Core-JavaScript/output%20based/output/42.md) | ✅ | 92 | File 42 |
-| `01-Core-JavaScript` | [43.md](01-Core-JavaScript/output%20based/output/43.md) | ✅ | 60 | File 43 |
-| `01-Core-JavaScript` | [44.md](01-Core-JavaScript/output%20based/output/44.md) | ✅ | 54 | File 44 |
-| `01-Core-JavaScript` | [45.md](01-Core-JavaScript/output%20based/output/45.md) | ✅ | 67 | File 45 |
-| `01-Core-JavaScript` | [46.md](01-Core-JavaScript/output%20based/output/46.md) | ✅ | 41 | File 46 |
-| `01-Core-JavaScript` | [47.md](01-Core-JavaScript/output%20based/output/47.md) | ✅ | 82 | File 47 |
-| `01-Core-JavaScript` | [48.md](01-Core-JavaScript/output%20based/output/48.md) | ✅ | 72 | File 48 |
-| `01-Core-JavaScript` | [49.md](01-Core-JavaScript/output%20based/output/49.md) | ✅ | 78 | File 49 |
-| `01-Core-JavaScript` | [5.md](01-Core-JavaScript/output%20based/output/5.md) | ✅ | 98 | for (var i = 0; i < 5; i++) { |
-| `01-Core-JavaScript` | [50.md](01-Core-JavaScript/output%20based/output/50.md) | ✅ | 84 | File 50 |
-| `01-Core-JavaScript` | [51.md](01-Core-JavaScript/output%20based/output/51.md) | ✅ | 83 | File 51 |
-| `01-Core-JavaScript` | [52.md](01-Core-JavaScript/output%20based/output/52.md) | ✅ | 73 | File 52 |
-| `01-Core-JavaScript` | [53.md](01-Core-JavaScript/output%20based/output/53.md) | ✅ | 36 | File 53 |
+| `01-Core-JavaScript` | [14.md](01-Core-JavaScript/output%20based/output/14.md) | ✅ | 143 | File 14 |
+| `01-Core-JavaScript` | [15.md](01-Core-JavaScript/output%20based/output/15.md) | ✅ | 115 | File 15 |
+| `01-Core-JavaScript` | [16.md](01-Core-JavaScript/output%20based/output/16.md) | ✅ | 105 | File 16 |
+| `01-Core-JavaScript` | [17.md](01-Core-JavaScript/output%20based/output/17.md) | ✅ | 74 | File 17 |
+| `01-Core-JavaScript` | [18.md](01-Core-JavaScript/output%20based/output/18.md) | ✅ | 45 | File 18 |
+| `01-Core-JavaScript` | [19.md](01-Core-JavaScript/output%20based/output/19.md) | ✅ | 139 | File 19 |
+| `01-Core-JavaScript` | [2.md](01-Core-JavaScript/output%20based/output/2.md) | ✅ | 91 | new Promise((resolve, reject) => { |
+| `01-Core-JavaScript` | [20.md](01-Core-JavaScript/output%20based/output/20.md) | ✅ | 62 | File 20 |
+| `01-Core-JavaScript` | [21.md](01-Core-JavaScript/output%20based/output/21.md) | ✅ | 90 | File 21 |
+| `01-Core-JavaScript` | [22.md](01-Core-JavaScript/output%20based/output/22.md) | ✅ | 48 | File 22 |
+| `01-Core-JavaScript` | [23.md](01-Core-JavaScript/output%20based/output/23.md) | ✅ | 100 | File 23 |
+| `01-Core-JavaScript` | [24.md](01-Core-JavaScript/output%20based/output/24.md) | ✅ | 93 | File 24 |
+| `01-Core-JavaScript` | [25.md](01-Core-JavaScript/output%20based/output/25.md) | ✅ | 106 | File 25 |
+| `01-Core-JavaScript` | [26.md](01-Core-JavaScript/output%20based/output/26.md) | ✅ | 69 | File 26 |
+| `01-Core-JavaScript` | [27.md](01-Core-JavaScript/output%20based/output/27.md) | ✅ | 52 | File 27 |
+| `01-Core-JavaScript` | [28.md](01-Core-JavaScript/output%20based/output/28.md) | ✅ | 50 | File 28 |
+| `01-Core-JavaScript` | [29.md](01-Core-JavaScript/output%20based/output/29.md) | ✅ | 57 | File 29 |
+| `01-Core-JavaScript` | [3.md](01-Core-JavaScript/output%20based/output/3.md) | ✅ | 118 | Promise.resolve(1) |
+| `01-Core-JavaScript` | [30.md](01-Core-JavaScript/output%20based/output/30.md) | ✅ | 104 | File 30 |
+| `01-Core-JavaScript` | [31.md](01-Core-JavaScript/output%20based/output/31.md) | ✅ | 102 | File 31 |
+| `01-Core-JavaScript` | [32.md](01-Core-JavaScript/output%20based/output/32.md) | ✅ | 101 | File 32 |
+| `01-Core-JavaScript` | [33.md](01-Core-JavaScript/output%20based/output/33.md) | ✅ | 72 | File 33 |
+| `01-Core-JavaScript` | [34.md](01-Core-JavaScript/output%20based/output/34.md) | ✅ | 157 | File 34 |
+| `01-Core-JavaScript` | [35.md](01-Core-JavaScript/output%20based/output/35.md) | ✅ | 93 | File 35 |
+| `01-Core-JavaScript` | [36.md](01-Core-JavaScript/output%20based/output/36.md) | ✅ | 119 | File 36 |
+| `01-Core-JavaScript` | [37.md](01-Core-JavaScript/output%20based/output/37.md) | ✅ | 40 | File 37 |
+| `01-Core-JavaScript` | [38.md](01-Core-JavaScript/output%20based/output/38.md) | ✅ | 44 | File 38 |
+| `01-Core-JavaScript` | [39.md](01-Core-JavaScript/output%20based/output/39.md) | ✅ | 45 | File 39 |
+| `01-Core-JavaScript` | [4.md](01-Core-JavaScript/output%20based/output/4.md) | ✅ | 146 | Promise.resolve(1) |
+| `01-Core-JavaScript` | [40.md](01-Core-JavaScript/output%20based/output/40.md) | ✅ | 49 | File 40 |
+| `01-Core-JavaScript` | [41.md](01-Core-JavaScript/output%20based/output/41.md) | ✅ | 68 | File 41 |
+| `01-Core-JavaScript` | [42.md](01-Core-JavaScript/output%20based/output/42.md) | ✅ | 87 | File 42 |
+| `01-Core-JavaScript` | [43.md](01-Core-JavaScript/output%20based/output/43.md) | ✅ | 56 | File 43 |
+| `01-Core-JavaScript` | [44.md](01-Core-JavaScript/output%20based/output/44.md) | ✅ | 49 | File 44 |
+| `01-Core-JavaScript` | [45.md](01-Core-JavaScript/output%20based/output/45.md) | ✅ | 63 | File 45 |
+| `01-Core-JavaScript` | [46.md](01-Core-JavaScript/output%20based/output/46.md) | ✅ | 36 | File 46 |
+| `01-Core-JavaScript` | [47.md](01-Core-JavaScript/output%20based/output/47.md) | ✅ | 78 | File 47 |
+| `01-Core-JavaScript` | [48.md](01-Core-JavaScript/output%20based/output/48.md) | ✅ | 68 | File 48 |
+| `01-Core-JavaScript` | [49.md](01-Core-JavaScript/output%20based/output/49.md) | ✅ | 73 | File 49 |
+| `01-Core-JavaScript` | [5.md](01-Core-JavaScript/output%20based/output/5.md) | ✅ | 94 | for (var i = 0; i < 5; i++) { |
+| `01-Core-JavaScript` | [50.md](01-Core-JavaScript/output%20based/output/50.md) | ✅ | 80 | File 50 |
+| `01-Core-JavaScript` | [51.md](01-Core-JavaScript/output%20based/output/51.md) | ✅ | 75 | File 51 |
+| `01-Core-JavaScript` | [52.md](01-Core-JavaScript/output%20based/output/52.md) | ✅ | 69 | File 52 |
+| `01-Core-JavaScript` | [53.md](01-Core-JavaScript/output%20based/output/53.md) | ✅ | 32 | File 53 |
 | `01-Core-JavaScript` | [54.md](01-Core-JavaScript/output%20based/output/54.md) | ✅ | 55 | File 54 |
-| `01-Core-JavaScript` | [55.md](01-Core-JavaScript/output%20based/output/55.md) | ✅ | 98 | File 55 |
-| `01-Core-JavaScript` | [56.md](01-Core-JavaScript/output%20based/output/56.md) | ✅ | 133 | File 56 |
-| `01-Core-JavaScript` | [57.md](01-Core-JavaScript/output%20based/output/57.md) | ✅ | 68 | File 57 |
-| `01-Core-JavaScript` | [58.md](01-Core-JavaScript/output%20based/output/58.md) | ✅ | 82 | File 58 |
-| `01-Core-JavaScript` | [59.md](01-Core-JavaScript/output%20based/output/59.md) | ✅ | 71 | File 59 |
-| `01-Core-JavaScript` | [6.md](01-Core-JavaScript/output%20based/output/6.md) | ✅ | 162 | const obj = { |
-| `01-Core-JavaScript` | [60.md](01-Core-JavaScript/output%20based/output/60.md) | ✅ | 65 | File 60 |
-| `01-Core-JavaScript` | [61.md](01-Core-JavaScript/output%20based/output/61.md) | ✅ | 72 | File 61 |
-| `01-Core-JavaScript` | [62.md](01-Core-JavaScript/output%20based/output/62.md) | ✅ | 70 | File 62 |
-| `01-Core-JavaScript` | [63.md](01-Core-JavaScript/output%20based/output/63.md) | ✅ | 47 | File 63 |
-| `01-Core-JavaScript` | [64.md](01-Core-JavaScript/output%20based/output/64.md) | ✅ | 65 | File 64 |
-| `01-Core-JavaScript` | [65.md](01-Core-JavaScript/output%20based/output/65.md) | ✅ | 47 | File 65 |
-| `01-Core-JavaScript` | [66.md](01-Core-JavaScript/output%20based/output/66.md) | ✅ | 40 | File 66 |
-| `01-Core-JavaScript` | [67.md](01-Core-JavaScript/output%20based/output/67.md) | ✅ | 57 | File 67 |
-| `01-Core-JavaScript` | [68.md](01-Core-JavaScript/output%20based/output/68.md) | ✅ | 47 | File 68 |
-| `01-Core-JavaScript` | [69.md](01-Core-JavaScript/output%20based/output/69.md) | ✅ | 44 | File 69 |
-| `01-Core-JavaScript` | [7.md](01-Core-JavaScript/output%20based/output/7.md) | ✅ | 74 | File 7 |
-| `01-Core-JavaScript` | [70.md](01-Core-JavaScript/output%20based/output/70.md) | ✅ | 41 | File 70 |
-| `01-Core-JavaScript` | [71.md](01-Core-JavaScript/output%20based/output/71.md) | ✅ | 60 | File 71 |
-| `01-Core-JavaScript` | [72.md](01-Core-JavaScript/output%20based/output/72.md) | ✅ | 53 | File 72 |
-| `01-Core-JavaScript` | [73.md](01-Core-JavaScript/output%20based/output/73.md) | ✅ | 63 | File 73 |
-| `01-Core-JavaScript` | [74.md](01-Core-JavaScript/output%20based/output/74.md) | ✅ | 56 | File 74 |
-| `01-Core-JavaScript` | [75.md](01-Core-JavaScript/output%20based/output/75.md) | ✅ | 64 | File 75 |
-| `01-Core-JavaScript` | [76.md](01-Core-JavaScript/output%20based/output/76.md) | ✅ | 51 | File 76 |
-| `01-Core-JavaScript` | [77.md](01-Core-JavaScript/output%20based/output/77.md) | ✅ | 63 | File 77 |
-| `01-Core-JavaScript` | [78.md](01-Core-JavaScript/output%20based/output/78.md) | ✅ | 82 | File 78 |
-| `01-Core-JavaScript` | [79.md](01-Core-JavaScript/output%20based/output/79.md) | ✅ | 52 | File 79 |
-| `01-Core-JavaScript` | [8.md](01-Core-JavaScript/output%20based/output/8.md) | ✅ | 101 | File 8 |
-| `01-Core-JavaScript` | [80.md](01-Core-JavaScript/output%20based/output/80.md) | ✅ | 65 | File 80 |
-| `01-Core-JavaScript` | [81.md](01-Core-JavaScript/output%20based/output/81.md) | ✅ | 57 | File 81 |
-| `01-Core-JavaScript` | [82.md](01-Core-JavaScript/output%20based/output/82.md) | ✅ | 61 | File 82 |
-| `01-Core-JavaScript` | [83.md](01-Core-JavaScript/output%20based/output/83.md) | ✅ | 60 | File 83 |
-| `01-Core-JavaScript` | [84.md](01-Core-JavaScript/output%20based/output/84.md) | ✅ | 54 | File 84 |
-| `01-Core-JavaScript` | [85.md](01-Core-JavaScript/output%20based/output/85.md) | ✅ | 60 | File 85 |
-| `01-Core-JavaScript` | [86.md](01-Core-JavaScript/output%20based/output/86.md) | ✅ | 57 | File 86 |
-| `01-Core-JavaScript` | [87.md](01-Core-JavaScript/output%20based/output/87.md) | ✅ | 68 | File 87 |
-| `01-Core-JavaScript` | [88.md](01-Core-JavaScript/output%20based/output/88.md) | ✅ | 74 | File 88 |
-| `01-Core-JavaScript` | [89.md](01-Core-JavaScript/output%20based/output/89.md) | ✅ | 51 | File 89 |
-| `01-Core-JavaScript` | [9.md](01-Core-JavaScript/output%20based/output/9.md) | ✅ | 110 | File 9 |
-| `01-Core-JavaScript` | [90.md](01-Core-JavaScript/output%20based/output/90.md) | ✅ | 62 | File 90 |
-| `01-Core-JavaScript` | [91.md](01-Core-JavaScript/output%20based/output/91.md) | ✅ | 53 | File 91 |
-| `01-Core-JavaScript` | [92.md](01-Core-JavaScript/output%20based/output/92.md) | ✅ | 60 | File 92 |
-| `01-Core-JavaScript` | [93.md](01-Core-JavaScript/output%20based/output/93.md) | ✅ | 38 | File 93 |
-| `01-Core-JavaScript` | [94.md](01-Core-JavaScript/output%20based/output/94.md) | ✅ | 39 | File 94 |
-| `01-Core-JavaScript` | [95.md](01-Core-JavaScript/output%20based/output/95.md) | ✅ | 54 | File 95 |
-| `01-Core-JavaScript` | [96.md](01-Core-JavaScript/output%20based/output/96.md) | ✅ | 57 | File 96 |
-| `01-Core-JavaScript` | [97.md](01-Core-JavaScript/output%20based/output/97.md) | ✅ | 61 | File 97 |
-| `01-Core-JavaScript` | [98.md](01-Core-JavaScript/output%20based/output/98.md) | ✅ | 64 | File 98 |
-| `01-Core-JavaScript` | [99.md](01-Core-JavaScript/output%20based/output/99.md) | ✅ | 48 | File 99 |
-| `01-Core-JavaScript` | [_6.md](01-Core-JavaScript/output%20based/output/_6.md) | ✅ | 48 | const promise = Promise.resolve() |
+| `01-Core-JavaScript` | [55.md](01-Core-JavaScript/output%20based/output/55.md) | ✅ | 93 | File 55 |
+| `01-Core-JavaScript` | [56.md](01-Core-JavaScript/output%20based/output/56.md) | ✅ | 129 | File 56 |
+| `01-Core-JavaScript` | [57.md](01-Core-JavaScript/output%20based/output/57.md) | ✅ | 63 | File 57 |
+| `01-Core-JavaScript` | [58.md](01-Core-JavaScript/output%20based/output/58.md) | ✅ | 78 | File 58 |
+| `01-Core-JavaScript` | [59.md](01-Core-JavaScript/output%20based/output/59.md) | ✅ | 67 | File 59 |
+| `01-Core-JavaScript` | [6.md](01-Core-JavaScript/output%20based/output/6.md) | ✅ | 158 | const obj = { |
+| `01-Core-JavaScript` | [60.md](01-Core-JavaScript/output%20based/output/60.md) | ✅ | 61 | File 60 |
+| `01-Core-JavaScript` | [61.md](01-Core-JavaScript/output%20based/output/61.md) | ✅ | 67 | File 61 |
+| `01-Core-JavaScript` | [62.md](01-Core-JavaScript/output%20based/output/62.md) | ✅ | 65 | File 62 |
+| `01-Core-JavaScript` | [63.md](01-Core-JavaScript/output%20based/output/63.md) | ✅ | 43 | File 63 |
+| `01-Core-JavaScript` | [64.md](01-Core-JavaScript/output%20based/output/64.md) | ✅ | 61 | File 64 |
+| `01-Core-JavaScript` | [65.md](01-Core-JavaScript/output%20based/output/65.md) | ✅ | 43 | File 65 |
+| `01-Core-JavaScript` | [66.md](01-Core-JavaScript/output%20based/output/66.md) | ✅ | 36 | File 66 |
+| `01-Core-JavaScript` | [67.md](01-Core-JavaScript/output%20based/output/67.md) | ✅ | 52 | File 67 |
+| `01-Core-JavaScript` | [68.md](01-Core-JavaScript/output%20based/output/68.md) | ✅ | 43 | File 68 |
+| `01-Core-JavaScript` | [69.md](01-Core-JavaScript/output%20based/output/69.md) | ✅ | 40 | File 69 |
+| `01-Core-JavaScript` | [7.md](01-Core-JavaScript/output%20based/output/7.md) | ✅ | 70 | File 7 |
+| `01-Core-JavaScript` | [70.md](01-Core-JavaScript/output%20based/output/70.md) | ✅ | 37 | File 70 |
+| `01-Core-JavaScript` | [71.md](01-Core-JavaScript/output%20based/output/71.md) | ✅ | 56 | File 71 |
+| `01-Core-JavaScript` | [72.md](01-Core-JavaScript/output%20based/output/72.md) | ✅ | 49 | File 72 |
+| `01-Core-JavaScript` | [73.md](01-Core-JavaScript/output%20based/output/73.md) | ✅ | 59 | File 73 |
+| `01-Core-JavaScript` | [74.md](01-Core-JavaScript/output%20based/output/74.md) | ✅ | 52 | File 74 |
+| `01-Core-JavaScript` | [75.md](01-Core-JavaScript/output%20based/output/75.md) | ✅ | 58 | File 75 |
+| `01-Core-JavaScript` | [76.md](01-Core-JavaScript/output%20based/output/76.md) | ✅ | 47 | File 76 |
+| `01-Core-JavaScript` | [77.md](01-Core-JavaScript/output%20based/output/77.md) | ✅ | 59 | File 77 |
+| `01-Core-JavaScript` | [78.md](01-Core-JavaScript/output%20based/output/78.md) | ✅ | 77 | File 78 |
+| `01-Core-JavaScript` | [79.md](01-Core-JavaScript/output%20based/output/79.md) | ✅ | 48 | File 79 |
+| `01-Core-JavaScript` | [8.md](01-Core-JavaScript/output%20based/output/8.md) | ✅ | 97 | File 8 |
+| `01-Core-JavaScript` | [80.md](01-Core-JavaScript/output%20based/output/80.md) | ✅ | 60 | File 80 |
+| `01-Core-JavaScript` | [81.md](01-Core-JavaScript/output%20based/output/81.md) | ✅ | 53 | File 81 |
+| `01-Core-JavaScript` | [82.md](01-Core-JavaScript/output%20based/output/82.md) | ✅ | 56 | File 82 |
+| `01-Core-JavaScript` | [83.md](01-Core-JavaScript/output%20based/output/83.md) | ✅ | 56 | File 83 |
+| `01-Core-JavaScript` | [84.md](01-Core-JavaScript/output%20based/output/84.md) | ✅ | 48 | File 84 |
+| `01-Core-JavaScript` | [85.md](01-Core-JavaScript/output%20based/output/85.md) | ✅ | 55 | File 85 |
+| `01-Core-JavaScript` | [86.md](01-Core-JavaScript/output%20based/output/86.md) | ✅ | 51 | File 86 |
+| `01-Core-JavaScript` | [87.md](01-Core-JavaScript/output%20based/output/87.md) | ✅ | 63 | File 87 |
+| `01-Core-JavaScript` | [88.md](01-Core-JavaScript/output%20based/output/88.md) | ✅ | 70 | File 88 |
+| `01-Core-JavaScript` | [89.md](01-Core-JavaScript/output%20based/output/89.md) | ✅ | 46 | File 89 |
+| `01-Core-JavaScript` | [9.md](01-Core-JavaScript/output%20based/output/9.md) | ✅ | 106 | File 9 |
+| `01-Core-JavaScript` | [90.md](01-Core-JavaScript/output%20based/output/90.md) | ✅ | 55 | File 90 |
+| `01-Core-JavaScript` | [91.md](01-Core-JavaScript/output%20based/output/91.md) | ✅ | 48 | File 91 |
+| `01-Core-JavaScript` | [92.md](01-Core-JavaScript/output%20based/output/92.md) | ✅ | 53 | File 92 |
+| `01-Core-JavaScript` | [93.md](01-Core-JavaScript/output%20based/output/93.md) | ✅ | 34 | File 93 |
+| `01-Core-JavaScript` | [94.md](01-Core-JavaScript/output%20based/output/94.md) | ✅ | 35 | File 94 |
+| `01-Core-JavaScript` | [95.md](01-Core-JavaScript/output%20based/output/95.md) | ✅ | 50 | File 95 |
+| `01-Core-JavaScript` | [96.md](01-Core-JavaScript/output%20based/output/96.md) | ✅ | 53 | File 96 |
+| `01-Core-JavaScript` | [97.md](01-Core-JavaScript/output%20based/output/97.md) | ✅ | 57 | File 97 |
+| `01-Core-JavaScript` | [98.md](01-Core-JavaScript/output%20based/output/98.md) | ✅ | 60 | File 98 |
+| `01-Core-JavaScript` | [99.md](01-Core-JavaScript/output%20based/output/99.md) | ✅ | 44 | File 99 |
+| `01-Core-JavaScript` | [_6.md](01-Core-JavaScript/output%20based/output/_6.md) | ✅ | 44 | const promise = Promise.resolve() |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/output%20based/output/README.md) | — | 147 | output |
 | `01-Core-JavaScript` | [README.md](01-Core-JavaScript/output%20based/README.md) | ✅ | 171 | JavaScript Tutorial — Output-Based JavaScript Traps |
 | `01-Core-JavaScript` | [00-CHEAT-SHEET.md](01-Core-JavaScript/Polyfills/00-CHEAT-SHEET.md) | — | 18 | Polyfills from Scratch — Quick Cheat Sheet |
@@ -6305,7 +6305,7 @@
 | `03-Interview-Guides` | [README.md](03-Interview-Guides/05-js-100-interview-questions/README.md) | — | 109 | 100 JavaScript Interview Questions (Beginner to Senior) |
 | `03-Interview-Guides` | [00-intro-preamble.md](03-Interview-Guides/js-interview-preparation-guide/00-intro-preamble.md) | — | 16 | Intro Preamble |
 | `03-Interview-Guides` | [01-part-1-javascript-coding-problems.md](03-Interview-Guides/js-interview-preparation-guide/01-part-1-javascript-coding-problems.md) | ✅ | 376 | Part 1 — JavaScript coding problems |
-| `03-Interview-Guides` | [02-part-2-javascript-coding-problems-continued.md](03-Interview-Guides/js-interview-preparation-guide/02-part-2-javascript-coding-problems-continued.md) | ✅ | 595 | Part 2 — JavaScript coding problems (continued) |
+| `03-Interview-Guides` | [02-part-2-javascript-coding-problems-continued.md](03-Interview-Guides/js-interview-preparation-guide/02-part-2-javascript-coding-problems-continued.md) | ✅ | 591 | Part 2 — JavaScript coding problems (continued) |
 | `03-Interview-Guides` | [03-part-1-javascript-coding-problems-continued.md](03-Interview-Guides/js-interview-preparation-guide/03-part-1-javascript-coding-problems-continued.md) | ✅ | 1,084 | Part 1 — JavaScript coding problems (continued) |
 | `03-Interview-Guides` | [04-javascript-coding-section-important-corrections.md](03-Interview-Guides/js-interview-preparation-guide/04-javascript-coding-section-important-corrections.md) | — | 18 | JavaScript coding section — important corrections |
 | `03-Interview-Guides` | [05-remaining-sections-of-the-complete-guide.md](03-Interview-Guides/js-interview-preparation-guide/05-remaining-sections-of-the-complete-guide.md) | — | 16 | Remaining sections of the complete guide |
@@ -6315,13 +6315,13 @@
 | `03-Interview-Guides` | [09-part-4-react-interview-questions-and-answers.md](03-Interview-Guides/js-interview-preparation-guide/09-part-4-react-interview-questions-and-answers.md) | ✅ | 1,155 | Part 4 — React interview questions and answers |
 | `03-Interview-Guides` | [10-part-5-html-interview-questions.md](03-Interview-Guides/js-interview-preparation-guide/10-part-5-html-interview-questions.md) | ✅ | 385 | Part 5 — HTML interview questions |
 | `03-Interview-Guides` | [11-part-6-css-interview-questions.md](03-Interview-Guides/js-interview-preparation-guide/11-part-6-css-interview-questions.md) | ✅ | 599 | Part 6 — CSS interview questions |
-| `03-Interview-Guides` | [12-part-7-senior-level-full-stack-interview-scenarios.md](03-Interview-Guides/js-interview-preparation-guide/12-part-7-senior-level-full-stack-interview-scenarios.md) | ✅ | 319 | Part 7 — Senior-level full-stack interview scenarios |
+| `03-Interview-Guides` | [12-part-7-senior-level-full-stack-interview-scenarios.md](03-Interview-Guides/js-interview-preparation-guide/12-part-7-senior-level-full-stack-interview-scenarios.md) | ✅ | 315 | Part 7 — Senior-level full-stack interview scenarios |
 | `03-Interview-Guides` | [README.md](03-Interview-Guides/js-interview-preparation-guide/README.md) | — | 21 | JS-Interview-Preparation-Guide |
 | `03-Interview-Guides` | [README.md](03-Interview-Guides/README.md) | — | 24 | Study Guide: 03-Interview-Guides |
 | `04-Advanced-Patterns` | [01-solid-principles-in-javascript.md](04-Advanced-Patterns/01-solid-principles-in-javascript.md) | ✅ | 479 | SOLID Principles in JavaScript / TypeScript with Code Examples |
 | `04-Advanced-Patterns` | [00-problem-statement.md](04-Advanced-Patterns/02-tree-shaking-in-javascript/00-problem-statement.md) | ✅ | 330 | Tree Shaking in JavaScript — Complete Senior React Developer Guide |
 | `04-Advanced-Patterns` | [01-option-1-all-files-are-side-effect.md](04-Advanced-Patterns/02-tree-shaking-in-javascript/01-option-1-all-files-are-side-effect.md) | ✅ | 17 | Option 1: All files are side-effect-free |
-| `04-Advanced-Patterns` | [02-option-2-specify-files-with-side-effects.md](04-Advanced-Patterns/02-tree-shaking-in-javascript/02-option-2-specify-files-with-side-effects.md) | ✅ | 750 | Option 2: Specify files with side effects |
+| `04-Advanced-Patterns` | [02-option-2-specify-files-with-side-effects.md](04-Advanced-Patterns/02-tree-shaking-in-javascript/02-option-2-specify-files-with-side-effects.md) | ✅ | 738 | Option 2: Specify files with side effects |
 | `04-Advanced-Patterns` | [README.md](04-Advanced-Patterns/02-tree-shaking-in-javascript/README.md) | — | 11 | 02-tree-shaking-in-javascript — Multiple Solutions (2 Approaches) |
 | `04-Advanced-Patterns` | [03-javascript-short-circuiting.md](04-Advanced-Patterns/03-javascript-short-circuiting.md) | ✅ | 1,605 | JavaScript Short-Circuiting — Complete Interview Guide |
 | `04-Advanced-Patterns` | [README.md](04-Advanced-Patterns/README.md) | — | 15 | Study Guide: 04-Advanced-Patterns |

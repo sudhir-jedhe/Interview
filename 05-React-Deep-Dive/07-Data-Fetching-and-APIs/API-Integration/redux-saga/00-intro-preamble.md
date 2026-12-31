@@ -114,7 +114,7 @@ sagaMiddleware.run(rootSaga);
 
 ### 3. React Component (`UserDirectorySaga.jsx`)
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import { store, fetchUsersRequest } from './store';

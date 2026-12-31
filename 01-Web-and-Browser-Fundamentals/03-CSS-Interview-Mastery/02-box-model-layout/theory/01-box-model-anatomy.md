@@ -2,7 +2,7 @@
 
 Every element generates a rectangular box made of four nested layers, from the inside out:
 
-```
+```text
 ┌─────────────────────────────────────┐
 │               margin                 │  transparent, outside the visible box, used for spacing between elements
 │  ┌─────────────────────────────────┐ │

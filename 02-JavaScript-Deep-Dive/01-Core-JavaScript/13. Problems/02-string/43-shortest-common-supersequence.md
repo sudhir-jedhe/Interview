@@ -110,3 +110,4 @@ let str1 = "abac";
 let str2 = "cab";
 let shortestSuperSequence = findShortestSuperSequence(str1, str2);
 console.log(shortestSuperSequence);
+```

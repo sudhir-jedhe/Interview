@@ -40,7 +40,6 @@ const totalCents = 10 + 20; // 30
 console.log(1 / 0, 1 / -0, -0 === 0, Object.is(-0, 0));
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 `Infinity -Infinity true false` — IEEE 754 distinguishes signed zeros; `===` treats them equal while `Object.is` differentiates them.
-</details>

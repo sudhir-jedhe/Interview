@@ -13,8 +13,7 @@ To implement the `classNames` function, we'll need to handle different types of 
 - Use a `Set` to store the class names and ensure uniqueness.
 - Join the class names with a space between them, ensuring no leading or trailing spaces.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```typescript
 export type ClassValue =
@@ -72,9 +71,6 @@ export default function classNames(...args: Array<ClassValue>): string {
   return Array.from(classes).join(' ');
 }
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -158,13 +154,9 @@ Check truthy values
 
 Removes duplicate class names
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 `foo bar baz`
-
-
-</details>
 
 ## **2. Important implementation details**
 
@@ -415,7 +407,7 @@ Answer: The original implementation enters infinite recursion and eventually thr
 
 A `classNames()` utility is commonly used to conditionally apply CSS classes in React components.
 
-```javascript
+```jsx
 function Button({ primary, disabled, loading, children }) {
   const className = classNames("btn", {
     "btn-primary": primary,
@@ -433,7 +425,7 @@ function Button({ primary, disabled, loading, children }) {
 
 Example:
 
-```javascript
+```html
 <Button primary loading>
   Submit
 </Button>

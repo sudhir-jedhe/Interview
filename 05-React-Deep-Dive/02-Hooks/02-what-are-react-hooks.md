@@ -12,7 +12,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Adds state to functional components.
    - **Usage**: Use `useState` to declare a state variable and a function to update it.
 
-   ```javascript
+   ```jsx
    import React, { useState } from 'react';
    
    function Counter() {
@@ -31,7 +31,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Used to handle **side effects** in functional components (like data fetching, subscriptions, or manually modifying the DOM).
    - **Usage**: The `useEffect` hook runs after the component renders and can clean up side effects on unmount.
 
-   ```javascript
+   ```jsx
    import React, { useEffect, useState } from 'react';
    
    function DataFetcher() {
@@ -51,7 +51,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Accesses values in the **Context API** to pass data across the component tree without needing to prop-drill.
    - **Usage**: `useContext` provides a way to consume values that are passed through React's `Context`.
 
-   ```javascript
+   ```jsx
    import React, { createContext, useContext, useState } from 'react';
    
    const UserContext = createContext();
@@ -76,7 +76,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Used for more complex state logic that involves multiple sub-values or when the next state depends on the previous one.
    - **Usage**: Similar to `useState`, but allows for more sophisticated state management by using a **reducer function** (similar to Redux).
 
-   ```javascript
+   ```jsx
    import React, { useReducer } from 'react';
    
    const initialState = { count: 0 };
@@ -109,7 +109,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Allows you to **persist values** across renders and provides a way to reference DOM elements or store mutable values.
    - **Usage**: Useful for accessing and manipulating DOM elements directly or keeping track of mutable values without causing re-renders.
 
-   ```javascript
+   ```jsx
    import React, { useRef } from 'react';
    
    function FocusInput() {
@@ -132,7 +132,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: **Memoizes** a value so that it is recomputed only when its dependencies change. This helps optimize performance for expensive calculations.
    - **Usage**: Helps prevent unnecessary recalculations on every render.
 
-   ```javascript
+   ```jsx
    import React, { useMemo, useState } from 'react';
    
    function ExpensiveCalculation({ num }) {
@@ -156,7 +156,7 @@ Here are the most common React hooks and how they are used:
    - **Purpose**: Returns a **memoized version** of a callback function that only changes when one of its dependencies changes.
    - **Usage**: Used to prevent unnecessary re-renders of child components when passing callbacks as props.
 
-   ```javascript
+   ```jsx
    import React, { useCallback, useState } from 'react';
    
    function Child({ onClick }) {
@@ -235,7 +235,7 @@ const [state, dispatch] = useReducer(reducer, initialState);
 
 #### **Example: Counter with `useReducer`**
 
-```javascript
+```jsx
 import React, { useReducer } from 'react';
 
 // Reducer function
@@ -298,7 +298,7 @@ useImperativeHandle(ref, () => ({
 
 #### **Example: Using `useImperativeHandle`**
 
-```javascript
+```jsx
 import React, { useState, useImperativeHandle, forwardRef } from 'react';
 
 const ChildComponent = forwardRef((props, ref) => {
@@ -360,7 +360,7 @@ useDebugValue(value, formatter);
 
 #### **Example: Using `useDebugValue`**
 
-```javascript
+```jsx
 import { useState, useEffect, useDebugValue } from 'react';
 
 function useCounter(initialValue) {

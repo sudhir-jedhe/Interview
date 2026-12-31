@@ -4,7 +4,7 @@
 
 The key architectural principle for this problem is separating the grid data model from the view rendering: **the grid is pure state; the DOM merely projects it**.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │                      State Model                       │
 │  • robot: { row, col }      • candy: { row, col }      │

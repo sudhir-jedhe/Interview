@@ -55,3 +55,4 @@ for (let i = 0; i < arr.length; i++) {
 }
 
 console.log("Sum is " + sum); // Prints: 44
+```

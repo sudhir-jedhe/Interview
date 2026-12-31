@@ -6,7 +6,7 @@
 
 Even when both hooks share the exact same dependencies and run in response to the exact same state or prop change, React processes them in distinct phases of the rendering lifecycle:
 
-```
+```js
                   ┌─────────────────────────────────────────┐
                   │ 1. State / Prop Update Triggers Render  │
                   └────────────────────┬────────────────────┘

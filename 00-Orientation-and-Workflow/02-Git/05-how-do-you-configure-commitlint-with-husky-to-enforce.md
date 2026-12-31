@@ -95,8 +95,7 @@ git commit -m "fixed stuff"
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ⧗   input: fixed stuff
@@ -108,9 +107,6 @@ husky - commit-msg script failed (code 1)
 
 ```
 
-
-</details>
-
 #### 2. Test a Valid Commit (Should Succeed)
 
 ```bash
@@ -118,17 +114,13 @@ git commit -m "fix(auth): correct token expiry validation"
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [main 4a8b1c2] fix(auth): correct token expiry validation
  1 file changed, 2 insertions(+)
 
 ```
-
-
-</details>
 
 ---
 
@@ -154,7 +146,7 @@ git commit -m "fix(auth): correct token expiry validation"
 
 For example:
 
-```
+```js
 feat(auth): add login functionality
 fix(api): handle request timeout
 docs: update installation guide
@@ -181,13 +173,13 @@ Commit is rejected
 
 Run:
 
-```
+```bash
 npm install --save-dev @commitlint/cli @commitlint/config-conventional
 ```
 
 Install Husky if it is not already configured:
 
-```
+```bash
 npm install --save-dev husky
 ```
 
@@ -195,7 +187,7 @@ npm install --save-dev husky
 
 Create `commitlint.config.mjs` in the project root.
 
-```
+```js
 
 export default {
   extends: ["@commitlint/config-conventional"],
@@ -253,7 +245,7 @@ The severity values are:
 
 For a new Husky v9+ setup, initialize Husky:
 
-```
+```bash
 npx husky init
 ```
 
@@ -261,7 +253,7 @@ This creates the `.husky/` directory, adds a sample hook, and adds a `prepare` s
 
 Your `package.json` should contain:
 
-```
+```json
 {
   "scripts": {
     "prepare": "husky"
@@ -271,7 +263,7 @@ Your `package.json` should contain:
 
 Now create this file:
 
-```
+```text
 
 .husky/commit-msg
 
@@ -279,7 +271,7 @@ Now create this file:
 
 Add the following command:
 
-```
+```bash
 npx --no -- commitlint --edit "$1"
 ```
 
@@ -293,7 +285,7 @@ For Husky v9+, you do not need the older Husky v8 hook boilerplate that sources 
 
 ## **4. Recommended project structure**
 
-```
+```text
 my-react-app/
 │
 ├── .husky/
@@ -316,7 +308,7 @@ Before testing the Git hook, validate messages directly.
 
 **Valid message:**
 
-```
+```bash
 echo "feat(auth): add login functionality" | npx commitlint
 ```
 
@@ -324,7 +316,7 @@ Expected: no errors.
 
 **Invalid message:**
 
-```
+```bash
 echo "fixed some issue" | npx commitlint
 ```
 
@@ -332,7 +324,7 @@ Expected: validation errors because the type is missing.
 
 You can also test the hook using Git:
 
-```
+```bash
 git add .
 git commit -m "fixed some issue"
 ```
@@ -341,7 +333,7 @@ Expected behavior: Git rejects the commit.
 
 Valid example:
 
-```
+```bash
 git add .
 git commit -m "fix(auth): correct token expiry validation"
 ```
@@ -352,7 +344,7 @@ Expected behavior: Commitlint passes and Git creates the commit.
 
 The standard format is:
 
-```
+```text
 <type>[optional scope]: <description>
 
 [optional body]
@@ -380,7 +372,7 @@ Examples:
 
 Conventional Commits also supports breaking-change indicators:
 
-```
+```text
 feat(api)!: remove legacy authentication endpoint
 
 BREAKING CHANGE: Clients must use the new OAuth endpoint.
@@ -392,13 +384,13 @@ The `!` indicates a breaking change. The `BREAKING CHANGE:` footer can provide a
 
 Local Git hooks can be bypassed using:
 
-```
+```bash
 git -c core.hooksPath=/dev/null commit -m "invalid message"
 ```
 
 or:
 
-```
+```bash
 git commit --no-verify -m "invalid message"
 ```
 
@@ -406,7 +398,7 @@ Therefore, enterprise projects should validate commit messages in CI as well.
 
 Example GitHub Actions workflow:
 
-```
+```yaml
 
 name: Commit Message Validation
 

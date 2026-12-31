@@ -541,7 +541,7 @@ An array's `length` determines whether it is empty, not whether its elements con
 
 Imagine a form submission where you want to validate user input.
 
-```javascript
+```jsx
 function UserForm() {
   const [name, setName] = React.useState("");
 

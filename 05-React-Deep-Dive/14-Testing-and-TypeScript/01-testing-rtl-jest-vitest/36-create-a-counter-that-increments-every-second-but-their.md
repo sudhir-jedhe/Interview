@@ -2,7 +2,7 @@ Both implementations are correct. They create a counter that increments every se
 
 ## **Option A: **`setInterval`** – Recommended**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function Counter() {
@@ -31,7 +31,7 @@ export default Counter;
 
 ## **Option B: **`setTimeout`** – Recursive timer through state changes**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function Counter() {

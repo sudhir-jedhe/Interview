@@ -84,7 +84,7 @@ Open the **Layers** panel in DevTools (`Cmd + Shift + P` $\rightarrow$ "Show Lay
 
 ### Diagnostic Summary Checklist
 
-```
+```text
 [Start Profiling]
        │
        ├─► Check Rendering Tab: Is "Paint Flashing" lighting up the whole page?

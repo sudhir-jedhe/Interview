@@ -50,3 +50,4 @@ function convertTo24Hour(timeString) {
 let inputTime = '09:15 PM'; 
 let formattedTime = convertTo24Hour(inputTime); 
 console.log(formattedTime);
+```

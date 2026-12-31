@@ -1,4 +1,4 @@
-```js
+```jsx
 import "./CalendarViewer.css";
 import React, { useState } from "react";
 
@@ -179,7 +179,7 @@ Let's implement a reusable calendar with these features:
 
 ### **CalendarViewer.jsx**
 
-```javascript
+```jsx
 
 import React, { useMemo, useState } from "react";
 import "./CalendarViewer.css";
@@ -687,7 +687,7 @@ Your production considerations are correct. The important next step is to turn t
 
 Instead of allowing all 42 date buttons into the tab sequence, only the focused date should have `tabIndex={0}`.
 
-```javascript
+```jsx
 {calendarDays.map((date) => {
   const isFocused =
     date.toDateString() === focusedDate.toDateString();

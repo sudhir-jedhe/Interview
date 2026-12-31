@@ -137,7 +137,7 @@ If the new output matches the snapshot, the test passes. If it doesn't, the test
 
 ## 1. How Snapshot Testing Works
 
-```
+```text
 [ First Test Run ] ──> Generates Output ──> Saves Reference File (.snap)
                                                    │
 [ Future Runs ]   ──> Generates Output ──> Compares ──> Match?  ──> PASS

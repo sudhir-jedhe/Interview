@@ -14,6 +14,8 @@
 
 ## 2. Self-Check
 ### Q1. Why can wrapping a component in `React.memo` still fail to stop re-renders?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 If the parent passes a **new object/array/function literal** every render (`style={{}}`, `onClick={() => {}}`), shallow prop comparison sees a new reference and re-renders anyway!
-</details>
+

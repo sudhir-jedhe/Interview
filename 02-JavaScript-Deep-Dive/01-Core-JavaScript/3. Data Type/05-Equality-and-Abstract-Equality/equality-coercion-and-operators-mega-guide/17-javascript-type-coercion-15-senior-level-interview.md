@@ -8,7 +8,7 @@
 
 ### **Explicit conversion**
 
-```
+```js
 const value = "100";
 
 console.log(Number(value));  // 100
@@ -18,7 +18,7 @@ console.log(Boolean(1));     // true
 
 ### **Implicit conversion**
 
-```
+```js
 console.log("10" + 20);  // "1020"
 console.log("10" - 5);   // 5
 console.log(true + 1);   // 2
@@ -41,7 +41,7 @@ JavaScript uses it when an operation requires a primitive rather than an object.
 
 For example:
 
-```
+```js
 const numbers = [1, 2, 3];
 
 console.log(numbers + "");
@@ -60,7 +60,7 @@ JavaScript converts the array into a primitive string before performing concaten
 
 ### **Example**
 
-```
+```js
 const employee = {
   name: "John",
 
@@ -100,7 +100,7 @@ Both are methods commonly involved in converting objects into primitive values, 
 
 ### **Example 1: Default object**
 
-```
+```js
 const user = {
   name: "John"
 };
@@ -114,7 +114,7 @@ console.log(user.toString());
 
 ### **Example 2: Custom methods**
 
-```
+```js
 const employee = {
   salary: 50000,
 
@@ -145,7 +145,7 @@ console.log(employee + 1000);
 
 It receives one argument called the conversion hint.
 
-```
+```js
 const employee = {
   name: "John",
   salary: 50000,
@@ -194,7 +194,7 @@ JavaScript uses three conversion hints when performing object-to-primitive conve
 
 ### **Example**
 
-```
+```js
 const employee = {
   [Symbol.toPrimitive](hint) {
     console.log(hint);
@@ -219,7 +219,7 @@ employee + "";
 
 ## **6. Why does **`[] + []`** return an empty string?**
 
-```
+```js
 console.log([] + []);
 // ""
 ```
@@ -231,7 +231,7 @@ Explanation:
 3. Each empty array converts into an empty string.
 4. Since at least one primitive operand is a string, concatenation happens.
 
-```
+```text
 [].toString();
 // ""
 
@@ -243,7 +243,7 @@ Explanation:
 
 ## **7. Why does **`[] + {}`** return **`"[object Object]"`**?**
 
-```
+```js
 console.log([] + {});
 // "[object Object]"
 ```
@@ -252,21 +252,21 @@ Explanation:
 
 **Step 1:** Convert the empty array into a primitive.
 
-```
+```text
 [].toString();
 // ""
 ```
 
 **Step 2:** Convert the object into a primitive.
 
-```
+```text
 ({}).toString();
 // "[object Object]"
 ```
 
 **Step 3:** Perform string concatenation.
 
-```
+```text
 "" + "[object Object]";
 // "[object Object]"
 ```
@@ -281,14 +281,14 @@ Because `+` and `-` have different operator semantics.
 
 The subtraction operator performs numeric conversion.
 
-```
+```js
 console.log("10" - 5);
 // 5
 ```
 
 Conversion:
 
-```
+```text
 Number("10"); // 10
 
 10 - 5;       // 5
@@ -298,14 +298,14 @@ Number("10"); // 10
 
 The addition operator first converts operands to primitives. If either primitive is a string, it performs concatenation.
 
-```
+```js
 console.log("10" + 5);
 // "105"
 ```
 
 Conversion:
 
-```
+```text
 "10" + "5";
 // "105"
 ```
@@ -324,7 +324,7 @@ Conversion:
 
 JavaScript defines different numeric conversion rules for `null` and `undefined`.
 
-```
+```js
 console.log(Number(null));
 // 0
 
@@ -339,7 +339,7 @@ Explanation:
 
 More examples:
 
-```
+```js
 console.log(null + 10);
 // 10
 
@@ -361,7 +361,7 @@ In JavaScript, all ordinary objects are truthy, regardless of whether they conta
 
 An empty array is still an object.
 
-```
+```js
 console.log(Boolean([]));
 // true
 
@@ -377,7 +377,7 @@ console.log(Boolean(0));
 
 Example:
 
-```
+```js
 const employees = [];
 
 if (employees) {
@@ -387,7 +387,7 @@ if (employees) {
 
 Output:
 
-```
+```text
 Employees available
 ```
 
@@ -395,7 +395,7 @@ The condition checks whether the array exists as a truthy value, not whether it 
 
 Correct way to check whether an array has elements:
 
-```
+```js
 if (employees.length > 0) {
   console.log("Employees available");
 }
@@ -422,7 +422,7 @@ Both convert string input into numbers, but they follow different parsing rules.
 
 ### **Example**
 
-```
+```js
 console.log(Number("100px"));
 // NaN
 
@@ -438,7 +438,7 @@ console.log(parseFloat("10.99"));
 
 ### **Important: Always specify radix for parseInt**
 
-```
+```js
 console.log(parseInt("101", 2));
 // 5
 
@@ -462,7 +462,7 @@ BigInt supports integers larger than the safe integer range of Number.
 
 JavaScript does not allow implicit mixing of Number and BigInt in arithmetic operations.
 
-```
+```js
 console.log(10n + 10);
 // TypeError
 ```
@@ -471,14 +471,14 @@ Both operands must use compatible numeric types.
 
 ### **Correct approach 1: Convert Number to BigInt**
 
-```
+```js
 console.log(10n + BigInt(10));
 // 20n
 ```
 
 ### **Correct approach 2: Convert BigInt to Number**
 
-```
+```js
 console.log(Number(10n) + 10);
 // 20
 ```
@@ -487,7 +487,7 @@ Be careful: converting a large BigInt to Number may lose precision.
 
 ### **Equality comparison is different**
 
-```
+```js
 console.log(10n == 10);
 // true
 
@@ -503,7 +503,7 @@ Symbols have special string conversion behavior.
 
 Explicit conversion using `String()` is supported.
 
-```
+```js
 const id = Symbol("id");
 
 console.log(String(id));
@@ -512,7 +512,7 @@ console.log(String(id));
 
 However, implicit string conversion through the `+` operator throws a TypeError.
 
-```
+```js
 const id = Symbol("id");
 
 console.log(id + "");
@@ -525,7 +525,7 @@ The `+` operator attempts primitive conversion and then string concatenation. Im
 
 You can use:
 
-```
+```js
 const id = Symbol("id");
 
 console.log(id.toString());
@@ -550,7 +550,7 @@ The same `+` symbol has two different behaviors depending on the number of opera
 
 ### **Unary plus**
 
-```
+```js
 console.log(+"100");
 // 100
 
@@ -569,7 +569,7 @@ console.log(+undefined);
 
 ### **Binary plus**
 
-```
+```js
 console.log(10 + 20);
 // 30
 
@@ -582,7 +582,7 @@ console.log(true + 10);
 
 ### **Important BigInt difference**
 
-```
+```js
 console.log(+10n);
 // TypeError
 
@@ -600,7 +600,7 @@ React developers frequently use JavaScript expressions inside JSX. Unexpected co
 
 Incorrect:
 
-```
+```js
 function EmployeeList({ employees }) {
   return (
     <div>
@@ -612,19 +612,19 @@ function EmployeeList({ employees }) {
 
 Suppose:
 
-```
+```js
 const employees = [];
 ```
 
 Then:
 
-```
+```text
 employees.length && <p>Employees found</p>
 ```
 
 Evaluates to:
 
-```
+```text
 0 && <p>Employees found</p>
 ```
 

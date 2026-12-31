@@ -4,7 +4,7 @@ Designing a browser-based coding platform like **CodeSandbox** or **StackBlitz**
 
 ### High-Level Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                          1. Web Application Shell                           │
 │  - Monaco / VS Code (Monaco Editor Core + Language Server Protocol / Web LSP)│
@@ -36,7 +36,7 @@ Designing a browser-based coding platform like **CodeSandbox** or **StackBlitz**
 
 For instant frontend development (React, Vue, Svelte), CodeSandbox does **not** send code to a backend server. Everything executes locally in the browser across Web Workers.
 
-```
+```text
 [Raw Files in MemFS] 
         │
         ▼
@@ -108,7 +108,7 @@ Rather than performing a full iframe reload on every keystroke:
 
 Executing arbitrary user-written JavaScript inside the browser introduces security vulnerabilities (cookie theft, CSRF, DOM traversal).
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │  Host Origin: https://codesandbox.io                        │
 │  - User Auth Tokens / Session Cookies                       │

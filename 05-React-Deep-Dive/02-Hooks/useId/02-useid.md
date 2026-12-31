@@ -123,7 +123,7 @@ Raw bit sequences are long, so React compresses the combined path bits into a **
 
 The resulting output looks like `:r0:`, `:r1:`, or `:r1a:`.
 
-```
+```text
 :r0:
  │ │
  │ └── Base-32 encoded Fiber tree path

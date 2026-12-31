@@ -2,7 +2,7 @@
 
 Pass props through every component.
 
-```
+```jsx
 <App account={account}>
   <Dashboard account={account}>
     <AccountSummary account={account} />

@@ -976,8 +976,7 @@ Example:
 
 Find the closest ancestor with class `card`.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function findClosestParent(element, className) {
@@ -1036,9 +1035,6 @@ let current = element.parentElement;
 
 Native alternative: `element.closest(".card")`.
 
-
-</details>
-
 ## **2. DOM Traversal – Find all descendants of a particular tag**
 
 **Problem:** Find all descendant elements of a particular tag inside a root element.
@@ -1058,8 +1054,7 @@ Example:
 
 Expected output: Both paragraph elements.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function findDescendants(root, tagName) {
@@ -1136,9 +1131,6 @@ function findDescendantsIterative(root, tagName) {
 
 Note: Iterative DFS visits siblings in reverse order with this stack approach. Push children in reverse order if document order must be preserved.
 
-
-</details>
-
 ## **3. CSS Selectors – Implement a simplified **`matches()`** function**
 
 **Problem:** Implement a function that checks whether an element matches a simple CSS selector.
@@ -1150,8 +1142,7 @@ Support:
 - Class selectors: `.active`
 - Combined selectors: `div.active`
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function matches(element, selector) {
@@ -1213,9 +1204,6 @@ element.matches("button.active");
 **Senior interview follow-up:** Why shouldn't we implement the entire CSS selector engine ourselves?
 
 Because CSS selector parsing and matching involve a large grammar, escaping rules, pseudo-classes, namespaces, and browser-specific DOM semantics. Use the native API in production.
-
-
-</details>
 
 ## **4. Array Operations – Implement **`filter()`**, **`map()`**, and **`reduce()`
 
@@ -1353,8 +1341,7 @@ fontSize        → font-size
 marginTop       → margin-top
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function camelToKebab(str) {
@@ -1403,9 +1390,6 @@ Finally, `toLowerCase()` converts the string to lowercase.
 - CSS property generation.
 - Converting API field names.
 - Normalizing configuration keys.
-
-
-</details>
 
 ## **6. Edge Cases – Implement deep equality**
 
@@ -1560,8 +1544,7 @@ Expected output:
 div#root > section > ul > li:nth-of-type(2)
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function getElementPath(root, target) {
@@ -1642,9 +1625,6 @@ section > ul > li:nth-of-type(2)
 
 Note: Like the previous selector exercise, this implementation assumes IDs are unique and does not handle Shadow DOM boundaries.
 
-
-</details>
-
 ## **8. Utility Design – Implement **`querySelectorAll()`** for a simplified DOM tree**
 
 **Problem:** Implement a basic selector search for a custom DOM tree.
@@ -1665,8 +1645,7 @@ div#root
       └── p.text
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function matchesSimpleSelector(element, selector) {
@@ -1765,9 +1744,6 @@ The root itself is excluded, matching the descendant-search behavior of native `
 - No CSS escaping.
 - Recursive traversal can overflow for extremely deep trees.
 
-
-</details>
-
 # **Final revision – What you should be able to explain**
 
 | Exercise                    | Main concept                          | Complexity                         |
@@ -1832,8 +1808,7 @@ Example:
 
 Find the closest parent with class `card`.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function findClosestParent(element, className) {
@@ -1884,9 +1859,6 @@ Native alternative:
 ```javascript
 button.closest(".card");
 ```
-
-
-</details>
 
 ## **Exercise 2: Find all descendants of a particular tag**
 
@@ -2147,8 +2119,7 @@ XMLParser        → xml-parser
 myURLValue       → my-url-value
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function camelToKebab(str) {
@@ -2180,9 +2151,6 @@ console.log(camelToKebab("myURLValue"));
 4. How would you convert kebab-case back to camelCase?
 5. What is the difference between `replace()` and `replaceAll()`?
 
-
-</details>
-
 ## **Exercise 5: Implement simplified **`matches()`
 
 CSS selectors
@@ -2198,8 +2166,7 @@ Supported selectors:
 - `.active`
 - `div.active`
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function matchesSimple(element, selector) {
@@ -2270,9 +2237,6 @@ Native alternative:
 element.matches("button.active");
 ```
 
-
-</details>
-
 ## **Exercise 6: Implement **`getElementPath()`
 
 DOM utility design
@@ -2300,8 +2264,7 @@ Expected:
 section > ul > li:nth-of-type(2)
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function getElementPath(root, target) {
@@ -2364,9 +2327,6 @@ function getElementPath(root, target) {
 5. How do you handle duplicate IDs?
 6. How would you support Shadow DOM?
 
-
-</details>
-
 ## **Exercise 7: Implement simplified **`querySelectorAll()`
 
 Tree traversal
@@ -2391,8 +2351,7 @@ div#root
       └── p.text
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function matchesSelector(node, selector) {
@@ -2488,9 +2447,6 @@ console.log(querySelectorAll(root, "#root").length);
 4. How would you support `div p`?
 5. How would you avoid recursive stack overflow?
 6. How would you preserve document order?
-
-
-</details>
 
 ## **Exercise 8: Implement deep equality**
 
@@ -3283,7 +3239,7 @@ The new object has a different reference, so the default prop comparison conside
 
 ### **Solution using useMemo**
 
-```javascript
+```jsx
 import React, { useMemo } from "react";
 
 function App() {

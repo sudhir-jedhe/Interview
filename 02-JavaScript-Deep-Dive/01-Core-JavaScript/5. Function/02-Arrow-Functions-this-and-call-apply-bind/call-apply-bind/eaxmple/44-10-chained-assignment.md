@@ -15,8 +15,7 @@ obj.show();
 fn();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 John
@@ -24,7 +23,4 @@ undefined
 ```
 
 ---
-
-
-</details>
 

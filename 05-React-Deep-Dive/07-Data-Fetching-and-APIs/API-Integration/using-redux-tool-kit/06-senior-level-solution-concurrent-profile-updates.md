@@ -290,7 +290,7 @@ Access-Control-Expose-Headers: ETag
 
 ### **Step 2: React component**
 
-```javascript
+```jsx
 import {
   useGetCustomerQuery,
   useUpdateNicknameMutation,

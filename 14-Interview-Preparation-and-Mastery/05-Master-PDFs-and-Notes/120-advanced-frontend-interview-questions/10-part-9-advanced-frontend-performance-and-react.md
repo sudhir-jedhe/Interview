@@ -6,7 +6,7 @@ Suppose a form contains 100 fields.
 
 Each keystroke updates one state variable in a parent component, causing many child components to render.
 
-```javascript
+```jsx
 function Form() {
   const [values, setValues] = useState({});
 
@@ -190,7 +190,7 @@ The exact ordering of the animation callback relative to timers depends on the b
 
 Consider:
 
-```javascript
+```jsx
 function Dashboard() {
   const [selectedTab, setSelectedTab] = useState("overview");
 

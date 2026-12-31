@@ -15,7 +15,7 @@
 
 ### **Scenario 1: **`map()`** for rendering transaction records**
 
-```
+```js
 function TransactionList({ transactions }) {
   return (
     <ul>
@@ -33,7 +33,7 @@ Use a stable unique key, not the array index, when the list can be reordered, in
 
 ### **Scenario 2: **`filter()`** for search**
 
-```
+```js
 function searchTransactions(transactions, searchText) {
   const query = searchText.trim().toLowerCase();
 
@@ -47,7 +47,7 @@ For a large dataset, consider server-side filtering, debouncing, and pagination 
 
 ### **Scenario 3: **`reduce()`** for dashboard totals**
 
-```
+```js
 const totalAmount = transactions.reduce((total, transaction) => {
   return total + transaction.amount;
 }, 0);
@@ -57,7 +57,7 @@ For financial applications, consider integer minor units (such as paise) or an a
 
 ### **Scenario 4: **`flat()`** for nested menu structures**
 
-```
+```js
 const menu = [
   "Dashboard",
   ["Accounts", ["Savings", "Current"]],

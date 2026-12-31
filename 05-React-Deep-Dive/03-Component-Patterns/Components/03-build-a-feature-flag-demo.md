@@ -71,7 +71,7 @@ Important: `enabled` is the master switch. A feature is not available if it is f
 
 Create `App.jsx`.
 
-```javascript
+```jsx
 import React, {
   createContext,
   useCallback,
@@ -492,8 +492,7 @@ Imagine an application with 50 components and 20 feature flags. The remote confi
 
 If the entire application subscribes to one Context, every consumer could re-render whenever the Context value changes.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Use separate contexts for configuration and actions.
 - Memoize context values.
@@ -553,9 +552,6 @@ function Dashboard() {
 
 "I would avoid putting the entire remote configuration into a frequently changing Context. I would use a centralized external store with `useSyncExternalStore`, memoization, and selector-based subscriptions so components only update when their relevant feature flag changes."
 
-
-</details>
-
 ## **2. How would you implement feature flags using a custom React hook?**
 
 **Real-world scenario:**
@@ -592,7 +588,7 @@ function CheckoutPage() {
 
 Provider:
 
-```javascript
+```jsx
 function FeatureProvider({ config, userId, children }) {
   const isEnabled = (flagName) => {
     const flag = config.flags[flagName];
@@ -1456,7 +1452,7 @@ Dashboard requirements:
 
 Create `FeatureFlagDashboard.jsx`.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import featureFlagClient from "../sdk/FeatureFlagClient";
 

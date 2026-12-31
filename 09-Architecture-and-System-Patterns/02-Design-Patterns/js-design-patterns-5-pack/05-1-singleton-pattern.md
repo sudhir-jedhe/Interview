@@ -21,7 +21,7 @@ You don't want every component to create its own configuration instance.
 
 ### **Example 1: Singleton using a JavaScript class**
 
-```
+```js
 class AppConfig {
   static instance;
 
@@ -64,7 +64,7 @@ In modern JavaScript applications, an ES Module can naturally provide shared mod
 
 `logger.js`
 
-```
+```js
 class Logger {
   log(message) {
     console.log(`[LOG]: ${message}`);
@@ -78,7 +78,7 @@ export default logger;
 
 `ComponentA.jsx`
 
-```
+```js
 import logger from "./logger.js";
 
 function ComponentA() {
@@ -92,7 +92,7 @@ export default ComponentA;
 
 `ComponentB.jsx`
 
-```
+```js
 import logger from "./logger.js";
 
 function ComponentB() {
@@ -108,7 +108,7 @@ Both components import the same module instance within the same module graph and
 
 ### **React practical example: Shared API client**
 
-```
+```js
 // apiClient.js
 
 class ApiClient {
@@ -134,7 +134,7 @@ const apiClient = new ApiClient();
 export default apiClient;
 ```
 
-```
+```jsx
 // UserList.jsx
 
 import { useEffect, useState } from "react";

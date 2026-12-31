@@ -2,7 +2,7 @@
 
 ## Question 27. Describe Singleton Pattern In JavaScript
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The singleton pattern is an often used JavaScript design pattern. It provides a way to wrap the code into a logical unit that can be accessed through a single variable. The Singleton design pattern is used when only one instance of an object is needed throughout the lifetime of an application. In JavaScript, Singleton pattern have many uses, they can be used for NameSpacing, which reduce the number of global variables in your page (prevent from polluting global space), organizing the code in a consistent manner, which increase the readability and maintainability of your pages.
 
@@ -101,6 +101,4 @@ console.log(MyNamespace.Singleton.getInstance().publicMethod());
 ```
 
 The singleton implemented above is easy to understand. The singleton class maintains a static reference to the lone singleton instance and return that reference from the static getInstance() method.
-
-</details>
 

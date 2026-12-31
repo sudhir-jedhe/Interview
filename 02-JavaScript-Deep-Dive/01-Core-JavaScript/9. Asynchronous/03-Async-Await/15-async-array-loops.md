@@ -504,7 +504,7 @@ Note: If one worker rejects, `Promise.all()` rejects, but other already-running 
 
 ### **Scenario A: Fetch multiple APIs concurrently**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {

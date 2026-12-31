@@ -30,7 +30,7 @@ Only the final query is executed after the delay.
 
 **React implementation:**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Search() {

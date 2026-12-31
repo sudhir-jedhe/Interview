@@ -29,8 +29,7 @@ function Counter() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Count: 1
@@ -38,9 +37,6 @@ Count: 1
 ```
 
 * **Explanation:** `useCallback` memoizes the function definition. Because the dependency array is empty `[]`, React never recreates the `handleIncrement` function after the initial mount. The function permanently holds a **stale closure** where `count` is `0`. Every time you click the button, it simply executes `setCount(0 + 1)`, leaving the state permanently stuck at `1`. *(Fix: add `count` to the dependency array, or use `setCount(prev => prev + 1)`).*
-
-
-</details>
 
 ---
 
@@ -68,8 +64,7 @@ function UserProfile() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Effect executed
@@ -87,9 +82,6 @@ Effect executed
 4. Component creates a new `userConfig` (Ref B).
 5. `useEffect` compares Ref A to Ref B. They are different. Effect runs again, calling `setRenders(2)`.
 *(Fix: Wrap `userConfig` in `useMemo`, or move it completely outside the component if it doesn't depend on state/props).*
-
-
-</details>
 
 ---
 
@@ -120,8 +112,7 @@ function Calculator() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Component Render Start
@@ -132,9 +123,6 @@ Running useEffect
 ```
 
 * **Explanation:** `useMemo` executes **synchronously during the render phase**. React pauses rendering the UI, calculates the value, and then continues. `useEffect`, however, executes **asynchronously after the render phase** (after the DOM has been painted). You should never put side effects (like data fetching or DOM mutations) inside `useMemo`.
-
-
-</details>
 
 ---
 
@@ -169,14 +157,11 @@ function Parent() {
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 *No, "Child Rendered" does NOT get logged when typing.*
 
 * **Explanation:** Typing in the input updates the `text` state, which forces the `Parent` to re-render. However, because `increment` is wrapped in `useCallback` with `[count]` as its only dependency, React returns the exact same function reference from the previous render. `React.memo` on the `Child` compares the new props to the old props. Since `onClick === onClick`, `React.memo` successfully bails out of rendering the child.
-
-
-</details>
 
 ---
 
@@ -207,8 +192,7 @@ function Timer() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Current tick: 0
@@ -219,9 +203,6 @@ Current tick: 2
 ```
 
 * **Explanation:** Even though the dependency array is empty and the closure is completely stale (it only knows `ticks` as `0`), this code works perfectly. By passing a callback function to the state setter (`prevTicks => ...`), React automatically injects the most up-to-date state value directly into the function at the exact moment the update is processed. This completely bypasses the need for the `useEffect` closure to know the current state.
-
-
-</details>
 
 ---
 
@@ -247,8 +228,7 @@ function Score() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Calculating... (Once on mount)
@@ -262,6 +242,4 @@ Calculating... (Once on mount)
 1. On mount, `score` is 10. `10 > 5` evaluates to `true`. The dependency array is `[true]`.
 2. First click: `score` becomes 11. `11 > 5` is `true`. The array is `[true]`. Since `true === true`, `useMemo` bails out.
 3. Subsequent clicks keep evaluating to `true`. The dependency never actually changes, so the memoized calculation never runs again.
-
-</details>
 

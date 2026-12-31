@@ -5,7 +5,7 @@ An HTML tag refers specifically to the markup used to create an HTML element. It
 **Types of Tags:**
 **1. Opening Tag:** Marks the beginning of an element.
 
-```js
+```html
 <p>
 ```
 
@@ -17,13 +17,13 @@ An HTML tag refers specifically to the markup used to create an HTML element. It
 
 **3. Self-Closing Tag:** Some tags, like `<img>, <br>, or <input>,` don't require a closing tag, and they self-close within the same tag.
 
-```js
+```html
 <img src="image.jpg" alt="Description">
 ```
 
 **Example of Tags:**
 
-```js
+```html
 <h1>Welcome to My Website</h1>
 ```
 
@@ -38,7 +38,7 @@ Content: The content or information that the element encapsulates.
 **Closing Tag:** Marks the end of the element (if the element has one).
 Example of an Element:
 
-```js
+```html
 <h1>Welcome to My Website</h1>
 ```
 
@@ -59,7 +59,7 @@ The closing tag is `</h1>`.
 Examples to Clarify the Difference
 **A Paragraph Element:**
 
-```js
+```html
 <p>This is a paragraph.</p>
 Tag: <p> (opening tag) and </p> (closing tag)
 Element: <p>This is a paragraph.</p> (the complete element)
@@ -67,7 +67,7 @@ Element: <p>This is a paragraph.</p> (the complete element)
 
 **A Self-Closing Image Tag:**
 
-```js
+```html
 <img src="image.jpg" alt="An image">
 Tag: <img> (this is the tag itself)
 Element: <img src="image.jpg" alt="An image"> (even though it doesn't have a closing tag, it is still considered a self-contained element)

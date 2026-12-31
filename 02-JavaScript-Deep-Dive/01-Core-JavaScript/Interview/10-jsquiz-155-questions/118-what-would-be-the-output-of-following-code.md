@@ -22,9 +22,7 @@ console.log(mul(2)(3)(4)(5)(6));
 3. Reference Error
 4. Type Error
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 720
-
-</details>
 

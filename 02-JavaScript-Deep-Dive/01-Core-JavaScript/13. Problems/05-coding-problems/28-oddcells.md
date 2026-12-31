@@ -126,7 +126,7 @@ const indices = [
    - After processing `[1, 1]`, `rowCounts = [1, 1]`, `colCounts = [0, 2, 0]`.
 3. For the matrix formed by these increments:
 
-   ```
+   ```text
    [[1, 3, 1],
     [1, 3, 1]]
    ```
@@ -158,7 +158,7 @@ const indices2 = [
    - After processing `[0, 0]`, `rowCounts = [1, 1]`, `colCounts = [1, 1]`.
 3. For the matrix formed by these increments:
 
-   ```
+   ```text
    [[2, 2],
     [2, 2]]
    ```

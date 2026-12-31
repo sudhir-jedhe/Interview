@@ -6,7 +6,7 @@ The standard architectural pattern models this as a **Directed Acyclic Graph (DA
 
 ### Transition Graph Architecture
 
-```
+```text
                        ┌──▶ [Step: Business KYC] ──▶ [Step: Ownership] ──┐
                        │                                                 │
 [Step: Account Type] ──┤                                                 ├──▶ [Step: Review]

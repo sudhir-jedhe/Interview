@@ -14,8 +14,7 @@ const fn = obj.show;
 fn();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -24,7 +23,4 @@ undefined
 `this` depends on **how the function is called**, not where it is defined.
 
 ---
-
-
-</details>
 

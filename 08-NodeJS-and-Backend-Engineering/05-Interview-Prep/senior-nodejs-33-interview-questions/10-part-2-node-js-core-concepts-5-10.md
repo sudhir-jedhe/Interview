@@ -2,8 +2,7 @@
 
 ## **5. What is REPL in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 REPL stands for:
 
@@ -13,9 +12,6 @@ REPL stands for:
 - **L** – Loop
 
 It is an interactive environment provided by Node.js where we can execute JavaScript code directly without creating a file.
-
-
-</details>
 
 ### **How to start REPL**
 
@@ -97,16 +93,12 @@ undefined
 
 ## **6. How many types of API functions are there in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Traditionally, Node.js APIs are classified into two main categories based on how they execute:
 
 1. Synchronous APIs
 2. Asynchronous APIs
-
-
-</details>
 
 ### **1. Synchronous API**
 
@@ -228,13 +220,9 @@ readData();
 
 ## **7. How do you create a simple server in Node.js that returns Hello World?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js provides a built-in `http` module that allows us to create an HTTP server without installing Express or another framework.
-
-
-</details>
 
 ### **Example using the built-in HTTP module**
 
@@ -345,8 +333,7 @@ server.listen(3000);
 
 ## **8. Why is Node.js single-threaded?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js is commonly described as single-threaded because JavaScript application code normally executes on one main thread through the event loop.
 
@@ -359,9 +346,6 @@ It uses:
 - Libuv thread pool for certain operations
 - Operating-system asynchronous I/O mechanisms
 - Worker threads when explicitly created
-
-
-</details>
 
 ### **How does it work?**
 
@@ -461,17 +445,13 @@ For a real production system, use a bounded worker pool instead of creating a ne
 
 ## **9. What is **`fork()`** in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `fork()` is a method provided by the Node.js `child_process` module.
 
 It creates a new Node.js process and establishes an IPC (Inter-Process Communication) channel between the parent and child processes.
 
 The parent and child can exchange messages using `send()` and the `message` event.
-
-
-</details>
 
 ### **Example**
 
@@ -557,13 +537,9 @@ Messages sent in both directions
 
 ## **10. What are the advantages of using Promises instead of callbacks?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Promises provide a cleaner way to handle asynchronous operations than deeply nested callbacks.
-
-
-</details>
 
 ### **Problem with callbacks: Callback hell**
 

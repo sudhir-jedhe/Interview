@@ -2,17 +2,13 @@
 
 ## **11. How does Node.js overcome the problem of blocking I/O operations?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js uses a non-blocking, event-driven architecture to handle I/O operations efficiently.
 
 Instead of waiting for an I/O operation to finish before processing other work, Node.js delegates the operation to the operating system or Libuv's thread pool, depending on the type of operation.
 
 When the operation completes, its callback or Promise continuation can be scheduled for execution.
-
-
-</details>
 
 ### **Blocking I/O example**
 
@@ -160,16 +156,12 @@ Node.js handles I/O concurrency using an event-driven, non-blocking architecture
 
 ## **12. Differentiate between **`process.nextTick()`** and **`setImmediate()`**.**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both functions schedule callbacks, but they execute at different points in Node.js execution.
 
 - `process.nextTick()` schedules a callback in the next-tick queue.
 - `setImmediate()` schedules a callback in the event loop's check phase.
-
-
-</details>
 
 ### **Example 1: process.nextTick()**
 
@@ -309,15 +301,11 @@ Inside an I/O callback, `setImmediate()` generally executes before a zero-delay 
 
 ## **13. If Node.js is single-threaded, how does it handle concurrency?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js handles concurrency using its event-driven, non-blocking I/O architecture.
 
 Although application JavaScript normally executes on a single main thread per Node.js process, Node.js can manage many outstanding asynchronous operations concurrently.
-
-
-</details>
 
 ### **What is concurrency?**
 
@@ -465,15 +453,11 @@ Node.js handles concurrency through its event loop and non-blocking I/O. The mai
 
 ## **14. What is an Event Loop in Node.js?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The event loop is the mechanism that allows Node.js to execute JavaScript callbacks and coordinate asynchronous operations without blocking the main JavaScript thread while waiting for I/O.
 
 It continuously checks whether callbacks are ready to execute and processes them according to the event-loop phases.
-
-
-</details>
 
 ### **Node.js event-loop phases**
 

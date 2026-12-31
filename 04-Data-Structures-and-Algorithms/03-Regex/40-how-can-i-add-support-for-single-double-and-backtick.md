@@ -162,8 +162,7 @@ tokens.forEach(t => {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [2:1]  Keyword     => Raw: "const"                      | Parsed: "const"
@@ -185,6 +184,4 @@ tokens.forEach(t => {
 ```
 
 Notice how the `valid` token is correctly tracked at line `5`, because `advancePosition` seamlessly counted the newline inside the multiline backtick string.
-
-</details>
 

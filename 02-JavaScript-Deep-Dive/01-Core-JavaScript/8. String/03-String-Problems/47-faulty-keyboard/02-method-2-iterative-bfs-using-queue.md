@@ -38,7 +38,7 @@ function sumNumbersBFS(root) {
 
 Consider this binary tree:
 
-```
+```text
     4
    / \
   9   0
@@ -153,7 +153,7 @@ function pathSum(root, targetSum) {
 
 Given `targetSum = 22` and the tree:
 
-```
+```text
       5
      / \
     4   8
@@ -262,7 +262,7 @@ function pathSum(root, targetSum) {
 
 Consider path `10 -> 5 -> 3`:
 
-```
+```text
        10  (Prefix Sum = 10)
       /
      5     (Prefix Sum = 15)

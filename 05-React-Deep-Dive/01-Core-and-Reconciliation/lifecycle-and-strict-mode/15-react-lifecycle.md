@@ -18,7 +18,7 @@ Every React component goes through three main phases:
 
 In function components, lifecycle behavior is unified through **Hooks**—primarily **`useEffect`**, **`useLayoutEffect`**, and **`useInsertionEffect`**.
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────┐
 │                      FUNCTION COMPONENT                          │
 └──────────────────────────────────────────────────────────────────┘

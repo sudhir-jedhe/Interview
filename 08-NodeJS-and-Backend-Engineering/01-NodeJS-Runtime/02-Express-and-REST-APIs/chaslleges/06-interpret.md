@@ -575,7 +575,7 @@ console.log(`Result: ${result}`);
 
 For the input expression `"3 + 5 * (2 - 8)"`, the output will be:
 
-```
+```text
 Result: -13
 ```
 

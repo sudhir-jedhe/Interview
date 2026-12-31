@@ -22,10 +22,9 @@ function iterateObject() {
 iterateObject();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 book Sherlock Holmes
 author Arthur Conan Doyle
 genre Mystery
@@ -35,9 +34,6 @@ genre Mystery
 
 - The `for...in` loop iterates over **all enumerable properties**, including both own properties and inherited properties.
 - The `hasOwnProperty()` method is used to ensure that we only access the properties directly on the object itself, excluding any inherited properties from the prototype chain.
-
-
-</details>
 
 ### 2. Breaking out of a Loop (Optimized comparison using `for...in`)
 
@@ -206,8 +202,7 @@ for (const key in exampleObj) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 book Sherlock Holmes
@@ -222,9 +217,6 @@ Key points:
 - `Object.hasOwn()` filters out inherited properties.
 - Symbols are not included.
 - Prefer `Object.hasOwn()` over `obj.hasOwnProperty()` because objects can override that method or have no prototype.
-
-
-</details>
 
 ### **Inherited property example**
 
@@ -243,8 +235,7 @@ for (const key in employee) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 name
@@ -268,9 +259,6 @@ for (const key in employee) {
 name
 role
 ```
-
-
-</details>
 
 ## **2. Using **`for...in`** for array comparison**
 

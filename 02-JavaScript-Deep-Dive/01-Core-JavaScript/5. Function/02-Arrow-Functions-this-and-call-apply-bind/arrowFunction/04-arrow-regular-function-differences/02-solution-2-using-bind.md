@@ -589,7 +589,7 @@ This is especially important for React interviews.
 
 In older React class components, normal methods do not automatically bind `this`.
 
-```javascript
+```jsx
 class App extends React.Component {
   constructor(props) {
     super(props);
@@ -617,7 +617,7 @@ React receives the method as a callback. It does not invoke it as `this.handleCl
 
 ## **10.2 Class components — arrow class fields**
 
-```javascript
+```jsx
 class App extends React.Component {
   handleClick = () => {
     console.log(this);
@@ -645,7 +645,7 @@ Note: Class fields are JavaScript syntax, not a special React feature. Each inst
 
 Modern React functional components commonly use arrow functions or normal functions.
 
-```javascript
+```jsx
 function UserProfile() {
   const handleClick = () => {
     console.log("Profile clicked");
@@ -661,7 +661,7 @@ function UserProfile() {
 
 The same component can be written using a normal function:
 
-```javascript
+```jsx
 function UserProfile() {
   function handleClick() {
     console.log("Profile clicked");
@@ -734,7 +734,7 @@ Output:
 
 Consider:
 
-```javascript
+```jsx
 function UserList({ users }) {
   return (
     <>
@@ -758,7 +758,7 @@ Is this automatically a performance problem?
 
 You can use `useCallback()` where stable callback identity is beneficial.
 
-```javascript
+```jsx
 import { memo, useCallback } from "react";
 
 const User = memo(function User({ user, onSelect }) {

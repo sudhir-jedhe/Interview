@@ -1,6 +1,6 @@
 # Accordion
 
-```js
+```jsx
 import React from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -108,7 +108,7 @@ export default Accordion;
 
 ```
 
-```js
+```jsx
 import React, { Component } from "react";
 import Accordion from "./index";
 

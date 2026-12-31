@@ -4,7 +4,7 @@ Implementing Version Vectors or Optimistic Locking in an offline-first React app
 
 ## 1. Core Architecture
 
-```
+```text
 [ React Component ]
        │
   1. Trigger Mutation (Updates UI + Stores baseVersion)
@@ -308,7 +308,7 @@ precacheAndRoute(self.__WB_MANIFEST || []);
 
 Workbox provides 5 primary strategies tailored to different data types:
 
-```
+```text
                           WORKBOX ROUTING
                                  │
            ┌─────────────────────┼─────────────────────┐

@@ -66,7 +66,7 @@ export const useStore = create(
 
 This component consumes the global Zustand store directly using selectors without needing any context providers.
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { useStore } from './useStore';
 

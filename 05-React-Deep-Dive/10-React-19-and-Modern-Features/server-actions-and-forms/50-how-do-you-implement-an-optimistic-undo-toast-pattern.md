@@ -6,7 +6,7 @@ To implement this cleanly in React 19, you coordinate **`useOptimistic`** for im
 
 ### Architecture & Lifecycle Flow
 
-```
+```text
 [1. User clicks "Delete"]
        │
        ├── Optimistic list updates immediately (item hidden from UI)

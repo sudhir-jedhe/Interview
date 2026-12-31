@@ -30,3 +30,4 @@ function checkPunctuation(char) {
 }
 let str = "Welcome, to the geeksforgeeks!!!";
 console.log(remove(str));
+```

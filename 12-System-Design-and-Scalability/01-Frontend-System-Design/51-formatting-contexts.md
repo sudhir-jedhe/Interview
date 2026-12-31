@@ -10,7 +10,7 @@ In browser rendering engines (Blink, Gecko, WebKit), layout calculations happen 
 
 Creating an independent formatting context establishes an **isolation boundary**. This boundary prevents internal layout quirks (like collapsing margins, floating element leaks, or text wraps) from spilling out into parent or sibling containers, and vice versa.
 
-```
+```text
 +-----------------------------------------------------------------------+
 | EXTERNAL FORMATTING CONTEXT (Parent Container)                       |
 |                                                                       |
@@ -76,7 +76,7 @@ In standard block layout, vertical margins of adjacent sibling boxes collapse in
 
 * **With a BFC:** The boundary shields the child's margins. Margins inside the BFC **will never collapse** with margins outside the BFC.
 
-```
+```text
 Standard Layout (Margin Collapses)         Inside a BFC (Shielded Boundary)
 +-------------------------------+          +-------------------------------+
 | Parent Box                    |          | Parent Box (display: flow-root)|
@@ -118,7 +118,7 @@ The **CSS Containment Specification** (`contain` property) provides a way for de
 
 ## 1. The Problem: Uncontained Reflows vs. Contained Isolation
 
-```
+```text
 UNCONTAINED REFLOW (Default Browser Behavior)
 [ Component A Mutates ] ---> [ Recalculates Ancestors ] ---> [ Triggers Global Layout Tree Scan ]
                                                                        |
@@ -257,7 +257,7 @@ It is arguably one of the most impactful modern CSS performance primitives for l
 
 When you apply `content-visibility: auto` to an element, you give the browser rendering engine permission to **completely skip rendering the element's subtree (children)** whenever the element is off-screen (outside the user's viewport).
 
-```
+```text
                             VIEWPORT / SCREEN
 +-----------------------------------------------------------------------+
 |  Active Viewport Area                                                |
@@ -301,7 +301,7 @@ For an element with `content-visibility: auto` located off-screen, the browser *
 
 `content-visibility: auto` is built directly on top of the CSS Containment primitives. Applying `content-visibility: auto` automatically turns on a dynamic set of containment rules behind the scenes:
 
-```
+```text
                   content-visibility: auto
                              │
             ┌────────────────┴────────────────┐
@@ -342,7 +342,7 @@ To prevent layout shifts, pair `content-visibility: auto` with `contain-intrinsi
 
 ```
 
-```
+```text
 Off-Screen Placeholder Behavior (Using contain-intrinsic-size: 100% 350px)
 
 +-------------------------------------------------------+

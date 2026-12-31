@@ -46,7 +46,7 @@ React+1
 
 For example:
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -116,65 +116,41 @@ Try answering these:
 
 **Q1. Does a child component always re-render when its parent re-renders?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 By default, it normally renders again. React.memo or React Compiler can sometimes skip that work.
 
-
-</details>
-
 **Q2. Does every re-render update the real DOM?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. React can render and reconcile without making any DOM mutations.
 
-
-</details>
-
 **Q3. What is the difference between re-render and remount?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Re-render recalculates output while preserving the component instance. Remount creates a new instance and resets its local state.
 
-
-</details>
-
 **Q4. Does changing a useRef value trigger a re-render?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. Updating ref.current does not schedule a render.
 
-
-</details>
-
 **Q5. Does React.memo prevent a component from rendering when its own state changes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. React.memo primarily optimizes parent-driven renders when props are unchanged. Own state and consumed context updates can still trigger renders.
 
-
-</details>
-
 **Q6. How would you investigate unnecessary re-renders?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Use React DevTools Profiler to identify which components render, why they render, and how much time they take.
 
 Reset answers
-
-
-</details>
 
 ## **Interview-ready answer**
 

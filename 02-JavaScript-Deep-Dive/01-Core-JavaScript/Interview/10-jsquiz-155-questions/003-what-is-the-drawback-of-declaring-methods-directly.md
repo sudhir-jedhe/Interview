@@ -2,7 +2,7 @@
 
 ## Question 3. What is the drawback of declaring methods directly in JavaScript objects?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 One of the drawbacks of declaring methods directly in JavaScript objects is that they are very memory inefficient. When you do that, a new copy of the method is created for each instance of an object. Here's an example:
 
@@ -30,6 +30,4 @@ var emp3 = new Employee("Erich Fromm", "Company 3", 1299483);
 ```
 
 In this case each instance variable `emp1`, `emp2`, `emp3` has its own copy of the`formatSalary` method. However the `formatSalary2` will only be added once to `Employee.prototype`.
-
-</details>
 

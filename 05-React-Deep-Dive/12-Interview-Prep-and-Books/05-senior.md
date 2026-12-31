@@ -45,7 +45,7 @@ src/
 
 State should be classified into **four distinct tiers** rather than dumped into a single global store:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                       Server State                          │
 │               (TanStack Query / SWR / RTK Query)            │
@@ -253,7 +253,7 @@ function FallbackUI({ error, resetErrorBoundary }: any) {
 
 Module Federation enables independent teams to compile and deploy separate builds while executing as a single runtime SPA.
 
-```
+```text
 ┌──────────────────────────────────────────────────────────┐
 │                   Shell Application                      │
 │                  (Host Engine / Router)                  │

@@ -4,7 +4,7 @@
 
 It takes one argument: the conversion hint.
 
-```
+```ts
 const employee = {
   name: "John",
   salary: 50000,
@@ -53,7 +53,7 @@ Note that relational comparison has additional rules, particularly when both pri
 
 ### **What happens if Symbol.toPrimitive returns an object?**
 
-```
+```js
 const employee = {
   [Symbol.toPrimitive]() {
     return {};

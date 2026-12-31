@@ -23,7 +23,7 @@ console.log('after updateOne:', state.ids);
 
 **Answer:**
 
-```
+```text
 after setAll: [ 'y', 'z', 'x' ]
 after updateOne: [ 'x', 'y', 'z' ]
 ```

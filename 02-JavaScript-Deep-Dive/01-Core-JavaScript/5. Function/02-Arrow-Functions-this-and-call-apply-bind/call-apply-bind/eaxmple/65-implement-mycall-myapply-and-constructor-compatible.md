@@ -20,7 +20,7 @@ We'll implement all three methods, test edge cases, and discuss where simplified
 
 Example:
 
-```
+```js
 function introduce(city, country) {
   return `${this.name} lives in ${city}, ${country}`;
 }
@@ -46,7 +46,7 @@ If we temporarily attach the target function to the supplied object and invoke i
 
 For example:
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -62,7 +62,7 @@ We can use this behavior to implement `myCall()`.
 
 ### **Implementation**
 
-```
+```js
 Function.prototype.myCall = function (context, ...args) {
   // Ensure this is a callable function.
   if (typeof this !== "function") {
@@ -90,7 +90,7 @@ Function.prototype.myCall = function (context, ...args) {
 
 ### **Test it**
 
-```
+```js
 function greet(city, country) {
   return `Hello, I am ${this.name} from ${city}, ${country}`;
 }
@@ -125,7 +125,7 @@ The main difference from `myCall()` is how arguments are supplied.
 
 The second argument to native `apply()` can be any array-like object. It does not have to be an actual array.
 
-```
+```js
 Function.prototype.myApply = function (context, args) {
   if (typeof this !== "function") {
     throw new TypeError("myApply must be called on a function");
@@ -159,7 +159,7 @@ Function.prototype.myApply = function (context, args) {
 
 ### **Test with an array**
 
-```
+```js
 function calculateTotal(price, tax, discount) {
   return price + tax - discount + this.extraCharge;
 }
@@ -176,7 +176,7 @@ console.log(result);
 
 ### **Test with an array-like object**
 
-```
+```js
 function displayDetails(name, age) {
   return `${this.company}: ${name}, ${age}`;
 }
@@ -205,7 +205,7 @@ This is the most important implementation because it tests closures, partial app
 
 ### **First understand normal **`bind()`
 
-```
+```js
 function Employee(name, role) {
   this.name = name;
   this.role = role;
@@ -229,7 +229,7 @@ console.log(employee);
 
 Now consider:
 
-```
+```js
 function Employee(name, role) {
   this.name = name;
   this.role = role;
@@ -261,7 +261,7 @@ We can use `new.target` and `Reflect.construct()` to reproduce this behavior.
 
 ### **Constructor-compatible implementation**
 
-```
+```js
 Function.prototype.myBind = function (context, ...boundArgs) {
   if (typeof this !== "function") {
     throw new TypeError("myBind must be called on a function");
@@ -297,7 +297,7 @@ Function.prototype.myBind = function (context, ...boundArgs) {
 
 ### **Test 1: Normal function invocation**
 
-```
+```js
 function greet(city, country) {
   return `${this.name} lives in ${city}, ${country}`;
 }
@@ -314,7 +314,7 @@ console.log(boundGreet("India"));
 
 ### **Test 2: Partial application**
 
-```
+```js
 function calculate(price, tax, discount) {
   return price + tax - discount;
 }
@@ -329,7 +329,7 @@ The first two arguments are pre-filled. The remaining argument is supplied when 
 
 ### **Test 3: Constructor invocation**
 
-```
+```js
 function Employee(name, role) {
   this.name = name;
   this.role = role;
@@ -367,7 +367,7 @@ Notice that the original `company` object was not modified.
 
 ### **Test 4: Subclassing a bound constructor**
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -402,7 +402,7 @@ One additional detail is needed to make the constructor behavior more complete: 
 
 Add this before `return boundFunction` in the implementation:
 
-```
+```text
 Object.defineProperty(boundFunction, Symbol.hasInstance, {
   value(instance) {
     return instance instanceof originalFunction;
@@ -412,7 +412,7 @@ Object.defineProperty(boundFunction, Symbol.hasInstance, {
 
 Now test:
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -434,7 +434,7 @@ These cases are particularly useful for understanding the differences between th
 
 ### **Case 1: Repeated binding**
 
-```
+```js
 function show() {
   return this.name;
 }
@@ -458,7 +458,7 @@ console.log(bound2());
 
 ### **Case 2: Bound arguments accumulate**
 
-```
+```js
 function add(a, b, c) {
   return a + b + c;
 }
@@ -474,7 +474,7 @@ The first bound argument remains, and the second bind adds another argument.
 
 ### **Case 3: Arrow functions ignore **`this`** binding**
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -492,7 +492,7 @@ The result depends on the lexical environment where the arrow was created. In an
 
 ### **Case 4: Strict versus non-strict functions**
 
-```
+```js
 function strictFunction() {
   "use strict";
   return this;
@@ -511,7 +511,7 @@ Our property-based `myCall()` and `myApply()` implementations do not perfectly r
 
 ### **Case 5: **`new`** overrides the bound **`this`
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -535,7 +535,7 @@ Constructor invocation creates a new instance rather than using the bound object
 
 ### **Case 6: Passing an array-like object to **`myApply()`
 
-```
+```js
 function display(a, b) {
   return `${this.name}: ${a}, ${b}`;
 }
@@ -556,7 +556,7 @@ console.log(display.myApply(user, args));
 
 ### **Case 7: Function throws an error**
 
-```
+```js
 function test() {
   throw new Error("Something went wrong");
 }
@@ -577,7 +577,7 @@ Our `finally` block removes the temporary function property even when the invoke
 
 ### **Case 8: Non-extensible object**
 
-```
+```js
 const user = Object.freeze({
   name: "Alex"
 });
@@ -622,7 +622,7 @@ Also, native `bind()` preserves important function metadata and has special inte
 
 **A useful implementation rule:** use `Object.defineProperty()` when installing your custom methods on `Function.prototype`, so they are non-enumerable rather than adding enumerable properties to every function.
 
-```
+```text
 Object.defineProperty(Function.prototype, "myCall", {
   value: function (context, ...args) {
     // Implementation

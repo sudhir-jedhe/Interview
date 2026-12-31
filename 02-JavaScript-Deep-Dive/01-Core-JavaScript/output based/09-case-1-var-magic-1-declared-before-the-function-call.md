@@ -15,16 +15,12 @@ magic();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 TypeError: magic is not a function
 
 ```
-
-
-</details>
 
 #### Step-by-Step Explanation
 
@@ -54,16 +50,12 @@ function magic() {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Hello from magic!
 
 ```
-
-
-</details>
 
 #### Why?
 

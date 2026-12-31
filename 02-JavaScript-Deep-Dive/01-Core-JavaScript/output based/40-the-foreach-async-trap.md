@@ -24,8 +24,7 @@ processArray([1, 2, 3]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Done
@@ -37,9 +36,6 @@ Done
 ```
 
 * **Explanation:** The `Array.prototype.forEach` method is completely synchronous and does not wait for Promises to resolve. It fires off all three `async` callbacks concurrently and immediately moves to the next line, logging `"Done"`. Because they run concurrently, `1`, `2`, and `3` all print at roughly the exact same time after 1 second, not 3 seconds. *(Fix: Use a `for...of` loop if you need sequential execution).*
-
-
-</details>
 
 ---
 
@@ -63,8 +59,7 @@ fetchSafe()
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Caught: Network Error
@@ -73,9 +68,6 @@ Caught: Network Error
 
 * **Explanation:** When you `return Promise.reject(...)`, the function completes and hands that rejected promise *back to the caller*. The rejection happens asynchronously *outside* of the `fetchSafe` function's execution context. Therefore, the internal `try/catch` block never catches it.
 * **The Fix:** If you change it to `return await Promise.reject(...)`, the function unwraps the promise locally, triggering the internal `catch` block, which would output `Success: Recovered`.
-
-
-</details>
 
 ---
 
@@ -91,8 +83,7 @@ Promise.resolve("A")
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -100,9 +91,6 @@ A
 ```
 
 * **Explanation:** The `.then()` and `.catch()` methods expect a **function** as an argument. If you pass a non-function (like the string `"B"`), JavaScript silently ignores it and passes the resolved value from the previous promise (`"A"`) straight through to the next `.then()` in the chain.
-
-
-</details>
 
 ---
 
@@ -123,8 +111,7 @@ outerPromise
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Outer Rejected: Failure
@@ -132,9 +119,6 @@ Outer Rejected: Failure
 ```
 
 * **Explanation:** The `resolve` function of a Promise has a special behavior. If you resolve a promise with *another* promise, the outer promise "locks in" to the state of the inner promise. Because `innerPromise` is rejected, `outerPromise` adopts that rejection, skipping the `.then()` and going straight to the `.catch()`.
-
-
-</details>
 
 ---
 
@@ -157,8 +141,7 @@ console.log("End");
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -170,9 +153,6 @@ AggregateError
 * **Explanation:**
 * `Promise.race([])` with an empty array **hangs forever**. It never resolves and never rejects because there is no promise to win the race.
 * `Promise.any([])` waits for the first successful promise. Since the array is empty, it realizes success is impossible and immediately rejects with an `AggregateError`.
-
-
-</details>
 
 ---
 
@@ -195,8 +175,7 @@ console.log("5");
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -207,9 +186,6 @@ console.log("5");
 ```
 
 * **Explanation:** The executor function passed to `new Promise` runs **synchronously**. It logs `1` and `2`. When it hits the `throw`, it doesn't crash the program; instead, the Promise constructor catches the error implicitly and turns it into a **Promise Rejection**. It skips `3`, logs `5` synchronously, and then handles the rejection asynchronously in the microtask queue, logging `4`.
-
-
-</details>
 
 ---
 
@@ -229,14 +205,11 @@ infiniteMicrotasks();
 
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
 *No output / The browser tab freezes*
 
 * **Explanation:** The Event Loop must completely empty the Microtask Queue before it is allowed to process the next item in the Macrotask Queue (like `setTimeout`). Because `infiniteMicrotasks` constantly pushes a new microtask onto the queue, the Microtask Queue never empties. The Event Loop gets trapped forever, starving the Macrotask queue and preventing the UI from rendering.
-
-
-</details>
 
 ---
 
@@ -263,8 +236,7 @@ b();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Initializing...
@@ -274,9 +246,6 @@ B: Data
 ```
 
 * **Explanation:** A Promise executes its internal logic exactly **once**, the moment it is created (which is why "Initializing..." logs immediately and only once). Once it resolves, it caches its result. Multiple async functions can `await` the exact same promise object. When the 100ms timer finishes, both functions receive the cached `"Data"` value and execute their continuations in the order they were queued.
-
-
-</details>
 
 ---
 
@@ -296,8 +265,7 @@ Promise.reject("Apple")
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Apple
@@ -309,9 +277,6 @@ Orange
 
 1. `.finally()` **does not modify** the resolved value of a promise chain. Returning `"Banana"` does nothing; the original `"Apple"` passes through to `.then()`.
 2. However, if a `.finally()` block **throws an error** (or returns a rejected promise), that new error supersedes the previous state and becomes the new rejection reason, passing `"Orange"` to `.catch()`.
-
-
-</details>
 
 ---
 
@@ -333,8 +298,7 @@ fetch().then(console.log);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -342,6 +306,4 @@ undefined
 ```
 
 * **Explanation:** Even though `fetchData` is an `async` function and returns a Promise, it is still subject to standard JavaScript `this` binding rules. By stripping the method off the object (`const fetch = api.fetchData`) and calling it as a standalone function (`fetch()`), the `this` context defaults to the global window object (or `undefined` in strict mode), losing access to `this.data`.
-
-</details>
 

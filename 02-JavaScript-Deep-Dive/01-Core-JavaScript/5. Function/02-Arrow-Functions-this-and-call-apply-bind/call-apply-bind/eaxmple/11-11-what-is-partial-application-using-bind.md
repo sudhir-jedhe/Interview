@@ -14,7 +14,7 @@ console.log(double(5));
 
 Output:
 
-```
+```text
 10
 ```
 

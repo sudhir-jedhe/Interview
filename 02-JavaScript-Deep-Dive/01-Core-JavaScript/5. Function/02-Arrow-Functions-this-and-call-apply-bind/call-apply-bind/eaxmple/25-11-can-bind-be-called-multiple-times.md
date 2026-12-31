@@ -12,15 +12,11 @@ const fn2 = fn.bind({ name: "Alice" });
 fn2();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 John
 ```
-
-
-</details>
 
 ### Why?
 

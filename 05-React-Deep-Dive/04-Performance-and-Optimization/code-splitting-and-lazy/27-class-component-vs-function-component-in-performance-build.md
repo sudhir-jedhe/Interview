@@ -216,7 +216,7 @@ Therefore, you should not claim that function components always consume less mem
 
 Consider:
 
-```javascript
+```jsx
 function Button() {
   return (
     <button onClick={() => console.log("Clicked")}>
@@ -300,7 +300,7 @@ These APIs are not directly available to class components.
 
 Example:
 
-```javascript
+```jsx
 function SearchComponent({ products }) {
   const [search, setSearch] = useState("");
   const [deferredSearch, setDeferredSearch] = useState("");
@@ -356,7 +356,7 @@ Server Components cannot use client-only Hooks such as `useState` and `useEffect
 
 A typical Client Component begins with:
 
-```javascript
+```jsx
 "use client";
 
 import { useState } from "react";

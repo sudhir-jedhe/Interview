@@ -485,7 +485,7 @@ In your ESLint configuration (using the modern **ESLint Flat Config** `eslint.co
 
 Here is a complete production setup using `@eslint/js`, `typescript-eslint`, and React hooks plugins:
 
-```javascript
+```jsx
 import eslint from "@eslint/js";
 import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";

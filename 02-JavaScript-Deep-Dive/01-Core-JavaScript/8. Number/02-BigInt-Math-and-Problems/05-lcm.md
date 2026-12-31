@@ -110,7 +110,7 @@ console.log(`LCM of ${num1} and ${num2} is ${result}`);
 
 For \( \text{num1} = 12 \) and \( \text{num2} = 18 \):
 
-```
+```text
 LCM of given numbers is : 36
 LCM of 5 and 7 is 35
 LCM of 12 and 18 is 36

@@ -59,7 +59,7 @@ h2 {
 
 This will display the following:
 
-```
+```text
 Section 1: Introduction
 Section 2: Features
 Section 3: Conclusion
@@ -120,7 +120,7 @@ h3::before {
 
 This will display the following:
 
-```
+```text
 Section 1. Introduction
 1.1 Overview
 1.2 Background
@@ -174,7 +174,7 @@ ol li::before {
 
 The result will look like this:
 
-```
+```text
 Item 1: First item in the list.
 Item 2: Second item in the list.
 Item 3: Third item in the list.
@@ -217,19 +217,15 @@ ol.steps li::before {
 </ol>
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Step 1: Start the process.
 Step 2: Follow instructions carefully.
 Step 3: Complete the final task.
 ```
 
 ---
-
-
-</details>
 
 ### 6. **Counter Properties Summary**
 
@@ -271,7 +267,7 @@ CSS counters mainly use three properties:
 
 Initializes a counter.
 
-```
+```text
 .container {
   counter-reset: section;
 }
@@ -281,7 +277,7 @@ By default, the counter starts at `0`.
 
 You can also specify an initial value:
 
-```
+```text
 .container {
   counter-reset: section 5;
 }
@@ -293,7 +289,7 @@ The next incremented value will be `6`.
 
 Increases or decreases the counter.
 
-```
+```text
 .item {
   counter-increment: section;
 }
@@ -303,7 +299,7 @@ By default, it increments by `1`.
 
 You can specify a custom increment:
 
-```
+```text
 .item {
   counter-increment: section 2;
 }
@@ -313,7 +309,7 @@ You can specify a custom increment:
 
 Displays the counter value using a pseudo-element.
 
-```
+```text
 .heading::before {
   content: "Section " counter(section) ": ";
 }
@@ -327,7 +323,7 @@ The `counter()` function retrieves the current counter value.
 
 **HTML**
 
-```
+```html
 <div class="document">
   <h2>Introduction</h2>
   <h2>Features</h2>
@@ -338,7 +334,7 @@ The `counter()` function retrieves the current counter value.
 
 **CSS**
 
-```
+```text
 .document {
   counter-reset: section;
 }
@@ -349,18 +345,14 @@ The `counter()` function retrieves the current counter value.
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Section 1: Introduction
 Section 2: Features
 Section 3: Architecture
 Section 4: Conclusion
 ```
-
-
-</details>
 
 ### **Example 2: Nested counters**
 
@@ -368,7 +360,7 @@ Useful for technical documentation and multi-level numbering.
 
 **HTML**
 
-```
+```html
 <div class="document">
   <h2>Introduction</h2>
   <h3>Overview</h3>
@@ -382,7 +374,7 @@ Useful for technical documentation and multi-level numbering.
 
 **CSS**
 
-```
+```text
 .document {
   counter-reset: section;
 }
@@ -405,10 +397,9 @@ Useful for technical documentation and multi-level numbering.
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 1. Introduction
 1.1 Overview
 1.2 Background
@@ -420,12 +411,9 @@ Useful for technical documentation and multi-level numbering.
 
 **Senior-level concept:** Nested counters are useful because the parent counter can be reused while a child counter resets for every new parent section.
 
-
-</details>
-
 ### **Example 3: Custom numbered list**
 
-```
+```html
 <ol class="custom-list">
   <li>Account creation</li>
   <li>Identity verification</li>
@@ -433,7 +421,7 @@ Useful for technical documentation and multi-level numbering.
 </ol>
 ```
 
-```
+```text
 .custom-list {
   list-style: none;
   counter-reset: item;
@@ -452,7 +440,7 @@ Useful for technical documentation and multi-level numbering.
 
 ### **Example 4: Numbering steps in a process**
 
-```
+```html
 <div class="steps">
   <div class="step">Enter customer details</div>
   <div class="step">Verify identity</div>
@@ -460,7 +448,7 @@ Useful for technical documentation and multi-level numbering.
 </div>
 ```
 
-```
+```css
 .steps {
   counter-reset: workflow;
 }
@@ -490,7 +478,7 @@ These are different functions and are frequently asked about in interviews.
 
 Example:
 
-```
+```text
 .document {
   counter-reset: section;
 }
@@ -515,7 +503,7 @@ h3::before {
 
 You can control how counter values are displayed.
 
-```
+```text
 .list {
   counter-reset: item;
 }
@@ -542,7 +530,7 @@ Common counter styles include:
 
 Counters can also decrease.
 
-```
+```ts
 .countdown {
   counter-reset: number 5;
 }
@@ -562,153 +550,93 @@ The displayed sequence starts at 4 because the first increment operation decreme
 
 ### **Q1. What are CSS counters?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CSS counters are variables maintained by the browser that allow automatic numbering of HTML elements. I use `counter-reset`, `counter-increment`, and `counter()` to generate numbers without implementing JavaScript logic.
 
-
-</details>
-
 ### **Q2. What is the difference between counter-reset and counter-increment?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `counter-reset` initializes or resets a counter, while `counter-increment` changes its value. Both are useful for generating dynamic numbering in lists, sections, and workflows.
 
-
-</details>
-
 ### **Q3. Can CSS counters replace JavaScript?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 For visual numbering, yes. However, CSS counters cannot replace JavaScript when numbering must be stored, submitted to APIs, used in calculations, or exposed as application data.
 
-
-</details>
-
 ### **Q4. What is the difference between counter() and counters()?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `counter()` displays an individual counter value. `counters()` displays the hierarchy of nested counters using a specified separator.
 
-
-</details>
-
 ### **Q5. Can we create nested counters?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. I can create hierarchical numbering by resetting a child counter inside a parent element and incrementing it for each child element.
 
-
-</details>
-
 ### **Q6. Can CSS counters be used with React components?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. CSS counters work with the DOM rendered by React. I can apply counter styles to repeated React elements without maintaining an additional numbering state.
 
-
-</details>
-
 ### **Q7. Do CSS counters automatically update when React renders new elements?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. The browser recalculates CSS counters based on the resulting DOM and applicable CSS rules. I don't need to manually increment a React state variable for purely visual numbering.
 
-
-</details>
-
 ### **Q8. Can CSS counters be used with dynamically rendered lists?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. They work with elements rendered through `.map()`. The browser applies the counter rules to the resulting elements according to their DOM order.
 
-
-</details>
-
 ### **Q9. What happens when an element is removed from a numbered list?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The browser recalculates the counter sequence based on the remaining elements. The displayed numbering adjusts automatically.
 
-
-</details>
-
 ### **Q10. Can we customize counter numbering?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. The `counter()` function supports predefined counter styles such as decimal, Roman numerals, and alphabetic numbering.
 
-
-</details>
-
 ### **Q11. Can counters be used for multi-level documentation?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. Nested counters are useful for generating numbering such as `1`, `1.1`, `1.2`, `2`, and `2.1`.
 
-
-</details>
-
 ### **Q12. Are CSS counters accessible?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Generated content is not a reliable replacement for semantic HTML content. Assistive technology support can vary. For important numbering, especially ordered lists and legal or financial documents, I prefer semantic HTML numbering or actual text content.
 
-
-</details>
-
 ### **Q13. Can CSS counters be used in tables?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. I can apply counters to table rows using pseudo-elements, although for important business data I would generally render row numbers directly from React data.
 
-
-</details>
-
 ### **Q14. What are the limitations of CSS counters?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 They are primarily presentation-oriented. Their values aren't directly available to JavaScript as application data, and generated content should not be used for essential information. Complex business numbering should be handled by application logic.
 
-
-</details>
-
 ### **Q15. Would you use CSS counters or React array indexes for numbering?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It depends on the requirement. For visual numbering, I prefer CSS counters because they avoid unnecessary React state. If the number is part of business data, needs to be submitted to an API, or must be used in application logic, I calculate it in JavaScript.
-
-
-</details>
 
 ## **5. React implementation example**
 
@@ -718,7 +646,7 @@ We need to display numbered steps dynamically.
 
 **OnboardingSteps.jsx**
 
-```
+```jsx
 import "./OnboardingSteps.css";
 
 const steps = [
@@ -749,7 +677,7 @@ export default OnboardingSteps;
 
 **OnboardingSteps.css**
 
-```
+```css
 .steps {
   counter-reset: onboarding-step;
 }

@@ -45,7 +45,7 @@ Components subscribe to cached server data through queries.
 
 A common example is managing theme state.
 
-```javascript
+```jsx
 import { createContext, useContext, useState } from "react";
 
 const ThemeContext = createContext(null);
@@ -77,7 +77,7 @@ export function useTheme() {
 
 Consumer:
 
-```javascript
+```jsx
 function Header() {
   const { theme, toggleTheme } = useTheme();
 

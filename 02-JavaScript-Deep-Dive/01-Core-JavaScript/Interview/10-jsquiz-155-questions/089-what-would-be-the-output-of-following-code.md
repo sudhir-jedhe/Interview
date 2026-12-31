@@ -15,11 +15,9 @@
 3. [ 15, 16, 2, 23, 42, 8 ]
 4. [ 2, 8, 15, 16, 23, 42 ]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 15, 16, 2, 23, 42, 8 ]
-
-</details>
 
 ## Functions
 

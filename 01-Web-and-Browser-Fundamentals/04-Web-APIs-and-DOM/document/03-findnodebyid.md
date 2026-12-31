@@ -22,7 +22,6 @@ const foundNode = findNodeById(tree, nodeIdToFind);
 
 console.log(foundNode);
 
-
 const tree = {
     id: 1,
     name: 'Root',
@@ -99,15 +98,11 @@ const foundNode = findNodeById(tree, nodeIdToFind);
 console.log(foundNode);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { id: 3, name: 'Grandchild 1', children: [] }
 ```
-
-
-</details>
 
 ### Breakdown
 

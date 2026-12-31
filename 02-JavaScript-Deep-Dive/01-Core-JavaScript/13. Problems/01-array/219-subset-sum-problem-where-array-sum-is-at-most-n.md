@@ -91,3 +91,4 @@ findSol(arr, queries);
 // Possible
 // Not Possible
 // Possible
+```

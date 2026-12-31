@@ -109,7 +109,7 @@ export const store = createStore(rootReducer);
 
 This component uses `useSelector` to access store data and `useDispatch` to trigger classic action creators.
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import {

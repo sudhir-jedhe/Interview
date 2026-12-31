@@ -75,7 +75,7 @@ Your notes are correct. Let's go deeper into how `writable: false` works, how it
 * `writable: true`: The property value can be changed.
 * `writable: false`: The property value cannot be changed through normal assignment.
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -98,7 +98,7 @@ The behavior changes depending on whether JavaScript is executing in strict mode
 
 **Non-strict mode:**
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -115,7 +115,7 @@ The assignment silently fails.
 
 **Strict mode:**
 
-```
+```js
 "use strict";
 
 const user = {};
@@ -136,7 +136,7 @@ Note: ES modules and class bodies are automatically strict mode. React applicati
 
 One of the most important interview concepts is that omitted descriptor attributes default to `false` when using `Object.defineProperty()`.
 
-```
+```js
 const employee = {};
 
 Object.defineProperty(employee, "name", {
@@ -152,7 +152,7 @@ console.log(
 
 Output:
 
-```
+```text
 {
   value: "Sudhir",
   writable: false,
@@ -163,7 +163,7 @@ Output:
 
 Compare this with normal object properties:
 
-```
+```js
 const employee = {
   name: "Sudhir"
 };
@@ -175,7 +175,7 @@ console.log(
 
 Output:
 
-```
+```text
 {
   value: "Sudhir",
   writable: true,
@@ -200,7 +200,7 @@ These two attributes control different aspects of a property.
 
 ### **Example A: Writable false, configurable true**
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -222,7 +222,7 @@ console.log(user.id); // undefined
 
 ### **Example B: Writable true, configurable false**
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -244,7 +244,7 @@ Here, the value can change, but the property cannot be deleted.
 
 ### **Example C: Both false**
 
-```
+```js
 const user = {};
 
 Object.defineProperty(user, "id", {
@@ -267,7 +267,7 @@ This is a common senior-level interview question.
 
 **Yes, but only when **`configurable`** is true.**
 
-```
+```js
 const account = {};
 
 Object.defineProperty(account, "accountNumber", {
@@ -287,7 +287,7 @@ console.log(account.accountNumber); // ACC-999
 
 However:
 
-```
+```js
 const account = {};
 
 Object.defineProperty(account, "accountNumber", {
@@ -309,7 +309,7 @@ One nuance: a non-configurable property that is currently writable can be made n
 
 This is especially important when working with API responses and React state.
 
-```
+```js
 const account = {
   details: {
     balance: 500
@@ -346,7 +346,7 @@ To protect nested objects, you need a suitable deep immutability strategy.
 
 Example:
 
-```
+```js
 const account = {
   accountNumber: "ACC-101",
   balance: 500
@@ -368,7 +368,7 @@ This is useful when only specific properties must remain unchanged.
 
 Array elements are also object properties.
 
-```
+```js
 const numbers = [10, 20, 30];
 
 Object.defineProperty(numbers, "0", {
@@ -386,7 +386,7 @@ console.log(numbers); // [10, 200, 30]
 
 However, array methods can behave differently depending on which properties they need to modify.
 
-```
+```js
 const numbers = [10, 20, 30];
 
 Object.defineProperty(numbers, "0", {
@@ -402,7 +402,7 @@ console.log(numbers); // [10, 20, 30, 40]
 
 But:
 
-```
+```text
 numbers.shift(); // TypeError in strict mode
 ```
 
@@ -414,7 +414,7 @@ numbers.shift(); // TypeError in strict mode
 
 Suppose a banking application receives account information from an API. The account identifier should not accidentally change during processing.
 
-```
+```js
 function protectAccountMetadata(account) {
   Object.defineProperty(account, "accountId", {
     writable: false,
@@ -441,7 +441,7 @@ This protects against accidental mutation inside trusted application code. It is
 
 Consider this example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Account() {
@@ -470,7 +470,7 @@ This mutates the existing state object and passes the same reference back to Rea
 
 **Correct approach:**
 
-```
+```js
 function updateBalance() {
   setAccount(previous => ({
     ...previous,

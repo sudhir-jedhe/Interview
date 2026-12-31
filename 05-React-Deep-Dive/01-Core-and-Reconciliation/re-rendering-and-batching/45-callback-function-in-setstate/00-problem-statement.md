@@ -123,7 +123,7 @@ The functional updater ensures that each update calculates its value from the la
 
 ## **3. Complete example**
 
-```javascript
+```jsx
 import React from "react";
 
 class Counter extends React.Component {
@@ -174,7 +174,7 @@ setCount(count + 1, () => {
 
 Instead, use `useEffect()` when you need to run an effect after a state change.
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 function Counter() {
@@ -224,8 +224,7 @@ function Counter() {
 
 ## **1. Why does React batch multiple state updates?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React batches multiple state updates together to improve application performance and avoid unnecessary re-renders.
 
@@ -233,7 +232,7 @@ Instead of rendering the component after every state update, React can group mul
 
 **Example:**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function Counter() {
@@ -273,13 +272,9 @@ When the button is clicked:
 
 Before React 18, automatic batching primarily applied to React event handlers. React 18 introduced automatic batching for more update sources, including promises, timers and native event handlers, when using the modern `createRoot` API.
 
-
-</details>
-
 ## **2. Difference between **`this.setState({ count: count + 1 })`** and **`this.setState(prev => ({ count: prev.count + 1 }))`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The first approach uses a state value captured from the current execution context.
 
@@ -336,19 +331,15 @@ Recommended
 
 **Interview takeaway:** Functional updates protect against stale state calculations when updates are batched.
 
-
-</details>
-
 ## **3. Does the **`setState`** callback execute before or after the DOM update?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The class component `setState` callback executes after React commits the update to the DOM.
 
 Example:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   state = {
     count: 0
@@ -397,13 +388,9 @@ Execution sequence:
 
 Important distinction: DOM changes have been committed, but the browser does not necessarily have painted the updated screen yet.
 
-
-</details>
-
 ## **4. Why doesn't the **`useState`** setter support a callback?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Unlike class component `setState`, the `useState` setter does not accept a second callback argument.
 
@@ -419,7 +406,7 @@ React uses effects to handle operations that need to run after a state update.
 
 **Correct approach:**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from "react";
 
 function Counter() {
@@ -450,19 +437,15 @@ Here:
 
 For example, if you need to measure the DOM before the browser paints, use `useLayoutEffect`.
 
-
-</details>
-
 ## **5. What happens if multiple **`setState`** calls are executed in one event handler?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React can batch multiple updates within an event handler.
 
 Consider this example:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   state = {
     count: 0
@@ -516,13 +499,9 @@ React processes the three updater functions in sequence and can commit them in o
 
 **Important:** Batching does not mean React ignores updates. It means React can process multiple updates together before committing the resulting UI.
 
-
-</details>
-
 ## **6. Difference between **`useEffect`** and **`useLayoutEffect`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The main difference is when they execute relative to browser painting.
 
@@ -534,9 +513,6 @@ The main difference is when they execute relative to browser painting.
 | DOM measurement | Possible, but may cause flicker | Suitable for pre-paint measurement    |
 | Performance     | Generally preferred             | Use only when necessary               |
 | Common use      | API calls, subscriptions        | DOM measurement and layout correction |
-
-
-</details>
 
 ### **Example: **`useEffect`
 
@@ -557,7 +533,7 @@ Useful for:
 
 Suppose a tooltip must be positioned based on its actual DOM dimensions.
 
-```javascript
+```jsx
 import { useLayoutEffect, useRef, useState } from "react";
 
 function Tooltip() {
@@ -588,14 +564,13 @@ This helps avoid visual flickering when a layout correction must happen before t
 
 ## **7. Does the class **`setState`** callback execute after every render?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 No. The callback executes after the particular state update associated with that callback has been committed.
 
 Example:
 
-```javascript
+```jsx
 class Counter extends React.Component {
   state = {
     count: 0
@@ -634,9 +609,6 @@ When the button is clicked:
 However, suppose the component renders again because its parent changes its props.
 
 The previous `setState` callback does not execute again just because another render occurred.
-
-
-</details>
 
 ### **Difference between lifecycle methods**
 
@@ -709,7 +681,7 @@ Assume React Router v6+.
 
 **BookingPage.jsx**
 
-```javascript
+```jsx
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -875,7 +847,7 @@ A better user experience is often to navigate first and focus the confirmation h
 
 For example:
 
-```javascript
+```jsx
 // ConfirmationPage.jsx
 
 function ConfirmationPage() {
@@ -984,7 +956,7 @@ const handleConfirmBooking = async () => {
 };
 ```
 
-```javascript
+```jsx
 <button
   disabled={loading}
   onClick={handleConfirmBooking}
@@ -1126,8 +1098,7 @@ The server might already have processed the booking.
 
 ## **4. Why use **`useRef`** instead of **`useState`** for the request lock?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The primary difference is that changing a ref does not trigger a React render, whereas changing state schedules a render.
 
@@ -1175,9 +1146,6 @@ React state updates are scheduled. Multiple handler invocations can observe the 
 
 **Interview answer:** I use `useRef` for an immediate mutable request lock because it doesn't require a re-render. I use `useState` separately to display the loading state.
 
-
-</details>
-
 ## **5. Why should focus management happen on the confirmation page?**
 
 **Problem:**
@@ -1208,7 +1176,7 @@ Focus confirmation heading
 
 Example:
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function ConfirmationPage() {
@@ -1252,7 +1220,7 @@ In modern React, a state update after unmount is generally ignored; it does not 
 
 **Solution: Use AbortController and cleanup.**
 
-```javascript
+```jsx
 function BookingPage() {
   const [booking, setBooking] = useState(null);
   const navigate = useNavigate();
@@ -1314,8 +1282,7 @@ This prevents the component from continuing its response-handling flow after its
 
 ## **7. Why should the backend implement idempotency?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Idempotency ensures that repeating the same logical operation does not create additional side effects.
 
@@ -1367,13 +1334,9 @@ Existing result returned
 
 **Senior-level takeaway:** Frontend prevents accidental duplicate interactions; backend guarantees business-level consistency.
 
-
-</details>
-
 ## **8. Would you use React Context, Redux, or local state for booking information?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 It depends on how widely the booking information is shared and how complex its lifecycle is.
 
@@ -1382,7 +1345,4 @@ It depends on how widely the booking information is shared and how complex its l
 | Local state (`useState`) | Booking data used only inside one page                                    |
 | React Context            | Booking data shared across a small group of related components            |
 | Redux Toolkit            | Complex shared state, multiple workflows, predictable centralized updates |
-
-
-</details>
 

@@ -4,7 +4,7 @@ Drizzle Query Builder Implement a simplified in-memory query builder inspired by
 
 Drizzle ORM separates schema declarations (column builders), condition operators (`eq`, `gt`, `like`, `and`, `or`), and a fluent query builder chain (`select`, `from`, `where`, `orderBy`, `limit`, `offset`).
 
-```
+```text
 Schema Declaration:
   pgTable('users', { id: integer('id'), name: text('name') })
       │

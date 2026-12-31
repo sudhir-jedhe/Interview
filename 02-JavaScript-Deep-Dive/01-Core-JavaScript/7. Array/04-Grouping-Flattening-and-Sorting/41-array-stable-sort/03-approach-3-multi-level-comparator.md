@@ -111,7 +111,7 @@ Yes. Stability concerns the relative order of elements that compare equally, reg
 
 Imagine a product table where users can sort by price, but products with equal prices should retain their previous order.
 
-```javascript
+```jsx
 function ProductTable({ products, sortDirection }) {
     const sortedProducts = React.useMemo(() => {
         return products.toSorted((a, b) => {

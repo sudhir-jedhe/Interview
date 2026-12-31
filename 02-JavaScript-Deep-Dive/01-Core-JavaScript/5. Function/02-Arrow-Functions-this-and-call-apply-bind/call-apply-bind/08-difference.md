@@ -136,7 +136,7 @@ Later
 
 The `call()` method invokes a function immediately with a specified `this` value.
 
-```
+```js
 const employee1 = {
   firstName: "John",
   lastName: "Rodson",
@@ -162,7 +162,7 @@ console.log(
 
 Output:
 
-```
+```text
 Hello John Rodson, How are you?
 Hi Jimmy Baily, Welcome!
 ```
@@ -173,7 +173,7 @@ Hi Jimmy Baily, Welcome!
 
 The `apply()` method works similarly to `call()`, but arguments are provided as an array or array-like object.
 
-```
+```js
 const employee = {
   firstName: "John",
   lastName: "Rodson",
@@ -192,13 +192,13 @@ console.log(
 
 Output:
 
-```
+```text
 Hello John Rodson, How are you?
 ```
 
 **Practical example:**
 
-```
+```js
 const numbers = [10, 20, 30, 40, 50];
 
 const maximum = Math.max.apply(null, numbers);
@@ -209,7 +209,7 @@ console.log(maximum);
 
 Modern alternative:
 
-```
+```js
 const maximum = Math.max(...numbers);
 
 console.log(maximum);
@@ -222,7 +222,7 @@ Unlike `call()` and `apply()`, `bind()` does not immediately execute the origina
 
 It returns a new function with a bound `this` value and optional preset arguments.
 
-```
+```js
 const employee = {
   firstName: "John",
   lastName: "Rodson",
@@ -242,13 +242,13 @@ console.log(boundInvite("How are you?"));
 
 Output:
 
-```
+```text
 Hello John Rodson, How are you?
 ```
 
 ### **How partial application works**
 
-```
+```js
 function calculate(a, b, c) {
   return a + b + c;
 }
@@ -282,7 +282,7 @@ The first argument is preset to `10`. Remaining arguments are supplied later.
 
 No. A bound function retains its bound `this` during ordinary function invocation.
 
-```
+```js
 const employee1 = {
   name: "John",
 };
@@ -310,7 +310,7 @@ The bound `this` takes precedence over the `thisArg` supplied to `call()`.
 
 This is a frequently asked senior-level interview question.
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -339,7 +339,7 @@ When invoked with `new`, the bound `thisArg` is ignored. A new instance is creat
 
 Arrow functions have lexical `this`, so `call()`, `apply()`, and `bind()` cannot replace their `this` value.
 
-```
+```js
 const employee = {
   name: "Sudhir",
 };
@@ -356,7 +356,7 @@ console.log(boundArrow() === employee);
 
 ### **D. Strict mode and null/undefined**
 
-```
+```js
 "use strict";
 
 function showThis() {
@@ -376,7 +376,7 @@ In strict mode, `null` and `undefined` are preserved as the `this` value. In non
 
 ### **Scenario 1: Binding class component event handlers**
 
-```
+```jsx
 import React from "react";
 
 class Employee extends React.Component {
@@ -412,7 +412,7 @@ It ensures that `this` inside `handleClick` refers to the component instance.
 
 ### **Scenario 2: Reusing a function with different contexts**
 
-```
+```js
 function getFullName() {
   return `${this.firstName} ${this.lastName}`;
 }
@@ -550,7 +550,7 @@ JavaScript makes this possible because functions are first-class objects and the
 
 ### **Example: Borrowing a method**
 
-```
+```js
 const employee1 = {
   firstName: "John",
   lastName: "Doe",
@@ -603,7 +603,7 @@ JavaScript arrays provide methods such as `slice()`, `forEach()`, and `map()`.
 
 An array-like object may not have those methods, but we can borrow them.
 
-```
+```js
 const user = {
   0: "Sudhir",
   1: "React Developer",
@@ -627,13 +627,13 @@ Why does this work?
 
 Modern alternative:
 
-```
+```js
 const result = Array.from(user);
 ```
 
 ### **Example 2: Borrowing **`hasOwnProperty()`
 
-```
+```js
 const account = Object.create(null);
 
 account.accountId = 101;
@@ -657,7 +657,7 @@ Using `Object.prototype.hasOwnProperty.call()` works safely for this case.
 
 ### **Example 3: Borrowing a method from another object**
 
-```
+```js
 const customer = {
   name: "Sudhir",
 
@@ -687,7 +687,7 @@ You can implement partial application using closures or `bind()`.
 
 ### **Example 1: Basic partial application**
 
-```
+```js
 function calculateTotal(price, tax, discount) {
   return price + (price * tax) - discount;
 }
@@ -710,7 +710,7 @@ Here:
 
 ### **Example 2: Using bind() for partial application**
 
-```
+```js
 function multiply(a, b, c) {
   return a * b * c;
 }
@@ -730,7 +730,7 @@ console.log(multiplyByTwo(5, 6));
 
 We can create our own utility.
 
-```
+```js
 function partial(fn, ...presetArgs) {
   return function (...laterArgs) {
     return fn(...presetArgs, ...laterArgs);
@@ -759,7 +759,7 @@ This implementation demonstrates partial application using closures.
 
 Suppose an application has multiple transaction types, but all use the same audit logging function.
 
-```
+```js
 function auditLog(module, action, userId, details) {
   return {
     module,
@@ -807,7 +807,7 @@ Currying is a technique that transforms a function accepting multiple arguments 
 
 ### **Normal function**
 
-```
+```js
 function calculateTotal(price, tax, discount) {
   return price + (price * tax) - discount;
 }
@@ -821,7 +821,7 @@ The function receives three arguments together.
 
 ### **Curried function**
 
-```
+```js
 function calculateTotal(price) {
   return function (tax) {
     return function (discount) {
@@ -859,7 +859,7 @@ Final result
 
 ### **Example 2: Currying with arrow functions**
 
-```
+```js
 const add = a => b => c => a + b + c;
 
 console.log(add(10)(20)(30));
@@ -869,7 +869,7 @@ console.log(add(10)(20)(30));
 
 Equivalent expanded form:
 
-```
+```js
 const add = (a) => {
   return (b) => {
     return (c) => {
@@ -883,7 +883,7 @@ const add = (a) => {
 
 A generic curry utility can transform a fixed-arity function into a curried function.
 
-```
+```js
 function curry(fn) {
   return function curried(...args) {
     if (args.length >= fn.length) {
@@ -973,7 +973,7 @@ Let's understand where these concepts are useful in a real enterprise React appl
 
 Suppose you receive an array-like response from a legacy API and need to convert it into a normal array.
 
-```
+```js
 const apiResponse = {
   0: { id: 1, name: "Savings Account" },
   1: { id: 2, name: "Current Account" },
@@ -987,7 +987,7 @@ console.log(accounts);
 
 In modern code, prefer:
 
-```
+```js
 const accounts = Array.from(apiResponse);
 ```
 
@@ -997,7 +997,7 @@ const accounts = Array.from(apiResponse);
 
 Suppose you have a table with multiple transaction rows. Each row has its own transaction ID.
 
-```
+```jsx
 function TransactionList({ transactions }) {
   const handleApprove = (transactionId, status) => {
     console.log(transactionId, status);
@@ -1020,7 +1020,7 @@ function TransactionList({ transactions }) {
 
 We can extract a reusable partial application utility:
 
-```
+```js
 function partial(fn, ...presetArgs) {
   return (...laterArgs) => fn(...presetArgs, ...laterArgs);
 }
@@ -1028,7 +1028,7 @@ function partial(fn, ...presetArgs) {
 
 Usage:
 
-```
+```jsx
 function TransactionList({ transactions }) {
   const handleApprove = (transactionId, status) => {
     console.log(transactionId, status);
@@ -1062,7 +1062,7 @@ Suppose your application communicates with several banking APIs.
 
 You have a common API request function:
 
-```
+```js
 function apiRequest(baseUrl, endpoint, method, payload) {
   console.log({
     url: `${baseUrl}${endpoint}`,
@@ -1074,7 +1074,7 @@ function apiRequest(baseUrl, endpoint, method, payload) {
 
 You can curry this function:
 
-```
+```js
 const apiRequest = baseUrl => endpoint => method => payload => {
   console.log({
     url: `${baseUrl}${endpoint}`,
@@ -1086,7 +1086,7 @@ const apiRequest = baseUrl => endpoint => method => payload => {
 
 Now create reusable API functions:
 
-```
+```js
 const bankingApi = apiRequest("/api/banking");
 
 const accountApi = bankingApi("/accounts");
@@ -1116,7 +1116,7 @@ In production, this should be combined with authentication, response validation,
 
 Consider a banking application with multiple validation rules.
 
-```
+```js
 const validateMinLength = minLength => value => {
   return value.length >= minLength;
 };
@@ -1134,7 +1134,7 @@ const validateRequired = value => {
 
 Create reusable validators:
 
-```
+```js
 const validateAccountNumberMin = validateMinLength(10);
 
 const validateAccountNumberMax = validateMaxLength(16);
@@ -1148,7 +1148,7 @@ console.log(validateAccountNumberMax("12345678901234567"));
 
 A reusable React validation component can consume these functions:
 
-```
+```js
 function AccountNumberField({ value }) {
   const isValid =
     validateRequired(value) &&

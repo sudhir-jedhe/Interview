@@ -27,7 +27,7 @@ Before Hooks, developers primarily used class components for local state and lif
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -60,7 +60,7 @@ This is the most important internal concept.
 
 Consider:
 
-```
+```jsx
 function UserProfile() {
   const [name, setName] = useState("Sudhir");
   const [age, setAge] = useState(30);
@@ -120,7 +120,7 @@ Illustrative representation of the Hook list. Actual internal Hook records conta
 
 A simplified representation of a Hook record looks like:
 
-```
+```js
 const hook = {
   memoizedState: null,
   baseState: null,
@@ -146,7 +146,7 @@ This is a simplified description of React's implementation, not a public API. In
 
 On the initial render:
 
-```
+```text
 First useState  → Hook 1
 Second useState → Hook 2
 Third useState  → Hook 3
@@ -154,7 +154,7 @@ Third useState  → Hook 3
 
 On the next render, React expects the same Hook sequence:
 
-```
+```text
 First useState  → Hook 1
 Second useState → Hook 2
 Third useState  → Hook 3
@@ -172,7 +172,7 @@ React depends on Hook call order to associate each Hook call with the correct Ho
 
 Consider this incorrect example:
 
-```
+```jsx
 function UserProfile({ isAdmin }) {
   const [name, setName] = useState("Sudhir");
 
@@ -188,13 +188,13 @@ function UserProfile({ isAdmin }) {
 
 Suppose the first render has:
 
-```
+```text
 isAdmin = true;
 ```
 
 Hook order:
 
-```
+```text
 Hook 1 → name
 Hook 2 → role
 Hook 3 → age
@@ -202,13 +202,13 @@ Hook 3 → age
 
 Now suppose the next render has:
 
-```
+```text
 isAdmin = false;
 ```
 
 Hook order:
 
-```
+```text
 Hook 1 → name
 Hook 2 → age
 ```
@@ -223,7 +223,7 @@ This violates the Rules of Hooks and can cause React to throw a Hook ordering er
 
 Call Hooks unconditionally at the top level.
 
-```
+```jsx
 function UserProfile({ isAdmin }) {
   const [name, setName] = useState("Sudhir");
   const [role, setRole] = useState("User");
@@ -260,7 +260,7 @@ Do not call Hooks inside:
 
 Valid:
 
-```
+```jsx
 function UserProfile() {
   const [name, setName] = useState("Sudhir");
 
@@ -270,7 +270,7 @@ function UserProfile() {
 
 Valid custom Hook:
 
-```
+```js
 function useUserName() {
   const [name, setName] = useState("Sudhir");
 
@@ -280,7 +280,7 @@ function useUserName() {
 
 Invalid:
 
-```
+```js
 function getUserName() {
   const [name, setName] = useState("Sudhir");
 
@@ -296,7 +296,7 @@ A normal utility function cannot independently use React Hooks.
 
 Let's understand what happens when you call:
 
-```
+```text
 const [count, setCount] = useState(0);
 ```
 
@@ -310,7 +310,7 @@ Conceptually, React:
 
 When you execute:
 
-```
+```text
 setCount(10);
 ```
 
@@ -322,7 +322,7 @@ On a subsequent render, React processes the queued updates and calculates the ne
 
 ### **Simplified state Hook representation**
 
-```
+```js
 const hook = {
   memoizedState: 0,
 
@@ -353,7 +353,7 @@ This is illustrative pseudocode, not the exact current implementation.
 
 Consider:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -382,7 +382,7 @@ Each `count` refers to the value captured by the current render.
 
 If the current count is zero, all three calls request the value one.
 
-```
+```text
 setCount(1);
 setCount(1);
 setCount(1);
@@ -394,7 +394,7 @@ React processes the queued updates, resulting in one.
 
 Now consider:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -417,7 +417,7 @@ Now the final count is three.
 
 Conceptually, React processes the updater functions in sequence:
 
-```
+```text
 Initial state = 0
 
 Update 1: 0 + 1 = 1
@@ -458,7 +458,7 @@ A closure is created when a function retains access to variables from its lexica
 
 Consider:
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -481,7 +481,7 @@ React function components also use closures.
 
 ### **React state and closures**
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -532,7 +532,7 @@ A stale closure occurs when a callback uses values captured from an earlier rend
 
 ### **Example: Stale state with setInterval**
 
-```
+```jsx
 function Timer() {
   const [count, setCount] = useState(0);
 
@@ -556,7 +556,7 @@ The effect runs initially and captures `count = 0`.
 
 Every interval callback requests:
 
-```
+```text
 setCount(0 + 1);
 ```
 

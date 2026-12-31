@@ -24,7 +24,7 @@ Understanding how `React.cache()` interacts with Server Action revalidation (suc
 
 ### The Complete End-to-End Interaction Lifecycle
 
-```
+```js
 [1. User triggers Mutation (e.g., Edit/Delete)]
        │
        ├── `startTransition` fires

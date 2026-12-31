@@ -215,8 +215,7 @@ Multiple connections.
 
 ***
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 class SocketService {
@@ -247,9 +246,6 @@ export default new SocketService();
 Only one connection is established.
 
 ***
-
-
-</details>
 
 # Singleton + React Context
 

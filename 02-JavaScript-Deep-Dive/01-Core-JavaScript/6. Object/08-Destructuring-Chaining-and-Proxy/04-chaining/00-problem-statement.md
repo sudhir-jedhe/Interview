@@ -90,8 +90,7 @@ console.log(calculator.total); // Output: 20
 3. **Method Chaining:**
    - Both implementations allow method chaining (e.g., `calculator.add(10).subtract(2)`), as each method returns the object itself (`this`) after modifying the `total`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 For both examples, when you call the chain of methods:
 
@@ -105,9 +104,6 @@ You end up with `total` being `20` because:
 - `10 - 2 = 8`
 - `8 / 2 = 4`
 - `4 * 5 = 20`
-
-
-</details>
 
 ### Conclusion
 

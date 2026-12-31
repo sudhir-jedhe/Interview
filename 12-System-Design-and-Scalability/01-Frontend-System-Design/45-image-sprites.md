@@ -210,7 +210,7 @@ A single SVG file containing multiple vector icons, typically referenced using `
 
 **Image tag example:**
 
-```javascript
+```html
 <img
   src="/profile.jpg"
   alt="Customer profile"
@@ -360,7 +360,7 @@ For decorative icons:
 
 For meaningful standalone icons, provide an accessible name:
 
-```javascript
+```html
 <button aria-label="Open settings">
   <Settings aria-hidden="true" />
 </button>

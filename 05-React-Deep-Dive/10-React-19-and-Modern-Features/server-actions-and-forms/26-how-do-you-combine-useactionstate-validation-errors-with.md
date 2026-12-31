@@ -174,7 +174,7 @@ export function CommentSection({ initialComments }: { initialComments: Comment[]
 
 ### How the Rollback Lifecycle Works
 
-```
+```text
 [1. User Clicks Submit]
        │
        ├── `setOptimisticComments()` appends temporary item (`sending: true`)

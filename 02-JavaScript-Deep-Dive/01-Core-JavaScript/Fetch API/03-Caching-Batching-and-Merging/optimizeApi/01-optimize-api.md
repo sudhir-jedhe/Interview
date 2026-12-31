@@ -37,7 +37,7 @@ app.listen(port, () => console.log(`Server running on port ${port}`));
 
 On the client side, you can fetch data with pagination parameters.
 
-```javascript
+```jsx
 import { useState, useEffect } from 'react';
 
 const PaginatedList = () => {
@@ -311,7 +311,7 @@ app.get('/metrics', (req, res) => {
 
 On the React client, use tools like **Google Analytics** or **Sentry** for error tracking and user interaction monitoring.
 
-```javascript
+```jsx
 import { useEffect } from 'react';
 import * as Sentry from '@sentry/react';
 

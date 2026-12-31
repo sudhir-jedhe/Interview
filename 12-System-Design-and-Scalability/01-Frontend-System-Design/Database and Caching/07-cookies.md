@@ -8,7 +8,7 @@ Because cookies automatically attach to HTTP requests, they are the primary mech
 
 The security of a cookie is defined by the directives (flags) attached to its HTTP `Set-Cookie` header. Applying the correct combination of security flags is essential to protect user sessions against **Cross-Site Scripting (XSS)** and **Cross-Site Request Forgery (CSRF)** attacks.
 
-```
+```text
 Set-Cookie: session_id=xyz123; Secure; HttpOnly; SameSite=Lax; Domain=app.com; Path=/; Max-Age=86400
 
 ```
@@ -31,7 +31,7 @@ Set-Cookie: session_id=xyz123; Secure; HttpOnly; SameSite=Lax; Domain=app.com; P
 
 ## 2. Types of Cookies & Scenarios
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       THE TWO COOKIE ARCHITECTURES                          │
 │                                                                             │

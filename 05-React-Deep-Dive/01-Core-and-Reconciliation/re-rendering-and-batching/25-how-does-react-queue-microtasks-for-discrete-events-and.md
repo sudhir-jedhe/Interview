@@ -10,7 +10,7 @@ Whenever a synchronous or discrete state update is triggered (e.g. inside a clic
 
 Instead of running reconciliation immediately on every single `setState()`, React deduplicates update requests into a single microtask:
 
-```
+```text
 [ setState 1 ] ──► marks SyncLane ──► scheduleMicrotask(flushSyncCallbacks) ──┐
 [ setState 2 ] ──► marks SyncLane ──► already scheduled? NOOP               ├── (Batched into 1 Microtask)
 [ setState 3 ] ──► marks SyncLane ──► already scheduled? NOOP               ──┘
@@ -100,7 +100,7 @@ fetchData().then(() => {
 
 React categorizes user input into different priority lanes, which dictates whether work is scheduled via a **Microtask** or a **Macrotask**:
 
-```
+```text
                        [ DOM Event Dispatched ]
                                   │
                   Is event type Discrete or Continuous?

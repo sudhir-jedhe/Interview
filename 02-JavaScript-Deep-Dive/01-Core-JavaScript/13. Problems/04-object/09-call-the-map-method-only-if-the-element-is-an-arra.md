@@ -65,3 +65,4 @@ const res = person
 
 // Output the array containing the required arrays
 console.log(res);
+```

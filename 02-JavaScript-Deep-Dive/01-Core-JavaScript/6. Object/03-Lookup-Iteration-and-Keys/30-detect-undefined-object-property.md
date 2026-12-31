@@ -618,7 +618,7 @@ In JavaScript, `Object.preventExtensions()`, `Object.seal()`, and `Object.freeze
 
 ### The Three Levels of Object Restriction
 
-```
+```text
                      Increasing Immutability  --->
   ┌────────────────────────┬────────────────────────┬────────────────────────┐
   │  preventExtensions()   │        seal()          │        freeze()        │
@@ -926,7 +926,7 @@ console.log(JSON.stringify(obj));
 
 Output:
 
-```javascript
+```json
 {"name":"Sudhir","salary":null,"active":true}
 ```
 
@@ -1479,7 +1479,7 @@ console.log(JSON.stringify(user));
 
 Output:
 
-```javascript
+```json
 {"name":"Sudhir","age":30}
 ```
 
@@ -1533,7 +1533,7 @@ console.log(result);
 
 Output:
 
-```javascript
+```json
 {"name":"Sudhir","age":null,"city":"Pune"}
 ```
 
@@ -1563,7 +1563,7 @@ console.log(result);
 
 Output:
 
-```javascript
+```json
 {"name":"Sudhir","email":"user@example.com","age":30}
 ```
 

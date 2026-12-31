@@ -9,3 +9,4 @@ console.log(typeof user); //undefined
 // Any variable can be emptied by setting the value to undefined.
 
 user = undefined;
+```

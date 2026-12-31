@@ -8,7 +8,7 @@ To effectively optimize a front-end system, performance tools are grouped across
 
 Synthetic tools simulate a page load inside a controlled, automated browser environment (lab data). They are primarily used during development and CI/CD testing to identify baseline regressions, analyze resource waterfalls, and enforce performance budgets.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       LAB & AUDIT TESTING FLOW                              │
 │                                                                             │
@@ -30,7 +30,7 @@ Synthetic tools simulate a page load inside a controlled, automated browser envi
 
 Runtime profilers reside directly inside the browser's developer environment. They give engineers exact, line-level visibility into main-thread execution, layout thrashing, memory leaks, and render cycles.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    IN-BROWSER DEVTOOLS PERFORMANCE PANEL                    │
 │                                                                             │

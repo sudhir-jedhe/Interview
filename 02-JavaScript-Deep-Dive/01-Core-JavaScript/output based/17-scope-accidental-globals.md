@@ -22,8 +22,7 @@ console.log(typeof b);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "undefined"
@@ -32,9 +31,6 @@ console.log(typeof b);
 ```
 
 * **Explanation:** The statement `let a = b = 0` evaluates from right to left. It is equivalent to `b = 0` (creating a global variable `b` if not in strict mode) and then `let a = b` (creating a block-scoped variable `a`). Since `a` is block-scoped, it is `undefined` outside the function.
-
-
-</details>
 
 ---
 
@@ -54,8 +50,7 @@ console.log(a[b]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 456
@@ -63,9 +58,6 @@ console.log(a[b]);
 ```
 
 * **Explanation:** Object keys must be strings or symbols. When you pass an object as a key, JavaScript implicitly converts it to a string, resulting in `"[object Object]"`. Both `b` and `c` become the exact same string key, so `a[c]` overwrites `a[b]`.
-
-
-</details>
 
 ---
 
@@ -82,8 +74,7 @@ console.log(typeof num);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "number"
@@ -91,9 +82,6 @@ console.log(typeof num);
 ```
 
 * **Explanation:** Both variable declarations and function declarations are hoisted. However, variable assignments happen at runtime. The function declaration `num` is hoisted first, but then the variable assignment `var num = 8` overwrites the function reference with a number.
-
-
-</details>
 
 ---
 
@@ -115,8 +103,7 @@ console.log(shape.perimeter());
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -125,9 +112,6 @@ NaN
 ```
 
 * **Explanation:** Regular functions (`diameter`) bind `this` to the object calling them (`shape`). Arrow functions (`perimeter`) do not have their own `this`; they inherit it from the surrounding lexical scope (the global window object here), where `radius` is undefined. `undefined * number` results in `NaN`.
-
-
-</details>
 
 ---
 
@@ -146,8 +130,7 @@ console.log(4);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -158,9 +141,6 @@ console.log(4);
 ```
 
 * **Explanation:** Synchronous code (1 and 4) executes first. Promises go to the **Microtask Queue** (3), which is always emptied before the **Macrotask Queue** (2) where `setTimeout` callbacks sit.
-
-
-</details>
 
 ---
 
@@ -176,8 +156,7 @@ console.log(arr[5]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 11
@@ -186,9 +165,6 @@ undefined
 ```
 
 * **Explanation:** When you assign a value to an index far beyond the current length, JavaScript creates "empty slots" (sparse array) to bridge the gap. The length becomes the highest index + 1. Accessing an empty slot returns `undefined`.
-
-
-</details>
 
 ---
 
@@ -208,8 +184,7 @@ let count = 0;
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -218,9 +193,6 @@ let count = 0;
 ```
 
 * **Explanation:** The `if` block creates a new block scope for `let count = 1`, which shadows the outer `count`. The first `console.log` prints the block-scoped `1`. The second `console.log` is outside the `if` block, so it prints the globally scoped `0`.
-
-
-</details>
 
 ---
 
@@ -243,8 +215,7 @@ checkAge({ age: 18 });
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 No match
@@ -252,9 +223,6 @@ No match
 ```
 
 * **Explanation:** Objects are compared by reference, not by value. The object passed into the function `{ age: 18 }` occupies a different space in memory than the literal `{ age: 18 }` being used in the `if` conditions. Therefore, both strict (`===`) and loose (`==`) equality checks fail.
-
-
-</details>
 
 ---
 
@@ -267,8 +235,7 @@ console.log(typeof typeof 1);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "string"
@@ -276,9 +243,6 @@ console.log(typeof typeof 1);
 ```
 
 * **Explanation:** `typeof 1` evaluates first and returns the string `"number"`. Then, `typeof "number"` evaluates, returning `"string"`.
-
-
-</details>
 
 ---
 
@@ -297,8 +261,7 @@ multiply(5, undefined, 10);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 5 2 7
@@ -308,9 +271,6 @@ multiply(5, undefined, 10);
 ```
 
 * **Explanation:** Default parameters are evaluated at call time. When `undefined` is passed, the default parameter kicks in. In the first call, `z = 5 + 2`. In the second, `z = 5 + 5`. In the third, `y` defaults to `2`, but `z` is explicitly provided as `10`.
-
-
-</details>
 
 ---
 
@@ -324,8 +284,7 @@ console.log(!"Lydia");
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -334,9 +293,6 @@ false
 ```
 
 * **Explanation:** The unary plus operator (`+`) attempts to convert an operand to a number (`true` becomes 1). The logical NOT operator (`!`) converts a value to a boolean and flips it. Non-empty strings are truthy, so `!"Lydia"` becomes `false`.
-
-
-</details>
 
 ---
 
@@ -353,8 +309,7 @@ console.log(delete age);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 false
@@ -363,6 +318,4 @@ true
 ```
 
 * **Explanation:** The `delete` operator returns a boolean indicating if an operation was successful. Variables declared with `const`, `let`, or `var` cannot be deleted from the global scope. However, `age = 21` creates a property on the global object (window) without a declaration keyword, making it configurable and deletable.
-
-</details>
 

@@ -30,9 +30,7 @@
 3. 5600 3300 5100
 4. undefined undefined undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 3600 3300 3100
-
-</details>
 

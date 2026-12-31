@@ -53,3 +53,4 @@ if (index == -1) {
 } else {
   console.log("Index is", index);
 }
+```

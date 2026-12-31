@@ -159,3 +159,4 @@ let obj2 = {
 };
 
 console.log(areObjectsEqual(obj1, obj2));
+```

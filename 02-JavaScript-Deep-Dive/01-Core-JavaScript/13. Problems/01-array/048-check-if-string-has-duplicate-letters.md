@@ -49,3 +49,4 @@ let containsDuplicates = (str) => {
 
   return false;
 };
+```

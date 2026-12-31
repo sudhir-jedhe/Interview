@@ -60,8 +60,7 @@ Result:
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Separate reads from writes.
 
@@ -82,7 +81,4 @@ Write Many
 Much more efficient. [4](https://stackoverflow.com/questions/3397161/should-i-use-document-createdocumentfragment-or-document-createelement)[1](https://www.css-animation.com/core-css-animation-fundamentals/hardware-accelerated-properties/avoiding-layout-thrashing-in-css-animations/)
 
 ---
-
-
-</details>
 

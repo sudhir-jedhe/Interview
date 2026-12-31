@@ -21,8 +21,7 @@ const sum = (x, y) => {
 console.log(sum(a, b));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 10
@@ -50,9 +49,6 @@ Because JavaScript applies different coercion rules:
 - `+` supports both string concatenation and numeric addition.
 - `-` performs numeric conversion before subtraction.
 
-
-</details>
-
 ## **2. Even and odd numbers**
 
 ```javascript
@@ -75,8 +71,7 @@ console.log("evenArray", evenArray);
 console.log("oddArray", oddArray);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 even 0
@@ -105,11 +100,7 @@ Complexity
 - Time: O(n)
 - Space: O(n), because you store the numbers in two arrays.
 
-
 Here are 4 alternative ways to separate even and odd numbers.
-
-
-</details>
 
 ### **1. Using **`filter()`** – Recommended**
 
@@ -206,8 +197,7 @@ for (let i = 2; i < 20; i++) {
 console.log("primeArray", primeArray);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 primeArray [2, 3, 5, 7, 11, 13, 17, 19]
@@ -230,9 +220,6 @@ For example:
 - 5 is prime because it is divisible only by 1 and 5.
 - 6 is not prime because it is divisible by 1, 2, 3 and 6.
 - 7 is prime because it is divisible only by 1 and 7.
-
-
-</details>
 
 ### **Optimization for senior-level interviews**
 
@@ -347,7 +334,6 @@ for (let i = 2; i < 20; i++) {
 Give feedback
 
 **Interview tip:** Checking divisors only up to `Math.sqrt(num)` improves the divisor-checking loop from O(n) to O(√n) per number.
-
 
 **Why check only up to the square root?**
 

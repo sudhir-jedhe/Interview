@@ -6,10 +6,10 @@
 ## Sub-Modules
 
 - [how to configure Webpack](how%20to%20configure%20Webpack/) (`1` notes)
-- [server-actions-and-forms](server-actions-and-forms/) (`63` notes)
-- [server-components-rsc](server-components-rsc/) (`30` notes)
-- [ssr-ssg-streaming](ssr-ssg-streaming/) (`10` notes)
-- [use-api-and-react-19](use-api-and-react-19/) (`36` notes)
+- [server-actions-and-forms](server-actions-and-forms/README.md) (`63` notes)
+- [server-components-rsc](server-components-rsc/README.md) (`30` notes)
+- [ssr-ssg-streaming](ssr-ssg-streaming/README.md) (`10` notes)
+- [use-api-and-react-19](use-api-and-react-19/README.md) (`36` notes)
 
 ## Recommended Sequential Study Order
 

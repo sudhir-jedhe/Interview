@@ -11,7 +11,7 @@ With multipart uploads:
 
 ### Architecture & Lifecycle Flow
 
-```
+```text
 [Browser Client]
        │
        ├── 1. Calls `initiateMultipartUploadAction()`

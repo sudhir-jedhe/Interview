@@ -22,7 +22,7 @@ An **Interceptor** in Axios is a feature that allows you to intercept, inspect, 
 
 Think of interceptors as **middleware for network requests**.
 
-```
+```text
 [ Component Action ] ──► [ Request Interceptor ] ──► [ Backend Server ]
                                                             │
 [ Component UI ]     ◄── [ Response Interceptor ] ◄─────────┘

@@ -17,7 +17,7 @@ Important: `useEffect` is not an exact one-to-one replacement for every class li
 
 ### **Example: Mount, update and unmount**
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function UserProfile({ userId }) {

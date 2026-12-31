@@ -2,7 +2,7 @@
 
 ## Question 47. What is Function binding ?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Function binding falls in advance JavaScript category and this is very popular technique to use in conjunction with event handler and callback function to preserve code execution context while passing function as a parameter.
 
@@ -41,6 +41,4 @@ btn.addEventListener("click", clickHandler.handleClick.bind(clickHandler));
 ```
 
 `bind` method is available to all the function similar to call and apply method which take argument value of `this`.
-
-</details>
 

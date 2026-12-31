@@ -4,7 +4,7 @@ The ECMAScript specification divides module loading into three distinct, non-ove
 
 Unlike CommonJS—where resolving, linking, and running occur synchronously in a single step during `require()`—ESM separates these phases to allow asynchronous loading over networks and to build a static dependency graph before executing any JavaScript.
 
-```
+```text
        Phase 1: Construction          Phase 2: Instantiation           Phase 3: Evaluation
     ┌──────────────────────────┐    ┌─────────────────────────┐    ┌─────────────────────────┐
     │  Fetch file from disk/   │    │  Allocate memory boxes  │    │  Run top-level JS code  │

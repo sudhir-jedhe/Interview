@@ -122,8 +122,7 @@ Here is the complete guide and solution for LeetCode #2637: **Promise Time Limit
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -158,9 +157,6 @@ var timeLimit = function(fn, t) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

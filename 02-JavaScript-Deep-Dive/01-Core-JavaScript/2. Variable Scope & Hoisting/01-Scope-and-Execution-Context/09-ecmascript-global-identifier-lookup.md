@@ -11,7 +11,7 @@ Unlike function or block environment records, the Global Environment Record is a
 
 ### The Global Environment Record Architecture
 
-```
+```js
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        Global Environment Record                       │
 ├────────────────────────────────────────────────────────────────────────┤

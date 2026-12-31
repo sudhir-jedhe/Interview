@@ -10,8 +10,7 @@ var a = 10;
 })();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -20,9 +19,6 @@ undefined
 The `var a` inside the IIFE is hoisted within that function.
 
 ---
-
-
-</details>
 
 ## ⭐ Most Frequently Asked Theory Questions
 

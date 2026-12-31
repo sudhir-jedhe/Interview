@@ -4,14 +4,14 @@
 
 Problem:
 
-```
+```text
 userService.js → orderService.js
 orderService.js → userService.js
 ```
 
 Better:
 
-```
+```text
           shared.js
           /      \
          v        v
@@ -20,7 +20,7 @@ Better:
 
 **shared.js**
 
-```
+```bash
 export const DEFAULT_ROLE = "USER";
 ```
 

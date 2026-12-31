@@ -6,7 +6,7 @@ Unlike simple synthetic audits, front-end performance testing simulates real-wor
 
 ## 1. The Performance Testing Matrix for React
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    REACT PERFORMANCE TESTING DOMAINS                        │
 │                                                                             │
@@ -153,7 +153,7 @@ React SPAs frequently suffer from memory leaks caused by uncleaned event listene
 5. Take **Heap Snapshot 2**.
 6. Filter by `Detached HTMLDivElement` (DOM elements removed from document tree but retained by JavaScript references).
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       DETECTING DETACHED DOM NODES                          │
 │                                                                             │

@@ -34,16 +34,12 @@ console.log(2);
    - `console.log(2);` will be executed immediately **after the IIFE is invoked**, even though the `await` inside the IIFE hasn't completed yet.
    - JavaScript handles asynchronous code using the **event loop**, so the `console.log(2)` runs first, as it’s synchronous.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 2
 1
 ```
-
-
-</details>
 
 ### Reasoning Behind the Output
 

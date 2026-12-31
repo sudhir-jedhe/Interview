@@ -412,7 +412,7 @@ Not directly. Convert it to a string through a replacer function or custom seria
 
 Yes.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {

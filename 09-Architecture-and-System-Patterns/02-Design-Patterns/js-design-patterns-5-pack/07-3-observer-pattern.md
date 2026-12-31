@@ -35,7 +35,7 @@ Notifications
 
 ### **Example 1: Implement Observer Pattern in JavaScript**
 
-```
+```js
 class Subject {
   constructor() {
     this.observers = [];
@@ -78,7 +78,7 @@ account.notify({
 
 Output:
 
-```
+```text
 Dashboard updated: { balance: 50000 }
 Notification sent: { balance: 50000 }
 ```
@@ -89,7 +89,7 @@ React's Context and state mechanisms can help implement reactive data sharing, b
 
 Let's implement a small observable store and connect React components using `useSyncExternalStore`.
 
-```
+```js
 // accountStore.js
 
 let balance = 10000;
@@ -117,7 +117,7 @@ export function updateBalance(newBalance) {
 
 React component:
 
-```
+```js
 import { useSyncExternalStore } from "react";
 
 import {
@@ -139,7 +139,7 @@ export default AccountBalance;
 
 Update balance:
 
-```
+```jsx
 import { updateBalance } from "./accountStore.js";
 
 function DepositButton() {

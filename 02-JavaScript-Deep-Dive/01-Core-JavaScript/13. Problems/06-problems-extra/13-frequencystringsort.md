@@ -81,17 +81,13 @@ The function you've provided is a correct implementation for sorting the charact
    "eetr";
    ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "eetr";
 ```
 
 ---
-
-
-</details>
 
 #### Input: `console.log(frequencySort("cccaaa"));`
 
@@ -113,17 +109,13 @@ The function you've provided is a correct implementation for sorting the charact
    "aaaccc";
    ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "aaaccc";
 ```
 
 ---
-
-
-</details>
 
 ### Potential Improvements
 

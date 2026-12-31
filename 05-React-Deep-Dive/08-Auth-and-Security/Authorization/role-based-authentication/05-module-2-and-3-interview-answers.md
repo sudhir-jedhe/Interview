@@ -4,8 +4,7 @@ These are senior-level answers you can use in a Full Stack Developer interview.
 
 ## **1. Why should the backend assign the default role instead of accepting a role from React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React runs on the client side, so users can modify request payloads using browser DevTools or tools such as Postman.
 
@@ -39,13 +38,9 @@ const user = await User.create({
 
 **Interview conclusion:** The frontend can request an operation, but the backend must decide whether that operation is authorized.
 
-
-</details>
-
 ## **2. Why is checking whether an email exists before inserting insufficient to prevent duplicates?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is a database concurrency problem called a race condition.
 
@@ -93,13 +88,9 @@ if (error.code === 11000) {
 
 **Interview conclusion:** Application-level validation improves user experience, but database constraints guarantee uniqueness under concurrent requests.
 
-
-</details>
-
 ## **3. Why should initial Admin creation be a deployment operation rather than a public API?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A public Admin registration endpoint creates a critical security vulnerability.
 
@@ -143,13 +134,9 @@ After initialization, Admin creation should happen through an authenticated and 
 
 **Interview conclusion:** Privileged account initialization must be controlled, auditable and unavailable to anonymous users.
 
-
-</details>
-
 ## **4. How would you prevent two administrators from simultaneously creating conflicting role assignments?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is another concurrency problem.
 
@@ -216,13 +203,9 @@ For more complex operations involving multiple documents, use MongoDB transactio
 
 **Interview conclusion:** Use atomic database operations for simple updates and optimistic concurrency or transactions for conflicting multi-document operations.
 
-
-</details>
-
 ## **5. What happens if the default User role is deleted while registration requests are running?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A registration request might fail because the default role no longer exists.
 
@@ -255,7 +238,4 @@ if (!defaultRole) {
 For stronger guarantees, coordinate role deactivation and registration using a transaction or an appropriate database locking/versioning strategy.
 
 **Interview conclusion:** System roles should be protected configuration, not ordinary records that administrators can accidentally delete.
-
-
-</details>
 

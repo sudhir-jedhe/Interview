@@ -73,7 +73,7 @@ Your responsibility would include:
 
 **Example React implementation:**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function PortfolioDashboard() {
@@ -1340,7 +1340,7 @@ Example: If a large transaction list is causing rendering problems, use paginati
 
 Example of memoizing an expensive calculation:
 
-```javascript
+```jsx
 import { useMemo } from "react";
 
 function TransactionSummary({ transactions }) {

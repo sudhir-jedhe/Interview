@@ -26,7 +26,7 @@ If a base class promises that every account supports withdrawal, a fixed deposit
 
 ### **Example 1: LSP violation**
 
-```
+```text
 class BankAccount {
   constructor(balance) {
     this.balance = balance;
@@ -52,7 +52,7 @@ class FixedDepositAccount extends BankAccount {
 
 Usage:
 
-```
+```js
 function processWithdrawal(account) {
   return account.withdraw(1000);
 }
@@ -74,7 +74,7 @@ The `FixedDepositAccount` cannot safely substitute for the parent contract that 
 
 Instead of forcing every account to support withdrawal, separate common account behavior from withdrawal capability.
 
-```
+```text
 class BankAccount {
   constructor(balance) {
     this.balance = balance;
@@ -104,7 +104,7 @@ class FixedDepositAccount extends BankAccount {}
 
 Usage:
 
-```
+```js
 function displayBalance(account) {
   console.log(account.getBalance());
 }
@@ -136,7 +136,7 @@ A replacement implementation should not silently change its expected behavior, s
 
 Example:
 
-```
+```jsx
 function PaymentButton({ onPay, disabled = false }) {
   return (
     <button
@@ -151,7 +151,7 @@ function PaymentButton({ onPay, disabled = false }) {
 
 Both UPI and card implementations should follow the expected callback contract.
 
-```
+```jsx
 function UpiPayment({ amount }) {
   function handlePayment() {
     console.log(`UPI payment: ${amount}`);

@@ -45,7 +45,7 @@ async function loadFeature(enabled) {
 
 Both `require()` and `import` specifiers that aren't relative/absolute paths (bare specifiers like `'express'`) are resolved by walking up the directory tree looking for a matching `node_modules` folder, starting from the requiring file's own directory:
 
-```
+```text
 /project/src/routes/users.js requires 'express'
 -> /project/src/routes/node_modules/express?  (no)
 -> /project/src/node_modules/express?          (no)

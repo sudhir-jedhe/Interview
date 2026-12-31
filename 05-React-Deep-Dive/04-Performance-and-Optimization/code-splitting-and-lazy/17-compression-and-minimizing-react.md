@@ -241,7 +241,7 @@ Distribute your React app through a **Content Delivery Network (CDN)** to ensure
 
 Minimizing and compressing a React app can significantly improve its performance. By combining strategies like **minification**, **Gzip/Brotli compression**, **code splitting**, **tree shaking**, and **image optimization**, you can drastically reduce the size of your React app and improve loading times. Additionally, leveraging **server-side rendering (SSR)** or **static site generation (SSG)** can further enhance the performance of your app. These techniques make your application more scalable, faster, and provide a better user experience.
 
-```js
+```jsx
 import React from "react";
 import VirtualizedList from "./components/VirtualizedList";
 
@@ -263,7 +263,7 @@ const App = () => {
 export default App;
 ```
 
-```js
+```jsx
 import React, { useState, useEffect, useRef } from "react";
 
 const VirtualizedList = ({ items, itemHeight, visibleItems }) => {

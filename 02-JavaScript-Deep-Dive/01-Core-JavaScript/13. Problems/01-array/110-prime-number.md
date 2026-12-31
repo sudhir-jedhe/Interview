@@ -79,3 +79,4 @@ let isPrime = (n) => {
    for(let index = 2; index <= Math.sqrt(num); index++) if(num%index === 0) return false;
    return num === 1 ? false : true;
  }
+```

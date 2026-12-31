@@ -11,7 +11,7 @@ The deployment pipeline must separate the release into two phases:
 1. **Upload new hashed chunks first** (without deleting old chunks).
 2. **Deploy the unhashed entry point (`index.html`) last**, followed by an invalidation of `index.html` at the CDN edge.
 
-```
+```text
 [Build Artifacts]
        │
        ├── 1. Sync /assets/ (NO --delete)  ──► Old chunks remain untouched

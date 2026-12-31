@@ -763,7 +763,7 @@ console.log(JSON.stringify(user));
 
 Output:
 
-```javascript
+```json
 {"name":"John"}
 ```
 

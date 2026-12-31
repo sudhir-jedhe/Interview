@@ -24,10 +24,14 @@
 
 ## 4. Output Traps
 ### Trap 1: `console.log(Boolean("false"), Boolean([]), Boolean({}), Boolean(0))`
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `true true true false` — Only 8 falsy values exist: `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`.
-</details>
+
 ### Trap 2: `console.log(1 + "2" + 3, 1 + 2 + "3")`
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `"123" "33"` — `+` evaluates left-to-right; once a string appears, it concatenates.
-</details>
+

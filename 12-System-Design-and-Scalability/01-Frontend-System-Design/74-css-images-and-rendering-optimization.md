@@ -85,8 +85,7 @@ If your page contains heavy sections further down (like long card feeds or widge
 
 One of the biggest issues during image and CSS rendering is **CLS (Cumulative Layout Shift)**, where content suddenly jumps down when an image finally loads.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 * **Use Aspect Ratios:** Always define width and height or use CSS aspect ratios on image containers so the browser can reserve space beforehand:
 
@@ -99,9 +98,6 @@ One of the biggest issues during image and CSS rendering is **CLS (Cumulative La
 ```
 
 ---
-
-
-</details>
 
 ## Quick Summary Best Practices
 

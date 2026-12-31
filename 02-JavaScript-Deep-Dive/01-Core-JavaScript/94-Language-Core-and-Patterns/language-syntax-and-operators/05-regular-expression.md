@@ -305,7 +305,7 @@ console.log(passwordRegex.test("Sudhir@123"));
 
 ### **React implementation**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function RegistrationForm() {

@@ -6,7 +6,7 @@ This ensures every request passes through authentication, records access logs in
 
 ### Architecture & Data Flow
 
-```
+```text
 [Browser Client: GET /api/documents/[id]/download]
        │
        ▼

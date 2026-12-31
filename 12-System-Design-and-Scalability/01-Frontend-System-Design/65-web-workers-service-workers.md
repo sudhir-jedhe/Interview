@@ -57,7 +57,7 @@ self.onmessage = (event) => {
 
 **Step 2: Use worker in React**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function App() {
@@ -222,7 +222,7 @@ self.addEventListener("fetch", (event) => {
 
 **Step 2: Register in React**
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function App() {
@@ -467,7 +467,7 @@ Displays result in UI
 
 React example:
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function Calculation() {
@@ -963,7 +963,7 @@ Useful for:
 
 Store the time at which data was cached.
 
-```javascript
+```json
 {
   "productId": 101,
   "name": "Laptop",
@@ -1091,7 +1091,7 @@ function useServiceWorkerUpdate() {
 
 ### **Step 3: Ask user to update**
 
-```javascript
+```jsx
 function UpdateNotification() {
   const waitingWorker = useServiceWorkerUpdate();
 

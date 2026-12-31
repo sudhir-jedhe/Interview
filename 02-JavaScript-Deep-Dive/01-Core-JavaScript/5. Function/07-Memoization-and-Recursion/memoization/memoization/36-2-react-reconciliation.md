@@ -60,7 +60,7 @@ Only the necessary text update is committed
 
 Previous:
 
-```javascript
+```html
 <div>
   Hello
 </div>
@@ -68,7 +68,7 @@ Previous:
 
 Next:
 
-```javascript
+```html
 <span>
   Hello
 </span>
@@ -82,7 +82,7 @@ It generally replaces the old host element with the new one. Relevant component 
 
 Previous:
 
-```javascript
+```jsx
 <div className="old">
   Hello
 </div>
@@ -90,7 +90,7 @@ Previous:
 
 Next:
 
-```javascript
+```jsx
 <div className="new">
   Hello
 </div>

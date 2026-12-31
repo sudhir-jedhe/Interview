@@ -48,7 +48,7 @@ Here is a practical, production-ready guide to deploying and managing React appl
 
 For a client-side rendered (CSR) React app (such as Vite or Create React App), the standard AWS architecture utilizes **Amazon S3** for file storage and **Amazon CloudFront** as the Content Delivery Network (CDN).
 
-```
+```text
                         ┌─────────────────────────────────────────────────────────┐
                         │                     AWS Cloud                           │
                         │                                                         │

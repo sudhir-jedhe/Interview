@@ -15,7 +15,7 @@ const input = {
 
 Expected:
 
-```javascript
+```json
 {
   "user.name": "Alex",
   "user.address.city": "Pune"

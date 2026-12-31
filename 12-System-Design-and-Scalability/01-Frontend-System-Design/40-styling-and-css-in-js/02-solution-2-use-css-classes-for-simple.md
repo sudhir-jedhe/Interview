@@ -18,7 +18,7 @@
 }
 ```
 
-```javascript
+```jsx
 function Transaction({ status }) {
   return (
     <div className={`transaction ${status}`}>
@@ -104,7 +104,7 @@ Use unique transaction IDs rather than array indexes when rendering a changing l
 
 Example:
 
-```javascript
+```jsx
 const TransactionRow = React.memo(
   function TransactionRow({ transaction }) {
     return (

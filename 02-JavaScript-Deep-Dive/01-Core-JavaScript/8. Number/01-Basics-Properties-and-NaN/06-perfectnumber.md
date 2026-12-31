@@ -62,8 +62,7 @@ console.log(sol.checkPerfectNumber(12)); // false, because 12 != 1 + 2 + 3 + 4 +
 6. **Space Complexity:**
    - \( O(1) \), as no additional space is used.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 The code checks for perfect numbers and prints:
 
@@ -72,6 +71,4 @@ true
 true
 false
 ```
-
-</details>
 

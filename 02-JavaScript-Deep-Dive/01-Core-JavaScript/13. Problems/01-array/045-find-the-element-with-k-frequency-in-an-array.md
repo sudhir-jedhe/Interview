@@ -43,3 +43,4 @@ console.log( elementWithKFrequency([2, 2, 2, 3, 3, 3, 2, 5, 5, 5, 6, 6], 2));
 Output:
 3
 6
+```

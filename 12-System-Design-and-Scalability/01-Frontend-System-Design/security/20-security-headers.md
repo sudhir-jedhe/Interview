@@ -6,7 +6,7 @@ From a **Front-End System Design** perspective, headers dictate what the browser
 
 ## 1. Defining the Three Header Types
 
-```
+```text
   [ CLIENT / BROWSER ]                                   [ SERVER / CDN ]
            │                                                    │
            │ ─── 1. REQUEST HEADERS ──────────────────────────> │
@@ -55,7 +55,7 @@ A subset of HTTP Response Headers sent by the server/CDN to **instruct the brows
 
 In Front-End System Design, preventing client-side attacks requires applying security controls across **Network Headers, Application Storage, View Rendering, and System Boundaries**.
 
-```
+```text
                         FRONT-END DEFENSE-IN-DEPTH
                                     │
     ┌───────────────────────────────┼───────────────────────────────┐
@@ -252,7 +252,7 @@ In this scenario:
 
 ### Scenario Architecture
 
-```
+```text
                        [ USER'S BROWSER ]
                                │
        1. Request HTML Page    │    2. Response HTML Page + Security Headers
@@ -558,7 +558,7 @@ module.exports = nextConfig;
 
 Once the browser receives these headers from Nginx, Express, or Next.js, it automatically activates internal protection layers:
 
-```
+```text
 [ Response Received with Headers ]
                │
                ▼

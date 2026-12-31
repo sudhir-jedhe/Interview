@@ -77,7 +77,7 @@ Fine-tuning the runtime execution performance of client-side code:
 
 ## Comparison: High-Level Design (HLD) vs. Low-Level Design (LLD)
 
-```
+```text
                HIGH-LEVEL DESIGN (HLD)
   ┌──────────────────────────────────────────┐
   │ Architecture, Server Sync, Cache Layers  │

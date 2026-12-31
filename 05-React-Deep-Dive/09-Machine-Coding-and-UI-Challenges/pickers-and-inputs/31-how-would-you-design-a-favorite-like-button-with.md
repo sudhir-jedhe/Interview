@@ -522,8 +522,7 @@ The UI should immediately reflect the latest user intention.
 
 **Potential problem:** Three independent API requests can complete in a different order from which they were sent.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use a serialized request queue:
 
@@ -536,9 +535,6 @@ Use a serialized request queue:
 **Interview answer:**
 
 "I would use a latest-intent-wins strategy. The UI updates immediately, but network mutations are coordinated so older responses cannot overwrite newer user actions."
-
-
-</details>
 
 ## **4. What if the server succeeds but the response is lost?**
 

@@ -11,7 +11,7 @@ getData();
 
 **Answer:**
 
-```
+```text
 fetch resolved, status: 404
 false
 ```

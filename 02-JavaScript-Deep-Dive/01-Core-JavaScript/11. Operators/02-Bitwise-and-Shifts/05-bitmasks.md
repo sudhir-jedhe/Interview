@@ -231,7 +231,7 @@ In traditional RBAC, checking permissions requires querying relational join tabl
 
 Instead of querying multiple database tables at runtime, permissions are computed and evaluated using bitmasks at three layers:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ 1. PERMISSIONS (Atomic Bit Flags)                           │
 │    READ = 1 (1<<0), WRITE = 2 (1<<1), DELETE = 4 (1<<2)...  │

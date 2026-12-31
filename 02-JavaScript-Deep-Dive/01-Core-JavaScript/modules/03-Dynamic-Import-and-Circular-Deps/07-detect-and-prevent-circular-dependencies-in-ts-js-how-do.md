@@ -10,7 +10,7 @@ When two concrete modules directly depend on each other, they create a circular 
 
 Consider an `OrderService` that creates orders and calls `NotificationService`, while `NotificationService` checks order statuses by calling `OrderService`.
 
-```
+```text
 [OrderService.ts] ──imports (direct)──► [NotificationService.ts]
         ▲                                          │
         └──────────────imports (direct)────────────┘
@@ -60,7 +60,7 @@ Instead of `NotificationService` depending directly on the concrete `OrderServic
 2. Make `NotificationService` depend solely on the interface.
 3. Inject the concrete implementation at runtime via its constructor (Dependency Injection).
 
-```
+```text
                       ┌───────────────────────┐
                       │    IOrderProvider     │ (Interface / Contract)
                       └───────────▲───────────┘

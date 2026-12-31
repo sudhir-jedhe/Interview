@@ -21,7 +21,7 @@ import "./a";
 
 **Answer:** This compiles (TypeScript doesn't reject circular imports at the type level for simple `const` re-exports like this), but at runtime the console output is:
 
-```
+```text
 b.ts loaded, a is: undefined
 a.ts loaded, b is: b-value
 ```

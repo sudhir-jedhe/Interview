@@ -23,19 +23,15 @@ const higherOrder = (callback) => callback(); // Takes a function as an argument
 higherOrder(firstOrderFunc);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hello, I am a First order function
 ```
 
 In this example:
 
 - `higherOrder` is a higher-order function because it takes `firstOrderFunc` as an argument and executes it.
-
-
-</details>
 
 ---
 

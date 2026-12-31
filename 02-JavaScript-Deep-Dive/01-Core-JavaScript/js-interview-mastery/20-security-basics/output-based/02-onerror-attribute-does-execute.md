@@ -10,7 +10,7 @@ document.body.append(el);
 
 **Answer:**
 
-```
+```text
 fired
 ```
 

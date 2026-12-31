@@ -10,7 +10,7 @@ It is purely a **calculation step**—rendering does **not** mean updating the r
 
 React processes UI updates through a continuous three-phase lifecycle:
 
-```
+```text
 1. Triggering a Render ──▶ 2. Rendering the Component ──▶ 3. Committing to DOM
   (Initial load or state/     (React calls functions &       (React updates DOM nodes
        prop change)              computes JSX/Virtual DOM)       ONLY if changes exist)

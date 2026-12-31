@@ -8,7 +8,7 @@ In fact, Server Actions can submit forms even if JavaScript is completely disabl
 
 Historically, handling a form submission in React required shipping significant JavaScript to the browser:
 
-```
+```text
 [ Traditional React Form ]
 1. Download React + Form State Logic + Axios/Fetch code
 2. Attach `onSubmit` event listener (requires Hydration)
@@ -21,7 +21,7 @@ Historically, handling a form submission in React required shipping significant 
 
 With **Server Actions**, React leverages native HTML browser features (`<form action="...">`) combined with server-side RPC (Remote Procedure Call) primitives.
 
-```
+```text
 [ Server Action Form ]
 1. User clicks Submit
 2. Browser sends a native HTTP POST request directly to the Server Action
@@ -116,7 +116,7 @@ export function SubmitButton() {
 
 For instant UI feedback, `useOptimistic` lets you render the expected result immediately on the client while the Server Action runs in the background. If the action fails, React automatically rolls back the UI.
 
-```javascript
+```jsx
 // components/LikeButton.jsx ('use client')
 'use client';
 
@@ -151,7 +151,7 @@ export function LikeButton({ postId, initialLikes }) {
 
 The true power of Server Actions is how they integrate with the RSC caching layer:
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │ 1. User Submits Form (Server Action Invoked)                           │
 └──────────────────────────────────┬─────────────────────────────────────┘

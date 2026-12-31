@@ -15,7 +15,7 @@ Promise.resolve('one')
 
 **Answer:**
 
-```
+```text
 one
 two-error
 finally-ish

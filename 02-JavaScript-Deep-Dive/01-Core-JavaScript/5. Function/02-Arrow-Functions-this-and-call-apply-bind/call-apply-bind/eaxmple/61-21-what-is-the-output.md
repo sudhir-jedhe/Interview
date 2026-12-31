@@ -10,8 +10,7 @@ let x = 10;
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -20,7 +19,4 @@ ReferenceError
 The inner `x` shadows the outer one and is in the TDZ.
 
 ---
-
-
-</details>
 

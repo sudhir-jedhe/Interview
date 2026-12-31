@@ -58,7 +58,7 @@ console.log(flattened);
 
 **Console Output:**
 
-```javascript
+```json
 {
   "name": "Sudhir",
   "age": 35,

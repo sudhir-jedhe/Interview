@@ -5,7 +5,7 @@
 
 ## Sub-Modules
 
-- [job-applications-tracker-nextjs](job-applications-tracker-nextjs/) (`3` notes)
+- [job-applications-tracker-nextjs](job-applications-tracker-nextjs/README.md) (`3` notes)
 
 ## Recommended Sequential Study Order
 

@@ -12,7 +12,7 @@ One important clarification: JavaScript has several scope concepts, but they are
 
 Variables declared at the top level of a classic browser script are available throughout that script's global environment.
 
-```
+```js
 var globalVar = "Global variable";
 let globalLet = "Global let";
 const globalConst = "Global const";
@@ -37,7 +37,7 @@ displayMessage();
 
 Example:
 
-```
+```js
 var name = "Sudhir";
 let age = 30;
 
@@ -51,7 +51,7 @@ This example assumes a classic browser script, not an ES module.
 
 Variables declared with `var` inside a function are accessible only within that function.
 
-```
+```js
 function calculateSalary() {
   var salary = 50000;
   let bonus = 10000;
@@ -71,7 +71,7 @@ calculateSalary();
 
 A block is created using curly braces `{}`. Variables declared with `let` and `const` are restricted to that block.
 
-```
+```js
 if (true) {
   let status = "Active";
   const role = "Admin";
@@ -91,7 +91,7 @@ Notice that `var` is not block-scoped.
 
 **Real-world scenario:** When using loops, block scope prevents variables from being shared unexpectedly across iterations.
 
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 100);
 }
@@ -109,7 +109,7 @@ Variables declared in one module are not automatically available in another modu
 
 **user.js**
 
-```
+```js
 export const userName = "John";
 
 export function getUser() {
@@ -119,7 +119,7 @@ export function getUser() {
 
 **profile.js**
 
-```
+```js
 import { userName, getUser } from "./user.js";
 
 console.log(userName);
@@ -128,7 +128,7 @@ console.log(getUser());
 
 **React application example:**
 
-```
+```js
 // api.js
 const API_BASE_URL = "/api";
 
@@ -146,7 +146,7 @@ Lexical scope means variable accessibility is determined by where functions are 
 
 An inner function can access variables from its outer function.
 
-```
+```js
 function outerFunction() {
   const message = "Hello from outer function";
 
@@ -191,7 +191,7 @@ Can access inner, outer, and global variables.
 
 ### **Closure example**
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -224,7 +224,7 @@ This is a particularly important interview distinction.
 
 Example:
 
-```
+```js
 // classic-script.js
 
 var user = "John";
@@ -236,7 +236,7 @@ console.log(window.age);  // undefined
 
 In an ES module:
 
-```
+```js
 // user.js
 
 var user = "John";
@@ -252,88 +252,63 @@ console.log(globalThis.age);  // Not created by this declaration
 
 ### **Q1. What is the difference between function scope and block scope?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Function scope restricts variables to the function in which they are declared. Block scope restricts variables to the nearest enclosing `{}` block.
 
 `var` is function-scoped, whereas `let` and `const` are block-scoped.
 
-
-</details>
-
 ### **Q2. Why should we prefer **`let`** and **`const`** over **`var`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I prefer `let` and `const` because they provide predictable block-level scope, reduce accidental variable leakage, and help avoid issues commonly associated with `var` hoisting.
 
 I use `const` by default and `let` when reassignment is required.
 
-
-</details>
-
 ### **Q3. What is the difference between lexical scope and dynamic scope?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Lexical scope is determined by where a function is defined in the source code. Dynamic scope would depend on the runtime calling sequence.
 
 JavaScript uses lexical scope.
 
-
-</details>
-
 ### **Q4. What is a closure, and how is it related to scope?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A closure occurs when a function retains access to variables from its outer lexical environment, even after the outer function has finished execution.
 
 It is useful for data privacy, callbacks, event handlers, and maintaining state without global variables.
 
-
-</details>
-
 ### **Q5. What is the Temporal Dead Zone (TDZ)?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The Temporal Dead Zone is the period between entering a scope and initializing a `let` or `const` variable.
 
 Accessing the variable before initialization results in a `ReferenceError`.
 
-```
+```js
 console.log(userName); // ReferenceError
 
 let userName = "John";
 ```
 
-
-</details>
-
 ### **Q6. Are **`let`** and **`const`** hoisted?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. They are hoisted to their lexical scope, but they remain uninitialized until their declaration is evaluated. That is why accessing them before initialization causes a TDZ error.
 
-
-</details>
-
 ### **Q7. What happens when a local variable and a global variable have the same name?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 The local variable shadows the global variable. JavaScript resolves the identifier using the nearest matching lexical binding.
 
-```
+```js
 const name = "Global";
 
 function display() {
@@ -345,42 +320,27 @@ display();
 console.log(name); // Global
 ```
 
-
-</details>
-
 ### **Q8. Does a closure cause a memory leak?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Not automatically. A closure retains references to its lexical environment. Memory issues can occur when long-lived references keep large objects or unnecessary resources alive.
 
 In React, I pay attention to event listeners, timers, subscriptions, and callbacks that retain unnecessary data.
 
-
-</details>
-
 ### **Q9. What is the difference between global scope and module scope?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Global scope is shared across the JavaScript environment, while module scope is isolated to an individual ES module. Variables in modules must be explicitly exported to be shared.
 
-
-</details>
-
 ### **Q10. Why should we avoid global variables in enterprise React applications?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Global variables introduce hidden dependencies, naming collisions, unpredictable shared state, and testing difficulties.
 
 I prefer component state, context, Redux Toolkit, or module-level constants depending on the requirement.
-
-
-</details>
 
 ## **5. Real-world React scenarios**
 
@@ -388,7 +348,7 @@ I prefer component state, context, Redux Toolkit, or module-level constants depe
 
 **Problem:**
 
-```
+```js
 for (var i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 100);
 }
@@ -396,16 +356,15 @@ for (var i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 3
 3
 3
 ```
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```js
 for (let i = 0; i < 3; i++) {
   setTimeout(() => console.log(i), 100);
 }
@@ -413,7 +372,7 @@ for (let i = 0; i < 3; i++) {
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -421,12 +380,9 @@ Output:
 
 Each iteration gets its own block-scoped binding.
 
-
-</details>
-
 ### **Scenario 2: How does closure help implement a private counter?**
 
-```
+```js
 function useCounterLogic() {
   let count = 0;
 
@@ -453,7 +409,7 @@ The `count` variable cannot be accessed directly from outside the returned objec
 
 This is a common closure-related issue.
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -485,7 +441,7 @@ If the state changes before the timeout executes, the callback still sees the ca
 
 **Solution when the latest value is required:**
 
-```
+```jsx
 import { useRef, useState } from "react";
 
 function Counter() {
@@ -554,8 +510,7 @@ function test() {\
 }\
 test();
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ReferenceError. The variable is in its Temporal Dead Zone before initialization.
 
@@ -577,9 +532,6 @@ console.log(fn());
 10\. The inner function retains the outer lexical environment through a closure.
 
 Hide answer
-
-
-</details>
 
 ## **7. Quick revision**
 

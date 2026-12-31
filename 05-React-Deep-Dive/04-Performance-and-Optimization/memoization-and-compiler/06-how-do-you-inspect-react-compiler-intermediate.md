@@ -8,7 +8,7 @@ It lets you inspect every transformation stage—from High-Level Intermediate Re
 
 The playground layout is split into two primary panels:
 
-```
+```js
 ┌──────────────────────────────────────┬──────────────────────────────────────┐
 │ Left Panel: Input Code               │ Right Panel: Output & IR Inspector   │
 │                                      │                                      │
@@ -60,7 +60,7 @@ export function UserBadge({ name, score }: { name: string; score: number }) {
 
 #### Generated JS Output (Right Panel)
 
-```javascript
+```jsx
 function UserBadge(t0) {
   const $ = _c(6); // Allocates a 6-slot memoization array for this component
   const { name, score } = t0;

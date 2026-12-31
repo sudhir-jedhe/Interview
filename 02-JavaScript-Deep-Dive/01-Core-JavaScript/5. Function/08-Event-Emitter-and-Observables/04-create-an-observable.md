@@ -1919,7 +1919,7 @@ Now multiple components subscribe to the same shared stream.
 
 ### **React component example**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function useWebSocketData() {
@@ -2085,7 +2085,7 @@ We must prevent the old component from processing the result.
 
 ### **Solution using useEffect cleanup**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserProfile({ userId }) {
@@ -2760,7 +2760,7 @@ For actual network cancellation, `fetchAccount()` must return an Observable whos
 
 ### **Solution 2: Use AbortController in React**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function AccountDetails({ accountId }) {
@@ -3426,7 +3426,7 @@ The interval stops when `destroy$` emits.
 
 ### **Using **`takeUntil()`** in React**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs";

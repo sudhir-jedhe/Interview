@@ -6,7 +6,7 @@
 
 Developers typically assign `null` when they want to explicitly indicate that a variable, object property, or application field currently has no value.
 
-```
+```js
 let user = null;
 
 console.log(user);        // null
@@ -21,7 +21,7 @@ This is a historical JavaScript behavior retained for backward compatibility.
 
 ### **2.1 Explicitly assigning no value**
 
-```
+```js
 let selectedUser = {
   id: 101,
   name: "Alice"
@@ -38,7 +38,7 @@ This can indicate that no user is currently selected.
 
 An API may explicitly return `null` when a field has no value.
 
-```
+```js
 const response = {
   id: 101,
   name: "Alice",
@@ -51,7 +51,7 @@ console.log(response.middleName); // null
 
 ### **2.3 Resetting form values**
 
-```
+```js
 let selectedDate = new Date();
 
 function resetDate() {
@@ -67,7 +67,7 @@ console.log(selectedDate); // null
 
 DOM methods such as `document.getElementById()` return `null` when the requested element does not exist.
 
-```
+```js
 const element = document.getElementById("missing-element");
 
 console.log(element); // null
@@ -77,7 +77,7 @@ This is different from accessing a missing property on an object, which normally
 
 ### **2.5 Empty initial application state**
 
-```
+```js
 const state = {
   selectedAccount: null,
   selectedTransaction: null,
@@ -102,7 +102,7 @@ This is one of the most frequently asked JavaScript interview questions.
 | Loose equality     | `null == undefined` is `true`                    | `undefined == null` is `true`     |
 | Strict equality    | `null === undefined` is `false`                  | `undefined === null` is `false`   |
 
-```
+```js
 console.log(typeof null);      // "object"
 console.log(typeof undefined); // "undefined"
 
@@ -118,7 +118,7 @@ console.log(Boolean(undefined)); // false
 
 ### **Practical difference**
 
-```
+```js
 let userName;
 let selectedUser = null;
 
@@ -137,7 +137,7 @@ console.log(selectedUser); // null
 
 This is a famous JavaScript interview question.
 
-```
+```js
 console.log(typeof null); // "object"
 ```
 
@@ -153,7 +153,7 @@ Therefore, it was retained for backward compatibility.
 
 Never use this:
 
-```
+```js
 const value = null;
 
 if (typeof value === "object") {
@@ -165,7 +165,7 @@ This is incorrect because ordinary objects, arrays, and other object values also
 
 Instead:
 
-```
+```js
 const value = null;
 
 if (value === null) {
@@ -175,7 +175,7 @@ if (value === null) {
 
 ### **Check whether a value is an object but not null**
 
-```
+```js
 function isObject(value) {
   return typeof value === "object" && value !== null;
 }
@@ -194,7 +194,7 @@ Note that functions are callable objects in JavaScript, but `typeof function() {
 
 The recommended approach when checking specifically for `null`.
 
-```
+```js
 const user = null;
 
 if (user === null) {
@@ -206,7 +206,7 @@ if (user === null) {
 
 A special feature of loose equality is that `null == undefined` evaluates to `true`.
 
-```
+```js
 let value = null;
 
 console.log(value == null); // true
@@ -215,7 +215,7 @@ console.log(value == undefined); // true
 
 This is useful when you intentionally want to check for both `null` and `undefined`.
 
-```
+```js
 function isNullish(value) {
   return value == null;
 }
@@ -230,7 +230,7 @@ console.log(isNullish(""));        // false
 
 ### **5.3 **`Object.is()`
 
-```
+```js
 console.log(Object.is(null, null)); // true
 console.log(Object.is(null, undefined)); // false
 console.log(Object.is(null, 0)); // false
@@ -246,7 +246,7 @@ Understanding these conversions is important for debugging unexpected applicatio
 
 ### **6.1 Null converted to Number**
 
-```
+```js
 console.log(Number(null)); // 0
 
 console.log(null + 10); // 10
@@ -261,7 +261,7 @@ In numeric contexts, `null` is converted to `0`.
 
 ### **6.2 Null converted to Boolean**
 
-```
+```js
 console.log(Boolean(null)); // false
 
 if (null) {
@@ -277,7 +277,7 @@ if (null) {
 
 ### **6.3 Null with string concatenation**
 
-```
+```js
 console.log(null + "Hello"); // "nullHello"
 console.log("Value: " + null); // "Value: null"
 ```
@@ -286,7 +286,7 @@ When one primitive operand of `+` is a string, string concatenation occurs.
 
 ### **6.4 Null with comparison operators**
 
-```
+```js
 console.log(null == 0);  // false
 console.log(null === 0); // false
 
@@ -316,7 +316,7 @@ All three operators compare values, but their behavior differs.
 
 Strict equality compares values without performing type coercion.
 
-```
+```js
 console.log(10 === "10"); // false
 console.log(null === undefined); // false
 console.log(0 === false); // false
@@ -328,7 +328,7 @@ console.log(10 === 10); // true
 
 Loose equality may perform type conversion according to JavaScript's Abstract Equality Comparison algorithm.
 
-```
+```js
 console.log(10 == "10"); // true
 console.log(null == undefined); // true
 console.log(0 == false); // true
@@ -341,7 +341,7 @@ console.log(0 == false); // true
 1. `Object.is(NaN, NaN)` returns `true`.
 2. `Object.is(+0, -0)` returns `false`.
 
-```
+```js
 console.log(NaN === NaN); // false
 console.log(Object.is(NaN, NaN)); // true
 
@@ -369,7 +369,7 @@ React uses `Object.is()` for certain equality checks, including state update com
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -395,7 +395,7 @@ However, this does not mean React never renders again: parent renders, context u
 
 ### **Scenario 1: Check whether an API field is null**
 
-```
+```js
 const response = {
   userId: 101,
   name: "Alice",
@@ -409,7 +409,7 @@ if (response.email === null) {
 
 ### **Scenario 2: Check for both null and undefined**
 
-```
+```js
 function getUserName(user) {
   if (user == null) {
     return "Guest";
@@ -425,7 +425,7 @@ console.log(getUserName({ name: null })); // Unknown
 
 ### **Scenario 3: Optional chaining**
 
-```
+```js
 const user = null;
 
 console.log(user?.profile?.address); // undefined
@@ -433,7 +433,7 @@ console.log(user?.profile?.address); // undefined
 
 Without optional chaining:
 
-```
+```js
 console.log(user.profile.address);
 // TypeError
 ```
@@ -442,7 +442,7 @@ Remember: optional chaining returns `undefined` when the chain encounters a null
 
 ### **Scenario 4: Nullish coalescing**
 
-```
+```js
 const account = {
   balance: null
 };
@@ -456,7 +456,7 @@ The fallback applies to both `null` and `undefined`.
 
 ### **Scenario 5: Difference between **`||`** and **`??`
 
-```
+```js
 const balance = 0;
 
 console.log(balance || 1000); // 1000
@@ -471,7 +471,7 @@ For financial applications, this difference is especially important because zero
 
 Suppose an API returns:
 
-```
+```js
 const apiResponse = {
   id: 101,
   name: "Alice",
@@ -481,7 +481,7 @@ const apiResponse = {
 
 Unsafe:
 
-```
+```js
 function UserProfile({ user }) {
   return <p>{user.address.city}</p>;
 }
@@ -491,7 +491,7 @@ This causes a runtime error because `address` is `null`.
 
 Safe:
 
-```
+```js
 function UserProfile({ user }) {
   return (
     <div>
@@ -504,7 +504,7 @@ function UserProfile({ user }) {
 
 ### **Scenario 2: Conditional rendering**
 
-```
+```js
 function UserProfile({ user }) {
   if (user === null) {
     return <p>No user selected</p>;
@@ -522,7 +522,7 @@ A common mistake is using only `null` to represent every API state.
 
 A better approach is to represent the states explicitly.
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function UserList() {
@@ -581,7 +581,7 @@ In larger applications, a dedicated query library such as TanStack Query can man
 
 ### **Scenario 4: Controlled form fields**
 
-```
+```jsx
 import { useState } from "react";
 
 function UserForm() {

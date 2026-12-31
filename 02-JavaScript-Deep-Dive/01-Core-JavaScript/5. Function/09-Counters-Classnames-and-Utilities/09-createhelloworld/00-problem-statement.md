@@ -42,15 +42,11 @@ console.log(helloWorldFunction()); // Output: Hello World
 2. The returned function is assigned to `helloWorldFunction`.
 3. When `helloWorldFunction()` is called, it returns `"Hello World"`, which is logged to the console.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hello World
 ```
-
-
-</details>
 
 ### Key Concepts
 
@@ -136,7 +132,7 @@ console.log(increment()); // 2
 
 Useful in React or Express.js when passing dynamic arguments to event listeners:
 
-```javascript
+```jsx
 // React Event Handler Factory
 const handleUserClick = (userId) => (event) => {
   console.log(`User ${userId} clicked element:`, event.target);

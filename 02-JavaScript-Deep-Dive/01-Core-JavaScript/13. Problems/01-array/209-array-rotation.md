@@ -154,3 +154,4 @@ let n = arr.length;
 // Function calling
 leftRotate(arr, 2, n);
 printArray(arr, n);
+```

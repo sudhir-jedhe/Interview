@@ -218,8 +218,7 @@ Open Modal
 Focus remains on background button
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Move focus inside modal.
 
@@ -256,9 +255,6 @@ function Modal({ open }) {
 ```
 
 ***
-
-
-</details>
 
 # 3. Restore Focus After Modal Closes
 
@@ -368,8 +364,7 @@ Page 2
 Focus Lost
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```jsx
 const firstRowRef =
@@ -394,9 +389,6 @@ useEffect(() => {
 ```
 
 ***
-
-
-</details>
 
 # 6. Focus After Form Validation Error
 

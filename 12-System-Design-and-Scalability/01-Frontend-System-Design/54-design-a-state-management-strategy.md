@@ -6,7 +6,7 @@ By categorizing state into distinct layers, you prevent unnecessary re-renders, 
 
 ## 1. The Four Categories of Front-End State
 
-```
+```text
                       ┌───────────────────────────┐
                       │    Categories of State    │
                       └─────────────┬─────────────┘
@@ -92,7 +92,7 @@ React Context is a dependency injection mechanism, not a full-fledged state mana
 
 ## 4. Architectural Summary Layering
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ Components / Views                                          │
 │  └── Local UI State (useState / useReducer)                 │

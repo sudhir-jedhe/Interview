@@ -4,8 +4,7 @@ To create an increment counter using two functions, `outer` and `inner`, where t
 
 Here's an implementation of such a counter:
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function outer() {
@@ -29,9 +28,6 @@ incrementCounter(); // 2
 incrementCounter(); // 3
 incrementCounter(); // 4
 ```
-
-
-</details>
 
 ### Explanation
 

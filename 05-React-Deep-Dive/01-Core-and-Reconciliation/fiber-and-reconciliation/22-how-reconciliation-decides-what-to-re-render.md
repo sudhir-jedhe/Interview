@@ -62,7 +62,7 @@ When diffing children arrays, React iterates through old and new children simult
 
 React checks three gates before deciding whether to call a component function or skip it:
 
-```
+```text
                   State or Prop change?
                            │
                  Is Object.is(prev, next)?
@@ -420,7 +420,7 @@ function getHostSibling(fiber) {
 
 Consider this component hierarchy where `ItemNew` is being inserted before `Item2`:
 
-```
+```text
 <Parent> (Host: <div>)
   ├── <ItemNew />  (Tag: FunctionComponent, Flags: Placement)
   │     └── <span>New</span> (HostComponent, Flags: Placement)
@@ -518,7 +518,7 @@ if (flags & ChildDeletion) {
 
 React traverses every descendant Fiber under `childToDelete`. The process is separated into distinct lifecycle passes:
 
-```
+```text
            Parent Fiber (flagged ChildDeletion)
                        │
              commitDeletionEffects
@@ -695,7 +695,7 @@ Because the DOM nodes remain connected to the browser's DOM tree (just with `dis
 
 Even though the DOM and Fiber states are retained, background components should not continue running timers, subscriptions, or animations. React mimics unmounting exclusively at the **effects layer**:
 
-```
+```text
 Visible Mode                     Hidden Mode
 ────────────                     ───────────
 DOM visible                      DOM style="display: none"
@@ -758,7 +758,7 @@ When you write:
 
 React constructs a two-branched Fiber structure beneath the `SuspenseComponent` Fiber:
 
-```
+```text
                [SuspenseComponent]
                         │
          ┌──────────────┴──────────────┐
@@ -1049,7 +1049,7 @@ React enters a synchronous blocking loop to force the transition to finish and c
 
 Another way transitions avoid being stranded is **entanglement**. If an urgent update or related state setter targets a component that shares state with a pending transition, React merges their lane bitmasks:
 
-```
+```text
 root.entangledLanes |= transitionLane | urgentLane;
 
 ```
@@ -1060,7 +1060,7 @@ When lanes are entangled, React cannot commit one without the other. This ensure
 
 ### Summary Workflow
 
-```
+```text
 [Continuous Typing] ──► Generates High-Priority Work (Sync / InputContinuous)
                               │
                               ▼
@@ -1186,7 +1186,7 @@ function performWorkUntilDeadline() {
 
 Here is how the browser event loop coordinates with `MessageChannel`:
 
-```
+```text
    ┌───────────────────────────────────────────────────────────┐
    │ 1. Scheduler runs workLoop (performs units of work)       │
    │ 2. 5ms elapses -> shouldYieldToHost() returns true        │

@@ -2,8 +2,7 @@ Here are the important **BEM CSS interview questions and answers**, including pr
 
 ## **1. What is BEM in CSS?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 BEM stands for Block, Element, Modifier. It is a CSS naming methodology used to create modular, reusable, and maintainable stylesheets.
 
@@ -19,9 +18,6 @@ Example:
 .card__button {}          /* Element */
 .card__button--primary {} /* Modifier */
 ```
-
-
-</details>
 
 ## **2. What is the difference between Block, Element, and Modifier?**
 
@@ -39,7 +35,7 @@ In React, I generally map BEM blocks to reusable components and use modifiers fo
 
 Example:
 
-```js
+```jsx
 function Button({ variant = "primary", children }) {
   return (
     <button
@@ -55,7 +51,7 @@ export default Button;
 
 CSS:
 
-```
+```css
 .button {
   padding: 10px 20px;
   border-radius: 5px;
@@ -80,7 +76,7 @@ CSS:
 
 Usage:
 
-```js
+```html
 <Button variant="primary">Submit</Button>
 <Button variant="secondary">Cancel</Button>
 <Button variant="danger">Delete</Button>
@@ -109,7 +105,7 @@ This makes styling consistent across the application.
 
 CSS Modules example:
 
-```js
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -129,7 +125,7 @@ I use modifiers to represent component states such as active, disabled, loading,
 
 Example:
 
-```js
+```jsx
 function Input({ error, disabled }) {
   const className = [
     "input",
@@ -288,7 +284,7 @@ I divide the class names into three parts:
 
 For example, consider a reusable Button component:
 
-```js
+```jsx
 const Button = ({ variant = "primary", disabled, children }) => {
   return (
     <button
@@ -422,7 +418,7 @@ For example:
 
 React implementation:
 
-```js
+```jsx
 function App() {
   const [theme, setTheme] = React.useState("light");
 
@@ -465,7 +461,7 @@ Example:
 
 **Button.jsx**
 
-```js
+```jsx
 import styles from "./Button.module.css";
 
 function Button({ children, variant = "primary" }) {
@@ -502,7 +498,7 @@ CSS Modules transform local class names into unique generated names during the b
 
 For example:
 
-```
+```text
 button → Button_button__a1b2c
 ```
 
@@ -592,7 +588,7 @@ For example, I avoid:
 
 Instead, I use:
 
-```
+```css
 .dashboard__title {
   font-size: 24px;
 }
@@ -724,7 +720,7 @@ p {
 }
 ```
 
-```js
+```html
 <div id="main" class="content">
   <p>Hello World</p>
 </div>
@@ -752,7 +748,7 @@ Specificity order:
 }
 ```
 
-```js
+```html
 <div class="parent">
   <p>Hello World</p>
 </div>
@@ -782,7 +778,7 @@ The browser considers several factors:
 
 ### **Example**
 
-```
+```css
 .button {
   background: blue;
 }
@@ -802,7 +798,7 @@ All selectors have equal specificity, so the last declaration wins.
 
 ### **What happens with **`!important`**?**
 
-```
+```css
 .button {
   background: blue !important;
 }
@@ -966,7 +962,7 @@ The browser does not know about `$primary-color`.
 
 We can change the value dynamically:
 
-```
+```css
 [data-theme="dark"] {
   --primary-color: lightblue;
 }
@@ -985,7 +981,7 @@ We can change the value dynamically:
 
 ### **React example: Dynamic theme**
 
-```js
+```jsx
 function App() {
   const [theme, setTheme] = React.useState("light");
 
@@ -1159,7 +1155,7 @@ Wealth App
 
 Example folder structure:
 
-```
+```text
 design-system/
 │
 ├── src/
@@ -1201,7 +1197,7 @@ design-system/
 
 ### **3. Build reusable React components**
 
-```js
+```jsx
 export function Button({
   variant = "primary",
   children,
@@ -1224,7 +1220,7 @@ In production, I would also define proper TypeScript types, accessible behavior,
 
 For example:
 
-```
+```text
 @company/design-system
 ```
 
@@ -1334,7 +1330,7 @@ CSS Modules will scope these class names locally.
 
 Before:
 
-```js
+```jsx
 <div className="dashboard">
   <div className="header">
     Dashboard
@@ -1344,7 +1340,7 @@ Before:
 
 After:
 
-```js
+```jsx
 import styles from "./Dashboard.module.scss";
 
 function Dashboard() {

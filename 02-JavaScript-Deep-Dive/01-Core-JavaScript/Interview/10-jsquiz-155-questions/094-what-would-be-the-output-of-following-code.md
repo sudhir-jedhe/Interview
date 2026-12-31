@@ -20,9 +20,7 @@ console.log(obj.innerMessage());
 3. undefined
 4. ReferenceError: self.message is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. 'Hello'
-
-</details>
 

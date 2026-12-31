@@ -2,7 +2,7 @@
 
 Use semantic lists for comment collections:
 
-```javascript
+```html
 <ul aria-label="Comments">
   {comments.map((comment) => (
     <li key={comment.id}>
@@ -514,7 +514,7 @@ function handleIncomingComment(comment) {
 
 Display a notification:
 
-```javascript
+```jsx
 {pendingComments.length > 0 && (
   <button onClick={showNewComments}>
     {pendingComments.length} new comments
@@ -611,7 +611,7 @@ Response:
 
 ### **React implementation**
 
-```javascript
+```jsx
 function CommentSearch({ postId }) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);

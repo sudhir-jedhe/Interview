@@ -6,7 +6,7 @@ Instead of making a network round-trip to the backend server and database every 
 
 ## The Client-Side Caching Architecture
 
-```
+```text
                                     FRONT-END APPLICATION
                                               │
                                               ▼
@@ -129,7 +129,7 @@ At its core, **caching** is the process of storing copies of data in a high-spee
 
 ### The Primary Storage vs. Cache Tradeoff
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       STORAGE LATENCY & COST HIERARCHY                      │
 │                                                                             │
@@ -150,7 +150,7 @@ At its core, **caching** is the process of storing copies of data in a high-spee
 
 In a modern web application, caching operates across a **three-tier chain**: the Database Tier, the Server/Edge Tier, and the Client/Front-End Tier.
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                 END-TO-END DATA FETCHING & CACHING PIPELINE                 │
 │                                                                             │

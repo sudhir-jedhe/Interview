@@ -122,8 +122,7 @@ ex.push(t5); // Waits until another task finishes
 3. Once **`t1` finishes**, **task `t4`** starts executing.
 4. **Task `t5`** waits for the next available slot after `t2` or `t3` finishes.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 t1 started
@@ -149,9 +148,6 @@ This approach ensures that no more than the specified number of tasks run at the
 It looks like your text cut off right before the implementation details! Here is a complete, production-ready `TaskRunner` class in JavaScript that handles concurrency control and task queueing.
 
 ---
-
-
-</details>
 
 ### Implementation
 

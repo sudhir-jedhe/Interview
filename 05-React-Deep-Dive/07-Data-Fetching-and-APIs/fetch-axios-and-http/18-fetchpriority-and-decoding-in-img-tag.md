@@ -113,7 +113,7 @@ Here is a detailed breakdown of how the browser processes an `<img>` tag across 
 
 ---
 
-```
+```text
   ┌─────────────────┐       ┌─────────────────┐       ┌─────────────────┐
   │ 1. TRIGGERING   │ ────► │ 2. DOWNLOADING  │ ────► │  3. DECODING    │
   │ (loading)       │       │ (fetchpriority) │       │ (decoding)      │

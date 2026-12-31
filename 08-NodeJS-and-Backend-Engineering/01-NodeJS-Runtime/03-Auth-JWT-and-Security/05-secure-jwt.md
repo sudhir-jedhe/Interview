@@ -79,7 +79,7 @@ SameSite=Strict
    - The server sends the JWT as a cookie in the response headers.
    - Example response header:
 
-     ```
+     ```jsx
      Set-Cookie: accessToken=<JWT>; Secure; HttpOnly; SameSite=Strict
      ```
 

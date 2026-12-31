@@ -456,15 +456,11 @@ const employees = [
 
 ## **1. Convert an array of employees into an array of employee names using **`map()`
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 ["John", "David", "Smith", "Peter"]
 ```
-
-
-</details>
 
 ### **Approach 1: Using map()**
 
@@ -523,15 +519,11 @@ function getEmployeeNames(employees) {
 
 ## **2. Calculate total salary using **`forEach()`** and **`reduce()`
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 260000
 ```
-
-
-</details>
 
 ### **Approach 1: Using forEach()**
 
@@ -798,8 +790,7 @@ const employees = [
 ];
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 {
@@ -808,9 +799,6 @@ const employees = [
     103: { id: 103, name: "Smith", department: "IT" }
 }
 ```
-
-
-</details>
 
 ### **Approach 1: Using reduce() — recommended**
 

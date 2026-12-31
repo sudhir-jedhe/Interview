@@ -60,8 +60,6 @@ accordionItems.forEach((item) => {
   });
 });
 
-
-
 ```
 
 ***************************
@@ -82,7 +80,7 @@ Your JavaScript supports:
 
 I would use `useState` instead of directly manipulating DOM classes.
 
-```javascript
+```jsx
 
 import React, { useState } from "react";
 import "./Accordion.css";
@@ -275,8 +273,7 @@ These questions cover React fundamentals, state management, performance optimiza
 
 ## **1. Why is **`useState`** better than directly modifying DOM classes in React?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React follows a declarative programming approach.
 
@@ -290,7 +287,7 @@ element.classList.add("open");
 
 **React approach:**
 
-```javascript
+```jsx
 const [isOpen, setIsOpen] = useState(false);
 
 return (
@@ -310,13 +307,9 @@ return (
 
 **Senior-level point:** Direct DOM manipulation is not always wrong. Use refs for legitimate imperative operations, such as focusing an input, measuring an element, or integrating a third-party library.
 
-
-</details>
-
 ## **2. Why are functional state updates useful when updating **`openItems`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React state updates can be batched, and event handlers may hold values from an earlier render.
 
@@ -355,13 +348,9 @@ const toggleAccordion = (id) => {
 
 **Interview point:** Functional updates are especially useful when the next state depends on the previous state.
 
-
-</details>
-
 ## **3. Why should we use stable IDs instead of array indexes as React keys?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React uses keys to identify elements between renders.
 
@@ -412,19 +401,15 @@ Benefits:
 
 **Senior-level point:** A key should be stable and unique among siblings. It should not be randomly generated during rendering.
 
-
-</details>
-
 ## **4. How would you implement an accordion where multiple items can open independently?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would maintain an array or Set of open item IDs.
 
 For example:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Accordion({ items }) {
@@ -479,19 +464,15 @@ Why use Set?
 
 Important: Never mutate the existing Set directly. Create a new Set so React receives a new state reference.
 
-
-</details>
-
 ## **5. How would you implement smooth animation without directly manipulating **`style.maxHeight`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use CSS transitions with a React-controlled state.
 
 For example:
 
-```javascript
+```jsx
 function AccordionItem({ title, children }) {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -548,13 +529,9 @@ For accessibility, consider reduced-motion preferences:
 
 **Senior-level point:** CSS Grid is useful for this pattern, but browser testing is important. For complex dynamic content, a measured-height animation or animation library may be more suitable.
 
-
-</details>
-
 ## **6. How would you optimize an accordion containing 1,000 items?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would avoid rendering and mounting all 1,000 panels unnecessarily.
 
@@ -572,7 +549,7 @@ My optimization strategy:
 
 Example:
 
-```javascript
+```jsx
 const AccordionItem = React.memo(
   function AccordionItem({
     item,
@@ -600,13 +577,9 @@ For 1,000 items, I would consider `react-window` or another virtualization libra
 
 **Important:** Virtualization is useful when the list is large enough to create rendering or scrolling problems. It adds complexity, particularly when expanded panels have variable heights.
 
-
-</details>
-
 ## **7. How would you make the accordion accessible using keyboard navigation and ARIA attributes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would follow the WAI-ARIA accordion pattern.
 
@@ -614,7 +587,7 @@ Each accordion header should be a real button.
 
 Example:
 
-```javascript
+```jsx
 function AccordionItem({ item, isOpen, onToggle }) {
   const buttonId = `accordion-button-${item.id}`;
   const panelId = `accordion-panel-${item.id}`;
@@ -659,13 +632,9 @@ Native buttons already provide Enter and Space keyboard activation. Arrow-key na
 
 Reference: WAI-ARIA Authoring Practices Guide – Accordion Pattern.
 
-
-</details>
-
 ## **8. How would you extract the accordion logic into a reusable custom hook?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would separate state management from UI rendering.
 
@@ -743,7 +712,7 @@ export default useAccordion;
 
 **Using the hook:**
 
-```javascript
+```jsx
 
 function Accordion({ items }) {
   const {
@@ -776,9 +745,6 @@ function Accordion({ items }) {
 ```
 
 The hook is reusable because it contains state-management logic without depending on a particular accordion UI.
-
-
-</details>
 
 # **Senior interview revision: Key concepts**
 
@@ -1018,7 +984,7 @@ What happens?
 
 Each panel gets its own query. Opening Transaction History does not trigger the Loan or Investment APIs.
 
-```javascript
+```jsx
 // components/AccountPanel.jsx
 
 import { useAccountPanel } from "../hooks/useAccountPanels";
@@ -1180,7 +1146,7 @@ npm install @tanstack/react-virtual
 
 Example:
 
-```javascript
+```jsx
 
 import { useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
@@ -1253,7 +1219,7 @@ A fixed row-height assumption would cause incorrect scrolling and overlapping co
 
 Make individual account rows memoized components.
 
-```javascript
+```jsx
 import React, { memo, useCallback } from "react";
 
 const AccountRow = memo(function AccountRow({
@@ -1307,7 +1273,7 @@ For an even larger application, I could use a selector-based external store for 
 
 The following component fixes an important detail: the earlier `AccountPanels` example must not mount all four queries simultaneously.
 
-```javascript
+```jsx
 import { useState, memo } from "react";
 import { useAccountPanel } from "../hooks/useAccountPanels";
 
@@ -2251,7 +2217,7 @@ Removing the query cache does not automatically remove `chartData`.
 
 ### **Better approach: derive the chart data**
 
-```javascript
+```jsx
 function MonthlySpendingChart({ accountId }) {
   const canRead = useCanReadTransactions(accountId);
 

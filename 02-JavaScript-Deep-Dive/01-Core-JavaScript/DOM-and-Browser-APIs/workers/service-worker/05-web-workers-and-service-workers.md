@@ -95,7 +95,7 @@ In this React example, we use a Web Worker to calculate the sum of numbers in th
 
 1. **App.js:**
 
-```javascript
+```jsx
 import React, { useEffect, useState } from 'react';
 
 const App = () => {

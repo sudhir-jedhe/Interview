@@ -72,7 +72,7 @@ Both accept a dependency array with the same semantics, both fire twice on mount
 
 Code example:
 
-```js
+```jsx
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 function Example() {
@@ -99,7 +99,7 @@ The dependency array controls when it re-fires: [a, b] means "after any render w
 In Strict Mode during development, React mounts, unmounts, and remounts each component once, so effects (and their cleanup) fire twice. This surfaces missing cleanup logic. Production runs each effect once.
 Code example
 
-```js
+```jsx
 import { useEffect } from "react";
 
 function Example() {
@@ -203,7 +203,7 @@ Using `useLayoutEffect`, React can measure and adjust the position before the br
 
 Here is a more complete example using `useLayoutEffect`.
 
-```javascript
+```jsx
 
 import {
   useLayoutEffect,

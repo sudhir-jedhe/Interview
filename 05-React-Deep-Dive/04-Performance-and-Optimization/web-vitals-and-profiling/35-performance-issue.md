@@ -20,7 +20,7 @@ An interaction lifecycle is split across three distinct phases between user inte
 Optimizing a click handler that takes 20ms will yield negligible real-world improvements if 480ms of the remaining budget is lost before the handler fires or after it returns.
 [text](../../12-Interview-Prep-and-Books/1793603151813.pdf)
 
-```
+```text
 User Action (Click / Tap / Key)
  │
  ├── 1. Input Delay ────────── Main thread blocked; event queued in task queue

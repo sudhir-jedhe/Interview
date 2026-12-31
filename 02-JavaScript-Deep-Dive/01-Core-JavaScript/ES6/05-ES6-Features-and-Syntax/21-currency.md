@@ -205,7 +205,7 @@ console.log(usdMoney.lessThan(new Money(200, "USD", bank))); // Output: true
 
 ### Example Output
 
-```
+```text
 $100.00
 €100.00
 €85.00

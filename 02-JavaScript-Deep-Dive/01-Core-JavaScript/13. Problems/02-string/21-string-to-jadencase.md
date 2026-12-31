@@ -44,3 +44,4 @@ let toJadenCase = (str) => {
     return x.toUpperCase();
   });
 };
+```

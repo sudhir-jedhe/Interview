@@ -40,8 +40,7 @@ Navigates to Google
 </a>
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Custom Logic
@@ -50,7 +49,4 @@ Custom Logic
 Browser does NOT navigate.
 
 ***
-
-
-</details>
 

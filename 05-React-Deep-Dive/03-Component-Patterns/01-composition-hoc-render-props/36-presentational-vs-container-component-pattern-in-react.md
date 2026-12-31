@@ -17,7 +17,7 @@ Written as function components
 Do not subscribe directly to external stores (Redux, Zustand, etc.) — they receive the data they need via props
 Example
 
-```js
+```jsx
 const Button = ({ onClick, label }) => (
   <button onClick={onClick}>{label}</button>
 );
@@ -35,7 +35,7 @@ May subscribe to a store (Redux, Zustand, etc.) or call a data-fetching library
 Class container example (legacy)
 The original 2015 form looked like this — a class component, often connected to a Redux store, that wrapped a presentational component:
 
-```js
+```jsx
 import React, { Component } from "react";
 import { connect } from "react-redux";
 import { fetchData } from "./actions";
@@ -65,7 +65,7 @@ export default connect(null, mapDispatchToProps)(ButtonContainer);
 Modern equivalent with a custom hook
 In modern React, the same separation is expressed by extracting the logic into a custom hook and keeping a single function component. The presentational component (Button) does not change
 
-```js
+```jsx
 import { useEffect, useCallback } from "react";
 import { useDispatch } from "react-redux";
 import { fetchData } from "./actions";
@@ -235,7 +235,7 @@ The presentational component handles:
 
 `AccountList.jsx`
 
-```javascript
+```jsx
 export default function AccountList({
   accounts,
   loading,
@@ -281,7 +281,7 @@ Notice:
 
 `AccountContainer.jsx`
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import AccountList from "./AccountList";
 

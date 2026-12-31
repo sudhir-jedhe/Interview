@@ -10,7 +10,7 @@ To handle AI-driven velocity, your testing strategy must shift from **testing im
 
 In an AI-heavy workflow, the traditional Testing Pyramid shifts toward a **Testing Trophy** model (popularized by Kent C. Dodds), with **Integration Testing** taking center stage.
 
-```
+```text
                   ┌──────────────┐
                   │  E2E Tests   │  <-- Critical user journeys (Playwright)
                ┌──┴──────────────┴──┐

@@ -169,7 +169,7 @@ If you frequently add and delete properties dynamically (e.g. `delete obj[key]`)
 
 ## 3. Detailed Architectural Comparison
 
-```
+```text
 +-------------------------------------------------------------------------+
 |                          Object.create(null)                            |
 +-------------------------------------------------------------------------+

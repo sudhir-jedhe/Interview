@@ -265,8 +265,7 @@ Here is the complete guide and solution for LeetCode #2631: **Group By** (enhanc
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -292,9 +291,6 @@ Array.prototype.groupBy = function(fn) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 
@@ -1468,7 +1464,7 @@ console.log(groupedOrders.cancelled);
 
 In React:
 
-```javascript
+```jsx
 function OrderDashboard({ orders }) {
   const groupedOrders = React.useMemo(
     () => Object.groupBy(orders, order => order.status),

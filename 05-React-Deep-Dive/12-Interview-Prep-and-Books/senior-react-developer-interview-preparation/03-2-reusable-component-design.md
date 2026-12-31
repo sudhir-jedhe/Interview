@@ -8,7 +8,7 @@ I follow a simple principle:
 
 Example: a reusable Button.
 
-```javascript
+```jsx
 function Button({
   children,
   variant = "primary",
@@ -32,7 +32,7 @@ function Button({
 
 Usage:
 
-```javascript
+```jsx
 <Button variant="primary" onClick={save}>
   Save
 </Button>
@@ -56,7 +56,7 @@ This component owns button presentation and standard button behavior. It does no
 
 Bad design:
 
-```javascript
+```html
 <Button isPrimary isSecondary isLarge isSmall isRounded isSquare />
 ```
 
@@ -64,7 +64,7 @@ These flags can create contradictory combinations.
 
 Prefer a clear API:
 
-```javascript
+```html
 <Button variant="primary" size="large" />
 ```
 

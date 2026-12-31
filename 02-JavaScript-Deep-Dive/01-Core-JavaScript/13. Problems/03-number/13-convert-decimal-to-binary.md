@@ -74,4 +74,4 @@ function decimalToBinary(num1) {
 let givenNumber = 10; 
 let result = decimalToBinary(givenNumber); 
 console.log("The binary representation is: " + result);
-
+```

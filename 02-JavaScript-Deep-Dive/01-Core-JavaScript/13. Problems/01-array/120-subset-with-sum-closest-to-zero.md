@@ -74,3 +74,4 @@ let arr = [25, -9, -10, -4, -7, -33];
 let n = arr.length;
 
 FindClose(arr, n);
+```

@@ -1,6 +1,6 @@
 ### **Approach 1: Debouncing using setTimeout**
 
-```javascript
+```jsx
 import { useState, useEffect } from "react";
 
 function SearchUsers() {

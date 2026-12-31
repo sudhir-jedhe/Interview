@@ -10,7 +10,7 @@
 </video>
 ```
 
-```
+```text
 # talk-captions-en.vtt (WebVTT format)
 WEBVTT
 

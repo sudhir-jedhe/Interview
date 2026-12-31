@@ -60,3 +60,4 @@ function findSubsets(arr, K) {
 let arr = [5, 10, 12, 13, 15, 18];
 let K = 30;
 findSubsets(arr, K);
+```

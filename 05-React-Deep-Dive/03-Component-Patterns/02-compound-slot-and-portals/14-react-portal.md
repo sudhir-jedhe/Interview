@@ -47,7 +47,7 @@ Ensure you have a div element that will serve as the container for the portal. T
 
 In your `Modal.js` file, you will use `ReactDOM.createPortal()` to render the modal outside of its parent component but still inside the `modal-root`.
 
-```javascript
+```jsx
 // Modal.js
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -102,7 +102,7 @@ export default Modal;
 
 In the parent component, you can conditionally render the modal based on a state value.
 
-```javascript
+```jsx
 // App.js
 import React, { useState } from 'react';
 import Modal from './Modal';
@@ -183,7 +183,7 @@ export default Tooltip;
 
 #### Step 2: Use Tooltip in a Parent Component
 
-```javascript
+```jsx
 // App.js
 import React, { useState } from 'react';
 import Tooltip from './Tooltip';

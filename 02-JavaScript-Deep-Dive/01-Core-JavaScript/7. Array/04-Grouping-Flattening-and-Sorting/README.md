@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[chunk_split/](chunk_split/) · [countBy/](countBy/) · [difference/](difference/) · [flatten/](flatten/)
+[chunk_split/](chunk_split/) · [countBy/](countBy/) · [difference/](difference/README.md) · [flatten/](flatten/README.md)
 
 ## Study Sequence
 

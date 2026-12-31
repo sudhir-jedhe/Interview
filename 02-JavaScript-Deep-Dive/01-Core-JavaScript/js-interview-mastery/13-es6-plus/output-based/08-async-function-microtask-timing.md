@@ -12,7 +12,7 @@ console.log('after');
 
 **Answer:**
 
-```
+```text
 before
 after
 42

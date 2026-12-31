@@ -4,7 +4,7 @@
 
 `startTransition` works directly with React 18's Fiber lane scheduler to separate **urgent updates** (e.g., typing, clicking) from **non-urgent transitions** (e.g., filtering a large list, switching tabs).
 
-```
+```text
 User Action (e.g., typing in a search bar)
   ├── setInputValue(text)          ──▶ [SyncLane / Urgent]       ──▶ Processed immediately
   └── startTransition(() => {

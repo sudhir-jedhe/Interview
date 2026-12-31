@@ -65,7 +65,7 @@ const details = await getOrderDetails(orders[0].id);
 
 Use `AbortController`.
 
-```javascript
+```jsx
 function UserDetails({ userId }) {
   const [user, setUser] = useState(null);
   const [error, setError] = useState(null);

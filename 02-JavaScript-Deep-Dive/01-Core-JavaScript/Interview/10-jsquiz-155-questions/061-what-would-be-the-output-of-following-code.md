@@ -16,9 +16,7 @@
 3. 'Hi I am inside displayFunc'
 4. ReferenceError: displayFunc is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined
-
-</details>
 

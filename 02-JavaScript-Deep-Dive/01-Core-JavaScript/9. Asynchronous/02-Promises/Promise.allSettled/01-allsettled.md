@@ -257,4 +257,4 @@ var promiseAllSettled = function (functions) {
       }
   });
 };
-
+```

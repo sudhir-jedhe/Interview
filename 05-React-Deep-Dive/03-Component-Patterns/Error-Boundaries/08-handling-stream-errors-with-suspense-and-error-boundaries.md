@@ -8,7 +8,7 @@ If a streamed Promise rejects after the initial HTML shell has already been sent
 
 To handle both in-flight loading and error states for a streamed segment, place the `<ErrorBoundary>` **outside** the `<Suspense>` boundary:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │ <ErrorBoundary fallback={<StreamErrorFallback />}>          │
 │   ┌───────────────────────────────────────────────────────┐ │
@@ -297,7 +297,7 @@ One refinement: avoid creating the request before the retry transition if you ne
 
 This is risky:
 
-```javascript
+```html
 <p>{error.message}</p>
 ```
 

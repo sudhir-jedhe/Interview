@@ -20,9 +20,7 @@ console.log(new Employee().employeeId);
 3. bq1uy 1BJKSJ kj182
 4. undefined 1BJKSJ kj182
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. bq1uy 1BJKSJ bq1uy
-
-</details>
 

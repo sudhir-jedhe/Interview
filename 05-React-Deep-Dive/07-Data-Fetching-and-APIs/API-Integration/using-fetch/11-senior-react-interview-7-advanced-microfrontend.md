@@ -435,7 +435,7 @@ This can cause:
 
 ### **Solution: Cleanup using useEffect**
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function PaymentsApp() {

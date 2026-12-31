@@ -57,8 +57,7 @@ console.log(add(1)(2) + 3);  // 6
 3. **`.value()` Method**:
    - The `.value()` method is a helper method that calls `valueOf` to explicitly return the computed sum.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 true
@@ -66,9 +65,6 @@ true
 true
 6
 ```
-
-
-</details>
 
 ### Explanation of Outputs
 

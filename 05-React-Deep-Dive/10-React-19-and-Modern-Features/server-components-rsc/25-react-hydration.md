@@ -53,7 +53,7 @@ Let's understand with a practical example.
 
 **Step 1: React component**
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -155,7 +155,7 @@ Other common causes:
 
 For browser-specific values, use an effect when the value is only needed after hydration.
 
-```javascript
+```jsx
 function CurrentTime() {
   const [time, setTime] = useState("");
 
@@ -182,7 +182,7 @@ In a production application, I would:
 
 React provides `suppressHydrationWarning` for certain unavoidable differences, but it is an escape hatch, not a general solution.
 
-```javascript
+```html
 <time suppressHydrationWarning>
   {new Date().toLocaleTimeString()}
 </time>
@@ -355,7 +355,7 @@ The mismatch occurs because the server and browser produce different initial out
 
 Move browser-specific logic into `useEffect`.
 
-```javascript
+```jsx
 function UserGreeting() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 

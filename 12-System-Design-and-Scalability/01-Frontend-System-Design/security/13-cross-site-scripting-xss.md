@@ -4,7 +4,7 @@ In Front-End System Design, preventing Cross-Site Scripting (XSS) requires an ar
 
 ## Front-End System Design Architecture for XSS Prevention
 
-```
+```text
 [ Incoming Request ]
         │
         ▼
@@ -338,7 +338,7 @@ An **In-Memory Access Token + HttpOnly Cookie** architecture provides strong pro
 
 ## 1. End-to-End System Architecture & Data Flow
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                          CLIENT (BROWSER SPA)                          │
 │                                                                        │
@@ -632,7 +632,7 @@ This model represents the current gold standard in Single Page Application (SPA)
 
 ## 1. System Architecture & Component Mapping
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        CLIENT / SPA (BROWSER)                          │
 │                                                                        │
@@ -683,7 +683,7 @@ This model represents the current gold standard in Single Page Application (SPA)
 
 When an Access Token expires during an active session, client requests return `401 Unauthorized`. An HTTP interceptor automatically pauses pending API requests, fetches a new token, and replays failed requests seamlessly.
 
-```
+```text
 Client App                   Axios Interceptor               Backend API
     │                               │                             │
     │ ─── 1. GET /api/v1/data ────> │                             │

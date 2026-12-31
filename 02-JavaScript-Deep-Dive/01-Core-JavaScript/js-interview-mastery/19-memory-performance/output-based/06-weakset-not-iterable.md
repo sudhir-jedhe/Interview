@@ -12,7 +12,7 @@ for (const item of set) {
 
 **Answer:**
 
-```
+```text
 true
 TypeError: set is not iterable
 ```

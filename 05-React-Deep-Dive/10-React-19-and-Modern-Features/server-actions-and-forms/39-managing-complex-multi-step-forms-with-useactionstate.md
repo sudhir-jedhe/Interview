@@ -6,7 +6,7 @@ The cleanest architecture treats the form state as a **single accumulated state 
 
 ### Architecture & Data Flow
 
-```
+```text
 [Step 1: Account Info] ──▶ Action Validates Step 1 ──▶ State Updated: { step: 2, formData: {...} }
                                                               │
 [Step 2: Profile Details] ◀───────────────────────────────────┘

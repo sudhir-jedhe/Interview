@@ -26,3 +26,4 @@ function formatNumber() {
 formatNumber();
 
 // 555 - 444 - 666;
+```

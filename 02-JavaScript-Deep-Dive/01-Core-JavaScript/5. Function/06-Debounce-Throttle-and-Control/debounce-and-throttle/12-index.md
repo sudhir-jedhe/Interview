@@ -554,13 +554,9 @@ Since you're preparing for **Senior React JS interviews**, here are the most com
 
 # 1. What is Debouncing?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Debouncing delays function execution until the user stops triggering the event for a specified duration.
-
-
-</details>
 
 ### Example
 
@@ -593,13 +589,9 @@ Only one API call is made.
 
 # 2. What is Throttling?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Throttling ensures a function executes at most once within a specified interval.
-
-
-</details>
 
 ### Example
 
@@ -717,8 +709,7 @@ function throttle(
 
 # 6. Search Bar: Debounce or Throttle?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Debounce
@@ -738,13 +729,9 @@ With debounce:
 
 ***
 
-
-</details>
-
 # 7. Infinite Scroll: Debounce or Throttle?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Throttle
@@ -759,13 +746,9 @@ while user is scrolling.
 
 ***
 
-
-</details>
-
 # 8. What Problem Does Debounce Solve?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Reduces unnecessary
@@ -778,13 +761,9 @@ Prevents excessive API requests.
 
 ***
 
-
-</details>
-
 # 9. What Problem Does Throttle Solve?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Prevents expensive functions
@@ -792,9 +771,6 @@ from executing too frequently.
 ```
 
 ***
-
-
-</details>
 
 # 10. React Search Example
 
@@ -889,8 +865,7 @@ How would you optimize
 an employee search box?
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 1. User types
@@ -899,9 +874,6 @@ an employee search box?
 4. Show results
 5. Cancel previous request
 ```
-
-
-</details>
 
 ***
 
@@ -947,8 +919,7 @@ User types in search box.
 How would you optimize it?
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 Debounce Search Input
@@ -961,9 +932,6 @@ Show Suggestions
      ↓
 Cancel Previous Request
 ```
-
-
-</details>
 
 ***
 
@@ -1196,7 +1164,7 @@ This is problematic because each render creates a new timer closure. Previous ti
 
 ### **Better approach: useMemo and cleanup**
 
-```javascript
+```jsx
 import { useEffect, useMemo, useState } from "react";
 
 function Search() {
@@ -1246,7 +1214,7 @@ function Search() {
 
 For React applications, you can also debounce the state value instead of the event handler.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function useDebounce(value, delay) {
@@ -1305,7 +1273,7 @@ Consider this sequence:
 
 Use `AbortController` to cancel the previous request:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function EmployeeSearch() {
@@ -1378,7 +1346,7 @@ For production applications, also consider loading states, error messages, cachi
 
 Your scroll example removes the event listener, but a pending trailing timer could still execute after the component unmounts.
 
-```javascript
+```jsx
 import { useEffect } from "react";
 
 function ScrollTracker() {

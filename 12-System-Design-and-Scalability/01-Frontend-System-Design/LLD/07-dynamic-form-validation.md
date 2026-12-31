@@ -320,7 +320,7 @@ Designing a **Drag-and-Drop Form Builder** that outputs a Config-Driven UI JSON 
 
 The Form Builder operates as a two-way synchronization engine between the visual UI and a central JSON Schema.
 
-```
+```text
 +-------------------+       Drag Event       +-------------------------+
 |  Component Palette| ---------------------> |   Canvas / Drop Zone    |
 | (Draggable Types) |                        | (Visual Render & Order) |
@@ -1177,7 +1177,7 @@ The state consists of three main parts:
 * **`present`**: The current active schema state rendered on the canvas.
 * **`future`**: An array of undone state snapshots ready to be redone.
 
-```
+```text
                   UNDO
            ┌─────────────────┐
            │                 │
@@ -1518,7 +1518,7 @@ Validating and sanitizing imported JSON schemas in a Config-Driven Form Builder 
 
 A robust Low-Level Design (LLD) pipeline processes untrusted JSON through four distinct phases:
 
-```
+```text
 [ Raw JSON String ]
          │
          ▼
@@ -1880,7 +1880,7 @@ The standard architectural solution is the **Migration Pipeline Pattern (Chain o
 
 When raw JSON enters the system (via API, IndexedDB, or File Import), it passes through a **Sequential Migration Chain** before reaching the runtime renderer.
 
-```
+```text
 +------------------+     Version Check      +--------------------+
 | Unmigrated JSON  | ---------------------> | Current Version?   |
 |  (e.g., v1.0)    |                        | (Target: v3.0)     |
@@ -2147,7 +2147,7 @@ To prevent runtime crashes, white-screens, or broken UI layouts across micro-fro
 
 ## 1. High-Level Architectural Architecture
 
-```
+```text
                        +-----------------------------------+
                        |    Central Schema Server / CMS    |
                        |  (Emits Config JSON with Version) |
@@ -2362,7 +2362,7 @@ To prevent runtime crashes, white-screens, or broken UI layouts across micro-fro
 
 ## 1. High-Level Architectural Architecture
 
-```
+```text
                        +-----------------------------------+
                        |    Central Schema Server / CMS    |
                        |  (Emits Config JSON with Version) |
@@ -2575,7 +2575,7 @@ Because JSON configurations define the user interface across multiple MFEs, comm
 
 ## 1. Core Architectural Options for Cross-MFE Communication
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        HOST SHELL CONTAINER                            │
 │                                                                        │

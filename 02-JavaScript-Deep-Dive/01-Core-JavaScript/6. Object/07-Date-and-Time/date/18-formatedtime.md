@@ -103,7 +103,7 @@ For the following input:
 
 Assuming today's date is `2024-01-06`, the output will be:
 
-```
+```text
 3 hours ago
 ```
 

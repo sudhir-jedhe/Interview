@@ -822,7 +822,7 @@ Running this benchmark on a standard desktop environment yields the following co
 
 When extracting a subset of data or finding a specific match, Iterator Helpers win decisively because they stop processing the source collection as soon as the condition is satisfied.
 
-```
+```text
 Array Chaining:
 [10M items] ---> [.filter() -> 5M Array] ---> [.map() -> 5M Array] ---> [.slice(100)] 
                  (Huge memory spike)          (Huge memory spike)

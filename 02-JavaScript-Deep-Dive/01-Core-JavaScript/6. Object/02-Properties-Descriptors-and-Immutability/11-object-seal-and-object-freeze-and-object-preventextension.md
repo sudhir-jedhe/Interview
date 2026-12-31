@@ -181,7 +181,7 @@ obj.user.name = "Pete"; // ⚠️ Allowed! Nested objects remain mutable.
 
 To keep the key differences straightforward:
 
-```
+```text
                   ┌──────────────────────┐
                   │ preventExtensions()  │ ──> Prevents new properties
                   └──────────┬───────────┘

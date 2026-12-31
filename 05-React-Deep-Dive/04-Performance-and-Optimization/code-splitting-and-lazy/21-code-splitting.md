@@ -219,7 +219,7 @@ Sometimes a page is already loaded, but a particular component is expensive.
 
 For example, load a large investment chart only when the user requests it.
 
-```javascript
+```jsx
 import React, { lazy, Suspense, useState } from "react";
 
 const InvestmentChart = lazy(
@@ -284,7 +284,7 @@ What happens if a user navigates to Reports and the network fails while download
 
 Use an Error Boundary around the lazy-loaded component.
 
-```javascript
+```jsx
 import React from "react";
 
 class ChunkErrorBoundary extends React.Component {
@@ -528,7 +528,7 @@ Your investment dashboard contains:
 
 The user initially needs only the portfolio summary.
 
-```javascript
+```jsx
 import React, { lazy, Suspense, useState } from "react";
 
 const InvestmentChart = lazy(
@@ -660,7 +660,7 @@ Unable to load Reports.
 
 ### **Implementation**
 
-```javascript
+```jsx
 import React from "react";
 
 class ErrorBoundary extends React.Component {

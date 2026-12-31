@@ -203,7 +203,7 @@ Here:
 
 React automatically provides the content placed between a component's opening and closing tags through the `children` prop.
 
-```javascript
+```jsx
 function Parent() {
   return (
     <Card>
@@ -246,7 +246,7 @@ React follows one-way data flow: parent to child.
 
 However, a child can communicate an event or result to its parent by calling a callback function passed through props.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Parent() {
@@ -344,7 +344,7 @@ Although JavaScript might allow reassignment of this local parameter, changing i
 
 Instead, use local state if the child needs independent state:
 
-```javascript
+```jsx
 function Child({ initialName }) {
   const [name, setName] = useState(initialName);
 

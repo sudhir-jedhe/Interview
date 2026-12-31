@@ -1407,15 +1407,11 @@ Different Memory References
 
 How would you clone an object with nested properties?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 structuredClone(obj);
 ```
-
-
-</details>
 
 ***
 
@@ -1423,8 +1419,7 @@ structuredClone(obj);
 
 How would you merge API response data?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 const result = {
@@ -1433,17 +1428,13 @@ const result = {
 };
 ```
 
-
-</details>
-
 ***
 
 ### Q3
 
 How would you create reusable objects in a large application?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 ES6 Classes
@@ -1452,9 +1443,6 @@ Factory Functions
 
 Object.create()
 ```
-
-
-</details>
 
 ***
 
@@ -3298,7 +3286,7 @@ This comprehensive reference covers **JavaScript Objects, Object Definitions, Pr
 
 JavaScript provides varying levels of property control, ranging from individual property descriptors to complete object immutability.
 
-```
+```text
        Level of Immutability / Restriction
  ┌─────────────────────────────────────────────────────────┐
  │ preventExtensions() : Block Additions                   │
@@ -3504,8 +3492,7 @@ console.log(car.details.serviceCount);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Apex Auto
@@ -3514,9 +3501,6 @@ V6
 3
 
 ```
-
-
-</details>
 
 #### Step-by-Step Breakdown
 
@@ -3563,8 +3547,7 @@ console.log(Object.isFrozen(user));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ["role"]
@@ -3573,9 +3556,6 @@ XYZ-999
 true
 
 ```
-
-
-</details>
 
 #### Step-by-Step Breakdown
 
@@ -3628,17 +3608,13 @@ console.log(router.getStatus());
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Instance: OFF
 Prototype: ON
 
 ```
-
-
-</details>
 
 #### Step-by-Step Breakdown
 

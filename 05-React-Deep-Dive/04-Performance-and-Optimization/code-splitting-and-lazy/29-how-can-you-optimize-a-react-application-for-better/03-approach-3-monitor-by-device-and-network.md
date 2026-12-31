@@ -698,7 +698,7 @@ The `staleTime` should be selected according to the data's freshness requirement
 
 One failed widget should not break the entire dashboard.
 
-```javascript
+```jsx
 function DashboardWidget({
   loading,
   error,

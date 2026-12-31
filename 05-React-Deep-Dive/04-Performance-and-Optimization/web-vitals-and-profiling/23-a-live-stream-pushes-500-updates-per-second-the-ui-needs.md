@@ -20,7 +20,7 @@ The strategy depends entirely on the **semantic type of data**:
 
 Decouple the **network ingestion rate** ($500\text{ Hz}$) from the **DOM paint cycle** ($60\text{ Hz}$) using an in-memory buffer synced via `requestAnimationFrame` (rAF):
 
-```
+```text
 WebSocket / SSE Stream (500 updates/sec)
                   │
                   ▼
@@ -165,7 +165,7 @@ To keep the browser's UI thread entirely free for gestures and layout:
 2. The worker parses JSON, filters irrelevant messages, and performs min/max downsampling.
 3. The worker posts batched data to the main thread via `postMessage` (or draws directly using `OffscreenCanvas`) once every $16\text{ ms}$.
 
-```
+```text
 [WebSocket] ──(500 msg/s)──> [Web Worker: JSON parse + Downsample]
                                      │
                              (Transferable / 60Hz)

@@ -9,7 +9,7 @@ The key architecture pattern is establishing a **two-layer state pipeline**:
 
 ### The Architecture & Data Flow
 
-```
+```text
 [1. Initial Page Load / Navigation]
      ├── Server Component streams `todosPromise` (non-blocking)
      │      │

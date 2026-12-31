@@ -39,7 +39,7 @@ When the JavaScript engine evaluates an identifier inside a scope:
 3. It continues ascending up the chain until it reaches the Global Scope.
 4. If still not found, it throws a `ReferenceError`.
 
-```
+```js
 ┌────────────────────────────────────────────────────────┐
 │ Global Scope (outermost)                               │
 │   const appName = "Dashboard";                         │
@@ -148,7 +148,7 @@ In simple terms:
 
 Example:
 
-```
+```js
 const message = "Global Message";
 
 function displayMessage() {
@@ -166,7 +166,7 @@ caller();
 
 Output:
 
-```
+```text
 Global Message
 ```
 
@@ -185,7 +185,7 @@ This is the most important distinction in lexical scope.
 
 Consider:
 
-```
+```js
 const x = "Global";
 
 function first() {
@@ -214,7 +214,7 @@ third();
 
 Output:
 
-```
+```text
 First
 Global
 ```
@@ -236,7 +236,7 @@ JavaScript resolves identifiers using a chain of Environment Records.
 
 Consider:
 
-```
+```js
 const appName = "Banking Dashboard";
 
 function outerFunction() {
@@ -258,7 +258,7 @@ outerFunction();
 
 Output:
 
-```
+```text
 Login
 Alex
 Banking Dashboard
@@ -297,7 +297,7 @@ Cannot access username or action
 
 An inner scope can access its outer scope's bindings, but an outer scope cannot access variables declared only inside an inner scope.
 
-```
+```js
 function outer() {
   const user = "Alex";
 
@@ -332,7 +332,7 @@ JavaScript uses lexical scope for ordinary variable resolution.
 
 Example:
 
-```
+```js
 const value = "Global";
 
 function printValue() {
@@ -349,7 +349,7 @@ execute();
 
 Output:
 
-```
+```text
 Global
 ```
 
@@ -365,7 +365,7 @@ This allows an inner function to access variables from an outer function even af
 
 Example:
 
-```
+```js
 function createMultiplier(factor) {
   return function (number) {
     return number * factor;
@@ -386,7 +386,7 @@ console.log(triple(10)); // 30
 
 **Step 1: Create the **`double`** function**
 
-```
+```js
 const double = createMultiplier(2);
 ```
 
@@ -397,7 +397,7 @@ const double = createMultiplier(2);
 
 **Step 2: Create the **`triple`** function**
 
-```
+```js
 const triple = createMultiplier(3);
 ```
 
@@ -405,7 +405,7 @@ A separate invocation creates another `factor` binding with value `3`.
 
 **Step 3: Invoke the returned functions**
 
-```
+```text
 double(5); // 10
 triple(5); // 15
 ```
@@ -454,7 +454,7 @@ Lexical scope controls how JavaScript resolves variable identifiers. The `this` 
 
 ### **A. Regular function: dynamic **`this`
 
-```
+```js
 const person = {
   name: "Sam",
 
@@ -474,7 +474,7 @@ The first invocation uses `person` as the receiver. The second is a plain functi
 
 ### **B. Arrow function: lexical **`this`
 
-```
+```js
 const person = {
   name: "Sam",
 
@@ -498,7 +498,7 @@ The result depends on that surrounding context:
 
 A more reliable example of lexical `this`:
 
-```
+```js
 const person = {
   name: "Sam",
 
@@ -522,7 +522,7 @@ Here, the arrow function inherits `this` from `greet()`, which receives `person`
 
 Lexical scope applies to all three declaration types, but their scope boundaries are different.
 
-```
+```js
 var globalVar = "Global var";
 let globalLet = "Global let";
 const globalConst = "Global const";
@@ -563,7 +563,7 @@ Remember: `var` is function-scoped, but its visibility is still determined throu
 
 Lexical scope also explains why a variable can exist in a scope but cannot be accessed before initialization.
 
-```
+```js
 const message = "Outer";
 
 function example() {
@@ -577,7 +577,7 @@ example();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'message' before initialization
 ```
 
@@ -610,7 +610,7 @@ It determines:
 
 For example:
 
-```
+```js
 function outer() {
   const user = "Alex";
 
@@ -653,7 +653,7 @@ For senior interviews, understand that lexical scope is the normal rule, but Jav
 
 Direct `eval()` can execute code within the caller's lexical environment.
 
-```
+```js
 function example() {
   let value = 100;
 
@@ -667,7 +667,7 @@ Direct `eval()` can access the surrounding lexical bindings.
 
 However, indirect `eval()` executes in the global environment instead of the caller's local lexical environment.
 
-```
+```js
 function example() {
   let value = 100;
 
@@ -683,7 +683,7 @@ example(); // "undefined"
 
 The `with` statement introduces an Object Environment Record into the scope-resolution chain.
 
-```
+```js
 const user = {
   name: "Alex"
 };
@@ -718,7 +718,7 @@ These are advanced exceptions, not reasons to describe JavaScript as dynamically
 
 This is particularly important for React developers.
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -762,7 +762,7 @@ This is called a **stale closure** when the callback uses an older value than in
 
 One solution for state updates based on previous state is the functional updater:
 
-```
+```js
 setCount(previousCount => previousCount + 1);
 ```
 

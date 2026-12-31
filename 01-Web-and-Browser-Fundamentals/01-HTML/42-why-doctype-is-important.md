@@ -21,7 +21,7 @@ Different versions of HTML use slightly different DOCTYPE declarations. Here's a
 
 **HTML5 (Modern Standard):**
 
-```js
+```html
 <!DOCTYPE html>
 ```
 
@@ -30,7 +30,7 @@ It tells the browser to render the page according to the latest HTML standard (H
 
 **HTML 4.01 (Strict):**
 
-```js
+```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 ```
 
@@ -38,14 +38,14 @@ This DOCTYPE is used for HTML 4.01 Strict, which enforces stricter rules regardi
 
 **HTML 4.01 (Transitional):**
 
-```js
+```html
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 ```
 
 HTML 4.01 Transitional allows a more flexible use of HTML, permitting deprecated elements like `<font>` and `<center>`, which are not allowed in the strict version. It's used when migrating older HTML documents to more modern standards.
 **XHTML 1.0 (Strict):**
 
-```js
+```html
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 
 ```

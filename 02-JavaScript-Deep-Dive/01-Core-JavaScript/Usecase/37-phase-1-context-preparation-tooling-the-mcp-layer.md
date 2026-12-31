@@ -8,7 +8,7 @@ Here is a structured, production-tested AI workflow for front-end engineering. I
 
 Before writing a single line of code, establish rigid boundaries so the AI operates inside your specific design system and codebase constraints rather than guessing defaults.
 
-```
+```text
 ┌────────────────────────────────────────────────────────┐
 │                   Figma / Design Tokens                │
 └───────────────────────────┬────────────────────────────┘
@@ -75,7 +75,7 @@ Always split contracts from implementation:
 
 Never rely on the AI model to check its own syntax or logic visually. Set up a local feedback loop using your terminal tools.
 
-```
+```text
      Prompt Generation
              │
              ▼
@@ -242,7 +242,7 @@ Before outputting code, verify that:
 4. [ ] Animations use `transform` / `opacity` only (no layout reflows).
 5. [ ] No magic strings/numbers exist outside design tokens or global configs.
 
-```
+```jsx
 
 ---
 
@@ -268,7 +268,7 @@ The script uses Node.js `child_process` (specifically `execSync`) to run three v
 2. **Linter / Formatter:** `biome check` (or `eslint`)
 3. **Unit Tests:** `vitest run`
 
-```
+```text
                       [ AI Writes / Refactors Code ]
                                     │
                                     ▼

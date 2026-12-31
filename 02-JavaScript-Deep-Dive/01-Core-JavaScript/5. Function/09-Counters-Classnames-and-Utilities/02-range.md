@@ -56,14 +56,11 @@ console.log(range(3)(0)); // []
 - **`range(3)(0)`**:
   - Here, `start` (3) is provided, and the new function is called with `0`. Since `start` (3) is greater than `end` (0), the loop doesn't run, and an empty array `[]` is returned.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 [3, 4, 5, 6] // from range(3, 6)
 [3, 4, 5]    // from range(3)(5)
 []           // from range(3)(0)
 ```
-
-</details>
 

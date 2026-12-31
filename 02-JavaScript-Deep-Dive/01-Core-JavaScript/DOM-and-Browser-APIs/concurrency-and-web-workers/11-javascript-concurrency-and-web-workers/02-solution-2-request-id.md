@@ -4,7 +4,7 @@
 
 Another approach is to ignore outdated responses.
 
-```
+```js
 let latestRequestId = 0;
 
 async function searchEmployees(query) {
@@ -32,7 +32,7 @@ Suppose two Workers increment the same shared counter.
 
 Conceptually, the following operation is unsafe:
 
-```
+```js
 const value = sharedArray[0];
 
 sharedArray[0] = value + 1;
@@ -42,7 +42,7 @@ Two Workers may read the same old value before either writes the incremented val
 
 For example:
 
-```
+```text
 Initial counter = 10
 
 Worker A reads 10
@@ -59,7 +59,7 @@ This is a lost-update race condition.
 
 ### **Solution: Atomics.add()**
 
-```
+```text
 Atomics.add(sharedArray, 0, 1);
 ```
 
@@ -77,7 +77,7 @@ A **Mutex (Mutual Exclusion Lock)** allows one thread to enter a critical sectio
 
 A simplified mutex can be built using `Atomics.compareExchange()` and `Atomics.wait()`.
 
-```
+```js
 function lock(mutex) {
   while (true) {
     if (Atomics.compareExchange(mutex, 0, 0, 1) === 0) {
@@ -96,7 +96,7 @@ function unlock(mutex) {
 
 Usage:
 
-```
+```js
 const mutexBuffer = new SharedArrayBuffer(4);
 const mutex = new Int32Array(mutexBuffer);
 
@@ -139,7 +139,7 @@ A Web Worker can perform the calculation independently.
 
 ### **Project structure**
 
-```
+```text
 src/
 |
 |-- components/
@@ -157,7 +157,7 @@ src/
 
 File: `transaction.worker.js`
 
-```
+```js
 self.onmessage = event => {
   const { transactions } = event.data;
 
@@ -196,7 +196,7 @@ self.onmessage = event => {
 
 File: `TransactionDashboard.jsx`
 
-```
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -285,7 +285,7 @@ export default TransactionDashboard;
 
 This is particularly important in enterprise applications.
 
-```
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -349,7 +349,7 @@ export default TransactionDashboard;
 
 Update the Worker to return the same request ID:
 
-```
+```js
 self.onmessage = event => {
   const { requestId, transactions } = event.data;
 
@@ -459,7 +459,7 @@ Send result
 
 Use the Performance API to measure the execution time of a calculation.
 
-```
+```js
 const start = performance.now();
 
 const result = performCalculation();

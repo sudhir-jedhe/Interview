@@ -47,7 +47,7 @@ The response travels back through the applicable network layers. React then proc
 
 ### **Step 1 — User action**
 
-```javascript
+```jsx
 function TransactionButton() {
   async function handleClick() {
     console.log("Load transactions");
@@ -353,7 +353,7 @@ Once the state is updated, React schedules rendering and commits the necessary c
 
 Here is a practical implementation combining loading, error handling, cancellation and stale-request protection.
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function TransactionDashboard() {

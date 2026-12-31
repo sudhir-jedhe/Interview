@@ -143,7 +143,7 @@ The entire application should not necessarily become unavailable.
 
 ### **Example implementation**
 
-```javascript
+```jsx
 import React from "react";
 
 class MFEErrorBoundary extends React.Component {

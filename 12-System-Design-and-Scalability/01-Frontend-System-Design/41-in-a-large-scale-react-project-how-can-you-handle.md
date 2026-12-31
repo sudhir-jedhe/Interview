@@ -66,7 +66,7 @@ Components should communicate through clearly defined interfaces.
 
 For example, a parent component passes data to a child through props, and the child communicates events through callbacks.
 
-```javascript
+```jsx
 function PaymentForm({ onPaymentSubmit }) {
   const handleSubmit = () => {
     onPaymentSubmit({
@@ -204,7 +204,7 @@ Instead, inject dependencies through providers or function parameters.
 
 Example:
 
-```javascript
+```jsx
 const ApiContext = createContext(null);
 
 function ApiProvider({ children, apiClient }) {

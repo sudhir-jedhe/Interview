@@ -243,7 +243,7 @@ Because TypedArrays always write using CPU native endianness, transmitting a Typ
 
 ## When to Choose Which?
 
-```
+```text
 Do you need to process a bulk collection of identical numeric types (e.g., WebGL, Canvas image data, WebAudio)?
  └── YES ──> Use TypedArrays (Uint8Array, Float32Array, etc.)
 

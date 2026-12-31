@@ -48,7 +48,7 @@ Let's say you see a **POST** request to `/api/users` in the Network tab.
 - **Click on the request** and open the **Initiator** tab.
 - You might see something like:
 
-  ```
+  ```text
   script.js:12 -> myFunction
   ```
 
@@ -150,7 +150,7 @@ When the event occurs, Chrome pauses execution so you can inspect the handler.
 
 Consider this example:
 
-```javascript
+```jsx
 function UserList() {
   const [users, setUsers] = useState([]);
 
@@ -195,7 +195,7 @@ React Strict Mode can run an additional effect setup/cleanup cycle in developmen
 
 Suppose an API is called unexpectedly whenever a parent component renders.
 
-```javascript
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 

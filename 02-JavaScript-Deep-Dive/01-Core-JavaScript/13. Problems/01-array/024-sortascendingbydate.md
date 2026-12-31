@@ -20,3 +20,4 @@ console.log(sortedEvents);
 //   { name: 'Event 2', date: '2023-02-10', location: 'Paris' },
 //   { name: 'Event 1', date: '2022-10-20', location: 'New York' },
 // ]
+```

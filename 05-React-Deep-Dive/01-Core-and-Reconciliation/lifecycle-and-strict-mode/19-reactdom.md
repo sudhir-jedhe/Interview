@@ -88,7 +88,7 @@ A **React Portal** is a feature that allows you to render a child component into
 
 #### Example
 
-```javascript
+```jsx
 import React from 'react';
 import ReactDOM from 'react-dom';
 

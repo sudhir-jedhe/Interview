@@ -1358,7 +1358,7 @@ I decide based on state ownership, complexity, update frequency and subscription
 
 ### **Context example**
 
-```javascript
+```jsx
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {

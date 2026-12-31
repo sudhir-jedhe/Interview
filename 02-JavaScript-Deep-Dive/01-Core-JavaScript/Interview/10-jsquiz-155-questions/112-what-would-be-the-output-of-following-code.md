@@ -42,13 +42,11 @@
    [42, 23, 16, 15, 8, 2]
 4. Reference Error
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 2, 8, 15, 16, 23, 42 ]
     [ 2, 8, 15, 16, 23, 42 ]
     [ 2, 8, 15, 16, 23, 42 ]
-
-</details>
 
 ## Return Statement
 

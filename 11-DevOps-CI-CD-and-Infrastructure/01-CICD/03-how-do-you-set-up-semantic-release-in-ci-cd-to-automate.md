@@ -195,7 +195,7 @@ Semantic Release uses commit types and breaking-change indicators to determine t
 
 A breaking change can also be declared in the commit body:
 
-```
+```text
 feat(api): upgrade customer response format
 
 BREAKING CHANGE: The customerId field is now mandatory.
@@ -207,7 +207,7 @@ BREAKING CHANGE: The customerId field is now mandatory.
 
 For a project that publishes an npm package and maintains a committed changelog:
 
-```
+```text
 npm install --save-dev \
   semantic-release \
   @semantic-release/changelog \
@@ -241,7 +241,7 @@ Create `.releaserc.json` in the project root.
 
 Here is a configuration similar to yours, with an important distinction: publishing to npm is appropriate for a reusable package, but usually unnecessary for a private React application.
 
-```
+```json
 {
   "branches": ["main"],
   "plugins": [
@@ -321,7 +321,7 @@ Create `.github/workflows/release.yml`.
 
 This example separates verification from release publishing. The release job runs only after tests and the production build succeed.
 
-```
+```yaml
 name: Verify and Release
 
 on:
@@ -392,7 +392,7 @@ jobs:
 
 This example assumes npm trusted publishing is configured. For token-based npm publishing, add:
 
-```
+```text
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -449,7 +449,7 @@ Semantic Release supports multiple release branches.
 
 For example:
 
-```
+```json
 {
   "branches": [
     "main",
@@ -487,7 +487,7 @@ Before enabling automatic publishing, test your configuration.
 
 Run:
 
-```
+```bash
 npx semantic-release --dry-run
 ```
 
@@ -495,7 +495,7 @@ Dry-run mode allows you to inspect the calculated version and generated release 
 
 Example commit history:
 
-```
+```text
 feat(auth): implement OAuth login
 fix(api): handle expired API response
 docs: update installation guide
@@ -517,7 +517,7 @@ Previous version: 1.0.0
 
 **Generated changelog example**
 
-```
+```text
 # 1.1.0
 
 ### Features
@@ -562,7 +562,7 @@ Developers merge changes into `main` using Conventional Commits.
 
 Example:
 
-```
+```text
 feat(account): add account summary component
 fix(table): resolve transaction sorting issue
 feat(payment)!: change payment form API

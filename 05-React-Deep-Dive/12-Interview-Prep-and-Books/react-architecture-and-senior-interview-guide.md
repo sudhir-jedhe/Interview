@@ -358,7 +358,7 @@ First, I would use Real User Monitoring (RUM) to capture actual user interaction
 
 I would integrate the `web-vitals` library and capture INP using the `onINP` callback.
 
-```
+```js
 import { onINP } from 'web-vitals';
 
 onINP((metric) => {
@@ -410,7 +410,7 @@ Time between completing event processing and the next frame being presented.
 
 I would use the `web-vitals/attribution` build to capture additional diagnostic information.
 
-```
+```js
 import { onINP } from 'web-vitals/attribution';
 
 onINP((metric) => {
@@ -657,7 +657,7 @@ My test scenarios would include:
 
 Example Playwright test:
 
-```
+```js
 import { test, expect } from '@playwright/test';
 
 test('filter interaction should remain responsive', async ({ page }) => {
@@ -771,7 +771,7 @@ I would use Kubernetes deployment rollback, a feature-flag platform, or the roll
 
 I would implement something similar to this GitHub Actions pipeline:
 
-```
+```yaml
 name: React Performance Gate
 
 on:
@@ -1602,7 +1602,7 @@ Once the API returns a successful response, I update the React state so the UI r
 
 Here is how I typically handle an API call using `useEffect` and `useState`.
 
-```
+```jsx
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
@@ -1820,7 +1820,7 @@ Typical steps include:
 
 For deployment, I generate an optimized production build.
 
-```
+```bash
 npm install
 npm run test
 npm run build
@@ -2305,7 +2305,7 @@ I maintain a centralized form data object so that information entered in one ste
 
 For example:
 
-```
+```text
 const [formData, setFormData] = useState({
   name: "",
   email: "",
@@ -2347,7 +2347,7 @@ For example, in an employment form:
 
 I implement this using conditional rendering in React.
 
-```
+```jsx
 {formData.employmentType === "Salaried" && (
   <>
     <input
@@ -3549,7 +3549,7 @@ This ensures that changing one field doesn't cause the entire wizard or all inve
 
 ### **Example React code**
 
-```
+```jsx
 const InvestmentList = React.memo(({ investments }) => {
   return investments.map(item => (
     <div key={item.id}>
@@ -4296,7 +4296,7 @@ I use MongoDB collections based on business domains.
 
 **Customer Collection**
 
-```
+```text
 {
   _id: ObjectId,
   name: "John",
@@ -4308,7 +4308,7 @@ I use MongoDB collections based on business domains.
 
 **Investment Collection**
 
-```
+```text
 {
   _id: ObjectId,
   customerId: ObjectId,
@@ -4323,7 +4323,7 @@ I use MongoDB collections based on business domains.
 
 **Financial Goals Collection**
 
-```
+```text
 {
   _id: ObjectId,
   customerId: ObjectId,
@@ -4355,7 +4355,7 @@ For large investment lists, I support pagination, filtering, and sorting.
 
 Example:
 
-```
+```text
 GET /api/customers/123/investments
     ?page=1
     &limit=20
@@ -4422,7 +4422,7 @@ I implement:
 
 Example standardized response:
 
-```
+```json
 {
   "success": true,
   "data": {
@@ -6718,7 +6718,7 @@ I believe unnecessary optimization can make code harder to maintain, so I always
 
 Imagine a banking dashboard displaying 10,000 transactions.
 
-```
+```js
 const filteredTransactions = useMemo(() => {
   return transactions.filter(transaction =>
     transaction.customerName
@@ -6732,7 +6732,7 @@ Here, `useMemo` is useful because filtering a large dataset can be expensive.
 
 But for a simple calculation:
 
-```
+```js
 const total = price * quantity;
 ```
 
@@ -6778,7 +6778,7 @@ I believe unnecessary optimization can make code harder to maintain, so I always
 
 Imagine a banking dashboard displaying 10,000 transactions.
 
-```
+```js
 const filteredTransactions = useMemo(() => {
   return transactions.filter(transaction =>
     transaction.customerName
@@ -6792,7 +6792,7 @@ Here, `useMemo` is useful because filtering a large dataset can be expensive.
 
 But for a simple calculation:
 
-```
+```js
 const total = price * quantity;
 ```
 
@@ -6844,7 +6844,7 @@ We can use both optimizations together.
 
 **Parent component – useMemo**
 
-```
+```jsx
 import React, { useMemo, useState } from "react";
 
 function TransactionDashboard({ transactions }) {
@@ -6880,7 +6880,7 @@ Here, `useMemo` avoids recalculating the filtered transaction list when its depe
 
 **Child component – React.memo**
 
-```
+```js
 const TransactionList = React.memo(
   function TransactionList({ transactions }) {
     console.log("TransactionList rendered");
@@ -6952,7 +6952,7 @@ But objects, arrays, and functions are compared by reference.
 
 Consider this example:
 
-```
+```jsx
 const UserProfile = React.memo(({ user, onUpdate }) => {
   console.log("UserProfile rendered");
 
@@ -6994,7 +6994,7 @@ function Parent() {
 
 We use `useMemo` for stable object references and `useCallback` for stable function references.
 
-```
+```jsx
 function Parent() {
   const [count, setCount] = useState(0);
 
@@ -7083,7 +7083,7 @@ Imagine a banking dashboard where we display a counter for failed login attempts
 
 **Incorrect implementation:**
 
-```
+```jsx
 function LoginAttempts() {
   const [count, setCount] = useState(0);
 
@@ -7115,7 +7115,7 @@ This is a stale closure.
 
 **Solution 1: Add the dependency**
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     console.log("Count:", count);
@@ -7131,7 +7131,7 @@ Now the effect is recreated whenever count changes, and cleanup clears the previ
 
 When the callback needs to update state based on its previous value:
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setCount(prevCount => prevCount + 1);
@@ -7147,7 +7147,7 @@ The functional updater receives the latest state, so it avoids relying on a capt
 
 Consider this example:
 
-```
+```jsx
 function SearchComponent() {
   const [search, setSearch] = useState("");
 
@@ -7169,19 +7169,15 @@ Because the dependency array is empty, the callback captures the initial search 
 
 Even when the user changes the search input, the callback continues using the old value.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```js
 const handleSearch = useCallback(() => {
   console.log(search);
 }, [search]);
 ```
 
 Now React returns an updated callback whenever `search` changes.
-
-
-</details>
 
 ## **4. Other ways to handle stale closures**
 
@@ -7194,7 +7190,7 @@ Now React returns an updated callback whenever `search` changes.
 
 For example, `useRef` can hold the latest value:
 
-```
+```js
 const countRef = useRef(count);
 
 useEffect(() => {
@@ -7245,7 +7241,7 @@ Imagine a banking dashboard where we display a counter for failed login attempts
 
 **Incorrect implementation:**
 
-```
+```jsx
 function LoginAttempts() {
   const [count, setCount] = useState(0);
 
@@ -7277,7 +7273,7 @@ This is a stale closure.
 
 **Solution 1: Add the dependency**
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     console.log("Count:", count);
@@ -7293,7 +7289,7 @@ Now the effect is recreated whenever count changes, and cleanup clears the previ
 
 When the callback needs to update state based on its previous value:
 
-```
+```js
 useEffect(() => {
   const timer = setInterval(() => {
     setCount(prevCount => prevCount + 1);
@@ -7309,7 +7305,7 @@ The functional updater receives the latest state, so it avoids relying on a capt
 
 Consider this example:
 
-```
+```jsx
 function SearchComponent() {
   const [search, setSearch] = useState("");
 
@@ -7331,19 +7327,15 @@ Because the dependency array is empty, the callback captures the initial search 
 
 Even when the user changes the search input, the callback continues using the old value.
 
-<details><summary>Show Solution</summary>
+> **Solution:**
 
-
-```
+```js
 const handleSearch = useCallback(() => {
   console.log(search);
 }, [search]);
 ```
 
 Now React returns an updated callback whenever `search` changes.
-
-
-</details>
 
 ## **4. Other ways to handle stale closures**
 
@@ -7356,7 +7348,7 @@ Now React returns an updated callback whenever `search` changes.
 
 For example, `useRef` can hold the latest value:
 
-```
+```js
 const countRef = useRef(count);
 
 useEffect(() => {
@@ -7418,7 +7410,7 @@ This is an API race condition.
 
 I use `AbortController` to cancel the previous API request when the search value changes or the component unmounts.
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function TransactionSearch({ search }) {
@@ -7488,7 +7480,7 @@ Sometimes cancellation is not supported by the API client or is insufficient to 
 
 In that case, I use a request identifier to ensure only the latest request updates the UI.
 
-```
+```js
 const requestId = useRef(0);
 
 useEffect(() => {
@@ -7570,7 +7562,7 @@ This is not just a UI issue; in a banking application, displaying another custom
 
 ## **2. Solution: AbortController with useEffect**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function CustomerProfile({ customerId }) {
@@ -7640,7 +7632,7 @@ function CustomerProfile({ customerId }) {
 
 For more complex asynchronous operations, I can use a request identifier to ignore stale responses.
 
-```
+```js
 const requestId = useRef(0);
 
 useEffect(() => {
@@ -7675,7 +7667,7 @@ In a banking application, I would also:
 
 For example, with React Query, I would use a customer-specific query key:
 
-```
+```js
 useQuery({
   queryKey: ["customer", customerId],
   queryFn: ({ signal }) =>
@@ -7727,7 +7719,7 @@ With debouncing, we wait until the user stops typing for 300 milliseconds and th
 
 **React implementation:**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function CustomerSearch() {
@@ -7784,7 +7776,7 @@ Throttling ensures that the function executes at most once within a specified in
 
 **JavaScript implementation:**
 
-```
+```jsx
 import { useEffect } from "react";
 
 function TransactionDashboard() {
@@ -7982,7 +7974,7 @@ TypeScript · Storybook · Tests · Versioning
 
 This is a simple example you can discuss during the technical round.
 
-```
+```tsx
 import React from "react";
 
 type ButtonProps = {
@@ -8012,7 +8004,7 @@ export const Button = ({
 
 Usage:
 
-```
+```html
 <Button variant="primary">
   Submit
 </Button>
@@ -9354,7 +9346,7 @@ Inside each Node.js microservice, I maintain a configuration provider that manag
 
 For example:
 
-```
+```js
 class ConfigProvider {
   constructor(initialConfig) {
     this.config = initialConfig;
@@ -9603,7 +9595,7 @@ I manage the workflow using a combination of local state and Redux, depending on
 
 For example:
 
-```
+```js
 
 const initialState = {
   currentStep: 1,
@@ -9803,7 +9795,7 @@ I store the latest request ID in the Redux state and update the data only when t
 
 **Example:**
 
-```
+```js
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
@@ -9883,7 +9875,7 @@ I use `AbortController` to cancel previous requests when a new request is trigge
 
 Example using React:
 
-```
+```jsx
 
 import { useEffect, useState } from "react";
 
@@ -9935,7 +9927,7 @@ Whenever `searchTerm` changes, React runs the previous effect's cleanup and abor
 
 Redux Toolkit also supports cancellation through the signal provided to the thunk.
 
-```
+```js
 
 export const fetchUsers = createAsyncThunk(
   "users/fetchUsers",
@@ -9957,7 +9949,7 @@ export const fetchUsers = createAsyncThunk(
 
 You can cancel a dispatched thunk:
 
-```
+```js
 const request = dispatch(fetchUsers(searchTerm));
 
 // Cancel when needed
@@ -10012,7 +10004,7 @@ However, we need to manage loading states, errors, storing responses, and updati
 
 **Example:**
 
-```
+```js
 
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
@@ -10053,7 +10045,7 @@ It reduces boilerplate because it automatically manages:
 
 **Example:**
 
-```
+```js
 
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
@@ -10092,7 +10084,7 @@ export const {
 
 In a React component:
 
-```
+```text
 const { data, isLoading, isError } = useGetUsersQuery();
 ```
 
@@ -10249,7 +10241,7 @@ Some steps may be conditional depending on previous answers.
 
 Example:
 
-```
+```js
 const wizardConfig = [
   {
     id: "personal",
@@ -10292,7 +10284,7 @@ For complex workflows, I prefer `useReducer` for local wizard state or Redux Too
 
 I maintain a clear state structure:
 
-```
+```js
 const initialState = {
   currentStep: "personal",
   formData: {},
@@ -10452,7 +10444,7 @@ It demonstrates:
 
 ## **1. Project structure**
 
-```
+```text
 src/
  ├── components/
  │    ├── Wizard.tsx
@@ -10470,7 +10462,7 @@ src/
 
 ## **2. Define wizard types**
 
-```
+```ts
 
 export type EmploymentType =
   | "salaried"
@@ -10526,7 +10518,7 @@ export const initialState: WizardState = {
 
 This is the central state-management layer.
 
-```
+```ts
 
 import { WizardState, initialState } from "./types";
 
@@ -10609,7 +10601,7 @@ export function wizardReducer(
 
 Instead of hardcoding navigation, define which steps should be displayed based on form data.
 
-```
+```js
 
 import { WizardData, StepId } from "./types";
 
@@ -10644,7 +10636,7 @@ For example:
 
 Each step has its own validation rules.
 
-```
+```js
 
 import { WizardData, StepId } from "./types";
 
@@ -10706,7 +10698,7 @@ export function validateStep(
 
 This is where we combine the reducer, conditional navigation, validation, and API submission.
 
-```
+```tsx
 
 import React, {
   useReducer,
@@ -10927,7 +10919,7 @@ export default function Wizard() {
 
 `EmploymentDetails.tsx`
 
-```
+```jsx
 
 import React from "react";
 
@@ -11667,7 +11659,7 @@ I reviewed the Dockerfile and identified opportunities to improve layer caching.
 
 For example, instead of copying the entire source code before installing dependencies, I separated dependency files from application source code.
 
-```
+```dockerfile
 FROM node:22-alpine AS build
 
 WORKDIR /app

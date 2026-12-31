@@ -15,7 +15,7 @@ btn.click();
 
 **Answer:**
 
-```
+```text
 first
 second
 third

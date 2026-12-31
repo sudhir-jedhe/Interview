@@ -20,3 +20,4 @@ function pickColor() {
   var x = document.getElementById("pick");
   x.style.color = random_color;
 }
+```

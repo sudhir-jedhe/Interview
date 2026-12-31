@@ -300,8 +300,7 @@ obj.f().call({ a: 2 });
 
 ---
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 1; // Access obj.a
@@ -320,9 +319,6 @@ undefined; // obj.e.call({ a: 2 }) - call doesn't affect `this` for arrow functi
 1; // obj.f()() - called again
 1; // obj.f().call({ a: 2 }) - call doesn't affect `this` for arrow functions
 ```
-
-
-</details>
 
 ### Summary of Key Points
 

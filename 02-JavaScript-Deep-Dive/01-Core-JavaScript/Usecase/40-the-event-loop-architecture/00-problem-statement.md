@@ -14,7 +14,7 @@ A long or recursively chaining Promise sequence can completely lock up the brows
 
 The JavaScript event loop prioritizes tasks in a strict order:
 
-```
+```text
   ┌────────────────────────────────────────────────────────┐
   │                   1. Execute Macrotask                 │
   │            (e.g., event handler, setTimeout)           │

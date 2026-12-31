@@ -40,3 +40,4 @@ let mat = [
 
 if (isUpperTriangularMatrix(mat)) document.write("Yes");
 else document.write("No");
+```

@@ -11,8 +11,8 @@
 - [Observer design pattern](Observer%20design%20pattern/) (`2` notes)
 - [Prototype design pattern](Prototype%20design%20pattern/) (`1` notes)
 - [Provider design pattern](Provider%20design%20pattern/) (`1` notes)
-- [Proxy design pattern](Proxy%20design%20pattern/) (`9` notes)
-- [SingletonPattern](SingletonPattern/) (`5` notes)
+- [Proxy design pattern](Proxy%20design%20pattern/README.md) (`9` notes)
+- [SingletonPattern](SingletonPattern/README.md) (`5` notes)
 - [circuitBreaker](circuitBreaker/) (`1` notes)
 
 ## Recommended Sequential Study Order

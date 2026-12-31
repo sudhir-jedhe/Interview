@@ -9,7 +9,7 @@ console.log(div.childNodes.length);
 
 **Answer:**
 
-```
+```text
 2
 ```
 

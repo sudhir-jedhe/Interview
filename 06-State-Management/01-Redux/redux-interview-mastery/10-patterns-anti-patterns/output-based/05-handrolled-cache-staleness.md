@@ -1,6 +1,6 @@
 ## After `createUser` succeeds, does the users list on screen update? Why or why not?
 
-```javascript
+```jsx
 // Hand-rolled Redux, no RTK Query
 const usersSlice = createSlice({
   name: 'users',

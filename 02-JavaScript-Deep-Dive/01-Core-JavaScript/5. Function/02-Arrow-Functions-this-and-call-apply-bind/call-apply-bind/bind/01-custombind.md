@@ -156,7 +156,7 @@ The JavaScript `bind()` method creates a new function with:
 
 **Syntax:**
 
-```
+```js
 const boundFunction = originalFunction.bind(
   thisArg,
   arg1,
@@ -166,7 +166,7 @@ const boundFunction = originalFunction.bind(
 
 Example:
 
-```
+```js
 const employee = {
   name: "Sudhir",
 };
@@ -195,7 +195,7 @@ Here:
 
 Your implementation:
 
-```
+```js
 function myBind(func, thisArg, ...boundArgs) {
   if (typeof func !== "function") {
     throw new TypeError("First argument must be a function");
@@ -213,7 +213,7 @@ Let's first create a version that demonstrates the closure-based behavior withou
 
 ## **3. Custom bind implementation without native bind**
 
-```
+```js
 Function.prototype.myBind = function (thisArg, ...boundArgs) {
   // Step 1: Validate the target function
   if (typeof this !== "function") {
@@ -272,7 +272,7 @@ It is still not a fully specification-compliant native bind polyfill. For exampl
 
 ### **Step 1: Function validation**
 
-```
+```text
 if (typeof this !== "function") {
   throw new TypeError("myBind must be called on a function");
 }
@@ -282,7 +282,7 @@ Because we attach `myBind` to `Function.prototype`, `this` represents the origin
 
 Example:
 
-```
+```js
 function greet() {
   return "Hello";
 }
@@ -294,7 +294,7 @@ Here, `this` inside `myBind` refers to `greet`.
 
 ### **Step 2: Closure**
 
-```
+```js
 const originalFunction = this;
 ```
 
@@ -322,13 +322,13 @@ Can access the captured variables even after myBind() returns.
 
 ### **Step 3: Argument composition**
 
-```
+```js
 const finalArgs = [...boundArgs, ...args];
 ```
 
 Suppose:
 
-```
+```js
 function add(a, b, c) {
   return a + b + c;
 }
@@ -348,13 +348,13 @@ Execution:
 
 Output:
 
-```
+```text
 17
 ```
 
 ### **Step 4: Understanding **`new.target`
 
-```
+```js
 const isConstructorCall = new.target !== undefined;
 ```
 
@@ -362,7 +362,7 @@ This is an important distinction.
 
 Native `bind()` behaves differently when its returned function is invoked using `new`.
 
-```
+```js
 function Employee(name) {
   this.name = name;
 }
@@ -394,7 +394,7 @@ Important interview concept
 
 Consider this example:
 
-```
+```js
 function User(name) {
   this.name = name;
 }
@@ -414,7 +414,7 @@ console.log(userContext.name);
 
 Now consider constructor invocation:
 
-```
+```js
 const user = new BoundUser();
 
 console.log(user.name);
@@ -447,7 +447,7 @@ That is not universally correct.
 
 Native `bind()` stores the supplied `thisArg`. The target function's own `this` semantics determine what happens when it executes.
 
-```
+```js
 "use strict";
 
 function showThis() {
@@ -462,7 +462,7 @@ console.log(boundFunction());
 
 Non-strict example:
 
-```
+```js
 function showThis() {
   return this;
 }
@@ -475,7 +475,7 @@ console.log(boundFunction() === globalThis);
 
 Also remember that arrow functions have lexical `this`. Binding an arrow function cannot change its `this`.
 
-```
+```js
 const employee = {
   name: "Sudhir",
 };
@@ -492,7 +492,7 @@ console.log(boundArrow() === employee);
 
 Consider a legacy JavaScript class used in a React application.
 
-```
+```jsx
 import React from "react";
 
 class EmployeeProfile extends React.Component {

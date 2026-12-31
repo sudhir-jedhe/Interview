@@ -32,3 +32,4 @@ const calculator = {
 //    read() takes two values and saves them as object properties with names a and b respectively.
 //    sum() returns the sum of saved values.
 //    mul() multiplies saved values and returns the result. js
+```

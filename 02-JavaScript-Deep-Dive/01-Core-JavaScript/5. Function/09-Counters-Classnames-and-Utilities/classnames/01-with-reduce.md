@@ -1,6 +1,6 @@
 # With Reduce
 
-```js
+```jsx
 
 function classNames(...classes) {
   // write your code here

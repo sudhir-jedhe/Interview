@@ -90,8 +90,7 @@ const filteredCollection = filter(collection, callback);
 console.log(filteredCollection);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -104,9 +103,6 @@ console.log(filteredCollection);
   hobbies: ["reading", "gaming"]
 }
 ```
-
-
-</details>
 
 ### Summary
 
@@ -689,8 +685,7 @@ These questions focus on common edge cases when implementing recursive utilities
 
 ## **1. Why is **`typeof null === "object"`** important in recursive functions?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is a historical JavaScript behavior. `null` is a primitive value, but JavaScript returns `"object"` when checking its type.
 
@@ -736,13 +731,9 @@ function processObject(value) {
 
 **Interview takeaway:** Always check for `null` before recursively processing an object.
 
-
-</details>
-
 ## **2. Why should arrays be processed separately from plain objects?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because arrays and objects have different structures and behaviors.
 
@@ -812,13 +803,9 @@ function processValue(value) {
 
 **Interview takeaway:** Use `Array.isArray()` before checking for plain objects.
 
-
-</details>
-
 ## **3. What is the difference between **`Object.keys()`** and **`for...in`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both are used to iterate over object properties, but they behave differently.
 
@@ -887,13 +874,9 @@ for (const key in user) {
 
 **Interview takeaway:** Prefer `Object.keys()` or `Object.entries()` when you only need own enumerable string-keyed properties.
 
-
-</details>
-
 ## **4. Why should a **`WeakMap`** be populated before recursion?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because nested objects can reference themselves or other objects that eventually point back to them.
 
@@ -967,13 +950,9 @@ console.log(result.manager === result); // true
 
 **Interview takeaway:** Register an object before processing its children to preserve circular references.
 
-
-</details>
-
 ## **5. Why can **`Date`** objects not be processed like plain objects?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A `Date` object stores its actual date value in internal state, not in ordinary enumerable properties.
 
@@ -1030,13 +1009,9 @@ if (value instanceof Date) {
 
 **Interview takeaway:** Not every JavaScript object is a plain object. Built-in objects may have internal slots that ordinary property iteration cannot access.
 
-
-</details>
-
 ## **6. Why use a **`Symbol`** sentinel instead of **`undefined`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Because `undefined` can be a legitimate value.
 
@@ -1090,13 +1065,9 @@ Comparison:
 
 **Interview takeaway:** Use a unique sentinel to separate application data from internal control flow.
 
-
-</details>
-
 ## **7. What happens when two properties reference the same nested object?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is called a **shared reference** or object aliasing.
 
@@ -1165,13 +1136,9 @@ If we clone the same object separately for each property, we create duplicate ob
 
 **Interview takeaway:** `WeakMap` preserves both circular references and shared object identity.
 
-
-</details>
-
 ## **8. How would you prevent stack overflow with deeply nested input?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 JavaScript recursive functions use the call stack.
 
@@ -1211,9 +1178,6 @@ Possible error:
 ```plaintext
 RangeError: Maximum call stack size exceeded
 ```
-
-
-</details>
 
 ### **Solution: Use an iterative approach**
 
@@ -1265,8 +1229,7 @@ Here, we only need to know whether an object has already been visited. We do not
 
 ## **9. How would you preserve sparse array indexes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 A sparse array contains empty slots.
 
@@ -1345,13 +1308,9 @@ console.log(3 in result); // true
 
 **Interview takeaway:** Decide whether the expected behavior is compact filtering or index-preserving filtering.
 
-
-</details>
-
 ## **10. What should happen when an object becomes empty but is referenced elsewhere?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 This is a subtle problem involving shared references and filtering semantics.
 
@@ -1373,9 +1332,6 @@ Suppose the filtering callback removes `null`.
 After filtering, `shared` becomes empty.
 
 There are two possible design decisions.
-
-
-</details>
 
 ### **Approach A: Remove empty objects everywhere**
 

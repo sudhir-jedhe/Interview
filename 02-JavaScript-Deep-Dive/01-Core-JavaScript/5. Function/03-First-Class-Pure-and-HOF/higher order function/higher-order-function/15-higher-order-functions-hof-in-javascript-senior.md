@@ -252,7 +252,7 @@ Both calculate:
 
 ### **Example 1: Event handler factory**
 
-```javascript
+```jsx
 function UserList() {
   const createClickHandler = (id) => {
     return () => {
@@ -280,7 +280,7 @@ React receives the returned function and executes it when the user clicks.
 
 **Interview distinction:**
 
-```javascript
+```jsx
 <button onClick={handleClick}>
   Click
 </button>
@@ -288,7 +288,7 @@ React receives the returned function and executes it when the user clicks.
 
 Passes a function reference.
 
-```javascript
+```jsx
 <button onClick={handleClick()}>
   Click
 </button>

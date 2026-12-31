@@ -46,7 +46,7 @@ The same option exists on hydrateRoot.
 When to use useId
 The most common use is associating a <label> with its form control for accessibility:
 
-```js
+```jsx
 import { useId } from "react";
 
 function NameField() {
@@ -65,7 +65,7 @@ It is also useful for ARIA attributes such as aria-describedby, aria-labelledby,
 Pairing inputs with aria-describedby and aria-labelledby
 A common useId pattern for accessibility is connecting an input to a hint, an error message, or an external label via aria-describedby or aria-labelledby. Call useId once per component and append suffixes for each related element. This keeps related IDs grouped, saves hook calls, and makes the relationships clear in the markup:
 
-```js
+```jsx
 function PasswordField() {
   const id = useId();
   return (
@@ -107,7 +107,7 @@ There are a few nuances worth correcting or emphasizing.
 
 `useId` is a React hook introduced in React 18. It generates a unique ID associated with a component instance that remains stable across re-renders and supports matching IDs between server rendering and client hydration.
 
-```javascript
+```jsx
 import { useId } from "react";
 
 function NameField() {
@@ -132,7 +132,7 @@ Consider a form containing multiple reusable input components.
 
 Without `useId`, developers might hardcode IDs:
 
-```javascript
+```jsx
 function InputField() {
   return (
     <>
@@ -147,7 +147,7 @@ If you render this component multiple times, you create duplicate HTML IDs.
 
 With `useId`:
 
-```javascript
+```jsx
 function InputField({ label }) {
   const id = useId();
 
@@ -182,7 +182,7 @@ This is a particularly useful real-world example.
 
 Imagine a banking application where a user enters a password. The input has helper text and an error message.
 
-```javascript
+```jsx
 import { useId } from "react";
 
 function PasswordField({ error }) {

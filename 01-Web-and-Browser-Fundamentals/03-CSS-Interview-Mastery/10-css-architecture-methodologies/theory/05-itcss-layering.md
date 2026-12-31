@@ -4,7 +4,7 @@ ITCSS (Harry Roberts) is a way of *ordering* your stylesheets (as files, importe
 
 ## The layers, generic → explicit
 
-```
+```js
 Settings   →  variables, tokens (no CSS output — e.g. custom property definitions)
 Tools      →  mixins/functions (no CSS output — Sass tooling, largely N/A with plain CSS)
 Generic    →  resets, box-sizing, normalize — zero classes, broad element selectors

@@ -283,7 +283,7 @@ configure('dark', { verbose: true }, 'auth', 'analytics');
 
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 **SyntaxError:** `Rest parameter must be last formal parameter`.
 
@@ -291,9 +291,6 @@ configure('dark', { verbose: true }, 'auth', 'analytics');
 
 1. You can **only have one Rest parameter** per function signature.
 2. The Rest parameter **must always be the last argument** because it gathers all remaining arguments into a single array.
-
-
-</details>
 
 ---
 
@@ -316,8 +313,7 @@ console.log(original.skills);
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 'Sudhir'
@@ -327,9 +323,6 @@ console.log(original.skills);
 
 **Explanation:**
 Spread produces a **shallow copy**. Top-level primitive properties like `name` are copied by value, so modifying `copy.name` does not mutate `original`. However, reference types like arrays (`skills`) share the exact same memory reference, so pushing to `copy.skills` modifies `original.skills` as well.
-
-
-</details>
 
 ---
 
@@ -346,8 +339,7 @@ console.log({ ...null, ...undefined });
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 ['H', 'e', 'l', 'l', 'o']
@@ -362,9 +354,6 @@ console.log({ ...null, ...undefined });
 
 * **Array spread (`[...]`)** requires an **iterable** (e.g., String, Array, Set, Map). Strings are iterable, so `'Hello'` expands into characters. Numbers are not iterable, throwing a `TypeError`.
 * **Object spread (`{...}`)** converts values to objects internally (using `Object()`). Strings convert to String objects with indexed properties. Primitive numbers, `null`, and `undefined` convert to objects without enumerable keys, silently evaluating to empty objects without throwing errors.
-
-
-</details>
 
 ---
 
@@ -387,8 +376,7 @@ console.log(config);
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 { port: 8080, host: 'api.domain.com', ssl: false }
@@ -401,9 +389,6 @@ When spreading objects, **last key wins**.
 1. `host: 'internal.local'` is overwritten by `defaults.host` (`'localhost'`).
 2. `'localhost'` is then overwritten by `userConfig.host` (`'api.domain.com'`).
 3. `ssl: true` from `userConfig` is overwritten by the explicit `ssl: false` defined at the very end.
-
-
-</details>
 
 ---
 
@@ -421,8 +406,7 @@ sum(1, 2, 3);
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 true
@@ -435,9 +419,6 @@ true
 
 1. `...args` creates a **real JavaScript Array** with access to array methods like `.reduce()`, `.map()`, `.filter()`.
 2. `arguments` is an **Array-like object** (lacks array methods) and is **not available in arrow functions**. Arrow functions do not bind their own `arguments` binding.
-
-
-</details>
 
 ---
 
@@ -455,8 +436,7 @@ console.log(getMetrics(10));
 
 ```
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```javascript
 { first: 10, second: 0, restLength: 0 }
@@ -471,9 +451,6 @@ console.log(getMetrics(10));
 4. `rest` gathers any remaining elements (index 2 onwards) into an empty array `[]`, which has a `.length` of `0`.
 
 When you combine two objects using the object spread operator (`...`), **the object that is spread later will overwrite the matching keys of the object spread earlier**.
-
-
-</details>
 
 ### Example
 
@@ -494,8 +471,7 @@ console.log(combined);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -506,9 +482,6 @@ console.log(combined);
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 

@@ -5,9 +5,9 @@
 
 ## Sub-Modules
 
-- [DOM](DOM/) (`8` notes)
+- [DOM](DOM/README.md) (`8` notes)
 - [browser-object-model](browser-object-model/) (`2` notes)
-- [document](document/) (`9` notes)
+- [document](document/README.md) (`9` notes)
 - [pages](pages/) (`13` notes)
 - [styles](styles/) (`0` notes)
 - [window](window/) (`2` notes)

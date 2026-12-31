@@ -2,7 +2,7 @@
 
 ## Question 18. In which case the function definition is not hoisted in JavaScript?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 Let's take the following **function expression**
 
@@ -38,6 +38,4 @@ foo = function foo() {
 };
 foo(); // Now foo is defined here
 ```
-
-</details>
 

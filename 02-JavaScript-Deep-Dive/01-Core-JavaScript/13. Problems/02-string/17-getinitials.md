@@ -20,3 +20,4 @@ export const getInitials = (user) => {
   ); // filters out undefined middleName
   return names.map((name) => name.charAt(0)).join(". ") + ".";
 };
+```

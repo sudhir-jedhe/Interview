@@ -110,7 +110,7 @@ console.log(rightSibling ? rightSibling.val : null); // Output: 6 (right sibling
 
 1. **Tree Structure:**
 
-   ```
+   ```text
        1
      /   \
     2     3

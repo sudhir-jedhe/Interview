@@ -12,7 +12,7 @@ Here’s a breakdown of React **class component lifecycle methods** and their eq
 
 - **`useEffect` with an empty dependency array (`[]`)**: This hook is called once after the initial render, similar to `componentDidMount`.
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 
 function Example() {
@@ -35,7 +35,7 @@ function Example() {
 
 - **`useEffect` with specific dependencies**: You can control when the effect runs by specifying dependencies in the dependency array. If any value in the array changes, the effect will run.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 function Example() {
@@ -65,7 +65,7 @@ function Example() {
 
 - **`useEffect` Cleanup**: You can return a cleanup function from `useEffect`, which acts as the equivalent of `componentWillUnmount`. This function will run when the component unmounts or when the dependencies change.
 
-```javascript
+```jsx
 import React, { useEffect } from 'react';
 
 function Example() {
@@ -106,7 +106,7 @@ const MyComponent = React.memo(function MyComponent({ value }) {
 
 - **`useMemo` or `useCallback`**: These hooks can also be used to optimize performance by memoizing values or functions and avoiding unnecessary recalculations/re-creations.
 
-```javascript
+```jsx
 import React, { useMemo } from 'react';
 
 function ExpensiveComponent({ count }) {
@@ -129,7 +129,7 @@ function ExpensiveComponent({ count }) {
 
 - **`useEffect` with props**: If you need to update the state based on props changes, you can use `useEffect` and handle state changes inside it.
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 function Example({ propValue }) {
@@ -153,7 +153,7 @@ function Example({ propValue }) {
 
 - **`useRef` + `useEffect`**: You can achieve similar functionality by using `useRef` to store DOM values before the update, and then using `useEffect` to perform actions after the update.
 
-```javascript
+```jsx
 import React, { useState, useRef, useEffect } from 'react';
 
 function Example() {

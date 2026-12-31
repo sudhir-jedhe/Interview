@@ -1785,7 +1785,7 @@ React does not track changes to `.current` as state updates.
 
 Example:
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function Counter() {
@@ -1816,7 +1816,7 @@ Changing `countRef.current`:
 
 React state behaves differently:
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Counter() {

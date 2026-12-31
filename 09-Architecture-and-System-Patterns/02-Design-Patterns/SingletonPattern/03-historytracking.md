@@ -121,8 +121,7 @@ console.log(historyTracking.getHistory("document", "JavaScript Ultimate Guide"))
 3. **Fetching History**:
    - `getHistory("document", "JavaScript Ultimate Guide")` fetches all historical changes for the service "JavaScript Ultimate Guide" under the `"document"` entity.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 ["Problem 1", "Problem 1, Problem 2", "Problem 3"]
@@ -133,9 +132,6 @@ console.log(historyTracking.getHistory("document", "JavaScript Ultimate Guide"))
 This approach adheres to all three design patterns (Singleton, Factory, and Decorator) while providing a flexible and extendable way to track changes across multiple services under different entities.
 
 To implement a concurrent history tracking system using **Factory**, **Decorator**, **Builder**, **Proxy**, and **Observer** design patterns, we need to break down the requirements and apply each pattern strategically to different parts of the system.
-
-
-</details>
 
 ### **Design Breakdown**
 

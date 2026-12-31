@@ -8,7 +8,7 @@ When building React applications, selecting the right browser storage mechanism 
 
 The browser provides several built-in storage engines, each tailored to specific data shapes, performance profiles, and storage limits:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                       BROWSER LOCAL STORAGE SPECTRUM                        │
 │                                                                             │
@@ -263,7 +263,7 @@ export const OfflineArticleEditor: React.FC = () => {
 
 When a user performs actions while offline (e.g., submitting a form or deleting a record), store those mutations inside an IndexedDB **Sync Queue**.
 
-```
+```text
 [ User Action Offline ] ──► Store Mutation in IndexedDB Sync Queue
                                       │
                                       ▼
@@ -419,7 +419,7 @@ export async function safeSaveData(key: string, data: any) {
 
 In frameworks like Next.js, HTML is pre-rendered on the server where `window` and `localStorage` do **not** exist. Reading `localStorage` during initial rendering causes a **Hydration Mismatch Error** (`Text content does not match server-rendered HTML`).
 
-```
+```html
 Server HTML: <div class="theme-light">...</div>
 Client DOM:  <div class="theme-dark">...</div> ──► HYDRATION MISMATCH ERROR
 

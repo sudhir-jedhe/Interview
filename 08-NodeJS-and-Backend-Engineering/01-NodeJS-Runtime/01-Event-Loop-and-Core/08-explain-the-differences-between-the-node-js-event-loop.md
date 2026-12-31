@@ -7,7 +7,7 @@ While both the **Browser** and **Node.js** use an event loop to execute non-bloc
 
 ## 1. Architectural Difference Overview
 
-```
+```text
    BROWSER EVENT LOOP                       NODE.JS (LIBUV) EVENT LOOP
 ┌─────────────────────────┐               ┌─────────────────────────────────┐
 │     Call Stack (Sync)   │               │   1. Timers Phase               │
@@ -176,7 +176,7 @@ Node.js features a unique function called `process.nextTick()`.
 
 Technically, `process.nextTick()` is **not part of the event loop at all**. Instead, it sits in its own microtask queue managed directly by V8.
 
-```
+```text
 Priority Chain in Node.js:
 [ Synchronous Code ] ──► [ process.nextTick Queue ] ──► [ Promise Microtask Queue ] ──► [ Current Event Loop Phase ]
 
@@ -190,8 +190,7 @@ console.log('Sync main module');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Sync main module
@@ -201,6 +200,4 @@ Promise microtask
 ```
 
 > **Warning:** Recursively calling `process.nextTick()` will completely starve the Event Loop, blocking all phases (Timers, I/O, and Check) from ever executing.
-
-</details>
 

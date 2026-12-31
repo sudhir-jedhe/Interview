@@ -66,3 +66,4 @@ uniqueElementsBy(data, idComparator);
 // [ { id: 0, value: 'a' }, { id: 1, value: 'b' }, { id: 2, value: 'c' } ]
 hasDuplicatesBy(data, idMap); // true
 removeNonUniqueBy(data, idComparator);  // [ { id: 2, value: 'c' } ]
+```

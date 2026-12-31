@@ -8,7 +8,7 @@ Implementing secure JWT authentication with **Refresh Token Rotation (RTR)** req
 
 ### Architecture Overview
 
-```
+```text
 React Client                                Node.js API (Fastify / Express)
      │                                                     │
      │ ── 1. POST /api/auth/login ───────────────────────► │

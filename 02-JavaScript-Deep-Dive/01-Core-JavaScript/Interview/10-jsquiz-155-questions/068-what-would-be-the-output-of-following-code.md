@@ -26,9 +26,7 @@
 3. ["name", "salary", "country", "phoneNo"]
 4. ["name", "salary", "country"]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. ["name", "salary", "country"]
-
-</details>
 

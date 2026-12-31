@@ -11,7 +11,7 @@ To make stacked undo toasts fully accessible under WCAG guidelines:
 
 ### Accessible Architecture Breakdown
 
-```
+```text
 [ARIA Live Container] (aria-live="polite", aria-atomic="false")
     │
     └── [Toast Item 1] (role="status" or role="log")

@@ -4,7 +4,7 @@ The `useSelector()` hook is part of `react-redux` and allows React functional co
 
 Example using `useSelector`:
 
-```javascript
+```jsx
 // src/components/Counter.js
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";

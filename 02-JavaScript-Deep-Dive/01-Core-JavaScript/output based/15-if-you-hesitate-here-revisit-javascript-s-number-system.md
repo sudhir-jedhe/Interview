@@ -1,6 +1,5 @@
 # If You Hesitate Here Revisit Javascript S Number System
 
-
 🧠 𝟭. 𝗪𝗵𝗮𝘁 𝘄𝗶𝗹𝗹 𝘁𝗵𝗶𝘀 𝗹𝗼𝗴? 𝗪𝗵𝘆?
 
 𝘤𝘰𝘯𝘴𝘰𝘭𝘦.𝘭𝘰𝘨(𝘵𝘺𝘱𝘦𝘰𝘧 𝘕𝘢𝘕);
@@ -56,8 +55,7 @@ Here is the breakdown of these classic JavaScript quirks and architecture decisi
 
 ### 1. The `NaN` Paradox
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "number"
@@ -70,15 +68,11 @@ false
 * `typeof NaN === "number"`: In JavaScript (and the IEEE 754 floating-point standard it relies on), `NaN` stands for "Not-a-Number," but it is technically categorized as a numeric data type representing an undefined or unrepresentable mathematical result (like `0 / 0`).
 * `NaN === NaN`: By the same IEEE 754 standard, `NaN` is designed to be unequal to everything, including itself. To safely check if a value is `NaN`, you must use `Number.isNaN(value)`.
 
-
-</details>
-
 ---
 
 ### 2. The Temporal Dead Zone (TDZ)
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ReferenceError: Cannot access 'x' before initialization
@@ -90,15 +84,11 @@ This is the **Temporal Dead Zone (TDZ)** in action. When the engine executes `te
 
 Calling `console.log(x)` before the initialization line catches the variable in the TDZ, crashing the script. It does *not* fall back to the outer `let x = 10` because the inner block has already reserved `x`.
 
-
-</details>
-
 ---
 
 ### 3. Mutating Array Length
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 []
@@ -116,9 +106,6 @@ It becomes dangerous when **multiple variables reference the same array**.
 
 * If you clear it via `arr = []`, you only reassign *that specific variable*. Other references keep the original data.
 * If you clear it via `arr.length = 0`, you mutate the array in memory. *All* references to that array will instantly see an empty array, which can introduce catastrophic side effects if another part of your application still expects the data.
-
-
-</details>
 
 ---
 

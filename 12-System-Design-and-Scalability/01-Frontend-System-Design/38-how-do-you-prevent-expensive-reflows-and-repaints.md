@@ -201,7 +201,7 @@ React itself does not directly trigger browser reflow every time a component ren
 
 Example:
 
-```javascript
+```jsx
 const ProductCard = React.memo(function ProductCard({ product }) {
   return (
     <div className="product-card">

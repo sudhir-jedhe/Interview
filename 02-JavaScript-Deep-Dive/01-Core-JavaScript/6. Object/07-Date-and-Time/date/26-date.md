@@ -19,8 +19,7 @@ Date-related questions are **very common in JavaScript/React interviews** becaus
 Calculate number of days between two dates
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 function getDaysDifference(
@@ -57,9 +56,6 @@ Output:
 ```
 
 ***
-
-
-</details>
 
 # 2. Calculate Age from DOB
 
@@ -1312,7 +1308,7 @@ This formats the same instant using India's timezone without changing the underl
 
 **Scenario:** An event registration page should show the remaining time until registration closes.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Countdown({ targetDate }) {

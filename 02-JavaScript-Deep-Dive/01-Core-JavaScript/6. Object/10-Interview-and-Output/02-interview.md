@@ -111,7 +111,7 @@ When copying objects or arrays in JavaScript, understanding the difference betwe
 - **Shallow Copy:** Copies top-level primitive values by value, but **copies nested objects/arrays by reference**. If you mutate a nested property in the copied object, the original object will also change.
 - **Deep Copy:** Creates a completely independent clone, recursively duplicating **all levels** of nested objects and arrays. Changes made to any nested level of the copy will never affect the original object.
 
-```
+```text
 SHALLOW COPY:
 Original [ { a: 1 }, { nested: { x: 10 } } ]
                  │                │
@@ -834,7 +834,7 @@ A reactive system consists of three main building blocks:
 2. **`track(target, key)`**: Runs inside the Proxy's `get` trap to record which effect depends on which object property.
 3. **`trigger(target, key)`**: Runs inside the Proxy's `set` trap to re-execute all effects that depend on the mutated property.
 
-```
+```text
        READ PROPERTY (get trap)                 MUTATE PROPERTY (set trap)
   ┌─────────────────────────────────┐      ┌──────────────────────────────────┐
   │  track(target, key)             │      │  trigger(target, key)            │
@@ -1224,7 +1224,7 @@ console.log(deepUsers[0].settings.theme);     // "cyberpunk"       ✅ (Independ
 
 ### Memory Layout Comparison
 
-```
+```text
 Original Array: [ Object_A_Ref, Object_B_Ref ]
                      │             │
 Shallow Copy:   [ Object_A_Ref, Object_B_Ref ]  (Shared pointers to identical objects in memory)

@@ -352,7 +352,7 @@ const breadcrumbResolvers = {
 
 ### **Step 2: Create a reusable async breadcrumb label**
 
-```javascript
+```jsx
 import { useQuery } from "@tanstack/react-query";
 
 function AsyncBreadcrumbLabel({
@@ -391,7 +391,7 @@ function AsyncBreadcrumbLabel({
 
 The important change is that only dynamic segments invoke resolvers.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import {
   Link,

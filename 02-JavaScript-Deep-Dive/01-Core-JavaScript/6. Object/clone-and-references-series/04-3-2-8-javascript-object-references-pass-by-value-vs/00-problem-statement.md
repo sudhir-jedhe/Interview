@@ -29,7 +29,7 @@ JavaScript has primitive values and objects.
 
 When you assign a primitive value to another variable, the value is copied.
 
-```
+```js
 let a = 10;
 let b = a;
 
@@ -45,7 +45,7 @@ Each variable has its own value.
 
 When you assign an object to another variable, the reference value is copied.
 
-```
+```js
 const user1 = {
   name: "Sudhir",
   age: 30
@@ -91,7 +91,7 @@ This is one of the most common JavaScript interview questions.
 
 A primitive value is passed to a function by value.
 
-```
+```js
 function updateValue(value) {
   value = 100;
 }
@@ -115,7 +115,7 @@ JavaScript is technically **pass-by-value**, including when objects are passed t
 
 The value copied for an object is its reference value.
 
-```
+```js
 function updateUser(user) {
   user.name = "Rahul";
 }
@@ -137,7 +137,7 @@ Because the parameter and the original variable contain references to the same o
 
 Now consider this example:
 
-```
+```js
 function updateUser(user) {
   user = {
     name: "Rahul"
@@ -177,7 +177,7 @@ JavaScript compares primitives by value and objects by identity.
 
 ### **Primitive comparison**
 
-```
+```js
 console.log(10 === 10);             // true
 console.log("React" === "React");   // true
 console.log(true === true);         // true
@@ -185,7 +185,7 @@ console.log(true === true);         // true
 
 ### **Object comparison**
 
-```
+```js
 const obj1 = { name: "Sudhir" };
 const obj2 = { name: "Sudhir" };
 
@@ -194,7 +194,7 @@ console.log(obj1 === obj2); // false
 
 Although the properties are identical, they are two different objects.
 
-```
+```js
 const obj1 = { name: "Sudhir" };
 const obj2 = obj1;
 
@@ -205,7 +205,7 @@ Both variables refer to the same object.
 
 ### **Array comparison**
 
-```
+```js
 const arr1 = [1, 2, 3];
 const arr2 = [1, 2, 3];
 
@@ -232,7 +232,7 @@ Referential equality means checking whether two object references identify the s
 
 Example:
 
-```
+```js
 const user1 = {
   name: "Sudhir"
 };
@@ -254,7 +254,7 @@ This concept is heavily used in React performance optimization.
 
 ### **Practical example**
 
-```
+```js
 const user = {
   name: "Sudhir"
 };
@@ -278,7 +278,7 @@ It does not recursively compare nested objects.
 
 Example:
 
-```
+```js
 const obj1 = {
   name: "Sudhir",
   address: {
@@ -306,7 +306,7 @@ Therefore, the objects are not shallowly equal.
 
 ### **Another example**
 
-```
+```js
 const address = {
   city: "Pune"
 };
@@ -328,7 +328,7 @@ The top-level properties have equal values or references, so these objects are s
 
 ### **Simple shallow comparison implementation**
 
-```
+```js
 function shallowEqual(obj1, obj2) {
   if (Object.is(obj1, obj2)) {
     return true;
@@ -365,7 +365,7 @@ function shallowEqual(obj1, obj2) {
 
 Test:
 
-```
+```js
 const a = {
   name: "Sudhir",
   address: {
@@ -412,7 +412,7 @@ Let's understand each one with practical examples.
 
 ### **Without React.memo()**
 
-```
+```jsx
 import { useState } from "react";
 
 function UserProfile({ name }) {
@@ -440,7 +440,7 @@ Every time the parent renders, `UserProfile` renders again.
 
 ### **With React.memo()**
 
-```
+```jsx
 import React, { useState } from "react";
 
 const UserProfile = React.memo(function UserProfile({ name }) {
@@ -495,7 +495,7 @@ This is a very important interview scenario.
 
 Consider:
 
-```
+```jsx
 import React, { useState } from "react";
 
 const UserProfile = React.memo(function UserProfile({ user }) {
@@ -523,13 +523,13 @@ Question: Why does `UserProfile` render again even though its data is unchanged?
 
 Because this expression creates a new object on every parent render:
 
-```
+```text
 { name: "Sudhir" }
 ```
 
 Previous and next props have different references.
 
-```
+```js
 const previous = { name: "Sudhir" };
 const next = { name: "Sudhir" };
 
@@ -540,7 +540,7 @@ Therefore, React.memo's shallow comparison detects a changed prop.
 
 ### **Solution: useMemo()**
 
-```
+```jsx
 import React, { useMemo, useState } from "react";
 
 const UserProfile = React.memo(function UserProfile({ user }) {
@@ -580,7 +580,7 @@ Now the same memoized object reference is reused across renders while its depend
 
 Syntax:
 
-```
+```js
 const memoizedValue = useMemo(() => {
   return calculateSomething();
 }, [dependencies]);
@@ -590,7 +590,7 @@ const memoizedValue = useMemo(() => {
 
 Imagine you have 10,000 transactions.
 
-```
+```jsx
 import { useMemo, useState } from "react";
 
 function TransactionList({ transactions }) {
@@ -633,7 +633,7 @@ If an unrelated state changes, React can reuse the memoized result.
 
 ### **Another useMemo() scenario: Stable object reference**
 
-```
+```js
 const options = useMemo(() => {
   return {
     sortBy: "date",
@@ -652,7 +652,7 @@ Every time a function component executes, a function declared inside it is gener
 
 Example:
 
-```
+```jsx
 function App() {
   const handleClick = () => {
     console.log("Clicked");
@@ -664,7 +664,7 @@ function App() {
 
 When `App` renders again, a new `handleClick` function is created.
 
-```
+```js
 const fn1 = () => console.log("Hello");
 const fn2 = () => console.log("Hello");
 
@@ -673,7 +673,7 @@ console.log(fn1 === fn2); // false
 
 ### **Problem with React.memo()**
 
-```
+```jsx
 import React, { useState } from "react";
 
 const Child = React.memo(function Child({ onClick }) {
@@ -707,7 +707,7 @@ React.memo detects a changed function prop and renders the child again.
 
 ### **Solution: useCallback()**
 
-```
+```jsx
 import React, { useCallback, useState } from "react";
 
 const Child = React.memo(function Child({ onClick }) {
@@ -739,7 +739,7 @@ Now React can reuse the callback reference while dependencies remain unchanged.
 
 Syntax:
 
-```
+```js
 const memoizedFunction = useCallback(() => {
   // Function logic
 }, [dependencies]);
@@ -756,13 +756,13 @@ const memoizedFunction = useCallback(() => {
 
 Important relationship:
 
-```
+```text
 useCallback(fn, dependencies);
 ```
 
 is conceptually equivalent to:
 
-```
+```js
 useMemo(() => fn, dependencies);
 ```
 
@@ -772,7 +772,7 @@ This is another common senior React interview question.
 
 Consider:
 
-```
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

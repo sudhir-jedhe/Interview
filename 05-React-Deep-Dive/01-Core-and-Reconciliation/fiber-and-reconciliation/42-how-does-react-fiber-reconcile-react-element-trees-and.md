@@ -26,7 +26,7 @@ React maintains two trees in memory at all times:
 
 When a render finishes, React flips the root pointer: `workInProgress` becomes `current`.
 
-```
+```text
                 ┌──────────────────────────────┐
                 │        FiberRootNode         │
                 └──────────────┬───────────────┘
@@ -48,7 +48,7 @@ When a render finishes, React flips the root pointer: `workInProgress` becomes `
 
 React splits the lifecycle into an asynchronous **Render Phase** and a synchronous **Commit Phase**.
 
-```
+```text
 [Trigger (setState/Props)]
            │
            ▼

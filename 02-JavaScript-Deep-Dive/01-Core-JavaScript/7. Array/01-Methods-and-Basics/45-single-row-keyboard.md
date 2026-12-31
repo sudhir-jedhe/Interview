@@ -20,8 +20,7 @@ You start with your finger at the first key (index `0`), and to type a string `w
 4. **Final Answer**:
    - The result is the total sum of all the time taken for each finger movement to type the word.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```typescript
 function calculateTime(keyboard: string, word: string): number {
@@ -44,9 +43,6 @@ function calculateTime(keyboard: string, word: string): number {
   return ans; // Return the total time
 }
 ```
-
-
-</details>
 
 ### Explanation
 

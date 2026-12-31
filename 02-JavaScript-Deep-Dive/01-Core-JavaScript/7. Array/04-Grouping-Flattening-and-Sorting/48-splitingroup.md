@@ -381,8 +381,7 @@ i = 6
 
 `slice(6, 9)` → `[70]`
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 [
@@ -391,9 +390,6 @@ i = 6
   [70]
 ]
 ```
-
-
-</details>
 
 ## **8. Complexity analysis**
 
@@ -440,7 +436,7 @@ Additional considerations:
 
 Suppose an API returns 12 products, and the UI should display 4 products per row.
 
-```javascript
+```jsx
 function ProductGrid({ products }) {
     const rows = splitArrayIntoGroups(products, 4);
 

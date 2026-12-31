@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[debounce-and-throttle/](debounce-and-throttle/)
+[debounce-and-throttle/](debounce-and-throttle/README.md)
 
 ## Study Sequence
 

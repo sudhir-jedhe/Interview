@@ -13,13 +13,13 @@
 - [backTracking](backTracking/) (`2` notes)
 - [breadth-first-search](breadth-first-search/) (`3` notes)
 - [depth-first-search](depth-first-search/) (`2` notes)
-- [dsa-with-javascript-course-master](dsa-with-javascript-course-master/) (`43` notes)
+- [dsa-with-javascript-course-master](dsa-with-javascript-course-master/README.md) (`43` notes)
 - [graph](graph/) (`2` notes)
-- [linkedList](linkedList/) (`23` notes)
+- [linkedList](linkedList/README.md) (`23` notes)
 - [recursive](recursive/) (`2` notes)
-- [searching](searching/) (`7` notes)
+- [searching](searching/README.md) (`7` notes)
 - [sorting](sorting/) (`15` notes)
-- [stack](stack/) (`14` notes)
+- [stack](stack/README.md) (`14` notes)
 
 ## Recommended Sequential Study Order
 

@@ -171,7 +171,7 @@ Final result: `10`.
 
 For example, in React:
 
-```javascript
+```jsx
 function VolumeControl() {
   const [volume, setVolume] = React.useState(50);
 

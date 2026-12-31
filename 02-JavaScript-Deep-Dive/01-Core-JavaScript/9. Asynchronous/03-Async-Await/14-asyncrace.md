@@ -92,7 +92,7 @@ const async3 = (callback) => {
 
 The `race()` function will return the first result to complete. Since `async2` completes in 100ms, the output will be:
 
-```
+```text
 2
 ```
 

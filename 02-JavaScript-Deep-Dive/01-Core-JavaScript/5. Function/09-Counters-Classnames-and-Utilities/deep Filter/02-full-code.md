@@ -71,8 +71,7 @@ const filteredCollection = filter(collection, callback);
 console.log(filteredCollection);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -85,9 +84,6 @@ console.log(filteredCollection);
   hobbies: ["reading", "gaming"]
 }
 ```
-
-
-</details>
 
 ### Explanation
 

@@ -19,8 +19,7 @@ console.log(
 console.log(input.value);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Sudhir
@@ -30,7 +29,4 @@ Sudhir
 Initially both are the same.
 
 ***
-
-
-</details>
 

@@ -18,7 +18,7 @@ CSS Modules provide local scope for CSS class names instead of making every clas
 
 `Button.jsx`
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -104,7 +104,7 @@ CSS Modules automatically generate unique class names to prevent naming conflict
 
 `Button.jsx`
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button() {

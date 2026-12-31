@@ -16,7 +16,7 @@ for (var i = 0; i < 5; i++) {
 
 **Output**:
 
-```
+```text
 5
 5
 5
@@ -50,7 +50,7 @@ func[3]();
 
 **Output**:
 
-```
+```text
 5
 ```
 
@@ -81,7 +81,7 @@ console.log(b);
 
 **Output**:
 
-```
+```text
 5
 ```
 
@@ -166,7 +166,7 @@ alert(s(3)(4)(5)); // 12
 
 **Output**:
 
-```
+```text
 1
 ```
 
@@ -229,7 +229,7 @@ alert(fnRes2()); // 3
 
 **Output**:
 
-```
+```text
 2
 3
 2

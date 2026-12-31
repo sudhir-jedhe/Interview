@@ -99,17 +99,13 @@ const arr2 = [4, 5, 6];
 console.log(customConcat(arr1, arr2));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5, 6]
 ```
 
 ***
-
-
-</details>
 
 ## Support Multiple Arrays
 
@@ -135,17 +131,13 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3, 4, 5, 6]
 ```
 
 ***
-
-
-</details>
 
 ## Equivalent Using Spread
 
@@ -187,8 +179,7 @@ cloned[0].name = "John";
 console.log(users[0].name);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 John
@@ -207,9 +198,6 @@ true
 ```
 
 ***
-
-
-</details>
 
 ## Deep Concat (Clone Objects While Merging)
 
@@ -246,8 +234,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Pune
@@ -256,9 +243,6 @@ Pune
 ✅ Deep copy created.
 
 ***
-
-
-</details>
 
 ## React Example
 

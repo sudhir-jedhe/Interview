@@ -29,9 +29,7 @@
 3. Total amount left in account: 3600 Total amount left in account: 3300
 4. Total amount left in account: 5600 Total amount left in account: 5600
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. Total amount left in account: 5600 Total amount left in account: 5300
-
-</details>
 

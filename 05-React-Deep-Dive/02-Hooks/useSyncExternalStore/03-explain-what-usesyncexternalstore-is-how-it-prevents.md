@@ -6,7 +6,7 @@
 
 **Tearing** is a visual inconsistency where different components in the same tree render data from different versions of the same external store during a single render pass.
 
-```
+```text
 Time ────►
 [Component A renders] ────► Reads store = "Value 1"
           │

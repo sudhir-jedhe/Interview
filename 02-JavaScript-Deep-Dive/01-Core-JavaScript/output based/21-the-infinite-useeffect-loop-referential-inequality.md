@@ -11,7 +11,7 @@ Here is a masterclass batch of the most notorious **React anti-patterns and `use
 ❌ **The Bug:**
 You pass an object or array as a dependency to `useEffect`. The effect runs, triggers a state update, the component re-renders, and the browser crashes from an infinite loop.
 
-```javascript
+```jsx
 function UserProfile({ userId }) {
   const [user, setUser] = useState(null);
 
@@ -35,7 +35,7 @@ function UserProfile({ userId }) {
 ✅ **The Fix:**
 Move static objects **outside** the component, or memoize them using `useMemo` so their memory reference stays perfectly stable across renders.
 
-```javascript
+```jsx
 // Fix 1: If it doesn't depend on component scope, move it outside!
 const fetchOptions = { method: 'GET', headers: { token: "123" } };
 
@@ -60,7 +60,7 @@ function UserProfile({ userId }) {
 ❌ **The Bug:**
 You set up an event listener or an interval inside a `useEffect` that runs only once on mount. When the callback fires, it uses the state variable, but the state is permanently stuck at its initial value.
 
-```javascript
+```jsx
 function Timer() {
   const [count, setCount] = useState(0);
 
@@ -81,7 +81,7 @@ function Timer() {
 ✅ **The Fix:**
 Use the **functional state updater** pattern. This bypasses the closure entirely by asking React to inject the most up-to-date state at the exact moment the update runs.
 
-```javascript
+```jsx
 function Timer() {
   const [count, setCount] = useState(0);
 

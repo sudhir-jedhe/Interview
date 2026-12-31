@@ -27,7 +27,7 @@ export default ThemeContext;
 
 In a higher-level component (like `App.js`), use the `Context.Provider` to wrap the components that need access to the context and pass down the value to be shared.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 import ThemeContext from "./ThemeContext";
 import ThemedComponent from "./ThemedComponent";
@@ -61,7 +61,7 @@ export default App;
 
 Inside a child component, you can use the `useContext` hook to access the context value.
 
-```javascript
+```jsx
 import React, { useContext } from "react";
 import ThemeContext from "./ThemeContext";
 
@@ -91,7 +91,7 @@ export default ThemedComponent;
 
 ### Example of Full Code
 
-```javascript
+```jsx
 // ThemeContext.js
 import React, { createContext, useState } from "react";
 
@@ -131,7 +131,7 @@ function App() {
 export default App;
 ```
 
-```javascript
+```jsx
 // ThemedComponent.js
 import React, { useContext } from "react";
 import ThemeContext from "./ThemeContext";

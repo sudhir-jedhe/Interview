@@ -96,8 +96,7 @@ const apis = [
 ];
 ```
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 API call failed: Error: Request timed out for https://invalid-api.example.com
@@ -108,6 +107,4 @@ Data from all APIs: [
 ```
 
 This implementation is robust, handles edge cases, and can be adapted further as needed.
-
-</details>
 

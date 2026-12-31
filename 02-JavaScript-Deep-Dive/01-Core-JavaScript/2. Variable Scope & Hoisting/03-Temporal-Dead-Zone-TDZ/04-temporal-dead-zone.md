@@ -400,7 +400,7 @@ Let's connect these concepts and correct a few technical inaccuracies.
 
 The TDZ is the period between entering a lexical scope and initializing a lexical binding declared with `let`, `const`, or `class`.
 
-```
+```js
 {
   // TDZ starts for userName
 
@@ -446,7 +446,7 @@ TDZ ends for each initialized binding
 
 ### **Example: All three declaration types**
 
-```
+```js
 console.log(greet());
 console.log(age);
 console.log(name);
@@ -461,7 +461,7 @@ let name = "Alex";
 
 Output:
 
-```
+```text
 Hello!
 undefined
 ReferenceError: Cannot access 'name' before initialization
@@ -481,7 +481,7 @@ The third statement throws, so execution of this script does not reach the later
 
 This example is particularly useful in senior interviews.
 
-```
+```js
 let value = "Global Value";
 
 function example() {
@@ -495,7 +495,7 @@ example();
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'value' before initialization
 ```
 
@@ -516,7 +516,7 @@ This distinction is essential.
 
 ### **A. Function declaration**
 
-```
+```js
 console.log(greet());
 
 function greet() {
@@ -526,7 +526,7 @@ function greet() {
 
 Output:
 
-```
+```text
 Hello
 ```
 
@@ -534,7 +534,7 @@ The function declaration is initialized during the relevant scope setup, making 
 
 ### **B. Function expression using **`var`
 
-```
+```js
 console.log(sayHi);
 
 var sayHi = function () {
@@ -544,7 +544,7 @@ var sayHi = function () {
 
 Output:
 
-```
+```text
 undefined
 ```
 
@@ -552,7 +552,7 @@ The variable is initialized to `undefined`; the function expression is assigned 
 
 ### **C. Arrow function using **`let`
 
-```
+```js
 console.log(sayHello);
 
 let sayHello = () => "Hello";
@@ -560,7 +560,7 @@ let sayHello = () => "Hello";
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'sayHello' before initialization
 ```
 
@@ -579,7 +579,7 @@ The function expression or arrow function does not receive special function-decl
 
 This is a classic JavaScript output-based interview question.
 
-```
+```js
 console.log(typeof myItem);
 
 var myItem = "Shirt";
@@ -593,7 +593,7 @@ console.log(typeof myItem);
 
 Output:
 
-```
+```js
 function
 string
 ```
@@ -634,7 +634,7 @@ Your notes raise an interesting question: Why not initialize `const` to `undefin
 
 Because `const` requires an initial value and does not allow reassignment.
 
-```
+```js
 const amount = 1000;
 
 amount = 2000; // TypeError
@@ -652,7 +652,7 @@ This is a useful conceptual explanation, but avoid claiming that this is the onl
 
 Also remember: `const` prevents reassignment of the binding, not mutation of an object referenced by that binding.
 
-```
+```js
 const account = { balance: 1000 };
 
 account.balance = 2000; // Allowed
@@ -664,7 +664,7 @@ account = {}; // TypeError
 
 ### **Scenario A: Closure execution timing**
 
-```
+```js
 function printValue() {
   console.log(value);
 }
@@ -676,7 +676,7 @@ printValue();
 
 Output:
 
-```
+```text
 42
 ```
 
@@ -684,7 +684,7 @@ The closure executes after initialization.
 
 ### **Scenario B: Closure executed during TDZ**
 
-```
+```js
 {
   function printValue() {
     console.log(value);
@@ -698,7 +698,7 @@ The closure executes after initialization.
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -706,7 +706,7 @@ The closure accesses the binding while it is uninitialized.
 
 ### **Scenario C: Default parameter and TDZ**
 
-```
+```js
 function calculate(a = b, b = 10) {
   return a + b;
 }
@@ -716,7 +716,7 @@ calculate();
 
 Output:
 
-```
+```text
 ReferenceError
 ```
 
@@ -724,7 +724,7 @@ Default parameter initializers are evaluated from left to right. While evaluatin
 
 Reverse the dependency:
 
-```
+```js
 function calculate(a = 10, b = a) {
   return a + b;
 }
@@ -736,7 +736,7 @@ console.log(calculate()); // 20
 
 Your notes include this example:
 
-```
+```js
 let a = 100;
 
 function example(x = a) {
@@ -755,7 +755,7 @@ This is a particularly good senior-level distinction.
 
 ### **Scenario E: **`typeof`** and TDZ**
 
-```
+```js
 console.log(typeof missing); // "undefined"
 
 {
@@ -798,7 +798,7 @@ Yes. Class declarations are lexical bindings and remain uninitialized until clas
 
 **Q5. Why does this throw an error?**
 
-```
+```js
 let x = 10;
 
 {

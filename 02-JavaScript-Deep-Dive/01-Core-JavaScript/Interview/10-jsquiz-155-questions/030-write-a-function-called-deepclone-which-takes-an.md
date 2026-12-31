@@ -6,7 +6,7 @@
 var newObject = deepClone(obj);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 ```javascript
 function deepClone(object) {
@@ -39,6 +39,4 @@ var personalDetail = {
 ```
 
 So when we do deep clone then we should copy every property (including the nested object).
-
-</details>
 

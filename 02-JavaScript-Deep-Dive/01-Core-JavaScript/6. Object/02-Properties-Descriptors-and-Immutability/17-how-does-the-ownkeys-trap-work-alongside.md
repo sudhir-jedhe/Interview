@@ -6,7 +6,7 @@ Instead, it executes a standardized **two-phase protocol** combining `ownKeys` a
 
 ### The Two-Phase Engine Protocol
 
-```
+```text
 Step 1: Discover Keys                       Step 2: Filter & Read
 ┌───────────────────────────┐               ┌──────────────────────────────────────────────┐
 │        ownKeys()          │               │         getOwnPropertyDescriptor()           │

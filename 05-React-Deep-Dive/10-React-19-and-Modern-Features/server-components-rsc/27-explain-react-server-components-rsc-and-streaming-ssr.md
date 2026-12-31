@@ -2,7 +2,7 @@
 
 In standard Server-Side Rendering (SSR), the browser and server execute an "all-or-nothing" waterfall:
 
-```
+```text
 [Server] Fetch ALL Data ──▶ Render ALL HTML ──▶ [Browser] Download ALL JS ──▶ Hydrate ALL Components
 
 ```
@@ -20,7 +20,7 @@ This architecture introduces four major performance bottlenecks:
 
 Streaming SSR breaks the server rendering and hydration pipeline into independent chunks using HTTP chunked transfer encoding (`Transfer-Encoding: chunked`) and React `<Suspense>`.
 
-```
+```text
 Server                                              Browser
   │                                                    │
   ├── 1. Stream instant shell HTML (Navbar, Layout) ──▶│ (Renders immediately: Fast TTFB/FCP)

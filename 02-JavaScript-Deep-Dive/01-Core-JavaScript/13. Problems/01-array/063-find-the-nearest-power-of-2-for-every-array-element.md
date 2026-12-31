@@ -39,3 +39,4 @@ var N = arr.length;
 nearestPowerOfTwo(arr, N);
 
 // This code is contributed by todaysgaurav
+```

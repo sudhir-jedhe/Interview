@@ -20,7 +20,8 @@ From basic to advanced: test how well you know JavaScript, refresh your knowledg
 | Feel free to use them in a project! 😃 I would *really* appreciate a reference to this repo, I create the questions and explanations (yes I'm sad lol) and the community helps me so much to maintain and improve it! 💪🏼 Thank you and have fun! |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 
-<details><summary><strong> See 20 Available Translations 🇸🇦🇪🇬🇧🇦🇩🇪🇪🇸🇫🇷🇮🇩🇯🇵🇰🇷🇳🇱🇧🇷🇷🇺🇹🇭🇹🇷🇺🇦🇻🇳🇨🇳🇹🇼🇽🇰</strong></summary>
+> **See 20 Available Translations 🇸🇦🇪🇬🇧🇦🇩🇪🇪🇸🇫🇷🇮🇩🇯🇵🇰🇷🇳🇱🇧🇷🇷🇺🇹🇭🇹🇷🇺🇦🇻🇳🇨🇳🇹🇼🇽🇰:**
+
 <p>
 
 - [🇸🇦 العربية](./ar-AR/README_AR.md)
@@ -47,7 +48,6 @@ From basic to advanced: test how well you know JavaScript, refresh your knowledg
 - [🇹🇼 繁體中文](./zh-TW/README_zh-TW.md)
 
 </p>
-</details>
 
 ---
 
@@ -69,7 +69,8 @@ sayHi();
 - C: `ReferenceError` and `21`
 - D: `undefined` and `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -79,7 +80,6 @@ Within the function, we first declare the `name` variable with the `var` keyword
 Variables with the `let` keyword (and `const`) are hoisted, but unlike `var`, don't get <i>initialized</i>. They are not accessible before the line we declare (initialize) them. This is called the "temporal dead zone". When we try to access the variables before they are declared, JavaScript throws a `ReferenceError`.
 
 </p>
-</details>
 
 ---
 
@@ -99,7 +99,8 @@ for (let i = 0; i < 3; i++) {
 - B: `0 1 2` and `3 3 3`
 - C: `3 3 3` and `0 1 2`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -109,7 +110,6 @@ Because of the event queue in JavaScript, the `setTimeout` callback function is 
 In the second loop, the variable `i` was declared using the `let` keyword: variables declared with the `let` (and `const`) keyword are block-scoped (a block is anything between `{ }`). During each iteration, `i` will have a new value, and each value is scoped inside the loop.
 
 </p>
-</details>
 
 ---
 
@@ -133,7 +133,8 @@ console.log(shape.perimeter());
 - C: `20` and `63`
 - D: `NaN` and `63`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -145,7 +146,6 @@ With arrow functions, the `this` keyword refers to its current surrounding scope
 Since there is no value `radius` in the scope of the arrow function, `this.radius` returns `undefined` which, when multiplied by `2 * Math.PI`, results in `NaN`.
 
 </p>
-</details>
 
 ---
 
@@ -160,7 +160,8 @@ Since there is no value `radius` in the scope of the arrow function, `this.radiu
 - B: `false` and `NaN`
 - C: `false` and `false`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -170,7 +171,6 @@ The unary plus tries to convert an operand to a number. `true` is `1`, and `fals
 The string `'Lydia'` is a truthy value. What we're actually asking, is "Is this truthy value falsy?". This returns `false`.
 
 </p>
-</details>
 
 ---
 
@@ -192,7 +192,8 @@ const mouse = {
 - C: `mouse[bird["size"]]` is not valid
 - D: All of them are valid
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -206,7 +207,6 @@ JavaScript interprets (or unboxes) statements. When we use bracket notation, it 
 However, with dot notation, this doesn't happen. `mouse` does not have a key called `bird`, which means that `mouse.bird` is `undefined`. Then, we ask for the `size` using dot notation: `mouse.bird.size`. Since `mouse.bird` is `undefined`, we're actually asking `undefined.size`. This isn't valid, and will throw an error similar to `Cannot read property "size" of undefined`.
 
 </p>
-</details>
 
 ---
 
@@ -227,7 +227,8 @@ console.log(d.greeting);
 - D: `ReferenceError`
 - E: `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -241,7 +242,6 @@ First, variable `c` holds a value to an object. Later, we assign `d` with the sa
 When you change one object, you change all of them.
 
 </p>
-</details>
 
 ---
 
@@ -262,7 +262,8 @@ console.log(b === c);
 - C: `true` `false` `false`
 - D: `false` `true` `true`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -274,7 +275,6 @@ When we use the `==` operator (Equality operator), it only checks whether it has
 However, when we use the `===` operator (Strict equality operator), both value *and* type should be the same. It's not: `new Number()` is not a number, it's an **object**. Both return `false.`
 
 </p>
-</details>
 
 ---
 
@@ -301,7 +301,8 @@ console.log(freddie.colorChange("orange"));
 - C: `green`
 - D: `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -309,7 +310,6 @@ console.log(freddie.colorChange("orange"));
 The `colorChange` function is static. Static methods are designed to live only on the constructor in which they are created, and cannot be passed down to any children or called upon class instances. Since `freddie` is an instance of class Chameleon, the function cannot be called upon it. A `TypeError` is thrown.
 
 </p>
-</details>
 
 ---
 
@@ -325,7 +325,8 @@ console.log(greetign);
 - B: `ReferenceError: greetign is not defined`
 - C: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -340,7 +341,6 @@ It logs the object, because we just created an empty object on the global object
 In order to avoid this, we can use `"use strict"`. This makes sure that you have declared a variable before setting it equal to anything.
 
 </p>
-</details>
 
 ---
 
@@ -359,7 +359,8 @@ bark.animal = "dog";
 - C: `"Woof"` gets logged.
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -369,7 +370,6 @@ This is possible in JavaScript, because functions are objects! (Everything besid
 A function is a special type of object. The code you write yourself isn't the actual function. The function is an object with properties. This property is invocable.
 
 </p>
-</details>
 
 ---
 
@@ -394,7 +394,8 @@ console.log(member.getFullName());
 - C: `Lydia Hallie`
 - D: `undefined` `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -410,7 +411,6 @@ Person.prototype.getFullName = function () {
 ```
 
 </p>
-</details>
 
 ---
 
@@ -434,7 +434,8 @@ console.log(sarah);
 - C: `Person {firstName: "Lydia", lastName: "Hallie"}` and `{}`
 - D: `Person {firstName: "Lydia", lastName: "Hallie"}` and `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -444,7 +445,6 @@ For `sarah`, we didn't use the `new` keyword. When using `new`, `this` refers to
 We said that `this.firstName` equals `"Sarah"` and `this.lastName` equals `"Smith"`. What we actually did, is defining `global.firstName = 'Sarah'` and `global.lastName = 'Smith'`. `sarah` itself is left `undefined`, since we don't return a value from the `Person` function.
 
 </p>
-</details>
 
 ---
 
@@ -455,7 +455,8 @@ We said that `this.firstName` equals `"Sarah"` and `this.lastName` equals `"Smit
 - C: Target > Bubbling > Capturing
 - D: Capturing > Target > Bubbling
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -465,7 +466,6 @@ During the **capturing** phase, the event goes through the ancestor elements dow
 <img src="https://i.imgur.com/N18oRgd.png" width="200">
 
 </p>
-</details>
 
 ---
 
@@ -474,7 +474,8 @@ During the **capturing** phase, the event goes through the ancestor elements dow
 - A: true
 - B: false
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -482,7 +483,6 @@ During the **capturing** phase, the event goes through the ancestor elements dow
 All objects have prototypes, except for the **base object**. The base object is the object created by the user, or an object that is created using the `new` keyword. The base object has access to some methods and properties, such as `.toString`. This is the reason why you can use built-in JavaScript methods! All of such methods are available on the prototype. Although JavaScript can't find it directly on your object, it goes down the prototype chain and finds it there, which makes it accessible for you.
 
 </p>
-</details>
 
 ---
 
@@ -501,7 +501,8 @@ sum(1, "2");
 - C: `"12"`
 - D: `3`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -511,7 +512,6 @@ JavaScript is a **dynamically typed language**: we don't specify what types cert
 In this example, JavaScript converts the number `1` into a string, in order for the function to make sense and return a value. During the addition of a numeric type (`1`) and a string type (`'2'`), the number is treated as a string. We can concatenate strings like `"Hello" + "World"`, so what's happening here is `"1" + "2"` which returns `"12"`.
 
 </p>
-</details>
 
 ---
 
@@ -529,7 +529,8 @@ console.log(number);
 - C: `0` `2` `2`
 - D: `0` `1` `2`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -547,7 +548,6 @@ The **prefix** unary operator `++`:
 This returns `0 2 2`.
 
 </p>
-</details>
 
 ---
 
@@ -570,7 +570,8 @@ getPersonInfo`${person} is ${age} years old`;
 - B: `["", " is ", " years old"]` `"Lydia"` `21`
 - C: `"Lydia"` `["", " is ", " years old"]` `21`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -578,7 +579,6 @@ getPersonInfo`${person} is ${age} years old`;
 If you use tagged template literals, the value of the first argument is always an array of the string values. The remaining arguments get the values of the passed expressions!
 
 </p>
-</details>
 
 ---
 
@@ -602,7 +602,8 @@ checkAge({ age: 18 });
 - B: `You are still an adult.`
 - C: `Hmm.. You don't have an age I guess`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -614,7 +615,6 @@ The two objects that we are comparing don't have that: the object we passed as a
 This is why both `{ age: 18 } === { age: 18 }` and `{ age: 18 } == { age: 18 }` return `false`.
 
 </p>
-</details>
 
 ---
 
@@ -633,7 +633,8 @@ getAge(21);
 - C: `"object"`
 - D: `"NaN"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -641,7 +642,6 @@ getAge(21);
 The rest parameter (`...args`) lets us "collect" all remaining arguments into an array. An array is an object, so `typeof args` returns `"object"`
 
 </p>
-</details>
 
 ---
 
@@ -662,7 +662,8 @@ getAge();
 - C: `ReferenceError`
 - D: `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -670,7 +671,6 @@ getAge();
 With `"use strict"`, you can make sure that you don't accidentally declare global variables. We never declared the variable `age`, and since we use `"use strict"`, it will throw a reference error. If we didn't use `"use strict"`, it would have worked, since the property `age` would have gotten added to the global object.
 
 </p>
-</details>
 
 ---
 
@@ -685,7 +685,8 @@ const sum = eval("10*10+5");
 - C: `TypeError`
 - D: `"10*10+5"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -693,7 +694,6 @@ const sum = eval("10*10+5");
 `eval` evaluates code that's passed as a string. If it's an expression, like in this case, it evaluates the expression. The expression is `10 * 10 + 5`. This returns the number `105`.
 
 </p>
-</details>
 
 ---
 
@@ -708,7 +708,8 @@ sessionStorage.setItem("cool_secret", 123);
 - C: When the user closes the entire browser, not only the tab.
 - D: When the user shuts off their computer.
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -718,7 +719,6 @@ The data stored in `sessionStorage` is removed after closing the *tab*.
 If you used `localStorage`, the data would've been there forever, unless for example `localStorage.clear()` is invoked.
 
 </p>
-</details>
 
 ---
 
@@ -736,7 +736,8 @@ console.log(num);
 - C: `SyntaxError`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -746,7 +747,6 @@ With the `var` keyword, you can declare multiple variables with the same name. T
 You cannot do this with `let` or `const` since they're block-scoped and therefore can't be redeclared.
 
 </p>
-</details>
 
 ---
 
@@ -767,7 +767,8 @@ set.has(1);
 - C: `true` `true` `false` `true`
 - D: `true` `true` `true` `true`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -777,7 +778,6 @@ All object keys (excluding Symbols) are strings under the hood, even if you don'
 It doesn't work that way for a set. There is no `'1'` in our set: `set.has('1')` returns `false`. It has the numeric type `1`, `set.has(1)` returns `true`.
 
 </p>
-</details>
 
 ---
 
@@ -793,7 +793,8 @@ console.log(obj);
 - C: `{ a: "three", b: "two" }`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -801,7 +802,6 @@ console.log(obj);
 If you have two keys with the same name, the key will be replaced. It will still be in its first position, but with the last specified value.
 
 </p>
-</details>
 
 ---
 
@@ -811,7 +811,8 @@ If you have two keys with the same name, the key will be replaced. It will still
 - B: false
 - C: it depends
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -819,7 +820,6 @@ If you have two keys with the same name, the key will be replaced. It will still
 The base execution context is the global execution context: it's what's accessible everywhere in your code.
 
 </p>
-</details>
 
 ---
 
@@ -837,7 +837,8 @@ for (let i = 1; i < 5; i++) {
 - C: `1` `2` `4`
 - D: `1` `3` `4`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -845,7 +846,6 @@ for (let i = 1; i < 5; i++) {
 The `continue` statement skips an iteration if a certain condition returns `true`.
 
 </p>
-</details>
 
 ---
 
@@ -866,7 +866,8 @@ console.log(name.giveLydiaPizza());
 - C: `SyntaxError`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -874,7 +875,6 @@ console.log(name.giveLydiaPizza());
 `String` is a built-in constructor, that we can add properties to. I just added a method to its prototype. Primitive strings are automatically converted into a string object, generated by the string prototype function. So, all strings (string objects) have access to that method!
 
 </p>
-</details>
 
 ---
 
@@ -896,7 +896,8 @@ console.log(a[b]);
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -908,7 +909,6 @@ However, when we stringify an object, it becomes `"[object Object]"`. So what we
 Then, we log `a[b]`, which is actually `a["[object Object]"]`. We just set that to `456`, so it returns `456`.
 
 </p>
-</details>
 
 ---
 
@@ -929,7 +929,8 @@ baz();
 - C: `Second` `First` `Third`
 - D: `Second` `Third` `First`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -961,7 +962,6 @@ This is where an event loop starts to work. An **event loop** looks at the stack
 `bar` gets invoked, `"Second"` gets logged, and it's popped off the stack.
 
 </p>
-</details>
 
 ---
 
@@ -980,7 +980,8 @@ This is where an event loop starts to work. An **event loop** looks at the stack
 - C: `button`
 - D: An array of all nested elements.
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -988,7 +989,6 @@ This is where an event loop starts to work. An **event loop** looks at the stack
 The deepest nested element that caused the event is the target of the event. You can stop bubbling by `event.stopPropagation`
 
 </p>
-</details>
 
 ---
 
@@ -1005,7 +1005,8 @@ The deepest nested element that caused the event is the target of the event. You
 - C: `p`
 - D: `div`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1013,7 +1014,6 @@ The deepest nested element that caused the event is the target of the event. You
 If we click `p`, we see two logs: `p` and `div`. During event propagation, there are 3 phases: capturing, targeting, and bubbling. By default, event handlers are executed in the bubbling phase (unless you set `useCapture` to `true`). It goes from the deepest nested element outwards.
 
 </p>
-</details>
 
 ---
 
@@ -1035,7 +1035,8 @@ console.log(sayHi.bind(person, 21));
 - C: `Lydia is 21` `Lydia is 21`
 - D: `Lydia is 21` `function`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -1045,7 +1046,6 @@ With both, we can pass the object to which we want the `this` keyword to refer t
 `.bind.` returns a *copy* of the function, but with a bound context! It is not executed immediately.
 
 </p>
-</details>
 
 ---
 
@@ -1064,7 +1064,8 @@ console.log(typeof sayHi());
 - C: `"function"`
 - D: `"undefined"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1073,7 +1074,6 @@ The `sayHi` function returns the returned value of the immediately invoked funct
 FYI: `typeof` can return the following list of values: `undefined`, `boolean`, `number`, `bigint`, `string`, `symbol`, `function` and `object`. Note that `typeof null` returns `"object"`.
 
 </p>
-</details>
 
 ---
 
@@ -1093,7 +1093,8 @@ undefined;
 - C: `0`, `''`, `new Boolean(false)`, `undefined`
 - D: All of them are falsy
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1112,7 +1113,6 @@ There are 8 falsy values:
 Function constructors, like `new Number` and `new Boolean` are truthy.
 
 </p>
-</details>
 
 ---
 
@@ -1127,7 +1127,8 @@ console.log(typeof typeof 1);
 - C: `"object"`
 - D: `"undefined"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1136,7 +1137,6 @@ console.log(typeof typeof 1);
 `typeof "number"` returns `"string"`
 
 </p>
-</details>
 
 ---
 
@@ -1153,7 +1153,8 @@ console.log(numbers);
 - C: `[1, 2, 3, empty x 7, 11]`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1165,7 +1166,6 @@ When you set a value to an element in an array that exceeds the length of the ar
 depending on where you run it (it's different for every browser, node, etc.)
 
 </p>
-</details>
 
 ---
 
@@ -1190,7 +1190,8 @@ depending on where you run it (it's different for every browser, node, etc.)
 - C: `1` `1` `2`
 - D: `1` `undefined` `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1202,7 +1203,6 @@ Later, we set this block-scoped variable equal to `1`, and set the value of the 
 Outside of the `catch` block, `x` is still `undefined`, and `y` is `2`. When we want to `console.log(x)` outside of the `catch` block, it returns `undefined`, and `y` returns `2`.
 
 </p>
-</details>
 
 ---
 
@@ -1213,7 +1213,8 @@ Outside of the `catch` block, `x` is still `undefined`, and `y` is `2`. When we 
 - C: trick question! only objects
 - D: number or object
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1225,7 +1226,6 @@ Primitive types are `boolean`, `null`, `undefined`, `bigint`, `number`, `string`
 What differentiates a primitive from an object is that primitives do not have any properties or methods; however, you'll note that `'foo'.toUpperCase()` evaluates to `'FOO'` and does not result in a `TypeError`. This is because when you try to access a property or method on a primitive like a string, JavaScript will implicitly wrap the primitive type using one of the wrapper classes, i.e. `String`, and then immediately discard the wrapper after the expression evaluates. All primitives except for `null` and `undefined` exhibit this behavior.
 
 </p>
-</details>
 
 ---
 
@@ -1248,7 +1248,8 @@ What differentiates a primitive from an object is that primitives do not have an
 - C: `[1, 2, 0, 1, 2, 3]`
 - D: `[1, 2, 6]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1258,7 +1259,6 @@ What differentiates a primitive from an object is that primitives do not have an
 Then, `[1, 2, 0, 1]` is `acc` and `[2, 3]` is `cur`. We concatenate them, and get `[1, 2, 0, 1, 2, 3]`
 
 </p>
-</details>
 
 ---
 
@@ -1275,7 +1275,8 @@ Then, `[1, 2, 0, 1]` is `acc` and `[2, 3]` is `cur`. We concatenate them, and ge
 - C: `false` `true` `true`
 - D: `true` `true` `false`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1287,7 +1288,6 @@ Then, `[1, 2, 0, 1]` is `acc` and `[2, 3]` is `cur`. We concatenate them, and ge
 `1` is truthy. `!1` returns `false`. `!false` returns `true`.
 
 </p>
-</details>
 
 ---
 
@@ -1302,7 +1302,8 @@ setInterval(() => console.log("Hi"), 1000);
 - C: the passed function
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1310,7 +1311,6 @@ setInterval(() => console.log("Hi"), 1000);
 It returns a unique id. This id can be used to clear that interval with the `clearInterval()` function.
 
 </p>
-</details>
 
 ---
 
@@ -1325,7 +1325,8 @@ It returns a unique id. This id can be used to clear that interval with the `cle
 - C: `[[], "Lydia"]`
 - D: `[["L", "y", "d", "i", "a"]]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1333,7 +1334,6 @@ It returns a unique id. This id can be used to clear that interval with the `cle
 A string is an iterable. The spread operator maps every character of an iterable to one element.
 
 </p>
-</details>
 
 ---
 
@@ -1356,7 +1356,8 @@ console.log(gen.next().value);
 - C: `10, 20`
 - D: `0, 10 and 10, 20`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1368,7 +1369,6 @@ First, we initialize the generator function with `i` equal to `10`. We invoke th
 Then, we invoke the function again with the `next()` method. It starts to continue where it stopped previously, still with `i` equal to `10`. Now, it encounters the next `yield` keyword, and yields `i * 2`. `i` is equal to `10`, so it returns `10 * 2`, which is `20`. This results in `10, 20`.
 
 </p>
-</details>
 
 ---
 
@@ -1391,7 +1391,8 @@ Promise.race([firstPromise, secondPromise]).then((res) => console.log(res));
 - C: `"two" "one"`
 - D: `"one" "two"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1399,7 +1400,6 @@ Promise.race([firstPromise, secondPromise]).then((res) => console.log(res));
 When we pass multiple promises to the `Promise.race` method, it resolves/rejects the *first* promise that resolves/rejects. To the `setTimeout` method, we pass a timer: 500ms for the first promise (`firstPromise`), and 100ms for the second promise (`secondPromise`). This means that the `secondPromise` resolves first with the value of `'two'`. `res` now holds the value of `'two'`, which gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -1418,7 +1418,8 @@ console.log(members);
 - C: `[{}]`
 - D: `[{ name: "Lydia" }]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -1438,7 +1439,6 @@ Then, we set the variable `person` equal to `null`.
 We are only modifying the value of the `person` variable, and not the first element in the array, since that element has a different (copied) reference to the object. The first element in `members` still holds its reference to the original object. When we log the `members` array, the first element still holds the value of the object, which gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -1460,7 +1460,8 @@ for (const item in person) {
 - C: `"Lydia", 21`
 - D: `["name", "Lydia"], ["age", 21]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1468,7 +1469,6 @@ for (const item in person) {
 With a `for-in` loop, we can iterate through object keys, in this case `name` and `age`. Under the hood, object keys are strings (if they're not a Symbol). On every loop, we set the value of `item` equal to the current key it’s iterating over. First, `item` is equal to `name`, and gets logged. Then, `item` is equal to `age`, which gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -1483,7 +1483,8 @@ console.log(3 + 4 + "5");
 - C: `12`
 - D: `"12"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1495,7 +1496,6 @@ Operator associativity is the order in which the compiler evaluates the expressi
 `7 + '5'` results in `"75"` because of coercion. JavaScript converts the number `7` into a string, see question 15. We can concatenate two strings using the `+`operator. `"7" + "5"` results in `"75"`.
 
 </p>
-</details>
 
 ---
 
@@ -1510,7 +1510,8 @@ const num = parseInt("7*6", 10);
 - C: `7`
 - D: `NaN`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1520,7 +1521,6 @@ Only the first number in the string is returned. Based on the *radix* (the secon
 `*` is not a valid number. It only parses `"7"` into the decimal `7`. `num` now holds the value of `7`.
 
 </p>
-</details>
 
 ---
 
@@ -1538,7 +1538,8 @@ Only the first number in the string is returned. Based on the *radix* (the secon
 - C: `[undefined, undefined, undefined]`
 - D: `[ 3 x empty ]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1548,7 +1549,6 @@ When mapping over the array, the value of `num` is equal to the element it’s c
 However, we don’t return a value. When we don’t return a value from the function, the function returns `undefined`. For every element in the array, the function block gets called, so for each element we return `undefined`.
 
 </p>
-</details>
 
 ---
 
@@ -1573,7 +1573,8 @@ console.log(person, birthYear);
 - C: `{ name: "Lydia" }, "1998"`
 - D: `{ name: "Sarah" }, "1997"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1585,7 +1586,6 @@ The variable `birthYear` has a reference to the value `"1997"`. The argument `ye
 The value of `person` is an object. The argument `member` has a (copied) reference to the *same* object. When we modify a property of the object `member` has a reference to, the value of `person` will also be modified, since they both have a reference to the same object. `person`'s `name` property is now equal to the value `"Lydia"`
 
 </p>
-</details>
 
 ---
 
@@ -1613,7 +1613,8 @@ sayHi();
 - C: `SyntaxError: can only throw Error objects`
 - D: `Oh no an error: Hello world!`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -1623,7 +1624,6 @@ With the `throw` statement, we can create custom errors. With this statement, yo
 With the `catch` statement, we can specify what to do if an exception is thrown in the `try` block. An exception is thrown: the string `'Hello world!'`. `e` is now equal to that string, which we log. This results in `'Oh an error: Hello world!'`.
 
 </p>
-</details>
 
 ---
 
@@ -1644,7 +1644,8 @@ console.log(myCar.make);
 - C: `ReferenceError`
 - D: `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1654,7 +1655,6 @@ When a constructor function is called with the `new` keyword, it creates an obje
 In this case, the constructor function `Car` explicitly returns a new object with `make` set to `"Maserati"`, which overrides the default behavior. Therefore, when `new Car()` is called, the *returned* object is assigned to `myCar`, resulting in the output being `"Maserati"` when `myCar.make` is accessed.
 
 </p>
-</details>
 
 ---
 
@@ -1674,7 +1674,8 @@ console.log(typeof y);
 - C: `"object", "number"`
 - D: `"number", "undefined"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1693,7 +1694,6 @@ Then, we declare a variable `x` with the value of `y`, which is `10`. Variables 
 However, we created a global variable `y` when setting `y` equal to `10`. This value is accessible anywhere in our code. `y` is defined, and holds a value of type `"number"`. `console.log(typeof y)` returns `"number"`.
 
 </p>
-</details>
 
 ---
 
@@ -1724,7 +1724,8 @@ pet.bark();
 - C: `"Woof I am Mara"`, `undefined`
 - D: `TypeError`, `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1734,7 +1735,6 @@ We can delete properties from objects using the `delete` keyword, also on the pr
 When we try to invoke something that is not a function, a `TypeError` is thrown. In this case `TypeError: pet.bark is not a function`, since `pet.bark` is `undefined`.
 
 </p>
-</details>
 
 ---
 
@@ -1751,7 +1751,8 @@ console.log(set);
 - C: `{1, 1, 2, 3, 4}`
 - D: `{1, 2, 3, 4}`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -1761,7 +1762,6 @@ The `Set` object is a collection of *unique* values: a value can only occur once
 We passed the iterable `[1, 1, 2, 3, 4]` with a duplicate value `1`. Since we cannot have two of the same values in a set, one of them is removed. This results in `{1, 2, 3, 4}`.
 
 </p>
-</details>
 
 ---
 
@@ -1787,7 +1787,8 @@ console.log(myCounter);
 - C: `Error`
 - D: `NaN`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1797,7 +1798,6 @@ An imported module is *read-only*: you cannot modify the imported module. Only t
 When we try to increment the value of `myCounter`, it throws an error: `myCounter` is read-only and cannot be modified.
 
 </p>
-</details>
 
 ---
 
@@ -1816,7 +1816,8 @@ console.log(delete age);
 - C: `true`, `true`
 - D: `undefined`, `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1826,7 +1827,6 @@ The `delete` operator returns a boolean value: `true` on a successful deletion, 
 The `name` variable was declared with a `const` keyword, so its deletion is not successful: `false` is returned. When we set `age` equal to `21`, we actually added a property called `age` to the global object. You can successfully delete properties from objects this way, also the global object, so `delete age` returns `true`.
 
 </p>
-</details>
 
 ---
 
@@ -1844,7 +1844,8 @@ console.log(y);
 - C: `1`
 - D: `[1]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -1868,7 +1869,6 @@ The value of `a` is now `1`, and the value of `b` is now `2`. What we actually d
 This means that the value of `y` is equal to the first value in the array, which is the number `1`. When we log `y`, `1` is returned.
 
 </p>
-</details>
 
 ---
 
@@ -1886,7 +1886,8 @@ console.log(admin);
 - C: `{ admin: true, user: ["Lydia", 21] }`
 - D: `{ admin: true }`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1894,7 +1895,6 @@ console.log(admin);
 It's possible to combine objects using the spread operator `...`. It lets you create copies of the key/value pairs of one object, and add them to another object. In this case, we create copies of the `user` object, and add them to the `admin` object. The `admin` object now contains the copied key/value pairs, which results in `{ admin: true, name: "Lydia", age: 21 }`.
 
 </p>
-</details>
 
 ---
 
@@ -1914,7 +1914,8 @@ console.log(Object.keys(person));
 - C: `{ name: "Lydia"}`, `["name", "age"]`
 - D: `{ name: "Lydia"}`, `["age"]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -1924,7 +1925,6 @@ With the `defineProperty` method, we can add new properties to an object, or mod
 Properties added using the `defineProperty` method are immutable by default. You can override this behavior using the `writable`, `configurable` and `enumerable` properties. This way, the `defineProperty` method gives you a lot more control over the properties you're adding to an object.
 
 </p>
-</details>
 
 ---
 
@@ -1946,7 +1946,8 @@ console.log(data);
 - C: `"["level", "health"]"`
 - D: `"{"username": "lydiahallie", "level":19, "health":90}"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1958,7 +1959,6 @@ If the replacer is an *array*, only the property names included in the array wil
 If the replacer is a *function*, this function gets called on every property in the object you're stringifying. The value returned from this function will be the value of the property when it's added to the JSON string. If the value is `undefined`, this property is excluded from the JSON string.
 
 </p>
-</details>
 
 ---
 
@@ -1982,7 +1982,8 @@ console.log(num2);
 - C: `11`, `11`
 - D: `11`, `12`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -1992,7 +1993,6 @@ The unary operator `++` *first returns* the value of the operand, *then incremen
 `num2` is `10`, since we passed `num1` to the `increasePassedNumber`. `number` is equal to `10`(the value of `num1`). Again, the unary operator `++` *first returns* the value of the operand, *then increments* the value of the operand. The value of `number` is `10`, so `num2` is equal to `10`.
 
 </p>
-</details>
 
 ---
 
@@ -2016,7 +2016,8 @@ multiply(value);
 - C: `20`, `20`, `20`, `40`
 - D: `NaN`, `NaN`, `20`, `40`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2030,7 +2031,6 @@ The third time we invoke multiply, we do pass an argument: the object called `va
 The fourth time, we pass the `value` object again. `x.number` was previously modified to `20`, so `x.number *= 2` logs `40`.
 
 </p>
-</details>
 
 ---
 
@@ -2045,7 +2045,8 @@ The fourth time, we pass the `value` object again. `x.number` was previously mod
 - C: `1` `undefined` and `2` `undefined` and `3` `undefined` and `4` `undefined`
 - D: `1` `2` and `undefined` `3` and `undefined` `4`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -2063,7 +2064,6 @@ If you don't return a value from a function, it returns `undefined`. On the next
 On the fourth call, we again don't return from the callback function. The accumulator is again `undefined`, and the current value is `4`. `undefined` and `4` get logged.
 
 </p>
-</details>
   
 ---
 
@@ -2105,7 +2105,8 @@ class Labrador extends Dog {
 - C: 3
 - D: 4
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2117,7 +2118,6 @@ With the `super` keyword, we call that parent class's constructor with the given
 The `Labrador` class receives two arguments, `name` since it extends `Dog`, and `size` as an extra property on the `Labrador` class. They both need to be passed to the constructor function on `Labrador`, which is done correctly using constructor 2.
 
 </p>
-</details>
 
 ---
 
@@ -2139,7 +2139,8 @@ export const sum = (a, b) => a + b;
 - C: `running sum.js`, `3`, `running index.js`
 - D: `running index.js`, `undefined`, `running sum.js`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2149,7 +2150,6 @@ With the `import` keyword, all imported modules are *pre-parsed*. This means tha
 This is a difference between `require()` in CommonJS and `import`! With `require()`, you can load dependencies on demand while the code is being run. If we had used `require` instead of `import`, `running index.js`, `running sum.js`, `3` would have been logged to the console.
 
 </p>
-</details>
 
 ---
 
@@ -2166,7 +2166,8 @@ console.log(Symbol("foo") === Symbol("foo"));
 - C: `true`, `false`, `true`
 - D: `true`, `true`, `true`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2174,7 +2175,6 @@ console.log(Symbol("foo") === Symbol("foo"));
 Every Symbol is entirely unique. The purpose of the argument passed to the Symbol is to give the Symbol a description. The value of the Symbol is not dependent on the passed argument. As we test equality, we are creating two entirely new symbols: the first `Symbol('foo')`, and the second `Symbol('foo')`. These two values are unique and not equal to each other, `Symbol('foo') === Symbol('foo')` returns `false`.
 
 </p>
-</details>
 
 ---
 
@@ -2191,7 +2191,8 @@ console.log(name.padStart(2));
 - C: `" Lydia Hallie"`, `"Lydia Hallie"` (`"[1x whitespace]Lydia Hallie"`, `"Lydia Hallie"`)
 - D: `"Lydia Hallie"`, `"Lyd"`,
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2201,7 +2202,6 @@ With the `padStart` method, we can add padding to the beginning of a string. The
 If the argument passed to the `padStart` method is smaller than the length of the array, no padding will be added.
 
 </p>
-</details>
 
 ---
 
@@ -2216,7 +2216,8 @@ console.log("🥑" + "💻");
 - C: A string containing their code points
 - D: Error
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2224,7 +2225,6 @@ console.log("🥑" + "💻");
 With the `+` operator, you can concatenate strings. In this case, we are concatenating the string `"🥑"` with the string `"💻"`, resulting in `"🥑💻"`.
 
 </p>
-</details>
 
 ---
 
@@ -2249,7 +2249,8 @@ console.log(/* 2 */); // JavaScript loves you back ❤️
 - C: `game.next().value` and `game.next("Yes").value`
 - D: `game.next.value()` and `game.next.value("Yes")`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2261,7 +2262,6 @@ Every line is executed, until it finds the first `yield` keyword. There is a `yi
 When we call `game.next("Yes").value`, the previous `yield` is replaced with the value of the parameters passed to the `next()` function, `"Yes"` in this case. The value of the variable `answer` is now equal to `"Yes"`. The condition of the if-statement returns `false`, and `JavaScript loves you back ❤️` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -2276,7 +2276,8 @@ console.log(String.raw`Hello\nworld`);
 - C: `Hello\nworld`
 - D: `Hello\n` <br /> &nbsp; &nbsp; &nbsp;`world`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2296,7 +2297,6 @@ With `String.raw`, it would simply ignore the escape and print:
 In this case, the string is `Hello\nworld`, which gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -2316,7 +2316,8 @@ console.log(data);
 - C: `Promise {<pending>}`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2330,7 +2331,6 @@ If we wanted to get access to the resolved value `"I made it"`, we could have us
 This would've logged `"I made it!"`
 
 </p>
-</details>
 
 ---
 
@@ -2350,7 +2350,8 @@ console.log(result);
 - C: `true`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2360,7 +2361,6 @@ The `.push()` method returns the *length* of the new array! Previously, the arra
 The `push` method modifies the original array. If you wanted to return the *array* from the function rather than the *length of the array*, you should have returned `list` after pushing `item` to it.
 
 </p>
-</details>
 
 ---
 
@@ -2382,7 +2382,8 @@ console.log(shape);
 - C: `{ x: 100 }`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2394,7 +2395,6 @@ When we create the variable `shape` and set it equal to the frozen object `box`,
 Since `shape` is frozen, and since the value of `x` is not an object, we cannot modify the property `x`. `x` is still equal to `10`, and `{ x: 10, y: 20 }` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -2411,7 +2411,8 @@ console.log(firstName);
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -2456,7 +2457,6 @@ Whenever Javascript is unable to find a variable within the *current scope*, it 
 - In **NodeJS**, there is no such property on the `global` object, thus attempting to access a non-existent variable will raise a [ReferenceError](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_defined).
 
 </p>
-</details>
 
 ---
 
@@ -2471,7 +2471,8 @@ function sum(a, b) {
 - A: Yes
 - B: No
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2481,7 +2482,6 @@ A pure function is a function that *always* returns the same result, if the same
 The `sum` function always returns the same result. If we pass `1` and `2`, it will *always* return `3` without side effects. If we pass `5` and `10`, it will *always* return `15`, and so on. This is the definition of a pure function.
 
 </p>
-</details>
 
 ---
 
@@ -2512,7 +2512,8 @@ console.log(addFunction(5 * 2));
 - C: `Calculated! 20` `From cache! 20` `From cache! 20`
 - D: `Calculated! 20` `From cache! 20` `Error`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2528,7 +2529,6 @@ The second time, the `cache` object contains the value that gets returned for `1
 The third time, we pass `5 * 2` to the function which gets evaluated to `10`. The `cache` object contains the value that gets returned for `10`. The condition of the if-statement `num in cache` returns `true`, and `'From cache! 20'` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -2551,7 +2551,8 @@ for (let item of myLifeSummedUp) {
 - C: `"☕"` `"💻"` `"🍷"` `"🍫"` and `0` `1` `2` `3`
 - D: `0` `1` `2` `3` and `{0: "☕", 1: "💻", 2: "🍷", 3: "🍫"}`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2565,7 +2566,6 @@ Where the keys are the enumerable properties. `0` `1` `2` `3` get logged.
 With a *for-of* loop, we can iterate over **iterables**. An array is an iterable. When we iterate over the array, the variable "item" is equal to the element it's currently iterating over, `"☕"` `"💻"` `"🍷"` `"🍫"` get logged.
 
 </p>
-</details>
 
 ---
 
@@ -2581,7 +2581,8 @@ console.log(list);
 - C: `[3, 2, 0.5]`
 - D: `[1, 1, 1]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2591,7 +2592,6 @@ Array elements can hold any value. Numbers, strings, objects, other arrays, null
 The element will be equal to the returned value. `1 + 2` returns `3`, `1 * 2` returns `2`, and `1 / 2` returns `0.5`.
 
 </p>
-</details>
 
 ---
 
@@ -2610,7 +2610,8 @@ console.log(sayHi());
 - C: `Hi there, null`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2624,7 +2625,6 @@ In ES6, we can overwrite this default `undefined` value with default parameters.
 In this case, if we didn't pass a value or if we passed `undefined`, `name` would always be equal to the string `Lydia`
 
 </p>
-</details>
 
 ---
 
@@ -2653,7 +2653,8 @@ setTimeout(() => {
 - C: `"😍"` and `"😎"`
 - D: `"😎"` and `"😎"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2663,7 +2664,6 @@ The value of the `this` keyword is dependent on where you use it. In a **method*
 With the `call` method, we can change the object to which the `this` keyword refers. In **functions**, the `this` keyword refers to the *the object that the function belongs to*. We declared the `setTimeout` function on the *global object*, so within the `setTimeout` function, the `this` keyword refers to the *global object*. On the global object, there is a variable called *status* with the value of `"😎"`. When logging `this.status`, `"😎"` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -2686,7 +2686,8 @@ console.log(person);
 - C: `{ name: "Lydia", age: 21, city: undefined }`
 - D: `"Amsterdam"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2700,7 +2701,6 @@ Then, we set `city` equal to the string `"Amsterdam"`. This doesn't change the p
 When logging the `person` object, the unmodified object gets returned.
 
 </p>
-</details>
 
 ---
 
@@ -2725,7 +2725,8 @@ console.log(checkAge(21));
 - C: `ReferenceError`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2733,7 +2734,6 @@ console.log(checkAge(21));
 Variables with the `const` and `let` keywords are *block-scoped*. A block is anything between curly brackets (`{ }`). In this case, the curly brackets of the if/else statements. You cannot reference a variable outside of the block it's declared in, a ReferenceError gets thrown.
 
 </p>
-</details>
 
 ---
 
@@ -2750,7 +2750,8 @@ fetch("https://www.website.com/api/user/1")
 - C: The result of the callback in the previous `.then()`.
 - D: It would always be undefined.
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2758,7 +2759,6 @@ fetch("https://www.website.com/api/user/1")
 The value of `res` in the second `.then` is equal to the returned value of the previous `.then`. You can keep chaining `.then`s like this, where the value is passed to the next handler.
 
 </p>
-</details>
 
 ---
 
@@ -2775,7 +2775,8 @@ function getName(name) {
 - C: `new Boolean(name)`
 - D: `name.length`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2789,7 +2790,6 @@ By setting `hasName` equal to `name`, you set `hasName` equal to whatever value 
 `name.length` returns the length of the passed argument, not whether it's `true`.
 
 </p>
-</details>
 
 ---
 
@@ -2804,7 +2804,8 @@ console.log("I want pizza"[0]);
 - C: `SyntaxError`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2814,7 +2815,6 @@ In order to get a character at a specific index of a string, you can use bracket
 Note that this method is not supported in IE7 and below. In that case, use `.charAt()`.
 
 </p>
-</details>
 
 ---
 
@@ -2833,7 +2833,8 @@ sum(10);
 - C: `ReferenceError`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -2843,7 +2844,6 @@ You can set a default parameter's value equal to another parameter of the functi
 If you're trying to set a default parameter's value equal to a parameter that is defined *after* (to the right), the parameter's value hasn't been initialized yet, which will throw an error.
 
 </p>
-</details>
 
 ---
 
@@ -2865,7 +2865,8 @@ console.log(data);
 - C: `{ default: "Hello world", name: "Lydia" }`
 - D: Global object of `module.js`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -2875,7 +2876,6 @@ With the `import * as name` syntax, we import *all exports* from the `module.js`
 The `data` object has a `default` property for the default export, other properties have the names of the named exports and their corresponding values.
 
 </p>
-</details>
 
 ---
 
@@ -2897,7 +2897,8 @@ console.log(typeof member);
 - C: `"object"`
 - D: `"string"`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -2913,7 +2914,6 @@ function Person(name) {
 Calling a function constructor with `new` results in the creation of an instance of `Person`, `typeof` keyword returns `"object"` for an instance. `typeof member` returns `"object"`.
 
 </p>
-</details>
 
 ---
 
@@ -2930,7 +2930,8 @@ console.log(newList.push(5));
 - C: `[1, 2, 3, 4]`
 - D: `Error`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -2940,7 +2941,6 @@ The `.push` method returns the *new length* of the array, not the array itself! 
 Then, we try to use the `.push` method on `newList`. Since `newList` is the numerical value `4`, we cannot use the `.push` method: a TypeError is thrown.
 
 </p>
-</details>
 
 ---
 
@@ -2963,7 +2963,8 @@ console.log(giveLydiaChocolate.prototype);
 - C: `{ constructor: ...}` `{}`
 - D: `{ constructor: ...}` `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -2971,7 +2972,6 @@ console.log(giveLydiaChocolate.prototype);
 Regular functions, such as the `giveLydiaPizza` function, have a `prototype` property, which is an object (prototype object) with a `constructor` property. Arrow functions however, such as the `giveLydiaChocolate` function, do not have this `prototype` property. `undefined` gets returned when trying to access the `prototype` property using `giveLydiaChocolate.prototype`.
 
 </p>
-</details>
 
 ---
 
@@ -2993,7 +2993,8 @@ for (const [x, y] of Object.entries(person)) {
 - C: `["name", "age"]` and `undefined`
 - D: `Error`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -3008,7 +3009,6 @@ The first subarray is `[ "name", "Lydia" ]`, with `x` equal to `"name"`, and `y`
 The second subarray is `[ "age", 21 ]`, with `x` equal to `"age"`, and `y` equal to `21`, which get logged.
 
 </p>
-</details>
 
 ---
 
@@ -3027,7 +3027,8 @@ getItems(["banana", "apple"], "pear", "orange")
 - C: `["banana", "apple", ["pear"], "orange"]`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3045,7 +3046,6 @@ getItems(["banana", "apple"], "pear", "orange");
 The above example works. This returns the array `[ 'banana', 'apple', 'orange', 'pear' ]`
 
 </p>
-</details>
 
 ---
 
@@ -3068,7 +3068,8 @@ console.log(nums(1, 2));
 - C: `undefined` and `undefined`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3085,7 +3086,6 @@ a + b;
 This means that `a + b` is never reached, since a function stops running after the `return` keyword. If no value gets returned, like here, the function returns `undefined`. Note that there is no automatic insertion after `if/else` statements!
 
 </p>
-</details>
 
 ---
 
@@ -3113,7 +3113,8 @@ console.log(member.name);
 - C: `Error: cannot redeclare Person`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3121,7 +3122,6 @@ console.log(member.name);
 We can set classes equal to other classes/function constructors. In this case, we set `Person` equal to `AnotherPerson`. The name on this constructor is `Sarah`, so the name property on the new `Person` instance `member` is `"Sarah"`.
 
 </p>
-</details>
 
 ---
 
@@ -3141,7 +3141,8 @@ console.log(Object.keys(info));
 - C: `{ a: "b" }` and `["a"]`
 - D: `{Symbol('a'): 'b'}` and `[]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3151,7 +3152,6 @@ A Symbol is not *enumerable*. The Object.keys method returns all *enumerable* ke
 This is one of the many qualities of a symbol: besides representing an entirely unique value (which prevents accidental name collision on objects, for example when working with 2 libraries that want to add properties to the same object), you can also "hide" properties on objects this way (although not entirely. You can still access symbols using the `Object.getOwnPropertySymbols()` method).
 
 </p>
-</details>
 
 ---
 
@@ -3173,7 +3173,8 @@ console.log(getUser(user))
 - C: `[1, 2, 3, 4]` and `{ name: "Lydia", age: 21 }`
 - D: `Error` and `{ name: "Lydia", age: 21 }`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -3191,7 +3192,6 @@ The following function would have returned an object:
 `const getUser = user => ({ name: user.name, age: user.age })`
 
 </p>
-</details>
 
 ---
 
@@ -3208,7 +3208,8 @@ console.log(name());
 - C: `TypeError`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3221,7 +3222,6 @@ SyntaxErrors get thrown when you've written something that isn't valid JavaScrip
 ReferenceErrors get thrown when JavaScript isn't able to find a reference to a value that you're trying to access.
 
 </p>
-</details>
 
 ---
 
@@ -3239,7 +3239,8 @@ You should${"" && `n't`} see a therapist after so much JavaScript lol`;
 - C: `possible! You shouldn't see a therapist after so much JavaScript lol`
 - D: `Impossible! You shouldn't see a therapist after so much JavaScript lol`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3249,7 +3250,6 @@ You should${"" && `n't`} see a therapist after so much JavaScript lol`;
 `""` is a falsy value. If the left-hand value is falsy, nothing gets returned. `n't` doesn't get returned.
 
 </p>
-</details>
 
 ---
 
@@ -3268,7 +3268,8 @@ console.log(one, two, three);
 - C: `{}` `""` `[]`
 - D: `null` `null` `true`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3282,7 +3283,6 @@ With the `||` operator, we can return the first truthy operand. If all values ar
 `([] || 0 || "")`: the empty array`[]` is a truthy value. This is the first truthy value, which gets returned. `three` is equal to `[]`.
 
 </p>
-</details>
 
 ---
 
@@ -3310,7 +3310,8 @@ secondFunction();
 - C: `I have resolved!`, `second` and `second`, `I have resolved!`
 - D: `second`, `I have resolved!` and `I have resolved!`, `second`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3326,7 +3327,6 @@ With the await keyword in `secondFunction`, we literally pause the execution of 
 This means that it waited for the `myPromise` to resolve with the value `I have resolved`, and only once that happened, we moved to the next line: `second` got logged.
 
 </p>
-</details>
 
 ---
 
@@ -3349,7 +3349,8 @@ for (let item of set) {
 - C: `3`, `Lydia2`, `[object Object]2`
 - D: `"12"`, `Lydia2`, `[object Object]2`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3363,7 +3364,6 @@ However, the second one is a string `"Lydia"`. `"Lydia"` is a string and `2` is 
 `{ name: "Lydia" }` is an object. Neither a number nor an object is a string, so it stringifies both. Whenever we stringify a regular object, it becomes `"[object Object]"`. `"[object Object]"` concatenated with `"2"` becomes `"[object Object]2"`.
 
 </p>
-</details>
 
 ---
 
@@ -3378,7 +3378,8 @@ Promise.resolve(5);
 - C: `Promise {<fulfilled>: 5}`
 - D: `Error`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3388,7 +3389,6 @@ We can pass any type of value we want to `Promise.resolve`, either a promise or 
 In this case, we just passed the numerical value `5`. It returns a resolved promise with the value `5`.
 
 </p>
-</details>
 
 ---
 
@@ -3413,7 +3413,8 @@ compareMembers(person);
 - C: `ReferenceError`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3427,7 +3428,6 @@ This means that both values have a reference to the same spot in memory, thus th
 The code block in the `else` statement gets run, and `They are the same!` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -3452,7 +3452,8 @@ console.log(colorConfig.colors[1]);
 - C: `undefined`
 - D: `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3464,7 +3465,6 @@ With dot notation, JavaScript tries to find the property on the object with that
 JavaScript interprets (or unboxes) statements. When we use bracket notation, it sees the first opening bracket `[` and keeps going until it finds the closing bracket `]`. Only then, it will evaluate the statement. If we would've used `colorConfig[colors[1]]`, it would have returned the value of the `red` property on the `colorConfig` object.
 
 </p>
-</details>
 
 ---
 
@@ -3477,7 +3477,8 @@ console.log("❤️" === "❤️");
 - A: `true`
 - B: `false`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -3485,7 +3486,6 @@ console.log("❤️" === "❤️");
 Under the hood, emojis are unicodes. The unicodes for the heart emoji is `"U+2764 U+FE0F"`. These are always the same for the same emojis, so we're comparing two equal strings to each other, which returns true.
 
 </p>
-</details>
 
 ---
 
@@ -3507,7 +3507,8 @@ emojis.splice(1, 2, "✨");
 - C: `map` `slice` `splice`
 - D: `splice`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3517,7 +3518,6 @@ With `splice` method, we modify the original array by deleting, replacing or add
 `map`, `filter` and `slice` return a new array, `find` returns an element, and `reduce` returns a reduced value.
 
 </p>
-</details>
 
 ---
 
@@ -3537,7 +3537,8 @@ console.log(food);
 - C: `['🍝', '🍕', '🍫', '🥑', '🍔']`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -3549,7 +3550,6 @@ In JavaScript, primitive data types (everything that's not an object) interact b
 Then, we change the value of the `favoriteFood` property on the `info` object. The `food` array hasn't changed, since the value of `favoriteFood` was merely a *copy* of the value of the first element in the array, and doesn't have a reference to the same spot in memory as the element on `food[0]`. When we log food, it's still the original array, `['🍕', '🍫', '🥑', '🍔']`.
 
 </p>
-</details>
 
 ---
 
@@ -3564,7 +3564,8 @@ JSON.parse();
 - C: Parses any JavaScript value to JSON
 - D: Parses JSON to a JavaScript object only
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -3586,7 +3587,6 @@ JSON.parse(jsonArray); // { name: 'Lydia' }
 ```
 
 </p>
-</details>
 
 ---
 
@@ -3608,7 +3608,8 @@ getName();
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3630,7 +3631,6 @@ getName(); // Lydia
 ```
 
 </p>
-</details>
 
 ---
 
@@ -3657,7 +3657,8 @@ console.log(two.next().value);
 - C: `['a', 'b', 'c']` and `a`
 - D: `a` and `['a', 'b', 'c']`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3681,7 +3682,6 @@ console.log(two.next().value); // undefined
 ```
 
 </p>
-</details>
 
 ---
 
@@ -3696,7 +3696,8 @@ console.log(`${((x) => x)("I love")} to program`);
 - C: `${(x => x)('I love') to program`
 - D: `TypeError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -3704,7 +3705,6 @@ console.log(`${((x) => x)("I love")} to program`);
 Expressions within template literals are evaluated first. This means that the string will contain the returned value of the expression, the immediately invoked function `(x => x)('I love')` in this case. We pass the value `'I love'` as an argument to the `x => x` arrow function. `x` is equal to `'I love'`, which gets returned. This results in `I love to program`.
 
 </p>
-</details>
 
 ---
 
@@ -3725,7 +3725,8 @@ config = null;
 - C: The `setInterval` callback will still be called every second
 - D: We never invoked `config.alert()`, config is `null`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3737,7 +3738,6 @@ It should be cleared with `clearInterval(config.alert)` to remove it from memory
 Since it was not cleared, the `setInterval` callback function will still get invoked every 1000ms (1s).
 
 </p>
-</details>
 
 ---
 
@@ -3762,7 +3762,8 @@ myMap.get(() => "greeting");
 - C: 2 and 3
 - D: All of them
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3773,7 +3774,6 @@ When adding a key/value pair using the `set` method, the key will be the value o
 3 is wrong, since we're creating a new function by passing it as a parameter to the `get` method. Object interacts by *reference*. Functions are objects, which is why two functions are never strictly equal, even if they are identical: they have a reference to a different spot in memory.
 
 </p>
-</details>
 
 ---
 
@@ -3802,7 +3802,8 @@ console.log(person);
 - C: `{name: "Lydia", age: 22}`
 - D: `{name: "Lydia", age: 23}`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3814,7 +3815,6 @@ First, we invoke the `changeAge` function and pass the `person` object as its ar
 Then, we invoke the `changeAgeAndName` function, however we don't pass a parameter. Instead, the value of `x` is equal to a *new* object: `{ ...person }`. Since it's a new object, it doesn't affect the values of the properties on the `person` object. `person` is still equal to `{ name: "Lydia", age: 22 }`.
 
 </p>
-</details>
 
 ---
 
@@ -3831,7 +3831,8 @@ function sumValues(x, y, z) {
 - C: `sumValues(...[1, 2, 3])`
 - D: `sumValues([1, 2, 3])`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3839,7 +3840,6 @@ function sumValues(x, y, z) {
 With the spread operator `...`, we can *spread* iterables to individual elements. The `sumValues` function receives three arguments: `x`, `y` and `z`. `...[1, 2, 3]` will result in `1, 2, 3`, which we pass to the `sumValues` function.
 
 </p>
-</details>
 
 ---
 
@@ -3857,7 +3857,8 @@ console.log(list[(num += 1)]);
 - C: `SyntaxError`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3865,7 +3866,6 @@ console.log(list[(num += 1)]);
 With the `+=` operator, we're incrementing the value of `num` by `1`. `num` had the initial value `1`, so `1 + 1` is `2`. The item on the second index in the `list` array is 🥰, `console.log(list[2])` prints 🥰.
 
 </p>
-</details>
 
 ---
 
@@ -3895,7 +3895,8 @@ console.log(member.getLastName?.());
 - C: `Mara` `null` `Lydia Hallie` `null`
 - D: `null` `ReferenceError` `null` `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3908,7 +3909,6 @@ With the optional chaining operator `?.`, we no longer have to explicitly check 
 `member.getLastName?.()`: variable `member` is non-existent therefore a `ReferenceError` gets thrown!
 
 </p>
-</details>
 
 ---
 
@@ -3929,7 +3929,8 @@ if (groceries.indexOf("banana")) {
 - C: `undefined`
 - D: `1`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -3937,7 +3938,6 @@ if (groceries.indexOf("banana")) {
 We passed the condition `groceries.indexOf("banana")` to the if-statement. `groceries.indexOf("banana")` returns `0`, which is a falsy value. Since the condition in the if-statement is falsy, the code in the `else` block runs, and `We don't have to buy bananas!` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -3959,7 +3959,8 @@ console.log(config.language);
 - C: `[]`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -3967,7 +3968,6 @@ console.log(config.language);
 The `language` method is a `setter`. Setters don't hold an actual value, their purpose is to *modify* properties. When calling a `setter` method, `undefined` gets returned.
 
 </p>
-</details>
 
 ---
 
@@ -3985,7 +3985,8 @@ console.log(!typeof name === "string");
 - C: `false` `false`
 - D: `true` `true`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -3995,7 +3996,6 @@ console.log(!typeof name === "string");
 (If we wanted to check whether the type was (un)equal to a certain type, we should've written `!==` instead of `!typeof`)
 
 </p>
-</details>
 
 ---
 
@@ -4015,7 +4015,8 @@ add(4)(5)(6);
 - C: `4` `function` `function`
 - D: `undefined` `undefined` `6`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -4023,7 +4024,6 @@ add(4)(5)(6);
 The `add` function returns an arrow function, which returns an arrow function, which returns an arrow function (still with me?). The first function receives an argument `x` with the value of `4`. We invoke the second function, which receives an argument `y` with the value `5`. Then we invoke the third function, which receives an argument `z` with the value `6`. When we're trying to access the value `x`, `y` and `z` within the last arrow function, the JS engine goes up the scope chain in order to find the values for `x` and `y` accordingly. This returns `4` `5` `6`.
 
 </p>
-</details>
 
 ---
 
@@ -4049,7 +4049,8 @@ async function* range(start, end) {
 - C: `1` `2` `3`
 - D: `undefined` `undefined` `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4057,7 +4058,6 @@ async function* range(start, end) {
 The generator function `range` returns an async object with promises for each item in the range we pass: `Promise{1}`, `Promise{2}`, `Promise{3}`. We set the variable `gen` equal to the async object, after which we loop over it using a `for await ... of` loop. We set the variable `item` equal to the returned Promise values: first `Promise{1}`, then `Promise{2}`, then `Promise{3}`. Since we're *awaiting* the value of `item`, the resolved promise, the resolved *values* of the promises get returned: `1`, `2`, then `3`.
 
 </p>
-</details>
 
 ---
 
@@ -4076,7 +4076,8 @@ myFunc(1, 2, 3);
 - C: `{ 1: undefined }` `undefined` `undefined`
 - D: `undefined` `undefined` `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -4084,7 +4085,6 @@ myFunc(1, 2, 3);
 `myFunc` expects an object with properties `x`, `y` and `z` as its argument. Since we're only passing three separate numeric values (1, 2, 3) instead of one object with properties `x`, `y` and `z` ({x: 1, y: 2, z: 3}), `x`, `y` and `z` have their default value of `undefined`.
 
 </p>
-</details>
 
 ---
 
@@ -4113,7 +4113,8 @@ console.log(getFine(130, 300));
 - C: The driver drove undefined and has to pay undefined
 - D: The driver drove 130.00 and has to pay 300.00
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4121,7 +4122,6 @@ console.log(getFine(130, 300));
 With the `Intl.NumberFormat` method, we can format numeric values to any locale. We format the numeric value `130` to the `en-US` locale as a `unit` in `mile-per-hour`, which results in `130 mph`. The numeric value `300` to the `en-US` locale as a `currency` in `USD` results in `$300.00`.
 
 </p>
-</details>
 
 ---
 
@@ -4139,7 +4139,8 @@ console.log(spookyItems);
 - C: `["👻", "🎃", "🕸", { item: "💀" }]`
 - D: `["👻", "🎃", "🕸", "[object Object]"]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4147,7 +4148,6 @@ console.log(spookyItems);
 By destructuring objects, we can unpack values from the right-hand object, and assign the unpacked value to the value of the same property name on the left-hand object. In this case, we're assigning the value "💀" to `spookyItems[3]`. This means that we're modifying the `spookyItems` array, we're adding the "💀" to it. When logging `spookyItems`, `["👻", "🎃", "🕸", "💀"]` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -4169,7 +4169,8 @@ console.log(isNaN(age));
 - C: `false` `false` `true` `false`
 - D: `false` `true` `false` `true`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4179,7 +4180,6 @@ With the `Number.isNaN` method, you can check if the value you pass is a *numeri
 With the `isNaN` method, you can check if the value you pass is not a number. `name` is not a number, so `isNaN(name)` returns true. `age` is a number, so `isNaN(age)` returns `false`.
 
 </p>
-</details>
 
 ---
 
@@ -4201,7 +4201,8 @@ getInfo();
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -4209,7 +4210,6 @@ getInfo();
 Variables declared with the `const` keyword are not referenceable before their initialization: this is called the *temporal dead zone*. In the `getInfo` function, the variable `randomValue` is scoped in the functional scope of `getInfo`. On the line where we want to log the value of `typeof randomValue`, the variable `randomValue` isn't initialized yet: a `ReferenceError` gets thrown! The engine didn't go down the scope chain since we declared the variable `randomValue` in the `getInfo` function.
 
 </p>
-</details>
 
 ---
 
@@ -4234,7 +4234,8 @@ const myPromise = Promise.resolve("Woah some cool data");
 - C: `Woah some cool data` `Oh finally!`
 - D: `Oops didn't work` `Oh finally!`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4242,7 +4243,6 @@ const myPromise = Promise.resolve("Woah some cool data");
 In the `try` block, we're logging the awaited value of the `myPromise` variable: `"Woah some cool data"`. Since no errors were thrown in the `try` block, the code in the `catch` block doesn't run. The code in the `finally` block *always* runs, `"Oh finally!"` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -4259,7 +4259,8 @@ console.log(emojis.flat(1));
 - C: `['🥑', ['✨', '✨', '🍕', '🍕']]`
 - D: `['🥑', '✨', '✨', '🍕', '🍕']`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4267,7 +4268,6 @@ console.log(emojis.flat(1));
 With the `flat` method, we can create a new, flattened array. The depth of the flattened array depends on the value that we pass. In this case, we passed the value `1` (which we didn't have to, that's the default value), meaning that only the arrays on the first depth will be concatenated. `['🥑']` and `['✨', '✨', ['🍕', '🍕']]` in this case. Concatenating these two arrays results in `['🥑', '✨', '✨', ['🍕', '🍕']]`.
 
 </p>
-</details>
 
 ---
 
@@ -4299,7 +4299,8 @@ console.log(counterOne.count);
 - C: `2`
 - D: `3`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -4315,7 +4316,6 @@ We invoke `counterTwo.increment()`, which sets `count` to `3`. Then, we log the 
 <img src="https://i.imgur.com/BNBHXmc.png" width="400">
 
 </p>
-</details>
 
 ---
 
@@ -4346,7 +4346,8 @@ funcTwo();
 - C: `Last line 1! Promise 2! Last line 2! Promise 1! Timeout 1! Timeout 2!`
 - D: `Timeout 1! Promise 1! Last line 1! Promise 2! Timeout 2! Last line 2!`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4366,7 +4367,6 @@ Then the call stack is empty. Promises are *microtasks* so they are resolved fir
 Now, since `funcTwo` popped off the call stack, the call stack is empty. The callbacks waiting in the queue (`() => console.log("Timeout 1!")` from `funcOne`, and `() => console.log("Timeout 2!")` from `funcTwo`) get added to the call stack one by one. The first callback logs `Timeout 1!`, and gets popped off the stack. Then, the second callback logs `Timeout 2!`, and gets popped off the stack.
 
 </p>
-</details>
 
 ---
 
@@ -4387,7 +4387,8 @@ import * as sum from "./sum";
 - C: `sum.default(4)`
 - D: Default aren't imported with `*`, only named exports
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4424,7 +4425,6 @@ For the `sum` example, it means that the imported value `sum` looks like this:
 We can invoke this function, by calling `sum.default`
 
 </p>
-</details>
 
 ---
 
@@ -4447,7 +4447,8 @@ person.name;
 - C: `Added a new property!` `Accessed a property!`
 - D: Nothing gets logged
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4461,7 +4462,6 @@ First, we added a new property `name` to the proxy object (`person.name = "Lydia
 Then, we access a property value on the proxy object, and the `get` property on the handler object is invoked. `"Accessed a property!"` gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -4478,7 +4478,8 @@ Object.seal(person);
 - C: `delete person.name`
 - D: `Object.assign(person, { age: 21 })`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -4488,7 +4489,6 @@ With `Object.seal` we can prevent new properties from being *added*, or existing
 However, you can still modify the value of existing properties.
 
 </p>
-</details>
 
 ---
 
@@ -4510,7 +4510,8 @@ Object.freeze(person);
 - C: `person.address.street = "101 Main St"`
 - D: `person.pet = { name: "Mara" }`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4520,7 +4521,6 @@ The `Object.freeze` method *freezes* an object. No properties can be added, modi
 However, it only *shallowly* freezes the object, meaning that only *direct* properties on the object are frozen. If the property is another object, like `address` in this case, the properties on that object aren't frozen, and can be modified.
 
 </p>
-</details>
 
 ---
 
@@ -4542,7 +4542,8 @@ myFunc(3);
 - C: `2` `Error` and `3` `6`
 - D: `2` `4` and `3` `Error`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -4552,7 +4553,6 @@ First, we invoked `myFunc()` without passing any arguments. Since we didn't pass
 Then, we invoked `myFunc(3)` and passed the value `3` as the value for the argument `num`. We didn't pass an argument for `value`. Since we didn't pass a value for the `value` argument, it got the default value: the returned value of the `add` function. To `add`, we pass `num`, which has the value of `3`. `add` returns `6`, which is the value of `value`.
 
 </p>
-</details>
 
 ---
 
@@ -4582,7 +4582,8 @@ console.log(counter.#number);
 - C: `undefined`
 - D: `SyntaxError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -4590,7 +4591,6 @@ console.log(counter.#number);
 In ES2020, we can add private variables in classes by using the `#`. We cannot access these variables outside of the class. When we try to log `counter.#number`, a SyntaxError gets thrown: we cannot access it outside the `Counter` class!
 
 </p>
-</details>
 
 ---
 
@@ -4624,7 +4624,8 @@ obj.next(); // { value: "Lisa", done: false }
 - C: `return getMembers(teams[i].members)`
 - D: `return yield getMembers(teams[i].members)`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4634,7 +4635,6 @@ In order to iterate over the `members` in each element in the `teams` array, we 
 If we would've written `yield`, `return yield`, or `return`, the entire generator function would've gotten returned the first time we called the `next` method.
 
 </p>
-</details>
 
 ---
 
@@ -4663,7 +4663,8 @@ console.log(person.hobbies);
 - C: `["coding", "dancing", "baking"]`
 - D: `["coding", "running", "dancing", "baking"]`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4679,7 +4680,6 @@ Last, we invoke the `addHobby` function, and pass `"baking"` as the value for `h
 After pushing `dancing` and `baking`, the value of `person.hobbies` is `["coding", "dancing", "baking"]`
 
 </p>
-</details>
 
 ---
 
@@ -4707,7 +4707,8 @@ const pet = new Flamingo();
 - C: `I'm a bird. 🦢` `I'm pink. 🌸`
 - D: Nothing, we didn't call any method
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4715,7 +4716,6 @@ const pet = new Flamingo();
 We create the variable `pet` which is an instance of the `Flamingo` class. When we instantiate this instance, the `constructor` on `Flamingo` gets called. First, `"I'm pink. 🌸"` gets logged, after which we call `super()`. `super()` calls the constructor of the parent class, `Bird`. The constructor in `Bird` gets called, and logs `"I'm a bird. 🦢"`.
 
 </p>
-</details>
 
 ---
 
@@ -4735,7 +4735,8 @@ const emojis = ["🎄", "🎅🏼", "🎁", "⭐"];
 - C: 3 and 4
 - D: 3
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -4743,7 +4744,6 @@ const emojis = ["🎄", "🎅🏼", "🎁", "⭐"];
 The `const` keyword simply means we cannot *redeclare* the value of that variable, it's *read-only*. However, the value itself isn't immutable. The properties on the `emojis` array can be modified, for example by pushing new values, splicing them, or setting the length of the array to 0.
 
 </p>
-</details>
 
 ---
 
@@ -4763,7 +4763,8 @@ const person = {
 - C: `*[Symbol.iterator]() { yield* Object.values(this) }`
 - D: `*[Symbol.iterator]() { for (let x in this) yield this }`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4771,7 +4772,6 @@ const person = {
 Objects aren't iterable by default. An iterable is an iterable if the iterator protocol is present. We can add this manually by adding the iterator symbol `[Symbol.iterator]`, which has to return a generator object, for example by making it a generator function `*[Symbol.iterator]() {}`. This generator function has to yield the `Object.values` of the `person` object if we want it to return the array `["Lydia Hallie", 21]`: `yield* Object.values(this)`.
 
 </p>
-</details>
 
 ---
 
@@ -4793,7 +4793,8 @@ console.log(count);
 - C: 3
 - D: 4
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4801,7 +4802,6 @@ console.log(count);
 The `if` condition within the `forEach` loop checks whether the value of `num` is truthy or falsy. Since the first number in the `nums` array is `0`, a falsy value, the `if` statement's code block won't be executed. `count` only gets incremented for the other 3 numbers in the `nums` array, `1`, `2` and `3`. Since `count` gets incremented by `1` 3 times, the value of `count` is `3`.
 
 </p>
-</details>
 
 ---
 
@@ -4822,7 +4822,8 @@ getFruit([["🍍"], ["🍊", "🍌"]]);
 - C: `[]`, `[]`, 🍌
 - D: `undefined`, `undefined`, 🍌
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -4836,7 +4837,6 @@ Then, we're invoking the `getFruits` function without passing a value as an argu
 Lastly, we're trying to log the second item in the `['🍊', '🍌']` subarray of `['🍍'], ['🍊', '🍌']`. The item on index `1` within this subarray is `🍌`, which gets logged.
 
 </p>
-</details>
 
 ---
 
@@ -4864,7 +4864,8 @@ console.log(calc.count);
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -4872,7 +4873,6 @@ console.log(calc.count);
 We set the variable `calc` equal to a new instance of the `Calc` class. Then, we instantiate a new instance of `Calc`, and invoke the `increase` method on this instance. Since the count property is within the constructor of the `Calc` class, the count property is not shared on the prototype of `Calc`. This means that the value of count has not been updated for the instance calc points to, count is still `0`.
 
 </p>
-</details>
 
 ---
 
@@ -4906,7 +4906,8 @@ console.log(updatedUser === user);
 - C: `TypeError`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4914,7 +4915,6 @@ console.log(updatedUser === user);
 The `updateUser` function updates the values of the `email` and `password` properties on user, if their values are passed to the function, after which the function returns the `user` object. The returned value of the `updateUser` function is the `user` object, which means that the value of updatedUser is a reference to the same `user` object that `user` points to. `updatedUser === user` equals `true`.
 
 </p>
-</details>
 
 ---
 
@@ -4935,7 +4935,8 @@ console.log(fruit);
 - C: `['🍇', '🍊', '🍎']`
 - D: `['🍇', '🍌', '🍊', '🍎']`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -4945,7 +4946,6 @@ Then, we invoke the `splice` method on the fruit array. The splice method does m
 At last, we invoke the `unshift` method on the `fruit` array, which modifies the original array by adding the provided value, ‘🍇’ in this case, as the first element in the array. The fruit array now consists of `['🍇', '🍊', '🍎']`.
 
 </p>
-</details>
 
 ---
 
@@ -4967,7 +4967,8 @@ console.log(animals[dog]);
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -4981,7 +4982,6 @@ Since the value of `dog` is an object, `animals[dog]` actually means that we’r
 Logging `animals[dog]`, or actually `animals["[object Object]"]` since converting the `dog` object to a string results `"[object Object]"`, returns the `{ emoji: "🐈", name: "Sara" }`.
 
 </p>
-</details>
 
 ---
 
@@ -5004,7 +5004,8 @@ console.log(user.email);
 - C: `undefined`
 - D: `ReferenceError`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: A
@@ -5012,7 +5013,6 @@ console.log(user.email);
 The `updateEmail` function is an arrow function, and is not bound to the `user` object. This means that the `this` keyword is not referring to the `user` object, but refers to the global scope in this case. The value of `email` within the `user` object does not get updated. When logging the value of `user.email`, the original value of `my@email.com` gets returned.
 
 </p>
-</details>
 
 ---
 
@@ -5040,7 +5040,8 @@ runPromises()
 - C: `[['First', 'Second']]`
 - D: `'Third'`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: D
@@ -5048,7 +5049,6 @@ runPromises()
 The `Promise.all` method runs the passed promises in parallel. If one promise fails, the `Promise.all` method *rejects* with the value of the rejected promise. In this case, `promise3` is rejected with the value `"Third"`. We’re catching the rejected value in the chained `catch` method on the `runPromises` invocation to catch any errors within the `runPromises` function. Only `"Third"` gets logged, since `promise3` is rejected with this value.
 
 </p>
-</details>
 
 ---
 
@@ -5072,7 +5072,8 @@ const method =
 - C: `fromEntries`
 - D: `forEach`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -5082,7 +5083,6 @@ The `fromEntries` method turns a 2d array into an object. The first element in e
 This creates an array of subarrays containing the correct keys and values, which results in `{ name: "Lydia", age: 22 }`
 
 </p>
-</details>
 
 ---
 
@@ -5108,7 +5108,8 @@ console.log(member);
 - C: `{ email: "my@email.com", address: {} }`
 - D: `{ email: "my@email.com", address: undefined }`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: C
@@ -5116,7 +5117,6 @@ console.log(member);
 The default value of `address` is an empty object `{}`. When we set the variable `member` equal to the object returned by the `createMember` function, we didn't pass a value for the address, which means that the value of the address is the default empty object `{}`. An empty object is a truthy value, which means that the condition of the `address ? address : null` conditional returns `true`. The value of the address is the empty object `{}`.
 
 </p>
-</details>
 
 ---
 
@@ -5138,7 +5138,8 @@ if (!typeof randomValue === "string") {
 - C: `TypeError`
 - D: `undefined`
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 <p>
 
 #### Answer: B
@@ -5148,4 +5149,3 @@ The condition within the `if` statement checks whether the value of `!typeof ran
 `!typeof randomValue === "string"` always returns false, since we're actually checking `false === "string"`. Since the condition returned `false`, the code block of the `else` statement gets run, and `Yay it's a string!` gets logged.
 
 </p>
-</details>

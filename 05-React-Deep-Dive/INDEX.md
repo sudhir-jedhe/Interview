@@ -8,28 +8,28 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 2 | 1 | 50% |
-| [01-Core-and-Reconciliation](01-Core-and-Reconciliation/) | 240 | 207 | 86% |
-| [02-Hooks](02-Hooks/) | 315 | 280 | 89% |
-| [03-Component-Patterns](03-Component-Patterns/) | 184 | 142 | 77% |
-| [04-Performance-and-Optimization](04-Performance-and-Optimization/) | 203 | 149 | 73% |
-| [05-Forms-and-Validation](05-Forms-and-Validation/) | 110 | 89 | 81% |
-| [06-Routing-and-Navigation](06-Routing-and-Navigation/) | 27 | 24 | 89% |
-| [07-Data-Fetching-and-APIs](07-Data-Fetching-and-APIs/) | 196 | 158 | 81% |
-| [08-Auth-and-Security](08-Auth-and-Security/) | 128 | 99 | 77% |
-| [09-Machine-Coding-and-UI-Challenges](09-Machine-Coding-and-UI-Challenges/) | 335 | 209 | 62% |
-| [10-React-19-and-Modern-Features](10-React-19-and-Modern-Features/) | 159 | 144 | 91% |
-| [11-Projects](11-Projects/) | 6 | 5 | 83% |
-| [12-Interview-Prep-and-Books](12-Interview-Prep-and-Books/) | 764 | 637 | 83% |
-| [13-Styling-and-Accessibility](13-Styling-and-Accessibility/) | 62 | 50 | 81% |
-| [14-Testing-and-TypeScript](14-Testing-and-TypeScript/) | 49 | 39 | 80% |
+| [01-Core-and-Reconciliation](01-Core-and-Reconciliation/README.md) | 240 | 207 | 86% |
+| [02-Hooks](02-Hooks/README.md) | 315 | 280 | 89% |
+| [03-Component-Patterns](03-Component-Patterns/README.md) | 184 | 142 | 77% |
+| [04-Performance-and-Optimization](04-Performance-and-Optimization/README.md) | 203 | 149 | 73% |
+| [05-Forms-and-Validation](05-Forms-and-Validation/README.md) | 110 | 89 | 81% |
+| [06-Routing-and-Navigation](06-Routing-and-Navigation/README.md) | 27 | 24 | 89% |
+| [07-Data-Fetching-and-APIs](07-Data-Fetching-and-APIs/README.md) | 196 | 158 | 81% |
+| [08-Auth-and-Security](08-Auth-and-Security/README.md) | 128 | 99 | 77% |
+| [09-Machine-Coding-and-UI-Challenges](09-Machine-Coding-and-UI-Challenges/README.md) | 335 | 209 | 62% |
+| [10-React-19-and-Modern-Features](10-React-19-and-Modern-Features/README.md) | 159 | 144 | 91% |
+| [11-Projects](11-Projects/README.md) | 6 | 5 | 83% |
+| [12-Interview-Prep-and-Books](12-Interview-Prep-and-Books/README.md) | 764 | 637 | 83% |
+| [13-Styling-and-Accessibility](13-Styling-and-Accessibility/README.md) | 62 | 50 | 81% |
+| [14-Testing-and-TypeScript](14-Testing-and-TypeScript/README.md) | 49 | 39 | 80% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 70 | Modern React Deep Dive — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 71 | Modern React Deep Dive — Quick Cheat Sheet |
 | `(root)` | [00-REACT-MASTER-ROADMAP.md](00-REACT-MASTER-ROADMAP.md) | — | 52 | React Deep Dive — Master Study Roadmap |
-| `01-Core-and-Reconciliation` | [00-CHEAT-SHEET.md](01-Core-and-Reconciliation/00-CHEAT-SHEET.md) | — | 20 | React Core, Virtual DOM & Fiber — Quick Cheat Sheet |
+| `01-Core-and-Reconciliation` | [00-CHEAT-SHEET.md](01-Core-and-Reconciliation/00-CHEAT-SHEET.md) | — | 22 | React Core, Virtual DOM & Fiber — Quick Cheat Sheet |
 | `01-Core-and-Reconciliation` | [01-how-do-i-use-the-react-devtools-profiler-to-find.md](01-Core-and-Reconciliation/01-how-do-i-use-the-react-devtools-profiler-to-find.md) | — | 0 | *(empty file)* |
 | `01-Core-and-Reconciliation` | [02-client-side-rendering-csr-in-reactjs.md](01-Core-and-Reconciliation/02-client-side-rendering-csr-in-reactjs.md) | — | 45 | Client-Side Rendering (CSR) in ReactJS |
 | `01-Core-and-Reconciliation` | [03-explain-css-containment-contain-layout-size-paint-content.md](01-Core-and-Reconciliation/03-explain-css-containment-contain-layout-size-paint-content.md) | ✅ | 87 | The 4 Core Containment Types |
@@ -93,7 +93,7 @@
 | `01-Core-and-Reconciliation` | [48-explain-how-react-fiber-uses-double-buffering-current-vs.md](01-Core-and-Reconciliation/fiber-and-reconciliation/48-explain-how-react-fiber-uses-double-buffering-current-vs.md) | ✅ | 121 | Architecture of Fiber Double-Buffering |
 | `01-Core-and-Reconciliation` | [49-react-fiber-core-architecture-end-to-end-reference-manual.md](01-Core-and-Reconciliation/fiber-and-reconciliation/49-react-fiber-core-architecture-end-to-end-reference-manual.md) | ✅ | 116 | React Fiber Core Architecture: End-to-End Reference Manual |
 | `01-Core-and-Reconciliation` | [50-explain-react-fiber-architecture-and-how-it-enables.md](01-Core-and-Reconciliation/fiber-and-reconciliation/50-explain-react-fiber-architecture-and-how-it-enables.md) | ✅ | 515 | The Problem Fiber Solved: Stack Reconciler |
-| `01-Core-and-Reconciliation` | [51-can-virtual-dom-reduce-performance.md](01-Core-and-Reconciliation/fiber-and-reconciliation/51-can-virtual-dom-reduce-performance.md) | ✅ | 2,432 | Why the Virtual DOM Can Reduce Performance |
+| `01-Core-and-Reconciliation` | [51-can-virtual-dom-reduce-performance.md](01-Core-and-Reconciliation/fiber-and-reconciliation/51-can-virtual-dom-reduce-performance.md) | ✅ | 2,408 | Why the Virtual DOM Can Reduce Performance |
 | `01-Core-and-Reconciliation` | [README.md](01-Core-and-Reconciliation/fiber-and-reconciliation/README.md) | — | 61 | fiber and reconciliation |
 | `01-Core-and-Reconciliation` | [01-what-is-mean-by-rendering-in-react.md](01-Core-and-Reconciliation/jsx-props-and-basics/01-what-is-mean-by-rendering-in-react.md) | ✅ | 50 | What is mean by rendering in react |
 | `01-Core-and-Reconciliation` | [02-what-is-jsx-how-does-it-work.md](01-Core-and-Reconciliation/jsx-props-and-basics/02-what-is-jsx-how-does-it-work.md) | ✅ | 71 | What is JSX? How does it work? |
@@ -118,7 +118,7 @@
 | `01-Core-and-Reconciliation` | [21-explain-why-props-changing-is-technically-a-symptom-not-a.md](01-Core-and-Reconciliation/jsx-props-and-basics/21-explain-why-props-changing-is-technically-a-symptom-not-a.md) | ✅ | 241 | In React, a component never re-renders simply because its props changed. Instead, a prop c |
 | `01-Core-and-Reconciliation` | [22-virtualdomtreejsx.md](01-Core-and-Reconciliation/jsx-props-and-basics/22-virtualdomtreejsx.md) | ✅ | 313 | Here's the complete code that addresses the parsing of HTML-like elements, generates an Ab |
 | `01-Core-and-Reconciliation` | [23-how-jsx-works.md](01-Core-and-Reconciliation/jsx-props-and-basics/23-how-jsx-works.md) | ✅ | 197 | Step 1: Compilation (JSX to JavaScript) |
-| `01-Core-and-Reconciliation` | [24-jsx-react-with-jsx-an-explanation.md](01-Core-and-Reconciliation/jsx-props-and-basics/24-jsx-react-with-jsx-an-explanation.md) | ✅ | 1,122 | React with JSX: An Explanation |
+| `01-Core-and-Reconciliation` | [24-jsx-react-with-jsx-an-explanation.md](01-Core-and-Reconciliation/jsx-props-and-basics/24-jsx-react-with-jsx-an-explanation.md) | ✅ | 1,114 | React with JSX: An Explanation |
 | `01-Core-and-Reconciliation` | [25-class-in-react.md](01-Core-and-Reconciliation/jsx-props-and-basics/25-class-in-react.md) | ✅ | 836 | 1. class in ES6 |
 | `01-Core-and-Reconciliation` | [26-tracer.md](01-Core-and-Reconciliation/jsx-props-and-basics/26-tracer.md) | ✅ | 828 | 1. The Call-Site Inspector Utility (src/utils/tracer.js) |
 | `01-Core-and-Reconciliation` | [00-problem-statement.md](01-Core-and-Reconciliation/jsx-props-and-basics/27-conditional-rendering-in-react/00-problem-statement.md) | ✅ | 652 | 1. Using if or if-else Statements |
@@ -148,7 +148,7 @@
 | `01-Core-and-Reconciliation` | [17-lifecycle-methods.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/17-lifecycle-methods.md) | ✅ | 208 | 1. componentDidMount |
 | `01-Core-and-Reconciliation` | [18-lifecycle-method-phasew.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/18-lifecycle-method-phasew.md) | ✅ | 224 | Class Component Lifecycle Phases |
 | `01-Core-and-Reconciliation` | [19-reactdom.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/19-reactdom.md) | ✅ | 270 | 1. Rendering React Components to the DOM |
-| `01-Core-and-Reconciliation` | [20-explain-the-react-component-lifecycle-in-functional.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/20-explain-the-react-component-lifecycle-in-functional.md) | ✅ | 400 | In functional components, the lifecycle is managed through the useEffect hook and the comp |
+| `01-Core-and-Reconciliation` | [20-explain-the-react-component-lifecycle-in-functional.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/20-explain-the-react-component-lifecycle-in-functional.md) | ✅ | 372 | In functional components, the lifecycle is managed through the useEffect hook and the comp |
 | `01-Core-and-Reconciliation` | [21-pure-components-and-render-lifecycle-rules.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/21-pure-components-and-render-lifecycle-rules.md) | ✅ | 476 | The Core Rule of React Rendering |
 | `01-Core-and-Reconciliation` | [22-createroot.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/22-createroot.md) | ✅ | 405 | 1. Reference |
 | `01-Core-and-Reconciliation` | [23-classcomponentlifecycle.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/23-classcomponentlifecycle.md) | ✅ | 784 | The Three Phases of a Component Lifecycle |
@@ -156,8 +156,8 @@
 | `01-Core-and-Reconciliation` | [README.md](01-Core-and-Reconciliation/lifecycle-and-strict-mode/README.md) | — | 34 | lifecycle and strict mode |
 | `01-Core-and-Reconciliation` | [01-lazy-initial-state.md](01-Core-and-Reconciliation/Output-Based/01-lazy-initial-state.md) | ✅ | 55 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [02-1.md](01-Core-and-Reconciliation/Output-Based/02-1.md) | ✅ | 67 | Code Snippet |
-| `01-Core-and-Reconciliation` | [03-automatic-batching-1.md](01-Core-and-Reconciliation/Output-Based/03-automatic-batching-1.md) | ✅ | 60 | import  as React from 'react' |
-| `01-Core-and-Reconciliation` | [04-useeffect.md](01-Core-and-Reconciliation/Output-Based/04-useeffect.md) | ✅ | 64 | import React, { useEffect, useState } from 'react' |
+| `01-Core-and-Reconciliation` | [03-automatic-batching-1.md](01-Core-and-Reconciliation/Output-Based/03-automatic-batching-1.md) | ✅ | 59 | import  as React from 'react' |
+| `01-Core-and-Reconciliation` | [04-useeffect.md](01-Core-and-Reconciliation/Output-Based/04-useeffect.md) | ✅ | 63 | import React, { useEffect, useState } from 'react' |
 | `01-Core-and-Reconciliation` | [05-useref.md](01-Core-and-Reconciliation/Output-Based/05-useref.md) | ✅ | 50 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [06-callback-props.md](01-Core-and-Reconciliation/Output-Based/06-callback-props.md) | ✅ | 57 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [07-event-callback.md](01-Core-and-Reconciliation/Output-Based/07-event-callback.md) | ✅ | 61 | import  as React from 'react' |
@@ -175,17 +175,17 @@
 | `01-Core-and-Reconciliation` | [19-async-event-handler.md](01-Core-and-Reconciliation/Output-Based/19-async-event-handler.md) | ✅ | 76 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [20-usestate.md](01-Core-and-Reconciliation/Output-Based/20-usestate.md) | ✅ | 81 | import  as React from "react"; |
 | `01-Core-and-Reconciliation` | [21-uselayouteffect.md](01-Core-and-Reconciliation/Output-Based/21-uselayouteffect.md) | ✅ | 83 | import  as React from 'react' |
-| `01-Core-and-Reconciliation` | [22-2.md](01-Core-and-Reconciliation/Output-Based/22-2.md) | ✅ | 93 | import  as React from 'react' |
+| `01-Core-and-Reconciliation` | [22-2.md](01-Core-and-Reconciliation/Output-Based/22-2.md) | ✅ | 89 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [23-suspense-2.md](01-Core-and-Reconciliation/Output-Based/23-suspense-2.md) | ✅ | 92 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [24-all-kinds-of-effects.md](01-Core-and-Reconciliation/Output-Based/24-all-kinds-of-effects.md) | ✅ | 106 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [25-react-re-render-6-context.md](01-Core-and-Reconciliation/Output-Based/25-react-re-render-6-context.md) | ✅ | 81 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [26-error-boundary-once-more.md](01-Core-and-Reconciliation/Output-Based/26-error-boundary-once-more.md) | ✅ | 90 | import  as React from 'react'; |
 | `01-Core-and-Reconciliation` | [27-suspense-3.md](01-Core-and-Reconciliation/Output-Based/27-suspense-3.md) | ✅ | 87 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [28-useeffect-timing-iii.md](01-Core-and-Reconciliation/Output-Based/28-useeffect-timing-iii.md) | ✅ | 88 | 'infiniteLoopProtection:false' |
-| `01-Core-and-Reconciliation` | [29-react-re-render-3.md](01-Core-and-Reconciliation/Output-Based/29-react-re-render-3.md) | ✅ | 96 | import  as React from 'react' |
+| `01-Core-and-Reconciliation` | [29-react-re-render-3.md](01-Core-and-Reconciliation/Output-Based/29-react-re-render-3.md) | ✅ | 92 | import  as React from 'react' |
 | `01-Core-and-Reconciliation` | [30-useeffect-timing-iv.md](01-Core-and-Reconciliation/Output-Based/30-useeffect-timing-iv.md) | ✅ | 91 | 'infiniteLoopProtection:false' |
-| `01-Core-and-Reconciliation` | [31-react-re-render-1.md](01-Core-and-Reconciliation/Output-Based/31-react-re-render-1.md) | ✅ | 112 | import  as React from 'react' |
-| `01-Core-and-Reconciliation` | [32-react-context-output.md](01-Core-and-Reconciliation/Output-Based/32-react-context-output.md) | ✅ | 224 | 1. The Inline Context Value Trap |
+| `01-Core-and-Reconciliation` | [31-react-re-render-1.md](01-Core-and-Reconciliation/Output-Based/31-react-re-render-1.md) | ✅ | 108 | import  as React from 'react' |
+| `01-Core-and-Reconciliation` | [32-react-context-output.md](01-Core-and-Reconciliation/Output-Based/32-react-context-output.md) | ✅ | 205 | 1. The Inline Context Value Trap |
 | `01-Core-and-Reconciliation` | [README.md](01-Core-and-Reconciliation/Output-Based/README.md) | — | 42 | Output Based |
 | `01-Core-and-Reconciliation` | [01-what-is-interruptible-rendering.md](01-Core-and-Reconciliation/re-rendering-and-batching/01-what-is-interruptible-rendering.md) | — | 33 | The Problem: Synchronous Rendering |
 | `01-Core-and-Reconciliation` | [02-what-is-re-rendering-how-to-avoid-it.md](01-Core-and-Reconciliation/re-rendering-and-batching/02-what-is-re-rendering-how-to-avoid-it.md) | ✅ | 116 | What is Re-Rendering? |
@@ -216,7 +216,7 @@
 | `01-Core-and-Reconciliation` | [27-how-passing-components-as-children-prevents-re-renders.md](01-Core-and-Reconciliation/re-rendering-and-batching/27-how-passing-components-as-children-prevents-re-renders.md) | ✅ | 194 | Passing components via the children prop (or other named props) prevents unnecessary re-re |
 | `01-Core-and-Reconciliation` | [28-how-do-you-split-react-context-to-prevent-unnecessary-re.md](01-Core-and-Reconciliation/re-rendering-and-batching/28-how-do-you-split-react-context-to-prevent-unnecessary-re.md) | ✅ | 171 | Strategy 1: Separate State from Action Handlers (The Dual-Context Pattern) |
 | `01-Core-and-Reconciliation` | [29-react-s-before-mutation-phase-capturing-pre-update-dom.md](01-Core-and-Reconciliation/re-rendering-and-batching/29-react-s-before-mutation-phase-capturing-pre-update-dom.md) | ✅ | 171 | React's Before Mutation Phase: Capturing Pre-Update DOM State |
-| `01-Core-and-Reconciliation` | [30-how-to-avoid-re-rendering-in-react.md](01-Core-and-Reconciliation/re-rendering-and-batching/30-how-to-avoid-re-rendering-in-react.md) | ✅ | 256 | 1. Using React.memo() |
+| `01-Core-and-Reconciliation` | [30-how-to-avoid-re-rendering-in-react.md](01-Core-and-Reconciliation/re-rendering-and-batching/30-how-to-avoid-re-rendering-in-react.md) | ✅ | 252 | 1. Using React.memo() |
 | `01-Core-and-Reconciliation` | [31-explain-the-commit-phase-sub-phases-in-detail-before.md](01-Core-and-Reconciliation/re-rendering-and-batching/31-explain-the-commit-phase-sub-phases-in-detail-before.md) | ✅ | 114 | Once the Render Phase finishes calculating changes and building the WorkInProgress Fiber t |
 | `01-Core-and-Reconciliation` | [32-react-s-commit-phase-from-workinprogress-to-real-dom.md](01-Core-and-Reconciliation/re-rendering-and-batching/32-react-s-commit-phase-from-workinprogress-to-real-dom.md) | ✅ | 114 | React's Commit Phase: From WorkInProgress to Real DOM |
 | `01-Core-and-Reconciliation` | [00-problem-statement.md](01-Core-and-Reconciliation/re-rendering-and-batching/33-how-does-key-work-when-resetting-component-state-on/00-problem-statement.md) | ✅ | 154 | React binds component state to a specific Fiber node at a specific position in the tree wi |
@@ -232,15 +232,15 @@
 | `01-Core-and-Reconciliation` | [01-approach-1-react-memo.md](01-Core-and-Reconciliation/re-rendering-and-batching/38-what-does-re-rendering-mean-in-react/01-approach-1-react-memo.md) | ✅ | 29 | Approach 1: React.memo |
 | `01-Core-and-Reconciliation` | [02-approach-2-usecallback.md](01-Core-and-Reconciliation/re-rendering-and-batching/38-what-does-re-rendering-mean-in-react/02-approach-2-usecallback.md) | ✅ | 21 | Approach 2: useCallback |
 | `01-Core-and-Reconciliation` | [03-approach-3-usememo.md](01-Core-and-Reconciliation/re-rendering-and-batching/38-what-does-re-rendering-mean-in-react/03-approach-3-usememo.md) | ✅ | 13 | Approach 3: useMemo |
-| `01-Core-and-Reconciliation` | [04-approach-4-state-colocation.md](01-Core-and-Reconciliation/re-rendering-and-batching/38-what-does-re-rendering-mean-in-react/04-approach-4-state-colocation.md) | ✅ | 184 | Approach 4: State colocation |
+| `01-Core-and-Reconciliation` | [04-approach-4-state-colocation.md](01-Core-and-Reconciliation/re-rendering-and-batching/38-what-does-re-rendering-mean-in-react/04-approach-4-state-colocation.md) | ✅ | 160 | Approach 4: State colocation |
 | `01-Core-and-Reconciliation` | [README.md](01-Core-and-Reconciliation/re-rendering-and-batching/38-what-does-re-rendering-mean-in-react/README.md) | — | 13 | 38-what-does-re-rendering-mean-in-react — Multiple Solutions (4 Approaches) |
 | `01-Core-and-Reconciliation` | [39-commitphase.md](01-Core-and-Reconciliation/re-rendering-and-batching/39-commitphase.md) | ✅ | 444 | 𝗧𝗵𝗲 𝗥𝗲𝗻𝗱𝗲𝗿 𝗣𝗵𝗮𝘀𝗲 𝗱𝗲𝗰𝗶𝗱𝗲𝘀 𝘄𝗵𝗮𝘁 𝗻𝗲𝗲𝗱𝘀 𝘁𝗼 𝗰𝗵𝗮𝗻𝗴𝗲. 𝗧𝗵𝗲 𝗖𝗼𝗺𝗺𝗶𝘁 𝗣𝗵𝗮𝘀𝗲 𝗺𝗮𝗸𝗲𝘀 𝗶𝘁 𝗵𝗮𝗽𝗽𝗲𝗻. 𝗧𝗵𝗶𝘀 𝗶𝘀 𝘄 |
-| `01-Core-and-Reconciliation` | [40-how-react-actually-re-renders.md](01-Core-and-Reconciliation/re-rendering-and-batching/40-how-react-actually-re-renders.md) | ✅ | 877 | How React Actually Re-renders — Deep Dive for Senior React Developers |
+| `01-Core-and-Reconciliation` | [40-how-react-actually-re-renders.md](01-Core-and-Reconciliation/re-rendering-and-batching/40-how-react-actually-re-renders.md) | ✅ | 873 | How React Actually Re-renders — Deep Dive for Senior React Developers |
 | `01-Core-and-Reconciliation` | [41-why-keys-are-needed-in-react.md](01-Core-and-Reconciliation/re-rendering-and-batching/41-why-keys-are-needed-in-react.md) | ✅ | 540 | Why keys Are Needed in React |
 | `01-Core-and-Reconciliation` | [42-react-memo-does-not-stop-every-re-render.md](01-Core-and-Reconciliation/re-rendering-and-batching/42-react-memo-does-not-stop-every-re-render.md) | ✅ | 563 | When React.memo SKIPS Re-renders |
 | `01-Core-and-Reconciliation` | [43-why.md](01-Core-and-Reconciliation/re-rendering-and-batching/43-why.md) | ✅ | 737 | React Core & State Mechanics |
-| `01-Core-and-Reconciliation` | [44-concurrent-rendering-in-react.md](01-Core-and-Reconciliation/re-rendering-and-batching/44-concurrent-rendering-in-react.md) | ✅ | 1,237 | Concurrent Rendering in React 18: |
-| `01-Core-and-Reconciliation` | [00-problem-statement.md](01-Core-and-Reconciliation/re-rendering-and-batching/45-callback-function-in-setstate/00-problem-statement.md) | ✅ | 1,389 | Purpose of the callback function in setState() |
+| `01-Core-and-Reconciliation` | [44-concurrent-rendering-in-react.md](01-Core-and-Reconciliation/re-rendering-and-batching/44-concurrent-rendering-in-react.md) | ✅ | 1,233 | Concurrent Rendering in React 18: |
+| `01-Core-and-Reconciliation` | [00-problem-statement.md](01-Core-and-Reconciliation/re-rendering-and-batching/45-callback-function-in-setstate/00-problem-statement.md) | ✅ | 1,349 | Purpose of the callback function in setState() |
 | `01-Core-and-Reconciliation` | [01-option-1-local-state.md](01-Core-and-Reconciliation/re-rendering-and-batching/45-callback-function-in-setstate/01-option-1-local-state.md) | ✅ | 16 | Option 1: Local state |
 | `01-Core-and-Reconciliation` | [02-option-2-react-context.md](01-Core-and-Reconciliation/re-rendering-and-batching/45-callback-function-in-setstate/02-option-2-react-context.md) | ✅ | 26 | Option 2: React Context |
 | `01-Core-and-Reconciliation` | [03-option-3-redux-toolkit.md](01-Core-and-Reconciliation/re-rendering-and-batching/45-callback-function-in-setstate/03-option-3-redux-toolkit.md) | ✅ | 56 | Option 3: Redux Toolkit |
@@ -269,7 +269,7 @@
 | `01-Core-and-Reconciliation` | [09-react-suspense.md](01-Core-and-Reconciliation/suspense-and-concurrent/09-react-suspense.md) | ✅ | 277 | 1. How Suspense Works Under the Hood |
 | `01-Core-and-Reconciliation` | [10-what-are-concurrent-features-in-react-and-how-do-they.md](01-Core-and-Reconciliation/suspense-and-concurrent/10-what-are-concurrent-features-in-react-and-how-do-they.md) | — | 88 | Key Concurrent Features in React |
 | `01-Core-and-Reconciliation` | [README.md](01-Core-and-Reconciliation/suspense-and-concurrent/README.md) | — | 20 | suspense and concurrent |
-| `02-Hooks` | [00-CHEAT-SHEET.md](02-Hooks/00-CHEAT-SHEET.md) | — | 21 | React Hooks & Custom Hooks — Quick Cheat Sheet |
+| `02-Hooks` | [00-CHEAT-SHEET.md](02-Hooks/00-CHEAT-SHEET.md) | — | 23 | React Hooks & Custom Hooks — Quick Cheat Sheet |
 | `02-Hooks` | [01-what-is-react-hooks.md](02-Hooks/01-what-is-react-hooks.md) | ✅ | 157 | What are the Benefits of Using Hooks? |
 | `02-Hooks` | [02-what-are-react-hooks.md](02-Hooks/02-what-are-react-hooks.md) | ✅ | 414 | What Are React Hooks? |
 | `02-Hooks` | [03-can-we-return-setdata-inside-a-component.md](02-Hooks/03-can-we-return-setdata-inside-a-component.md) | ✅ | 61 | 1. Return setData from a custom hook — Recommended |
@@ -556,11 +556,11 @@
 | `02-Hooks` | [02-ref-current.md](02-Hooks/useRef-and-ImperativeHandle/02-ref-current.md) | — | 257 | ref.current |
 | `02-Hooks` | [03-useref-vs-callback-refs.md](02-Hooks/useRef-and-ImperativeHandle/03-useref-vs-callback-refs.md) | ✅ | 132 | 1. useRef vs. Callback Refs: The Fundamental Difference |
 | `02-Hooks` | [04-useimperativehandle.md](02-Hooks/useRef-and-ImperativeHandle/04-useimperativehandle.md) | ✅ | 150 | 1. Reference |
-| `02-Hooks` | [05-useref.md](02-Hooks/useRef-and-ImperativeHandle/05-useref.md) | ✅ | 973 | Key Use Cases for useRef |
+| `02-Hooks` | [05-useref.md](02-Hooks/useRef-and-ImperativeHandle/05-useref.md) | ✅ | 969 | Key Use Cases for useRef |
 | `02-Hooks` | [README.md](02-Hooks/useRef-and-ImperativeHandle/README.md) | — | 15 | useRef and ImperativeHandle |
 | `02-Hooks` | [01-the-fundamental-rule-copy-every-level-being-changed.md](02-Hooks/useState/01-the-fundamental-rule-copy-every-level-being-changed.md) | ✅ | 2,238 | The Fundamental Rule: Copy Every Level Being Changed |
 | `02-Hooks` | [02-why-usestate-hook-returns-an-array-instead-of-object.md](02-Hooks/useState/02-why-usestate-hook-returns-an-array-instead-of-object.md) | ✅ | 44 | 1. Easy Renaming with Array Destructuring |
-| `02-Hooks` | [03-how-does-automatic-batching-work-in-react-18+-compare.md](02-Hooks/useState/03-how-does-automatic-batching-work-in-react-18+-compare.md) | ✅ | 78 | How does automatic batching work in React 18+? Compare useState functional updates vs useR |
+| `02-Hooks` | [03-how-does-automatic-batching-work-in-react-18+-compare.md](02-Hooks/useState/03-how-does-automatic-batching-work-in-react-18%2B-compare.md) | ✅ | 78 | How does automatic batching work in React 18+? Compare useState functional updates vs useR |
 | `02-Hooks` | [04-single-state-object-vs-individual-usestate-calls-what.md](02-Hooks/useState/04-single-state-object-vs-individual-usestate-calls-what.md) | ✅ | 126 | 1. What Breaks in a Single State Object (useState({ ... })) |
 | `02-Hooks` | [05-usereducer-over-usestate.md](02-Hooks/useState/05-usereducer-over-usestate.md) | ✅ | 237 | Difference Between useState and useReducer |
 | `02-Hooks` | [06-usestate-vs-usereducer.md](02-Hooks/useState/06-usestate-vs-usereducer.md) | ✅ | 256 | useState |
@@ -584,11 +584,11 @@
 | `02-Hooks` | [08-usedeferredvalue.md](02-Hooks/useTransition-and-useDeferredValue/08-usedeferredvalue.md) | ✅ | 180 | Syntax |
 | `02-Hooks` | [09-combine-usetransition-with-suspense-boundaries.md](02-Hooks/useTransition-and-useDeferredValue/09-combine-usetransition-with-suspense-boundaries.md) | ✅ | 561 | Core Mechanics: Default vs. Transition Navigation |
 | `02-Hooks` | [README.md](02-Hooks/useTransition-and-useDeferredValue/README.md) | — | 19 | useTransition and useDeferredValue |
-| `03-Component-Patterns` | [00-CHEAT-SHEET.md](03-Component-Patterns/00-CHEAT-SHEET.md) | — | 21 | React Component Patterns & Architecture — Quick Cheat Sheet |
+| `03-Component-Patterns` | [00-CHEAT-SHEET.md](03-Component-Patterns/00-CHEAT-SHEET.md) | — | 23 | React Component Patterns & Architecture — Quick Cheat Sheet |
 | `03-Component-Patterns` | [01-what-are-the-pros-and-cons-of-using-react-cloneelement-vs.md](03-Component-Patterns/01-composition-hoc-render-props/01-what-are-the-pros-and-cons-of-using-react-cloneelement-vs.md) | ✅ | 107 | At a Glance Comparison |
 | `03-Component-Patterns` | [03-what-are-render-props-in-react.md](03-Component-Patterns/01-composition-hoc-render-props/03-what-are-render-props-in-react.md) | ✅ | 1,189 | React Render Props Pattern: The Complete Guide |
 | `03-Component-Patterns` | [06-microfrontend1.md](03-Component-Patterns/01-composition-hoc-render-props/06-microfrontend1.md) | — | 4 | Microfrontend1 |
-| `03-Component-Patterns` | [12-app.md](03-Component-Patterns/01-composition-hoc-render-props/12-app.md) | ✅ | 193 | Solution using Component Pattern |
+| `03-Component-Patterns` | [12-app.md](03-Component-Patterns/01-composition-hoc-render-props/12-app.md) | ✅ | 185 | Solution using Component Pattern |
 | `03-Component-Patterns` | [16-higher-order-component.md](03-Component-Patterns/01-composition-hoc-render-props/16-higher-order-component.md) | ✅ | 258 | Why Use an HOC? |
 | `03-Component-Patterns` | [17-render-props.md](03-Component-Patterns/01-composition-hoc-render-props/17-render-props.md) | ✅ | 284 | 1. The Core Concept |
 | `03-Component-Patterns` | [18-timeline.md](03-Component-Patterns/01-composition-hoc-render-props/18-timeline.md) | — | 305 | TimeLine |
@@ -652,7 +652,7 @@
 | `03-Component-Patterns` | [47-v8-javascript-engine.md](03-Component-Patterns/03-architecture-and-design-systems/47-v8-javascript-engine.md) | ✅ | 1,058 | V8 JavaScript Engine — Senior Developer Deep Dive |
 | `03-Component-Patterns` | [48-three-layer-architecture-in-a-react-application.md](03-Component-Patterns/03-architecture-and-design-systems/48-three-layer-architecture-in-a-react-application.md) | ✅ | 1,462 | 1. Architecture: UI → Logic → Data |
 | `03-Component-Patterns` | [49-universal-frontend-architecture.md](03-Component-Patterns/03-architecture-and-design-systems/49-universal-frontend-architecture.md) | ✅ | 1,592 | Universal Frontend Architecture (UFA) — Senior Developer Deep Dive |
-| `03-Component-Patterns` | [50-react-application-folder-structure-architecture.md](03-Component-Patterns/03-architecture-and-design-systems/50-react-application-folder-structure-architecture.md) | ✅ | 1,756 | Overview: Architectural Philosophy |
+| `03-Component-Patterns` | [50-react-application-folder-structure-architecture.md](03-Component-Patterns/03-architecture-and-design-systems/50-react-application-folder-structure-architecture.md) | ✅ | 1,757 | Overview: Architectural Philosophy |
 | `03-Component-Patterns` | [13-enterprise-frontend-architecture-and-design.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-frontend-architecture-series/13-enterprise-frontend-architecture-and-design.md) | — | 17 | Enterprise Frontend Architecture and Design Patterns in React |
 | `03-Component-Patterns` | [14-1-monolithic-vs-microfrontend-architecture.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-frontend-architecture-series/14-1-monolithic-vs-microfrontend-architecture.md) | ✅ | 179 | 1. Monolithic vs Microfrontend Architecture |
 | `03-Component-Patterns` | [15-2-feature-based-folder-structure.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-frontend-architecture-series/15-2-feature-based-folder-structure.md) | ✅ | 242 | 2. Feature-Based Folder Structure |
@@ -679,12 +679,12 @@
 | `03-Component-Patterns` | [42-2-5-correct.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/42-2-5-correct.md) | — | 7 | 2/5 correct |
 | `03-Component-Patterns` | [43-2-20-enterprise-react-security.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/43-2-20-enterprise-react-security.md) | ✅ | 1,222 | 2.20 – Enterprise React Security |
 | `03-Component-Patterns` | [44-2-5-correct.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/44-2-5-correct.md) | — | 11 | 2/5 correct |
-| `03-Component-Patterns` | [45-2-21-enterprise-react-testing.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/45-2-21-enterprise-react-testing.md) | ✅ | 1,533 | 2.21 – Enterprise React Testing |
+| `03-Component-Patterns` | [45-2-21-enterprise-react-testing.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/45-2-21-enterprise-react-testing.md) | ✅ | 1,485 | 2.21 – Enterprise React Testing |
 | `03-Component-Patterns` | [46-2-5-correct.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/46-2-5-correct.md) | — | 11 | 2 / 5 correct |
 | `03-Component-Patterns` | [47-2-22-enterprise-react-deployment-and-devops.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/47-2-22-enterprise-react-deployment-and-devops.md) | ✅ | 1,200 | 2.22 – Enterprise React Deployment and DevOps |
 | `03-Component-Patterns` | [48-2-23-enterprise-react-architecture-and-system-design.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/48-2-23-enterprise-react-architecture-and-system-design.md) | ✅ | 1,542 | 2.23 – Enterprise React Architecture and System Design |
 | `03-Component-Patterns` | [README.md](03-Component-Patterns/03-architecture-and-design-systems/enterprise-react-series/README.md) | — | 18 | Enterprise React Architecture, Performance, Security, Testing & DevOps |
-| `03-Component-Patterns` | [06-3-2-9-react-rendering-lifecycle-and-reconciliation.md](03-Component-Patterns/03-architecture-and-design-systems/react-architecture-series-3-2-9/06-3-2-9-react-rendering-lifecycle-and-reconciliation.md) | ✅ | 1,415 | 3.2.9. React — Rendering Lifecycle and Reconciliation |
+| `03-Component-Patterns` | [06-3-2-9-react-rendering-lifecycle-and-reconciliation.md](03-Component-Patterns/03-architecture-and-design-systems/react-architecture-series-3-2-9/06-3-2-9-react-rendering-lifecycle-and-reconciliation.md) | ✅ | 1,411 | 3.2.9. React — Rendering Lifecycle and Reconciliation |
 | `03-Component-Patterns` | [07-5-8-correct.md](03-Component-Patterns/03-architecture-and-design-systems/react-architecture-series-3-2-9/07-5-8-correct.md) | — | 7 | 5 / 8 correct |
 | `03-Component-Patterns` | [00-problem-statement.md](03-Component-Patterns/03-architecture-and-design-systems/react-architecture-series-3-2-9/08-3-2-10-react-hooks-internals-and-rules/00-problem-statement.md) | ✅ | 565 | 3.2.10. React Hooks Internals and Rules |
 | `03-Component-Patterns` | [01-solution-1-functional-updater.md](03-Component-Patterns/03-architecture-and-design-systems/react-architecture-series-3-2-9/08-3-2-10-react-hooks-internals-and-rules/01-solution-1-functional-updater.md) | ✅ | 21 | Solution 1: Functional updater |
@@ -713,12 +713,12 @@
 | `03-Component-Patterns` | [README.md](03-Component-Patterns/03-architecture-and-design-systems/react-architecture-series-3-2-9/README.md) | — | 24 | React Architecture & Internals Series (Parts 3.2.9–Enterprise) |
 | `03-Component-Patterns` | [README.md](03-Component-Patterns/03-architecture-and-design-systems/README.md) | — | 33 | architecture and design systems |
 | `03-Component-Patterns` | [01-inputcomponent.md](03-Component-Patterns/Components/01-inputcomponent.md) | — | 278 | InputComponent |
-| `03-Component-Patterns` | [00-problem-statement.md](03-Component-Patterns/Components/02-create-an-image-editor/00-problem-statement.md) | ✅ | 1,994 | React Image Editor – Crop, Rotate & Scale with Web Workers |
+| `03-Component-Patterns` | [00-problem-statement.md](03-Component-Patterns/Components/02-create-an-image-editor/00-problem-statement.md) | ✅ | 1,990 | React Image Editor – Crop, Rotate & Scale with Web Workers |
 | `03-Component-Patterns` | [01-approach-1-generate-a-cache-key.md](03-Component-Patterns/Components/02-create-an-image-editor/01-approach-1-generate-a-cache-key.md) | ✅ | 25 | Approach 1: Generate a cache key |
 | `03-Component-Patterns` | [02-approach-2-cache-processed-results.md](03-Component-Patterns/Components/02-create-an-image-editor/02-approach-2-cache-processed-results.md) | ✅ | 21 | Approach 2: Cache processed results |
 | `03-Component-Patterns` | [03-approach-3-deduplicate-ongoing-requests.md](03-Component-Patterns/Components/02-create-an-image-editor/03-approach-3-deduplicate-ongoing-requests.md) | ✅ | 112 | Approach 3: Deduplicate ongoing requests |
 | `03-Component-Patterns` | [README.md](03-Component-Patterns/Components/02-create-an-image-editor/README.md) | — | 12 | 02-create-an-image-editor — Multiple Solutions (3 Approaches) |
-| `03-Component-Patterns` | [03-build-a-feature-flag-demo.md](03-Component-Patterns/Components/03-build-a-feature-flag-demo.md) | ✅ | 2,355 | Feature Flag Demo – Remote Config + Percentage Rollout |
+| `03-Component-Patterns` | [03-build-a-feature-flag-demo.md](03-Component-Patterns/Components/03-build-a-feature-flag-demo.md) | ✅ | 2,351 | Feature Flag Demo – Remote Config + Percentage Rollout |
 | `03-Component-Patterns` | [04-performance-monitor-overlay.md](03-Component-Patterns/Components/04-performance-monitor-overlay.md) | ✅ | 51 | What's included |
 | `03-Component-Patterns` | [01-filter-engine-highlighting-utilities.md](03-Component-Patterns/Components/AutoComplete/01-filter-engine-highlighting-utilities.md) | ✅ | 1,300 | 1. Filter Engine & Highlighting Utilities |
 | `03-Component-Patterns` | [01-types-design-tokens.md](03-Component-Patterns/Components/BottomNavigation/01-types-design-tokens.md) | ✅ | 636 | 1. Types & Design Tokens |
@@ -768,7 +768,7 @@
 | `03-Component-Patterns` | [README.md](03-Component-Patterns/Error-Boundaries/README.md) | — | 20 | Error Boundaries |
 | `03-Component-Patterns` | [01-filterableproducttable-tsx.md](03-Component-Patterns/FilterableProductTable/01-filterableproducttable-tsx.md) | ✅ | 351 | FilterableProductTable.tsx |
 | `03-Component-Patterns` | [README.md](03-Component-Patterns/README.md) | — | 119 | 03 — Component Patterns & Architecture |
-| `04-Performance-and-Optimization` | [00-CHEAT-SHEET.md](04-Performance-and-Optimization/00-CHEAT-SHEET.md) | — | 20 | React Performance & Profiling — Quick Cheat Sheet |
+| `04-Performance-and-Optimization` | [00-CHEAT-SHEET.md](04-Performance-and-Optimization/00-CHEAT-SHEET.md) | — | 22 | React Performance & Profiling — Quick Cheat Sheet |
 | `04-Performance-and-Optimization` | [01-webfundamental.md](04-Performance-and-Optimization/01-webfundamental.md) | — | 19 | webFundamental |
 | `04-Performance-and-Optimization` | [02-statemanagment.md](04-Performance-and-Optimization/02-statemanagment.md) | — | 10 | stateManagment |
 | `04-Performance-and-Optimization` | [03-hld.md](04-Performance-and-Optimization/03-hld.md) | — | 45 | 03-hld |
@@ -811,7 +811,7 @@
 | `04-Performance-and-Optimization` | [15-to-debug-a-slow-initial-load-dashboard-with-heavy-bundles.md](04-Performance-and-Optimization/code-splitting-and-lazy/15-to-debug-a-slow-initial-load-dashboard-with-heavy-bundles.md) | ✅ | 201 | Step 1: Measure Baseline Performance Metrics |
 | `04-Performance-and-Optimization` | [16-optimazation-build.md](04-Performance-and-Optimization/code-splitting-and-lazy/16-optimazation-build.md) | ✅ | 212 | The Big Picture |
 | `04-Performance-and-Optimization` | [17-compression-and-minimizing-react.md](04-Performance-and-Optimization/code-splitting-and-lazy/17-compression-and-minimizing-react.md) | ✅ | 330 | 1. Minify JavaScript and CSS |
-| `04-Performance-and-Optimization` | [18-lazy-loading-in-react.md](04-Performance-and-Optimization/code-splitting-and-lazy/18-lazy-loading-in-react.md) | ✅ | 481 | Why is Lazy Loading Important? |
+| `04-Performance-and-Optimization` | [18-lazy-loading-in-react.md](04-Performance-and-Optimization/code-splitting-and-lazy/18-lazy-loading-in-react.md) | ✅ | 450 | Why is Lazy Loading Important? |
 | `04-Performance-and-Optimization` | [19-bundle-size.md](04-Performance-and-Optimization/code-splitting-and-lazy/19-bundle-size.md) | ✅ | 402 | Bundle Size Optimization in React — Senior-Level Review |
 | `04-Performance-and-Optimization` | [20-lazyloading.md](04-Performance-and-Optimization/code-splitting-and-lazy/20-lazyloading.md) | ✅ | 521 | import React, { Component } from "react"; |
 | `04-Performance-and-Optimization` | [21-code-splitting.md](04-Performance-and-Optimization/code-splitting-and-lazy/21-code-splitting.md) | ✅ | 1,044 | Code Splitting in React – Senior Developer Interview Guide |
@@ -879,7 +879,7 @@
 | `04-Performance-and-Optimization` | [08-react-memoization.md](04-Performance-and-Optimization/memoization-and-compiler/08-react-memoization.md) | ✅ | 185 | React Memoization |
 | `04-Performance-and-Optimization` | [09-react-compiler.md](04-Performance-and-Optimization/memoization-and-compiler/09-react-compiler.md) | ✅ | 355 | Step 1: Install Dependencies & Run the Health Check |
 | `04-Performance-and-Optimization` | [10-what-is-react-memo.md](04-Performance-and-Optimization/memoization-and-compiler/10-what-is-react-memo.md) | ✅ | 328 | 1. What is React.memo()? |
-| `04-Performance-and-Optimization` | [11-memo1.md](04-Performance-and-Optimization/memoization-and-compiler/11-memo1.md) | ✅ | 545 | React.memo() – Senior React Interview Questions |
+| `04-Performance-and-Optimization` | [11-memo1.md](04-Performance-and-Optimization/memoization-and-compiler/11-memo1.md) | ✅ | 529 | React.memo() – Senior React Interview Questions |
 | `04-Performance-and-Optimization` | [00-problem-statement.md](04-Performance-and-Optimization/memoization-and-compiler/12-does-react-memo-stop-re-renders/00-problem-statement.md) | ✅ | 114 | React Interview Trap: Does React.memo() Stop Re-renders? |
 | `04-Performance-and-Optimization` | [01-solution-1-move-the-static-object-outside.md](04-Performance-and-Optimization/memoization-and-compiler/12-does-react-memo-stop-re-renders/01-solution-1-move-the-static-object-outside.md) | ✅ | 24 | Solution 1: Move the Static Object Outside the Component (Best for Constant Data) |
 | `04-Performance-and-Optimization` | [02-solution-2-memoize-the-object-with-usememo.md](04-Performance-and-Optimization/memoization-and-compiler/12-does-react-memo-stop-re-renders/02-solution-2-memoize-the-object-with-usememo.md) | ✅ | 24 | Solution 2: Memoize the Object with useMemo (Best for Dynamic Data) |
@@ -919,13 +919,13 @@
 | `04-Performance-and-Optimization` | [15-how-do-i-diagnose-and-reduce-time-to-first-byte-ttfb-at.md](04-Performance-and-Optimization/web-vitals-and-profiling/15-how-do-i-diagnose-and-reduce-time-to-first-byte-ttfb-at.md) | ✅ | 142 | Step 1: Diagnose Where the Time Is Spent |
 | `04-Performance-and-Optimization` | [16-input-change-with-debounce-and-e-persist.md](04-Performance-and-Optimization/web-vitals-and-profiling/16-input-change-with-debounce-and-e-persist.md) | ✅ | 158 | 1. Debounce with setTimeout |
 | `04-Performance-and-Optimization` | [17-input.md](04-Performance-and-Optimization/web-vitals-and-profiling/17-input.md) | ✅ | 195 | The <input> Component |
-| `04-Performance-and-Optimization` | [19-how-do-you-restore-failed-form-field-values-into-inputs.md](04-Performance-and-Optimization/web-vitals-and-profiling/19-how-do-you-restore-failed-form-field-values-into-inputs.md) | ✅ | 318 | Step 1: Server Action Returning Submitted Payload on Error |
+| `04-Performance-and-Optimization` | [19-how-do-you-restore-failed-form-field-values-into-inputs.md](04-Performance-and-Optimization/web-vitals-and-profiling/19-how-do-you-restore-failed-form-field-values-into-inputs.md) | ✅ | 319 | Step 1: Server Action Returning Submitted Payload on Error |
 | `04-Performance-and-Optimization` | [20-how-would-you-optimize-core-web-vitals-lcp-inp-cls-in-a.md](04-Performance-and-Optimization/web-vitals-and-profiling/20-how-would-you-optimize-core-web-vitals-lcp-inp-cls-in-a.md) | ✅ | 227 | 1. Optimizing Largest Contentful Paint (LCP) |
 | `04-Performance-and-Optimization` | [21-system-health-user-experience-health.md](04-Performance-and-Optimization/web-vitals-and-profiling/21-system-health-user-experience-health.md) | ✅ | 399 | System Health ≠ User Experience Health |
 | `04-Performance-and-Optimization` | [22-when-an-input-form-lags-while-typing-in-react.md](04-Performance-and-Optimization/web-vitals-and-profiling/22-when-an-input-form-lags-while-typing-in-react.md) | ✅ | 364 | Key Causes & Architectural Solutions |
 | `04-Performance-and-Optimization` | [23-a-live-stream-pushes-500-updates-per-second-the-ui-needs.md](04-Performance-and-Optimization/web-vitals-and-profiling/23-a-live-stream-pushes-500-updates-per-second-the-ui-needs.md) | ✅ | 399 | 1. The Strategy by Data Category |
 | `04-Performance-and-Optimization` | [24-debugging-a-slow-react-application.md](04-Performance-and-Optimization/web-vitals-and-profiling/24-debugging-a-slow-react-application.md) | ✅ | 383 | Step 1: Measure First with React DevTools Profiler |
-| `04-Performance-and-Optimization` | [25-image-optimisation-matters.md](04-Performance-and-Optimization/web-vitals-and-profiling/25-image-optimisation-matters.md) | ✅ | 506 | Foundations: Why Image Optimisation Matters & How Browsers Load Images |
+| `04-Performance-and-Optimization` | [25-image-optimisation-matters.md](04-Performance-and-Optimization/web-vitals-and-profiling/25-image-optimisation-matters.md) | ✅ | 502 | Foundations: Why Image Optimisation Matters & How Browsers Load Images |
 | `04-Performance-and-Optimization` | [26-stepperfor.md](04-Performance-and-Optimization/web-vitals-and-profiling/26-stepperfor.md) | ✅ | 600 | Implementation |
 | `04-Performance-and-Optimization` | [27-browser-input-pipeline.md](04-Performance-and-Optimization/web-vitals-and-profiling/27-browser-input-pipeline.md) | ✅ | 1,024 | Browser Input Pipeline — Senior Frontend Deep Dive |
 | `04-Performance-and-Optimization` | [28-web-vital.md](04-Performance-and-Optimization/web-vitals-and-profiling/28-web-vital.md) | ✅ | 939 | 1. Largest Contentful Paint (LCP) |
@@ -943,7 +943,7 @@
 | `04-Performance-and-Optimization` | [37-optimize-performance.md](04-Performance-and-Optimization/web-vitals-and-profiling/37-optimize-performance.md) | ✅ | 127 | 1. Best Approaches to Reduce HTTP Requests on a Webpage: |
 | `04-Performance-and-Optimization` | [38-how-do-i-measure-and-debug-interaction-to-next-paint-inp.md](04-Performance-and-Optimization/web-vitals-and-profiling/38-how-do-i-measure-and-debug-interaction-to-next-paint-inp.md) | ✅ | 209 | 1. Real-Time INP Measurement with PerformanceObserver |
 | `04-Performance-and-Optimization` | [39-how-do-you-measure-and-identify-performance-bottlenecks.md](04-Performance-and-Optimization/web-vitals-and-profiling/39-how-do-you-measure-and-identify-performance-bottlenecks.md) | ✅ | 597 | 1. How do you measure and identify performance bottlenecks? |
-| `04-Performance-and-Optimization` | [40-measure-website-performance-and-web-vitals-web-metrics.md](04-Performance-and-Optimization/web-vitals-and-profiling/40-measure-website-performance-and-web-vitals-web-metrics.md) | ✅ | 1,364 | 1. Tools I use to measure website performance |
+| `04-Performance-and-Optimization` | [40-measure-website-performance-and-web-vitals-web-metrics.md](04-Performance-and-Optimization/web-vitals-and-profiling/40-measure-website-performance-and-web-vitals-web-metrics.md) | ✅ | 1,352 | 1. Tools I use to measure website performance |
 | `04-Performance-and-Optimization` | [01-complete-frontend-engineer-roadmap-image.md](04-Performance-and-Optimization/web-vitals-and-profiling/imageoptimization/01-complete-frontend-engineer-roadmap-image.md) | — | 7 | Complete Frontend Engineer Roadmap: Image Optimisation & Delivery |
 | `04-Performance-and-Optimization` | [02-1-foundations-why-image-optimisation-matters-how.md](04-Performance-and-Optimization/web-vitals-and-profiling/imageoptimization/02-1-foundations-why-image-optimisation-matters-how.md) | ✅ | 44 | 1. Foundations: Why Image Optimisation Matters & How Browsers Load Images |
 | `04-Performance-and-Optimization` | [03-2-measuring-image-performance-with-core-web-vitals.md](04-Performance-and-Optimization/web-vitals-and-profiling/imageoptimization/03-2-measuring-image-performance-with-core-web-vitals.md) | ✅ | 71 | 2. Measuring Image Performance with Core Web Vitals |
@@ -976,7 +976,7 @@
 | `05-Forms-and-Validation` | [02-what-is-the-purpose-of-key-in-prop-in-react-what-is-the.md](05-Forms-and-Validation/basics-and-controlled/02-what-is-the-purpose-of-key-in-prop-in-react-what-is-the.md) | ✅ | 53 | What is the purpose of key in prop in react? What is the consequence of using the array in |
 | `05-Forms-and-Validation` | [03-what-is-state-props-comapre.md](05-Forms-and-Validation/basics-and-controlled/03-what-is-state-props-comapre.md) | ✅ | 107 | What are Props? |
 | `05-Forms-and-Validation` | [04-what-is-the-purpose-of-callback-function-argument-format.md](05-Forms-and-Validation/basics-and-controlled/04-what-is-the-purpose-of-callback-function-argument-format.md) | ✅ | 327 | 1. The Purpose of the setState Callback |
-| `05-Forms-and-Validation` | [05-omiteword.md](05-Forms-and-Validation/basics-and-controlled/05-omiteword.md) | ✅ | 115 | You only need to implement the two TODOs. |
+| `05-Forms-and-Validation` | [05-omiteword.md](05-Forms-and-Validation/basics-and-controlled/05-omiteword.md) | ✅ | 111 | You only need to implement the two TODOs. |
 | `05-Forms-and-Validation` | [06-why-do-you-need-keys-in-react-lists.md](05-Forms-and-Validation/basics-and-controlled/06-why-do-you-need-keys-in-react-lists.md) | ✅ | 43 | Why do you need keys in React lists? |
 | `05-Forms-and-Validation` | [07-multiselectsearch.md](05-Forms-and-Validation/basics-and-controlled/07-multiselectsearch.md) | — | 112 | MultiSelectSearch |
 | `05-Forms-and-Validation` | [08-pas-props-to-parent.md](05-Forms-and-Validation/basics-and-controlled/08-pas-props-to-parent.md) | ✅ | 97 | 1. Define a Callback Function in the Parent Component |
@@ -1047,7 +1047,7 @@
 | `05-Forms-and-Validation` | [02-approach-2-tanstack-query.md](05-Forms-and-Validation/file-uploads-and-errors/23-how-a-full-stack-app-works/02-approach-2-tanstack-query.md) | ✅ | 22 | Approach 2: TanStack Query |
 | `05-Forms-and-Validation` | [03-approach-3-optimistic-update.md](05-Forms-and-Validation/file-uploads-and-errors/23-how-a-full-stack-app-works/03-approach-3-optimistic-update.md) | ✅ | 450 | Approach 3: Optimistic update |
 | `05-Forms-and-Validation` | [README.md](05-Forms-and-Validation/file-uploads-and-errors/23-how-a-full-stack-app-works/README.md) | — | 12 | 23-how-a-full-stack-app-works — Multiple Solutions (3 Approaches) |
-| `05-Forms-and-Validation` | [24-when-should-you-prefer-using-controlled-components-over.md](05-Forms-and-Validation/file-uploads-and-errors/24-when-should-you-prefer-using-controlled-components-over.md) | ✅ | 2,216 | 1. Controlled components |
+| `05-Forms-and-Validation` | [24-when-should-you-prefer-using-controlled-components-over.md](05-Forms-and-Validation/file-uploads-and-errors/24-when-should-you-prefer-using-controlled-components-over.md) | ✅ | 2,212 | 1. Controlled components |
 | `05-Forms-and-Validation` | [25-show-a-practical-example-of-writing-a-custom-vite-plugin.md](05-Forms-and-Validation/file-uploads-and-errors/25-show-a-practical-example-of-writing-a-custom-vite-plugin.md) | ✅ | 151 | Step 1: Implement the Plugin |
 | `05-Forms-and-Validation` | [26-how-do-i-implement-accessible-multi-row-selection-and.md](05-Forms-and-Validation/file-uploads-and-errors/26-how-do-i-implement-accessible-multi-row-selection-and.md) | ✅ | 299 | 1. Accessible Indeterminate Checkbox (IndeterminateCheckbox.tsx) |
 | `05-Forms-and-Validation` | [27-show-how-to-implement-a-complex-compound-component-like-a.md](05-Forms-and-Validation/file-uploads-and-errors/27-show-how-to-implement-a-complex-compound-component-like-a.md) | ✅ | 375 | Key Architectural Requirements for a Design System Modal |
@@ -1060,13 +1060,13 @@
 | `05-Forms-and-Validation` | [02-handling-form.md](05-Forms-and-Validation/multi-step-wizards/02-handling-form.md) | ✅ | 252 | 1. Controlled Components |
 | `05-Forms-and-Validation` | [03-formstate.md](05-Forms-and-Validation/multi-step-wizards/03-formstate.md) | ✅ | 212 | 1. Single State Object (useState) |
 | `05-Forms-and-Validation` | [04-usestep.md](05-Forms-and-Validation/multi-step-wizards/04-usestep.md) | ✅ | 828 | useStep Hook (Wizard / Stepper Hook) |
-| `05-Forms-and-Validation` | [05-multistepform.md](05-Forms-and-Validation/multi-step-wizards/05-multistepform.md) | — | 362 | MultiStepForm |
+| `05-Forms-and-Validation` | [05-multistepform.md](05-Forms-and-Validation/multi-step-wizards/05-multistepform.md) | — | 361 | MultiStepForm |
 | `05-Forms-and-Validation` | [06-multi-step-form.md](05-Forms-and-Validation/multi-step-wizards/06-multi-step-form.md) | ✅ | 322 | Component Implementation |
 | `05-Forms-and-Validation` | [07-how-do-you-handle-dynamic-multi-step-form-paths-where.md](05-Forms-and-Validation/multi-step-wizards/07-how-do-you-handle-dynamic-multi-step-form-paths-where.md) | ✅ | 424 | 1. Define Step Identifiers and Conditional Schemas |
 | `05-Forms-and-Validation` | [08-dynamic-multi-step-form-paths-with-conditional-steps.md](05-Forms-and-Validation/multi-step-wizards/08-dynamic-multi-step-form-paths-with-conditional-steps.md) | ✅ | 493 | Step Graph Architecture |
 | `05-Forms-and-Validation` | [09-how-do-you-handle-multiple-dynamic-file-uploads-with.md](05-Forms-and-Validation/multi-step-wizards/09-how-do-you-handle-multiple-dynamic-file-uploads-with.md) | ✅ | 539 | Step 1: Types and Upload Contracts |
 | `05-Forms-and-Validation` | [10-step-wizard.md](05-Forms-and-Validation/multi-step-wizards/10-step-wizard.md) | ✅ | 969 | Event Creation Wizard (React + Zod + useActionState) |
-| `05-Forms-and-Validation` | [11-config-driven-ui-in-react.md](05-Forms-and-Validation/multi-step-wizards/11-config-driven-ui-in-react.md) | ✅ | 1,344 | 1. What is Config-Driven UI in React? |
+| `05-Forms-and-Validation` | [11-config-driven-ui-in-react.md](05-Forms-and-Validation/multi-step-wizards/11-config-driven-ui-in-react.md) | ✅ | 1,304 | 1. What is Config-Driven UI in React? |
 | `05-Forms-and-Validation` | [12-dynamic-multi-step-validation-with-conditional-branch.md](05-Forms-and-Validation/multi-step-wizards/12-dynamic-multi-step-validation-with-conditional-branch.md) | ✅ | 1,089 | Transition Graph Architecture |
 | `05-Forms-and-Validation` | [00-problem-statement.md](05-Forms-and-Validation/multi-step-wizards/13-multi-step-wizard-form/00-problem-statement.md) | ✅ | 412 | Architecture Overview |
 | `05-Forms-and-Validation` | [01-method-1-persistence-using-sessionstorage.md](05-Forms-and-Validation/multi-step-wizards/13-multi-step-wizard-form/01-method-1-persistence-using-sessionstorage.md) | ✅ | 150 | Method 1: Persistence using SessionStorage |
@@ -1074,7 +1074,7 @@
 | `05-Forms-and-Validation` | [README.md](05-Forms-and-Validation/multi-step-wizards/13-multi-step-wizard-form/README.md) | — | 11 | 13-multi-step-wizard-form — Multiple Solutions (2 Approaches) |
 | `05-Forms-and-Validation` | [README.md](05-Forms-and-Validation/multi-step-wizards/README.md) | — | 23 | multi step wizards |
 | `05-Forms-and-Validation` | [01-library.md](05-Forms-and-Validation/react-hook-form-and-zod/01-library.md) | — | 44 | Library |
-| `05-Forms-and-Validation` | [02-how-will-you-handle-complex-forms-with-20+-fields.md](05-Forms-and-Validation/react-hook-form-and-zod/02-how-will-you-handle-complex-forms-with-20+-fields.md) | ✅ | 116 | 1. State Management: Use Uncontrolled Inputs |
+| `05-Forms-and-Validation` | [02-how-will-you-handle-complex-forms-with-20+-fields.md](05-Forms-and-Validation/react-hook-form-and-zod/02-how-will-you-handle-complex-forms-with-20%2B-fields.md) | ✅ | 116 | 1. State Management: Use Uncontrolled Inputs |
 | `05-Forms-and-Validation` | [03-identityform.md](05-Forms-and-Validation/react-hook-form-and-zod/03-identityform.md) | ✅ | 275 | 1. Installation |
 | `05-Forms-and-Validation` | [04-react-form-1.md](05-Forms-and-Validation/react-hook-form-and-zod/04-react-form-1.md) | ✅ | 300 | 1. Reusable Accessible Form Field Component (FormField.tsx) |
 | `05-Forms-and-Validation` | [05-structuring-a-large-scale-react-application.md](05-Forms-and-Validation/react-hook-form-and-zod/05-structuring-a-large-scale-react-application.md) | ✅ | 371 | 1. High-Level Folder Structure |
@@ -1097,7 +1097,7 @@
 | `06-Routing-and-Navigation` | [14-breadcrumb-chain.md](06-Routing-and-Navigation/14-breadcrumb-chain.md) | ✅ | 981 | Problem Statement |
 | `06-Routing-and-Navigation` | [15-routing.md](06-Routing-and-Navigation/15-routing.md) | ✅ | 673 | Common Routing Interview Questions & Answers (React & Node.js) |
 | `06-Routing-and-Navigation` | [16-how-would-you-handle-routing-in-a-react-single-page.md](06-Routing-and-Navigation/16-how-would-you-handle-routing-in-a-react-single-page.md) | ✅ | 853 | 1. Basic Setup & Component-Based Router |
-| `06-Routing-and-Navigation` | [17-react-router-8.md](06-Routing-and-Navigation/17-react-router-8.md) | ✅ | 1,588 | React Router – Latest Version and Senior Interview Guide |
+| `06-Routing-and-Navigation` | [17-react-router-8.md](06-Routing-and-Navigation/17-react-router-8.md) | ✅ | 1,584 | React Router – Latest Version and Senior Interview Guide |
 | `06-Routing-and-Navigation` | [18-complete-layout.md](06-Routing-and-Navigation/18-complete-layout.md) | ✅ | 2,723 | Key Technical Concepts |
 | `06-Routing-and-Navigation` | [19-show-me-how-to-implement-nested-dynamic-routes-using.md](06-Routing-and-Navigation/19-show-me-how-to-implement-nested-dynamic-routes-using.md) | ✅ | 164 | Route Configuration (createBrowserRouter) |
 | `06-Routing-and-Navigation` | [20-how-do-i-implement-centralized-route-guards-and.md](06-Routing-and-Navigation/20-how-do-i-implement-centralized-route-guards-and.md) | ✅ | 276 | Core Architecture |
@@ -1116,7 +1116,7 @@
 | `07-Data-Fetching-and-APIs` | [05-how-do-i-implement-push-notifications-using-the-web-push.md](07-Data-Fetching-and-APIs/05-how-do-i-implement-push-notifications-using-the-web-push.md) | ✅ | 340 | 1. VAPID Key Helper (utils/vapidHelper.ts) |
 | `07-Data-Fetching-and-APIs` | [01-chromedev-tool-tip-find-the-code-which-triggers-the-api.md](07-Data-Fetching-and-APIs/API-Integration/01-chromedev-tool-tip-find-the-code-which-triggers-the-api.md) | — | 51 | Method 1: The Network Tab "Initiator" Column (Quickest) |
 | `07-Data-Fetching-and-APIs` | [02-using-thunk.md](07-Data-Fetching-and-APIs/API-Integration/02-using-thunk.md) | ✅ | 589 | 1. Old Redux Store & Thunk (store.js) |
-| `07-Data-Fetching-and-APIs` | [03-how-api-calls-cause-leaks-in-reactjs.md](07-Data-Fetching-and-APIs/API-Integration/03-how-api-calls-cause-leaks-in-reactjs.md) | ✅ | 1,107 | 1. Closures Retaining the Component Scope |
+| `07-Data-Fetching-and-APIs` | [03-how-api-calls-cause-leaks-in-reactjs.md](07-Data-Fetching-and-APIs/API-Integration/03-how-api-calls-cause-leaks-in-reactjs.md) | ✅ | 1,079 | 1. Closures Retaining the Component Scope |
 | `07-Data-Fetching-and-APIs` | [00-problem-statement.md](07-Data-Fetching-and-APIs/API-Integration/04-how-do-you-handle-asynchronous-data-loading-in-react/00-problem-statement.md) | ✅ | 2,681 | import React, { useState, useEffect } from "react"; |
 | `07-Data-Fetching-and-APIs` | [01-solution-1-use-a-dashboard-aggregation-api.md](07-Data-Fetching-and-APIs/API-Integration/04-how-do-you-handle-asynchronous-data-loading-in-react/01-solution-1-use-a-dashboard-aggregation-api.md) | ✅ | 32 | Solution 1: Use a dashboard aggregation API |
 | `07-Data-Fetching-and-APIs` | [02-solution-2-parallel-api-calls.md](07-Data-Fetching-and-APIs/API-Integration/04-how-do-you-handle-asynchronous-data-loading-in-react/02-solution-2-parallel-api-calls.md) | ✅ | 95 | Solution 2: Parallel API calls |
@@ -1125,10 +1125,10 @@
 | `07-Data-Fetching-and-APIs` | [05-solution-5-use-caching-and-virtualization.md](07-Data-Fetching-and-APIs/API-Integration/04-how-do-you-handle-asynchronous-data-loading-in-react/05-solution-5-use-caching-and-virtualization.md) | — | 78 | Solution 5: Use caching and virtualization |
 | `07-Data-Fetching-and-APIs` | [README.md](07-Data-Fetching-and-APIs/API-Integration/04-how-do-you-handle-asynchronous-data-loading-in-react/README.md) | — | 14 | 04-how-do-you-handle-asynchronous-data-loading-in-react — Multiple Solutions (5 Approaches |
 | `07-Data-Fetching-and-APIs` | [05-using-redux-pretoolkit.md](07-Data-Fetching-and-APIs/API-Integration/05-using-redux-pretoolkit.md) | ✅ | 2,454 | 1. Axios Instance with Interceptors (api.js) |
-| `07-Data-Fetching-and-APIs` | [06-api.md](07-Data-Fetching-and-APIs/API-Integration/06-api.md) | ✅ | 3,247 | Senior React Developer Interview – Questions 31–60: Detailed Answers |
+| `07-Data-Fetching-and-APIs` | [06-api.md](07-Data-Fetching-and-APIs/API-Integration/06-api.md) | ✅ | 3,223 | Senior React Developer Interview – Questions 31–60: Detailed Answers |
 | `07-Data-Fetching-and-APIs` | [README.md](07-Data-Fetching-and-APIs/API-Integration/README.md) | — | 20 | API Integration |
 | `07-Data-Fetching-and-APIs` | [00-intro-preamble.md](07-Data-Fetching-and-APIs/API-Integration/redux-saga/00-intro-preamble.md) | ✅ | 417 | 1. Axios Instance with Interceptors (api.js) |
-| `07-Data-Fetching-and-APIs` | [01-15-advanced-redux-saga-interview-questions-answers.md](07-Data-Fetching-and-APIs/API-Integration/redux-saga/01-15-advanced-redux-saga-interview-questions-answers.md) | ✅ | 1,634 | 15 Advanced Redux Saga Interview Questions – Answers |
+| `07-Data-Fetching-and-APIs` | [01-15-advanced-redux-saga-interview-questions-answers.md](07-Data-Fetching-and-APIs/API-Integration/redux-saga/01-15-advanced-redux-saga-interview-questions-answers.md) | ✅ | 1,606 | 15 Advanced Redux Saga Interview Questions – Answers |
 | `07-Data-Fetching-and-APIs` | [02-5.md](07-Data-Fetching-and-APIs/API-Integration/redux-saga/02-5.md) | ✅ | 610 | 1. Maintain a centralized scheduler |
 | `07-Data-Fetching-and-APIs` | [03-10.md](07-Data-Fetching-and-APIs/API-Integration/redux-saga/03-10.md) | ✅ | 333 | 2. Implement concurrency and rate limiting |
 | `07-Data-Fetching-and-APIs` | [04-10-sec.md](07-Data-Fetching-and-APIs/API-Integration/redux-saga/04-10-sec.md) | ✅ | 2,659 | 10/sec |
@@ -1155,9 +1155,9 @@
 | `07-Data-Fetching-and-APIs` | [README.md](07-Data-Fetching-and-APIs/API-Integration/using-axios/README.md) | — | 14 | using Axios |
 | `07-Data-Fetching-and-APIs` | [00-intro-preamble.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/00-intro-preamble.md) | ✅ | 376 | ApiIntegration.jsx |
 | `07-Data-Fetching-and-APIs` | [01-react-api-integration-all-30-interview-questions.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/01-react-api-integration-all-30-interview-questions.md) | — | 9 | React API Integration – All 30 Interview Questions and Answers |
-| `07-Data-Fetching-and-APIs` | [02-level-1-react-and-fetch-fundamentals.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/02-level-1-react-and-fetch-fundamentals.md) | ✅ | 476 | Level 1 – React and Fetch fundamentals |
-| `07-Data-Fetching-and-APIs` | [03-level-2-real-world-api-scenarios.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/03-level-2-real-world-api-scenarios.md) | ✅ | 656 | Level 2 – Real-world API scenarios |
-| `07-Data-Fetching-and-APIs` | [04-level-3-senior-architecture-and-security.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/04-level-3-senior-architecture-and-security.md) | ✅ | 1,069 | Level 3 – Senior architecture and security |
+| `07-Data-Fetching-and-APIs` | [02-level-1-react-and-fetch-fundamentals.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/02-level-1-react-and-fetch-fundamentals.md) | ✅ | 436 | Level 1 – React and Fetch fundamentals |
+| `07-Data-Fetching-and-APIs` | [03-level-2-real-world-api-scenarios.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/03-level-2-real-world-api-scenarios.md) | ✅ | 648 | Level 2 – Real-world API scenarios |
+| `07-Data-Fetching-and-APIs` | [04-level-3-senior-architecture-and-security.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/04-level-3-senior-architecture-and-security.md) | ✅ | 1,041 | Level 3 – Senior architecture and security |
 | `07-Data-Fetching-and-APIs` | [05-final-senior-level-interview-revision.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/05-final-senior-level-interview-revision.md) | ✅ | 488 | Final senior-level interview revision |
 | `07-Data-Fetching-and-APIs` | [06-0.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/06-0.md) | ✅ | 3,873 | 4. Important edge cases |
 | `07-Data-Fetching-and-APIs` | [07-1-25-000.md](07-Data-Fetching-and-APIs/API-Integration/using-fetch/07-1-25-000.md) | ✅ | 797 | ₹1,25,000 |
@@ -1240,7 +1240,7 @@
 | `07-Data-Fetching-and-APIs` | [34-http-status-code.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/34-http-status-code.md) | ✅ | 1,351 | Complete REST API Development with Node.js |
 | `07-Data-Fetching-and-APIs` | [35-web-apis.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/35-web-apis.md) | ✅ | 1,470 | Web APIs Cheat Sheet — Senior React Developer Guide |
 | `07-Data-Fetching-and-APIs` | [36-how-a-browser-sends-an-http-request.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/36-how-a-browser-sends-an-http-request.md) | ✅ | 906 | 1. How a Browser Sends an HTTP Request |
-| `07-Data-Fetching-and-APIs` | [37-consume-a-restful-json.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/37-consume-a-restful-json.md) | ✅ | 1,760 | 1. Install Axios (Optional) |
+| `07-Data-Fetching-and-APIs` | [37-consume-a-restful-json.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/37-consume-a-restful-json.md) | ✅ | 1,756 | 1. Install Axios (Optional) |
 | `07-Data-Fetching-and-APIs` | [38-dependent-api-calls.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/38-dependent-api-calls.md) | ✅ | 2,570 | Dependent API Calls in React JS |
 | `07-Data-Fetching-and-APIs` | [39-how-do-i-implement-an-offline-sync-queue-with-indexeddb.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/39-how-do-i-implement-an-offline-sync-queue-with-indexeddb.md) | ✅ | 395 | 1. IndexedDB Queue Storage (utils/syncDb.ts) |
 | `07-Data-Fetching-and-APIs` | [40-api-interview.md](07-Data-Fetching-and-APIs/fetch-axios-and-http/40-api-interview.md) | ✅ | 522 | 1. HTTP Methods & Idempotency |
@@ -1317,7 +1317,7 @@
 | `08-Auth-and-Security` | [24-otp-login.md](08-Auth-and-Security/01-authentication-and-sessions/24-otp-login.md) | ✅ | 477 | Component Implementation |
 | `08-Auth-and-Security` | [27-the-frontend-request-lifecycle.md](08-Auth-and-Security/01-authentication-and-sessions/27-the-frontend-request-lifecycle.md) | ✅ | 725 | The Frontend Request Lifecycle |
 | `08-Auth-and-Security` | [31-how-the-internet-actually-works.md](08-Auth-and-Security/01-authentication-and-sessions/31-how-the-internet-actually-works.md) | ✅ | 892 | How the Internet Actually Works — Senior Full-Stack Developer Deep Dive |
-| `08-Auth-and-Security` | [36-compare-jwts-stored-in-httponly-cookies-vs-server-side.md](08-Auth-and-Security/01-authentication-and-sessions/36-compare-jwts-stored-in-httponly-cookies-vs-server-side.md) | ✅ | 1,094 | Architecture Comparison: JWT in Cookie vs. Server Session |
+| `08-Auth-and-Security` | [36-compare-jwts-stored-in-httponly-cookies-vs-server-side.md](08-Auth-and-Security/01-authentication-and-sessions/36-compare-jwts-stored-in-httponly-cookies-vs-server-side.md) | ✅ | 1,090 | Architecture Comparison: JWT in Cookie vs. Server Session |
 | `08-Auth-and-Security` | [37-debugging-a-production-issue.md](08-Auth-and-Security/01-authentication-and-sessions/37-debugging-a-production-issue.md) | ✅ | 1,618 | Step-by-Step Production Debugging Workflow |
 | `08-Auth-and-Security` | [38-how-do-i-implement-automatic-jwt-silent-refresh-with-an.md](08-Auth-and-Security/01-authentication-and-sessions/38-how-do-i-implement-automatic-jwt-silent-refresh-with-an.md) | ✅ | 187 | 1. Token Store & State Management (utils/tokenStore.ts) |
 | `08-Auth-and-Security` | [42-how-do-i-implement-secure-jwt-access-and-refresh-token.md](08-Auth-and-Security/01-authentication-and-sessions/42-how-do-i-implement-secure-jwt-access-and-refresh-token.md) | ✅ | 419 | Architecture Overview |
@@ -1360,7 +1360,7 @@
 | `08-Auth-and-Security` | [11-sso-login.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/11-sso-login.md) | ✅ | 234 | High-Level Overview |
 | `08-Auth-and-Security` | [13-how-does-webauthn-prevent-aitm-adversary-in-the-middle.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/13-how-does-webauthn-prevent-aitm-adversary-in-the-middle.md) | ✅ | 120 | 1. How WebAuthn Defeats Standard AitM Reverse-Proxy Phishing |
 | `08-Auth-and-Security` | [15-explain-oauth-2-1-authorization-code-flow-with-pkce-proof.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/15-explain-oauth-2-1-authorization-code-flow-with-pkce-proof.md) | ✅ | 151 | Architecture of OAuth 2.1 Authorization Code Flow with PKCE |
-| `08-Auth-and-Security` | [26-crossorigin.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/26-crossorigin.md) | ✅ | 356 | The HTML crossorigin Attribute: Security & Error Inspection |
+| `08-Auth-and-Security` | [26-crossorigin.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/26-crossorigin.md) | ✅ | 352 | The HTML crossorigin Attribute: Security & Error Inspection |
 | `08-Auth-and-Security` | [29-context-locked-action-tokens.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/29-context-locked-action-tokens.md) | ✅ | 693 | What are Context-Locked Action Tokens? |
 | `08-Auth-and-Security` | [41-how-do-i-implement-openid-connect-oidc-and-oauth-2-0-pkce.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/41-how-do-i-implement-openid-connect-oidc-and-oauth-2-0-pkce.md) | ✅ | 353 | High-Level Architecture Flow |
 | `08-Auth-and-Security` | [43-passwordless-webauthn-passkeys-in-react-and-node-how-do-i.md](08-Auth-and-Security/04-oauth-webauthn-and-passkeys/43-passwordless-webauthn-passkeys-in-react-and-node-how-do-i.md) | ✅ | 435 | Prerequisites & Architecture |
@@ -1374,29 +1374,29 @@
 | `08-Auth-and-Security` | [06-senior-level-solution-distributed-authorization.md](08-Auth-and-Security/Authentication/JWT/jwt/06-senior-level-solution-distributed-authorization.md) | ✅ | 380 | Senior-level solution: Distributed authorization across microservices |
 | `08-Auth-and-Security` | [07-senior-level-solution-two-phase-commit-vs-saga.md](08-Auth-and-Security/Authentication/JWT/jwt/07-senior-level-solution-two-phase-commit-vs-saga.md) | ✅ | 408 | Senior-level solution: Two-phase commit vs Saga pattern |
 | `08-Auth-and-Security` | [README.md](08-Auth-and-Security/Authentication/JWT/jwt/README.md) | — | 16 | Chapters (Read in Order) |
-| `08-Auth-and-Security` | [01-multitenant1.md](08-Auth-and-Security/Authentication/Multi%20Tenant/01-multitenant1.md) | ✅ | 3,365 | Architecture: Multi-Tenant React Application |
+| `08-Auth-and-Security` | [01-multitenant1.md](08-Auth-and-Security/Authentication/Multi%20Tenant/01-multitenant1.md) | ✅ | 3,265 | Architecture: Multi-Tenant React Application |
 | `08-Auth-and-Security` | [02-multitenant.md](08-Auth-and-Security/Authentication/Multi%20Tenant/02-multitenant.md) | ✅ | 3,170 | Multi-Tenant React Application Interview Questions |
 | `08-Auth-and-Security` | [00-intro-preamble.md](08-Auth-and-Security/Authorization/role-based-authentication/00-intro-preamble.md) | ✅ | 1,375 | 1. Conceptual Questions |
 | `08-Auth-and-Security` | [01-project-roadmap.md](08-Auth-and-Security/Authorization/role-based-authentication/01-project-roadmap.md) | — | 39 | Project roadmap |
 | `08-Auth-and-Security` | [02-module-1-create-user-role-and-permission-models.md](08-Auth-and-Security/Authorization/role-based-authentication/02-module-1-create-user-role-and-permission-models.md) | ✅ | 334 | Module 1 – Create User, Role and Permission models |
 | `08-Auth-and-Security` | [03-your-first-implementation-task.md](08-Auth-and-Security/Authorization/role-based-authentication/03-your-first-implementation-task.md) | — | 11 | Your first implementation task |
 | `08-Auth-and-Security` | [04-module-2-and-3-user-registration-and-secure-admin.md](08-Auth-and-Security/Authorization/role-based-authentication/04-module-2-and-3-user-registration-and-secure-admin.md) | ✅ | 535 | Module 2 and 3 – User Registration and Secure Admin Creation |
-| `08-Auth-and-Security` | [05-module-2-and-3-interview-answers.md](08-Auth-and-Security/Authorization/role-based-authentication/05-module-2-and-3-interview-answers.md) | ✅ | 262 | Module 2 and 3 – Interview Answers |
+| `08-Auth-and-Security` | [05-module-2-and-3-interview-answers.md](08-Auth-and-Security/Authorization/role-based-authentication/05-module-2-and-3-interview-answers.md) | ✅ | 242 | Module 2 and 3 – Interview Answers |
 | `08-Auth-and-Security` | [06-module-4-user-login-with-jwt.md](08-Auth-and-Security/Authorization/role-based-authentication/06-module-4-user-login-with-jwt.md) | ✅ | 88 | Module 4 – User Login with JWT |
-| `08-Auth-and-Security` | [07-senior-react-+-node-js-interview-answer.md](08-Auth-and-Security/Authorization/role-based-authentication/07-senior-react-+-node-js-interview-answer.md) | ✅ | 299 | Senior React + Node.js Interview Answer |
+| `08-Auth-and-Security` | [07-senior-react-+-node-js-interview-answer.md](08-Auth-and-Security/Authorization/role-based-authentication/07-senior-react-%2B-node-js-interview-answer.md) | ✅ | 299 | Senior React + Node.js Interview Answer |
 | `08-Auth-and-Security` | [08-senior-level-answer-refresh-token-theft-detection.md](08-Auth-and-Security/Authorization/role-based-authentication/08-senior-level-answer-refresh-token-theft-detection.md) | ✅ | 321 | Senior-Level Answer: Refresh Token Theft Detection |
 | `08-Auth-and-Security` | [09-next-challenge-senior-level-authentication.md](08-Auth-and-Security/Authorization/role-based-authentication/09-next-challenge-senior-level-authentication.md) | ✅ | 34 | Next challenge – Senior-level authentication architecture |
 | `08-Auth-and-Security` | [10-senior-level-answer-immediate-role-and-permission.md](08-Auth-and-Security/Authorization/role-based-authentication/10-senior-level-answer-immediate-role-and-permission.md) | ✅ | 349 | Senior-Level Answer: Immediate Role and Permission Revocation |
 | `08-Auth-and-Security` | [11-next-challenge-advanced-rbac-and-distributed.md](08-Auth-and-Security/Authorization/role-based-authentication/11-next-challenge-advanced-rbac-and-distributed.md) | — | 19 | Next challenge – Advanced RBAC and distributed authorization |
 | `08-Auth-and-Security` | [12-senior-level-answer-permission-revocation-during-an.md](08-Auth-and-Security/Authorization/role-based-authentication/12-senior-level-answer-permission-revocation-during-an.md) | ✅ | 339 | Senior-Level Answer: Permission Revocation During an API Request |
 | `08-Auth-and-Security` | [13-senior-level-answer-authorization-service.md](08-Auth-and-Security/Authorization/role-based-authentication/13-senior-level-answer-authorization-service.md) | ✅ | 282 | Senior-Level Answer: Authorization Service Unavailable |
-| `08-Auth-and-Security` | [14-next-challenge-senior-distributed-systems-+-banking.md](08-Auth-and-Security/Authorization/role-based-authentication/14-next-challenge-senior-distributed-systems-+-banking.md) | — | 27 | Next challenge – Senior Distributed Systems + Banking Security |
+| `08-Auth-and-Security` | [14-next-challenge-senior-distributed-systems-+-banking.md](08-Auth-and-Security/Authorization/role-based-authentication/14-next-challenge-senior-distributed-systems-%2B-banking.md) | — | 27 | Next challenge – Senior Distributed Systems + Banking Security |
 | `08-Auth-and-Security` | [15-senior-level-answer-authorization-succeeds-but.md](08-Auth-and-Security/Authorization/role-based-authentication/15-senior-level-answer-authorization-succeeds-but.md) | ✅ | 382 | Senior-Level Answer: Authorization Succeeds, but Transaction Outcome Is Unknown |
 | `08-Auth-and-Security` | [16-next-challenge-distributed-transaction-meets.md](08-Auth-and-Security/Authorization/role-based-authentication/16-next-challenge-distributed-transaction-meets.md) | — | 26 | Next challenge – Distributed transaction meets permission revocation |
 | `08-Auth-and-Security` | [README.md](08-Auth-and-Security/Authorization/role-based-authentication/README.md) | — | 25 | role based authentication |
 | `08-Auth-and-Security` | [README.md](08-Auth-and-Security/README.md) | — | 106 | 08 — Authentication, Authorization & Security |
 | `08-Auth-and-Security` | [01-security-measures-to-consider-during-application.md](08-Auth-and-Security/what-are-the-security-measures-which-should-be-considered-during/01-security-measures-to-consider-during-application.md) | ✅ | 615 | Security Measures to Consider During Application Development |
-| `08-Auth-and-Security` | [02-security-checklist-for-react-+-node-js-applications.md](08-Auth-and-Security/what-are-the-security-measures-which-should-be-considered-during/02-security-checklist-for-react-+-node-js-applications.md) | — | 69 | Security checklist for React + Node.js applications |
+| `08-Auth-and-Security` | [02-security-checklist-for-react-+-node-js-applications.md](08-Auth-and-Security/what-are-the-security-measures-which-should-be-considered-during/02-security-checklist-for-react-%2B-node-js-applications.md) | — | 69 | Security checklist for React + Node.js applications |
 | `08-Auth-and-Security` | [03-important-security-concepts-for-senior-interviews.md](08-Auth-and-Security/what-are-the-security-measures-which-should-be-considered-during/03-important-security-concepts-for-senior-interviews.md) | — | 47 | Important security concepts for senior interviews |
 | `08-Auth-and-Security` | [04-senior-full-stack-security-interview-10-advanced.md](08-Auth-and-Security/what-are-the-security-measures-which-should-be-considered-during/04-senior-full-stack-security-interview-10-advanced.md) | — | 13 | Senior Full Stack Security Interview – 10 Advanced Scenarios |
 | `08-Auth-and-Security` | [05-1-how-would-you-protect-jwt-authentication-against.md](08-Auth-and-Security/what-are-the-security-measures-which-should-be-considered-during/05-1-how-would-you-protect-jwt-authentication-against.md) | ✅ | 131 | 1. How would you protect JWT authentication against XSS and CSRF? |
@@ -1449,8 +1449,8 @@
 | `09-Machine-Coding-and-UI-Challenges` | [07-4.md](09-Machine-Coding-and-UI-Challenges/Challenges/07-4.md) | ✅ | 399 | 1. Implement a Pagination Component |
 | `09-Machine-Coding-and-UI-Challenges` | [08-custom-state-management-system.md](09-Machine-Coding-and-UI-Challenges/Challenges/08-custom-state-management-system.md) | ✅ | 300 | Step Zero: Set Up Your Environment |
 | `09-Machine-Coding-and-UI-Challenges` | [09-complte-architecture.md](09-Machine-Coding-and-UI-Challenges/Challenges/09-complte-architecture.md) | — | 159 | 1. API Integration |
-| `09-Machine-Coding-and-UI-Challenges` | [01-index.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/25-5-clock/01-index.md) | ✅ | 3,806 | const timeEl = document.querySelector('.time'); |
-| `09-Machine-Coding-and-UI-Challenges` | [01-index.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/accordion/01-index.md) | ✅ | 2,573 | const accordionItems = document.querySelectorAll('.accordion-item'); |
+| `09-Machine-Coding-and-UI-Challenges` | [01-index.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/25-5-clock/01-index.md) | ✅ | 3,800 | const timeEl = document.querySelector('.time'); |
+| `09-Machine-Coding-and-UI-Challenges` | [01-index.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/accordion/01-index.md) | ✅ | 2,539 | const accordionItems = document.querySelectorAll('.accordion-item'); |
 | `09-Machine-Coding-and-UI-Challenges` | [01-index.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/analog-clock/01-index.md) | ✅ | 903 | const clock = document.querySelector('.clock'); |
 | `09-Machine-Coding-and-UI-Challenges` | [01-index.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/area-selector/01-index.md) | ✅ | 1,751 | const root = document.querySelector('.grid'); |
 | `09-Machine-Coding-and-UI-Challenges` | [01-evaluator.md](09-Machine-Coding-and-UI-Challenges/Challenges/Challenge/array-methods/01-evaluator.md) | — | 42 | evaluator |
@@ -1578,14 +1578,14 @@
 | `09-Machine-Coding-and-UI-Challenges` | [15-shopping-cart.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/15-shopping-cart.md) | ✅ | 752 | System Architecture & Database Schema |
 | `09-Machine-Coding-and-UI-Challenges` | [16-task-manager.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/16-task-manager.md) | — | 746 | What's Included |
 | `09-Machine-Coding-and-UI-Challenges` | [17-railway-reserwation.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/17-railway-reserwation.md) | — | 747 | Railway reserwation |
-| `09-Machine-Coding-and-UI-Challenges` | [18-contact-manger.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/18-contact-manger.md) | — | 807 | What's Included |
+| `09-Machine-Coding-and-UI-Challenges` | [18-contact-manger.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/18-contact-manger.md) | — | 813 | What's Included |
 | `09-Machine-Coding-and-UI-Challenges` | [19-bus-reservation.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/19-bus-reservation.md) | — | 852 | Bus Reservation |
 | `09-Machine-Coding-and-UI-Challenges` | [20-build-a-multi-level-dropdown-with-infinite-nesting-in.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/20-build-a-multi-level-dropdown-with-infinite-nesting-in.md) | ✅ | 298 | 1. Recursive Dropdown Item (DropdownItem.jsx) |
 | `09-Machine-Coding-and-UI-Challenges` | [21-build-an-optimized-ecommerce-cart-using-react-js-with-all.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/21-build-an-optimized-ecommerce-cart-using-react-js-with-all.md) | ✅ | 457 | 1. Cart Context & State Machine (CartContext.jsx) |
 | `09-Machine-Coding-and-UI-Challenges` | [01-checkoutstepper.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/CHECKOUT%20sTEPPER/01-checkoutstepper.md) | ✅ | 337 | Complete React Component |
-| `09-Machine-Coding-and-UI-Challenges` | [1.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/chessBoard/1.md) | ✅ | 128 | import "./style.css"; |
-| `09-Machine-Coding-and-UI-Challenges` | [2.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/chessBoard/2.md) | ✅ | 95 | import "/style.css"; |
-| `09-Machine-Coding-and-UI-Challenges` | [3.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/chessBoard/3.md) | ✅ | 133 | import "/style.css"; |
+| `09-Machine-Coding-and-UI-Challenges` | [1.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/chessBoard/1.md) | ✅ | 129 | import "./style.css"; |
+| `09-Machine-Coding-and-UI-Challenges` | [2.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/chessBoard/2.md) | ✅ | 96 | import "/style.css"; |
+| `09-Machine-Coding-and-UI-Challenges` | [3.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/chessBoard/3.md) | ✅ | 134 | import "/style.css"; |
 | `09-Machine-Coding-and-UI-Challenges` | [01-usestate.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/Counter/01-usestate.md) | ✅ | 87 | CounterAppUseState.jsx |
 | `09-Machine-Coding-and-UI-Challenges` | [02-using-usereducer.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/Counter/02-using-usereducer.md) | ✅ | 114 | CounterAppReducer.jsx |
 | `09-Machine-Coding-and-UI-Challenges` | [03-using-zusland.md](09-Machine-Coding-and-UI-Challenges/Machine-Coding-Round/Counter/03-using-zusland.md) | ✅ | 119 | 1. Zustand Store (counterStore.js) |
@@ -1644,8 +1644,8 @@
 | `09-Machine-Coding-and-UI-Challenges` | [13-alert.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/13-alert.md) | ✅ | 894 | import React, { Component } from "react"; |
 | `09-Machine-Coding-and-UI-Challenges` | [14-custommodal.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/14-custommodal.md) | ✅ | 699 | The Browser Engine Capabilities Behind showModal() |
 | `09-Machine-Coding-and-UI-Challenges` | [15-accesiblemodal.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/15-accesiblemodal.md) | ✅ | 1,202 | Accessible Modal Dialog with Keyboard Interactions (React) |
-| `09-Machine-Coding-and-UI-Challenges` | [16-carousel.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/16-carousel.md) | ✅ | 1,214 | import React, { useState, useEffect, useRef } from "react"; |
-| `09-Machine-Coding-and-UI-Challenges` | [17-reusable-react-ts-ui-components.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/17-reusable-react-ts-ui-components.md) | ✅ | 1,834 | 1. Popover / Modal with blurred and dark background |
+| `09-Machine-Coding-and-UI-Challenges` | [16-carousel.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/16-carousel.md) | ✅ | 1,172 | import React, { useState, useEffect, useRef } from "react"; |
+| `09-Machine-Coding-and-UI-Challenges` | [17-reusable-react-ts-ui-components.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/17-reusable-react-ts-ui-components.md) | ✅ | 1,830 | 1. Popover / Modal with blurred and dark background |
 | `09-Machine-Coding-and-UI-Challenges` | [18-how-do-i-implement-an-icon-only-collapsed-mini-sidebar.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/18-how-do-i-implement-an-icon-only-collapsed-mini-sidebar.md) | ✅ | 337 | 1. The Collapsible Mini-Sidebar (components/CollapsibleSidebar.tsx) |
 | `09-Machine-Coding-and-UI-Challenges` | [README.md](09-Machine-Coding-and-UI-Challenges/modals-toasts-and-overlays/README.md) | — | 28 | modals toasts and overlays |
 | `09-Machine-Coding-and-UI-Challenges` | [01-stepper.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/01-stepper.md) | ✅ | 57 | Stepper |
@@ -1663,7 +1663,7 @@
 | `09-Machine-Coding-and-UI-Challenges` | [13-qwertykeyboard.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/13-qwertykeyboard.md) | ✅ | 372 | The Keyboard Component (Keyboard.jsx) |
 | `09-Machine-Coding-and-UI-Challenges` | [14-spreadsheet.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/14-spreadsheet.md) | ✅ | 421 | Spreadsheet Clone (React) – Complete Machine Coding Solution |
 | `09-Machine-Coding-and-UI-Challenges` | [15-counter.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/15-counter.md) | ✅ | 369 | import React, { |
-| `09-Machine-Coding-and-UI-Challenges` | [16-trello.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/16-trello.md) | — | 408 | Trello |
+| `09-Machine-Coding-and-UI-Challenges` | [16-trello.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/16-trello.md) | — | 409 | Trello |
 | `09-Machine-Coding-and-UI-Challenges` | [17-progress-bar.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/17-progress-bar.md) | ✅ | 843 | Progress Bar with Controls (React + TypeScript) |
 | `09-Machine-Coding-and-UI-Challenges` | [18-article-sorting.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/18-article-sorting.md) | ✅ | 447 | Article Sorting (React) |
 | `09-Machine-Coding-and-UI-Challenges` | [19-what-actually-happens-when-an-ai-coding-agent-writes-code.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/19-what-actually-happens-when-an-ai-coding-agent-writes-code.md) | ✅ | 393 | 1. Complete AI coding agent workflow |
@@ -1678,7 +1678,7 @@
 | `09-Machine-Coding-and-UI-Challenges` | [28-casedropdown-react-component.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/28-casedropdown-react-component.md) | ✅ | 740 | Example: CaseDropdown React Component |
 | `09-Machine-Coding-and-UI-Challenges` | [29-calendarviewer.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/29-calendarviewer.md) | ✅ | 787 | import "./CalendarViewer.css"; |
 | `09-Machine-Coding-and-UI-Challenges` | [30-clickawaydropdown-component.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/30-clickawaydropdown-component.md) | ✅ | 741 | Steps for Implementing Clickaway |
-| `09-Machine-Coding-and-UI-Challenges` | [31-how-would-you-design-a-favorite-like-button-with.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/31-how-would-you-design-a-favorite-like-button-with.md) | ✅ | 736 | System Architecture & State Flow |
+| `09-Machine-Coding-and-UI-Challenges` | [31-how-would-you-design-a-favorite-like-button-with.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/31-how-would-you-design-a-favorite-like-button-with.md) | ✅ | 732 | System Architecture & State Flow |
 | `09-Machine-Coding-and-UI-Challenges` | [32-componentcommunication.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/32-componentcommunication.md) | ✅ | 1,289 | In React, data normally flows from Parent → Child using props. To send data from a Child → |
 | `09-Machine-Coding-and-UI-Challenges` | [33-customswitch.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/33-customswitch.md) | ✅ | 1,134 | import React, { useState, useRef, useEffect, Children } from '<https://esm.sh/react@18.2.0 |
 | `09-Machine-Coding-and-UI-Challenges` | [34-7segmentdisplay.md](09-Machine-Coding-and-UI-Challenges/pickers-and-inputs/34-7segmentdisplay.md) | ✅ | 1,298 | getDigits() Implementation |
@@ -1754,7 +1754,7 @@
 | `09-Machine-Coding-and-UI-Challenges` | [03-search-component.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/03-search-component.md) | ✅ | 94 | Search Component |
 | `09-Machine-Coding-and-UI-Challenges` | [04-css.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/04-css.md) | ✅ | 24 | .search-page { |
 | `09-Machine-Coding-and-UI-Challenges` | [05-add-debouncing.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/05-add-debouncing.md) | ✅ | 42 | Add Debouncing |
-| `09-Machine-Coding-and-UI-Challenges` | [06-search-api-+-highlighting.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/06-search-api-+-highlighting.md) | ✅ | 36 | Search API + Highlighting |
+| `09-Machine-Coding-and-UI-Challenges` | [06-search-api-+-highlighting.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/06-search-api-%2B-highlighting.md) | ✅ | 36 | Search API + Highlighting |
 | `09-Machine-Coding-and-UI-Challenges` | [07-advanced-highlighting.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/07-advanced-highlighting.md) | ✅ | 51 | Advanced Highlighting |
 | `09-Machine-Coding-and-UI-Challenges` | [08-large-dataset-optimisation.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/08-large-dataset-optimisation.md) | ✅ | 36 | Large Dataset Optimisation |
 | `09-Machine-Coding-and-UI-Challenges` | [09-fuzzy-search-interview-bonus.md](09-Machine-Coding-and-UI-Challenges/tables-and-lists/searchpagewithhighlight/09-fuzzy-search-interview-bonus.md) | ✅ | 39 | Fuzzy Search (Interview Bonus) |
@@ -1784,7 +1784,7 @@
 | `10-React-19-and-Modern-Features` | [08-how-do-you-handle-api-errors-and-show-rollback-toast.md](10-React-19-and-Modern-Features/server-actions-and-forms/08-how-do-you-handle-api-errors-and-show-rollback-toast.md) | ✅ | 152 | Recommended Architecture |
 | `10-React-19-and-Modern-Features` | [09-how-does-react-19-automatically-handle-form-reset.md](10-React-19-and-Modern-Features/server-actions-and-forms/09-how-does-react-19-automatically-handle-form-reset.md) | ✅ | 133 | 1. How Automatic Reset Works Under the Hood |
 | `10-React-19-and-Modern-Features` | [10-how-does-react-19-useoptimistic-interact-with-form-auto.md](10-React-19-and-Modern-Features/server-actions-and-forms/10-how-does-react-19-useoptimistic-interact-with-form-auto.md) | ✅ | 140 | The End-to-End Lifecycle |
-| `10-React-19-and-Modern-Features` | [11-how-does-react-19-simplify-form-state-management-with.md](10-React-19-and-Modern-Features/server-actions-and-forms/11-how-does-react-19-simplify-form-state-management-with.md) | ✅ | 160 | 1. What Are Actions? |
+| `10-React-19-and-Modern-Features` | [11-how-does-react-19-simplify-form-state-management-with.md](10-React-19-and-Modern-Features/server-actions-and-forms/11-how-does-react-19-simplify-form-state-management-with.md) | ✅ | 161 | 1. What Are Actions? |
 | `10-React-19-and-Modern-Features` | [12-how-does-useformstatus-allow-nested-child-components-to.md](10-React-19-and-Modern-Features/server-actions-and-forms/12-how-does-useformstatus-allow-nested-child-components-to.md) | ✅ | 179 | The Problem It Solves: Prop Drilling Form State |
 | `10-React-19-and-Modern-Features` | [13-how-does-useoptimistic-handle-multiple-rapid-concurrent.md](10-React-19-and-Modern-Features/server-actions-and-forms/13-how-does-useoptimistic-handle-multiple-rapid-concurrent.md) | ✅ | 147 | The Underlying Mechanism: The Optimistic Queue |
 | `10-React-19-and-Modern-Features` | [14-how-do-react-19-form-actions-useactionstate-and.md](10-React-19-and-Modern-Features/server-actions-and-forms/14-how-do-react-19-form-actions-useactionstate-and.md) | ✅ | 183 | Core Roles & Architecture |
@@ -1817,7 +1817,7 @@
 | `10-React-19-and-Modern-Features` | [32-how-do-you-show-interactive-retry-toast-buttons-when.md](10-React-19-and-Modern-Features/server-actions-and-forms/32-how-do-you-show-interactive-retry-toast-buttons-when.md) | ✅ | 266 | Step 1: Define Schemas & Server Action |
 | `10-React-19-and-Modern-Features` | [33-explain-how-react-server-actions-work-alongside-server.md](10-React-19-and-Modern-Features/server-actions-and-forms/33-explain-how-react-server-actions-work-alongside-server.md) | ✅ | 193 | 1. How Server Actions Work Under the Hood |
 | `10-React-19-and-Modern-Features` | [34-how-do-you-integrate-react-hook-form-usefieldarray-with.md](10-React-19-and-Modern-Features/server-actions-and-forms/34-how-do-you-integrate-react-hook-form-usefieldarray-with.md) | ✅ | 275 | Step 1: Define Schemas and Server Action |
-| `10-React-19-and-Modern-Features` | [35-how-do-you-handle-multi-step-wizard-forms-and-state.md](10-React-19-and-Modern-Features/server-actions-and-forms/35-how-do-you-handle-multi-step-wizard-forms-and-state.md) | ✅ | 302 | 1. Wizard State Schema and Server Action |
+| `10-React-19-and-Modern-Features` | [35-how-do-you-handle-multi-step-wizard-forms-and-state.md](10-React-19-and-Modern-Features/server-actions-and-forms/35-how-do-you-handle-multi-step-wizard-forms-and-state.md) | ✅ | 303 | 1. Wizard State Schema and Server Action |
 | `10-React-19-and-Modern-Features` | [36-explain-how-react-19-hooks-like-useactionstate.md](10-React-19-and-Modern-Features/server-actions-and-forms/36-explain-how-react-19-hooks-like-useactionstate.md) | ✅ | 269 | Architecture of React 19 Form Handling Hooks |
 | `10-React-19-and-Modern-Features` | [37-how-do-you-validate-dynamic-arrays-of-nested-fields.md](10-React-19-and-Modern-Features/server-actions-and-forms/37-how-do-you-validate-dynamic-arrays-of-nested-fields.md) | ✅ | 324 | 1. Schema Definition with Nested Array |
 | `10-React-19-and-Modern-Features` | [38-how-do-you-handle-multi-step-form-wizards-with-file.md](10-React-19-and-Modern-Features/server-actions-and-forms/38-how-do-you-handle-multi-step-form-wizards-with-file.md) | ✅ | 319 | Step 1: Define the Wizard Action & File Staging |
@@ -2057,7 +2057,7 @@
 | `12-Interview-Prep-and-Books` | [100-what-does-flushsync-do-and-why-is-it.md](12-Interview-Prep-and-Books/19-react-100-interview-questions/100-what-does-flushsync-do-and-why-is-it.md) | ✅ | 25 | Question 100: What does flushSync do, and why is it considered a last-resort React API? |
 | `12-Interview-Prep-and-Books` | [README.md](12-Interview-Prep-and-Books/19-react-100-interview-questions/README.md) | — | 109 | 100 React Interview Questions (Beginner to Senior) |
 | `12-Interview-Prep-and-Books` | [20-interview-3.md](12-Interview-Prep-and-Books/20-interview-3.md) | ✅ | 2,637 | 1) Monitoring Performance & Detecting Production Issues at Scale |
-| `12-Interview-Prep-and-Books` | [react-architecture-and-senior-interview-guide.md](12-Interview-Prep-and-Books/react-architecture-and-senior-interview-guide.md) | ✅ | 11,831 | React Architecture for Large Applications |
+| `12-Interview-Prep-and-Books` | [react-architecture-and-senior-interview-guide.md](12-Interview-Prep-and-Books/react-architecture-and-senior-interview-guide.md) | ✅ | 11,823 | React Architecture for Large Applications |
 | `12-Interview-Prep-and-Books` | [README.md](12-Interview-Prep-and-Books/react-interview-mastery/01-jsx-rendering-basics/assets/README.md) | — | 4 | Relevant images/PDFs from your original notes for this topic will be added here — see ../. |
 | `12-Interview-Prep-and-Books` | [01-jsx-compilation-and-elements-qa.md](12-Interview-Prep-and-Books/react-interview-mastery/01-jsx-rendering-basics/interview-qa/01-jsx-compilation-and-elements-qa.md) | — | 11 | Interview Q&A — JSX Compilation and Elements |
 | `12-Interview-Prep-and-Books` | [02-rendering-rules-and-syntax-qa.md](12-Interview-Prep-and-Books/react-interview-mastery/01-jsx-rendering-basics/interview-qa/02-rendering-rules-and-syntax-qa.md) | — | 8 | Interview Q&A — Rendering Rules and Syntax |
@@ -2683,7 +2683,7 @@
 | `12-Interview-Prep-and-Books` | [README.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/22-javascript-coding-challenges/README.md) | — | 12 | 22-javascript-coding-challenges — Multiple Solutions (3 Approaches) |
 | `12-Interview-Prep-and-Books` | [23-react-practical-coding-challenge.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/23-react-practical-coding-challenge.md) | ✅ | 95 | ⚛️ React Practical Coding Challenge |
 | `12-Interview-Prep-and-Books` | [24-senior-full-stack-developer-interview-preparation.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/24-senior-full-stack-developer-interview-preparation.md) | — | 5 | Senior Full-Stack Developer Interview Preparation |
-| `12-Interview-Prep-and-Books` | [25-1-javascript-coding-challenges.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/25-1-javascript-coding-challenges.md) | ✅ | 172 | 1. JavaScript Coding Challenges |
+| `12-Interview-Prep-and-Books` | [25-1-javascript-coding-challenges.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/25-1-javascript-coding-challenges.md) | ✅ | 164 | 1. JavaScript Coding Challenges |
 | `12-Interview-Prep-and-Books` | [26-2-deployment-and-sit.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/26-2-deployment-and-sit.md) | ✅ | 157 | 2. Deployment and SIT |
 | `12-Interview-Prep-and-Books` | [27-3-react-output-based-interview-questions.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/27-3-react-output-based-interview-questions.md) | ✅ | 267 | 3. React Output-Based Interview Questions |
 | `12-Interview-Prep-and-Books` | [28-4-react-scenario-cart-bank-offer-and-product-removal.md](12-Interview-Prep-and-Books/senior-react-developer-interview-preparation/28-4-react-scenario-cart-bank-offer-and-product-removal.md) | ✅ | 301 | 4. React Scenario: Cart, Bank Offer and Product Removal |
@@ -2734,7 +2734,7 @@
 | `13-Styling-and-Accessibility` | [14-flipcard.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/14-flipcard.md) | ✅ | 402 | Flipping Card Component (React + TypeScript) |
 | `13-Styling-and-Accessibility` | [18-how-do-you-structure-accessible-aria-live-regions-and.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/18-how-do-you-structure-accessible-aria-live-regions-and.md) | ✅ | 232 | Accessible Architecture Breakdown |
 | `13-Styling-and-Accessibility` | [19-file-explorer.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/19-file-explorer.md) | ✅ | 262 | Accessible File Explorer Component in React |
-| `13-Styling-and-Accessibility` | [21-web-accesibilty.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/21-web-accesibilty.md) | ✅ | 241 | 1. What is web accessibility, and why is it important? |
+| `13-Styling-and-Accessibility` | [21-web-accesibilty.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/21-web-accesibilty.md) | ✅ | 211 | 1. What is web accessibility, and why is it important? |
 | `13-Styling-and-Accessibility` | [00-problem-statement.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/23-css-modules/00-problem-statement.md) | ✅ | 143 | 1. How It Works |
 | `13-Styling-and-Accessibility` | [01-solution-1-global-ambient-declaration.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/23-css-modules/01-solution-1-global-ambient-declaration.md) | ✅ | 18 | Solution 1: Global Ambient Declaration |
 | `13-Styling-and-Accessibility` | [02-solution-2-auto-generated-exact-types-typed.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/23-css-modules/02-solution-2-auto-generated-exact-types-typed.md) | ✅ | 174 | Solution 2: Auto-Generated Exact Types (typed-css-modules) |
@@ -2745,7 +2745,7 @@
 | `13-Styling-and-Accessibility` | [27-videoplayer.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/27-videoplayer.md) | ✅ | 1,167 | Design a Scalable Video Player (Senior Frontend System Design) |
 | `13-Styling-and-Accessibility` | [30-toggleswitch.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/30-toggleswitch.md) | ✅ | 1,102 | import React, { useState } from "react"; |
 | `13-Styling-and-Accessibility` | [32-accessibility-a11y.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/32-accessibility-a11y.md) | ✅ | 664 | Accessibility (A11y) — Senior React Developer Deep Dive |
-| `13-Styling-and-Accessibility` | [33-button.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/33-button.md) | ✅ | 1,103 | import React, { Component } from "react"; |
+| `13-Styling-and-Accessibility` | [33-button.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/33-button.md) | ✅ | 1,104 | import React, { Component } from "react"; |
 | `13-Styling-and-Accessibility` | [34-accessibility-is-more-than-compliance.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/34-accessibility-is-more-than-compliance.md) | ✅ | 929 | Accessibility Is More Than Compliance: 12 Senior React Interview Scenarios |
 | `13-Styling-and-Accessibility` | [36-react-styled-component.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/36-react-styled-component.md) | ✅ | 1,119 | 1. Installation |
 | `13-Styling-and-Accessibility` | [42-how-would-you-build-a-collapsible-accordion-component.md](13-Styling-and-Accessibility/02-accessibility-aria-wcag/42-how-would-you-build-a-collapsible-accordion-component.md) | ✅ | 285 | 1. State Model & Expansion Behavior |
@@ -2789,8 +2789,8 @@
 | `14-Testing-and-TypeScript` | [31-how-do-you-make-your-components-re-usable.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/31-how-do-you-make-your-components-re-usable.md) | ✅ | 2,205 | How do you make React components reusable? |
 | `14-Testing-and-TypeScript` | [35-explain-before-mutation-phase-and-getsnapshotbeforeupdate.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/35-explain-before-mutation-phase-and-getsnapshotbeforeupdate.md) | ✅ | 182 | 1. Why the Before Mutation Phase Exists |
 | `14-Testing-and-TypeScript` | [36-create-a-counter-that-increments-every-second-but-their.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/36-create-a-counter-that-increments-every-second-but-their.md) | ✅ | 336 | Option A: setInterval – Recommended |
-| `14-Testing-and-TypeScript` | [38-create-fake-backend-mock-json-server.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/38-create-fake-backend-mock-json-server.md) | ✅ | 1,382 | 1. Installation and Project Setup |
-| `14-Testing-and-TypeScript` | [00-problem-statement.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/39-build-a-reddit-like-comments-feature-using-react/00-problem-statement.md) | ✅ | 1,264 | Key Highlights of the Implementation |
+| `14-Testing-and-TypeScript` | [38-create-fake-backend-mock-json-server.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/38-create-fake-backend-mock-json-server.md) | ✅ | 1,358 | 1. Installation and Project Setup |
+| `14-Testing-and-TypeScript` | [00-problem-statement.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/39-build-a-reddit-like-comments-feature-using-react/00-problem-statement.md) | ✅ | 1,260 | Key Highlights of the Implementation |
 | `14-Testing-and-TypeScript` | [01-solution-1-limit-visual-indentation.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/39-build-a-reddit-like-comments-feature-using-react/01-solution-1-limit-visual-indentation.md) | ✅ | 17 | Solution 1: Limit visual indentation |
 | `14-Testing-and-TypeScript` | [02-solution-2-semantic-html.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/39-build-a-reddit-like-comments-feature-using-react/02-solution-2-semantic-html.md) | ✅ | 29 | Solution 2: Semantic HTML |
 | `14-Testing-and-TypeScript` | [03-solution-3-keyboard-accessibility.md](14-Testing-and-TypeScript/01-testing-rtl-jest-vitest/39-build-a-reddit-like-comments-feature-using-react/03-solution-3-keyboard-accessibility.md) | — | 11 | Solution 3: Keyboard accessibility |

@@ -1,6 +1,6 @@
 # create-a-lightbox-modal-image-galler
 
-```js
+```jsx
 import { useState } from "react";
 import Modal from "./Modal";
 

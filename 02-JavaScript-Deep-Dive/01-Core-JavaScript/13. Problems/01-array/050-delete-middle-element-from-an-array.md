@@ -41,3 +41,4 @@ let middleIndex = Math.floor(Arr.length / 2);
 let newArray = Arr.filter((e, i) => i !== middleIndex);
 
 console.log(newArray);
+```

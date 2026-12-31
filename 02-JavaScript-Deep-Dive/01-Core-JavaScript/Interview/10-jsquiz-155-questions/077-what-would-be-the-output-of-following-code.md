@@ -21,11 +21,9 @@
 3. foo foo
 4. undefined bar
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined undefined
-
-</details>
 
 ## Arrays
 

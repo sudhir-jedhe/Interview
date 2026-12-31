@@ -44,5 +44,4 @@ function GFG_Fun() {
  console.log(arr);
 }
 GFG_Fun();
-
-
+```

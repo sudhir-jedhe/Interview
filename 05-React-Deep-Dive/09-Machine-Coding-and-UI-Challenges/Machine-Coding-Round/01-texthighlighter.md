@@ -1,6 +1,6 @@
 # TextHighlighter
 
-```js
+```jsx
 import React, { useState } from "react";
 
 const TextHighlighter = () => {

@@ -16,8 +16,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -27,7 +26,4 @@ undefined
 The inner `var a` is hoisted to the top of the function.
 
 ---
-
-
-</details>
 

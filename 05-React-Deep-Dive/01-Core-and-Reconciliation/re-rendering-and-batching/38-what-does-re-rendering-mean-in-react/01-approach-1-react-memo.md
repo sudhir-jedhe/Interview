@@ -2,7 +2,7 @@
 
 `React.memo` can skip rendering a child when its props are unchanged according to shallow comparison using `Object.is` for each prop.
 
-```javascript
+```jsx
 const Child = React.memo(function Child({ name }) {
   console.log("Child rendered");
 

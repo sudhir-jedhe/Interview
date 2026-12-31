@@ -67,3 +67,4 @@ function twoSumHashTable(nums, target) {
   const target = 9;
   const result = twoSumSorting(nums.slice(), target); // Slice to avoid modifying the original array
   console.log(result); // Output: [0, 1]
+```

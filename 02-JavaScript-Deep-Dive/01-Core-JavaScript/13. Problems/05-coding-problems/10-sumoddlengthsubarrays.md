@@ -15,8 +15,7 @@ The problem you're trying to solve is calculating the sum of all subarrays of od
 2. **Sliding Window for Subarray Calculation**:
    - For each odd-length subarray, calculate its sum by iterating through the array using a sliding window.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Here's a revised and fixed version of your function:
 
@@ -49,9 +48,6 @@ const arr = [1, 4, 2, 5, 3];
 console.log(sumOddLengthSubarrays(arr)); // Output: 58
 ```
 
-
-</details>
-
 ### Explanation
 
 1. **Outer Loop (`start`)**: This loop iterates through every starting index in the array. For each `start` index, we consider all possible odd-length subarrays.
@@ -83,7 +79,7 @@ console.log(sumOddLengthSubarrays(arr)); // Output: 58
 
 Finally, summing all of the results:
 
-```
+```text
 1 + 7 + 15 + 4 + 11 + 2 + 10 + 5 + 3 = 58
 ```
 

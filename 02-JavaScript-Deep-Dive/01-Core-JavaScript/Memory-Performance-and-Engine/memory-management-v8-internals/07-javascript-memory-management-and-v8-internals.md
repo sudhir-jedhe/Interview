@@ -18,7 +18,7 @@ JavaScript memory management can be understood through three major activities:
 
 A simplified lifecycle:
 
-```
+```text
 Memory Allocation
        |
        v
@@ -51,7 +51,7 @@ When JavaScript invokes a function, an execution context is pushed onto the stac
 
 ### **Example**
 
-```
+```js
 function first() {
   console.log("First function");
 
@@ -99,7 +99,7 @@ third → second → first are popped in reverse order.
 
 A stack overflow occurs when function calls keep accumulating without returning, often because of infinite recursion.
 
-```
+```js
 function recursiveCall() {
   recursiveCall();
 }
@@ -109,13 +109,13 @@ recursiveCall();
 
 This eventually produces:
 
-```
+```text
 RangeError: Maximum call stack size exceeded
 ```
 
 ### **Real-world example: accidental recursive React function**
 
-```
+```jsx
 function UserProfile() {
   function loadProfile() {
     loadProfile(); // Incorrect: calls itself indefinitely
@@ -143,7 +143,7 @@ Examples include:
 
 ### **Example**
 
-```
+```js
 function createUser() {
   const user = {
     name: "Sudhir",
@@ -161,7 +161,7 @@ console.log(employee.name);
 
 Conceptually:
 
-```
+```text
 Call Stack                       Heap
 +------------------+             +--------------------------+
 | employee         |------------>| Object                   |
@@ -198,7 +198,7 @@ These are ECMAScript specification concepts, not necessarily separate physical m
 
 ### **Example**
 
-```
+```js
 const company = "ABC Technologies";
 
 function employeeDetails() {
@@ -217,7 +217,7 @@ employeeDetails();
 
 Conceptually, execution proceeds as follows:
 
-```
+```text
 Global Execution Context
    |
    |-- company
@@ -258,7 +258,7 @@ JavaScript developers generally do not call `free()` or manually delete allocate
 
 ### **Example: eligible for garbage collection**
 
-```
+```js
 function createEmployee() {
   const employee = {
     name: "John",
@@ -273,7 +273,7 @@ After the function finishes, if no other reachable reference points to the emplo
 
 ### **Example: still reachable**
 
-```
+```js
 let employee = {
   name: "John",
   department: "IT"
@@ -290,7 +290,7 @@ Even though `employee` is set to `null`, the object remains reachable through `m
 
 Now:
 
-```
+```text
 manager = null;
 ```
 
@@ -324,7 +324,7 @@ The collector identifies unmarked objects and reclaims memory that is no longer 
 
 ### **Example**
 
-```
+```js
 let employee = {
   name: "John"
 };
@@ -339,7 +339,7 @@ employee = null;
 
 The object originally referenced by `employee` is still reachable through:
 
-```
+```text
 Root
  |
  v
@@ -354,7 +354,7 @@ employee object
 
 If we also remove the reference:
 
-```
+```text
 manager.employee = null;
 manager = null;
 ```
@@ -383,7 +383,7 @@ It is optimized for objects that have short lifetimes.
 
 For example:
 
-```
+```js
 function calculateTotal(items) {
   const result = items.map(item => ({
     id: item.id,
@@ -404,7 +404,7 @@ Objects that survive young-generation collections may be promoted into the old g
 
 Examples include long-lived application data, caches, and objects retained by active references.
 
-```
+```js
 const applicationCache = new Map();
 
 function cacheUser(user) {
@@ -447,7 +447,7 @@ Common causes include:
 
 Incorrect:
 
-```
+```js
 function attachListener() {
   const largeData = new Array(1000000).fill("data");
 
@@ -463,7 +463,7 @@ The event listener remains registered on `window`. Its callback can retain `larg
 
 Correct:
 
-```
+```js
 function attachListener() {
   const largeData = new Array(1000000).fill("data");
 
@@ -488,7 +488,7 @@ cleanup();
 
 Incorrect:
 
-```
+```js
 function startTimer() {
   setInterval(() => {
     console.log("Running...");
@@ -502,7 +502,7 @@ The interval continues running until cleared.
 
 Correct:
 
-```
+```js
 function startTimer() {
   const timerId = setInterval(() => {
     console.log("Running...");
@@ -519,7 +519,7 @@ stopTimer();
 
 ### **8.3 Closure Memory Retention**
 
-```
+```js
 function createHandler() {
   const largeData = new Array(1000000).fill("data");
 
@@ -539,7 +539,7 @@ This is not automatically a memory leak. It becomes a problem if the handler rem
 
 Incorrect:
 
-```
+```js
 const userCache = [];
 
 function storeUser(user) {
@@ -551,7 +551,7 @@ If this cache grows indefinitely, memory consumption can increase continuously.
 
 A bounded cache or eviction strategy is safer:
 
-```
+```js
 const userCache = new Map();
 const MAX_CACHE_SIZE = 100;
 
@@ -577,7 +577,7 @@ A component that mounts and unmounts repeatedly must not leave unnecessary liste
 
 Incorrect:
 
-```
+```jsx
 import { useEffect } from "react";
 
 function WindowResize() {
@@ -595,7 +595,7 @@ The listener is never removed.
 
 Correct:
 
-```
+```jsx
 import { useEffect } from "react";
 
 function WindowResize() {
@@ -619,7 +619,7 @@ export default WindowResize;
 
 ### **9.2 Cleanup for Intervals**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Timer() {
@@ -643,7 +643,7 @@ The cleanup runs when the component unmounts and before the effect is re-establi
 
 ### **9.3 Cleanup for API Requests**
 
-```
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {
@@ -751,7 +751,7 @@ Suppose a React modal opens and closes repeatedly.
 
 Expected behavior:
 
-```
+```text
 Open modal
     |
     v
@@ -769,7 +769,7 @@ Memory becomes reclaimable
 
 Potential leak:
 
-```
+```text
 Open modal
     |
     v
@@ -829,7 +829,7 @@ V8 can optimize property access when objects have consistent shapes.
 
 Prefer consistent object initialization:
 
-```
+```js
 function createUser(name, age) {
   return {
     name,
@@ -844,7 +844,7 @@ const user2 = createUser("David", 35);
 
 Avoid unnecessarily creating objects with inconsistent property structures:
 
-```
+```js
 const user1 = {
   name: "John",
   age: 30
@@ -885,16 +885,12 @@ V8 may represent objects with different property layouts differently. However, d
 
 ### **Q3. What is the difference between Mark-and-Sweep and Generational GC?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Mark-and-Sweep identifies reachable objects and reclaims unreachable ones.
 - Generational GC separates objects based on their lifetime, optimizing collection for short-lived and long-lived objects.
 
 They are not mutually exclusive: generational collectors can use marking and sweeping techniques.
-
-
-</details>
 
 ### **Q4. Can JavaScript developers manually trigger garbage collection?**
 
@@ -910,8 +906,7 @@ They are not mutually exclusive: generational collectors can use marking and swe
 
 ### **Q7. How would you investigate a memory leak in a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Reproduce the issue consistently.
 2. Take an initial heap snapshot.
@@ -922,19 +917,12 @@ They are not mutually exclusive: generational collectors can use marking and swe
 7. Check event listeners, timers, subscriptions, caches, and closures.
 8. Fix the retention and repeat the test to verify improvement.
 
-
-</details>
-
 ### **Q8. What is the difference between shallow size and retained size?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Shallow size is the memory occupied directly by an object.
 - Retained size estimates the memory that could be reclaimed if that object and the objects exclusively retained through it became unreachable.
-
-
-</details>
 
 ### **Q9. What is a detached DOM node?**
 

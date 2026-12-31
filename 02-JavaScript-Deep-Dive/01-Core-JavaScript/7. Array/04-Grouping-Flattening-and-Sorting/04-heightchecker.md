@@ -67,7 +67,7 @@ If you are running this code in a module-based environment (such as a browser th
 
 - **Output**:
 
-  ```
+  ```text
   3
   5
   ```

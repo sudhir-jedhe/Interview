@@ -27,7 +27,7 @@ geek();
   - If no newline is found, `search` returns `-1`, and the `if` statement logs `"No newline characters present."`.
   - Since there is no newline character in `"GeeksforGeeks@_123_$"`, the output will be:
 
-  ```
+  ```text
   No newline characters present.
   ```
 
@@ -50,7 +50,7 @@ geek();
   - You are using `new RegExp("\\n")` to create a regular expression for matching a newline character (`\n`).
   - `search(regex4)` will return the index of the first newline character. Since the newline character is at index 6 (just after `"123ge"`), the output will be:
 
-  ```
+  ```text
   Index of newline character: 6
   ```
 
@@ -74,13 +74,13 @@ geek();
 
 - **For the first function**: The string has no newline, so it prints:
 
-  ```
+  ```text
   No newline characters present.
   ```
 
 - **For the second function**: The string contains a newline at index 6, so it prints:
 
-  ```
+  ```text
   Index of newline character: 6
   ```
 

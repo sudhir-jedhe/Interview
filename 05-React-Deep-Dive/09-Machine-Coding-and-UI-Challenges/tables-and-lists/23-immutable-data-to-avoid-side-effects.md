@@ -85,7 +85,7 @@ this.setState(prevState => ({
 
 When using the `useState` hook, always update the state immutably.
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 
 function TodoList() {

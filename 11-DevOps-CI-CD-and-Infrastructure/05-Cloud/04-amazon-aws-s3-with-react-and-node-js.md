@@ -129,7 +129,7 @@ app.listen(port, () => {
 
 1. **Set environment variables** in a `.env` file to securely store your AWS credentials and S3 bucket name:
 
-```
+```text
 AWS_ACCESS_KEY_ID=your-access-key-id
 AWS_SECRET_ACCESS_KEY=your-secret-access-key
 AWS_S3_BUCKET_NAME=your-bucket-name
@@ -141,7 +141,7 @@ AWS_S3_BUCKET_NAME=your-bucket-name
 
 1. **Create a React component** to handle the file upload:
 
-```javascript
+```jsx
 // FileUpload.js (React component)
 
 import React, { useState } from "react";
@@ -197,7 +197,7 @@ export default FileUpload;
 
 1. **Use the `FileUpload` component** in your main `App.js`:
 
-```javascript
+```jsx
 // App.js (React)
 
 import React from "react";
@@ -240,7 +240,7 @@ Once the file is uploaded, you can access the file from the S3 bucket via the UR
 
 Example of how to display the uploaded image:
 
-```javascript
+```html
 <img src={uploadedFileUrl} alt="Uploaded" />
 ```
 

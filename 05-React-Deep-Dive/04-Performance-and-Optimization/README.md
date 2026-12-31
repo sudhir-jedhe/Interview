@@ -12,11 +12,11 @@
 - [Intersection Observer](Intersection%20Observer/) (`1` notes)
 - [Prioritizing critical resources](Prioritizing%20critical%20resources/) (`2` notes)
 - [Resource prefetching](Resource%20prefetching/) (`1` notes)
-- [code-splitting-and-lazy](code-splitting-and-lazy/) (`29` notes)
-- [images-and-loading-ux](images-and-loading-ux/) (`14` notes)
-- [memoization-and-compiler](memoization-and-compiler/) (`18` notes)
-- [virtualization-and-lists](virtualization-and-lists/) (`5` notes)
-- [web-vitals-and-profiling](web-vitals-and-profiling/) (`42` notes)
+- [code-splitting-and-lazy](code-splitting-and-lazy/README.md) (`29` notes)
+- [images-and-loading-ux](images-and-loading-ux/README.md) (`14` notes)
+- [memoization-and-compiler](memoization-and-compiler/README.md) (`18` notes)
+- [virtualization-and-lists](virtualization-and-lists/README.md) (`5` notes)
+- [web-vitals-and-profiling](web-vitals-and-profiling/README.md) (`42` notes)
 
 ## Recommended Sequential Study Order
 

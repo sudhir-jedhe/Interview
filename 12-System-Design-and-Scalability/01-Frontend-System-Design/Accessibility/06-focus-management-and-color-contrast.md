@@ -22,7 +22,7 @@ Focus management is the practice of controlling where the browser’s focus indi
 
 When a modal, drawer, or dialog opens, focus must be contained inside that container until it is dismissed.
 
-```
+```text
 [ Trigger Button ] ──(Click)──► [ Modal Opens ]
                                       │
                                 (Focus Moves)

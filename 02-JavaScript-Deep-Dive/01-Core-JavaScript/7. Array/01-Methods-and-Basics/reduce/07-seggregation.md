@@ -46,8 +46,7 @@ The code you provided uses the `reduce` method to group values in the `arr` arra
    }
    ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -55,9 +54,6 @@ The code you provided uses the `reduce` method to group values in the `arr` arra
   2: [2.2, 2.3, 2.4]
 }
 ```
-
-
-</details>
 
 ### How it Works
 

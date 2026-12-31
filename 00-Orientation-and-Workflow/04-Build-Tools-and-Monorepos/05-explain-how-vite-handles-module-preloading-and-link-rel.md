@@ -8,7 +8,7 @@ Vite eliminates these waterfalls during production builds by automatically rewri
 
 Without preloading, dynamic imports cause sequential, blocking network roundtrips:
 
-```
+```text
 Step 1: Browser downloads Entry.js
 Step 2: User navigates -> Browser requests Dashboard.js
 Step 3: Dashboard.js executes -> Browser discovers dependency Chart.js
@@ -79,7 +79,7 @@ const Dashboard = () => __vitePreload(
 2. Both files download and parse **in parallel** over HTTP/2 or HTTP/3.
 3. Once all dependent assets are ready, the native `import()` promise resolves.
 
-```
+```text
 Waterfall eliminated:
 Browser triggers Dashboard ──┬──▶ Downloads Dashboard.js ──┐
                              └──▶ Downloads Chart.js     ──┴──▶ Renders Immediately

@@ -132,7 +132,7 @@ console.log(pipe(test)(1, 1, 1));
 
 #### **Output:**
 
-```javascript
+```json
 {
   "a": {
     "b": 3,

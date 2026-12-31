@@ -40,15 +40,11 @@ async function fetchData() { return 1 }  // Second definition, overwrites the fi
 console.log(fetchData);  // Logs the latest definition of fetchData
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 [Function: fetchData]
 ```
-
-
-</details>
 
 ### Explanation
 
@@ -120,15 +116,11 @@ console.log(fetchData());  // Logs undefined
    - **Fulfilled State**: The `Promise` will eventually **resolve** (fulfill), and it will resolve with the value `undefined`, since there’s no explicit return in the `async` function.
    - In the console, once the function is executed, the state of the `Promise` is reported as `fulfilled`, with the resolution value being `undefined`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 Promise { <fulfilled>: undefined }
 ```
-
-
-</details>
 
 ### Why Not `undefined` Directly?
 

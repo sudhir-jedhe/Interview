@@ -6,7 +6,7 @@ In JavaScript, a property descriptor must be either a **Data Descriptor** (conta
 
 ### The Accessor Descriptor Model
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    Accessor Property Descriptor             │
 ├──────────────────┬──────────────────────────────────────────┤

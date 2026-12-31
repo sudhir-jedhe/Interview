@@ -14,8 +14,7 @@ console.log(result);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 FrontendMaster
@@ -25,9 +24,6 @@ FrontendMaster
 *(Note: If the stray line `UT` on line 5 is left in the code as executable syntax, it would throw a `ReferenceError: UT is not defined` before reaching the console log).*
 
 ---
-
-
-</details>
 
 ### Why this happens (Logical AND `&&`)
 

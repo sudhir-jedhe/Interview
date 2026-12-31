@@ -13,7 +13,7 @@ The function `eggCount` counts the number of "eggs" in the coop represented by t
 1. **Example 1:**
    - **Chicken Coop:**  
 
-     ```
+     ```text
      _ _ _ _ _ _ _  
      |E| |E|E| | |E|
      ```
@@ -25,7 +25,7 @@ The function `eggCount` counts the number of "eggs" in the coop represented by t
 2. **Example 2:**
    - **Chicken Coop:**  
 
-     ```
+     ```text
      _ _ _ _ _ _ _ _  
      | | | |E| | | | |
      ```
@@ -51,13 +51,10 @@ console.log(eggCount(89));  // Output: 4 (Binary: 1011001)
 console.log(eggCount(16));  // Output: 1 (Binary: 10000)
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 - `eggCount(89)` will return `4`.
 - `eggCount(16)` will return `1`.
 
 This function works as expected for counting how many "eggs" (represented by `1`s in binary) are present for a given decimal value.
-
-</details>
 

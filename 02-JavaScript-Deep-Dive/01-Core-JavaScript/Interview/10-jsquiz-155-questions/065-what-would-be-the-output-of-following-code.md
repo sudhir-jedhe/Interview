@@ -20,9 +20,7 @@ foo();
 3. 'Car'
 4. ReferenceError: product is not defined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined
-
-</details>
 

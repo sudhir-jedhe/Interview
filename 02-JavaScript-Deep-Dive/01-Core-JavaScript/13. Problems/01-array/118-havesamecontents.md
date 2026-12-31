@@ -24,4 +24,4 @@ const haveSameContents = (a, b) =>
 haveSameContents([1, 2, 4], [2, 4, 1]); // true
 haveSameContents([1, 1, 2, 3], [2, 1, 1, 3]); // true
 This small change can net us a significant performance improvement, as we only calculate the frequency of each value once. It also ensures that we only iterate over the unique values of both arrays, which can be a huge performance boost for large arrays.
-
+```

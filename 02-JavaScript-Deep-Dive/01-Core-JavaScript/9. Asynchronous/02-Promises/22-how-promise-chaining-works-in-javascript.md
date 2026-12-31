@@ -67,7 +67,7 @@ Here is how the engine processes each step:
 
 Rejections travel down the chain until they encounter a rejection handler or `.catch()`:
 
-```
+```text
 [Promise] ──> .then() ──> [Throws Error]
                              │
             .then() (skipped)│

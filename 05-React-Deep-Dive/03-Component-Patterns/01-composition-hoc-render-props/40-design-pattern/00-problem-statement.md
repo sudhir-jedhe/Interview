@@ -45,7 +45,7 @@ UI rendering, props, user interactions
 
 Example:
 
-```javascript
+```jsx
 function TransactionContainer() {
   const [transactions, setTransactions] = useState([]);
 
@@ -152,7 +152,7 @@ Use React Context to share common data across multiple components without passin
 
 Example: Authentication context.
 
-```javascript
+```jsx
 const AuthContext = createContext(null);
 
 function AuthProvider({ children }) {
@@ -406,7 +406,7 @@ In addition to the six patterns above, learn these for senior interviews.
 
 Useful when multiple related components work together.
 
-```javascript
+```jsx
 function Tabs({ children }) {
   return <div className="tabs">{children}</div>;
 }

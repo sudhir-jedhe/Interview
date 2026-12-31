@@ -8,7 +8,7 @@ A well-architected frontend handles loading states across four design dimensions
 
 Match the loading pattern to the **expected duration** and **layout structure** of the content being fetched.
 
-```
+```text
 Expected Latency & Content Layout
  ├── High Predictability + Short/Medium Duration (100ms - 2s) ──> Skeleton Screen
  ├── Low Predictability / Unstructured Content                ──> Spinners & Progress Bars
@@ -126,7 +126,7 @@ Break loading boundaries down into independent sub-components using **React Susp
 
 Serve cached data from `localStorage` or IndexedDB immediately while revalidating fresh state in the background.
 
-```
+```text
 1. User Page Load ──> Render Cached Stale Data (Instant, 0ms)
 2. Background Fetch ──> Retrieve Fresh API Response
 3. Silent Revalidation ──> Update UI Smoothly without Full Skeleton Flashes

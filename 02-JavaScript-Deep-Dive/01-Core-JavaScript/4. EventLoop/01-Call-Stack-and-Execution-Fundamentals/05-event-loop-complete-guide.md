@@ -148,8 +148,7 @@ Timeout
 
 ***
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```text
 Start
@@ -158,9 +157,6 @@ Timeout
 ```
 
 ***
-
-
-</details>
 
 # Microtask Queue vs Callback Queue
 
@@ -220,8 +216,7 @@ console.log("End");
 
 ***
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -231,9 +226,6 @@ Timeout
 ```
 
 ***
-
-
-</details>
 
 # Why?
 
@@ -425,8 +417,7 @@ Promise.resolve()
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -435,9 +426,6 @@ C
 D
 B
 ```
-
-
-</details>
 
 ### Reason
 
@@ -961,8 +949,7 @@ Promise.resolve()
 console.log("4");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -970,9 +957,6 @@ console.log("4");
 3 - Promise
 2 - setTimeout
 ```
-
-
-</details>
 
 ## Why?
 
@@ -2006,8 +1990,7 @@ Promise.resolve().then(() => {
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2017,9 +2000,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Example 2
 
@@ -2037,8 +2017,7 @@ Promise.resolve().then(() => {
 console.log(4);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -2048,9 +2027,6 @@ console.log(4);
 ```
 
 ***
-
-
-</details>
 
 # Example 3
 
@@ -2072,8 +2048,7 @@ Promise.resolve()
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -2084,9 +2059,6 @@ Timer
 ```
 
 ***
-
-
-</details>
 
 # Example 4 (Promise Reject)
 
@@ -2101,8 +2073,7 @@ Promise.reject()
 console.log("C");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2111,9 +2082,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Example 5
 
@@ -2131,8 +2099,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Promise
@@ -2141,9 +2108,6 @@ Timeout 2
 ```
 
 ***
-
-
-</details>
 
 # Example 6 (async await)
 
@@ -2161,8 +2125,7 @@ test();
 console.log("C");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2171,9 +2134,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Example 7
 
@@ -2195,8 +2155,7 @@ test();
 console.log("4");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -2206,9 +2165,6 @@ console.log("4");
 ```
 
 ***
-
-
-</details>
 
 # Example 8
 
@@ -2232,8 +2188,7 @@ fn();
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2244,9 +2199,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Example 9
 
@@ -2269,8 +2221,7 @@ Promise.resolve().then(() => {
 console.log("5");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -2281,9 +2232,6 @@ console.log("5");
 ```
 
 ***
-
-
-</details>
 
 # Example 10 (Most Asked)
 
@@ -2306,8 +2254,7 @@ queueMicrotask(() => {
 console.log("E");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2318,9 +2265,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Example 11 (Nested Promise)
 
@@ -2338,8 +2282,7 @@ Promise.resolve()
   });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -2348,9 +2291,6 @@ Promise.resolve()
 ```
 
 ***
-
-
-</details>
 
 # Example 12 (Nested Timeout)
 
@@ -2366,8 +2306,7 @@ setTimeout(() => {
 }, 0);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -2375,9 +2314,6 @@ setTimeout(() => {
 ```
 
 ***
-
-
-</details>
 
 # Example 13
 
@@ -2401,8 +2337,7 @@ Promise.resolve()
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -2413,9 +2348,6 @@ T1
 ```
 
 ***
-
-
-</details>
 
 # Example 14 (Async + Timeout)
 
@@ -2438,8 +2370,7 @@ test();
 console.log("D");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2449,9 +2380,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Example 15 (React Interview Favourite)
 
@@ -2481,8 +2409,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -2492,9 +2419,6 @@ function App() {
 ```
 
 ***
-
-
-</details>
 
 # Super Tricky Example
 
@@ -2523,8 +2447,7 @@ Promise.resolve()
 console.log("F");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -2536,9 +2459,6 @@ B
 ```
 
 ***
-
-
-</details>
 
 # Interview Shortcut
 
@@ -2812,7 +2732,7 @@ Additional Node.js concepts:
 
 Your counter example is correct:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -2890,7 +2810,7 @@ The `filter()` operation still runs synchronously on the JavaScript thread. `sta
 
 A more accurate example:
 
-```javascript
+```jsx
 import { useState, startTransition } from "react";
 
 function Search() {
@@ -3172,8 +3092,7 @@ This creates an effectively endless microtask chain.
 
 ### **Q7. How do you handle a large dataset that freezes a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Use pagination or virtualization.
 - Avoid unnecessary calculations and renders.
@@ -3182,21 +3101,14 @@ This creates an effectively endless microtask chain.
 - Use `startTransition()` or `useDeferredValue()` to improve rendering responsiveness where appropriate.
 - Profile the application to identify the actual bottleneck.
 
-
-</details>
-
 ### **Q8. What is the difference between concurrency and parallelism?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - **Concurrency:** Multiple tasks make progress over overlapping periods, potentially by taking turns.
 - **Parallelism:** Multiple tasks execute at the same time, typically on separate CPU cores or threads.
 
 JavaScript's main thread can coordinate concurrent asynchronous work without executing all that work in parallel.
-
-
-</details>
 
 ## **11. Final senior React interview answer**
 

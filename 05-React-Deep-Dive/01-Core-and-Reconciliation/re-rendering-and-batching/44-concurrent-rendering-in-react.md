@@ -211,7 +211,7 @@ React can batch these updates into one render.
 
 ### **More practical example**
 
-```javascript
+```jsx
 function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState([]);
@@ -284,7 +284,7 @@ There are two commonly used APIs:
 
 Useful when you don't need the pending state returned by the Hook.
 
-```javascript
+```jsx
 import { startTransition, useState } from "react";
 
 function Tabs() {
@@ -322,7 +322,7 @@ The tab update is marked as non-urgent.
 
 Useful when you want to display a pending indicator.
 
-```javascript
+```jsx
 import { useState, useTransition } from "react";
 
 function SearchPage() {
@@ -587,7 +587,7 @@ Use `useDeferredValue` or `useTransition` so React can prioritize typing while d
 
 ### **Example using **`useDeferredValue`
 
-```javascript
+```jsx
 import { useState, useDeferredValue, useMemo } from "react";
 
 function SearchPage({ records }) {
@@ -633,7 +633,7 @@ React can interrupt the lower-priority rendering work to process the urgent upda
 
 Example:
 
-```javascript
+```jsx
 function Search() {
   const [input, setInput] = useState("");
   const [results, setResults] = useState([]);
@@ -689,16 +689,12 @@ React can yield between units of rendering work, such as Fiber work units, when 
 
 If a calculation takes 500 milliseconds synchronously, it can still block the main thread.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Optimize the calculation.
 - Break work into smaller chunks.
 - Use a Web Worker for CPU-intensive tasks.
 - Avoid expensive work during rendering.
-
-
-</details>
 
 ## **4. Can concurrent rendering result in a component function executing multiple times?**
 
@@ -748,7 +744,7 @@ Automatic batching groups eligible state updates into fewer rendering passes, bu
 
 Example:
 
-```javascript
+```jsx
 function App() {
   const [count, setCount] = useState(0);
   const [name, setName] = useState("");
@@ -800,7 +796,7 @@ function handleClick() {
 
 ### `useTransition`
 
-```javascript
+```jsx
 import { useTransition } from "react";
 
 function Tabs() {
@@ -829,7 +825,7 @@ Because controlled inputs must update synchronously from the perspective of thei
 
 Incorrect:
 
-```javascript
+```jsx
 function Search() {
   const [search, setSearch] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -848,7 +844,7 @@ React does not support using Transition updates to control text inputs. The inpu
 
 Correct:
 
-```javascript
+```jsx
 function Search() {
   const [search, setSearch] = useState("");
   const [resultsQuery, setResultsQuery] = useState("");
@@ -892,7 +888,7 @@ Suspense does not automatically detect ordinary asynchronous requests inside `us
 
 Example:
 
-```javascript
+```jsx
 function UserProfile() {
   const [user, setUser] = useState(null);
 
@@ -998,7 +994,7 @@ Both help prioritize rendering, but they solve the problem differently.
 
 ### `useDeferredValue`
 
-```javascript
+```jsx
 function Search({ items }) {
   const [query, setQuery] = useState("");
 
@@ -1023,7 +1019,7 @@ function Search({ items }) {
 
 ### `useTransition`
 
-```javascript
+```jsx
 function Search({ items }) {
   const [query, setQuery] = useState("");
   const [resultsQuery, setResultsQuery] = useState("");
@@ -1150,7 +1146,7 @@ If React retries rendering, the analytics event may be sent more than once.
 
 ### **Correct approach**
 
-```javascript
+```jsx
 function Dashboard() {
   useEffect(() => {
     analytics.track("Dashboard mounted");

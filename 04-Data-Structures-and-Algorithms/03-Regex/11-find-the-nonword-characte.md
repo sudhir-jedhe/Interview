@@ -43,7 +43,7 @@ geek();
    - The result is an array of matches: `["@","$"]`.
    - The `match4.length` will be `2`, and the output will be:
 
-     ```
+     ```text
      Found 2 matches: @,$
      ```
 
@@ -79,7 +79,7 @@ geek();
    - The result is an array of matches: `["@"]`.
    - The `match4.length` will be `1`, and the output will be:
 
-     ```
+     ```text
      Found 1 matches: @
      ```
 
@@ -92,7 +92,7 @@ geek();
    - **Matches**: `["@","$"]`
    - **Output**:
 
-     ```
+     ```text
      Found 2 matches: @,$
      ```
 
@@ -101,7 +101,7 @@ geek();
    - **Matches**: `["@"]`
    - **Output**:
 
-     ```
+     ```text
      Found 1 matches: @
      ```
 

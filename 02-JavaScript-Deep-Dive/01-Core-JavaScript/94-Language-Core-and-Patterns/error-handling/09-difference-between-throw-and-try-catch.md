@@ -146,8 +146,7 @@ try {
 console.log("Step 4");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Step 1
@@ -165,9 +164,6 @@ Why?
 6. Execution continues after the `try...catch`.
 
 **Interview point:** `throw` does not terminate the entire JavaScript application. It interrupts the current execution path until a matching handler is found. If no handler is found, the error becomes uncaught.
-
-
-</details>
 
 ## **3. Can we use **`try...catch`** without **`throw`**?**
 
@@ -330,7 +326,7 @@ fetch("/api/users")
 
 Imagine a React application fetching customer information.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function CustomerList() {

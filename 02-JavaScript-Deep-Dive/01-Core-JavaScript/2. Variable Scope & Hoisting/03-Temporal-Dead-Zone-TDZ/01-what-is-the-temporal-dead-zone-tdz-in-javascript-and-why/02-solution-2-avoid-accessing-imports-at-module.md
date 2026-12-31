@@ -4,7 +4,7 @@
 
 Problem:
 
-```
+```js
 import { getUser } from "./user.js";
 
 export const userName = getUser().name;
@@ -14,7 +14,7 @@ If `getUser()` accesses a binding in a module that is still being evaluated, it 
 
 Better:
 
-```
+```js
 import { getUser } from "./user.js";
 
 export function getUserName() {

@@ -1,6 +1,6 @@
 # Output: What Renders at `/blog`?
 
-```
+```text
 app/
   blog/
     layout.tsx

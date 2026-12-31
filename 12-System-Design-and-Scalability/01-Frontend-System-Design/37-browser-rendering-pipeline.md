@@ -4,7 +4,7 @@ Understanding the browser rendering pipeline is one of the most critical concept
 
 ## 1. High-Level Pipeline Overview
 
-```
+```text
                                       THE BROWSER RENDERING PIPELINE
 
 [ HTML Bytes ] ---> [ HTML Parser ] -------------> [ DOM Tree ] ──┐
@@ -30,7 +30,7 @@ The pipeline flows through **six major stages**:
 
 When a server sends a webpage, the browser receives raw binary data bytes over the network.
 
-```
+```html
 Bytes (01001000...) ---> Characters (<html>) ---> Tokens (<TagStart: html>) ---> Nodes ---> DOM Tree
 
 ```
@@ -48,7 +48,7 @@ Bytes (01001000...) ---> Characters (<html>) ---> Tokens (<TagStart: html>) --->
 
 While parsing HTML, the browser encounters external stylesheets (`<link rel="stylesheet">`) or embedded `<style>` tags.
 
-```
+```text
 CSS Bytes ---> Characters ---> Tokens ---> CSSOM Tree
 
                                  body
@@ -71,7 +71,7 @@ CSS Bytes ---> Characters ---> Tokens ---> CSSOM Tree
 
 The browser merges the DOM and CSSOM trees to construct the **Render Tree**. The Render Tree represents only the elements that will actually be visible on the screen.
 
-```
+```text
          DOM TREE                               CSSOM TREE
          [ body ]                                [ body ]
         /        \                              /        \
@@ -124,7 +124,7 @@ During the **Paint** phase, the browser takes the geometry computed during Layou
 
 In modern browsers, painting does not draw directly to the physical display monitor. Instead, the page is broken into independent **Composite Layers** (rendered onto separate GPU textures).
 
-```
+```text
    [ Layer 1: Base Page ]        [ Layer 2: Fixed Header ]        [ Layer 3: Accelerated Modal ]
              │                              │                                    │
              └──────────────────────────────┼────────────────────────────────────┘

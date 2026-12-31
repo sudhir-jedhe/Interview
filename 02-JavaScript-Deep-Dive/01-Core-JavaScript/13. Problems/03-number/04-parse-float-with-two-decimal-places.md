@@ -20,3 +20,4 @@ function ParseFloat(str, val) {
   return Number(str);
 }
 console.log(ParseFloat("10.547892", 2)); //10.54
+```

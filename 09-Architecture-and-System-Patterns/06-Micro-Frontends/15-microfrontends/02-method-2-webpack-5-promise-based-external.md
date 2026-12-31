@@ -57,7 +57,7 @@ module.exports = {
 
 To deploy a micro-frontend with zero shell rebuilds, set up your release pipeline as follows:
 
-```
+```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │  Step 1: Team Cart builds & uploads JS assets to S3/CDN               │
 │  `https://cdn.company.com/cart/v2.1.0/remoteEntry.js`                 │

@@ -26,11 +26,9 @@ Person.displayName();
 3. John undefined
 4. John John
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. John Person
-
-</details>
 
 ## Scopes
 

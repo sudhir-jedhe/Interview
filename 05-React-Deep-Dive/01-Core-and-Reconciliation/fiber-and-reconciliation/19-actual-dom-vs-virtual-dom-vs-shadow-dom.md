@@ -725,7 +725,7 @@ React uses reconciliation heuristics to determine what needs updating. It does n
 
 For example:
 
-```javascript
+```jsx
 function Counter() {
   const [count, setCount] = useState(0);
 

@@ -962,3 +962,4 @@ example().then((val) => {
 
 //"Task done"
 //"I am resolved"
+```

@@ -15,7 +15,7 @@ The difference is the value being copied:
 
 ### **Example 1: Primitive argument**
 
-```
+```js
 let salary = 50000;
 
 function updateSalary(value) {
@@ -32,7 +32,7 @@ The function receives a copy of the primitive value. Reassigning the parameter d
 
 ### **Example 2: Object argument**
 
-```
+```js
 const employee = {
   name: "Alex",
   salary: 50000
@@ -52,7 +52,7 @@ The function receives a copy of the object reference. Both references point to t
 
 ### **Example 3: Reassigning an object parameter**
 
-```
+```js
 const employee = {
   name: "Alex",
   salary: 50000
@@ -83,7 +83,7 @@ JavaScript is always pass-by-value. For objects, the copied value is a reference
 
 ### **Copying an object reference**
 
-```
+```js
 const user1 = {
   name: "Alex"
 };
@@ -103,7 +103,7 @@ Both variables reference the same object.
 
 ### **Creating a new object using shallow copy**
 
-```
+```js
 const user1 = {
   name: "Alex"
 };
@@ -142,7 +142,7 @@ A new outer object is created.
 
 ### **Example**
 
-```
+```js
 const original = {
   name: "Alex",
   address: {
@@ -167,7 +167,7 @@ console.log(original.address.city);
 
 After the shallow copy:
 
-```
+```text
 copied !== original;
 // true
 
@@ -179,7 +179,7 @@ The outer objects are different, but their `address` properties refer to the sam
 
 ### **Correct solution: Copy nested objects too**
 
-```
+```js
 const copied = {
   ...original,
   address: {
@@ -206,7 +206,7 @@ For deeper structures, you need to copy each changed level or use an appropriate
 
 ### **Example 1: Object.assign()**
 
-```
+```js
 const original = {
   name: "Alex",
   address: {
@@ -226,7 +226,7 @@ The nested object is shared.
 
 ### **Example 2: structuredClone()**
 
-```
+```js
 const original = {
   name: "Alex",
   address: {
@@ -263,7 +263,7 @@ The nested object is independently cloned.
 
 It copies enumerable own properties from source objects to a target object.
 
-```
+```js
 const source = {
   name: "Alex"
 };
@@ -276,7 +276,7 @@ console.log(target);
 
 It also mutates the target object:
 
-```
+```js
 const target = { age: 30 };
 
 Object.assign(target, { name: "Alex" });
@@ -300,7 +300,7 @@ If you mutate an existing object, its reference remains the same. React may not 
 
 ### **Incorrect approach**
 
-```
+```jsx
 import { useState } from "react";
 
 function Employee() {
@@ -334,7 +334,7 @@ React may skip rendering because the new state is `Object.is`-equal to the previ
 
 ### **Correct approach**
 
-```
+```js
 const updateSalary = () => {
   setEmployee(previous => ({
     ...previous,
@@ -363,7 +363,7 @@ Now a new object reference is created.
 
 ### **Example 1: Same object reference**
 
-```
+```js
 const [user, setUser] = useState({
   name: "Alex"
 });
@@ -375,7 +375,7 @@ const updateUser = () => {
 
 The previous and next state are the same object reference.
 
-```
+```text
 Object.is(user, user);
 // true
 ```
@@ -384,7 +384,7 @@ React can skip rendering this update.
 
 ### **Example 2: New object reference**
 
-```
+```js
 const updateUser = () => {
   setUser({
     ...user,
@@ -395,7 +395,7 @@ const updateUser = () => {
 
 The new object has a different identity.
 
-```
+```js
 const oldUser = { name: "Alex" };
 const newUser = { ...oldUser, name: "John" };
 
@@ -407,7 +407,7 @@ React recognizes a different state value and schedules an update.
 
 ### **Example 3: React.memo and object identity**
 
-```
+```js
 import React from "react";
 
 const UserProfile = React.memo(function UserProfile({ user }) {
@@ -419,7 +419,7 @@ const UserProfile = React.memo(function UserProfile({ user }) {
 
 Parent component:
 
-```
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -445,7 +445,7 @@ Therefore, `React.memo` sees a different prop reference and renders `UserProfile
 
 ### **Optimization using useMemo**
 
-```
+```jsx
 function App() {
   const [count, setCount] = useState(0);
 
@@ -478,7 +478,7 @@ Now the `user` reference remains stable across these parent renders.
 
 ### **Example 1: NaN**
 
-```
+```js
 console.log(NaN === NaN);
 // false
 
@@ -490,7 +490,7 @@ console.log(Object.is(NaN, NaN));
 
 ### **Example 2: Positive zero and negative zero**
 
-```
+```js
 console.log(0 === -0);
 // true
 
@@ -502,7 +502,7 @@ console.log(Object.is(0, -0));
 
 ### **Example 3: Objects**
 
-```
+```js
 const a = { name: "Alex" };
 const b = { name: "Alex" };
 const c = a;
@@ -538,7 +538,7 @@ Both operators compare object identity, not object contents.
 
 ### **Example**
 
-```
+```js
 let user = {
   name: "Alex"
 };
@@ -552,7 +552,7 @@ The garbage collector can reclaim its memory later.
 
 ### **Another example: Multiple references**
 
-```
+```js
 let user1 = {
   name: "Alex"
 };
@@ -595,7 +595,7 @@ Conceptually:
 
 ### **Example 1: Closure retaining data**
 
-```
+```js
 function createUserManager() {
   const users = new Array(100000).fill("Alex");
 
@@ -614,7 +614,7 @@ The returned function retains access to `users`, even after `createUserManager()
 
 ### **Example 2: Releasing the closure**
 
-```
+```js
 let manager = createUserManager();
 
 console.log(manager().length);
@@ -626,7 +626,7 @@ If no other references retain the function or its captured data, the associated 
 
 ### **Example 3: Event listener retaining data**
 
-```
+```js
 function setupDashboard() {
   const largeData = new Array(100000).fill("Customer");
 
@@ -646,7 +646,7 @@ If the listener is no longer required but remains registered, it may retain unne
 
 ### **Correct cleanup**
 
-```
+```js
 function setupDashboard() {
   const largeData = new Array(100000).fill("Customer");
 
@@ -676,7 +676,7 @@ They retain data intentionally when that data is still needed. A memory leak occ
 
 ### **Normal object retention**
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -698,7 +698,7 @@ This is expected behavior, not a leak.
 
 ### **Potential memory leak**
 
-```
+```js
 const cache = [];
 
 function storeData(data) {
@@ -739,7 +739,7 @@ For an enterprise React application:
 
 ### **Example**
 
-```
+```js
 const original = {
   name: "Alex",
 
@@ -764,7 +764,7 @@ const copied = structuredClone(original);
 
 ### **Verify the result**
 
-```
+```js
 console.log(copied !== original);
 // true
 
@@ -783,7 +783,7 @@ console.log(copied.self === copied);
 
 ### **Modify the cloned data**
 
-```
+```js
 copied.skills.add("TypeScript");
 
 copied.settings.set("theme", "light");
@@ -805,7 +805,7 @@ This allows it to preserve circular relationships without endlessly recursing.
 
 For example:
 
-```
+```js
 const original = {};
 
 original.self = original;
@@ -845,7 +845,7 @@ For specialized cloning requirements, use a well-tested library or implement a c
 
 The common technique is:
 
-```
+```js
 const copied = JSON.parse(JSON.stringify(original));
 ```
 
@@ -853,7 +853,7 @@ It works for simple JSON-compatible objects, but has several limitations.
 
 ### **Example 1: Undefined properties are lost**
 
-```
+```js
 const original = {
   name: "Alex",
   age: undefined
@@ -869,7 +869,7 @@ The `age` property is removed.
 
 ### **Example 2: Date becomes a string**
 
-```
+```js
 const original = {
   createdAt: new Date("2026-01-01")
 };
@@ -887,7 +887,7 @@ The Date object is converted into a string.
 
 ### **Example 3: Map and Set lose their data**
 
-```
+```js
 const original = {
   map: new Map([["theme", "dark"]]),
   set: new Set(["React", "JavaScript"])
@@ -901,7 +901,7 @@ console.log(copied);
 
 ### **Example 4: Circular references throw an error**
 
-```
+```js
 const original = {};
 
 original.self = original;
@@ -912,7 +912,7 @@ JSON.stringify(original);
 
 ### **Example 5: BigInt throws an error**
 
-```
+```js
 const original = {
   amount: 100n
 };

@@ -1,4 +1,4 @@
-```js
+```jsx
 //index.js
 import React, { Component } from "react";
 import styles from "./index.module.css";
@@ -242,7 +242,7 @@ The overall approach is good, but there are some important issues to fix before 
 
 I would keep the class component for an interview exercise if the goal is to understand legacy React code, but for a new component library, I would use a functional component.
 
-```javascript
+```jsx
 
 // Button.jsx
 
@@ -351,7 +351,7 @@ It allows the reusable component to accept native button attributes without defi
 
 For example:
 
-```javascript
+```html
 <Button
   label="Save"
   variant="primary"
@@ -534,7 +534,7 @@ Be careful not to spread props after controlled properties such as `disabled`, `
 
 ## **4. Usage examples**
 
-```javascript
+```jsx
 
 import Button from "./Button";
 
@@ -594,7 +594,7 @@ This class can conflict with another `.button` class elsewhere.
 
 With CSS Modules:
 
-```javascript
+```jsx
 <button className={styles.button}>
   Save
 </button>
@@ -655,7 +655,7 @@ type ButtonVariant =
 
 Compare:
 
-```javascript
+```jsx
 <button className={styles.disabled}>
   Save
 </button>
@@ -663,7 +663,7 @@ Compare:
 
 This only changes appearance.
 
-```javascript
+```html
 <button disabled>
   Save
 </button>
@@ -725,7 +725,7 @@ Let's understand each with practical implementation examples.
 
 Problem:
 
-```javascript
+```html
 <button>
   <TrashIcon />
 </button>
@@ -735,7 +735,7 @@ A screen reader may announce this simply as "button" without explaining its purp
 
 Solution:
 
-```javascript
+```jsx
 <button
   type="button"
   aria-label="Delete customer"
@@ -747,7 +747,7 @@ Solution:
 
 For a reusable component:
 
-```javascript
+```html
 <Button
   icon={<TrashIcon />}
   aria-label="Delete customer"
@@ -767,7 +767,7 @@ For a reusable component:
 
 Solution:
 
-```javascript
+```jsx
 function PaymentForm() {
   const [loading, setLoading] = React.useState(false);
 
@@ -797,7 +797,7 @@ function PaymentForm() {
 
 Inside the reusable button:
 
-```javascript
+```html
 <button
   disabled={disabled || loading}
   aria-busy={loading || undefined}
@@ -825,7 +825,7 @@ For important operations such as payments, use backend idempotency keys and appr
 
 Incorrect:
 
-```javascript
+```jsx
 <form onSubmit={handleSubmit}>
   <button onClick={handleCancel}>
     Cancel
@@ -841,7 +841,7 @@ The default button type is `submit`, so Cancel can accidentally submit the form.
 
 Correct:
 
-```javascript
+```jsx
 <form onSubmit={handleSubmit}>
   <button type="button" onClick={handleCancel}>
     Cancel
@@ -873,7 +873,7 @@ Button.defaultProps = {
 
 Incorrect:
 
-```javascript
+```jsx
 <button onClick={() => navigate("/profile")}>
   View Profile
 </button>
@@ -881,7 +881,7 @@ Incorrect:
 
 Better:
 
-```javascript
+```html
 <a href="/profile">
   View Profile
 </a>
@@ -916,7 +916,7 @@ A link should not be made to look disabled using only CSS if navigation must be 
 
 Incorrect:
 
-```javascript
+```jsx
 <button className={disabled ? "disabled" : ""}>
   Save
 </button>
@@ -926,7 +926,7 @@ This button still receives interaction.
 
 Correct:
 
-```javascript
+```html
 <button disabled={disabled}>
   Save
 </button>
@@ -1008,7 +1008,7 @@ export const BUTTON_SIZES = {
 
 Usage:
 
-```javascript
+```html
 <Button variant={BUTTON_VARIANTS.PRIMARY}>
   Save
 </Button>

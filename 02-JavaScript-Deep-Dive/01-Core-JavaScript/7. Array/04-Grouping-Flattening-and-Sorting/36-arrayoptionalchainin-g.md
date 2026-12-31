@@ -25,7 +25,7 @@ transform();            // Call without passing an array
 
 ### Output for the First Version
 
-```
+```text
 undefined
 undefined
 ```
@@ -59,13 +59,13 @@ transform();            // Call without passing an array
 
 - **When `transform([1, 2, 3])` is called**:
 
-  ```
+  ```text
   undefined
   ```
 
 - **When `transform()` is called without arguments**, **an error will be thrown**:
 
-  ```
+  ```text
   TypeError: Cannot read properties of undefined (reading '99')
   ```
 
@@ -444,7 +444,7 @@ function ProductList({ response }) {
 
 ### **Scenario 3: Safely execute optional callbacks**
 
-```javascript
+```jsx
 function SaveButton({ onSave }) {
     return (
         <button onClick={() => onSave?.()}>

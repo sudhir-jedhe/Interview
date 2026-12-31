@@ -36,3 +36,4 @@ const bifurcateBy = (arr, fn) =>
 bifurcateBy(['beep', 'boop', 'foo', 'bar'], x => x[0] === 'b');
 // [ ['beep', 'boop', 'bar'], ['foo'] ]
 // Note that the value returned by fn will be coerced to a boolean.
+```

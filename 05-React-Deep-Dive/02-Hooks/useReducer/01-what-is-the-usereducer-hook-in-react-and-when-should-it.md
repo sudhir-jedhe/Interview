@@ -91,7 +91,7 @@ const [state, dispatch] = useReducer(reducer, initialState);
 **Reducer function**
 The reducer function is a pure function that takes the current state and an action as arguments and returns the new state. The action is an object that typically has a type property and an optional payload.
 
-```js
+```jsx
 function reducer(state, action) {
   switch (action.type) {
     case "increment":

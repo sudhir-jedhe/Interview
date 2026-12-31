@@ -169,7 +169,7 @@ If the server includes `Access-Control-Allow-Origin: [https://myapp.com](https:/
 
 For non-simple requests—such as requests using `PUT`, `DELETE`, custom headers, or `Content-Type: application/json`—the browser automatically sends a **preflight request** using the `OPTIONS` HTTP method *before* sending the actual request.
 
-```
+```text
 [ Browser ] ──> OPTIONS /api ──> [ Server ]  (Preflight: "Do you allow POST with JSON from myapp.com?")
 [ Browser ] <── 204 No Content <── [ Server ]  (Response: "Yes, allowed!")
 [ Browser ] ──> POST /api    ──> [ Server ]  (Actual Request sent)

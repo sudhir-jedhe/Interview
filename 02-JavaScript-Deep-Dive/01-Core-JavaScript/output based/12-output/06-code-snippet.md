@@ -15,8 +15,7 @@ show();
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 The result depends on whether the code runs in **Sloppy Mode** or **Strict Mode**:
 
@@ -41,6 +40,4 @@ Uncaught ReferenceError: show is not defined
 ```
 
 * **Why:** In ES6 strict mode, function declarations are strictly **block-scoped** (just like `let` and `const`). `show()` cannot be accessed outside the `{}` braces where it was defined.
-
-</details>
 

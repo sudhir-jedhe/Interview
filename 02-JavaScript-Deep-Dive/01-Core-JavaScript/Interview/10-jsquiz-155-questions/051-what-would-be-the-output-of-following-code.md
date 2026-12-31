@@ -9,10 +9,8 @@ objB.prop1 = 90;
 console.log(objA);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The output will be `{prop1: 90}` because we're dealing with objects here. Objects are
 passed by reference, that is, `objA` and `objB` point to the same object in memory.
-
-</details>
 

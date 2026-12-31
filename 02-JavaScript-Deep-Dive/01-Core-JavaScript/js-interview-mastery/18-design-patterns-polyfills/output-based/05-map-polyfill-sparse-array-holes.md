@@ -16,7 +16,7 @@ console.log(sparse.myMap(x => x * 2).length);
 
 **Answer:**
 
-```
+```text
 [ 2, <1 empty item>, 6 ]
 3
 ```

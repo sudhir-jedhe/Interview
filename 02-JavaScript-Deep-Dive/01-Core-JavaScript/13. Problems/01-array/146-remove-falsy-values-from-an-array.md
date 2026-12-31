@@ -80,3 +80,4 @@ function removeFalsey(arr) {
   return output;
 }
 console.log(removeFalsey(arr));
+```

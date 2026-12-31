@@ -4,7 +4,7 @@
 
 An effect can repeatedly trigger state updates that change one of its dependencies.
 
-```javascript
+```jsx
 function Component() {
   const [count, setCount] = useState(0);
 

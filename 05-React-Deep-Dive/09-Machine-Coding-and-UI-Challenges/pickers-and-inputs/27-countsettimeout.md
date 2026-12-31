@@ -1,4 +1,4 @@
-```js
+```jsx
 import React, { useEffect, useState, useRef } from "react";
 
 //setTimeout
@@ -488,7 +488,7 @@ Store the animation ID and cancel it during effect cleanup.
 
 This version uses React state for rendering and properly cleans up the animation.
 
-```javascript
+```jsx
 
 import React, { useEffect, useState } from "react";
 
@@ -662,7 +662,7 @@ Use `Number()` when decimal durations are allowed.
 
 This example uses the corrected `CountAnimate` component above.
 
-```javascript
+```jsx
 
 import React, { useState } from "react";
 import CountAnimate from "./CountAnimate";

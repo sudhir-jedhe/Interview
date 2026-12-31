@@ -16,9 +16,7 @@ console.log(myFunc("a", "b", "c", "d"));
 3. undefined
 4. ReferenceError
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 a) 2 2 2
-
-</details>
 

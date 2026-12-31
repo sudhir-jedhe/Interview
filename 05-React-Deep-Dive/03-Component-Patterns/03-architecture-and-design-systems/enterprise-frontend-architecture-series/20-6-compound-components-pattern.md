@@ -17,7 +17,7 @@ Common examples:
 
 Desired API:
 
-```
+```jsx
 <Tabs defaultValue="profile">
   <Tabs.List>
     <Tabs.Trigger value="profile">
@@ -43,7 +43,7 @@ The parent manages the selected tab. Child components consume that state.
 
 ### **Implementation**
 
-```
+```jsx
 import {
   createContext,
   useContext,
@@ -120,7 +120,7 @@ export default Tabs;
 
 ### **Usage**
 
-```
+```jsx
 function AccountSettings() {
   return (
     <Tabs defaultValue="profile">

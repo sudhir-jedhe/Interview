@@ -53,7 +53,7 @@ export const store = createStore(counterReducer);
 
 ### 2. Counter Component (`CounterAppOldRedux.jsx`)
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import {

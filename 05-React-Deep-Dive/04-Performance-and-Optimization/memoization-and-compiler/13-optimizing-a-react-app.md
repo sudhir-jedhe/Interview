@@ -362,7 +362,7 @@ class MyComponent extends React.PureComponent {
 
 Defining inline functions or creating objects directly in JSX can cause unnecessary re-renders because React sees them as new values on each render. Instead, define the function or object outside of JSX.
 
-```javascript
+```jsx
 // Not optimized
 <button onClick={() => handleClick(value)}>Click Me</button>;
 
@@ -493,7 +493,7 @@ useEffect(() => {
 
 Inline styles are recomputed on every render, which can negatively impact performance.
 
-```javascript
+```jsx
 // Not optimized
 <div style={{ width: '100px', height: '50px' }} />
 

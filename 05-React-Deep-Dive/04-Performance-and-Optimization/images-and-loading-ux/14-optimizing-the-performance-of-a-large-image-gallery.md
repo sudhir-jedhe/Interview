@@ -103,7 +103,7 @@ Caching images can drastically reduce loading times for returning visitors.
 
   Example of caching headers:
 
-  ```
+  ```text
   Cache-Control: public, max-age=31536000
   ```
 

@@ -15,7 +15,7 @@ A `div` is a generic container. It does not have native button behavior.
 
 Bad:
 
-```javascript
+```jsx
 <div onClick={handleClick}>Save</div>
 ```
 
@@ -29,7 +29,7 @@ Problems:
 
 Good:
 
-```javascript
+```jsx
 <button type="button" onClick={handleClick}>
   Save
 </button>
@@ -230,7 +230,7 @@ For a custom listbox:
 
 This example uses the `aria-activedescendant` pattern: DOM focus remains on the listbox while the active option changes.
 
-```javascript
+```jsx
 import { useRef, useState } from "react";
 
 const options = ["React", "Angular", "Vue"];
@@ -354,7 +354,7 @@ For production, this example needs additional focus handling when opening, retur
 
 Create a persistent live region and update its content when the API response arrives.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function SearchResults() {
@@ -447,7 +447,7 @@ When closing:
 
 ### **React implementation**
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function Modal({ open, onClose }) {
@@ -524,7 +524,7 @@ A tested dialog component or library is usually preferable.
 
 Use `aria-invalid`, `aria-describedby`, and meaningful error messages.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function RegistrationForm() {
@@ -598,7 +598,7 @@ Another problem is moving focus unexpectedly, which can interrupt the user's cur
 
 ### **React implementation**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function TransactionList() {

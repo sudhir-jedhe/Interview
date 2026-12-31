@@ -142,7 +142,7 @@ const fetchUsers = () => {
 
 Component:
 
-```javascript
+```jsx
 function Users() {
   const dispatch = useDispatch();
 
@@ -813,7 +813,7 @@ api.interceptors.request.eject(interceptorId);
 
 Suppose we register an interceptor inside a component.
 
-```javascript
+```jsx
 function App() {
   useEffect(() => {
     const interceptorId = api.interceptors.response.use(

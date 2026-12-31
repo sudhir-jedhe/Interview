@@ -103,15 +103,11 @@ const tomorrow = () => {
 console.log(tomorrow().toISOString().split('T')[0]); // '2018-10-19'
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 - **Today's date**: `2018-10-18`
 - **Yesterday's date**: `2018-10-17`
 - **Tomorrow's date**: `2018-10-19`
-
-
-</details>
 
 ### Conclusion
 

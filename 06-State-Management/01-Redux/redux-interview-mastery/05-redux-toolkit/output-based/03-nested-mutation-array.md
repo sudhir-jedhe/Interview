@@ -36,7 +36,7 @@ console.log(initial.columns[0].cards[0].done);
 
 **Answer:**
 
-```
+```text
 false
 false
 true

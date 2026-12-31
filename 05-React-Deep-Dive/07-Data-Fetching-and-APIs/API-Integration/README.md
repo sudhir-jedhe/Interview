@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[RestAPI/](RestAPI/) · [redux-saga/](redux-saga/README.md) · [rest-integration/](rest-integration/README.md) · [using-axios/](using-axios/README.md) · [using-fetch/](using-fetch/README.md) · [using-redux-tool-kit/](using-redux-tool-kit/README.md)
+[RestAPI/](RestAPI/README.md) · [redux-saga/](redux-saga/README.md) · [rest-integration/](rest-integration/README.md) · [using-axios/](using-axios/README.md) · [using-fetch/](using-fetch/README.md) · [using-redux-tool-kit/](using-redux-tool-kit/README.md)
 
 ## Study Sequence
 

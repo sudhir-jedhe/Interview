@@ -981,7 +981,7 @@ Note that this version uses a `Set` of callback functions, so registering the sa
 
 ### **Step 2: Publisher – Header.jsx**
 
-```javascript
+```jsx
 import emitter from "./eventEmitter";
 
 function Header() {
@@ -1008,7 +1008,7 @@ When the user clicks Login, the Header emits the `USER_LOGIN` event with user da
 
 ### **Step 3: Subscriber – Profile.jsx**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 import emitter from "./eventEmitter";
 

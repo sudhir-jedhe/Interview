@@ -114,16 +114,12 @@ console.log(arr.slice(0, mid));
 console.log(arr.slice(mid));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [1, 2, 3]
 [4, 5, 6, 7]
 ```
-
-
-</details>
 
 ### **Why?**
 

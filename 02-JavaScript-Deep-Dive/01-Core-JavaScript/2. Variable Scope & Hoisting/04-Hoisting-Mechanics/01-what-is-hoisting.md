@@ -220,18 +220,14 @@ console.log(y); // Output?
 2. `y = 10;` assigns `10` to `y`.
 3. `console.log(y);` logs `10`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 10
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 2: Function Hoisting**
 
@@ -253,17 +249,13 @@ function greet() {
 
 1. `greet();` is executed, and since the function is fully hoisted, it logs `"Hello, World!"`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hello, World!
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 3: Variables vs Function Hoisting**
 
@@ -288,18 +280,14 @@ var greet = function() {
 1. `console.log(greet);` logs `undefined` because the variable is hoisted but not yet assigned.
 2. `console.log(greet());` throws a `TypeError: greet is not a function` because `greet` is still `undefined` at this point.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 TypeError: greet is not a function
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 4: `let` and `const` Hoisting**
 
@@ -320,17 +308,13 @@ let x = 5;
 1. `console.log(x);` throws a `ReferenceError` because `x` is in the TDZ.
 2. Once `let x = 5;` is reached, `x` is initialized to `5`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 ReferenceError: Cannot access 'x' before initialization
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 5: Function and Variable Interaction**
 
@@ -357,18 +341,14 @@ var bar = "I'm a variable!";
 1. `console.log(foo());` logs `"I'm a function!"` because `foo` is fully hoisted.
 2. `console.log(bar);` logs `undefined` because `bar` is hoisted but not yet assigned.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 I'm a function!
 undefined
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 6: Function Overriding in Hoisting**
 
@@ -395,17 +375,13 @@ function greet() {
 
 1. `console.log(greet());` calls the overridden function, which returns `"Hi!"`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Hi!
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 7: Mixing Function Declarations and Expressions**
 
@@ -434,18 +410,14 @@ var bar = function() {
 1. `foo();` logs `"I'm foo!"` because `foo` is fully hoisted.
 2. `bar();` throws a `TypeError: bar is not a function` because `bar` is still `undefined`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 I'm foo!
 TypeError: bar is not a function
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 8: Advanced Variable and Function Interaction**
 
@@ -471,18 +443,14 @@ function b() {
 1. `console.log(a);` logs `undefined` because `a` is hoisted but not yet assigned.
 2. `console.log(b);` logs `[Function: b]` because `b` is a fully hoisted function.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 [Function: b]
 ```
 
 ---
-
-
-</details>
 
 ### **Scenario 9: Combining `let`, `const`, and `var`**
 
@@ -509,18 +477,14 @@ const c = 3;
 2. `console.log(b);` throws a `ReferenceError` because `b` is in the TDZ.
 3. `console.log(c);` is not executed because the code halts after the error on `b`.
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 undefined
 ReferenceError: Cannot access 'b' before initialization
 ```
 
 ---
-
-
-</details>
 
 ### **Summary of Outputs**
 
@@ -573,7 +537,7 @@ This is a conceptual model. JavaScript engines are not required to physically mo
 
 ### **Example**
 
-```
+```js
 console.log(a);
 
 var a = 10;
@@ -583,14 +547,14 @@ console.log(a);
 
 Output:
 
-```
+```text
 undefined
 10
 ```
 
 Conceptually, the code behaves like:
 
-```
+```js
 var a;
 
 console.log(a); // undefined
@@ -620,7 +584,7 @@ This connects directly to your previous topic on TDZ.
 
 ## **3. Variable hoisting with var**
 
-```
+```js
 console.log(a);
 
 var a = 10;
@@ -630,7 +594,7 @@ console.log(a);
 
 Output:
 
-```
+```text
 undefined
 10
 ```
@@ -650,7 +614,7 @@ No. The declaration is established early, but the assignment executes in its ori
 
 ## **4. let and const hoisting**
 
-```
+```js
 console.log(a);
 
 let a = 10;
@@ -658,7 +622,7 @@ let a = 10;
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'a' before initialization
 ```
 
@@ -666,7 +630,7 @@ The binding exists, but it has not been initialized.
 
 The same behavior applies to `const`:
 
-```
+```js
 console.log(user);
 
 const user = "Sudhir";
@@ -674,13 +638,13 @@ const user = "Sudhir";
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'user' before initialization
 ```
 
 ### **Important distinction**
 
-```
+```js
 var a = 10;
 
 console.log(a); // 10
@@ -688,7 +652,7 @@ console.log(a); // 10
 
 Compared with:
 
-```
+```js
 let a = 10;
 
 console.log(a); // 10
@@ -700,7 +664,7 @@ Both work because the declaration has already been evaluated before the `console
 
 Function declarations are initialized during scope instantiation, so they can generally be called before their textual declaration.
 
-```
+```js
 greet();
 
 function greet() {
@@ -710,13 +674,13 @@ function greet() {
 
 Output:
 
-```
+```text
 Hello JavaScript
 ```
 
 You can also access the function itself:
 
-```
+```js
 console.log(greet);
 
 function greet() {
@@ -726,7 +690,7 @@ function greet() {
 
 Output:
 
-```
+```text
 [Function: greet]
 ```
 
@@ -744,7 +708,7 @@ This is one of the most important interview topics.
 
 ### **A. Function declaration**
 
-```
+```js
 foo();
 
 function foo() {
@@ -754,13 +718,13 @@ function foo() {
 
 Output:
 
-```
+```text
 Function declaration
 ```
 
 ### **B. Function expression using var**
 
-```
+```js
 foo();
 
 var foo = function () {
@@ -770,7 +734,7 @@ var foo = function () {
 
 Output:
 
-```
+```text
 TypeError: foo is not a function
 ```
 
@@ -782,7 +746,7 @@ Why?
 
 ### **C. Arrow function using const**
 
-```
+```js
 foo();
 
 const foo = () => {
@@ -792,7 +756,7 @@ const foo = () => {
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'foo' before initialization
 ```
 
@@ -814,7 +778,7 @@ Why?
 
 Your original example:
 
-```
+```js
 function foo() {
   console.log(1);
 }
@@ -830,7 +794,7 @@ foo();
 
 Output:
 
-```
+```text
 TypeError: foo is not a function
 ```
 
@@ -838,7 +802,7 @@ This is an important correction to your notes.
 
 In a typical non-strict classic script or function scope where these declarations are allowed, the later function declaration initializes the binding during instantiation. Then normal execution reaches:
 
-```
+```js
 var foo = 2;
 ```
 
@@ -846,13 +810,13 @@ This assignment replaces the function with the number `2`.
 
 Therefore:
 
-```
+```text
 foo(); // TypeError
 ```
 
 ### **Another example: multiple function declarations**
 
-```
+```js
 function foo() {
   console.log(1);
 }
@@ -866,7 +830,7 @@ foo();
 
 Output:
 
-```
+```text
 2
 ```
 
@@ -878,7 +842,7 @@ The later function declaration takes precedence during instantiation.
 
 Consider:
 
-```
+```js
 var foo = 1;
 
 function func1() {
@@ -891,7 +855,7 @@ func1();
 
 Output:
 
-```
+```text
 undefined
 ```
 
@@ -901,7 +865,7 @@ The local `var foo` creates a function-scoped binding that shadows the global `f
 
 Conceptually:
 
-```
+```js
 var foo = 1;
 
 function func1() {
@@ -925,7 +889,7 @@ Because lexical scope resolution finds the local `foo` binding first. That bindi
 
 ## **9. Global scope vs function scope**
 
-```
+```js
 var a = 100;
 
 function abc() {
@@ -942,7 +906,7 @@ console.log(b);
 
 Output:
 
-```
+```text
 100
 200
 100
@@ -961,7 +925,7 @@ Explanation:
 
 Your original statement needs an important qualification.
 
-```
+```js
 function abc() {
   a = 10;
 }
@@ -975,13 +939,13 @@ In a non-strict classic script, if no binding for `a` exists in an accessible en
 
 Output in a typical browser:
 
-```
+```text
 10
 ```
 
 But in strict mode:
 
-```
+```js
 "use strict";
 
 function abc() {
@@ -993,7 +957,7 @@ abc();
 
 Output:
 
-```
+```text
 ReferenceError: a is not defined
 ```
 
@@ -1010,7 +974,7 @@ ReferenceError: a is not defined
 
 ## **11. Hoisting inside loops**
 
-```
+```js
 function foo() {
   console.log(i);
 
@@ -1026,7 +990,7 @@ foo();
 
 Output:
 
-```
+```text
 undefined
 0
 1
@@ -1040,7 +1004,7 @@ Why?
 
 Conceptually:
 
-```
+```js
 function foo() {
   var i;
 
@@ -1056,7 +1020,7 @@ function foo() {
 
 With `let`, the variable is block-scoped:
 
-```
+```js
 function foo() {
   for (let i = 0; i < 3; i++) {
     console.log(i);
@@ -1070,7 +1034,7 @@ foo();
 
 Output:
 
-```
+```text
 0
 1
 2
@@ -1081,7 +1045,7 @@ ReferenceError: i is not defined
 
 Your example:
 
-```
+```js
 var a = "BFE";
 let b = "bigfrontend";
 
@@ -1110,7 +1074,7 @@ Remember: `this` behavior is determined by the execution context and how a funct
 
 Your original example:
 
-```
+```js
 let a = 1;
 
 (function () {
@@ -1123,7 +1087,7 @@ let a = 1;
 
 Output:
 
-```
+```text
 2
 ```
 
@@ -1139,7 +1103,7 @@ The arrow function does not capture the value `1` at creation time. It retains a
 
 ### **Tricky interview example**
 
-```
+```js
 let a = 1;
 
 (function () {
@@ -1153,7 +1117,7 @@ let a = 1;
 
 Output:
 
-```
+```text
 ReferenceError: Cannot access 'a' before initialization
 ```
 
@@ -1171,7 +1135,7 @@ This combines three concepts:
 
 This is a tricky area.
 
-```
+```js
 {
   console.log(typeof foo);
 
@@ -1185,7 +1149,7 @@ In modern JavaScript, block-level function declarations generally have block sco
 
 A safer and clearer approach is:
 
-```
+```js
 {
   function foo() {
     return "Hello";
@@ -1205,7 +1169,7 @@ Hoisting is relevant in React because React components and helper functions are 
 
 ### **Scenario 1: Function declaration in a component**
 
-```
+```js
 function UserProfile() {
   const user = getUser();
 
@@ -1224,7 +1188,7 @@ This works because `getUser` is a function declaration.
 
 ### **Scenario 2: Arrow function declared after usage**
 
-```
+```js
 function UserProfile() {
   const user = getUser();
 
@@ -1238,7 +1202,7 @@ function UserProfile() {
 
 This throws:
 
-```
+```text
 ReferenceError: Cannot access 'getUser' before initialization
 ```
 
@@ -1246,7 +1210,7 @@ The `const getUser` binding is in the TDZ when it is accessed.
 
 ### **Scenario 3: Component declaration**
 
-```
+```jsx
 function App() {
   return <UserProfile />;
 }
@@ -1260,7 +1224,7 @@ This works because `UserProfile` is a function declaration.
 
 But this does not work:
 
-```
+```jsx
 function App() {
   return <UserProfile />;
 }
@@ -1293,7 +1257,7 @@ When `App()` executes before `UserProfile` is initialized, it throws a `Referenc
 
 ### **Q1. What happens when a variable and function have the same name?**
 
-```
+```js
 console.log(foo);
 
 var foo = 10;
@@ -1305,22 +1269,18 @@ function foo() {
 console.log(foo);
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 [Function: foo]
 10
 ```
 
 The function declaration initializes the binding during instantiation. The `var` declaration does not reset it to `undefined`. Later, the assignment changes its value to `10`.
 
-
-</details>
-
 ### **Q2. What happens when two function declarations have the same name?**
 
-```
+```js
 function test() {
   return "First";
 }
@@ -1332,40 +1292,32 @@ function test() {
 console.log(test());
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 Second
 ```
 
 The later function declaration takes precedence during instantiation.
 
-
-</details>
-
 ### **Q3. What happens when var and let use the same name?**
 
-```
+```js
 var a = 10;
 let a = 20;
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 SyntaxError
 ```
 
 They cannot declare the same identifier in the same lexical scope.
 
-
-</details>
-
 ### **Q4. What happens when a function declaration is inside a function?**
 
-```
+```js
 function outer() {
   inner();
 
@@ -1377,21 +1329,17 @@ function outer() {
 outer();
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 Inside inner
 ```
 
 The inner function declaration is initialized within the scope of `outer`.
 
-
-</details>
-
 ### **Q5. What happens when an arrow function references a variable before initialization?**
 
-```
+```js
 const getValue = () => value;
 
 console.log(getValue());
@@ -1399,17 +1347,13 @@ console.log(getValue());
 const value = 100;
 ```
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
-
-```
+```text
 ReferenceError: Cannot access 'value' before initialization
 ```
 
 The arrow function is created successfully, but reading `value` during its execution happens while the binding is still in the TDZ.
-
-
-</details>
 
 ### **Q6. Does hoisting happen in ES modules?**
 

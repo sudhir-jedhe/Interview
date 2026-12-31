@@ -46,15 +46,11 @@ console.log(friends(mapping, 'a'));
 3. **Base case**: If the person doesn't have any friends in the mapping (i.e., they aren't in the `mapping` object), the recursion stops.
 4. **Conversion to array**: After gathering all unique friends, we convert the `Set` to an array before returning it.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ["b", "c", "d", "g", "p", "q"]
 ```
-
-
-</details>
 
 ### Why this works
 

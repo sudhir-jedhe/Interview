@@ -11,7 +11,7 @@ fetch("https://api.other-domain.com/public-data")
 
 **Answer:**
 
-```
+```text
 error: Failed to fetch
 ```
 

@@ -138,7 +138,7 @@ When evaluating `obj.propertyName`:
 3. **Recursive Search:** JS continues up the chain step by step.
 4. **Terminal Check:** If it reaches `null` without finding the property, it returns `undefined`.
 
-```
+```text
   [ userObj ]              [ Person.prototype ]           [ Object.prototype ]
 ┌─────────────┐          ┌─────────────────────┐        ┌────────────────────┐
 │ name: "Dev" │          │ sayHi: function()   │        │ toString: func()   │

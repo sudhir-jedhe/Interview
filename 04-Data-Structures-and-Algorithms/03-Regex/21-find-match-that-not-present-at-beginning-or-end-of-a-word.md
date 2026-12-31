@@ -32,7 +32,7 @@ geek();
    - The result is an array containing one match: `["for"]`.
    - The output will be:
 
-     ```
+     ```text
      Found 1 match: for
      ```
 
@@ -70,7 +70,7 @@ geek();
    - The string `"123geeky456"` is transformed into `"123GEEKY456"`.
    - The output will be:
 
-     ```
+     ```text
      New string: 123GEEKY456
      ```
 
@@ -91,13 +91,13 @@ geek();
 
 1. **For the first example**:
 
-   ```
+   ```text
    Found 1 match: for
    ```
 
 2. **For the second example**:
 
-   ```
+   ```text
    New string: 123GEEKY456
    ```
 

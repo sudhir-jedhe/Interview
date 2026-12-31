@@ -195,7 +195,7 @@ Enterprise DS teams publish:
 
 Example (Ant Design):
 
-```
+```text
 Ant Design 5.x supports:
 - React 16.9+
 - Node 16+

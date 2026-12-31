@@ -6,7 +6,7 @@ Because the temporary item has no database ID yet, you cannot send a traditional
 
 ### The 3 Core Architectural Approaches
 
-```
+```text
 Scenario A: Pure Client Cancellation (Fastest for Deletes)
 [ Create Item (temp-1) in flight ] ──► User Clicks Delete ──► Cancel create request via AbortController ──► Remove from UI
 

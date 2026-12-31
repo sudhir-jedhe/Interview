@@ -1,7 +1,6 @@
 # **2. How can you enhance Node.js performance through clustering?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Node.js application JavaScript normally runs on a single main thread per process.
 
@@ -17,9 +16,6 @@ Each worker process has:
 - Its own application execution context.
 
 The cluster primary process manages the worker processes.
-
-
-</details>
 
 ### **Architecture**
 

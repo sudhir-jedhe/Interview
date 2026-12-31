@@ -194,7 +194,7 @@ Instead of directly manipulating DOM elements, we will use React state.
 - `useEffect`: handles mouse release outside the grid.
 - CSS classes: control selected cell styling.
 
-```javascript
+```jsx
 
 import React, {
   useEffect,
@@ -564,7 +564,7 @@ Use:
 
 Example:
 
-```javascript
+```jsx
 
 import React, { memo, useCallback } from "react";
 
@@ -1178,7 +1178,7 @@ The drag operation should continue.
 
 I would attach pointer handlers to the **grid viewport**, not individual cells.
 
-```javascript
+```jsx
 <div
   ref={gridViewportRef}
   onPointerDown={handlePointerDown}
@@ -1240,7 +1240,7 @@ For variable-height rows or variable-width columns, use the virtualizer's measur
 
 For a rectangular selection, I would render one overlay rather than individually updating thousands of cell backgrounds.
 
-```javascript
+```jsx
 function SelectionOverlay({ range, metrics }) {
   if (!range) return null;
 

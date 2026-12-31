@@ -30,8 +30,7 @@ function UserList() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Edit User 101
@@ -56,7 +55,4 @@ Higher-Order Function ✅
 ```
 
 ***
-
-
-</details>
 

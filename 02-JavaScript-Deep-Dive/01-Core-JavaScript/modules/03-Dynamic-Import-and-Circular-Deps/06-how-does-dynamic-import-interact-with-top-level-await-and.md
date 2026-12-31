@@ -60,7 +60,7 @@ try {
 
 The JavaScript runtime maintains an internal table of loaded modules called the **Module Map**, keyed by the canonical (fully resolved absolute) URL/specifier of the file.
 
-```
+```text
                   ┌──────────────────────────────────────────────┐
                   │          Module Map (Internal Cache)         │
                   ├─────────────────────────────┬────────────────┤

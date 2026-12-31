@@ -638,8 +638,7 @@ Interview answer
 
 This is a very important frontend security question.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React is a client-side application. Any environment variable included in the browser bundle can potentially be inspected by users.
 
@@ -656,9 +655,6 @@ const apiKey = import.meta.env.VITE_API_KEY;
 ```
 
 This value is exposed in the client-side application bundle.
-
-
-</details>
 
 ### **Correct approach**
 

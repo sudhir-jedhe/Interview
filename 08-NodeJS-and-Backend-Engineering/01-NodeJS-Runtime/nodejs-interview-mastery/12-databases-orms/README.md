@@ -4,7 +4,7 @@ Talking to a database from Node.js means understanding connection pooling (never
 
 ## Folder structure
 
-```
+```text
 12-databases-orms/
   theory/          Core concepts, one focused file per topic
   snippets/         Standalone, runnable code snippets with explanations

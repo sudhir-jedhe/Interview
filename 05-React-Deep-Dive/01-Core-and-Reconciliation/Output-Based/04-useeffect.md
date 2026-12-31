@@ -1,4 +1,4 @@
-```js
+```jsx
 // This is a React Quiz from BFE.dev 
 
 import React, { useEffect, useState } from 'react'
@@ -26,7 +26,6 @@ ReactDOM.render(<App/>, document.getElementById('root'))
 
     
     ```
-
 
 
 ```text

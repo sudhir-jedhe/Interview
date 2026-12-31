@@ -582,7 +582,7 @@ for (const batch of chunkify(records, 100)) {
 
 Display products in rows of four:
 
-```javascript
+```jsx
 function ProductGrid({ products }) {
     const rows = chunk(products, 4);
 

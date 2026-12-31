@@ -30,3 +30,4 @@ export const getCreditCardProvider = (cardNumber) => {
 // '1234567890123456' => 'Invalid Card Number'
 // '340000000000000' => 'amex'
 // '4000000000000000' => visa
+```

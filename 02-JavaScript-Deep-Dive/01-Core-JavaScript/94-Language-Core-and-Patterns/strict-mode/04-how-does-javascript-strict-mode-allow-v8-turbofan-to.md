@@ -76,7 +76,7 @@ check.call(42, 42); // `this` is the raw primitive number 42, NOT [Number: 42]
 
 TurboFan relies on **Inline Caches (ICs)** to record object shapes (Hidden Classes / Maps) observed at property access sites (`obj.prop`).
 
-```
+```text
 Access Site: [ obj.x = 10 ]
    │
    ├─► Monomorphic IC (1 Shape observed)   ──► Compiles to direct memory offset read [FAST]

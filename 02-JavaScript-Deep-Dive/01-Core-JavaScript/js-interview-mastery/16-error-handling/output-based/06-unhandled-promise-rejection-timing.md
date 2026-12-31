@@ -8,7 +8,7 @@ console.log("end");
 
 **Answer:**
 
-```
+```text
 start
 end
 Uncaught (in promise) Error: oops

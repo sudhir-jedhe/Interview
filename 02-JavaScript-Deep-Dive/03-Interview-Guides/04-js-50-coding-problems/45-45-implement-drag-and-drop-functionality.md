@@ -2,7 +2,7 @@
 
 ## **45. Implement drag and drop functionality**
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function DragDrop() {

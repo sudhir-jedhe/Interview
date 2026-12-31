@@ -71,3 +71,4 @@ function countSubArrays(arr, sum) {
 Input: console.log(countSubArrays([3, 4, -7, 1, 3, 3, 1, -4], 7));
 
 Output: 4;
+```

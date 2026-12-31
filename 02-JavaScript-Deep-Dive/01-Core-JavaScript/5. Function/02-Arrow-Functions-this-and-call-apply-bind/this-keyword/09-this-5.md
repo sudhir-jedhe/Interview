@@ -88,8 +88,7 @@ console.log(a.foo2());
   console.log(a.foo2()); // 12
   ```
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 1;
@@ -97,9 +96,6 @@ console.log(a.foo2());
 11;
 12;
 ```
-
-
-</details>
 
 ### Detailed Summary of Results
 

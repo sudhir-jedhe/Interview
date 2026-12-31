@@ -647,8 +647,7 @@ Each module should expose only the functionality other modules need. Avoid impor
 
 **Question:** Your Payment module directly imports the Notification module. Later, the notification implementation changes. How would you reduce coupling?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Instead of making Payment depend directly on Notification, I would publish a `payment.completed` event after the payment transaction is successfully committed.
 
@@ -657,9 +656,6 @@ The Notification module would subscribe to that event and process the notificati
 For reliable production communication, I would use a durable message broker and the transactional outbox pattern so that a committed payment cannot silently lose its corresponding event.
 
 This makes Payment independent of the notification implementation and improves fault isolation.
-
-
-</details>
 
 ## **Quick comparison – Questions 13, 14 and 15**
 

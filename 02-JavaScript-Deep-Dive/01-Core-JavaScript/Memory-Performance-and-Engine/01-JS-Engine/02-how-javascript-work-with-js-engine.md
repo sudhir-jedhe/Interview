@@ -102,7 +102,7 @@ function outer() {
 
 ```
 
-```
+```text
 [ Inner Scope ] ──(not found)──► [ Outer Scope ] ──(not found)──► [ Global Scope ]
 
 ```
@@ -121,7 +121,7 @@ function outer() {
 
 Modern engines combine interpreted bytecodes with just-in-time compilation to execute JavaScript efficiently:
 
-```
+```text
 Source Code
     │
     ▼

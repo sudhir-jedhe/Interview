@@ -127,7 +127,7 @@ export const selectFinalTotal = (state) =>
 
 ### **Step 4: Use actions in components**
 
-```javascript
+```jsx
 function ProductCard({ product }) {
   const dispatch = useDispatch();
 
@@ -137,7 +137,7 @@ function ProductCard({ product }) {
 }
 ```
 
-```javascript
+```jsx
 function Cart() {
   const items = useSelector((state) => state.cart.items);
   const dispatch = useDispatch();
@@ -170,7 +170,7 @@ function Cart() {
 
 ### **Example**
 
-```javascript
+```jsx
 import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext(null);
@@ -256,7 +256,7 @@ However, Context itself does not implement a special two-way binding mechanism.
 
 ### **Example**
 
-```javascript
+```jsx
 const ThemeContext = createContext(null);
 
 function ThemeProvider({ children }) {
@@ -272,7 +272,7 @@ function ThemeProvider({ children }) {
 
 Consumer:
 
-```javascript
+```jsx
 function ThemeButton() {
   const { theme, setTheme } = useContext(ThemeContext);
 

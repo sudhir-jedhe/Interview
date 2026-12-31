@@ -19,7 +19,7 @@ The business rule is simple:
 
 ### **Example 1: Without KISS**
 
-```
+```js
 function checkEligibility(user) {
   let result = false;
 
@@ -43,7 +43,7 @@ The code is unnecessarily nested and difficult to read.
 
 ### **Example 2: With KISS**
 
-```
+```js
 function checkEligibility(user) {
   if (!user) {
     return false;
@@ -62,7 +62,7 @@ This is easier to understand and maintain.
 
 Without KISS:
 
-```
+```js
 function UserStatus({ user }) {
   return (
     <div>
@@ -78,7 +78,7 @@ function UserStatus({ user }) {
 
 With KISS:
 
-```
+```js
 function UserStatus({ user }) {
   if (!user?.isActive) {
     return <p>Inactive user</p>;
@@ -96,7 +96,7 @@ function UserStatus({ user }) {
 
 Unnecessarily complex:
 
-```
+```jsx
 function Product({ price, quantity }) {
   const [total, setTotal] = useState(0);
 
@@ -110,7 +110,7 @@ function Product({ price, quantity }) {
 
 Simpler:
 
-```
+```js
 function Product({ price, quantity }) {
   const total = price * quantity;
 

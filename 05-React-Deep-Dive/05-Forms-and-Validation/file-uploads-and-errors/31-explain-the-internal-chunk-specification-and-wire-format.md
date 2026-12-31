@@ -8,7 +8,7 @@ Unlike standard JSON, Flight supports circular references, deferred/out-of-order
 
 A Flight stream consists of individual, newline-separated chunks (`\n`). Each row adheres to a strict prefix structure:
 
-```
+```jsx
 <HEX_ID>:<ROW_TYPE_OR_PAYLOAD>\n
 
 ```
@@ -42,7 +42,7 @@ Inside JSON payloads within Model Chunks (`J`), React uses string prefix tags st
 
 A React Element (`jsx(...)` / `React.createElement(...)`) is serialized as a 4-element tuple:
 
-```
+```text
 ["$", <type>, <key>, <props>]
 
 ```
@@ -141,7 +141,7 @@ M1:{"id":"./src/ClientAvatar.tsx","name":"ClientAvatar","chunks":["client-avatar
 
 When passing a Server Action or bound function from server to client:
 
-```
+```text
 0:["$","$L1",null,{"onSubmit":"$F2"}]
 
 ```

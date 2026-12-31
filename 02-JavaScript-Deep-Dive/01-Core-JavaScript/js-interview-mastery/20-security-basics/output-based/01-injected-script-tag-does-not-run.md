@@ -12,7 +12,7 @@ console.log(el.innerHTML);
 
 **Answer:**
 
-```
+```html
 <script>console.log('ran')</script>
 ```
 

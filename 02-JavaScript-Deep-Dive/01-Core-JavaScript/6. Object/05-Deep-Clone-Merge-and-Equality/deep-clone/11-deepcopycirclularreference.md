@@ -392,7 +392,7 @@ nodeB.parent = nodeA; // Circular reference
 
 ### Comparing Call Stack vs. Heap Stack Mechanics
 
-```
+```text
 Recursive Approach (Call Stack):
 [copy(node3)]  <-- Stack overflow risk if depth > ~10,000
 [copy(node2)]

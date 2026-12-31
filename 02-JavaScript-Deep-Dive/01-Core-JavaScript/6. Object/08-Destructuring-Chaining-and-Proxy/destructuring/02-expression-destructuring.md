@@ -10,13 +10,9 @@ Let me explain this in more detail:
 
 In the above line, `{x: obj['name']}` is being interpreted as a block of code, not an object literal. This results in a syntax error.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 To fix the issue, you need to wrap the destructuring assignment in parentheses to tell JavaScript that you are destructuring an object and not defining a block of code.
-
-
-</details>
 
 ### Corrected Code
 
@@ -39,8 +35,7 @@ console.log(obj); // Logs: { name: "Sagar" }
 
 3. **Why Parentheses?**: Without the parentheses, JavaScript would interpret the `{}` as a block of code (a code block with no statements), which causes a syntax error. The parentheses tell JavaScript that this is an object destructuring expression.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 { name: "Sagar" }
@@ -49,9 +44,6 @@ console.log(obj); // Logs: { name: "Sagar" }
 By wrapping the expression in parentheses, the code works as expected and modifies the `name` property of `obj` to `"Sagar"`.
 
 I found internal React training material that includes JavaScript destructuring examples for arrays and objects, including array element extraction, rest syntax, and object property destructuring. [\[persistent...epoint.com\]](https://persistentsystems.sharepoint.com/sites/Aug22AdvTrack-ReactSession/Shared%20Documents/General/Day1_React.zip?web=1)
-
-
-</details>
 
 # Array Destructuring
 

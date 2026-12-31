@@ -99,7 +99,7 @@ export const {
 
 ### **Step 2: React component**
 
-```javascript
+```jsx
 function AccountNickname({ accountId }) {
   const { data: account } = useGetAccountQuery(accountId);
 

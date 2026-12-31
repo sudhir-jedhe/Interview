@@ -54,3 +54,4 @@ const data = [
 // Data passed as parameter
 const csvData = objectToCsv(data);
 console.log(csvData);
+```

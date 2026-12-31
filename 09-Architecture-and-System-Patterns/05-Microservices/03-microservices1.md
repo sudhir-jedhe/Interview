@@ -81,8 +81,7 @@ API Gateway patterns are widely used in enterprise microservice architectures. [
 
 ### How do you manage state when data comes from multiple microservices?
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 Use:
 
@@ -119,9 +118,6 @@ Background Refresh
 Deduplication
 
 ---
-
-
-</details>
 
 # Common Interview Question 3
 
@@ -612,8 +608,7 @@ Enterprise architectures commonly place authentication and authorisation at gate
 
 ### What if Product MFE is developed by Team A and Cart MFE by Team B?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Shared Identity Provider
 - Shared Auth SDK
@@ -622,9 +617,6 @@ Enterprise architectures commonly place authentication and authorisation at gate
 - No duplicate login screens
 
 Each team owns business functionality, but authentication remains centralised.
-
-
-</details>
 
 ---
 
@@ -955,8 +947,7 @@ Faster First Load
 
 ### "Why do hooks fail when multiple React versions are loaded?"
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 React maintains an internal hook registry.
 
@@ -981,9 +972,6 @@ Result:
 Invalid Hook Call
 
 This exact issue is described in both Module Federation guidance and internal micro-frontend debugging scenarios. [[dev.to]](https://dev.to/srinu_desetti/module-federation-shared-dependencies-singleton-guide-3167), [[AI_Intevie...a_00003253 | PDF]](https://persistentsystems.sharepoint.com/sites/PersistentLearningandDevelopment/ResponsiveAssets/SLF/SLF%20AI-interview%20reports/HLS-SLF%20AI-interview%20reports/Myriad/AI_Inteview_Evaluation_Ankita%20Malviya_00003253.pdf?web=1)
-
-
-</details>
 
 ---
 
@@ -1752,7 +1740,7 @@ Here are the comprehensive, production-grade answers to the **Senior/Staff React
 
 Authentication is a **cross-cutting concern**. In an enterprise MFE setup, authentication and session authority belong exclusively to the **Shell (Host) Application**, while Authorization (RBAC) rules are enforced **decentrally by backend services** via the API Gateway.
 
-```
+```text
                     ┌─────────────────────────┐
                     │    Identity Provider    │
                     │ (Azure AD / Auth0 / OIDC)│
@@ -1828,7 +1816,7 @@ window.dispatchEvent(
 
 In a micro-frontend architecture, a user transaction (e.g., "Checkout") spans multiple micro-frontend modules, the API Gateway, and down to underlying microservices and databases. Without unified tracing, debugging client-side errors or latency bottlenecks across teams becomes nearly impossible.
 
-```
+```text
 React Shell ──(Span 1)──► Product MFE ──(Span 2)──► API Gateway ──(Span 3)──► Order Service
   │                         │                         │                        │
   └─────────────────────────┴─────────────────────────┴────────────────────────┘
@@ -1993,7 +1981,7 @@ class VersionedEventBus {
 
 Migrating a large React/Redux monolith to Micro Frontends cannot be done as a "big bang" rewrite. It requires the **Strangler Fig Pattern**, incrementally extracting functional domains out of the monolith into independently deployable MFEs while maintaining business continuity.
 
-```
+```text
 Phase 1: Redux Monolith
 ┌────────────────────────────────────────────────────────┐
 │                   Monolith React App                   │
@@ -2113,7 +2101,7 @@ Here is a comprehensive, production-grade guide designed for **Senior/Staff Reac
 
 ## Architecture Breakdown: React + Microservices
 
-```
+```text
                         ┌──────────────────────────────┐
                         │       React Shell App        │
                         │ (Host / Routing / Auth State)│
@@ -2215,7 +2203,7 @@ module.exports = {
 
 A common mistake in MFE architecture is sharing too much state.
 
-```
+```text
                            ✅ DO SHARE (Global State)
                ┌──────────────────────────────────────────┐
                │ Authentication, User Profile, Theme,     │
@@ -2321,7 +2309,7 @@ export const RemoteWrapper = ({
 
 In a distributed architecture, tracing a single user action from the React UI down to backend databases requires propagating **Trace Context Headers**.
 
-```
+```text
 React App (Span 1) ──► API Gateway (Span 2) ──► Order Service (Span 3) ──► Postgres DB
   │                        │                        │                        │
   └────────────────────────┴────────────────────────┴────────────────────────┘
@@ -2787,7 +2775,7 @@ While both frameworks adhere to the same underlying core concept—runtime loadi
 
 ## 4. Production Resilience & Shared Singletons
 
-```
+```text
                        Production Trade-off Matrix
  ┌─────────────────────────────────────────────────────────────────────┐
  │ Webpack: Rich runtime container, battle-tested singleton resolution │

@@ -3,7 +3,7 @@
 // On the stop click, pause the counter.
 // When the start is clicked again, resume the counter.
 
-```js
+```jsx
 import React, {
   useState,
   useRef,
@@ -141,7 +141,7 @@ The counter becomes `1` and remains there.
 
 ### **Correct implementation**
 
-```javascript
+```jsx
 
 import React, { useState, useRef, useEffect } from "react";
 
@@ -240,7 +240,7 @@ You created a cleanup function but did not return it.
 
 ### **Correct implementation**
 
-```javascript
+```jsx
 
 import React, { useState, useEffect } from "react";
 

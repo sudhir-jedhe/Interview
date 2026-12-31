@@ -12,7 +12,7 @@ Context relies on three primary pieces:
 2. **`<Context.Provider>`**: Wraps components and provides the value to all nested children.
 3. **`useContext()`**: A React Hook called by child components to read the context value.
 
-```
+```text
        [ App Component ]
               │
     ┌─────────┴─────────┐

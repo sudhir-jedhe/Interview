@@ -15,9 +15,7 @@ console.log(Employee.employeeId);
 3. bq1uy
 4. undefined
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined
-
-</details>
 

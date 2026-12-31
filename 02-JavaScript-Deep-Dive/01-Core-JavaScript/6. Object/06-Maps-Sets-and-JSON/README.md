@@ -5,7 +5,7 @@
 
 ## Subfolders
 
-[json/](json/) · [maps-and-sets/](maps-and-sets/)
+[json/](json/README.md) · [maps-and-sets/](maps-and-sets/README.md)
 
 ## Study Sequence
 

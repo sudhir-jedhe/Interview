@@ -37,7 +37,7 @@ There are a few subtle corrections worth making before using this as interview p
 
 # **1. First, understand the original example**
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 const Child = React.memo(({ user }) => {
@@ -123,7 +123,7 @@ React.memo's default comparison is effectively a shallow comparison of the props
 
 Best when the object never changes.
 
-```javascript
+```jsx
 const USER_DATA = {
   name: "Priya",
 };
@@ -149,7 +149,7 @@ Now the object reference remains stable.
 
 Best when an object depends on props or state.
 
-```javascript
+```jsx
 import { useMemo, useState } from "react";
 
 function Parent({ name }) {
@@ -211,7 +211,7 @@ Absolutely. This is one of the most important interview questions.
 
 ### **Example: Child's own state**
 
-```javascript
+```jsx
 const Child = React.memo(function Child() {
   const [value, setValue] = useState(0);
 
@@ -229,7 +229,7 @@ Even though `Child` is memoized, clicking its own button updates its state, so i
 
 ### **Example: Context changes**
 
-```javascript
+```jsx
 const ThemeContext = React.createContext("light");
 
 const Child = React.memo(function Child() {
@@ -257,7 +257,7 @@ This question is frequently asked in senior interviews.
 
 ### **Practical example**
 
-```javascript
+```jsx
 const Child = React.memo(({ user, onUpdate }) => {
   console.log("Child rendered");
 
@@ -307,7 +307,7 @@ When `count` changes:
 
 Consider this example:
 
-```javascript
+```jsx
 const Child = React.memo(({ user }) => {
   return <h1>{user.name}</h1>;
 });

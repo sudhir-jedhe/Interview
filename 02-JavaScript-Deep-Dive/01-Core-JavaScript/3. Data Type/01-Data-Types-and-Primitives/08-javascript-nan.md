@@ -517,7 +517,7 @@ console.log(JSON.stringify([NaN]));
 
 **Scenario:** You are building a financial application where users enter an investment amount and expected return rate. Invalid input must not produce misleading calculations or break the UI.
 
-```javascript
+```jsx
 import React, { useState } from "react";
 
 function InvestmentCalculator() {

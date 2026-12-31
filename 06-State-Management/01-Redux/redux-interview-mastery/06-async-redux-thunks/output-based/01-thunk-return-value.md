@@ -22,7 +22,7 @@ console.log('after run() call');
 
 **Answer:**
 
-```
+```text
 before dispatch
 after run() call
 after dispatch { id: 1, name: 'thing' }

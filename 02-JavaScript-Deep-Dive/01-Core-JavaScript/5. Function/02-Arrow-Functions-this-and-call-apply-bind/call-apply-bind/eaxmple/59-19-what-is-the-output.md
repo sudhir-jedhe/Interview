@@ -6,8 +6,7 @@ console.log(typeof a);
 let a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -16,7 +15,4 @@ ReferenceError
 Many expect `"undefined"`, but `typeof` does **not** bypass the TDZ for `let` and `const`.
 
 ---
-
-
-</details>
 

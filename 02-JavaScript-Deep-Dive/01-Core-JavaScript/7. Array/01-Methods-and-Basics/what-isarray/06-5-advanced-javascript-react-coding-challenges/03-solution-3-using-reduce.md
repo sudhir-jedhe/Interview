@@ -228,7 +228,7 @@ function createUsers(count) {
 
 ### **Step 3: Create a memoized virtual row component**
 
-```javascript
+```jsx
 import React, { memo } from 'react';
 
 const UserRow = memo(function UserRow({
@@ -272,7 +272,7 @@ export default UserRow;
 
 ### **Step 4: Build the main component**
 
-```javascript
+```jsx
 import React, {
     useState,
     useMemo,

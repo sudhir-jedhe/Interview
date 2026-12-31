@@ -4,7 +4,7 @@ A Higher-Order Component is a function that takes a component and returns an enh
 
 A common signature:
 
-```
+```js
 const EnhancedComponent = withFeature(Component);
 ```
 
@@ -21,7 +21,7 @@ Examples:
 
 ## **7.1 Basic HOC Example**
 
-```
+```jsx
 function withLoading(WrappedComponent) {
   return function EnhancedComponent({
     loading,
@@ -38,7 +38,7 @@ function withLoading(WrappedComponent) {
 
 Usage:
 
-```
+```js
 function EmployeeList({ employees }) {
   return (
     <ul>
@@ -55,7 +55,7 @@ const EmployeeListWithLoading =
   withLoading(EmployeeList);
 ```
 
-```
+```jsx
 function App() {
   return (
     <EmployeeListWithLoading
@@ -71,7 +71,7 @@ function App() {
 
 ## **7.2 Authentication HOC Example**
 
-```
+```jsx
 function withAuthorization(WrappedComponent) {
   return function AuthorizedComponent(props) {
     const isAuthenticated = true;
@@ -87,7 +87,7 @@ function withAuthorization(WrappedComponent) {
 
 Usage:
 
-```
+```js
 const ProtectedDashboard =
   withAuthorization(Dashboard);
 ```

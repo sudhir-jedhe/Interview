@@ -21,7 +21,7 @@ const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 
 #### **Example:**
 
-```javascript
+```jsx
 import React, { useMemo, useState } from "react";
 
 function ExpensiveComponent() {
@@ -65,7 +65,7 @@ const memoizedCallback = useCallback(() => {
 
 #### **Example:**
 
-```javascript
+```jsx
 import React, { useCallback, useState } from "react";
 
 function ParentComponent() {
@@ -114,7 +114,7 @@ In this example, `handleClick` is memoized using `useCallback`. This ensures tha
 
 Here’s a scenario where both `useMemo` and `useCallback` can be used together:
 
-```javascript
+```jsx
 import React, { useState, useMemo, useCallback } from "react";
 
 function ExpensiveComponent() {

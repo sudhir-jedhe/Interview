@@ -74,20 +74,16 @@ console.log(obj.func()); // Outputs: undefined
 
 ---
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 The final output will be:
 
-```
+```text
 3        // From the first code snippet
 undefined // From the second code snippet, because `this` refers to the global context
 ```
 
 ---
-
-
-</details>
 
 ### **Summary:**
 

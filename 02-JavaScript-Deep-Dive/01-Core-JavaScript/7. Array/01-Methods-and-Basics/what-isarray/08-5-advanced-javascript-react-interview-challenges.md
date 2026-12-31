@@ -518,7 +518,7 @@ When customer ID 500 changes, ideally:
 
 A basic implementation:
 
-```javascript
+```jsx
 import React, { memo, useCallback, useState } from 'react';
 
 const UserRow = memo(function UserRow({ user, onToggle }) {
@@ -674,7 +674,7 @@ function createUserStore(initialUsers) {
 
 A row subscribes only to its own ID:
 
-```javascript
+```jsx
 import React, {
     memo,
     useCallback,
@@ -996,7 +996,7 @@ Also, `getSnapshot()` must return a cached/stable value when the record has not 
 
 ### **Step 4: Create a customer row**
 
-```javascript
+```jsx
 import React, { memo } from 'react';
 
 const CustomerRow = memo(function CustomerRow({
@@ -1029,7 +1029,7 @@ When customer 500 changes:
 
 ### **Step 5: Connect the WebSocket**
 
-```javascript
+```jsx
 import React, {
     useEffect,
     useMemo,

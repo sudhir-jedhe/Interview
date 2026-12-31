@@ -6,7 +6,7 @@ When JavaScript is disabled (or still downloading over a slow connection), React
 
 ### How the Dual Lifecycle Works
 
-```
+```text
 [User Submits Form]
          │
          ├──▶ JavaScript ENABLED / Hydrated:

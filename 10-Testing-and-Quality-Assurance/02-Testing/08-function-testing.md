@@ -45,7 +45,7 @@ First, create a reusable button component.
 
 `Button.jsx`
 
-```javascript
+```jsx
 export default function Button({
   children,
   disabled = false,
@@ -97,7 +97,7 @@ export default function Button({
 
 `Button.test.jsx`
 
-```javascript
+```jsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi } from "vitest";

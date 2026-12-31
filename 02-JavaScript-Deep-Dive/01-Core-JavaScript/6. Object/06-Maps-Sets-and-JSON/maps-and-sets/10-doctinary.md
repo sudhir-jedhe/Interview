@@ -12,7 +12,7 @@ Given:
 
 Create:
 
-```js
+```json
 {
   "2026-07-01": true,
   "2026-07-02": true,
@@ -46,10 +46,9 @@ const dictionary = createDateDictionary(dates);
 console.log(dictionary);
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```js
+```json
 {
   "2026-07-01": true,
   "2026-07-02": true,
@@ -58,9 +57,6 @@ console.log(dictionary);
 ```
 
 ---
-
-
-</details>
 
 # Solution 2: Using Map
 
@@ -130,8 +126,7 @@ Create:
 }
 ```
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```js
 function groupByDate(items) {
@@ -152,9 +147,6 @@ function groupByDate(items) {
 ```
 
 ---
-
-
-</details>
 
 # React Use Case
 

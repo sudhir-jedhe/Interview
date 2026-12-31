@@ -154,7 +154,7 @@ for (var i = 0; i < 5; i++) {
 
 **Output (after 1 second):**
 
-```
+```text
 Index: 0
 Index: 1
 Index: 2
@@ -213,18 +213,14 @@ const chainable = (function () {
 chainable.method1().method2();
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Method 1
 Method 2
 ```
 
 An IIFE initializes and provides a chainable interface.
-
-
-</details>
 
 ---
 
@@ -888,8 +884,7 @@ function Dashboard({ role }) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```jsx
 <Dashboard role="admin" />
@@ -902,9 +897,6 @@ Admin Dashboard
 ```
 
 ***
-
-
-</details>
 
 ## Another Practical React Example
 
@@ -1877,17 +1869,13 @@ const fn = outer();
 fn();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Hello Sudhir
 ```
 
 ***
-
-
-</details>
 
 ## What Happens Internally?
 
@@ -1946,8 +1934,7 @@ console.log(counter());
 console.log(counter());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -1964,9 +1951,6 @@ count
 is private and can only be accessed through the returned function.
 
 ***
-
-
-</details>
 
 # Multiple Closures
 
@@ -1988,8 +1972,7 @@ console.log(double(5));
 console.log(triple(5));
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -2003,9 +1986,6 @@ x
 ```
 
 ***
-
-
-</details>
 
 # Closure with Multiple Nested Functions
 
@@ -2043,8 +2023,7 @@ const fn =
 fn();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Grand Parent
@@ -2062,9 +2041,6 @@ The innermost function can access:
 This is called the **lexical scope chain**.
 
 ***
-
-
-</details>
 
 # Real-World Example: Private Data
 
@@ -2096,8 +2072,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1500
@@ -2118,9 +2093,6 @@ ReferenceError
 Because `balance` is protected by a closure.
 
 ***
-
-
-</details>
 
 # Closure in React
 
@@ -2563,7 +2535,7 @@ useEffect(async () => {
 
 Correct using an async IIFE:
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Users() {

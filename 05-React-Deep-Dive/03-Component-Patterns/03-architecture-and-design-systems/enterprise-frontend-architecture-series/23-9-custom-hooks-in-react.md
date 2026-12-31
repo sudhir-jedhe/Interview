@@ -18,7 +18,7 @@ Instead, create one reusable hook.
 
 ### **Example: **`useEmployees`
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function useEmployees() {
@@ -70,7 +70,7 @@ export default useEmployees;
 
 ### **Using the Custom Hook**
 
-```
+```js
 function EmployeeDashboard() {
   const {
     employees,
@@ -96,7 +96,7 @@ function EmployeeDashboard() {
 
 Another component can reuse the same hook:
 
-```
+```js
 function EmployeeReport() {
   const {
     employees,
@@ -132,7 +132,7 @@ function EmployeeReport() {
 
 ## **9.3 Example: useDebounce**
 
-```
+```js
 import { useEffect, useState } from "react";
 
 function useDebounce(value, delay = 500) {
@@ -152,7 +152,7 @@ function useDebounce(value, delay = 500) {
 
 Usage:
 
-```
+```jsx
 function EmployeeSearch() {
   const [search, setSearch] = useState("");
 

@@ -25,7 +25,7 @@ Below is a custom React table component — no MUI dependency — with many Data
 ✅ Basic pivot summary
 ✅ Optional server-side mode hooks
 
-```js
+```jsx
 // 1. App.jsx
 import React, { useMemo, useState } from "react";
 import SmartTable from "./SmartTable";
@@ -502,7 +502,7 @@ return Array.from(map.values());
 }
 ```
 
-```js
+```tsx
 
 export default function SmartTable({
 rows,

@@ -32,7 +32,7 @@ Let initial state `count = 0`. Three updates are queued:
 * **$U_2$ (High Priority, `SyncLane`):** `count => count * 10`
 * **$U_3$ (Low Priority, `DefaultLane`):** `count => count + 5`
 
-```
+```text
 Initial State: baseState = 0, memoizedState = 0
 Queue: [ U1 (Low: +1) ] ──► [ U2 (High: *10) ] ──► [ U3 (Low: +5) ]
 
@@ -44,7 +44,7 @@ Queue: [ U1 (Low: +1) ] ──► [ U2 (High: *10) ] ──► [ U3 (Low: +5) ]
 
 React enters `updateReducer()` and processes the queue sequentially:
 
-```
+```text
 Step 1: Check U1 (Low Priority)
   - Does not match SyncLane -> SKIPPED.
   - React captures the current state as baseState:
@@ -79,7 +79,7 @@ The browser completes the high-priority paint. The Scheduler triggers the remain
 
 React starts calculating from **`baseState = 0`** and replays the entire `baseQueue`:
 
-```
+```text
 Replay Queue: [ U1 (+1) ] ──► [ U2 (*10) ] ──► [ U3 (+5) ]
 
 1. Process U1 (+1):

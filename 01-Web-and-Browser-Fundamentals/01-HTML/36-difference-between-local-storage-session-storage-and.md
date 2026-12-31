@@ -155,7 +155,7 @@ Also, cookie-based authentication requires appropriate CSRF protection, such as 
 
 ## **6. React practical example**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function Dashboard() {

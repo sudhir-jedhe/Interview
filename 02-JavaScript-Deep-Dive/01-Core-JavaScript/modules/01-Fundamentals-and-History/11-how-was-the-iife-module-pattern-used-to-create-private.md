@@ -57,7 +57,7 @@ console.log(BankAccountModule.transactionLog); // undefined
 
 ### How the Engine Handles Encapsulation
 
-```
+```js
 ┌─────────────────────────────────────────────────────────────┐
 │ IIFE Execution Scope (Heap-Allocated Context via Closure)   │
 │                                                             │

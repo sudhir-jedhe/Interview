@@ -64,11 +64,11 @@ flowchart LR
 8. [09-nestedfunction.md](01-Fundamentals-and-Invocation/09-nestedfunction.md)
 9. [10-sharecode.md](01-Fundamentals-and-Invocation/10-sharecode.md)
 10. [11-function-vs-object.md](01-Fundamentals-and-Invocation/11-function-vs-object.md)
-- *…plus 2 more files inside [01-Fundamentals-and-Invocation/](01-Fundamentals-and-Invocation/)*
-- **Subfolders:** [07-length/](01-Fundamentals-and-Invocation/07-length/) · [default-parameters/](01-Fundamentals-and-Invocation/default-parameters/)
+- *…plus 2 more files inside [01-Fundamentals-and-Invocation/](01-Fundamentals-and-Invocation/README.md)*
+- **Subfolders:** [07-length/](01-Fundamentals-and-Invocation/07-length/README.md) · [default-parameters/](01-Fundamentals-and-Invocation/default-parameters/)
 
 ### Lesson 2 — 02-Arrow-Functions-this-and-call-apply-bind
-- **Subfolders:** [arrowFunction/](02-Arrow-Functions-this-and-call-apply-bind/arrowFunction/) · [call-apply-bind/](02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/) · [this-keyword/](02-Arrow-Functions-this-and-call-apply-bind/this-keyword/)
+- **Subfolders:** [arrowFunction/](02-Arrow-Functions-this-and-call-apply-bind/arrowFunction/) · [call-apply-bind/](02-Arrow-Functions-this-and-call-apply-bind/call-apply-bind/README.md) · [this-keyword/](02-Arrow-Functions-this-and-call-apply-bind/this-keyword/README.md)
 
 ### Lesson 3 — 03-First-Class-Pure-and-HOF
 1. [01-what-is-functional-programming.md](03-First-Class-Pure-and-HOF/01-what-is-functional-programming.md)
@@ -78,7 +78,7 @@ flowchart LR
 - **Subfolders:** [callback function/](03-First-Class-Pure-and-HOF/callback%20function/) · [first class function/](03-First-Class-Pure-and-HOF/first%20class%20function/) · [higher order function/](03-First-Class-Pure-and-HOF/higher%20order%20function/) · [pure function/](03-First-Class-Pure-and-HOF/pure%20function/) · [unary function/](03-First-Class-Pure-and-HOF/unary%20function/)
 
 ### Lesson 4 — 04-IIFE-and-Generators
-- **Subfolders:** [Generator/](04-IIFE-and-Generators/Generator/) · [IIFE/](04-IIFE-and-Generators/IIFE/)
+- **Subfolders:** [Generator/](04-IIFE-and-Generators/Generator/README.md) · [IIFE/](04-IIFE-and-Generators/IIFE/)
 
 ### Lesson 5 — 05-Currying-Partial-and-Composition
 - **Folder Guide:** [05-Currying-Partial-and-Composition/README.md](05-Currying-Partial-and-Composition/README.md)
@@ -89,7 +89,7 @@ flowchart LR
 5. [07-chaining.md](05-Currying-Partial-and-Composition/07-chaining.md)
 6. [08-compose.md](05-Currying-Partial-and-Composition/08-compose.md)
 7. [09-computeamount.md](05-Currying-Partial-and-Composition/09-computeamount.md)
-- **Subfolders:** [05-sum/](05-Currying-Partial-and-Composition/05-sum/) · [06-partial/](05-Currying-Partial-and-Composition/06-partial/) · [currying/](05-Currying-Partial-and-Composition/currying/)
+- **Subfolders:** [05-sum/](05-Currying-Partial-and-Composition/05-sum/README.md) · [06-partial/](05-Currying-Partial-and-Composition/06-partial/README.md) · [currying/](05-Currying-Partial-and-Composition/currying/README.md)
 
 ### Lesson 6 — 06-Debounce-Throttle-and-Control
 - **Folder Guide:** [06-Debounce-Throttle-and-Control/README.md](06-Debounce-Throttle-and-Control/README.md)
@@ -103,8 +103,8 @@ flowchart LR
 8. [08-cycle.md](06-Debounce-Throttle-and-Control/08-cycle.md)
 9. [10-callbacklimitatmostonce.md](06-Debounce-Throttle-and-Control/10-callbacklimitatmostonce.md)
 10. [11-design-a-function-with-cycle-functionality-for-given-list.md](06-Debounce-Throttle-and-Control/11-design-a-function-with-cycle-functionality-for-given-list.md)
-- *…plus 1 more files inside [06-Debounce-Throttle-and-Control/](06-Debounce-Throttle-and-Control/)*
-- **Subfolders:** [09-allow-one-function-call-in-javascript/](06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/) · [debounce-and-throttle/](06-Debounce-Throttle-and-Control/debounce-and-throttle/)
+- *…plus 1 more files inside [06-Debounce-Throttle-and-Control/](06-Debounce-Throttle-and-Control/README.md)*
+- **Subfolders:** [09-allow-one-function-call-in-javascript/](06-Debounce-Throttle-and-Control/09-allow-one-function-call-in-javascript/README.md) · [debounce-and-throttle/](06-Debounce-Throttle-and-Control/debounce-and-throttle/README.md)
 
 ### Lesson 7 — 07-Memoization-and-Recursion
 1. [01-recursion.md](07-Memoization-and-Recursion/01-recursion.md)
@@ -115,7 +115,7 @@ flowchart LR
 2. [02-listento.md](08-Event-Emitter-and-Observables/02-listento.md)
 3. [03-observablefrom.md](08-Event-Emitter-and-Observables/03-observablefrom.md)
 4. [04-create-an-observable.md](08-Event-Emitter-and-Observables/04-create-an-observable.md)
-- **Subfolders:** [event-emitter/](08-Event-Emitter-and-Observables/event-emitter/)
+- **Subfolders:** [event-emitter/](08-Event-Emitter-and-Observables/event-emitter/README.md)
 
 ### Lesson 9 — 09-Counters-Classnames-and-Utilities
 - **Folder Guide:** [09-Counters-Classnames-and-Utilities/README.md](09-Counters-Classnames-and-Utilities/README.md)
@@ -127,7 +127,7 @@ flowchart LR
 6. [06-increment-counter.md](09-Counters-Classnames-and-Utilities/06-increment-counter.md)
 7. [07-count-function.md](09-Counters-Classnames-and-Utilities/07-count-function.md)
 8. [08-aggregatevalues.md](09-Counters-Classnames-and-Utilities/08-aggregatevalues.md)
-- **Subfolders:** [09-createhelloworld/](09-Counters-Classnames-and-Utilities/09-createhelloworld/) · [10-counter/](09-Counters-Classnames-and-Utilities/10-counter/) · [classnames/](09-Counters-Classnames-and-Utilities/classnames/) · [deep Filter/](09-Counters-Classnames-and-Utilities/deep%20Filter/) · [utils/](09-Counters-Classnames-and-Utilities/utils/)
+- **Subfolders:** [09-createhelloworld/](09-Counters-Classnames-and-Utilities/09-createhelloworld/README.md) · [10-counter/](09-Counters-Classnames-and-Utilities/10-counter/README.md) · [classnames/](09-Counters-Classnames-and-Utilities/classnames/README.md) · [deep Filter/](09-Counters-Classnames-and-Utilities/deep%20Filter/README.md) · [utils/](09-Counters-Classnames-and-Utilities/utils/)
 
 ### Lesson 10 — 10-Interview-and-Practice
 1. [01-interview.md](10-Interview-and-Practice/01-interview.md)

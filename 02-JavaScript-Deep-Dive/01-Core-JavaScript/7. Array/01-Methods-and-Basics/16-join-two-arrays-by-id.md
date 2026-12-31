@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2722: **Join Two Arrays by
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -40,9 +39,6 @@ var join = function(arr1, arr2) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation: Using `Map` and `Object.assign`
 

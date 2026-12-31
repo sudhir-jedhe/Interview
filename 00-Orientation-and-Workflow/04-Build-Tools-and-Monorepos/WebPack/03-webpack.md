@@ -129,8 +129,7 @@ We need it because browsers cannot natively manage complex modular dependencies,
 
 ### Q3: What is the difference between Loaders and Plugins in Webpack?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - **Loaders** work at the **individual file level** during module resolution _before or while_ the bundle is being built. They transform raw file contents (e.g., compile `.scss` to `.css` or transpile ES6+ to ES5). Applied via `module.rules`.
 - **Plugins** work at the **bundle or system level** across the entire compilation lifecycle. They hook into Webpack's build pipeline to modify the output, manage assets, inject global constants, or optimize bundles. Applied via `plugins: []`.
@@ -149,9 +148,6 @@ module.exports = {
   ],
 };
 ```
-
-
-</details>
 
 ---
 
@@ -221,8 +217,7 @@ How to enable it:
 
 ### Q8: What is the difference between `hash`, `chunkhash`, and `contenthash` for output caching?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - **`[hash]` (or `[fullhash]` in Webpack 5):** A unique hash generated for the **entire build**. If any single file in the project changes, the hash changes for _all_ emitted bundle files. (Bad for browser caching).
 - **`[chunkhash]`:** Generated based on the content of the specific **entry point chunk**. If code in `app.js` changes, `vendor.js` keeps its cached hash.
@@ -235,9 +230,6 @@ output: {
 }
 
 ```
-
-
-</details>
 
 ---
 
@@ -278,7 +270,7 @@ In this example, we will set up two independent applications:
 1. **`app-remote` (Port 3001):** Owns and exposes a `<Button>` component.
 2. **`app-host` (Port 3000):** Consumes the `<Button>` component from `app-remote` at runtime.
 
-```
+```text
        [ App Host (Port 3000) ]
                   │
   (Requests remoteEntry.js at runtime)

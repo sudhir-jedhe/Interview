@@ -24,7 +24,7 @@ console.log(c); // Log the value of c
    - **What happens here**: Since `b` is a number (`4`), not an array, calling `push()` on it will throw an error. Numbers don't have a `push()` method.
    - The code would throw a **TypeError** at this point:
 
-     ```
+     ```text
      TypeError: b.push is not a function
      ```
 

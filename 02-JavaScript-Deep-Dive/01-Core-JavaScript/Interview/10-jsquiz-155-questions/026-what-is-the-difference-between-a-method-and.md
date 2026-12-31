@@ -2,7 +2,7 @@
 
 ## Question 25. What is the difference between a method and a function in javascript?
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 In JS, that difference is quite subtle. A function is a piece of code that is called by name and function itself not associated with any object and not defined inside any object. It can be passed data to operate on (i.e. parameter) and can optionally return data (the return value).
 
@@ -87,6 +87,4 @@ obj1.myMethod = myFunc;
 //now we're calling myFunc as a method of obj1, so this will point to obj1
 obj1.myMethod(); // will print "Hi there" following with obj1.
 ```
-
-</details>
 

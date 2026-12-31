@@ -28,7 +28,7 @@ fetch('/api/user').then(() => {
 
 ### Under the Hood: How React 18 Implements Universal Batching
 
-```
+```text
 setState() Called (Inside Promise / Timeout / Native Event)
        │
        ▼

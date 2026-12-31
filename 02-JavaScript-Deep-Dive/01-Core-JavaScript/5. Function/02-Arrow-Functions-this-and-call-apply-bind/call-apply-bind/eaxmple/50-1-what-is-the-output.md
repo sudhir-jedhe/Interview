@@ -8,8 +8,7 @@ console.log(b);
 let b = 20;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -22,7 +21,4 @@ ReferenceError
 - `let` is hoisted but stays in the **Temporal Dead Zone (TDZ)** until its declaration.
 
 ---
-
-
-</details>
 

@@ -16,7 +16,7 @@ Objects, arrays, and functions are non-primitive values.
 
 ### **Example 1: Array conversion**
 
-```
+```js
 const numbers = [1, 2, 3];
 
 console.log(numbers.toString());
@@ -30,7 +30,7 @@ When the array participates in string concatenation, JavaScript converts it into
 
 ### **Example 2: Object conversion**
 
-```
+```js
 const user = {
   name: "John"
 };
@@ -62,7 +62,7 @@ There are three conversion hints:
 
 ### **Example 3: Default **`valueOf()`** and **`toString()`
 
-```
+```js
 const user = {
   name: "John",
 
@@ -82,7 +82,7 @@ console.log(user + 10);
 
 Output:
 
-```
+```text
 valueOf called
 toString called
 John10
@@ -99,7 +99,7 @@ Why?
 
 ### **Important: Conversion order depends on the hint**
 
-```
+```js
 const user = {
   valueOf() {
     console.log("valueOf");
@@ -117,7 +117,7 @@ console.log(String(user));
 
 Output:
 
-```
+```text
 toString
 John
 ```

@@ -298,8 +298,7 @@ Let's use a large banking application with React, multiple micro-frontends, CDN 
 
 ## **1. How would you achieve zero-downtime deployment in a React application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Zero-downtime deployment means releasing a new application version without making the application unavailable to users.
 
@@ -311,9 +310,6 @@ For a React application, I would use a combination of:
 4. Health checks and smoke tests.
 5. Backward-compatible API contracts.
 6. Automated rollback.
-
-
-</details>
 
 ### **Implementation approach**
 
@@ -384,8 +380,7 @@ During a banking application release, some users may still have V1 open in their
 
 ## **2. How would you handle rollback if a production deployment introduces critical bugs?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would implement an automated rollback strategy using deployment versioning, monitoring, health checks and release management.
 
@@ -397,9 +392,6 @@ My approach would be:
 4. Restore the previous stable release.
 5. Verify the application.
 6. Investigate the root cause before redeployment.
-
-
-</details>
 
 ### **Example deployment versions**
 
@@ -468,8 +460,7 @@ This is illustrative monitoring logic. In production, thresholds should be based
 
 ## **3. How would you deploy multiple React micro-frontends independently?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a micro-frontend architecture, each application represents an independently developed and deployable business feature.
 
@@ -482,9 +473,6 @@ For example:
 - Reports MFE.
 
 I would use Module Federation or another integration strategy to allow these applications to work together.
-
-
-</details>
 
 ### **Example architecture**
 
@@ -611,15 +599,11 @@ The shell loads the updated Payments remote through a versioned manifest or remo
 
 ## **4. How would you manage environment variables across multiple deployment environments?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would maintain separate configurations for Development, QA, Staging and Production while keeping the application code identical across environments.
 
 The important distinction is between **build-time configuration and runtime configuration**.
-
-
-</details>
 
 ### **A. Build-time environment variables**
 
@@ -716,15 +700,11 @@ I would maintain environment-specific configuration through the CI/CD pipeline a
 
 ## **5. How would you handle CDN cache invalidation after a React deployment?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use a combination of content-hashed filenames, appropriate cache headers and selective CDN invalidation.
 
 The main problem is that after a new React deployment, users may continue receiving old HTML or JavaScript files from their browser cache or CDN.
-
-
-</details>
 
 ### **A. Use content hashing**
 
@@ -828,15 +808,11 @@ I would retain old hashed assets for a reasonable period and ensure the new HTML
 
 ## **6. How would you scale a React application during sudden traffic spikes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would first identify which part of the application is under pressure: frontend asset delivery, API services, database, authentication or third-party integrations.
 
 A React application is usually served as static assets, so scaling the frontend and backend require different strategies.
-
-
-</details>
 
 ### **A. Scale frontend asset delivery**
 
@@ -939,8 +915,7 @@ My approach:
 
 ## **7. How would you implement canary deployment for a frontend application?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Canary deployment is a release strategy where we initially expose a new application version to a small percentage of users.
 
@@ -952,9 +927,6 @@ For example:
 - 5% of users receive V2.
 - If V2 performs well, increase its traffic.
 - If critical issues appear, route users back to V1.
-
-
-</details>
 
 ### **A. Canary deployment architecture**
 

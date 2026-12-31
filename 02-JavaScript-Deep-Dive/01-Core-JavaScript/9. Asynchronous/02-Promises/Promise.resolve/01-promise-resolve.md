@@ -27,3 +27,4 @@ let promise = new Promise(resolve => {
 doWork();
 
 console.log('finished');
+```

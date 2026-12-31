@@ -25,7 +25,7 @@ personObj.getName2();
 3. undefined Tony
 4. Tony Tony
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. Tony undefined
 
@@ -50,8 +50,6 @@ Object.prototype.name = "Steve";
 personObj.getName2();
 ```
 
-</details>
-
 ### 8 . What would be the output of the following code ?
 
 ```javascript
@@ -67,9 +65,9 @@ while (a) {
 }
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 The above program will print Hello infinitely. Since, Javascript is a single threaded language the actual execution happens only on the main thread. So, setTimeout will wailt for 2000 milliseconds on a seperate thread as while loop has occupied the main thread. The exit condition for the loop is to set the variable a as fasle. But as the loop continously running on the main thread , it a cannot be set false.
-</details>
 
 ### 9 . What would be the output of the following code ?
 
@@ -85,9 +83,9 @@ setTimeout(() => {
 }, 2000);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
+
 The above program will print 0 to 9 sequentially.
-</details>
 
 ## Contributing
 

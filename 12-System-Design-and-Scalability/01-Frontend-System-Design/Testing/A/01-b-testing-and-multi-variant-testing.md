@@ -6,7 +6,7 @@ Designing an A/B testing framework at scale is an **architectural challenge**: i
 
 ## 1. End-to-End A/B Testing System Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                    A/B TESTING EXECUTION ARCHITECTURES                      │
 │                                                                             │

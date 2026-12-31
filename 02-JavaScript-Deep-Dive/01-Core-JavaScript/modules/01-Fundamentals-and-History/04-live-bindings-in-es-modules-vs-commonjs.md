@@ -94,7 +94,7 @@ module.exports = {
 
 ### 3. How Engine Resolution Differs Under the Hood
 
-```
+```js
 [ ES MODULES: LIVE BINDING ]
 ┌───────────────────────────┐         ┌───────────────────────────┐
 │        counter.js         │         │          main.js          │

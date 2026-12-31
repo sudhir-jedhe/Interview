@@ -29,7 +29,7 @@ Arithmetic operators perform mathematical calculations.
 
 ### **Example**
 
-```
+```js
 const a = 10;
 const b = 3;
 
@@ -45,7 +45,7 @@ console.log(a ** b); // 1000
 
 Returns the remainder after division.
 
-```
+```js
 console.log(10 % 3); // 1
 console.log(20 % 4); // 0
 console.log(7 % 2);  // 1
@@ -53,7 +53,7 @@ console.log(7 % 2);  // 1
 
 **Real-world example: Check whether a number is even or odd.**
 
-```
+```js
 function checkNumber(number) {
   return number % 2 === 0 ? "Even" : "Odd";
 }
@@ -66,7 +66,7 @@ console.log(checkNumber(7));  // Odd
 
 Raises the first operand to the power of the second.
 
-```
+```js
 console.log(2 ** 3);  // 8
 console.log(5 ** 2);  // 25
 console.log(10 ** 3); // 1000
@@ -78,7 +78,7 @@ Increment increases a variable by one. Decrement decreases it by one.
 
 **Post-increment:**
 
-```
+```js
 let count = 5;
 
 console.log(count++); // 5
@@ -89,7 +89,7 @@ The current value is returned first, then the variable is incremented.
 
 **Pre-increment:**
 
-```
+```js
 let count = 5;
 
 console.log(++count); // 6
@@ -107,7 +107,7 @@ The variable is incremented first, then the new value is returned.
 
 ### **D. Important arithmetic coercion**
 
-```
+```js
 console.log("10" + 5); // "105"
 console.log("10" - 5); // 5
 console.log("10" * 5); // 50
@@ -132,7 +132,7 @@ Assignment operators assign values to variables.
 
 ### **Example**
 
-```
+```js
 let salary = 50000;
 
 salary += 5000;
@@ -147,7 +147,7 @@ console.log(salary); // 106000
 
 ### **Important: **`+=`** also performs concatenation**
 
-```
+```js
 let value = "10";
 
 value += 5;
@@ -175,7 +175,7 @@ Comparison operators compare two values and return a Boolean (`true` or `false`)
 
 ### **A. Loose vs Strict Equality**
 
-```
+```js
 console.log(10 == "10");
 // true
 
@@ -192,7 +192,7 @@ Prefer strict equality in production code unless loose equality is deliberately 
 
 Strings are compared lexicographically using their UTF-16 code units.
 
-```
+```js
 console.log("apple" < "banana");
 // true
 
@@ -207,7 +207,7 @@ The last example is important: both operands are strings, so JavaScript compares
 
 ### **C. Object comparison**
 
-```
+```js
 const a = { id: 1 };
 const b = { id: 1 };
 const c = a;
@@ -232,7 +232,7 @@ Logical operators combine conditions and perform short-circuit evaluation.
 
 Returns the first falsy operand. If every operand is truthy, it returns the last operand.
 
-```
+```js
 console.log(true && true);
 // true
 
@@ -251,7 +251,7 @@ console.log("hello" && "world");
 
 **Real-world example:**
 
-```
+```js
 const isLoggedIn = true;
 const hasPermission = true;
 
@@ -264,7 +264,7 @@ if (isLoggedIn && hasPermission) {
 
 Returns the first truthy operand. If every operand is falsy, it returns the last operand.
 
-```
+```js
 console.log(false || true);
 // true
 
@@ -280,7 +280,7 @@ console.log("Hello" || "Default");
 
 **Real-world example:**
 
-```
+```js
 const userName = "";
 
 const displayName = userName || "Guest";
@@ -293,7 +293,7 @@ console.log(displayName);
 
 Converts the operand to Boolean and reverses the result.
 
-```
+```js
 console.log(!true);
 // false
 
@@ -314,7 +314,7 @@ console.log(![]);
 
 Converts a value into its Boolean equivalent.
 
-```
+```js
 console.log(!!"hello");
 // true
 
@@ -338,7 +338,7 @@ This is an important senior-level interview topic.
 
 If the first operand is falsy, JavaScript does not evaluate the second operand.
 
-```
+```js
 const result = false && console.log("Hello");
 
 console.log(result);
@@ -351,7 +351,7 @@ The `console.log()` never executes.
 
 If the first operand is truthy, JavaScript does not evaluate the second operand.
 
-```
+```js
 const result = true || console.log("Hello");
 
 console.log(result);
@@ -362,7 +362,7 @@ The `console.log()` never executes.
 
 ### **C. Practical example: Conditional function execution**
 
-```
+```js
 const isAuthenticated = true;
 
 function loadDashboard() {
@@ -374,13 +374,13 @@ isAuthenticated && loadDashboard();
 
 Output:
 
-```
+```text
 Dashboard loaded
 ```
 
 ### **D. Short-circuiting with function calls**
 
-```
+```js
 function first() {
   console.log("First");
   return false;
@@ -396,7 +396,7 @@ console.log(first() && second());
 
 Output:
 
-```
+```text
 First
 false
 ```
@@ -413,13 +413,13 @@ It was introduced in ECMAScript 2020.
 
 ### **Syntax**
 
-```
+```js
 const result = value ?? defaultValue;
 ```
 
 ### **Example**
 
-```
+```js
 const userName = null;
 
 const result = userName ?? "Guest";
@@ -445,7 +445,7 @@ This is one of the most important JavaScript interview questions.
 
 Suppose an API returns an account balance of zero.
 
-```
+```js
 const balance = 0;
 
 const result1 = balance || 100;
@@ -466,7 +466,7 @@ Therefore, `??` is preferable when zero is a valid value.
 
 Assigns a fallback value only when the variable is nullish.
 
-```
+```js
 let userName = null;
 
 userName ??= "Guest";
@@ -477,7 +477,7 @@ console.log(userName);
 
 Compare:
 
-```
+```js
 let count = 0;
 
 count ||= 10;
@@ -499,7 +499,7 @@ It was introduced in ECMAScript 2020.
 
 ### **Without optional chaining**
 
-```
+```js
 const employee = {
   name: "John"
 };
@@ -512,7 +512,7 @@ The `address` property is undefined, so accessing `.city` throws an error.
 
 ### **With optional chaining**
 
-```
+```js
 const employee = {
   name: "John"
 };
@@ -523,7 +523,7 @@ console.log(employee.address?.city);
 
 ### **A. Nested object properties**
 
-```
+```js
 const employee = {
   name: "John",
   address: {
@@ -540,7 +540,7 @@ console.log(employee.company?.name);
 
 ### **B. Optional function calls**
 
-```
+```js
 const employee = {
   name: "John"
 };
@@ -553,7 +553,7 @@ If the property exists but is not callable, optional chaining does not suppress 
 
 ### **C. Optional array access**
 
-```
+```js
 const employees = [
   { name: "John" },
   { name: "Mike" }
@@ -568,7 +568,7 @@ console.log(employees?.[5]?.name);
 
 ### **D. Optional chaining with function callbacks**
 
-```
+```jsx
 function Employee({ onSave }) {
   const handleSave = () => {
     onSave?.();
@@ -588,14 +588,14 @@ If `onSave` is undefined or null, the application does not throw an error.
 
 You cannot use optional chaining on the left side of an assignment.
 
-```
+```text
 employee?.name = "John";
 // SyntaxError
 ```
 
 You also cannot use it on an undeclared root variable.
 
-```
+```js
 console.log(employeeDetails?.name);
 // ReferenceError if employeeDetails is undeclared
 ```
@@ -622,14 +622,14 @@ For ordinary `Number` operands, JavaScript converts them to 32-bit integers for 
 
 Returns 1 only when both corresponding bits are 1.
 
-```
+```js
 console.log(5 & 3);
 // 1
 ```
 
 Binary representation:
 
-```
+```text
 5 = 0101
 3 = 0011
 ---------
@@ -640,12 +640,12 @@ Binary representation:
 
 Returns 1 when at least one corresponding bit is 1.
 
-```
+```js
 console.log(5 | 3);
 // 7
 ```
 
-```
+```text
 5 = 0101
 3 = 0011
 ---------
@@ -656,12 +656,12 @@ console.log(5 | 3);
 
 Returns 1 when the corresponding bits are different.
 
-```
+```js
 console.log(5 ^ 3);
 // 6
 ```
 
-```
+```text
 5 = 0101
 3 = 0011
 ---------
@@ -672,14 +672,14 @@ console.log(5 ^ 3);
 
 Inverts all 32 bits.
 
-```
+```js
 console.log(~5);
 // -6
 ```
 
 For 32-bit signed integers, the relationship is:
 
-```
+```text
 ~x === -(x + 1);
 ```
 
@@ -687,12 +687,12 @@ For 32-bit signed integers, the relationship is:
 
 Shifts bits to the left.
 
-```
+```js
 console.log(5 << 1);
 // 10
 ```
 
-```
+```text
 5  = 0101
 10 = 1010
 ```
@@ -701,7 +701,7 @@ console.log(5 << 1);
 
 Shifts bits to the right while preserving the sign bit.
 
-```
+```js
 console.log(8 >> 1);
 // 4
 ```
@@ -710,7 +710,7 @@ console.log(8 >> 1);
 
 Shifts bits right and fills the leftmost bits with zero.
 
-```
+```js
 console.log(8 >>> 1);
 // 4
 ```
@@ -721,7 +721,7 @@ Unlike `>>`, it always produces an unsigned 32-bit result represented as a Numbe
 
 Bitwise operators can represent multiple permissions using flags.
 
-```
+```js
 const READ = 1;    // 001
 const WRITE = 2;   // 010
 const DELETE = 4;  // 100
@@ -734,7 +734,7 @@ console.log(userPermissions);
 
 Check whether the user has permission:
 
-```
+```js
 const canRead = (userPermissions & READ) !== 0;
 const canWrite = (userPermissions & WRITE) !== 0;
 const canDelete = (userPermissions & DELETE) !== 0;
@@ -752,13 +752,13 @@ The ternary operator is a conditional operator that evaluates a condition and re
 
 ### **Syntax**
 
-```
+```text
 condition ? expressionIfTrue : expressionIfFalse;
 ```
 
 ### **Example**
 
-```
+```js
 const age = 25;
 
 const result = age >= 18
@@ -771,7 +771,7 @@ console.log(result);
 
 ### **React example**
 
-```
+```js
 function LoginStatus({ isLoggedIn }) {
   return (
     <div>
@@ -786,7 +786,7 @@ function LoginStatus({ isLoggedIn }) {
 
 ### **Nested ternary**
 
-```
+```js
 const marks = 85;
 
 const result = marks >= 90
@@ -809,7 +809,7 @@ Some additional operators are especially useful in interviews.
 
 Checks whether a property exists in an object or its prototype chain.
 
-```
+```js
 const employee = {
   name: "John",
   age: 30
@@ -824,7 +824,7 @@ console.log("salary" in employee);
 
 It checks property existence, not whether the value is defined.
 
-```
+```js
 const user = {
   name: undefined
 };
@@ -837,7 +837,7 @@ console.log("name" in user);
 
 Checks whether an object's prototype chain contains the prototype of a constructor.
 
-```
+```js
 const numbers = [];
 
 console.log(numbers instanceof Array);
@@ -851,7 +851,7 @@ console.log(numbers instanceof Object);
 
 Returns a string identifying the type of a value.
 
-```
+```js
 console.log(typeof "hello");     // "string"
 console.log(typeof 100);         // "number"
 console.log(typeof true);        // "boolean"
@@ -865,7 +865,7 @@ console.log(typeof (() => {}));  // "function"
 
 Deletes an object's own configurable property.
 
-```
+```js
 const employee = {
   name: "John",
   age: 30
@@ -881,7 +881,7 @@ It does not directly delete a variable binding.
 
 ### **E. **`??`** and **`?.`** together**
 
-```
+```js
 const employee = {
   name: "John"
 };

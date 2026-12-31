@@ -137,7 +137,7 @@ export function Card({ className, ...props }: CardProps) {
 * **Do NOT** add external npm dependencies without evaluating if standard browser APIs or existing utilities suffice.
 * **Do NOT** write hardcoded strings or credentials; use typed environment variables (`process.env.NEXT_PUBLIC_*`).
 
-```
+```jsx
 
 ---
 

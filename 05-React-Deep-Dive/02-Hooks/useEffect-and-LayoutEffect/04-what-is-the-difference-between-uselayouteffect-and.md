@@ -2,7 +2,7 @@
 
 The core difference between `useEffect` and `useLayoutEffect` comes down to **when they execute relative to the browser's paint cycle**:
 
-```
+```text
 [Render Phase] ──▶ React calculates DOM mutations (Virtual DOM)
                           │
 [Commit Phase] ──▶ React updates the real DOM tree

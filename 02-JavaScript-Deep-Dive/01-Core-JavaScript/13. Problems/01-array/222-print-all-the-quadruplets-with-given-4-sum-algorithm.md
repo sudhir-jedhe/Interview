@@ -53,3 +53,4 @@ quadruplets(arr, sum);
 Output:
 [1, 2, 6, 11]
 [1, 3, 5, 11]
+```

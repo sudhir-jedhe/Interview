@@ -113,15 +113,11 @@ class ATM {
    - **Withdraw (600):** The ATM attempts to withdraw 600, but after using the 500-dollar bill, it cannot fulfill the remaining 100 with the available 200-dollar bills. Thus, the withdrawal fails and it returns `[-1]`.
    - **Withdraw (550):** The ATM successfully withdraws 550 using 1 50-dollar bill and 1 500-dollar bill. It returns `[0, 1, 0, 0, 1]`.
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```javascript
 [null, null, [0, 0, 1, 0, 1], null, [-1], [0, 1, 0, 0, 1]]
 ```
-
-
-</details>
 
 ### Conclusion
 

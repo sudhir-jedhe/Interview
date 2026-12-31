@@ -45,17 +45,13 @@ Thus, `Object.keys(a)` will return an array with just the string `"BFE"`, not th
 
 - **The output will be `1`**, because there is only one enumerable key: `"BFE"`.
 
-<details><summary>Show Final Output</summary>
-
+> **Final Output:**
 
 ```javascript
 true; // symbol in a is true
 true; // "BFE" in a is true
 1; // Only "BFE" is enumerable, so Object.keys(a).length is 1
 ```
-
-
-</details>
 
 ### Summary
 

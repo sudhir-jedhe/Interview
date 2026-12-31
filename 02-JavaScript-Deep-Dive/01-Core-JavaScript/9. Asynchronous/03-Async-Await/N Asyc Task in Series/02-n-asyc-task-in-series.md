@@ -39,7 +39,7 @@ runTasksInSeries(tasks);
 
 - **Output:**
 
-  ```
+  ```text
   Task 1 started
   Task 1 finished
   Task 2 started
@@ -73,7 +73,7 @@ const asyncSeriesExecuter = function(promises) {
 
 - **Output:** (For the provided example)
 
-  ```
+  ```text
   Completing 3
   Completing 1
   Completing 7
@@ -107,7 +107,7 @@ const asyncSeriesExecuter = function(promises) {
   
 - **Output:** (For the same task list)
 
-  ```
+  ```text
   Completing 3
   Completing 1
   Completing 7
@@ -205,7 +205,7 @@ fetchUrlsInSerial(apiUrls)
 
 - **Output:** (This would depend on the actual data and network responses, but it would be something like)
 
-  ```
+  ```text
   All API calls completed: [
     { "userId": 1, "id": 1, ... },
     { "userId": 1, "id": 2, ... },

@@ -81,3 +81,4 @@ let B = [
 ];
 
 Kroneckerproduct(A, B);
+```

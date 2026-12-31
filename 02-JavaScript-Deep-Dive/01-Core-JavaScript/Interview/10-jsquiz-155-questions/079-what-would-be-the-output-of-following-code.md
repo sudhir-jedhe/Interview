@@ -19,9 +19,7 @@
 3. [] [] ['1',2,'3',4,5.6] 5
 4. [] [] [Array[5]] 5
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [] [] [Array[5]] 1
-
-</details>
 

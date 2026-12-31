@@ -4,7 +4,7 @@
 
 Native behavior:
 
-```
+```js
 const numbers = [1, [2, [3, [4]]]];
 
 console.log(numbers.flat());
@@ -21,7 +21,7 @@ Default depth is `1`.
 
 ## **Implementation using recursion**
 
-```
+```js
 Array.prototype.myFlat = function (depth = 1) {
   if (this == null) {
     throw new TypeError("Cannot flat null or undefined");
@@ -63,7 +63,7 @@ This is an educational implementation. It handles ordinary arrays and depth valu
 
 ### **Example 1: Default depth**
 
-```
+```js
 const numbers = [1, [2, 3], [4, 5]];
 
 console.log(numbers.myFlat());
@@ -72,7 +72,7 @@ console.log(numbers.myFlat());
 
 ### **Example 2: Depth 2**
 
-```
+```js
 const numbers = [
   1,
   [2, [3, 4]],
@@ -85,7 +85,7 @@ console.log(numbers.myFlat(2));
 
 ### **Example 3: Infinite depth**
 
-```
+```js
 const numbers = [
   1,
   [2, [3, [4, [5]]]]
@@ -97,7 +97,7 @@ console.log(numbers.myFlat(Infinity));
 
 ### **Example 4: Negative depth**
 
-```
+```js
 const numbers = [1, [2, [3]]];
 
 console.log(numbers.myFlat(-1));
@@ -110,7 +110,7 @@ A negative depth behaves like zero: no nested array is flattened.
 
 ### **Test 1: Sparse arrays**
 
-```
+```js
 const numbers = [1, , 3, [4, , 6]];
 
 console.log(numbers.myFlat());
@@ -121,7 +121,7 @@ Native `flat()` removes holes from arrays at the levels being flattened.
 
 ### **Test 2: Flatten only arrays**
 
-```
+```js
 const data = [
   1,
   { values: [2, 3] },
@@ -136,7 +136,7 @@ console.log(data.myFlat());
 
 ### **Test 3: Strings are not flattened**
 
-```
+```js
 const data = [
   "hello",
   ["react", "javascript"]
@@ -150,7 +150,7 @@ A string is not treated as a nested array or iterable.
 
 ### **Test 4: Depth zero**
 
-```
+```js
 const data = [1, [2, [3]]];
 
 console.log(data.myFlat(0));
@@ -159,7 +159,7 @@ console.log(data.myFlat(0));
 
 ### **Test 5: Original array remains unchanged**
 
-```
+```js
 const data = [1, [2, [3]]];
 
 const result = data.myFlat(Infinity);
@@ -175,7 +175,7 @@ console.log(result);
 
 ### **Test 6: Nested array reference**
 
-```
+```js
 const nested = [2, 3];
 
 const data = [1, nested];

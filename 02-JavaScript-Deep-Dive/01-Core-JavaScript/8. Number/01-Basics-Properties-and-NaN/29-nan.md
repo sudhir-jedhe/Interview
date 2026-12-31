@@ -42,23 +42,19 @@ if (Number.isNaN(value)) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 If `value = NaN`, the output will be:
 
-```
+```text
 success
 ```
 
 If `value = 42`, the output will be:
 
-```
+```text
 fail
 ```
-
-
-</details>
 
 ### Key Points
 
@@ -96,17 +92,13 @@ if (NaN) {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 This will run because NaN is falsy.
 ```
 
 Even though `NaN` is a falsy value, it doesn't equal anything, so it behaves like `false` in conditions.
-
-
-</details>
 
 #### 2. **Comparing `NaN` with Falsy Values:**
 
@@ -216,10 +208,9 @@ values.forEach(value => {
 });
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 NaN is NaN (success)
 0 is NOT NaN (fail)
 false is NOT NaN (fail)
@@ -229,6 +220,4 @@ undefined is NOT NaN (fail)
 ```
 
 This demonstrates how `NaN` behaves uniquely compared to other falsy values.
-
-</details>
 

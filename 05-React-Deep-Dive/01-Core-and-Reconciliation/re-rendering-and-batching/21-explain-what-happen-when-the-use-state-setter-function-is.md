@@ -4,7 +4,7 @@ When you invoke a `useState` setter function (e.g., `setCount(prev => prev + 1)`
 
 ### Step-by-Step Lifecycle of a State Update
 
-```
+```text
 [Setter Called: setCount(x)]
             │
             ▼

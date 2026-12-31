@@ -6,7 +6,7 @@ Instead, React keeps the existing screen fully interactive while rendering the n
 
 ### Core Mechanics: Default vs. Transition Navigation
 
-```
+```text
 Default Navigation (Urgent Update):
 [ Active Tab A ] ──(setState)──► [ Tab A Unmounts ] ──► [ <Suspense> Fallback Spinner ] ──► [ Tab B Mounts ]
 
@@ -311,7 +311,7 @@ export default function PostsTab() {
 
 **TabContainer.jsx**
 
-```javascript
+```jsx
 import {
   lazy,
   Suspense,
@@ -406,7 +406,7 @@ These two hooks are frequently confused in interviews.
 
 Suppose a user searches through 50,000 records.
 
-```javascript
+```jsx
 import {
   useState,
   useDeferredValue

@@ -14,7 +14,7 @@ In JavaScript, objects and arrays are reference-type values.
 
 When you assign an object to another variable, JavaScript copies the reference value, not an independent copy of the object.
 
-```
+```js
 const user1 = {
   name: "Sudhir",
   address: {
@@ -59,7 +59,7 @@ A shallow clone creates a new outer object, but nested objects and arrays are st
 
 Example using the spread operator:
 
-```
+```js
 const original = {
   name: "Sudhir",
   age: 30,
@@ -122,7 +122,7 @@ JavaScript provides several ways to create shallow copies.
 
 For objects:
 
-```
+```js
 const original = {
   name: "Sudhir",
   address: {
@@ -138,7 +138,7 @@ console.log(copy.address === original.address); // true
 
 For arrays:
 
-```
+```js
 const original = [1, 2, [3, 4]];
 
 const copy = [...original];
@@ -156,7 +156,7 @@ The outer array is copied, but the nested array is shared.
 
 `Object.assign()` copies enumerable own properties from one or more source objects into a target object.
 
-```
+```js
 const original = {
   name: "Sudhir",
   address: {
@@ -177,7 +177,7 @@ console.log(copy === original);
 
 Important:
 
-```
+```text
 Object.assign({}, original);
 ```
 
@@ -185,7 +185,7 @@ Creates a new outer object.
 
 But:
 
-```
+```text
 Object.assign(original, { name: "Rahul" });
 ```
 
@@ -195,7 +195,7 @@ Modifies the original object because `original` is the target.
 
 Other common shallow-copy methods include:
 
-```
+```js
 const original = [1, 2, 3];
 
 const copy1 = original.slice();
@@ -215,7 +215,7 @@ A deep clone creates a new object and recursively creates independent copies of 
 
 Example:
 
-```
+```js
 const original = {
   name: "Sudhir",
   age: 30,
@@ -279,7 +279,7 @@ There are several approaches, but they have different limitations.
 
 `structuredClone()` is the modern built-in JavaScript API for deep cloning supported structured-cloneable values.
 
-```
+```js
 const original = {
   name: "Sudhir",
   address: {
@@ -336,7 +336,7 @@ Additional limitations:
 
 This is a traditional deep-cloning technique.
 
-```
+```js
 const original = {
   name: "Sudhir",
   age: 30,
@@ -358,7 +358,7 @@ It works for simple JSON-compatible data, but it has important limitations.
 
 #### **JSON cloning limitations**
 
-```
+```js
 const original = {
   name: undefined,
   age: 30,
@@ -376,7 +376,7 @@ console.log(copy);
 
 Conceptually, the resulting object is:
 
-```
+```text
 {
   age: 30,
   salary: null,
@@ -406,7 +406,7 @@ JSON cloning is not a general-purpose deep-cloning solution.
 
 You can implement a recursive function yourself to understand how deep cloning works.
 
-```
+```js
 function deepClone(value) {
   // Primitive values and null
   if (value === null || typeof value !== "object") {
@@ -431,7 +431,7 @@ function deepClone(value) {
 
 Example:
 
-```
+```js
 const original = {
   name: "Sudhir",
   address: {
@@ -468,7 +468,7 @@ This is an important senior-level interview topic.
 
 Consider:
 
-```
+```js
 const user = {
   name: "Sudhir"
 };
@@ -487,7 +487,7 @@ A naive recursive deep clone will run indefinitely until the call stack overflow
 
 A `WeakMap` stores the relationship between the original object and its cloned object.
 
-```
+```js
 function deepClone(value, seen = new WeakMap()) {
   // Primitive values
   if (value === null || typeof value !== "object") {
@@ -516,7 +516,7 @@ function deepClone(value, seen = new WeakMap()) {
 
 Test:
 
-```
+```js
 const original = {
   name: "Sudhir"
 };
@@ -538,7 +538,7 @@ Because when the recursive function reaches `self`, it can find the already-crea
 
 ### **Shared references are also preserved**
 
-```
+```js
 const address = {
   city: "Pune"
 };
@@ -580,7 +580,7 @@ This is where shallow and deep cloning become especially important.
 
 Imagine a banking dashboard containing customer details and account information.
 
-```
+```js
 const initialState = {
   customer: {
     name: "Sudhir",
@@ -598,7 +598,7 @@ Suppose you want to update the customer's city.
 
 ### **Incorrect approach: Direct mutation**
 
-```
+```js
 function updateCity() {
   initialState.customer.address.city = "Mumbai";
 
@@ -615,7 +615,7 @@ Problems:
 
 ### **Incorrect approach: Shallow clone only**
 
-```
+```js
 function updateCity() {
   const updatedState = { ...state };
 
@@ -633,7 +633,7 @@ The original state is mutated.
 
 ### **Correct approach: Copy only the changed path**
 
-```
+```js
 function updateCity() {
   setState((previousState) => ({
     ...previousState,
@@ -678,7 +678,7 @@ Only the changed path is copied; unchanged branches can retain their references.
 
 You could write:
 
-```
+```js
 function updateCity() {
   const updatedState = structuredClone(state);
 
@@ -706,13 +706,13 @@ Libraries such as Immer simplify immutable updates.
 
 Install:
 
-```
+```bash
 npm install immer
 ```
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 import { produce } from "immer";
 

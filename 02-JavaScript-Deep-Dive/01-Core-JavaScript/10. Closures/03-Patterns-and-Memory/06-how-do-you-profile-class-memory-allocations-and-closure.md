@@ -13,7 +13,7 @@ When inspecting heap snapshots, understand the two memory metrics for every cons
 * **Shallow Size:** The physical memory allocated directly to hold the object itself (its own property table and internal slots, typically $32$ to $64\text{ bytes}$).
 * **Retained Size:** The total amount of memory that would be **freed if this object were garbage collected** (the object's shallow size plus the memory of all objects reachable *only* through it).
 
-```
+```text
    ┌────────────────────────────────┐
    │ Closure / Class Instance       │ ──► Shallow Size: 32 bytes
    └───────────────┬────────────────┘
@@ -55,7 +55,7 @@ To see which class instances were created and never released:
 3. Choose **Snapshot 1** in the *Compare to* dropdown.
 4. Filter by your class name in the **Class filter** input (e.g., `UserProfile`, `ButtonHandler`).
 
-```
+```text
 ┌─────────────────┬──────────┬──────────┬──────────────┬───────────────┐
 │ Constructor     │ # Alloc  │ # Freed  │ # Delta      │ Size Delta    │
 ├─────────────────┼──────────┼──────────┼──────────────┼───────────────┤
@@ -102,7 +102,7 @@ createLeak();
 3. Expand the top `(closure)` entries.
 4. Click on a closure to view its **Retainers Tree** at the bottom of the panel.
 
-```
+```text
 Retainers Panel:
 ▼ exportedFn() in createLeak()
   ▼ context in createLeak()  <-- Context object retained on Heap
@@ -117,7 +117,7 @@ Retainers Panel:
 
 The **Retainers view** at the bottom displays the reference chain preventing the garbage collector from reclaiming the object:
 
-```
+```text
 [GC Root (Window / Global Scope / Active DOM Tree)]
                         │
                         ▼ (retains)

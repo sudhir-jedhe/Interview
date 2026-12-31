@@ -26,7 +26,7 @@ console.log(cartSlice.actions.reset().type);
 
 **Answer:**
 
-```
+```text
 auth/login
 auth/logout
 cart/reset

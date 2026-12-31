@@ -12,7 +12,7 @@ The `e.persist()` method ensures that React doesn't pool the event, allowing you
 
 ### Example: Input Change with Debounce and `e.persist()`
 
-```javascript
+```jsx
 import React, { useState, useEffect } from 'react';
 
 const DebouncedInput = () => {
@@ -108,7 +108,7 @@ npm install lodash
 
 Then, use `debounce` from `lodash`:
 
-```javascript
+```jsx
 import React, { useState, useCallback } from 'react';
 import debounce from 'lodash.debounce';
 

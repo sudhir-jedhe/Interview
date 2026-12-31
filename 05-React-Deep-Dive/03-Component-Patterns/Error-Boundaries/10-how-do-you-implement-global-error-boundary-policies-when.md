@@ -9,7 +9,7 @@ To build a robust global error handling policy, you need a **Hybrid Error Bounda
 
 ## Architecture Overview
 
-```
+```text
                         ┌──────────────────────────────────────────────┐
                         │       Global Error Boundary (Class)          │
                         │  - Catches Sync Render Exceptions            │

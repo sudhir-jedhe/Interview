@@ -22,7 +22,7 @@ console.log(z); // 30
 
 When ES6 introduced `let` and `const`, the ECMAScript specification redesigned how the **Global Environment Record** stores variables. The global environment is split into two distinct sub-records:
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │                  Global Environment Record                   │
 │                                                              │
@@ -81,7 +81,7 @@ However, a few details need refinement, particularly around `const` immutability
 
 Run this code in a browser's classic script:
 
-```
+```js
 var firstName = "Sudhir";
 let age = 30;
 const country = "India";
@@ -105,7 +105,7 @@ Because JavaScript maintains separate mechanisms for global object properties an
 
 window
 
-```
+```js
 window.firstName
 ```
 
@@ -115,7 +115,7 @@ Contains the global object properties, including applicable top-level `var` and 
 
 Lexical bindings
 
-```
+```text
 age
 country
 ```
@@ -156,7 +156,7 @@ Lexical
 
 Consider:
 
-```
+```js
 var company = "OpenAI";
 let employee = "Sudhir";
 
@@ -179,7 +179,7 @@ One important detail: the specification defines this through environment-record 
 
 Consider:
 
-```
+```js
 var name = "Sudhir";
 
 console.log(window.name); // "Sudhir"
@@ -191,7 +191,7 @@ Declaring a top-level `var name` can interact with and overwrite that property.
 
 Compare:
 
-```
+```js
 let userName = "Sudhir";
 
 console.log(window.userName); // undefined
@@ -204,7 +204,7 @@ Using `let` and `const` avoids creating a corresponding global object property.
 
 Consider:
 
-```
+```js
 console.log(userAge); // ReferenceError
 
 let userAge = 30;
@@ -214,7 +214,7 @@ The binding exists but is uninitialized during the TDZ.
 
 If you inspect an ordinary object property:
 
-```
+```js
 console.log(window.userAge); // undefined
 ```
 
@@ -227,7 +227,7 @@ This is an important distinction:
 
 ### **Reason 3: Preserve **`const`** binding semantics**
 
-```
+```js
 const API_URL = "https://example.com";
 
 API_URL = "https://another.com"; // TypeError
@@ -251,7 +251,7 @@ This is a very common senior-level interview follow-up.
 
 Consider:
 
-```
+```js
 var a = 10;
 let b = 20;
 const c = 30;
@@ -270,7 +270,7 @@ The behavior depends on how the code is executed.
 
 For example, create an HTML file:
 
-```
+```js
 <script>
   var a = 10;
   let b = 20;
@@ -302,7 +302,7 @@ For example, create an HTML file:
 
 In a browser page:
 
-```
+```js
 var a = 10;
 let b = 20;
 const c = 30;
@@ -314,7 +314,7 @@ console.log(globalThis.c); // undefined
 
 In a browser:
 
-```
+```js
 console.log(globalThis === window); // true
 ```
 
@@ -324,7 +324,7 @@ In Node.js, `globalThis` refers to the Node global object, but top-level CommonJ
 
 Yes, but that creates an object property, not a lexical binding.
 
-```
+```js
 let user = "Sudhir";
 
 window.user = user;
@@ -335,7 +335,7 @@ console.log(window.user); // "Sudhir"
 
 Now change the object property:
 
-```
+```js
 window.user = "Developer";
 
 console.log(user);        // "Sudhir"

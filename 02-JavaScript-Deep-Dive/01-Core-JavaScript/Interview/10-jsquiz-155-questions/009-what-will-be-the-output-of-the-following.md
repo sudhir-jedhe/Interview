@@ -12,9 +12,7 @@ var output = (function () {
 console.log(output);
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 The code above will output `1` as output. `delete` operator is used to delete a property from an object. Here `x` is not an object it's **global variable** of type `number`.
-
-</details>
 

@@ -188,7 +188,7 @@ It then creates:
 2. **Inner Spacer:** An element set to the calculated total height so the browser scrollbar behaves accurately.
 3. **Visible Window:** A subset of items positioned absolute/translated based on `scrollTop` positioning.
 
-```
+```text
 ┌──────────────────────────────────────┐  <- Top Hidden Buffer (Off-screen)
 │   Item #10 (Positioned absolutely)   │
 ├──────────────────────────────────────┤

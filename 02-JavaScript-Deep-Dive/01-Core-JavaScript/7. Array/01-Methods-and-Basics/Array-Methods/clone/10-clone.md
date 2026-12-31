@@ -400,8 +400,7 @@ cloned[0][0] = 999;
 console.log(original);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -413,9 +412,6 @@ console.log(original);
 ❌ Original array changed because spread only copies the first level.
 
 ***
-
-
-</details>
 
 ## Example 1: Manually Deep Clone Nested Arrays
 
@@ -433,8 +429,7 @@ console.log(original);
 console.log(deepClone);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 original:
@@ -453,9 +448,6 @@ deepClone:
 ✅ Original remains unchanged.
 
 ***
-
-
-</details>
 
 ## Example 2: Nested Objects Inside Arrays
 
@@ -477,8 +469,7 @@ console.log(users);
 console.log(clonedUsers);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 users:
@@ -507,9 +498,6 @@ clonedUsers:
 ✅ Completely independent copies.
 
 ***
-
-
-</details>
 
 # Best Deep Cloning Methods
 
@@ -787,8 +775,7 @@ console.log(cloned.name);
 console.log(cloned.self === cloned);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 John
@@ -808,9 +795,6 @@ Clone
 ✅ Circular references preserved correctly.
 
 ***
-
-
-</details>
 
 ## Circular References in Nested Arrays
 
@@ -1320,8 +1304,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Pune
@@ -1331,9 +1314,6 @@ Mumbai
 ✅ Nested objects inside Map are cloned.
 
 ***
-
-
-</details>
 
 # 3. Deep Clone Example with Set
 
@@ -1370,8 +1350,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 React
@@ -1381,9 +1360,6 @@ Angular
 ✅ Objects inside Set are cloned.
 
 ***
-
-
-</details>
 
 # 4. Map + Set Together
 
@@ -1615,8 +1591,7 @@ console.log(cloned instanceof User);
 console.log(cloned.greet);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { name: 'Sudhir' }
@@ -1624,9 +1599,6 @@ console.log(cloned.greet);
 false
 undefined
 ```
-
-
-</details>
 
 ### Why?
 
@@ -1673,8 +1645,7 @@ console.log(clone instanceof User);
 console.log(clone.greet());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 true
@@ -1688,9 +1659,6 @@ Hello Sudhir
 ✅ Methods work
 
 ***
-
-
-</details>
 
 # Functions Cannot Be Cloned
 

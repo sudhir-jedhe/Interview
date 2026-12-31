@@ -123,7 +123,7 @@ There are a few corrections worth making for a senior React interview:
 
 **CustomScrollbarComponent.jsx**
 
-```javascript
+```jsx
 import React from "react";
 import "./CustomScrollbar.css";
 
@@ -341,7 +341,7 @@ For a large table, I would prefer the browser's native scrollbar with custom CSS
 
 **Example:**
 
-```javascript
+```jsx
 function DataTable({ records }) {
   return (
     <div className="table-scroll">
@@ -423,7 +423,7 @@ The observer detects when a sentinel element near the bottom of the list becomes
 
 **React example:**
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function InfiniteList() {
@@ -612,7 +612,7 @@ When the user scrolls one panel, the other should scroll to the corresponding po
 
 **React implementation:**
 
-```javascript
+```jsx
 import { useRef } from "react";
 
 function SynchronizedScroll() {
@@ -718,7 +718,7 @@ The idea is to keep the actual content container scrollable but hide its native 
 
 **React implementation:**
 
-```javascript
+```jsx
 import { useRef, useState } from "react";
 
 function CustomScrollbar() {
@@ -919,7 +919,7 @@ function AccessibleScrollbar({ containerRef, scrollTop, maxScroll }) {
 
 The content container should also have a meaningful accessible structure:
 
-```javascript
+```html
 <div
   id="scroll-content"
   tabIndex={0}
@@ -953,7 +953,7 @@ I would use the following techniques.
 
 Schedule scroll-related UI updates at most once per animation frame.
 
-```javascript
+```jsx
 import { useEffect, useRef, useState } from "react";
 
 function ScrollComponent() {

@@ -1,6 +1,6 @@
 # Output: Does This Page Get Deindexed?
 
-```
+```text
 # robots.txt
 User-agent: *
 Disallow: /old-campaign/

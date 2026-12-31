@@ -10,7 +10,7 @@ console.log("sync line");
 
 **Answer:**
 
-```
+```text
 sync line
 outer catch: async fail
 ```

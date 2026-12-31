@@ -677,8 +677,7 @@ Strategy + Factory patterns
 
 **Problem:** Each payment method has different processing logic. We don't want a large `if/else` or `switch` statement inside the payment component.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Strategy pattern: each payment method implements the same interface.
 - Factory pattern: selects the appropriate payment strategy.
@@ -749,9 +748,6 @@ Create a new class implementing `PaymentStrategy` and register it in the factory
 **Advantages:** Extensible, testable and avoids conditional logic spread throughout the application.
 
 **Senior-level point:** This is an extensible frontend design example. Actual payment authorization, validation, idempotency and transaction execution must happen securely on the backend or with a trusted payment provider. Never process card credentials directly in ordinary React application code.
-
-
-</details>
 
 ## **2. Three APIs return different response structures**
 

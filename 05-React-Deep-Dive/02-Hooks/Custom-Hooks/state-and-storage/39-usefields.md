@@ -286,7 +286,7 @@ Composing `useFields` with `useAsyncAction` creates a clean separation of concer
 
 When composing them, pipe the validated values from `form.submit` into `action.run`:
 
-```
+```text
 User submits 
    │
    ▼

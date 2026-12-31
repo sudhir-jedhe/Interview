@@ -8,7 +8,7 @@ Instead of maintaining separate Git repositories for every application, teams ca
 
 ### **Without Monorepo**
 
-```
+```text
 Git Repositories
 |
 |-- banking-shell
@@ -31,7 +31,7 @@ Problem:
 
 ### **With Monorepo**
 
-```
+```text
 enterprise-platform/
 |
 |-- apps/
@@ -93,7 +93,7 @@ It supports:
 
 ### **Nx Project Structure**
 
-```
+```text
 banking-platform/
 |
 |-- apps/
@@ -115,7 +115,7 @@ banking-platform/
 
 ### **Example: Create an Nx React Workspace**
 
-```
+```bash
 npx create-nx-workspace@latest banking-platform
 ```
 
@@ -123,31 +123,31 @@ Follow the workspace setup prompts to choose the appropriate React or integrated
 
 For an existing workspace with the React plugin installed, commands commonly include:
 
-```
+```text
 nx show projects
 ```
 
 List workspace projects.
 
-```
+```text
 nx build banking-web
 ```
 
 Build the banking application.
 
-```
+```text
 nx test banking-web
 ```
 
 Run its tests.
 
-```
+```text
 nx graph
 ```
 
 Visualize project dependencies.
 
-```
+```text
 nx affected -t build
 ```
 
@@ -157,7 +157,7 @@ Build projects affected by changes, based on Nx's project graph and the selected
 
 Imagine:
 
-```
+```text
 banking-web
      |
      +------> ui-library
@@ -197,7 +197,7 @@ It focuses on:
 
 ### **Turborepo Project Structure**
 
-```
+```text
 banking-platform/
 |
 |-- apps/
@@ -219,7 +219,7 @@ banking-platform/
 
 ### **Example: Root package.json**
 
-```
+```json
 {
   "name": "banking-platform",
   "private": true,
@@ -241,7 +241,7 @@ banking-platform/
 
 ### **Example: turbo.json**
 
-```
+```json
 {
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
@@ -268,19 +268,19 @@ banking-platform/
 
 Commands:
 
-```
+```bash
 npx turbo run build
 ```
 
-```
+```bash
 npx turbo run test
 ```
 
-```
+```bash
 npx turbo run lint
 ```
 
-```
+```bash
 npx turbo run build --filter=web
 ```
 
@@ -307,7 +307,7 @@ A project can use React with Vite inside an Nx or Turborepo monorepo.
 
 Example:
 
-```
+```text
 packages/
 |
 |-- ui/
@@ -328,7 +328,7 @@ packages/
 
 An application can consume shared packages:
 
-```
+```js
 import { Button } from "@banking/ui";
 
 import { formatCurrency } from "@banking/shared-utils";

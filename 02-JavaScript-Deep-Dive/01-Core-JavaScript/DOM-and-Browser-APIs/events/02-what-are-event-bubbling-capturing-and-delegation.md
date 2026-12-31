@@ -81,7 +81,7 @@ The event will not continue bubbling to the parent.
 
 **Real-world scenario:** You have a clickable product card containing an Add to Cart button. Clicking Add to Cart should not also trigger navigation to the product details page.
 
-```javascript
+```jsx
 function ProductCard() {
   return (
     <div onClick={() => console.log("Navigate to product")}>
@@ -125,8 +125,7 @@ document.getElementById("child")
   }, true);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Parent clicked
@@ -160,9 +159,6 @@ Event travels downward
 **Child BUTTON**
 
 Event target
-
-
-</details>
 
 ## **3. What is the Event Propagation Cycle?**
 
@@ -204,8 +200,7 @@ parent.addEventListener("click", () => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```plaintext
 Parent Capturing
@@ -214,9 +209,6 @@ Parent Bubbling
 ```
 
 This demonstrates the event's journey from the parent to the child and back to the parent.
-
-
-</details>
 
 ## **4. What is Event Delegation?**
 
@@ -299,7 +291,7 @@ React also supports event propagation through its event system.
 
 ### **React event bubbling**
 
-```javascript
+```jsx
 function App() {
   return (
     <div onClick={() => console.log("Parent clicked")}>
@@ -322,7 +314,7 @@ Parent clicked
 
 React provides `onClickCapture`.
 
-```javascript
+```jsx
 function App() {
   return (
     <div onClickCapture={() => console.log("Parent Capture")}
@@ -347,7 +339,7 @@ Parent Bubble
 
 ### **Stop propagation in React**
 
-```javascript
+```jsx
 function App() {
   return (
     <div onClick={() => console.log("Parent clicked")}>
@@ -571,7 +563,7 @@ If the user clicks a button:
 
 React supports event bubbling, so you can use event delegation at the component level.
 
-```javascript
+```jsx
 function ProductList() {
   const products = [
     { id: 1, name: "Laptop" },

@@ -29,3 +29,4 @@ export const getDomain = (url) => {
 
   return domain;
 };
+```

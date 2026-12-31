@@ -2,7 +2,7 @@
 
 Consider a banking dashboard that displays account information.
 
-```
+```jsx
 function AccountDashboard({ account }) {
   return (
     <div>

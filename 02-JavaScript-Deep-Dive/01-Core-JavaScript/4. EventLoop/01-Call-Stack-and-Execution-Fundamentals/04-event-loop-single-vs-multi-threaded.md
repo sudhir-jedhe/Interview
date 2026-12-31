@@ -31,8 +31,7 @@ setTimeout(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 Start
@@ -211,9 +210,6 @@ By understanding the event loop, we can better grasp how JavaScript handles conc
 In JavaScript, **callbacks**, **promises**, and **async/await** all play important roles in handling asynchronous code execution, but they interact with the **event loop** in different ways. Understanding how each of these affects the event loop is crucial for writing efficient, non-blocking JavaScript code.
 
 Let's break down how each of these works and affects the event loop.
-
-
-</details>
 
 ### 1. **Event Loop in JavaScript**
 
@@ -779,7 +775,7 @@ Why?
 
 ### **Real-world React API example**
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function UserList() {

@@ -2,8 +2,7 @@
 
 ## **5. Why should you separate Express app and server?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In an Express.js application, we should separate the application configuration from the HTTP server startup logic.
 
@@ -15,7 +14,4 @@ The main benefits are:
 - Separation of responsibilities.
 - Easier server startup and shutdown.
 - Support for different deployment environments.
-
-
-</details>
 

@@ -20,7 +20,7 @@ log(3); // t=0 (same tick)
 
 **Answer:**
 
-```
+```text
 call 1
 ```
 

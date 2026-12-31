@@ -15,3 +15,4 @@ const equals = (a, b) => Object.keys(a).every(key => a[key] === b[key]);
 
 array.some(item => equals(item, { a: 2 })); // true
 array.some(item => equals(item, { a: 4 })); // false
+```

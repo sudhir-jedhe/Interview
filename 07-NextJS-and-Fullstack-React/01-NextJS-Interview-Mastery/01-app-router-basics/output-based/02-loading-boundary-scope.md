@@ -1,6 +1,6 @@
 # Output: Which loading.js Fires?
 
-```
+```text
 app/
   dashboard/
     loading.tsx          <- "Loading dashboard shell..."

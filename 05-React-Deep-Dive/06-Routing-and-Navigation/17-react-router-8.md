@@ -173,7 +173,7 @@ Route configuration:
 
 Navigate after completing an operation, such as login or booking.
 
-```javascript
+```jsx
 import { useNavigate } from "react-router";
 
 function Login() {
@@ -427,7 +427,7 @@ function Navbar() {
 
 Used for programmatic navigation based on application logic.
 
-```javascript
+```jsx
 import { useNavigate } from "react-router";
 
 function Login() {
@@ -705,7 +705,7 @@ URL:
 
 Component:
 
-```javascript
+```jsx
 import { useSearchParams } from "react-router";
 
 function Users() {
@@ -969,7 +969,7 @@ Suppose a user is editing a banking application form and accidentally navigates 
 
 You can use `useBlocker()` in Data or Framework Mode.
 
-```javascript
+```jsx
 import { useBlocker } from "react-router";
 
 function EditProfile() {
@@ -1526,8 +1526,7 @@ Senior
 
 **Problem:** User opens `/accounts/101/transactions?page=2`. They are redirected to login. After login, redirect them to the exact original URL.
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 ```plaintext
 /login
@@ -1562,9 +1561,6 @@ Topics: useSearchParams, API integration, query caching.
 Implement a payment flow with loading, success, failure and cancellation pages. Prevent duplicate payment submissions and verify final payment status with the backend.
 
 Topics: Actions, loaders, navigation, idempotency, error handling.
-
-
-</details>
 
 ## **Let's practise: Senior React Router interview**
 

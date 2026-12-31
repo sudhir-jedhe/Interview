@@ -14,7 +14,7 @@ list.querySelector("li").click();
 
 **Answer:**
 
-```
+```text
 target: LI currentTarget: UL
 ```
 

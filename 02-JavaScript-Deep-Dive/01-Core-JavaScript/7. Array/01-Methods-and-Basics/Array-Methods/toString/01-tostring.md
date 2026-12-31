@@ -18,17 +18,13 @@ const arr = [1, 2, 3, 4];
 console.log(arr.toString());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "1,2,3,4"
 ```
 
 ***
-
-
-</details>
 
 ## String Array Example
 
@@ -44,17 +40,13 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "Apple,Banana,Orange"
 ```
 
 ***
-
-
-</details>
 
 ## Array of Objects
 
@@ -69,8 +61,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "[object Object],[object Object]"
@@ -86,9 +77,6 @@ is called on each object.
 
 ***
 
-
-</details>
-
 ## Nested Arrays
 
 ```javascript
@@ -102,8 +90,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 "1,2,3,4"
@@ -112,9 +99,6 @@ console.log(
 Notice nested arrays are flattened into the string output.
 
 ***
-
-
-</details>
 
 ## Compare with `join()`
 
@@ -168,8 +152,7 @@ console.log(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 ""
@@ -178,9 +161,6 @@ console.log(
 Empty string.
 
 ***
-
-
-</details>
 
 ## React Example
 
@@ -200,8 +180,7 @@ function Skills() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 React,TypeScript,Node.js
@@ -220,9 +199,6 @@ React, TypeScript, Node.js
 ```
 
 ***
-
-
-</details>
 
 ## Custom `toString()` for Arrays
 
@@ -820,7 +796,7 @@ console.log(
 
 Output:
 
-```javascript
+```json
 [
   {"id":1,"name":"Sudhir"},
   {"id":2,"name":"John"}

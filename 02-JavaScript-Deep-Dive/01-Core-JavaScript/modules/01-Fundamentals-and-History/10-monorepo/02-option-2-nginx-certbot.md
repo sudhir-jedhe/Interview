@@ -474,7 +474,7 @@ jobs:
 
 ## How the Automated CI Cycle Works
 
-```
+```text
 Developer pushes PR with .changeset/xyz.md
                 │
                 ▼

@@ -86,7 +86,7 @@ return {
 }
 ```
 
-```js
+```jsx
 // Usage
 function CustomTimeInput() {
 

@@ -10,15 +10,11 @@ show.call({
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 The lexical `this` (not `{ x: 10 }`).
 
 `call()` cannot change the `this` of an arrow function.
 
 ---
-
-
-</details>
 

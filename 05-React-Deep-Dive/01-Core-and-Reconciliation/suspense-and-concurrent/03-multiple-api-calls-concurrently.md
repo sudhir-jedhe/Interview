@@ -8,7 +8,7 @@ Here's how to implement this in a React component:
 
 ### Example with `Promise.all()`
 
-```javascript
+```jsx
 import React, { useEffect, useState } from 'react';
 
 const ConcurrentApiCalls = () => {
@@ -76,7 +76,7 @@ export default ConcurrentApiCalls;
 
 ### Example with `Promise.allSettled()`
 
-```javascript
+```jsx
 import React, { useEffect, useState } from 'react';
 
 const ConcurrentApiCalls = () => {

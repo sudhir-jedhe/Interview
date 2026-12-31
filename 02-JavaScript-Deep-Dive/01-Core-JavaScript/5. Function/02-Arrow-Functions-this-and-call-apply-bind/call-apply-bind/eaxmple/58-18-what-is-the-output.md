@@ -14,8 +14,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -23,7 +22,4 @@ ReferenceError
 ```
 
 ---
-
-
-</details>
 

@@ -35,3 +35,4 @@ const insertionIndexBy = (arr, n, comparatorFn) => {
 
 insertionIndexBy([{ x: 4 }, { x: 6 }], { x: 5 }, (a, b) => a.x - b.x); // 1
 insertionIndexBy([{ x: 6 }, { x: 4 }], { x: 5 }, (a, b) => b.x - a.x); // 1
+```

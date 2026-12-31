@@ -12,7 +12,7 @@
 
 2. **`robots.txt` blocking `/blog/` — high priority, actively suppressing organic search traffic the site should be getting.** Every blog post is currently uncrawlable, meaning none of them can ever be indexed or ranked, regardless of content quality. This is very likely the single biggest traffic-limiting issue on the list.
 
-   ```
+   ```text
    # remove this line entirely:
    # Disallow: /blog/
    ```

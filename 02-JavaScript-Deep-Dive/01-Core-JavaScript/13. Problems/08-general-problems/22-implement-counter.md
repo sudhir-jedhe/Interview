@@ -44,3 +44,4 @@ console.log(counterFunction()); // Output: 1 after reset
 // count() // 1
 // count() // 2
 // count() // 3
+```

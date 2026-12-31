@@ -1,4 +1,4 @@
-```js
+```jsx
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -246,7 +246,7 @@ It also removes the `reset` and `clear` boolean props. To reset or clear a contr
 
 ### **CheckboxGroup.jsx**
 
-```javascript
+```jsx
 import React, { useId, useState } from "react";
 import PropTypes from "prop-types";
 import cx from "classnames";
@@ -454,7 +454,7 @@ export default CheckboxGroup;
 
 The component manages its own selection. `defaultValue` is only used for the initial selection.
 
-```javascript
+```jsx
 function App() {
   const options = [
     { label: "I am not checked", value: "xyz" },
@@ -484,7 +484,7 @@ function App() {
 
 The parent owns the selected values. This is useful when you need to reset, clear, or submit the selection.
 
-```javascript
+```jsx
 function App() {
   const [selected, setSelected] = React.useState([
     "abc",
@@ -541,7 +541,7 @@ Avoid mixing `value` and `defaultValue` as if they have the same purpose.
 
 A checkbox group represents related choices. Using:
 
-```javascript
+```html
 <fieldset>
   <legend>Select your interests</legend>
   {/* Checkbox inputs */}
@@ -575,7 +575,7 @@ This makes resetting predictable.
 
 The example above uses native checkbox inputs to make the group self-contained and accessible. If you want to reuse your previously developed `Checkbox` component, its API should support:
 
-```javascript
+```jsx
 <Checkbox
   name={name}
   option={option}

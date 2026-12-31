@@ -602,7 +602,7 @@ Use multiple layers of protection.
 
 ### **Layer 1: Disable the Confirm button**
 
-```javascript
+```jsx
 <button
   disabled={loading}
   onClick={handleConfirm}

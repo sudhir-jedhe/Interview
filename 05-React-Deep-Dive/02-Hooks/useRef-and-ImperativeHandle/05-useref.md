@@ -943,8 +943,7 @@ A financial dashboard contains:
 
 Updating a notification should not re-render the entire dashboard.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```jsx
 const Notifications = React.memo(() => {
@@ -963,9 +962,6 @@ Use:
 - `useMemo` for expensive calculations
 - `useReducer` for complex state
 - `useRef` for mutable values that don't affect UI
-
-
-</details>
 
 ### Interview Answer
 

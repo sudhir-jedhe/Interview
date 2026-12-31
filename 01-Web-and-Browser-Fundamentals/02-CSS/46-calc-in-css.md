@@ -4,8 +4,7 @@ Below are **20 interview questions with answers, practical CSS examples, and rea
 
 ## **1. What is the difference between **`calc()`**, **`min()`**, **`max()`**, and **`clamp()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - `calc()` performs mathematical calculations using CSS values.
 - `min()` selects the smallest value.
@@ -19,15 +18,11 @@ Below are **20 interview questions with answers, practical CSS examples, and rea
 | `max()`   | Minimum boundary        | `max(16px, 3vw)`         |
 | `clamp()` | Minimum, fluid, maximum | `clamp(16px, 3vw, 32px)` |
 
-
-</details>
-
 ## **2. How would you use **`calc()`** to build a responsive dashboard with a fixed sidebar?**
 
 **Real-world scenario:** A financial dashboard has a fixed-width sidebar and a fluid main content area.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use `calc()` to subtract the sidebar width from the available viewport width.
 
@@ -50,15 +45,11 @@ I would use `calc()` to subtract the sidebar width from the available viewport w
 
 This allows the main content to occupy the remaining available width without overlapping the sidebar.
 
-
-</details>
-
 ## **3. How do you calculate the remaining height after a fixed header and footer?**
 
 **Real-world scenario:** An application has a fixed header, footer, and scrollable content section.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would subtract the header and footer heights from the viewport height.
 
@@ -86,13 +77,9 @@ For mobile browsers, I would consider `100dvh` to handle dynamic browser viewpor
 }
 ```
 
-
-</details>
-
 ## **4. How would you create a responsive grid with three equal-width columns using **`calc()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I can calculate the available width after subtracting the gaps and divide it equally between three columns.
 
@@ -118,13 +105,9 @@ For modern applications, I would generally prefer CSS Grid because it handles co
 }
 ```
 
-
-</details>
-
 ## **5. How do you center a modal using CSS calculations?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 If the modal has known dimensions, I can subtract half its height and width from the parent's center position.
 
@@ -153,17 +136,13 @@ However, for production React applications, I prefer Flexbox or Grid because the
 }
 ```
 
-
-</details>
-
 ## **6. Why are spaces important around operators in **`calc()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CSS requires whitespace around the addition and subtraction operators.
 
-```
+```text
 /* Correct */
 width: calc(100% - 20px);
 
@@ -173,13 +152,9 @@ width: calc(100%-20px);
 
 Without the required whitespace, the browser may reject the declaration.
 
-
-</details>
-
 ## **7. Can we combine different units inside **`calc()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. We can combine compatible CSS dimensions such as percentages, pixels, `rem`, `em`, `vw`, and `vh`.
 
@@ -193,13 +168,9 @@ Yes. We can combine compatible CSS dimensions such as percentages, pixels, `rem`
 
 However, multiplication and division have dimensional restrictions. For example, multiplying two lengths is not valid CSS arithmetic.
 
-
-</details>
-
 ## **8. What is the difference between **`min()`** and **`max()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `min()` selects the smallest calculated value, whereas `max()` selects the largest calculated value.
 
@@ -218,17 +189,13 @@ In this example:
 - The container never exceeds the smaller of 90% or 1200px.
 - The card padding never becomes smaller than 16px.
 
-
-</details>
-
 ## **9. How does **`clamp()`** work in responsive typography?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `clamp()` allows font sizes to scale smoothly between a minimum and maximum value.
 
-```
+```css
 h1 {
   font-size: clamp(2rem, 5vw, 4rem);
 }
@@ -238,13 +205,9 @@ The browser calculates the preferred value but prevents it from going below `2re
 
 This helps maintain readable typography across mobile, tablet, and desktop screens.
 
-
-</details>
-
 ## **10. Can you combine **`calc()`** with CSS variables?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Yes. CSS variables make calculations reusable and easier to maintain.
 
@@ -264,13 +227,9 @@ Yes. CSS variables make calculations reusable and easier to maintain.
 
 If the header height changes, I only need to update the CSS variable.
 
-
-</details>
-
 ## **11. How would you implement responsive typography without media queries?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use `clamp()` to define minimum, preferred, and maximum font sizes.
 
@@ -294,13 +253,9 @@ For accessibility, I prefer combining `rem` with viewport units in the preferred
 }
 ```
 
-
-</details>
-
 ## **12. What is the difference between **`clamp()`** and media queries?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `clamp()` is useful when a CSS property needs to scale smoothly, whereas media queries are useful when the layout structure needs to change.
 
@@ -329,15 +284,11 @@ Example using media queries:
 
 I use both together in production applications.
 
-
-</details>
-
 ## **13. How would you create a responsive card that never exceeds a maximum width?**
 
 **Real-world scenario:** A financial application displays customer investment summary cards.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use `min()` to maintain a fluid width while setting a maximum limit.
 
@@ -351,13 +302,9 @@ I would use `min()` to maintain a fluid width while setting a maximum limit.
 
 This ensures the card occupies 90% of its available width but never exceeds 400px.
 
-
-</details>
-
 ## **14. How would you ensure a card never becomes too small on mobile?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use `max()` to establish a minimum padding or dimension.
 
@@ -369,15 +316,11 @@ I would use `max()` to establish a minimum padding or dimension.
 
 This ensures that the padding remains at least 16px, even on smaller screens.
 
-
-</details>
-
 ## **15. How would you use **`clamp()`** for responsive spacing in a React component library?**
 
 **Real-world scenario:** Multiple React applications share the same design system.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would define reusable spacing tokens using CSS variables and `clamp()`.
 
@@ -396,13 +339,9 @@ I would define reusable spacing tokens using CSS variables and `clamp()`.
 
 This provides consistent spacing across components while allowing responsive scaling.
 
-
-</details>
-
 ## **16. How would you make a responsive two-column layout using **`calc()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would calculate the content width after subtracting the sidebar and gap.
 
@@ -436,13 +375,9 @@ I would calculate the content width after subtracting the sidebar and gap.
 
 For complex layouts, CSS Grid would also be a good choice.
 
-
-</details>
-
 ## **17. Does using **`calc()`** affect browser performance?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Normally, `calc()` has minimal performance impact. The browser evaluates the expression as part of CSS style and layout calculations.
 
@@ -458,15 +393,11 @@ My approach would be:
 
 I would not avoid `calc()` simply because of performance concerns.
 
-
-</details>
-
 ## **18. How would you handle responsive layouts when a sidebar expands and collapses?**
 
 **Real-world scenario:** A React financial dashboard allows users to collapse the navigation sidebar.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use CSS variables to control the sidebar width and calculate the remaining content width.
 
@@ -491,7 +422,7 @@ I would use CSS variables to control the sidebar width and calculate the remaini
 
 In React, I would manage the collapsed state and apply the appropriate class.
 
-```js
+```jsx
 function Dashboard() {
   const [collapsed, setCollapsed] = React.useState(false);
 
@@ -508,13 +439,9 @@ function Dashboard() {
 }
 ```
 
-
-</details>
-
 ## **19. What are common mistakes developers make when using **`calc()`**, **`min()`**, **`max()`**, and **`clamp()`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Some common mistakes include:
 
@@ -528,15 +455,11 @@ Some common mistakes include:
 
 I always test responsive behavior at different viewport sizes and browser zoom levels.
 
-
-</details>
-
 ## **20. How would you use all four CSS functions together in a real-world React dashboard?**
 
 **Real-world scenario:** You are developing a wealth-management dashboard with a collapsible sidebar, responsive cards, investment charts, and customer information.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use each function based on its responsibility:
 
@@ -609,9 +532,6 @@ I would use each function based on its responsibility:
 **Strong interview closing statement:**
 
 "I use these CSS functions to build fluid and maintainable layouts rather than relying on multiple fixed dimensions and media queries. In an enterprise React application, I combine them with CSS variables, Flexbox, Grid, and reusable design tokens. My priority is responsive behavior, accessibility, consistency, and maintainability."
-
-
-</details>
 
 ## **Quick revision: 10 important points**
 
@@ -897,7 +817,7 @@ React + CSS solution
 
 **Dashboard.jsx**
 
-```js
+```jsx
 import React, { useState } from "react";
 import "./Dashboard.css";
 
@@ -1058,8 +978,7 @@ These questions focus on practical decisions you would make while building enter
 
 ## **1. Why would you choose CSS Grid over **`calc()`** for a responsive dashboard?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would choose CSS Grid when I need to manage complex two-dimensional layouts involving rows, columns, gaps, and responsive resizing.
 
@@ -1107,9 +1026,6 @@ I would choose CSS Grid when I need to manage complex two-dimensional layouts in
 
 **Senior-level conclusion:** I don't consider Grid and `calc()` competitors. I use Grid for layout structure and `calc()` when an actual mathematical calculation is required.
 
-
-</details>
-
 ## **2. What happens if the sidebar width changes dynamically?**
 
 **Real-world scenario:** A dashboard sidebar has expanded and collapsed states.
@@ -1118,8 +1034,7 @@ I would choose CSS Grid when I need to manage complex two-dimensional layouts in
 - Collapsed: 70px.
 - Main content should automatically adjust.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use CSS custom properties to manage sidebar width dynamically.
 
@@ -1139,7 +1054,7 @@ I would use CSS custom properties to manage sidebar width dynamically.
 
 React implementation:
 
-```js
+```jsx
 import { useState } from "react";
 
 function Dashboard() {
@@ -1173,15 +1088,11 @@ I keep the sidebar width in a CSS variable rather than hardcoding it in multiple
 
 This approach makes the layout reusable and maintainable.
 
-
-</details>
-
 ## **3. How would you prevent horizontal scrolling when the main content contains a large table?**
 
 **Real-world scenario:** A banking dashboard displays thousands of transaction records with multiple columns.
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would first identify whether horizontal scrolling is caused by the entire page or by the table itself.
 
@@ -1229,13 +1140,9 @@ A wide table can therefore force the main content beyond the available width.
 
 **Interview conclusion:** I prefer containing horizontal scrolling within the table rather than allowing the entire dashboard to scroll horizontally.
 
-
-</details>
-
 ## **4. What is the difference between **`100vh`** and **`100dvh`**?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Both units represent viewport height, but they behave differently on mobile browsers.
 
@@ -1265,13 +1172,9 @@ The first declaration acts as a fallback, while browsers supporting `100dvh` use
 
 **Senior-level conclusion:** I use `100dvh` for layouts that need to track the dynamic mobile viewport, with a fallback for older browser support.
 
-
-</details>
-
 ## **5. Why is **`minmax(0, 1fr)`** useful in CSS Grid?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 `minmax(0, 1fr)` tells the browser that a grid column can shrink to zero and otherwise occupy an equal share of the available space.
 
@@ -1305,13 +1208,9 @@ Here:
 
 I would use `minmax(0, 1fr)` to prevent content from unnecessarily expanding the main grid column.
 
-
-</details>
-
 ## **6. How would you implement a collapsible sidebar without causing unnecessary React re-renders?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 First, I would clarify that updating React state necessarily causes the component that owns that state to render again. The goal is not to eliminate the necessary render but to prevent unrelated components from rendering unnecessarily.
 
@@ -1325,7 +1224,7 @@ My approach would be:
 
 **Example:**
 
-```js
+```jsx
 import React, { useState, useCallback } from "react";
 
 const Sidebar = React.memo(function Sidebar({
@@ -1390,18 +1289,11 @@ CSS:
 
 I would use React DevTools Profiler to verify whether memoization is actually needed instead of adding `useMemo` and `useCallback` everywhere.
 
-
-</details>
-
 ## **7. How would you test responsive layouts across different screen sizes?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would use a combination of browser testing, automated tests, and visual regression testing.
-
-
-</details>
 
 ### **Step 1: Test different viewport sizes**
 

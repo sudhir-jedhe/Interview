@@ -29,6 +29,8 @@ Promise.resolve(1)
   .catch(() => 2)
   .then(x => console.log(x));
 ```
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 `2` — `.catch()` returns a resolved Promise with `2`, so the chain continues into the next `.then()`.
-</details>
+

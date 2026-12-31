@@ -2,7 +2,7 @@
 
 Applies specification-defined conversion rules when types differ.
 
-```
+```text
 5 == "5"; // true
 10 == 10; // true
 ```
@@ -34,7 +34,7 @@ Its important rules:
 
 ### **Examples**
 
-```
+```js
 // Number vs String
 5 === "5"; // false
 
@@ -109,7 +109,7 @@ This is a conceptual flow, not the complete normative algorithm. The specificati
 
 ### **A. Number vs String**
 
-```
+```js
 console.log(5 == "5");
 // true
 
@@ -122,7 +122,7 @@ console.log(10 == "hello");
 
 The string is converted to a number.
 
-```
+```text
 Number("5");     // 5
 Number("hello"); // NaN
 Number("");      // 0
@@ -132,7 +132,7 @@ Number("");      // 0
 
 Boolean operands are converted to numbers during abstract equality comparison.
 
-```
+```js
 console.log(true == 1);
 // true
 
@@ -156,7 +156,7 @@ Remember:
 
 This is a special rule.
 
-```
+```js
 console.log(null == undefined);
 // true
 
@@ -181,7 +181,7 @@ For ordinary objects, the default conversion process generally tries:
 1. `Symbol.toPrimitive`, if defined.
 2. Otherwise, `valueOf()` and `toString()` according to the conversion hint.
 
-```
+```js
 console.log([1, 2] == "1,2");
 // true
 
@@ -194,7 +194,7 @@ console.log({} == "[object Object]");
 
 Why?
 
-```
+```text
 [].toString(); // ""
 Number("");    // 0
 
@@ -209,7 +209,7 @@ Number("");    // 0
 
 Result: true
 
-```
+```js
 console.log([] == ![]);
 // true
 ```
@@ -229,14 +229,14 @@ Step-by-step:
 
 Result: true
 
-```
+```js
 console.log([] == 0);
 // true
 ```
 
 Conversion:
 
-```
+```text
 [] == 0
 "" == 0
 0 == 0
@@ -245,7 +245,7 @@ true
 
 ### **Case 3: **`[0] == false`** vs **`[1, 2] == false`
 
-```
+```js
 console.log([0] == false);
 // true
 
@@ -255,7 +255,7 @@ console.log([1, 2] == false);
 
 Explanation:
 
-```
+```text
 // First expression
 [0].toString();     // "0"
 Number("0");        // 0
@@ -271,7 +271,7 @@ NaN == 0;           // false
 
 This example requires care because parsing depends on the syntactic context.
 
-```
+```js
 console.log([] + {});
 // "[object Object]"
 
@@ -283,13 +283,13 @@ In an expression context, `{}` is an object literal.
 
 But in a statement context:
 
-```
+```text
 {} + [];
 ```
 
 The leading `{}` can be parsed as an empty block, followed by unary plus applied to the array:
 
-```
+```text
 +[];
 // 0
 ```
@@ -304,7 +304,7 @@ Both `==` and `===` compare two objects by identity when both operands are objec
 
 They do not compare their contents.
 
-```
+```js
 const first = [1, 2, 3];
 const second = [1, 2, 3];
 
@@ -329,7 +329,7 @@ For deep equality, use an appropriate deep comparison implementation or library 
 
 ### **An important exception: Object compared with primitive**
 
-```
+```js
 console.log([] == "");
 // true
 
@@ -365,7 +365,7 @@ There are three useful groups to remember:
 
 **Group 1: Numerically equivalent falsy values**
 
-```
+```text
 false == 0;  // true
 0 == "";     // true
 0n == false; // true
@@ -374,7 +374,7 @@ false == 0;  // true
 
 **Group 2: Nullish values**
 
-```
+```text
 null == undefined; // true
 null == 0;         // false
 null == false;     // false
@@ -382,14 +382,14 @@ null == false;     // false
 
 **Group 3: NaN**
 
-```
+```text
 NaN == NaN;  // false
 NaN === NaN; // false
 ```
 
 ### **Surprisingly truthy values**
 
-```
+```text
 Boolean([]);                  // true
 Boolean({});                  // true
 Boolean("0");                 // true
@@ -418,7 +418,7 @@ It is useful when you need to distinguish positive and negative zero or correctl
 | `5 === 5`             | `true`  |
 | `Object.is(5, 5)`     | `true`  |
 
-```
+```js
 console.log(NaN === NaN);
 // false
 
@@ -445,7 +445,7 @@ React uses `Object.is` for certain equality checks, including:
 
 Example:
 
-```
+```jsx
 import { useState } from "react";
 
 function Counter() {
@@ -469,7 +469,7 @@ If you set state to the same value according to `Object.is`, React can skip an u
 
 You can use loose equality to check for both `null` and `undefined`.
 
-```
+```js
 const value = null;
 
 if (value == null) {
@@ -479,7 +479,7 @@ if (value == null) {
 
 This is equivalent to:
 
-```
+```js
 if (value === null || value === undefined) {
   console.log("Value is missing");
 }
@@ -487,7 +487,7 @@ if (value === null || value === undefined) {
 
 It does not match other falsy values:
 
-```
+```text
 0 == null;      // false
 false == null;  // false
 "" == null;     // false
@@ -501,7 +501,7 @@ This is a legitimate and commonly recognized use of `==`, provided the intention
 
 Suppose an API returns:
 
-```
+```js
 const response = {
   userId: 101,
   name: "John",
@@ -512,7 +512,7 @@ const response = {
 
 Incorrect:
 
-```
+```js
 if (!response.age) {
   console.log("Age is missing");
 }
@@ -522,7 +522,7 @@ This incorrectly treats `0` as missing.
 
 Better:
 
-```
+```js
 if (response.age == null) {
   console.log("Age is missing");
 }
@@ -530,7 +530,7 @@ if (response.age == null) {
 
 Or use strict checks:
 
-```
+```js
 if (
   response.age === null ||
   response.age === undefined
@@ -541,7 +541,7 @@ if (
 
 ### **Example 2: Default values in React**
 
-```
+```js
 function Employee({ name, experience }) {
   const displayName = name ?? "Unknown";
   const displayExperience = experience ?? 0;
@@ -559,7 +559,7 @@ Using `??` preserves valid values such as `0`, `false`, and `""`.
 
 ### **Example 3: Form validation**
 
-```
+```js
 function validateAmount(amount) {
   if (amount == null) {
     return "Amount is required";

@@ -18,3 +18,4 @@ function findElementsByStyle(property, value) {
 // Example usage:
 const redElements = findElementsByStyle('color', 'red');
 console.log(redElements);
+```

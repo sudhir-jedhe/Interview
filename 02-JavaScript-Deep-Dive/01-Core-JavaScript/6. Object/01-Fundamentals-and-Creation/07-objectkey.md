@@ -62,15 +62,11 @@ console.log(obj.name);             // Log the value of obj.name
 
    Now when you log `obj.name`, JavaScript will look for the `name` property on the `obj`. The key `"name"` exists in the object, and its value is now `"react"`.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 react
 ```
-
-
-</details>
 
 ### Why does this happen?
 

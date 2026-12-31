@@ -16,9 +16,7 @@ console.log(numb);
 3. ""
 4. 0
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. undefined
-
-</details>
 

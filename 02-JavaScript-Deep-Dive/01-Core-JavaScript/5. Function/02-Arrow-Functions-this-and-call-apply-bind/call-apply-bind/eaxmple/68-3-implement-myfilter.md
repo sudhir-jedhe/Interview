@@ -8,7 +8,7 @@ Unlike `map()`, the result does not preserve the original indexes or length.
 
 ### **Implementation**
 
-```
+```js
 Array.prototype.myFilter = function (callback, thisArg) {
   if (this == null) {
     throw new TypeError("Cannot filter null or undefined");
@@ -39,7 +39,7 @@ Array.prototype.myFilter = function (callback, thisArg) {
 
 ### **Example 1: Filter even numbers**
 
-```
+```js
 const numbers = [1, 2, 3, 4, 5, 6];
 
 const result = numbers.myFilter(number => number % 2 === 0);
@@ -50,7 +50,7 @@ console.log(result);
 
 ### **Example 2: Filter employees**
 
-```
+```js
 const employees = [
   { name: "Alex", salary: 50000, active: true },
   { name: "John", salary: 30000, active: false },
@@ -70,7 +70,7 @@ console.log(result);
 
 ### **Example 3: **`thisArg`
 
-```
+```js
 const config = {
   minimumSalary: 40000
 };
@@ -93,7 +93,7 @@ console.log(result);
 
 ### **Test 1: Sparse arrays**
 
-```
+```js
 const numbers = [1, , 3, , 5];
 
 const result = numbers.myFilter(value => true);
@@ -106,7 +106,7 @@ Unlike `map()`, `filter()` produces a compact array containing only the accepted
 
 ### **Test 2: Callback returns non-boolean values**
 
-```
+```js
 const values = [0, 1, "", "hello", null, 10];
 
 const result = values.myFilter(value => value);
@@ -119,7 +119,7 @@ The callback result is converted to a boolean condition. It does not have to ret
 
 ### **Test 3: Modifying the original array**
 
-```
+```js
 const numbers = [1, 2, 3];
 
 const result = numbers.myFilter((value, index, array) => {
@@ -141,7 +141,7 @@ Again, the original length is captured before iteration.
 
 ### `map()`** vs **`filter()`** — important difference**
 
-```
+```js
 const numbers = [1, 2, 3, 4];
 
 const mapped = numbers.map(value => value > 2);

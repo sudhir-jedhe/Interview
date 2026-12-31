@@ -221,65 +221,49 @@ Here are **React Web Vitals interview questions** ranging from beginner to advan
 
 ### 1. What are Web Vitals?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Web Vitals are metrics introduced by Google to measure real-world user experience on a website, focusing on loading performance, responsiveness, and visual stability.
-
-
-</details>
 
 ---
 
 ### 2. What are the three Core Web Vitals?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - **LCP (Largest Contentful Paint)** – Loading performance
 - **INP (Interaction to Next Paint)** – Responsiveness (replaced FID)
 - **CLS (Cumulative Layout Shift)** – Visual stability
 
-
-</details>
-
 ---
 
 ### 3. What is Largest Contentful Paint (LCP)?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 LCP measures how long it takes for the largest visible content element (image, text block, video poster) to render.
 
 **Good:** ≤ 2.5 seconds
 
-
-</details>
-
 ---
 
 ### 4. What is Interaction to Next Paint (INP)?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 INP measures the time between a user interaction (click, tap, key press) and the next visual update on the screen.
 
 **Good:** ≤ 200 ms
 
-
-</details>
-
 ---
 
 ### 5. What is Cumulative Layout Shift (CLS)?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 CLS measures unexpected layout movements during page loading.
 
 **Good:** ≤ 0.1
-
-
-</details>
 
 ---
 
@@ -287,8 +271,7 @@ CLS measures unexpected layout movements during page loading.
 
 ### 6. How can React applications suffer from poor LCP?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Large bundle sizes
 - Heavy images
@@ -296,15 +279,11 @@ CLS measures unexpected layout movements during page loading.
 - Slow API calls
 - Client-side rendering delays
 
-
-</details>
-
 ---
 
 ### 7. How can you improve LCP in React?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Code splitting with `React.lazy()`
 - Image optimization
@@ -318,14 +297,11 @@ Example:
 const Dashboard = React.lazy(() => import("./Dashboard"));
 ```
 
-
-</details>
-
 ---
 
 ### 8. How can React cause high INP?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 When:
 
@@ -333,15 +309,11 @@ When:
 - Expensive calculations occur on click events
 - Heavy state updates block the main thread
 
-
-</details>
-
 ---
 
 ### 9. How do you improve INP in React?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Use `React.memo`
 - Use `useMemo`
@@ -349,22 +321,15 @@ When:
 - Split large state updates
 - Virtualize large lists
 
-
-</details>
-
 ---
 
 ### 10. What React feature helps prevent unnecessary re-renders?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```jsx
 export default React.memo(UserCard);
 ```
-
-
-</details>
 
 ---
 
@@ -374,8 +339,7 @@ export default React.memo(UserCard);
 
 Your React dashboard loads in 7 seconds and Lighthouse reports poor LCP. What would you investigate?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 - Bundle size
 - Large images
@@ -383,21 +347,15 @@ Your React dashboard loads in 7 seconds and Lighthouse reports poor LCP. What wo
 - Render-blocking resources
 - Unused JavaScript
 
-
-</details>
-
 ---
 
 ### 12. Scenario
 
 Users report button clicks feel slow. Which Web Vital is affected?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 **INP (Interaction to Next Paint)**
-
-
-</details>
 
 ---
 
@@ -405,12 +363,9 @@ Users report button clicks feel slow. Which Web Vital is affected?
 
 A banner appears after page load and pushes content downward. Which metric is impacted?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 **CLS**
-
-
-</details>
 
 ---
 
@@ -418,7 +373,7 @@ A banner appears after page load and pushes content downward. Which metric is im
 
 You fetch 10,000 records and render them in a table. Scrolling becomes sluggish. How would you optimize?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 Use virtualization libraries:
 
@@ -427,17 +382,13 @@ react - window;
 react - virtualized;
 ```
 
-
-</details>
-
 ---
 
 ### 15. Scenario
 
 A search box updates a large product list on every keystroke. Typing feels delayed. How can React 18 help?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```jsx
 const deferredValue = useDeferredValue(searchTerm);
@@ -451,17 +402,13 @@ startTransition(() => {
 });
 ```
 
-
-</details>
-
 ---
 
 ## Advanced Questions
 
 ### 16. What is the difference between LCP and FCP?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 | Metric | Meaning                 |
 | ------ | ----------------------- |
@@ -470,15 +417,11 @@ startTransition(() => {
 
 LCP better reflects actual user experience.
 
-
-</details>
-
 ---
 
 ### 17. How do you measure Web Vitals in React?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Using the `web-vitals` package:
 
@@ -490,14 +433,11 @@ onCLS(console.log);
 onINP(console.log);
 ```
 
-
-</details>
-
 ---
 
 ### 18. How does code splitting improve Web Vitals?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 It reduces the initial JavaScript downloaded and executed, improving:
 
@@ -505,25 +445,19 @@ It reduces the initial JavaScript downloaded and executed, improving:
 - INP
 - Time to Interactive
 
-
-</details>
-
 ---
 
 ### 19. Why can excessive Context API usage hurt Web Vitals?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 When context values change, all consumers re-render, increasing rendering work and potentially degrading INP.
-
-
-</details>
 
 ---
 
 ### 20. How can SSR improve Web Vitals?
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
 SSR sends pre-rendered HTML from the server, helping:
 
@@ -535,9 +469,6 @@ Frameworks:
 
 - [Next.js](https://nextjs.org?utm_source=chatgpt.com)
 - [Remix](https://remix.run?utm_source=chatgpt.com)
-
-
-</details>
 
 ---
 
@@ -553,8 +484,7 @@ A React e-commerce page has:
 
 What improvements would you suggest?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 **For LCP**
 
@@ -576,17 +506,13 @@ What improvements would you suggest?
 - Reserve ad space
 - Avoid dynamically inserting content above existing content
 
-
-</details>
-
 ---
 
 ## Frequently Asked Senior Follow-Up
 
 ### "How would you monitor Web Vitals in production?"
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Send metrics to analytics:
 
@@ -604,6 +530,4 @@ Common tools:
 - [Sentry Performance](https://sentry.io/product/performance-monitoring/?utm_source=chatgpt.com)
 
 These scenario-based questions are commonly asked in React interviews for developers with 3–10+ years of experience because they test both React optimization skills and real-world performance troubleshooting.
-
-</details>
 

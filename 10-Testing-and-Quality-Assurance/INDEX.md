@@ -8,14 +8,14 @@
 | Module | Notes | With Code | Coverage |
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
-| [01-QA](01-QA/) | 3 | 0 | 0% |
-| [02-Testing](02-Testing/) | 91 | 15 | 16% |
+| [01-QA](01-QA/README.md) | 3 | 0 | 0% |
+| [02-Testing](02-Testing/README.md) | 91 | 15 | 16% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
-| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 62 | Testing & Quality Assurance — Quick Cheat Sheet |
+| `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 63 | Testing & Quality Assurance — Quick Cheat Sheet |
 | `01-QA` | [01-qa-interview.md](01-QA/01-qa-interview.md) | — | 127 | 1. What does quality mean to you as a QA engineer? |
 | `01-QA` | [01-interview.md](01-QA/Playwright/01-interview.md) | — | 756 | interview |
 | `01-QA` | [README.md](01-QA/README.md) | — | 18 | Study Guide: 01-QA |
@@ -28,7 +28,7 @@
 | `02-Testing` | [03-solution-3-using-helper-functions-tobe-and.md](02-Testing/04-testingcustomexpect/03-solution-3-using-helper-functions-tobe-and.md) | ✅ | 102 | Solution 3: Using Helper Functions (toBe and notToBe) |
 | `02-Testing` | [README.md](02-Testing/04-testingcustomexpect/README.md) | — | 12 | 04-testingcustomexpect — Multiple Solutions (3 Approaches) |
 | `02-Testing` | [05-how-tro-test-api-in-front-end.md](02-Testing/05-how-tro-test-api-in-front-end.md) | ✅ | 221 | 1. Unit Testing API Calls |
-| `02-Testing` | [06-cypress.md](02-Testing/06-cypress.md) | ✅ | 233 | 1. What is Cypress, and how does it work with React? |
+| `02-Testing` | [06-cypress.md](02-Testing/06-cypress.md) | ✅ | 201 | 1. What is Cypress, and how does it work with React? |
 | `02-Testing` | [07-what-if-ai-questions-become-more-important-than-react.md](02-Testing/07-what-if-ai-questions-become-more-important-than-react.md) | ✅ | 169 | 1. How do you use AI while coding? |
 | `02-Testing` | [08-function-testing.md](02-Testing/08-function-testing.md) | ✅ | 433 | 1. What exactly do we test on an individual button? |
 | `02-Testing` | [00-problem-statement.md](02-Testing/09-unit-testing-in-javascript-intervie/00-problem-statement.md) | ✅ | 520 | Q1 & Q19: How to unit test an object with database queries / Strategy for database-driven  |

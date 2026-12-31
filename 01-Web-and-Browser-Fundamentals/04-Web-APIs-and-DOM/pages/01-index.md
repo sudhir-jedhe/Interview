@@ -1,4 +1,4 @@
-```js
+```jsx
 import Image from "next/image";
 import { Cards, Card } from "nextra/components";
 

@@ -16,9 +16,7 @@
 3. [ 'bar', 'john' ] [ 'bar', 'john' ] [ 'bar', 'john' ]
 4. [ 'bar', 'john' ] [] []
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 'bar', 'john' ] [] [ 'foo' ]
-
-</details>
 

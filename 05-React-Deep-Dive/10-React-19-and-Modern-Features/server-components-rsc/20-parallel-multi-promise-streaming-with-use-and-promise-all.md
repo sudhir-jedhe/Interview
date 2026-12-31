@@ -6,7 +6,7 @@ This pattern is ideal when datasets are interdependent and displaying partial da
 
 ### Architecture & Data Flow
 
-```
+```text
 [Server Component (RSC)]
      │
      ├── 1. Fires multiple fetches in parallel (non-blocking):

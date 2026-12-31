@@ -14,7 +14,7 @@ console.log('end');
 
 **Answer:**
 
-```
+```text
 start
 end
 microtask 1

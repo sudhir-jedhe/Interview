@@ -14,7 +14,7 @@ Here’s how you can build an accessible custom dropdown component in React.
 
 #### **1. Create a Dropdown Component**
 
-```js
+```jsx
 import React, { useState, useRef, useEffect } from 'react';
 
 const AccessibleDropdown = ({ options, label }) => {

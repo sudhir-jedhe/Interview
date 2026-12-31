@@ -520,7 +520,7 @@ Instead of splitting a frontend, backend, shared utilities, and design system in
 
 ### Monorepo vs. Multi-Repo (Polyrepo)
 
-```
+```text
 Multi-Repo Setup:             Monorepo Setup:
 ├── repo-frontend/            my-org-monorepo/
 ├── repo-backend/             ├── apps/
@@ -563,7 +563,7 @@ Modern monorepos rely on workspace managers and build systems to keep build time
 
 Here is how a typical modern full-stack monorepo looks using **pnpm workspaces** or **Turborepo**:
 
-```
+```text
 my-monorepo/
 ├── apps/
 │   ├── web/                 # Next.js frontend
@@ -820,7 +820,7 @@ Here is a step-by-step walkthrough to set up shared TypeScript and ESLint config
 
 Your file structure will look like this:
 
-```
+```text
 my-monorepo/
 ├── packages/
 │   ├── tsconfig/           # Shared TypeScript configs

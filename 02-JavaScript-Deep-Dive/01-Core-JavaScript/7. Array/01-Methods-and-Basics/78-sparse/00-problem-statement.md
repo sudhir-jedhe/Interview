@@ -22,7 +22,7 @@ arr.forEach((i) => console.log(i));
 
 **Output**:
 
-```
+```text
 1
 2
 ```
@@ -39,7 +39,7 @@ console.log(arr.map((i) => i * 2));
 
 **Output**:
 
-```
+```text
 [2, <2 empty items>, 4]
 ```
 
@@ -57,7 +57,7 @@ for (const i of arr) {
 
 **Output**:
 
-```
+```text
 1
 2
 ```
@@ -74,7 +74,7 @@ console.log([...arr]);
 
 **Output**:
 
-```
+```text
 [1, <2 empty items>, 2]
 ```
 

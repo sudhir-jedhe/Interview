@@ -137,15 +137,11 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
-
-
-</details>
 
 ### Why?
 
@@ -183,15 +179,11 @@ var a = 10;
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
-
-
-</details>
 
 ### Why?
 
@@ -221,15 +213,11 @@ function demo(a = b, b = 10) {
 demo();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
-
-
-</details>
 
 ### Why?
 
@@ -263,15 +251,11 @@ function demo(b = 10, a = b) {
 console.log(demo());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [10, 10];
 ```
-
-
-</details>
 
 ### Why?
 
@@ -295,8 +279,7 @@ function test(x = x) {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -328,9 +311,6 @@ The parameter `x` shadows the outer `x`.
 
 ---
 
-
-</details>
-
 # Class TDZ
 
 ```javascript
@@ -343,8 +323,7 @@ class User {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -364,9 +343,6 @@ ReferenceError
 
 ---
 
-
-</details>
-
 # TDZ in Real React Bugs
 
 ## React Bug #1
@@ -381,8 +357,7 @@ function UserList() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -390,9 +365,6 @@ Cannot access
 'fetchUsers'
 before initialization
 ```
-
-
-</details>
 
 ### Why?
 
@@ -428,8 +400,7 @@ function Dashboard() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -444,9 +415,6 @@ used before initialization
 
 ---
 
-
-</details>
-
 ## React Bug #3
 
 ```jsx
@@ -457,8 +425,7 @@ const createTheme = () => ({
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -478,9 +445,6 @@ const createTheme = () => {};
 
 ---
 
-
-</details>
-
 # TDZ + Closures
 
 ## Example 1
@@ -499,15 +463,11 @@ function createCounter() {
 
 Will this throw?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 ```text
 No
 ```
-
-
-</details>
 
 ### Why?
 
@@ -549,15 +509,11 @@ function createCounter() {
 createCounter();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
-
-
-</details>
 
 ### Why?
 
@@ -587,8 +543,7 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -599,9 +554,6 @@ The closure is created successfully.
 The problem occurs because it executes before `config` initialization.
 
 ---
-
-
-</details>
 
 # Architect-Level Question
 
@@ -617,15 +569,11 @@ function Profile(name = user) {
 console.log(Profile());
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Sudhir
 ```
-
-
-</details>
 
 ### Why?
 
@@ -1039,14 +987,13 @@ There are several important interview traps in this material.
 
 Consider:
 
-```
+```js
 let value = value + 10;
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 ReferenceError
 ```
 
@@ -1060,14 +1007,11 @@ Why?
 
 The binding becomes initialized only after its initializer has been evaluated successfully.
 
-
-</details>
-
 ### **Correction 2: Your **`useEffect`** example does not throw a TDZ error**
 
 Your example:
 
-```
+```js
 function App() {
   useEffect(() => {
     loadData();
@@ -1090,7 +1034,7 @@ Why?
 
 Compare this with:
 
-```
+```jsx
 function App() {
   useEffect(() => {
     loadData();
@@ -1112,7 +1056,7 @@ Here, `loadData()` executes immediately while the binding is still in TDZ.
 
 ### **Correction 3: The **`useQuery`** example depends on when the callback is evaluated**
 
-```
+```js
 function Users() {
   const query = useQuery({
     queryFn: fetchUsers,
@@ -1132,7 +1076,7 @@ The expression `fetchUsers` is evaluated immediately when the options object is 
 
 Correct:
 
-```
+```js
 function Users() {
   const fetchUsers = async () => {
     return api.getUsers();
@@ -1150,7 +1094,7 @@ function Users() {
 
 Your example:
 
-```
+```js
 function createCounter() {
   return function () {
     return count;
@@ -1164,7 +1108,7 @@ The `let count = 0` statement is never executed because the function returns fir
 
 Therefore:
 
-```
+```js
 const counter = createCounter();
 
 console.log(counter()); // ReferenceError
@@ -1174,7 +1118,7 @@ The closure captures the binding, but that binding was never initialized.
 
 A correct version:
 
-```
+```js
 function createCounter() {
   let count = 0;
 
@@ -1196,7 +1140,7 @@ Common interview scenarios for senior React developers
 
 ### **Scenario 1: useEffect and function declaration**
 
-```
+```jsx
 function Dashboard() {
   useEffect(() => {
     loadData();
@@ -1210,21 +1154,17 @@ function Dashboard() {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Data loaded
 ```
 
 A function declaration is initialized during scope setup and can normally be called before its textual declaration.
 
-
-</details>
-
 ### **Scenario 2: useEffect and const arrow function**
 
-```
+```jsx
 function Dashboard() {
   useEffect(() => {
     loadData();
@@ -1238,21 +1178,17 @@ function Dashboard() {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Data loaded
 ```
 
 This also works because the effect callback executes after the component's render has completed.
 
-
-</details>
-
 ### **Scenario 3: useMemo**
 
-```
+```jsx
 function App() {
   const config = useMemo(
     () => createConfig(),
@@ -1267,10 +1203,9 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 ReferenceError
 ```
 
@@ -1280,7 +1215,7 @@ Why?
 
 Correct:
 
-```
+```jsx
 function App() {
   const createConfig = () => ({
     theme: "dark",
@@ -1295,12 +1230,9 @@ function App() {
 }
 ```
 
-
-</details>
-
 ### **Scenario 4: useCallback**
 
-```
+```jsx
 function App() {
   const handler = useCallback(() => {
     console.log(userId);
@@ -1318,7 +1250,7 @@ The callback is created during rendering, but its body executes later.
 
 ### **Scenario 5: Hook dependency array**
 
-```
+```jsx
 function App() {
   const result = useMemo(() => userId * 2, [userId]);
 
@@ -1328,10 +1260,9 @@ function App() {
 }
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 ReferenceError
 ```
 
@@ -1339,7 +1270,7 @@ Both the calculation expression and dependency array are evaluated during render
 
 Correct:
 
-```
+```jsx
 function App() {
   const userId = 10;
 
@@ -1352,14 +1283,11 @@ function App() {
 }
 ```
 
-
-</details>
-
 ## **3. Advanced JavaScript interview questions**
 
 ### **Question 1: What is the output?**
 
-```
+```js
 let value = 100;
 
 function test() {
@@ -1377,7 +1305,7 @@ The local `value` shadows the global `value` from the beginning of the function'
 
 ### **Question 2: What is the output?**
 
-```
+```js
 function test() {
   const getValue = () => value;
 
@@ -1397,7 +1325,7 @@ The closure accesses the same lexical binding, not a snapshot of the original va
 
 ### **Question 3: What is the output?**
 
-```
+```js
 let user = "Global";
 
 function test(name = user) {
@@ -1414,7 +1342,7 @@ Default parameter initializers are evaluated in the parameter environment before
 
 ### **Question 4: What is the output?**
 
-```
+```js
 const result = (() => {
   console.log(value);
 
@@ -1432,7 +1360,7 @@ Answer: undefined, then 10
 
 ### **Question 5: What is the output?**
 
-```
+```js
 {
   const print = () => console.log(message);
 
@@ -1464,7 +1392,7 @@ I would specifically inspect:
 
 For example:
 
-```
+```js
 // Previously
 function createConfig() {
   return { theme: "dark" };

@@ -14,7 +14,7 @@ Let’s create a React component where a dropdown closes if the user clicks outs
 
 #### 1. **Creating a ClickawayDropdown Component**
 
-```javascript
+```jsx
 import React, { useState, useEffect, useRef } from "react";
 
 // ClickawayDropdown component
@@ -195,7 +195,7 @@ If you prefer not to implement this from scratch, you can use a third-party libr
 
 2. Use it in your component:
 
-   ```javascript
+   ```jsx
    import React, { useState } from "react";
    import ClickAwayListener from "react-clickaway-listener";
 
@@ -288,7 +288,7 @@ This version includes:
 - Disabled options.
 - Stable option values.
 
-```javascript
+```jsx
 import React, {
   useState,
   useRef,
@@ -620,7 +620,7 @@ Each dropdown should have its own outside-click boundary. A shared overlay or ce
 
 Example:
 
-```javascript
+```html
 <div ref={dropdownRef}>
   <DropdownHeader />
   <SearchInput />

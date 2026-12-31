@@ -49,7 +49,7 @@ export const store = configureStore({
 
 ### 2. Counter Component (`CounterAppReduxToolkit.jsx`)
 
-```javascript
+```jsx
 import React, { useState } from 'react';
 import { Provider, useSelector, useDispatch } from 'react-redux';
 import {

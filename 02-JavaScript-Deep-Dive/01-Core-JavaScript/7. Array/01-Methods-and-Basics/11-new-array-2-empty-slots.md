@@ -35,17 +35,13 @@ arr.forEach((item, index) => {
    - `forEach` will iterate over each element in the array, but it **skips over empty slots** in sparse arrays. Index is must. If not initalize so no index created
    - Since your array is sparse (created with `new Array(2)`), `forEach` will not execute for the empty slots.
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 [ <2 empty slots> ]
 ```
 
 You will **not** see "Hi" printed in the console because `forEach` skips sparse elements. If you want to ensure that "Hi" is printed for each index in the array, you can either use a **traditional for loop** or fill the array with actual values:
-
-
-</details>
 
 ### Example with Filled Array
 
@@ -59,17 +55,13 @@ arr.forEach(item => {
 });
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```js
 [0, 0]
 Hi
 Hi
 ```
-
-
-</details>
 
 ### Summary
 

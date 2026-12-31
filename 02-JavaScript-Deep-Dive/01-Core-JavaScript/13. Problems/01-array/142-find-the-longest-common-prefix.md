@@ -86,3 +86,4 @@ console.log(longestCommonPrefix(["flower","flow","flight"]));
 
 Output:
 "f1"
+```

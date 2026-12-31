@@ -70,3 +70,4 @@ function retrieveRemoved(ele) {
 }
 let removed = array.filter(retrieveRemoved);
 console.log("The removed elements are: " + removed);
+```

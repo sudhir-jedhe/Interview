@@ -21,8 +21,7 @@ console.log(mySet.size);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -30,9 +29,6 @@ console.log(mySet.size);
 ```
 
 * **Explanation:** A `Set` stores only unique values. It uses the `SameValueZero` algorithm to check for equality. Primitive values like `1` are identical, so the second `1` is ignored. However, the two object literals `{ id: 1 }` are created at different memory addresses. Because they do not share the same reference, the Set treats them as two completely distinct items.
-
-
-</details>
 
 ---
 
@@ -54,8 +50,7 @@ console.log(map.size);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "Second"
@@ -68,9 +63,6 @@ console.log(map.size);
 1. Unlike the strict equality operator (`===`), which evaluates `NaN === NaN` as `false`, Maps use `SameValueZero` for key comparison. This means a Map correctly recognizes `NaN` as being equal to itself. The second `set(NaN)` overwrites the first one.
 2. Unlike standard JavaScript Objects (which stringify all keys), Maps preserve the type of their keys. `"1"` (String) and `1` (Number) are treated as two separate keys.
 3. The final keys are `NaN`, `"1"`, and `1`, making the size `3`.
-
-
-</details>
 
 ---
 
@@ -94,8 +86,7 @@ try {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 TypeError Caught
@@ -103,9 +94,6 @@ TypeError Caught
 ```
 
 * **Explanation:** A `WeakMap` is heavily restricted to allow for automatic Garbage Collection. **Its keys must be objects (or non-registered Symbols in ES2023+)**. You absolutely cannot use primitive values like strings, numbers, or booleans as keys. When `weakMap.set("key", ...)` executes, it throws a `TypeError`.
-
-
-</details>
 
 ---
 
@@ -129,8 +117,7 @@ console.log(iterator.next(6).value);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -144,9 +131,6 @@ console.log(iterator.next(6).value);
 1. `next()` starts execution. It pauses at the first yield and outputs `10`.
 2. `next(5)` resumes execution, permanently replacing the entire `yield 10` expression with the injected value `5`. So `a = 5`. It then calculates `5 * 2`, pauses, and outputs `10`.
 3. `next(6)` resumes execution, injecting `6` in place of the second yield. So `b = 6`. The function then reaches `return 5 + 6`, returning `{ value: 11, done: true }`.
-
-
-</details>
 
 ---
 
@@ -172,8 +156,7 @@ console.log(target.secret);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "REDACTED"
@@ -182,9 +165,6 @@ console.log(target.secret);
 ```
 
 * **Explanation:** A `Proxy` wraps an object and intercepts fundamental operations like reading properties. When you query the `proxy` for `"secret"`, the `get` trap intercepts it and returns `"REDACTED"`. However, the original `target` object is completely unmodified. Interacting with the target directly bypasses the Proxy entirely.
-
-
-</details>
 
 ---
 
@@ -214,8 +194,7 @@ console.log(proxy.name);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 "Alice"
@@ -227,9 +206,6 @@ console.log(proxy.name);
 * Inside the getter `get name()`, `this` evaluates to the original `user` object, *not* the proxy.
 * It asks for `this._name` (which is `"Alice"`). It completely bypasses the proxy's `_name` trap ("Bob").
 * **The Fix:** If the proxy returned `Reflect.get(target, prop, receiver)`, it would force `this` inside the getter to point back to the proxy, properly triggering the `_name` trap and returning `"Bob"`.
-
-
-</details>
 
 ---
 
@@ -255,8 +231,7 @@ console.log([...numbers()]);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [1, "A", "B", 2, "X", "Y"]
@@ -264,6 +239,4 @@ console.log([...numbers()]);
 ```
 
 * **Explanation:** The `yield*` expression is used to delegate execution to another iterable object (like another generator, an array, a Set, etc.). The main `numbers` generator pauses itself, fully exhausts the `letters()` generator (yielding "A" and "B"), continues to `2`, and then fully exhausts the array `['X', 'Y']` before finally completing. Spread syntax (`...`) consumes the entire resulting sequence into an array.
-
-</details>
 

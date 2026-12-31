@@ -123,13 +123,13 @@ JavaScript's `Function.prototype.apply()` invokes a function with:
 
 **Syntax:**
 
-```
+```js
 functionName.apply(thisArg, argsArray);
 ```
 
 Example:
 
-```
+```js
 const employee = {
   name: "Sudhir",
 };
@@ -154,7 +154,7 @@ Here:
 
 We can implement the behavior using a temporary property on the context object.
 
-```
+```js
 Function.prototype.myApply = function (thisArg, argsArray) {
   // Step 1: Validate the function
   if (typeof this !== "function") {
@@ -192,7 +192,7 @@ Function.prototype.myApply = function (thisArg, argsArray) {
 
 **Example usage:**
 
-```
+```js
 const employee = {
   name: "Sudhir",
 };
@@ -242,7 +242,7 @@ console.log(result);
 
 Native `apply()` accepts array-like objects containing a `length` property and indexed values.
 
-```
+```js
 function display(a, b, c) {
   console.log(a, b, c);
 }
@@ -265,7 +265,7 @@ Your original implementation rejects this because it uses `Array.isArray()`.
 
 This is a particularly important senior-level interview topic.
 
-```
+```js
 function normalFunction() {
   console.log(this);
 }
@@ -284,7 +284,7 @@ normalFunction.apply(null);
 
 An arrow function ignores the `thisArg` supplied to `apply()` because arrow functions do not have their own `this` binding.
 
-```
+```js
 const employee = {
   name: "Sudhir",
 };
@@ -308,7 +308,7 @@ arrowFunction.apply(employee);
 
 Example:
 
-```
+```js
 function calculate(a, b) {
   return `${this.name}: ${a + b}`;
 }
@@ -331,7 +331,7 @@ console.log(boundCalculate());
 
 Output:
 
-```
+```text
 Sudhir: 30
 Sudhir: 30
 Sudhir: 30
@@ -341,7 +341,7 @@ Sudhir: 30
 
 Suppose you have a reusable function that calculates the total amount for a banking transaction.
 
-```
+```js
 const account = {
   balance: 10000,
 };

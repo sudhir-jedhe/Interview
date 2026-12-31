@@ -215,8 +215,7 @@ const result = listify(users, (id, user) => ({
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -242,9 +241,6 @@ console.log(result);
 3. The mapper converts each pair into a new object.
 
 **Important:** If you pass an array to `listify()`, its keys will be array indexes (`"0"`, `"1"`, etc.), not object identifiers.
-
-
-</details>
 
 ## **2. **`delistify()`** — Array of Objects to Object**
 
@@ -273,8 +269,7 @@ const result = delistify(users, user => {
 console.log(result);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 {
@@ -289,9 +284,6 @@ console.log(result);
 1. `map()` transforms each array element into a key-value pair.
 2. `Object.fromEntries()` builds an object from those pairs.
 3. Each user's `id` becomes the object key.
-
-
-</details>
 
 ## **3. Round-trip conversion**
 

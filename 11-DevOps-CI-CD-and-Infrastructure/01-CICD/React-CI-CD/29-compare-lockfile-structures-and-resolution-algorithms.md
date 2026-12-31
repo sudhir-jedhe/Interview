@@ -511,8 +511,7 @@ Module not found: Cannot resolve 'lodash'
 
 What would you investigate?
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Check whether the application imports `lodash` directly.
 2. Check whether `lodash` exists in the application's `package.json`.
@@ -528,9 +527,6 @@ pnpm install --frozen-lockfile
 **Why does this happen?**
 
 pnpm's isolated dependency structure exposes dependency declaration mistakes that a more permissive hoisted layout may hide.
-
-
-</details>
 
 ## **9. My recommendation for a React monorepo**
 

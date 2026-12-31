@@ -69,7 +69,7 @@ Traditional HTML swapping (like full page reloads or raw `innerHTML` replacement
 
 React avoids this through **Fiber Tree Reconciliation**:
 
-```
+```text
 [ New RSC Payload Stream ] ──▶ Client Parser (De-serializes into new Virtual DOM)
                                         │
                                         ▼

@@ -79,7 +79,7 @@ In this example:
 1. **Legacy Lifecycle Methods**:
    - If you use deprecated lifecycle methods in a class component, you will get a warning like:
 
-     ```
+     ```text
      Warning: Unsafe lifecycle methods were found within a strict mode tree: 
      componentWillMount, componentWillUpdate, componentWillReceiveProps
      ```

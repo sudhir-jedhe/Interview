@@ -228,10 +228,9 @@ Promise.resolve().then(() => {
 console.log("End");
 ```
 
-<details><summary>Show Output</summary>
+> **Output:**
 
-
-```
+```text
 Start
 End
 Promise
@@ -245,9 +244,6 @@ Explanation:
 - The `Promise.resolve().then()` is placed in the microtask queue and executed before the event queue, hence `'Promise'` logs before `'Timeout'`.
 
 ---
-
-
-</details>
 
 ### 8. **Array Rotation: Rotate an Array by k Positions**
 

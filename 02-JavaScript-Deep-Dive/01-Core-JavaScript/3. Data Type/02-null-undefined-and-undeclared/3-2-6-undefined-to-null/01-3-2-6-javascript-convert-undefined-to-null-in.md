@@ -10,7 +10,7 @@ Your implementation has the right approach, but there are some important improve
 
 Consider this input:
 
-```
+```js
 const input = {
   name: "Sudhir",
   age: undefined,
@@ -25,7 +25,7 @@ const input = {
 
 Expected output:
 
-```
+```text
 {
   name: "Sudhir",
   age: null,
@@ -78,7 +78,7 @@ Return the original primitive value.
 
 For React applications, I generally recommend an immutable implementation because it avoids modifying existing state or API response objects.
 
-```
+```js
 function undefinedToNull(value) {
   // Base case
   if (value === undefined) {
@@ -108,7 +108,7 @@ function undefinedToNull(value) {
 
 ### **Test cases**
 
-```
+```js
 console.log(
   undefinedToNull({ a: undefined, b: "BFE.dev" })
 );
@@ -151,7 +151,7 @@ Let's compare both approaches.
 
 ### **A. Mutable version**
 
-```
+```js
 function undefinedToNullMutable(value) {
   if (value === undefined) {
     return null;
@@ -179,7 +179,7 @@ function undefinedToNullMutable(value) {
 
 Example:
 
-```
+```js
 const original = {
   name: "Sudhir",
   age: undefined
@@ -198,7 +198,7 @@ The original object is modified.
 
 ### **B. Immutable version**
 
-```
+```js
 function undefinedToNullImmutable(value) {
   if (value === undefined) {
     return null;
@@ -223,7 +223,7 @@ function undefinedToNullImmutable(value) {
 
 Example:
 
-```
+```js
 const original = {
   name: "Sudhir",
   age: undefined
@@ -258,7 +258,7 @@ A senior-level solution should consider more than ordinary nested JSON-like obje
 
 ### **Edge case 1: Null should remain null**
 
-```
+```js
 console.log(undefinedToNull(null));
 // null
 ```
@@ -267,7 +267,7 @@ This is why checking `value === null` before treating the value as an object is 
 
 ### **Edge case 2: Nested arrays**
 
-```
+```js
 const data = [
   undefined,
   ["React", undefined],
@@ -289,7 +289,7 @@ console.log(undefinedToNull(data));
 
 A sparse array contains missing indexes, called holes.
 
-```
+```js
 const arr = [];
 
 arr[0] = "React";
@@ -303,14 +303,14 @@ The `map()` method skips holes.
 
 Therefore:
 
-```
+```js
 console.log(undefinedToNull(arr));
 // ["React", empty, "JavaScript"]
 ```
 
 If the requirement is to convert both explicit undefined values and array holes into null, use an indexed loop:
 
-```
+```js
 function undefinedToNull(value) {
   if (value === undefined) return null;
 
@@ -347,7 +347,7 @@ This version handles sparse array holes.
 
 ### **Edge case 4: Inherited properties**
 
-```
+```js
 const parent = {
   inheritedValue: undefined
 };
@@ -367,7 +367,7 @@ This is generally desirable because the function should transform the object's o
 
 Consider:
 
-```
+```js
 const user = {
   name: "Sudhir"
 };
@@ -377,7 +377,7 @@ user.self = user;
 
 A basic recursive implementation will eventually throw:
 
-```
+```text
 RangeError: Maximum call stack size exceeded
 ```
 
@@ -387,7 +387,7 @@ The function keeps recursively processing `user.self`, which points back to the 
 
 For arbitrary object graphs, use a `WeakMap` to track previously visited objects.
 
-```
+```js
 function undefinedToNull(value, seen = new WeakMap()) {
   if (value === undefined) return null;
 
@@ -413,7 +413,7 @@ function undefinedToNull(value, seen = new WeakMap()) {
 
 Example:
 
-```
+```js
 const user = {
   name: "Sudhir",
   email: undefined
@@ -460,7 +460,7 @@ For arbitrary JavaScript objects, you need a more carefully designed transformat
 
 Consider an API payload:
 
-```
+```js
 const formData = {
   user: {
     name: "Sudhir",
@@ -475,7 +475,7 @@ const formData = {
 
 When sending it to an API:
 
-```
+```text
 JSON.stringify(formData);
 ```
 
@@ -485,7 +485,7 @@ But your backend might require explicit null values.
 
 Transform the payload first:
 
-```
+```js
 const payload = undefinedToNull(formData);
 
 console.log(JSON.stringify(payload));
@@ -493,7 +493,7 @@ console.log(JSON.stringify(payload));
 
 Output:
 
-```
+```json
 {
   "user": {
     "name": "Sudhir",
@@ -552,8 +552,7 @@ Input
 
 { name: "React", version: undefined }
 
-<details><summary>Show Expected Output</summary>
-
+> **Expected Output:**
 
 { name: "React", version: null }
 
@@ -594,9 +593,6 @@ Input
 ["React", null, "JavaScript"]
 
 Hide answer
-
-
-</details>
 
 ## **10. Final revision**
 

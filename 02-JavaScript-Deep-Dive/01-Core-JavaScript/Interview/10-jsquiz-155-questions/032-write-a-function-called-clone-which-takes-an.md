@@ -9,7 +9,7 @@ console.log(cloneObj === Clone(objectLit)); // this should return false
 console.log(cloneObj == Clone(objectLit)); // this should return true
 ```
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 ```javascript
 function Clone(object) {
@@ -20,6 +20,4 @@ function Clone(object) {
   return newObject;
 }
 ```
-
-</details>
 

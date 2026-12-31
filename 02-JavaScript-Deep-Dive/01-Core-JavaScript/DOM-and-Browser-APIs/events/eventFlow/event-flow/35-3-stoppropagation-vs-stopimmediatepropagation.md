@@ -29,15 +29,11 @@ Stops movement to parent elements.
 </div>
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Child
 ```
-
-
-</details>
 
 ### Effect
 
@@ -86,8 +82,7 @@ button.addEventListener(
 );
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 A
@@ -99,7 +94,4 @@ C ❌
 ```
 
 ***
-
-
-</details>
 

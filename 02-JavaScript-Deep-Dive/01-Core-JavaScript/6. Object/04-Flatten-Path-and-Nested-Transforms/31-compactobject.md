@@ -2,8 +2,7 @@ Here is the complete guide and solution for LeetCode #2705: **Compact Object** (
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 /**
@@ -42,9 +41,6 @@ var compactObject = function(obj) {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

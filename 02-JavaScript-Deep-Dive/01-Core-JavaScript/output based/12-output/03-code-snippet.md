@@ -16,8 +16,7 @@ console.log(lib.name);
 
 ---
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 { lang: 'React' }
@@ -25,9 +24,6 @@ console.log(lib.name);
 ```
 
 ---
-
-
-</details>
 
 ### Why this happens
 

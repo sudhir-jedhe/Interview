@@ -155,3 +155,4 @@ const fetchData = async () => {
 const data = await retry(fetchData);
 
 console.log(data);
+```

@@ -1,6 +1,6 @@
 # Why doesn't the modal ever appear?
 
-```
+```text
 app/
   feed/
     page.tsx           <- links to /photo/[id]

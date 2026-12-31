@@ -12,7 +12,7 @@ Instead, they resolve styles **at build time** and output standard, static `.css
 * **How styles reach the DOM:** A JavaScript runtime computes hashes, serializes CSS strings, and dynamically inserts `<style>` tags or calls `CSSStyleSheet.insertRule()` via **`useInsertionEffect`**.
 * **Why it needs `useInsertionEffect`:** To inject dynamic styles before layout effects run so the browser doesn't trigger layout thrashing.
 
-```
+```text
 [JS Runtime] ──▶ Evaluates template literal ──▶ useInsertionEffect ──▶ Mutates <head> with <style>
 
 ```
@@ -23,7 +23,7 @@ Instead, they resolve styles **at build time** and output standard, static `.css
 * **How styles reach the DOM:** The build tool extracts all styles into static `.css` files that are linked via standard HTML `<link rel="stylesheet">` tags or inline `<style>` tags loaded at initial document parse.
 * **What runs in JavaScript:** Only string operations (concatenating pre-computed atomic class names like `"bg-blue-500 flex p-4"`).
 
-```
+```text
 [Build Step]  ──▶ Compiles source ──▶ Generates static .css file (Loaded via <link> in HTML)
                                                  │
 [JS Runtime]  ──▶ Evaluates component ──▶ Returns <div className="x123 y456"> (Zero DOM style mutations)

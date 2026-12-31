@@ -117,3 +117,4 @@ let inputArr2 = [1, 2, 3, 4];
 
 console.log(nextSmall(inputArr1)); 
 console.log(nextSmall(inputArr2));
+```

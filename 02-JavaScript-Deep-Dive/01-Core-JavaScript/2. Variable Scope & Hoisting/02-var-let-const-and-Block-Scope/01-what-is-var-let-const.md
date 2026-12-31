@@ -208,8 +208,7 @@ console.log(a);
 var a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -231,9 +230,6 @@ a = 10;
 
 ---
 
-
-</details>
-
 # 3. What is the output?
 
 ```javascript
@@ -242,8 +238,7 @@ console.log(a);
 let a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -255,9 +250,6 @@ ReferenceError
 
 ---
 
-
-</details>
-
 # 4. What is the output?
 
 ```javascript
@@ -266,8 +258,7 @@ console.log(a);
 const a = 10;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -276,9 +267,6 @@ ReferenceError
 Same reason: `const` is also in the TDZ before initialization.
 
 ---
-
-
-</details>
 
 # 5. What is the output?
 
@@ -290,8 +278,7 @@ var a = 20;
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -301,9 +288,6 @@ console.log(a);
 
 ---
 
-
-</details>
-
 # 6. What is the output?
 
 ```javascript
@@ -312,8 +296,7 @@ let a = 10;
 let a = 20;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 SyntaxError
@@ -323,9 +306,6 @@ SyntaxError
 
 ---
 
-
-</details>
-
 # 7. What is the output?
 
 ```javascript
@@ -334,8 +314,7 @@ const a = 10;
 a = 20;
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 TypeError: Assignment to constant variable.
@@ -344,9 +323,6 @@ TypeError: Assignment to constant variable.
 `const` variables cannot be reassigned.
 
 ---
-
-
-</details>
 
 # 8. Can we modify a `const` object?
 
@@ -360,8 +336,7 @@ user.name = "Alice";
 console.log(user.name);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Alice
@@ -370,9 +345,6 @@ Alice
 `const` prevents reassignment of the variable, not mutation of the object's contents.
 
 ---
-
-
-</details>
 
 # 9. What is the output?
 
@@ -384,8 +356,7 @@ arr.push(3);
 console.log(arr);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [1, 2, 3]
@@ -394,9 +365,6 @@ console.log(arr);
 The array contents can still be modified.
 
 ---
-
-
-</details>
 
 # 10. What is the output?
 
@@ -408,8 +376,7 @@ The array contents can still be modified.
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -418,9 +385,6 @@ console.log(a);
 `var` is not block-scoped.
 
 ---
-
-
-</details>
 
 # 11. What is the output?
 
@@ -432,8 +396,7 @@ console.log(a);
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -442,9 +405,6 @@ ReferenceError
 `let` is block-scoped.
 
 ---
-
-
-</details>
 
 # 12. What is the output?
 
@@ -456,8 +416,7 @@ ReferenceError
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -467,9 +426,6 @@ ReferenceError
 
 ---
 
-
-</details>
-
 # 13. What is the output?
 
 ```javascript
@@ -478,8 +434,7 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 3
@@ -491,9 +446,6 @@ for (var i = 0; i < 3; i++) {
 
 ---
 
-
-</details>
-
 # 14. What is the output?
 
 ```javascript
@@ -502,8 +454,7 @@ for (let i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 0
@@ -515,9 +466,6 @@ Each iteration gets its own `i` binding.
 
 ---
 
-
-</details>
-
 # 15. Fix the previous `var` example
 
 ```javascript
@@ -528,8 +476,7 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 0
@@ -540,9 +487,6 @@ for (var i = 0; i < 3; i++) {
 The IIFE creates a new scope for each iteration.
 
 ---
-
-
-</details>
 
 # 16. What is the Temporal Dead Zone (TDZ)?
 
@@ -556,17 +500,13 @@ The TDZ is the period between entering a scope and executing the declaration of 
 }
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
 ```
 
 ---
-
-
-</details>
 
 # 17. What is the output?
 
@@ -582,8 +522,7 @@ let a = 10;
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -593,9 +532,6 @@ console.log(a);
 The inner `a` shadows the outer `a`.
 
 ---
-
-
-</details>
 
 # 18. What is the output?
 
@@ -609,8 +545,7 @@ var a = 10;
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 20
@@ -619,9 +554,6 @@ console.log(a);
 Because `var` ignores block scope.
 
 ---
-
-
-</details>
 
 # 19. What is the output?
 
@@ -636,8 +568,7 @@ console.log(a);
 console.log(b);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 10
@@ -647,9 +578,6 @@ console.log(b);
 `let` is block-scoped, but `var` declared inside a block is still accessible outside that block (unless inside a function).
 
 ---
-
-
-</details>
 
 # 20. What is the output?
 
@@ -663,8 +591,7 @@ function a() {}
 console.log(a);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 function a() {}
@@ -675,9 +602,6 @@ function a() {}
 Function declarations are hoisted before `var` initializations. Initially, `a` refers to the function. After `var a = 10` executes, `a` becomes `10`.
 
 ---
-
-
-</details>
 
 # 21. Is `const` immutable?
 
@@ -717,8 +641,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError
@@ -727,9 +650,6 @@ ReferenceError
 The inner `x` shadows the outer `x` but is in the TDZ until initialized.
 
 ---
-
-
-</details>
 
 # 23. What is the output?
 
@@ -745,8 +665,7 @@ function test() {
 test();
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -765,9 +684,6 @@ function test() {
 ```
 
 ---
-
-
-</details>
 
 # 24. Where are `var`, `let`, and `const` stored?
 

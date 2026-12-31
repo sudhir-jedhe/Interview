@@ -45,8 +45,7 @@ console.log(result);
 3. **Returning the combined objects**:
    - We use `Object.values()` to convert the accumulator (which is an object) into an array of values (merged objects).
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 [
@@ -55,9 +54,6 @@ console.log(result);
   { id: 3, age: 26 }
 ]
 ```
-
-
-</details>
 
 ### How the code works
 

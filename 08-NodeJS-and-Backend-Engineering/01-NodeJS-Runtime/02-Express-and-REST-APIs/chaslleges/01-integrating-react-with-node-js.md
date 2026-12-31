@@ -34,7 +34,7 @@ npx create-react-app frontend
 
 Now you have:
 
-```
+```text
 react-node-integration/
   ├── backend/
   └── frontend/
@@ -101,7 +101,7 @@ npm install axios
 
 Modify the `App.js` file in the `frontend` project to call the Node.js API.
 
-```javascript
+```jsx
 // frontend/src/App.js
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';

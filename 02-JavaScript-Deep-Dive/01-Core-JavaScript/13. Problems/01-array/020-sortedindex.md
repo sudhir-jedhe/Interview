@@ -24,3 +24,4 @@ const value3 = 10;
 const index1 = sortedIndex(arr, value1); // index1 should be 2
 const index2 = sortedIndex(arr, value2); // index2 should be 4
 const index3 = sortedIndex(arr, value3); // index3 should be 0
+```

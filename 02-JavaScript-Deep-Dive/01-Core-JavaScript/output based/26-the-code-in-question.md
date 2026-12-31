@@ -186,8 +186,7 @@ console.log(foo);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 undefined
@@ -197,9 +196,6 @@ undefined
 ```
 
 * **Explanation:** Inside `test()`, the local variable declaration `var foo` is hoisted to the top of the function scope with a default value of `undefined`. It shadows the outer `foo = 1`. The first log prints `undefined`, the assignment sets it to `2`, and the global `foo` remains `1`.
-
-
-</details>
 
 ---
 
@@ -218,8 +214,7 @@ console.log(typeof myFunc);
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 function
@@ -228,9 +223,6 @@ string
 ```
 
 * **Explanation:** Function declarations are hoisted **before** `var` declarations. Initially, `myFunc` points to the hoisted function. When the runtime reaches `var myFunc = 'Hello'`, the assignment executes and overwrites the identifier with a string.
-
-
-</details>
 
 ---
 
@@ -289,8 +281,7 @@ console.log(calculator.multiply([1, 2, 3]));
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 [NaN, NaN, NaN]
@@ -299,9 +290,6 @@ console.log(calculator.multiply([1, 2, 3]));
 
 * **Explanation:** The callback passed to `arr.map()` is a standard function invoked without an explicit context. Inside the callback, `this` defaults to `globalThis` (or `undefined` in strict mode). `undefined * 1` evaluates to `NaN`.
 * *Fix:* Use an arrow function `n => n * this.factor` or pass the `thisArg` parameter: `arr.map(function(n) { ... }, this)`.
-
-
-</details>
 
 ---
 
@@ -318,8 +306,7 @@ compute();
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 ReferenceError: Cannot access 'b' before initialization
@@ -329,9 +316,6 @@ ReferenceError: Cannot access 'b' before initialization
 * **Explanation:** Default parameter expressions are evaluated from left to right in their own parameter scope. When `a = b` runs, `b` is still in the Temporal Dead Zone (TDZ) because it has not yet been initialized.
 
 Give me 5 tricky output-based JavaScript questions on the Event Loop, Promises, and setTimeout execution order.
-
-
-</details>
 
 **Question 1: Promise Constructor Execution vs. `.then()` Resolution**
 
@@ -354,8 +338,7 @@ console.log('6');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1
@@ -375,9 +358,6 @@ console.log('6');
 4. Synchronous code finishes with `6`.
 5. The microtask queue runs before any macrotasks, logging `4`.
 6. The macrotask queue executes, logging `2`.
-
-
-</details>
 
 ---
 
@@ -399,8 +379,7 @@ console.log('Main Sync');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Main Sync
@@ -417,9 +396,6 @@ Timeout 2
 2. The first microtask runs: logs `Promise 1` and schedules a new macrotask (`Timeout 2`).
 3. The second `.then()` microtask (`Promise 2`) is queued and drained **immediately** because the engine completely exhausts the microtask queue before moving to the next macrotask.
 4. `Timeout 1` (queued first in the task queue) executes, followed by `Timeout 2`.
-
-
-</details>
 
 ---
 
@@ -455,8 +431,7 @@ console.log('script end');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 script start
@@ -480,9 +455,6 @@ setTimeout
 6. Microtasks drain in FIFO order: `async1 end`, then `promise2`.
 7. Macrotasks drain: `setTimeout`.
 
-
-</details>
-
 ---
 
 **Question 4: Microtasks Queued Inside Macrotasks**
@@ -501,8 +473,7 @@ setTimeout(() => {
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Timer 1
@@ -516,9 +487,6 @@ Timer 2
 1. `Timer 1` runs. Inside it, a microtask (`Promise inside Timer 1`) is queued.
 2. Before starting `Timer 2`, the event loop checks and executes all pending microtasks.
 3. `Timer 2` executes last.
-
-
-</details>
 
 ---
 
@@ -545,8 +513,7 @@ console.log('End');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 Start
@@ -563,9 +530,6 @@ Macrotask Done
 How do process.nextTick and setImmediate fit into the Node.js event loop phases compared to browser microtasks?
 
 In Node.js, the event loop operates with distinct phases managed by **libuv**, alongside two dedicated microtask queues managed directly by V8.
-
-
-</details>
 
 ---
 
@@ -630,8 +594,7 @@ console.log('2. Sync End');
 
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```text
 1. Sync Start
@@ -644,9 +607,6 @@ console.log('2. Sync End');
 8. setImmediate (Check Phase)
 
 ```
-
-
-</details>
 
 ---
 

@@ -30,8 +30,7 @@ console.log(original);
 console.log(cloned);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 original:
@@ -55,9 +54,6 @@ cloned:
 
 ***
 
-
-</details>
-
 # Nested Objects
 
 ```javascript
@@ -79,8 +75,7 @@ console.log(user.address.city);
 console.log(cloned.address.city);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 Pune
@@ -90,9 +85,6 @@ Mumbai
 ✅ Nested objects are copied.
 
 ***
-
-
-</details>
 
 # Nested Arrays
 
@@ -112,8 +104,7 @@ console.log(original);
 console.log(cloned);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 original:
@@ -132,9 +123,6 @@ cloned:
 ✅ Nested arrays are copied.
 
 ***
-
-
-</details>
 
 # React Example
 

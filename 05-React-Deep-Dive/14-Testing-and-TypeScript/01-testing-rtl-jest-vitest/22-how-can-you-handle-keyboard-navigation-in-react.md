@@ -17,7 +17,7 @@ Prefer native HTML elements because browsers already provide keyboard support.
 
 Example:
 
-```javascript
+```jsx
 function Login() {
   return (
     <form>
@@ -46,7 +46,7 @@ Avoid using clickable `div` elements when a button is appropriate.
 
 Suppose we have a custom dropdown that should open when the user presses Enter or Space.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Dropdown() {
@@ -96,7 +96,7 @@ Sometimes we need to move focus programmatically.
 
 Example: After opening a modal, move focus to the first input.
 
-```javascript
+```jsx
 import { useEffect, useRef } from "react";
 
 function LoginModal() {
@@ -159,7 +159,7 @@ function CustomCard() {
 
 However, a native button is better:
 
-```javascript
+```jsx
 <button onClick={openAccount}>
   Account Details
 </button>
@@ -171,7 +171,7 @@ For custom components such as tabs, menus and listboxes, arrow keys should move 
 
 Example: A simplified accessible tab pattern.
 
-```javascript
+```jsx
 import { useState } from "react";
 
 function Tabs() {
@@ -278,7 +278,7 @@ We should also ensure that validation errors are associated with their inputs us
 
 Example:
 
-```javascript
+```jsx
 function PaymentForm() {
   return (
     <form>

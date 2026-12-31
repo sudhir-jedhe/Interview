@@ -61,15 +61,11 @@ const res6 = sum();                     // 0
 console.log(res, res2, res3, res4, res5, res6);
 ```
 
-<details><summary>Show Output</summary>
-
+> **Output:**
 
 ```javascript
 10 10 10 10 10 0
 ```
-
-
-</details>
 
 ### How it works
 
@@ -344,7 +340,7 @@ Each call creates a new array, so the original chain is not modified.
 
 Currying can be used to create reusable event handlers with preconfigured arguments.
 
-```javascript
+```jsx
 function handleFieldChange(fieldName) {
   return function (event) {
     console.log({

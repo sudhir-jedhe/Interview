@@ -56,3 +56,4 @@ console.log("Minimum Number of Rotations Required are:", minRotations(str));
 
 let str2 = "aaa";
 console.log("Minimum Number of Rotations Required are:", minRotations(str2));
+```

@@ -4,8 +4,7 @@ Here is the complete guide and solution for LeetCode #2694: **Event Emitter** (d
 
 ---
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 ```javascript
 class EventEmitter {
@@ -60,9 +59,6 @@ class EventEmitter {
 ```
 
 ---
-
-
-</details>
 
 ### Alternative Implementation Approaches
 

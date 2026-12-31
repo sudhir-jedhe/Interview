@@ -139,7 +139,7 @@ function GoodComponent() {
 
 ## Summary Checklist
 
-```
+```text
               Does the data change what is displayed on screen?
                                      │
                     ┌────────────────┴────────────────┐

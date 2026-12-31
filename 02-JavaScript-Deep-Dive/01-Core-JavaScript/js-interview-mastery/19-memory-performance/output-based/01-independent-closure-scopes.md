@@ -15,7 +15,7 @@ console.log(counterA(), counterA(), counterB());
 
 **Answer:**
 
-```
+```text
 1 2 1
 ```
 

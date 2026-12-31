@@ -4,8 +4,7 @@ These questions connect JavaScript, React, HTML, and CSS in real applications.
 
 ## **1. React page becomes slow after loading 50,000 transactions. How do you investigate?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 1. Use React Profiler to identify unnecessary renders.
 2. Use Chrome Performance to identify long tasks.
@@ -15,9 +14,6 @@ These questions connect JavaScript, React, HTML, and CSS in real applications.
 6. Normalize data by ID.
 7. Batch real-time updates.
 8. Measure again.
-
-
-</details>
 
 ## **2. API search results appear in the wrong order. What is the issue?**
 

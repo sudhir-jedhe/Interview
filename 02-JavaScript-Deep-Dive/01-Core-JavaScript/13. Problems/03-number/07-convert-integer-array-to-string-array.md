@@ -32,3 +32,4 @@ Arr.forEach(function (num) {
   strArr.push(String(num));
 });
 console.log("Array - " + strArr + "\ntypeof(Array[0]) - " + typeof strArr[0]);
+```

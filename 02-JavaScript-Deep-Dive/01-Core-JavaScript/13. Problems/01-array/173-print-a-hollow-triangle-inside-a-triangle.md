@@ -95,3 +95,4 @@ function printPattern(n) {
 var N = 9;
 
 printPattern(N);
+```

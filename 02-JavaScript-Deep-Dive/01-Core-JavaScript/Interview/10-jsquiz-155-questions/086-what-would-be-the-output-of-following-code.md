@@ -33,12 +33,10 @@
    [ 2, '12', true,false ]
    [ 2, '12', true,false]
 
-<details><summary><b>Answer</b></summary>
+> **Answer:**
 
 1. [ 2, '12', true ]
     [ 2, '12', true ]
     [ 2, '12', true ]
     [ 2, '12', true ]
-
-</details>
 

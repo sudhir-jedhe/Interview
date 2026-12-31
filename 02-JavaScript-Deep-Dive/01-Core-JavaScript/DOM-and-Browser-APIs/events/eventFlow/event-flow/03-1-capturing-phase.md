@@ -86,7 +86,7 @@ Actual Element Clicked
 
 Example:
 
-```javascript
+```html
 <button>
 ```
 

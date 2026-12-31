@@ -281,7 +281,7 @@ If `<ExpensiveList/>` is NOT wrapped in `React.memo`, then even if `handleDelete
 
 ### ✅ What happens when paired together?
 
-```
+```text
 Parent Re-renders (Count changed)
        │
        ├── 1. items reference unchanged? ──► YES

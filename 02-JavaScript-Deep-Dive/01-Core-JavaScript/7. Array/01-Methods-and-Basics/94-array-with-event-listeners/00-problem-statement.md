@@ -658,7 +658,7 @@ Whenever a product is added or removed, other parts of the application may need 
 
 A subscription can be connected to a React component using `useEffect`.
 
-```javascript
+```jsx
 import { useEffect, useState } from "react";
 
 function CartCount({ cartEvents }) {

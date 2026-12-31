@@ -6,7 +6,7 @@ Below is a complete architectural overview and implementation guide to build a r
 
 ### Architecture Overview
 
-```
+```text
                           ┌──────────────────────────┐
                           │   React Frontend (Vite)  │
                           └─────────────┬────────────┘

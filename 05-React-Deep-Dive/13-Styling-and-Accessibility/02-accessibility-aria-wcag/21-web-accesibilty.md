@@ -2,16 +2,13 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
 ### 1. **What is web accessibility, and why is it important?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    Web accessibility refers to the practice of making websites and web applications usable by people with disabilities. This includes individuals with visual, auditory, motor, and cognitive disabilities. Ensuring that your website is accessible means it can be used by a larger audience, including those using assistive technologies such as screen readers, voice control, or keyboard navigation. Accessibility also improves SEO and overall user experience.
 
-
-</details>
-
 ### 2. **How does React handle accessibility, and what are some common practices?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    React, by default, does not provide any specific tools or components for accessibility, but developers must follow best practices to ensure their apps are accessible. Some of these practices include:
 
@@ -21,12 +18,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 - **Focus Management:** Manage focus explicitly when components update, such as setting focus on newly added elements.
 - **Alt Text for Images:** Use descriptive `alt` attributes for images to help screen readers describe visual content.
 
-
-</details>
-
 ### 3. **What is ARIA, and how do you use it in React?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    ARIA stands for Accessible Rich Internet Applications. It is a set of attributes that can be added to HTML elements to improve accessibility for users with disabilities, particularly for dynamic or complex web applications. In React, ARIA can be applied using props to enhance the semantics of custom components or when you cannot use native HTML elements.
 
@@ -44,12 +38,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In this example, the `aria-label` attribute provides an accessible name for the button, which is helpful for users relying on screen readers.
 
-
-</details>
-
 ### 4. **How do you ensure that your React components are accessible with the keyboard?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    To ensure accessibility with the keyboard, it is essential that interactive elements are focusable and can be activated using the keyboard. In React:
 
@@ -83,12 +74,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In this example, the button is made focusable (`tabIndex="0"`) and responds to both mouse clicks and keyboard events (e.g., pressing Enter or Space).
 
-
-</details>
-
 ### 5. **What is the purpose of `tabIndex` in HTML and React?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    The `tabIndex` attribute specifies the order in which elements are focused when navigating with the Tab key. In React, as in standard HTML, the `tabIndex` is used to control the keyboard navigation flow for interactive elements.
 
@@ -104,12 +92,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In this example, the div becomes part of the normal tabbing order, allowing users to focus on it using the Tab key.
 
-
-</details>
-
 ### 6. **How do you handle form validation and error messages for accessibility?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    For form validation, it is crucial to provide clear feedback to users about errors in a way that is accessible. This includes:
 
@@ -147,12 +132,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In this example, an error message is displayed dynamically with `aria-live="assertive"` to ensure that screen readers announce it immediately.
 
-
-</details>
-
 ### 7. **What is the `aria-live` attribute, and how do you use it in React?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    The `aria-live` attribute is used to announce updates to dynamic content to users who rely on screen readers. There are three possible values for `aria-live`:
 
@@ -174,12 +156,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In this example, when the message changes, the screen reader will announce the new content immediately because `aria-live="assertive"` is used.
 
-
-</details>
-
 ### 8. **What is the difference between `role="presentation"` and `role="none"` in ARIA?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    Both `role="presentation"` and `role="none"` are used to tell assistive technologies that an element is purely decorative and should not be treated as a semantic HTML element. However, there is a slight difference:
 
@@ -188,12 +167,9 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In most cases, you can use either, but `role="none"` is more semantic and accurate.
 
-
-</details>
-
 ### 9. **How do you handle focus management in React applications?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    Managing focus in React is crucial, especially for modal dialogs, dynamic content, and form fields. You can manage focus using:
 
@@ -223,17 +199,11 @@ Web accessibility is a critical aspect of web development, ensuring that website
 
    In this example, the focus is automatically set to the first input element when the modal is opened.
 
-
-</details>
-
 ### 10. **Can you explain the concept of "Accessible Rich Internet Applications" (ARIA)?**
 
-<details><summary>Show Answer</summary>
+> **Answer:**
 
    ARIA is a set of attributes that can be added to HTML elements to improve accessibility for dynamic and interactive content. ARIA is particularly useful for custom components and interactive widgets that do not have native HTML elements to represent them. By using ARIA roles, properties, and states, you can make custom components accessible to screen readers.
-
-
-</details>
 
 ---
 

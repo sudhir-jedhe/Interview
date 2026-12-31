@@ -66,3 +66,4 @@ const exampleObject = {
 
 ans = getKeyByValue(exampleObject, "Geeks");
 console.log(ans);
+```

@@ -7,7 +7,7 @@ The same symbol has different meanings depending on how it is used.
 | Unary plus  | Numeric conversion        | `+"100"` → 100           |
 | Binary plus | Addition or concatenation | `"100" + 10` → `"10010"` |
 
-```
+```js
 console.log(+"100");
 // 100
 

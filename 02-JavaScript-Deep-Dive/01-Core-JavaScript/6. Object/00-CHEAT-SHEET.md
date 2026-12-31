@@ -21,11 +21,13 @@
 | `structuredClone(obj)` | Deep | ✅ Yes | ❌ Throws on fn |
 
 ## 3. `Object` vs `Map`
-- Use **`Map`** for non-string keys, frequent add/delete, reliable insertion order, and `.size` in $O(1)$.
+- Use **`Map`** for non-string keys, frequent add/delete, reliable insertion order, and `.size` in `O(1)`.
 - Use **`WeakMap`** for private metadata tied to object lifecycle (auto-garbage-collected).
 
 ## 4. Self-Check
 ### Q1. Why does `obj.hasOwnProperty("a")` fail on `Object.create(null)`?
-<details><summary>Show Answer</summary>
+
+> **Answer:**
+
 Null-prototype objects do not inherit `Object.prototype`. Use **`Object.hasOwn(obj, "a")`** (ES2022) instead!
-</details>
+

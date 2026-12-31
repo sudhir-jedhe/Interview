@@ -241,7 +241,7 @@ It is not a solution for ordinary state synchronization.
 
 When several state variables represent one logical operation, `useReducer` can make the transition easier to maintain.
 
-```javascript
+```jsx
 import React, { useReducer } from "react";
 
 const initialState = {

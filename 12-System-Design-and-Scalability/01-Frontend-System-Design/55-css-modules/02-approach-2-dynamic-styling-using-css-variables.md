@@ -1,6 +1,6 @@
 ### **Approach 2: Dynamic styling using CSS variables**
 
-```javascript
+```jsx
 function ProgressBar({ percentage }) {
   return (
     <div
@@ -33,15 +33,11 @@ CSS Modules can handle this using conditional classes.
 
 ## **2. How does Styled Components implement ThemeProvider?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Styled Components provides `ThemeProvider` to share common design values across React components.
 
 It uses React Context internally to make the theme object available to styled components in its component tree.
-
-
-</details>
 
 ### **Step 1: Define theme objects**
 
@@ -95,7 +91,7 @@ function App() {
 
 ### **Step 4: Implement theme switching**
 
-```javascript
+```jsx
 function App() {
   const [darkMode, setDarkMode] = useState(false);
 
@@ -149,8 +145,7 @@ Consumes theme
 
 ## **3. What is the difference between CSS Modules and Sass Modules?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 CSS Modules and Sass Modules are related but serve different purposes.
 
@@ -159,9 +154,6 @@ CSS Modules and Sass Modules are related but serve different purposes.
 - Sass Modules use `@use` and `@forward` to organize and share Sass code.
 
 Importantly, Sass Modules and CSS Modules are not mutually exclusive. You can use Sass files with CSS Modules, commonly called **SCSS Modules**.
-
-
-</details>
 
 ### **Comparison**
 
@@ -226,15 +218,11 @@ $primary-color: blue;
 
 ## **4. How do CSS Modules work with Next.js SSR?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 Next.js supports CSS Modules out of the box.
 
 CSS Modules generate locally scoped class names during the build process. Next.js includes the required CSS in the server-rendered page and loads the corresponding styles so that the page is styled when delivered to the browser.
-
-
-</details>
 
 ### **Example**
 
@@ -250,7 +238,7 @@ CSS Modules generate locally scoped class names during the build process. Next.j
 
 `app/components/Button.jsx`
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 export default function Button() {
@@ -294,13 +282,9 @@ React attaches client-side event handling where needed
 
 ## **5. How would you migrate an existing Styled Components application to CSS Modules?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 I would follow an incremental migration strategy rather than replacing the entire styling architecture at once.
-
-
-</details>
 
 ### **Step 1: Audit existing styles**
 
@@ -366,7 +350,7 @@ const Button = styled.button`
 
 `Button.jsx`
 
-```javascript
+```jsx
 import styles from "./Button.module.css";
 
 function Button({ primary }) {
@@ -425,8 +409,7 @@ Migrated components
 
 ## **6. How do you prevent CSS conflicts in React micro-frontends?**
 
-<details><summary>Show Answer</summary>
-
+> **Answer:**
 
 In a micro-frontend architecture, multiple independently developed React applications may run inside the same browser page.
 
@@ -438,9 +421,6 @@ For example:
 - Customer Profile micro-frontend.
 
 If all applications use global CSS classes with names such as `.button`, `.header`, or `.container`, their styles may conflict.
-
-
-</details>
 
 ### **Recommended techniques**
 

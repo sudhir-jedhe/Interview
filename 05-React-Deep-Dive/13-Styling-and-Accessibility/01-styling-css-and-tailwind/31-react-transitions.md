@@ -8,7 +8,7 @@ By marking an update as a transition, you tell React: *"Keep the UI responsive t
 
 Without transitions, every state update in React has equal priority. Updating a large dataset or triggering a heavy render on every keystroke causes input lag, choppy typing, and frozen frames.
 
-```
+```text
 Without Transitions (Blocked Main Thread):
 User types 'a' ──► State updates ──► Renders 10,000 items (Main thread blocked)
                                        └── User types 'b' (Ignored until render finishes)
@@ -409,7 +409,7 @@ If the server operation succeeds, the true state replaces the optimistic state. 
 
 ## How They Work Together
 
-```
+```text
 User Submits Form
   │
   ├── 1. setOptimistic(newValue) ──► UI updates INSTANTLY (0ms delay)

@@ -50,7 +50,7 @@ arr2 = [
 
 - **Step 3**: The map is converted to an array and sorted:
 
-   ```js
+   ```json
    [
        {"id": 1, "x": 1},
        {"id": 2, "x": 9},
@@ -102,7 +102,7 @@ arr2 = [
 
 - **Step 3**: The map is converted to an array and sorted:
 
-   ```js
+   ```json
    [
        {"id": 1, "x": 2, "y": 3},
        {"id": 2, "x": 10, "y": 20},
@@ -140,7 +140,7 @@ arr2 = [
 
 - **Step 3**: The map is converted to an array and sorted:
 
-   ```js
+   ```json
    [
        {"id": 1, "b": {"c": 84}, "v": [1, 3], "y": 48}
    ]

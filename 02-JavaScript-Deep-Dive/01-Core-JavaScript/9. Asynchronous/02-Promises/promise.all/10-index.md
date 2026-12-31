@@ -140,3 +140,4 @@ myPromiseAll(taskList)
 
 Output:
 "Rejected"
+```

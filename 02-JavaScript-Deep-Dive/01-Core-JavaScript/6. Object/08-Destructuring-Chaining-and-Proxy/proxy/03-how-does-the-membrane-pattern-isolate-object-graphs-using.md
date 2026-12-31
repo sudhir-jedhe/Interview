@@ -10,7 +10,7 @@ Instead of cloning entire data graphs (which loses reference identity) or exposi
 
 When an object, function, or argument moves from the **Inside (Protected/Sandbox)** realm to the **Outside (Consumer)** realm, the membrane intercepts it and provides a dynamic proxy representation. If an object is passed back, the proxy is unwrapped.
 
-```
+```text
 ┌─────────────────────────┐                     ┌─────────────────────────┐
 │     INSIDE REALM        │      MEMBRANE       │      OUTSIDE REALM      │
 │  (Sandbox / Target)     │      BOUNDARY       │       (Consumer)        │

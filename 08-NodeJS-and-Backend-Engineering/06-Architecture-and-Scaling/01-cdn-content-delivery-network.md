@@ -164,8 +164,7 @@ Customer B then requests the same URL.
 
 If the cache key does not properly isolate users, Customer B could receive Customer A's response.
 
-<details><summary>Show Solution</summary>
-
+> **Solution:**
 
 - Do not cache sensitive authenticated API responses by default.
 - Use `Cache-Control: private, no-store`.
@@ -174,6 +173,4 @@ If the cache key does not properly isolate users, Customer B could receive Custo
 - Enforce authorization at the Node.js backend.
 
 **Interview takeaway:** A CDN improves performance by moving content closer to users, but caching is also a security and consistency concern. In React applications, cache static assets aggressively and treat authenticated API responses separately.
-
-</details>
 

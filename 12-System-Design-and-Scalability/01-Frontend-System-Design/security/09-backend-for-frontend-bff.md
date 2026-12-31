@@ -6,7 +6,7 @@ In modern front-end system design, the BFF serves as the **Security Gateway**: i
 
 ## 1. End-to-End BFF Security Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │                            CLIENT (BROWSER / SPA)                           │
 │                                                                             │
