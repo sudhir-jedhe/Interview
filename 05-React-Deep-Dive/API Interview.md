@@ -173,3 +173,351 @@ controller.abort();
 ```
 
 - **Debouncing & Throttling:** Delaying API calls triggered by high-frequency events like window resizing, scrolling, or rapid typing.
+
+***********************
+
+# **API Interview – Senior React Developer Review**
+
+Your notes cover the REST API fundamentals well. They are currently written for a frontend fresher, but several sections can be strengthened for a **Senior React Developer interview**.
+
+The most important topics to improve are HTTP semantics, CORS, authentication, pagination, race conditions, and production error handling.
+
+## **1. Important technical corrections**
+
+| Topic           | Your explanation               | Senior-level clarification                                                                      |
+| --------------- | ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| GET             | Retrieves data                 | GET is safe and idempotent. It should not modify server state.                                  |
+| POST            | Creates a resource             | POST is generally non-idempotent, but backend idempotency keys can protect specific operations. |
+| PUT             | Replaces a resource            | PUT is idempotent. Repeating the same request should have the same intended server effect.      |
+| PATCH           | Partial update                 | PATCH is not necessarily idempotent. It depends on the operation and patch format.              |
+| DELETE          | Removes resource               | DELETE is idempotent in its intended effect, even if subsequent responses differ.               |
+| 401             | Unauthenticated                | Authentication is missing or invalid.                                                           |
+| 403             | Forbidden                      | The server understands the request but refuses authorization.                                   |
+| 404             | Not found                      | Could mean the resource or endpoint is unavailable.                                             |
+| CORS            | Browser blocks response        | CORS is enforced by browsers; the server must configure the appropriate policy.                 |
+| HttpOnly cookie | Protects token from JavaScript | Reduces token theft through JavaScript, but does not eliminate XSS or CSRF risks.               |
+
+### **Important correction: HttpOnly cookies**
+
+Your statement that HttpOnly cookies are immune to XSS is too strong.
+
+An HttpOnly cookie cannot be read directly by JavaScript, but malicious scripts running on your page may still perform authenticated requests using the browser's cookies.
+
+Also understand:
+
+- `HttpOnly`: JavaScript cannot read the cookie.
+- `Secure`: Cookie is sent over HTTPS.
+- `SameSite`: Controls cross-site cookie sending.
+- CSRF protection: May require additional tokens or origin validation, depending on the architecture.
+
+## **2. Additional HTTP status codes to prepare**
+
+You should know more than just 200, 201, 400, 401, 403, 404 and 500.
+
+| Status | Meaning               | Frontend handling                                   |
+| ------ | --------------------- | --------------------------------------------------- |
+| 202    | Accepted              | Show processing/in-progress state.                  |
+| 204    | No Content            | Do not attempt to parse an empty JSON response.     |
+| 206    | Partial Content       | Handle partial content when supported by the API.   |
+| 409    | Conflict              | Show conflict or refresh/reconcile state.           |
+| 410    | Gone                  | Explain that the resource is no longer available.   |
+| 422    | Unprocessable Content | Display validation errors.                          |
+| 429    | Too Many Requests     | Respect `Retry-After` and apply controlled retries. |
+| 502    | Bad Gateway           | Show a temporary service error.                     |
+| 503    | Service Unavailable   | Show temporary unavailability and retry guidance.   |
+| 504    | Gateway Timeout       | Show timeout feedback.                              |
+
+## **3. CORS – Understand preflight requests**
+
+One important topic missing from your notes is the **OPTIONS preflight request**.
+
+For example, suppose your React application calls an API using:
+
+```javascript
+fetch("https://api.example.com/users", {
+  method: "PUT",
+  headers: {
+    "Content-Type": "application/json",
+    Authorization: "Bearer token"
+  },
+  body: JSON.stringify({ name: "John" })
+});
+```
+
+The browser may first send an OPTIONS request to check whether the server allows the actual request.
+
+**CORS preflight flow**
+
+**React application**
+
+OPTIONS preflight
+
+**Backend CORS validation**
+
+Allowed origin, methods and headers
+
+**Actual PUT request**
+
+A preflight request is not required for every cross-origin request. It depends on the request method, headers and content type.
+
+**Interview question:** Can you fix CORS from React code?
+
+**Answer:** No. CORS permission must be configured by the server. A development proxy can help locally, but it does not replace correct production server configuration.
+
+## **4. Pagination – Senior-level comparison**
+
+| Offset pagination                            | Cursor pagination                                    |
+| -------------------------------------------- | ---------------------------------------------------- |
+| Uses page and limit                          | Uses cursor and limit                                |
+| Easy to jump to page numbers                 | Usually follows sequentially                         |
+| Can become expensive for large offsets       | Can perform better with indexed cursor fields        |
+| Concurrent inserts/deletes can shift results | More stable when designed with a consistent ordering |
+| Good for admin tables                        | Good for feeds and infinite scrolling                |
+
+One correction: cursor pagination does not automatically guarantee consistency during concurrent data changes. The backend needs stable ordering and, where required, snapshot/version semantics.
+
+## **5. Race conditions – Improve your example**
+
+Your current AbortController example demonstrates cancellation, but it does not show the complete React search implementation.
+
+Here is a practical example:
+
+```typescript
+
+import { useEffect, useState } from "react";
+
+function SearchUsers() {
+  const [query, setQuery] = useState("");
+  const [users, setUsers] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!query.trim()) {
+      setUsers([]);
+      setLoading(false);
+      setError("");
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await fetch(
+          `/api/users?q=${encodeURIComponent(query)}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const result: string[] = await response.json();
+
+        setUsers(result);
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError("Unable to search users");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }, 400);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  return (
+    <div>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search users"
+      />
+
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+
+      {users.map((user, index) => (
+        <p key={`${user}-${index}`}>{user}</p>
+      ))}
+    </div>
+  );
+}
+
+```
+
+This example combines:
+
+1. Debouncing – waits 400 ms after typing stops.
+2. Cancellation – aborts the previous request.
+3. Cleanup – clears the previous timer.
+4. Error handling – handles failed HTTP requests.
+5. Race prevention – prevents aborted requests from updating the UI.
+
+In a production application, use a stable unique user ID as the list key rather than the array index.
+
+## **6. Additional senior-level topics missing from your notes**
+
+These are important additions to your interview preparation.
+
+### **A. Optimistic updates**
+
+**Scenario:** A user clicks a Like button. Should the UI wait for the backend?
+
+A common approach:
+
+1. Update the UI immediately.
+2. Send the API request.
+3. If successful, retain the updated state.
+4. If unsuccessful, roll back or reconcile with the server state.
+
+For concurrent updates, the rollback strategy must avoid overwriting newer state.
+
+### **B. API contract and runtime validation**
+
+TypeScript interface:
+
+```typescript
+interface User {
+  id: number;
+  name: string;
+}
+```
+
+This does not validate the actual API response.
+
+The backend could return:
+
+```json
+{
+  "id": "invalid",
+  "name": null
+}
+```
+
+A runtime schema validator such as Zod can verify the actual response before your application trusts it.
+
+### **C. Request deduplication**
+
+**Scenario:** Five components request the same user data simultaneously.
+
+A server-state library such as TanStack Query can share an in-flight query for the same query key within the same QueryClient.
+
+This avoids unnecessary duplicate requests in suitable situations.
+
+### **D. API versioning**
+
+Examples:
+
+```plaintext
+/api/v1/users
+/api/v2/users
+```
+
+Versioning helps backend teams introduce contract changes without unexpectedly breaking older frontend clients.
+
+### **E. Rate limiting**
+
+If the backend returns:
+
+```plaintext
+HTTP 429 Too Many Requests
+Retry-After: 10
+```
+
+The client should respect the server's retry guidance instead of repeatedly sending requests.
+
+### **F. Idempotency**
+
+**Scenario:** The user submits an order, but the browser times out.
+
+The browser does not know whether the backend processed the order.
+
+Use a backend-supported idempotency key:
+
+```http
+POST /api/orders
+Idempotency-Key: unique-operation-id
+```
+
+The backend should recognize repeated requests with the same key and avoid creating duplicate orders.
+
+## **7. Senior React API interview questions**
+
+Here are 12 additional scenario-based questions worth practising.
+
+**Senior interview practice**
+
+10/12 answered
+
+**Q1. A GET API returns HTTP 500. Why doesn't fetch enter catch automatically?**
+
+Fetch rejects on network-level failures, not ordinary HTTP error statuses. Check response.ok and throw or return a normalized error.
+
+**Q2. A user types React, then Redux, quickly. The React response arrives last. What do you do?**
+
+Cancel the previous request and guard against stale responses using request identity or a query library.
+
+**Q3. The backend returns HTTP 204. What happens if you call response.json()?**
+
+Parsing an empty response as JSON can fail. Handle 204 explicitly.
+
+**Q4. The browser reports a CORS error. Can you add Access-Control-Allow-Origin to fetch headers?**
+
+No. The server must send the CORS response headers. Adding that request header does not grant permission.
+
+**Q5. A POST request times out. Is it safe to retry?**
+
+Not necessarily. The backend may have processed it. Use idempotency keys or check operation status.
+
+**Q6. The API returns 401 for ten simultaneous requests. What is a robust token refresh strategy?**
+
+Coordinate refresh through one shared in-flight promise and retry eligible requests once.
+
+**Q7. A list contains 100,000 records. Should you download everything?**
+
+Usually not. Use server-side pagination, filtering and sorting, with virtualization if the rendered list is large.
+
+**Q8. The API contract changes the user field from name to fullName. How do you reduce breakage?**
+
+Show answer
+
+**Q9. An optimistic update fails. How do you restore the UI?**
+
+Show answer
+
+**Q10. Five components request the same data. How do you reduce duplicate requests?**
+
+Use shared server-state caching and consistent query keys, or a shared request-deduplication layer.
+
+**Q11. The backend returns invalid JSON data that TypeScript claims is User[]. What protects the application?**
+
+Runtime validation at the API boundary, followed by a controlled error state.
+
+**Q12. How do you prevent sensitive information from appearing in API logs?**
+
+Redact authorization headers, cookies and sensitive payload fields; log request IDs, timing and safe diagnostic metadata.
+
+Reveal all answers
+
+## **8. Final interview-ready answer**
+
+> In a React application, I communicate with backend services using REST APIs over HTTP. I select HTTP methods based on their semantics, handle status codes appropriately, and maintain loading, success, empty and error states.
+>
+> I centralize network communication in an API client and keep business-specific API operations in service modules. For complex applications, I use a server-state solution such as TanStack Query to manage caching, request deduplication, retries and background synchronization.
+>
+> I also handle race conditions using request cancellation, debounce search operations, validate API responses when necessary, and implement secure authentication.
+>
+> From a senior engineering perspective, I pay particular attention to idempotency, duplicate submissions, API contracts, pagination, CORS, observability and the boundary between frontend responsibilities and backend security.
+
+**Key distinction:** A junior developer knows how to call an API. A senior developer understands what happens when the API is slow, unavailable, returns unexpected data, or succeeds while the browser never receives the response.

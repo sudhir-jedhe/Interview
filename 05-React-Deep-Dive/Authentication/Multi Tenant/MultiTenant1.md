@@ -747,3 +747,2520 @@ To ace this discussion, make sure you emphasize the security implications of the
 | **`domain: '.myapp.com'`**  | Expands the cookie's scope.                               | The cookie is locked to the API domain. The frontend subdomains won't "see" it, and the browser won't attach it.     |
 | **`httpOnly: true`**        | Hides the cookie from `document.cookie`.                  | If your React app has an XSS vulnerability (e.g., rendering dangerous user input), hackers can steal the token.      |
 | **No wildcard CORS (`*`)**  | Browser security mechanism.                               | If you set `origin: '*'` while using credentials, the browser throws a fatal error and blocks the response entirely. |
+
+*****************************
+
+# **Multi-tenant React architecture — corrected senior-level guide**
+
+The revised version below preserves your original topics and code-oriented structure, while correcting security, routing, authentication, theming, and production-readiness issues.
+
+The most important architectural distinction is:
+
+**React identifies the tenant for presentation and navigation. The backend independently identifies and authorizes the tenant for security and data access.**
+
+A tenant ID received from the browser is never sufficient proof of authorization.
+
+# Multi-Tenant React Application — Senior-Level Architecture
+
+## 1. Architecture overview
+
+A multi-tenant application uses one application codebase to serve multiple organizations.
+
+Each tenant may have its own:
+
+* Branding, logo, colors and fonts.
+* Feature flags and product configuration.
+* Users, roles and permissions.
+* Business data and database isolation strategy.
+* Custom domain or subdomain.
+
+Example:
+
+```
+acme.myapp.com
+globex.myapp.com
+bank-a.myapp.com
+```
+
+### Core architectural pillars
+
+1. Tenant resolution.
+2. Tenant configuration and state management.
+3. Authentication and tenant-specific authorization.
+4. Tenant-aware routing.
+5. API communication and data isolation.
+6. Dynamic branding and theming.
+7. Feature flags.
+8. Cross-tenant security and cache isolation.
+9. CORS and cookie security.
+
+### High-level architecture
+
+```
+                 Browser
+                    |
+             Tenant Resolution
+                    |
+             React Application
+                    |
+       +------------+------------+
+       |            |            |
+   Tenant       Theme        Feature
+   Context      Provider     Flags
+       |            |            |
+       +------------+------------+
+                    |
+              Auth Context
+                    |
+              React Router
+                    |
+              Axios Client
+                    |
+              API Gateway
+                    |
+          Authentication Check
+                    |
+           Tenant Resolution
+                    |
+          Membership Validation
+                    |
+           Authorization Layer
+                    |
+              Business APIs
+                    |
+              Tenant Database
+```
+
+---
+
+# 2. Tenant Resolution
+
+## 2.1 Subdomain-based tenancy
+
+Example:
+
+```
+https://acme.myapp.com/dashboard
+https://globex.myapp.com/dashboard
+```
+
+Extract the tenant identifier from the hostname.
+
+### Frontend implementation
+
+```
+// utils/tenantResolver.js
+
+export function getTenantFromHostname() {
+  const hostname = window.location.hostname;
+
+  const knownDomains = [
+    "myapp.com",
+    "localhost"
+  ];
+
+  if (knownDomains.includes(hostname)) {
+    return null;
+  }
+
+  if (hostname.endsWith(".myapp.com")) {
+    return hostname.replace(".myapp.com", "");
+  }
+
+  if (hostname.endsWith(".localhost")) {
+    return hostname.replace(".localhost", "");
+  }
+
+  return null;
+}
+```
+
+**Important:** This is only a frontend tenant hint. It is not a security boundary.
+
+The backend must resolve the hostname using a trusted tenant-domain registry.
+
+For production custom domains, maintain a mapping such as:
+
+```
+acme.myapp.com       → ACME
+globex.myapp.com     → GLOBEX
+portal.client.com    → CLIENT_101
+```
+
+Never trust an arbitrary hostname or an unverified forwarded-host header.
+
+## 2.2 Path-based tenancy
+
+Example:
+
+```
+https://myapp.com/acme/dashboard
+https://myapp.com/globex/dashboard
+```
+
+Extract the tenant from the URL:
+
+```
+export function getTenantFromPath() {
+  const segments = window.location.pathname
+    .split("/")
+    .filter(Boolean);
+
+  return segments[0] || null;
+}
+```
+
+The path value is also only a tenant identifier supplied by the client. The backend must validate it.
+
+## 2.3 Subdomain vs path-based routing
+
+| Criteria             | Subdomain                          | Path                                    |
+| -------------------- | ---------------------------------- | --------------------------------------- |
+| Example              | acme.app.com                       | app.com/acme                            |
+| React Router         | Normal paths                       | Tenant prefix required                  |
+| Custom domains       | Supported                          | Not directly supported                  |
+| Cookie configuration | Requires care                      | Simpler same-origin setup               |
+| CORS                 | Often required                     | Usually unnecessary for same-origin API |
+| White-labeling       | Excellent                          | Limited                                 |
+| Tenant switching     | Host navigation or tenant selector | Path navigation                         |
+
+**Senior recommendation:** Use subdomains when white-labeling and custom domains are important. Use path-based tenancy when simpler deployment and same-origin routing are priorities.
+
+---
+
+# 3. Tenant Configuration and Context
+
+Once the tenant is resolved, fetch its configuration.
+
+Example API:
+
+```
+GET /api/tenant-config
+```
+
+The backend should derive the tenant from the validated request context rather than blindly returning configuration for any supplied tenant ID.
+
+Example response:
+
+```
+{
+  "tenantId": "ACME",
+  "tenantName": "Acme Bank",
+  "logoUrl": "https://cdn.example.com/acme-logo.png",
+  "theme": {
+    "primaryColor": "#2563eb",
+    "secondaryColor": "#1e40af",
+    "backgroundColor": "#f8fafc",
+    "fontFamily": "Inter",
+    "buttonRadius": "8px"
+  },
+  "features": {
+    "betaDashboard": true,
+    "aiAssistant": false
+  }
+}
+```
+
+## 3.1 Tenant Context implementation
+
+```
+// context/TenantContext.jsx
+
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState
+} from "react";
+
+const TenantContext = createContext(null);
+
+export function TenantProvider({
+  tenantId,
+  children
+}) {
+  const [config, setConfig] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (!tenantId) {
+      setError("Invalid tenant");
+      setLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function loadTenantConfig() {
+      setLoading(true);
+      setError(null);
+      setConfig(null);
+
+      try {
+        const response = await fetch(
+          "/api/tenant-config",
+          {
+            signal: controller.signal,
+            credentials: "include"
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load tenant configuration");
+        }
+
+        const data = await response.json();
+
+        if (data.tenantId !== tenantId) {
+          throw new Error("Tenant configuration mismatch");
+        }
+
+        setConfig(data);
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          setError(error.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadTenantConfig();
+
+    return () => controller.abort();
+  }, [tenantId]);
+
+  if (loading) {
+    return <div>Loading workspace...</div>;
+  }
+
+  if (error || !config) {
+    return <div>Unable to load workspace.</div>;
+  }
+
+  return (
+    <TenantContext.Provider
+      value={{
+        tenantId,
+        config
+      }}
+    >
+      {children}
+    </TenantContext.Provider>
+  );
+}
+
+export function useTenant() {
+  const context = useContext(TenantContext);
+
+  if (!context) {
+    throw new Error(
+      "useTenant must be used inside TenantProvider"
+    );
+  }
+
+  return context;
+}
+```
+
+### Senior-level considerations
+
+* Abort the previous configuration request when the tenant changes.
+* Prevent stale configuration from being applied.
+* Validate that the returned tenant matches the requested tenant.
+* Handle tenant-not-found and unauthorized responses.
+* Reset previous tenant configuration before loading another tenant.
+* Avoid exposing internal tenant configuration to unauthorized users.
+* For SSR, resolve and apply the tenant theme before rendering the initial HTML to avoid theme flashing.
+
+---
+
+# 4. Dynamic Branding Using CSS Variables
+
+CSS custom properties are a good solution for runtime tenant theming.
+
+Instead of creating separate stylesheets for every tenant, maintain one shared stylesheet and inject validated values.
+
+## 4.1 Apply theme dynamically
+
+```
+// theme/applyTheme.js
+
+const allowedProperties = {
+  primaryColor: "--theme-primary",
+  secondaryColor: "--theme-secondary",
+  backgroundColor: "--theme-background",
+  fontFamily: "--theme-font",
+  buttonRadius: "--theme-radius"
+};
+
+export function applyTheme(theme) {
+  const root = document.documentElement;
+
+  Object.entries(allowedProperties).forEach(
+    ([configKey, cssVariable]) => {
+      const value = theme?.[configKey];
+
+      if (typeof value === "string" && value.length > 0) {
+        root.style.setProperty(cssVariable, value);
+      }
+    }
+  );
+}
+
+export function resetTheme() {
+  const root = document.documentElement;
+
+  Object.values(allowedProperties).forEach(variable => {
+    root.style.removeProperty(variable);
+  });
+}
+```
+
+In production, validate colors, font names and dimensions against explicit allowlists or suitable parsers. Do not accept arbitrary CSS, HTML or stylesheet content from a tenant configuration API.
+
+## 4.2 Theme Provider
+
+```
+import React, { useEffect } from "react";
+import { useTenant } from "./TenantContext";
+import { applyTheme, resetTheme } from "./theme/applyTheme";
+
+export function ThemeProvider({ children }) {
+  const { config } = useTenant();
+
+  useEffect(() => {
+    applyTheme(config.theme);
+
+    return () => {
+      resetTheme();
+    };
+  }, [config]);
+
+  return children;
+}
+```
+
+## 4.3 CSS implementation
+
+```
+:root {
+  --theme-primary: #000000;
+  --theme-secondary: #333333;
+  --theme-background: #ffffff;
+  --theme-font: Arial, sans-serif;
+  --theme-radius: 4px;
+}
+
+body {
+  background: var(--theme-background);
+  font-family: var(--theme-font);
+}
+
+.tenant-button {
+  background: var(--theme-primary);
+  color: white;
+  border-radius: var(--theme-radius);
+  padding: 10px 20px;
+  border: none;
+}
+
+.tenant-button:hover {
+  background: var(--theme-secondary);
+}
+```
+
+## 4.4 Dynamic logo
+
+```
+function TenantHeader() {
+  const { config } = useTenant();
+
+  return (
+    <header>
+      <img
+        src={config.logoUrl}
+        alt={`${config.tenantName} logo`}
+      />
+    </header>
+  );
+}
+```
+
+Validate logo URLs, restrict them to approved HTTPS hosts and consider a content security policy.
+
+### Interview talking points
+
+* CSS variables avoid separate CSS bundles for each tenant.
+* Branding changes do not require a frontend deployment.
+* Reset old variables during tenant switching.
+* Validate tenant-supplied theme values.
+* Use SSR or an early bootstrap step to prevent FOUC.
+* Keep branding separate from authorization.
+
+---
+
+# 5. Authentication and Tenant-Specific Authorization
+
+A user may have different roles in different tenants.
+
+Example:
+
+| User   | Acme   | Globex    |
+| ------ | ------ | --------- |
+| User A | Admin  | Viewer    |
+| User B | Editor | Admin     |
+| User C | Viewer | No access |
+
+## 5.1 Important JWT correction
+
+A JWT may contain authentication identity and session information:
+
+```
+{
+  "sub": "USER_101",
+  "sid": "SESSION_101",
+  "iss": "auth.example.com",
+  "aud": "banking-api",
+  "exp": 1798370600
+}
+```
+
+Tenant-specific claims can be included in carefully designed systems, but they can become stale when membership or permissions change.
+
+For sensitive banking operations, do not rely exclusively on a JWT role claim.
+
+The backend should validate current tenant membership and permissions.
+
+### Authentication vs authorization
+
+| Concept           | Question                                           |
+| ----------------- | -------------------------------------------------- |
+| Authentication    | Who is the user?                                   |
+| Tenant membership | Does the user belong to this tenant?               |
+| Authorization     | Can the user perform this operation?               |
+| Feature flag      | Is this product capability enabled for the tenant? |
+
+These are separate checks.
+
+## 5.2 ProtectedRoute
+
+React Router can provide a frontend route guard:
+
+```
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
+import { useTenant } from "../context/TenantContext";
+
+export default function ProtectedRoute({
+  allowedRoles
+}) {
+  const { user, isAuthenticated } = useAuth();
+  const { tenantId } = useTenant();
+
+  if (!isAuthenticated) {
+    return (
+      <Navigate
+        to="/login"
+        replace
+      />
+    );
+  }
+
+  const role = user?.tenantRoles?.[tenantId];
+
+  if (!role || !allowedRoles.includes(role)) {
+    return (
+      <Navigate
+        to="/unauthorized"
+        replace
+      />
+    );
+  }
+
+  return <Outlet />;
+}
+```
+
+This is a UI convenience, not a security boundary.
+
+The backend must enforce the same authorization rules on every protected API operation.
+
+If roles can change during a session, the frontend's role information must be refreshed or invalidated.
+
+---
+
+# 6. Dynamic React Router Configuration
+
+## 6.1 Path-based tenancy
+
+React Router v6:
+
+```
+import {
+  BrowserRouter,
+  Routes,
+  Route
+} from "react-router-dom";
+
+import TenantLayout from "./TenantLayout";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Settings from "./pages/Settings";
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route
+          path="/:tenantId"
+          element={<TenantLayout />}
+        >
+          <Route
+            path="login"
+            element={<Login />}
+          />
+
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={["Admin", "Editor"]}
+              />
+            }
+          >
+            <Route
+              path="dashboard"
+              element={<Dashboard />}
+            />
+          </Route>
+
+          <Route
+            element={
+              <ProtectedRoute
+                allowedRoles={["Admin"]}
+              />
+            }
+          >
+            <Route
+              path="settings"
+              element={<Settings />}
+            />
+          </Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
+```
+
+## 6.2 TenantLayout
+
+The layout can read the route parameter and pass it into the tenant provider.
+
+```
+import { Outlet, useParams } from "react-router-dom";
+import { TenantProvider } from "./context/TenantContext";
+
+export default function TenantLayout() {
+  const { tenantId } = useParams();
+
+  return (
+    <TenantProvider tenantId={tenantId}>
+      <Outlet />
+    </TenantProvider>
+  );
+}
+```
+
+This avoids a common mistake: calling `useParams()` in a provider that is mounted outside the route containing the parameter.
+
+## 6.3 Subdomain-based tenancy
+
+With subdomains, the router does not need a tenant prefix:
+
+```
+<BrowserRouter>
+  <TenantProvider tenantId={tenantId}>
+    <Routes>
+      <Route
+        path="/"
+        element={<Navigate to="/dashboard" />}
+      />
+
+      <Route
+        path="/dashboard"
+        element={<Dashboard />}
+      />
+
+      <Route
+        path="/settings"
+        element={<Settings />}
+      />
+    </Routes>
+  </TenantProvider>
+</BrowserRouter>
+```
+
+The application should resolve the tenant before mounting the tenant-specific route tree.
+
+---
+
+# 7. Axios Interceptors and Tenant-Aware API Requests
+
+The frontend can send a tenant identifier as request context:
+
+```
+X-Tenant-ID: ACME
+```
+
+However, the backend must validate it against the authenticated user's membership and the trusted tenant registry.
+
+Never assume that adding the header guarantees tenant isolation.
+
+## 7.1 Axios client
+
+```
+// api/axiosClient.js
+
+import axios from "axios";
+
+const axiosClient = axios.create({
+  baseURL: "https://api.myapp.com",
+  withCredentials: true
+});
+
+export default axiosClient;
+```
+
+## 7.2 Tenant-aware API service
+
+A useful design is to bind the tenant ID when creating a tenant-specific API client.
+
+```
+import axiosClient from "./axiosClient";
+
+export function createTenantApi(tenantId) {
+  return {
+    getAccounts(signal) {
+      return axiosClient.get("/accounts", {
+        signal,
+        headers: {
+          "X-Tenant-ID": tenantId
+        }
+      });
+    },
+
+    getTransactions(signal) {
+      return axiosClient.get("/transactions", {
+        signal,
+        headers: {
+          "X-Tenant-ID": tenantId
+        }
+      });
+    }
+  };
+}
+```
+
+This is safer than reading a mutable global tenant value inside every request interceptor.
+
+For tenant switching, also maintain a tenant generation/version and reject responses from older tenant contexts before updating application state.
+
+### Backend responsibilities
+
+For each request:
+
+1. Validate the authentication session.
+2. Resolve the tenant from a trusted domain or validated tenant identifier.
+3. Confirm the user's active membership.
+4. Verify the required permission.
+5. Scope database queries to that tenant.
+6. Return only authorized data.
+
+Example:
+
+```
+const account = await Account.findOne({
+  _id: accountId,
+  tenantId: req.tenant.id
+});
+
+if (!account) {
+  return res.status(404).json({
+    message: "Account not found"
+  });
+}
+```
+
+Do not use:
+
+```
+const account = await Account.findById(accountId);
+```
+
+without verifying tenant ownership.
+
+---
+
+# 8. Feature Flags in Multi-Tenant Applications
+
+Feature flags control whether a product feature is available to a tenant.
+
+Example:
+
+```
+{
+  "features": {
+    "betaDashboard": true,
+    "aiAssistant": false,
+    "advancedAnalytics": true
+  }
+}
+```
+
+## 8.1 Feature flag context
+
+```
+import React, { createContext, useContext } from "react";
+
+const FeatureFlagContext = createContext({});
+
+export function FeatureFlagProvider({
+  features,
+  children
+}) {
+  return (
+    <FeatureFlagContext.Provider value={features}>
+      {children}
+    </FeatureFlagContext.Provider>
+  );
+}
+
+export function useFeatureFlag(featureName) {
+  const features = useContext(FeatureFlagContext);
+
+  return features[featureName] === true;
+}
+```
+
+## 8.2 FeatureGuard component
+
+```
+import { useFeatureFlag } from "./FeatureFlagContext";
+
+export function FeatureGuard({
+  feature,
+  fallback = null,
+  children
+}) {
+  const enabled = useFeatureFlag(feature);
+
+  return enabled ? children : fallback;
+}
+```
+
+Usage:
+
+```
+<FeatureGuard
+  feature="betaDashboard"
+  fallback={<p>Feature not available</p>}
+>
+  <BetaDashboard />
+</FeatureGuard>
+```
+
+## 8.3 Lazy loading
+
+For large features:
+
+```
+import React, { lazy, Suspense } from "react";
+import { useFeatureFlag } from "./FeatureFlagContext";
+
+const BetaDashboard = lazy(
+  () => import("./BetaDashboard")
+);
+
+export default function DashboardPage() {
+  const enabled = useFeatureFlag("betaDashboard");
+
+  if (!enabled) {
+    return <div>Feature unavailable</div>;
+  }
+
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <BetaDashboard />
+    </Suspense>
+  );
+}
+```
+
+### Senior-level feature flag considerations
+
+**Feature flags are not authorization.**
+
+Hiding a button does not prevent someone from calling the API directly.
+
+The backend must independently enforce:
+
+* Tenant feature availability.
+* User permissions.
+* Resource-level authorization.
+* Feature-specific business restrictions.
+
+For example:
+
+```
+if (!tenant.features.advancedAnalytics) {
+  return res.status(403).json({
+    code: "FEATURE_NOT_ENABLED"
+  });
+}
+```
+
+For gradual rollouts, use stable tenant identifiers to assign a deterministic percentage of tenants. Avoid random assignment on every request.
+
+Also consider flag caching, versioning, audit logs, kill switches and rollback procedures.
+
+---
+
+# 9. Local Development for Subdomain-Based Tenancy
+
+Example:
+
+```
+http://company-a.lvh.me:3000
+http://company-b.lvh.me:3000
+```
+
+`lvh.me` resolves subdomains to the local machine and is useful for development. It depends on public DNS availability.
+
+## 9.1 Vite configuration
+
+```
+// vite.config.js
+
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+
+  server: {
+    port: 3000,
+
+    allowedHosts: [
+      "company-a.localhost",
+      "company-b.localhost",
+      ".lvh.me"
+    ]
+  }
+});
+```
+
+Allow only the hostnames required for development. Avoid disabling host validation broadly.
+
+## 9.2 Hosts file approach
+
+Mac/Linux:
+
+```
+/etc/hosts
+```
+
+Windows:
+
+```
+C:\Windows\System32\drivers\etc\hosts
+```
+
+Add:
+
+```
+127.0.0.1 company-a.localhost
+127.0.0.1 company-b.localhost
+```
+
+## 9.3 Test tenant resolution
+
+```
+console.log(window.location.hostname);
+```
+
+Expected:
+
+```
+company-a.lvh.me
+```
+
+Expected tenant:
+
+```
+company-a
+```
+
+The backend must still validate the domain-to-tenant mapping.
+
+---
+
+# 10. CORS and Authentication Cookies Across Subdomains
+
+Consider:
+
+```
+Frontend:
+https://tenant-a.myapp.com
+
+Backend:
+https://api.myapp.com
+```
+
+These are different origins because their hostnames differ.
+
+However, they are generally same-site when using the same scheme and registrable domain.
+
+This distinction matters:
+
+* Origin is relevant to CORS.
+* Site is relevant to SameSite cookie behavior.
+
+## 10.1 Axios configuration
+
+```
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "https://api.myapp.com",
+  withCredentials: true
+});
+
+export default api;
+```
+
+`withCredentials: true` tells the browser to include eligible cookies in cross-origin requests.
+
+It does not bypass cookie domain, SameSite, Secure or browser privacy rules.
+
+## 10.2 Express CORS configuration
+
+Avoid this:
+
+```
+app.use(cors({
+  origin: "*",
+  credentials: true
+}));
+```
+
+Wildcard origins cannot be used for credentialed browser CORS requests.
+
+Use an explicit allowlist:
+
+```
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+
+const allowedOrigins = new Set([
+  "https://tenant-a.myapp.com",
+  "https://tenant-b.myapp.com",
+  "https://admin.myapp.com"
+]);
+
+app.use(cors({
+  origin(origin, callback) {
+    // Requests without Origin should not automatically
+    // be treated as trusted browser origins.
+    if (!origin) {
+      return callback(null, false);
+    }
+
+    if (allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Origin not allowed"));
+  },
+
+  credentials: true
+}));
+```
+
+For dynamic custom domains, look up the origin in a verified tenant-domain registry. Do not accept arbitrary origins merely because they end with a matching string.
+
+For dynamically reflected origins, ensure the response varies by origin:
+
+```
+Vary: Origin
+```
+
+CORS controls browser access to responses. It is not authentication or authorization, and non-browser clients can still call the API.
+
+## 10.3 Authentication cookie configuration
+
+A backend on `api.myapp.com` can set a host-only cookie for `api.myapp.com`. The browser can send that cookie when the frontend makes requests to the API, provided the cookie rules and request credentials permit it.
+
+The frontend does not need to read the cookie.
+
+Example:
+
+```
+res.cookie("refresh_token", refreshToken, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax",
+  path: "/api/auth",
+  maxAge: 7 * 24 * 60 * 60 * 1000
+});
+```
+
+Prefer a host-only cookie by omitting `domain`.
+
+If the cookie is deliberately shared across subdomains, configure the narrowest possible domain. A cookie scoped to `.myapp.com` is sent to matching subdomains, increasing exposure if one subdomain is compromised.
+
+Where suitable, consider the `__Host-` cookie prefix:
+
+```
+res.cookie("__Host-refresh", refreshToken, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax",
+  path: "/",
+  maxAge: 7 * 24 * 60 * 60 * 1000
+});
+```
+
+A `__Host-` cookie must be Secure, use `Path=/`, and omit the Domain attribute.
+
+### Important cookie security corrections
+
+| Setting  | Purpose                                     |
+| -------- | ------------------------------------------- |
+| HttpOnly | Prevents JavaScript from reading the cookie |
+| Secure   | Sends the cookie only over HTTPS            |
+| SameSite | Controls cross-site cookie sending          |
+| Domain   | Controls which hosts receive the cookie     |
+| Path     | Restricts eligible request paths            |
+
+`HttpOnly` does not prevent XSS from performing actions as the user. Malicious JavaScript may still make authenticated requests from the browser.
+
+Use:
+
+* Strong output encoding and input validation.
+* A suitable Content Security Policy.
+* CSRF protection for cookie-authenticated state-changing requests.
+* Origin/Referer validation where appropriate.
+* Secure session and refresh-token rotation.
+* Short-lived access tokens.
+
+`SameSite=Lax` is often appropriate for same-site subdomain deployments, but it is not a complete CSRF solution. If a genuinely cross-site deployment requires `SameSite=None`, the cookie must also use `Secure`, and third-party cookie restrictions may still affect it.
+
+---
+
+# 11. Tenant Data Isolation
+
+This is one of the most important senior-level topics.
+
+There are three common database isolation strategies.
+
+## 11.1 Shared database and shared tables
+
+```
+accounts
+--------------------------------
+id | tenant_id | account_number
+--------------------------------
+1  | ACME      | 1001
+2  | GLOBEX    | 2001
+```
+
+Every tenant-owned query must include the tenant identifier.
+
+```
+const accounts = await Account.find({
+  tenantId: req.tenant.id
+});
+```
+
+Advantages:
+
+* Lower infrastructure cost.
+* Easier onboarding.
+* Simpler operational management.
+
+Risks:
+
+* Missing tenant filters.
+* Cross-tenant data exposure.
+* Shared resource contention.
+
+Use database constraints, composite indexes and row-level security where appropriate.
+
+## 11.2 Shared database, separate schemas
+
+```
+database
+  |
+  +-- acme_schema
+  |
+  +-- globex_schema
+  |
+  +-- bank_a_schema
+```
+
+The backend chooses the schema using trusted tenant metadata.
+
+Validate schema identifiers against a registry; never concatenate arbitrary user input into SQL identifiers.
+
+## 11.3 Dedicated database per tenant
+
+```
+ACME → Database A
+GLOBEX → Database B
+BANK A → Database C
+```
+
+Advantages:
+
+* Stronger infrastructure isolation.
+* Independent scaling and backups.
+* Tenant-specific maintenance and recovery.
+
+Trade-offs:
+
+* Higher infrastructure cost.
+* More complex connection management.
+* More complex migrations and monitoring.
+
+### Senior-level rule
+
+The React frontend should not know which database isolation strategy is used.
+
+That decision belongs to the backend infrastructure and repository layer.
+
+---
+
+# 12. Tenant Switching and Cache Isolation
+
+Suppose a user switches:
+
+```
+Acme → Globex
+```
+
+Potential problems:
+
+* Old API requests finish late.
+* Redux contains Acme data.
+* React Query returns cached Acme data.
+* An old response overwrites Globex state.
+* A stale 401 incorrectly triggers logout.
+
+## 12.1 React Query cache keys
+
+Incorrect:
+
+```
+useQuery({
+  queryKey: ["accounts"],
+  queryFn: fetchAccounts
+});
+```
+
+Correct:
+
+```
+useQuery({
+  queryKey: ["accounts", tenantId],
+  queryFn: ({ signal }) =>
+    fetchAccounts(tenantId, signal)
+});
+```
+
+## 12.2 Tenant switching strategy
+
+1. Increment the tenant generation.
+2. Abort or cancel previous tenant requests.
+3. Remove or invalidate the old tenant's cache.
+4. Resolve and validate the new tenant.
+5. Load new configuration and membership.
+6. Render the new tenant workspace.
+7. Reject responses from previous generations.
+
+Cancellation is best effort. Stale-response validation is still required.
+
+## 12.3 Cross-tab considerations
+
+When multiple tabs share one authentication session:
+
+* Keep tenant context independent per tab if users can work in different tenants simultaneously.
+* Coordinate refresh-token rotation across tabs.
+* Do not broadcast access tokens or refresh tokens.
+* Broadcast session revocation when appropriate.
+* A tenant membership revocation event should affect only that tenant.
+* Do not log out the whole user because one tenant membership is revoked.
+
+---
+
+# 13. Backend Security Checklist
+
+The frontend must never be the final security boundary.
+
+| Area              | Required control                 |
+| ----------------- | -------------------------------- |
+| Tenant resolution | Trusted hostname/domain mapping  |
+| Authentication    | Valid session or access token    |
+| Membership        | Current active membership check  |
+| Authorization     | Role and permission verification |
+| Data queries      | Tenant-scoped queries            |
+| Database          | Constraints and optional RLS     |
+| Feature flags     | Backend enforcement              |
+| Tenant switching  | Stale request protection         |
+| Revocation        | Authoritative membership state   |
+| Background jobs   | Tenant context and authorization |
+| WebSockets        | Tenant-scoped subscriptions      |
+| File access       | Tenant ownership validation      |
+| Exports           | Tenant-scoped data access        |
+| Audit             | Record tenant and user context   |
+
+---
+
+# 14. Common Interview Mistakes
+
+| Incorrect statement                         | Correct senior-level explanation                                   |
+| ------------------------------------------- | ------------------------------------------------------------------ |
+| Axios tenant header ensures isolation       | Backend must independently validate tenant membership              |
+| JWT role is always current                  | JWT claims may become stale                                        |
+| ProtectedRoute secures the application      | It protects UI navigation; backend enforces authorization          |
+| HttpOnly prevents XSS                       | It prevents cookie reading, not authenticated actions              |
+| CORS prevents unauthorized API calls        | CORS is browser response-access policy, not API authorization      |
+| Wildcard CORS works with cookies            | Credentialed CORS requires an explicit allowed origin              |
+| Domain=.myapp.com is always required        | Host-only API cookies often work without sharing across subdomains |
+| Feature flags are permissions               | Flags control availability; authorization controls user access     |
+| Clearing React state guarantees security    | Backend enforcement remains mandatory                              |
+| A successful refresh restores tenant access | Refresh validates the session, not every tenant membership         |
+
+---
+
+# 15. Senior React Interview Questions
+
+### Level 1 — Fundamentals
+
+1. What is multi-tenancy?
+2. What is the difference between subdomain and path-based tenancy?
+3. How do you resolve a tenant before rendering React?
+4. Why use React Context for tenant configuration?
+5. How do CSS variables support dynamic branding?
+6. How do you implement tenant-specific feature flags?
+7. How do you configure React Router for multiple tenants?
+8. How do you load tenant logos dynamically?
+
+### Level 2 — Advanced React
+
+1. How do you prevent stale tenant configuration responses?
+2. How do you cancel requests during tenant switching?
+3. How do you isolate React Query caches by tenant?
+4. How do you prevent Redux data from leaking between tenants?
+5. How do you implement tenant-specific protected routes?
+6. How do you lazy-load tenant-specific features?
+7. How do you prevent a flash of the previous tenant's theme?
+8. How do you handle tenant switching across multiple browser tabs?
+
+### Level 3 — Senior Architecture and Security
+
+ 1. How do you prevent cross-tenant data leakage?
+ 2. How do you handle membership revocation while the user is logged in?
+ 3. How do you rotate refresh tokens across multiple tabs?
+ 4. How do you design tenant isolation at the database level?
+ 5. How do you handle CORS and cookies across subdomains?
+ 6. How do you ensure an old tenant API response cannot overwrite the current tenant's state?
+ 7. How do you design tenant-aware WebSocket subscriptions?
+ 8. How do you handle a tenant switching during a financial transaction?
+ 9. How do you guarantee that feature flags cannot bypass backend authorization?
+
+---
+
+# 16. Final Senior-Level Interview Answer
+
+If an interviewer asks how you would design a production-ready multi-tenant React application, explain:
+
+> I would design the application around tenant resolution, tenant configuration, authentication, authorization, routing and data isolation.
+>
+> On the frontend, I would resolve the tenant from the hostname or route, load its configuration through a Tenant Provider, and apply branding using CSS custom properties.
+>
+> I would manage tenant-specific features through a feature flag context and use React Router for protected navigation. For API communication, I would use an Axios client with tenant-aware request context and tenant-specific cache keys.
+>
+> For security, I would never trust the tenant ID received from the frontend. The backend would independently resolve or validate the tenant, authenticate the user, verify current tenant membership and permissions, and scope every database query to that tenant.
+>
+> I would also handle tenant switching carefully by cancelling old requests, clearing tenant-specific state, preventing stale responses and isolating caches.
+>
+> For subdomain-based deployments, I would configure explicit CORS origins, secure HttpOnly authentication cookies and appropriate CSRF protections.
+>
+> Finally, I would choose the database isolation strategy based on the tenant's security, scalability and operational requirements.
+
+**My senior-level recommendation:** Emphasize that multi-tenancy is not primarily a React routing problem. It is an end-to-end isolation problem involving the browser, API, authorization layer, database, background jobs and real-time communication.
+
+## **Most important corrections to remember**
+
+There are five corrections I would particularly emphasize in your interview:
+
+1. **Tenant header is not security:** `X-Tenant-ID` identifies the requested context; the backend verifies membership.
+2. **JWT roles can become stale:** validate current membership for sensitive operations.
+3. **HttpOnly is not complete XSS protection:** it prevents JavaScript from reading the cookie, but malicious scripts may still perform authenticated actions.
+4. **Cookie domain sharing is not always necessary:** a host-only cookie on the API domain can work with cross-origin credentialed requests.
+5. **CORS is not authorization:** always enforce authentication, tenant membership and permissions on the backend.
+
+A good next exercise is to implement this architecture incrementally, starting with tenant resolution and the `TenantProvider`, then adding dynamic themes, feature flags, and tenant-isolated API requests.
+
+*************************
+
+# **Multi-Tenant React Interview Preparation — 25 Questions with Answers**
+
+These answers are structured for a Senior React Developer interview, with practical examples and banking/enterprise scenarios.
+
+# **Level 1 — Fundamentals**
+
+## **1. What is multi-tenancy?**
+
+**Answer:**
+
+Multi-tenancy is an architecture where a single application codebase serves multiple customers or organizations called tenants.
+
+Each tenant can have independent:
+
+* Branding and themes.
+* Users and roles.
+* Feature flags.
+* Business configurations.
+* Data and permissions.
+
+**Example:**
+
+```plaintext
+React Application
+       |
+       |------ Acme Bank
+       |
+       |------ Globex Bank
+       |
+       |------ ABC Insurance
+```
+
+All tenants use the same React application, but their data and configurations remain isolated.
+
+**Real-world example:** A banking SaaS platform where multiple banks use the same application but cannot access one another's customer accounts.
+
+## **2. Difference between subdomain and path-based tenancy?**
+
+**Answer:**
+
+There are two common approaches.
+
+**Subdomain-based**
+
+```plaintext
+acme.myapp.com/dashboard
+globex.myapp.com/dashboard
+```
+
+Tenant identity comes from the hostname.
+
+**Path-based**
+
+```plaintext
+myapp.com/acme/dashboard
+myapp.com/globex/dashboard
+```
+
+Tenant identity comes from the URL path.
+
+| Criteria              | Subdomain      | Path            |
+| --------------------- | -------------- | --------------- |
+| Tenant identification | Hostname       | URL segment     |
+| React Router          | Normal routes  | Tenant prefix   |
+| Custom domains        | Supported      | Not directly    |
+| CORS                  | Often required | Usually simpler |
+| Cookie handling       | Requires care  | Usually simpler |
+| White-labeling        | Better         | Limited         |
+
+**Interview conclusion:** I prefer subdomains for white-label enterprise applications and path-based tenancy for simpler SaaS applications.
+
+## **3. How do you resolve a tenant before rendering React?**
+
+**Answer:**
+
+I resolve the tenant using the hostname or URL path before rendering the tenant-specific application.
+
+Example:
+
+```javascript
+function getTenantId() {
+  const hostname = window.location.hostname;
+
+  if (hostname.endsWith(".myapp.com")) {
+    return hostname.replace(".myapp.com", "");
+  }
+
+  return null;
+}
+```
+
+Then initialize the application:
+
+```javascript
+const tenantId = getTenantId();
+
+if (!tenantId) {
+  root.render(<PublicLandingPage />);
+} else {
+  root.render(
+    <TenantProvider tenantId={tenantId}>
+      <App />
+    </TenantProvider>
+  );
+}
+```
+
+**Important:** This resolves the tenant for frontend presentation. The backend independently validates the hostname against its trusted tenant registry.
+
+## **4. Why use React Context for tenant configuration?**
+
+**Answer:**
+
+Tenant configuration is required by multiple components.
+
+For example:
+
+* Header needs the tenant logo.
+* Sidebar needs tenant-specific navigation.
+* Dashboard needs feature flags.
+* Buttons need theme colors.
+* API services need tenant context.
+
+Without Context, we would pass props through multiple component levels, creating prop drilling.
+
+Example:
+
+```javascript
+const TenantContext = createContext(null);
+
+export function TenantProvider({ config, children }) {
+  return (
+    <TenantContext.Provider value={config}>
+      {children}
+    </TenantContext.Provider>
+  );
+}
+
+export function useTenant() {
+  return useContext(TenantContext);
+}
+```
+
+Usage:
+
+```javascript
+function Header() {
+  const tenant = useTenant();
+
+  return <h1>{tenant.tenantName}</h1>;
+}
+```
+
+**Senior-level point:** Context is appropriate for relatively stable tenant configuration. For frequently changing, complex shared state, Redux Toolkit or another state-management solution may be more appropriate.
+
+## **5. How do CSS variables support dynamic branding?**
+
+**Answer:**
+
+CSS variables allow us to dynamically change application styling without creating separate CSS files for each tenant.
+
+Example API response:
+
+```json
+{
+  "primaryColor": "#2563eb",
+  "secondaryColor": "#1e40af",
+  "buttonRadius": "8px"
+}
+```
+
+Apply these values:
+
+```javascript
+function applyTheme(theme) {
+  const root = document.documentElement;
+
+  root.style.setProperty(
+    "--primary-color",
+    theme.primaryColor
+  );
+
+  root.style.setProperty(
+    "--secondary-color",
+    theme.secondaryColor
+  );
+
+  root.style.setProperty(
+    "--button-radius",
+    theme.buttonRadius
+  );
+}
+```
+
+CSS:
+
+```css
+.primary-button {
+  background: var(--primary-color);
+  border-radius: var(--button-radius);
+}
+```
+
+When the tenant changes, we load the new theme and replace the variables.
+
+**Benefits:**
+
+* No separate CSS bundle per tenant.
+* Runtime theme changes.
+* Easier white-labeling.
+* No frontend deployment required for ordinary branding updates.
+
+Validate the values before injecting them into the DOM.
+
+## **6. How do you implement tenant-specific feature flags?**
+
+**Answer:**
+
+The backend returns enabled features as part of tenant configuration.
+
+```json
+{
+  "features": {
+    "betaDashboard": true,
+    "aiAssistant": false,
+    "advancedAnalytics": true
+  }
+}
+```
+
+Store these features in Context.
+
+```javascript
+const FeatureContext = createContext({});
+
+export function useFeatureFlag(name) {
+  const features = useContext(FeatureContext);
+
+  return features[name] === true;
+}
+```
+
+Create a reusable component:
+
+```javascript
+function FeatureGuard({ feature, children }) {
+  const enabled = useFeatureFlag(feature);
+
+  return enabled ? children : null;
+}
+```
+
+Usage:
+
+```javascript
+<FeatureGuard feature="betaDashboard">
+  <BetaDashboard />
+</FeatureGuard>
+```
+
+**Important interview point:** Feature flags control UI visibility, not authorization. The backend must independently check whether the feature is enabled before executing protected functionality.
+
+## **7. How do you configure React Router for multiple tenants?**
+
+**Answer:**
+
+For path-based tenancy, use a dynamic route parameter.
+
+```javascript
+<BrowserRouter>
+  <Routes>
+    <Route path="/:tenantId" element={<TenantLayout />}>
+      <Route path="dashboard" element={<Dashboard />} />
+      <Route path="settings" element={<Settings />} />
+      <Route path="login" element={<Login />} />
+    </Route>
+  </Routes>
+</BrowserRouter>
+```
+
+Get the tenant ID using `useParams()` inside the matching route:
+
+```javascript
+function TenantLayout() {
+  const { tenantId } = useParams();
+
+  return (
+    <TenantProvider tenantId={tenantId}>
+      <Outlet />
+    </TenantProvider>
+  );
+}
+```
+
+For subdomain tenancy, resolve the tenant from the hostname and use normal React Router paths such as `/dashboard`.
+
+**Senior-level point:** Protected routes improve navigation and user experience, but backend APIs must enforce authorization.
+
+## **8. How do you load tenant logos dynamically?**
+
+**Answer:**
+
+The backend returns a tenant-specific logo URL.
+
+```json
+{
+  "tenantName": "Acme Bank",
+  "logoUrl": "https://cdn.example.com/acme.png"
+}
+```
+
+React component:
+
+```javascript
+function TenantLogo() {
+  const { config } = useTenant();
+
+  return (
+    <img
+      src={config.logoUrl}
+      alt={`${config.tenantName} logo`}
+    />
+  );
+}
+```
+
+I would validate the URL and restrict it to approved HTTPS image sources.
+
+I would also provide a fallback logo if the image fails to load.
+
+```javascript
+function TenantLogo() {
+  const { config } = useTenant();
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <img
+      src={failed ? "/default-logo.png" : config.logoUrl}
+      alt={`${config.tenantName} logo`}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+```
+
+# **Level 2 — Advanced React**
+
+## **9. How do you prevent stale tenant configuration responses?**
+
+**Scenario:**
+
+```plaintext
+User opens Acme
+    |
+Acme config request starts
+    |
+User switches to Globex
+    |
+Globex config request starts
+    |
+Globex response arrives
+    |
+Acme response arrives late
+```
+
+Without protection, the old Acme response might overwrite Globex configuration.
+
+**Answer:**
+
+Use `AbortController` and a request identity or tenant generation check.
+
+```javascript
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function loadConfig() {
+    try {
+      const response = await fetch(
+        `/api/tenants/${tenantId}/config`,
+        { signal: controller.signal }
+      );
+
+      if (!response.ok) {
+        throw new Error("Configuration request failed");
+      }
+
+      const data = await response.json();
+
+      if (data.tenantId === tenantId) {
+        setConfig(data);
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        console.error(error);
+      }
+    }
+  }
+
+  loadConfig();
+
+  return () => controller.abort();
+}, [tenantId]);
+```
+
+**Key point:** Cancellation is useful, but stale-response validation is still necessary.
+
+## **10. How do you cancel requests during tenant switching?**
+
+**Answer:**
+
+I use `AbortController` to cancel requests belonging to the previous tenant.
+
+```javascript
+const controller = new AbortController();
+
+async function getAccounts(tenantId) {
+  const response = await axios.get("/accounts", {
+    signal: controller.signal,
+    headers: {
+      "X-Tenant-ID": tenantId
+    }
+  });
+
+  return response.data;
+}
+```
+
+When switching tenants:
+
+```javascript
+controller.abort();
+```
+
+Then create a new controller for the next tenant.
+
+For an application with many API calls, I would manage controllers through a tenant request manager rather than one global controller.
+
+**Senior-level consideration:** Do not cancel a shared request just because one component unmounts if other components still depend on it.
+
+## **11. How do you isolate React Query caches by tenant?**
+
+**Answer:**
+
+Include tenant ID in every tenant-specific query key.
+
+Incorrect:
+
+```javascript
+useQuery({
+  queryKey: ["accounts"],
+  queryFn: fetchAccounts
+});
+```
+
+Correct:
+
+```javascript
+useQuery({
+  queryKey: ["accounts", tenantId],
+  queryFn: ({ signal }) =>
+    fetchAccounts(tenantId, signal)
+});
+```
+
+For an individual account:
+
+```javascript
+queryKey: ["account", tenantId, accountId]
+```
+
+On tenant switching, cancel and remove queries belonging to the old tenant.
+
+```javascript
+await queryClient.cancelQueries({
+  queryKey: ["accounts", oldTenantId]
+});
+
+queryClient.removeQueries({
+  queryKey: ["accounts", oldTenantId]
+});
+```
+
+**Important:** Every query family must consistently include the tenant ID, not just account queries.
+
+## **12. How do you prevent Redux data from leaking between tenants?**
+
+**Answer:**
+
+I would use tenant-aware state and validate incoming actions.
+
+Example:
+
+```javascript
+const initialState = {
+  activeTenantId: null,
+  accounts: []
+};
+
+function accountReducer(state = initialState, action) {
+  switch (action.type) {
+    case "TENANT_CHANGED":
+      return {
+        ...state,
+        activeTenantId: action.payload.tenantId,
+        accounts: []
+      };
+
+    case "ACCOUNTS_LOADED":
+      if (
+        action.payload.tenantId !== state.activeTenantId
+      ) {
+        return state;
+      }
+
+      return {
+        ...state,
+        accounts: action.payload.accounts
+      };
+
+    default:
+      return state;
+  }
+}
+```
+
+When the tenant changes:
+
+1. Update the active tenant.
+2. Clear tenant-specific data.
+3. Cancel old requests.
+4. Reject stale actions.
+5. Load the new tenant's data.
+
+In production, I would also track a tenant generation or request ID to handle multiple requests within the same tenant.
+
+## **13. How do you implement tenant-specific protected routes?**
+
+**Answer:**
+
+A user can have different roles in different tenants.
+
+Example:
+
+```javascript
+const roles = {
+  ACME: "Admin",
+  GLOBEX: "Viewer"
+};
+```
+
+Protected route:
+
+```javascript
+function ProtectedRoute({ allowedRoles }) {
+  const { user, isAuthenticated } = useAuth();
+  const { tenantId } = useTenant();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  const role = user.tenantRoles?.[tenantId];
+
+  if (!allowedRoles.includes(role)) {
+    return <Navigate to="/unauthorized" replace />;
+  }
+
+  return <Outlet />;
+}
+```
+
+**Important:** The frontend role check is not sufficient. The backend must independently verify the current role and permission.
+
+## **14. How do you lazy-load tenant-specific features?**
+
+**Answer:**
+
+Use `React.lazy()` and `Suspense`.
+
+```javascript
+const AnalyticsDashboard = lazy(
+  () => import("./AnalyticsDashboard")
+);
+```
+
+Then:
+
+```javascript
+function AnalyticsPage() {
+  const enabled = useFeatureFlag("advancedAnalytics");
+
+  if (!enabled) {
+    return <div>Feature unavailable</div>;
+  }
+
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AnalyticsDashboard />
+    </Suspense>
+  );
+}
+```
+
+Benefits:
+
+* Reduced initial JavaScript bundle.
+* Faster initial application loading.
+* Large feature code downloaded only when needed.
+
+**Senior-level point:** Lazy loading is a performance optimization, not a security mechanism. The feature's APIs must still enforce access rules.
+
+## **15. How do you prevent a flash of the previous tenant's theme?**
+
+**Scenario:**
+
+```plaintext
+Acme theme displayed
+      |
+User switches to Globex
+      |
+Globex configuration loading
+      |
+Acme colors still visible
+      |
+Globex theme applied
+```
+
+**Answer:**
+
+I would reset the old theme immediately and block the tenant workspace until the new theme is ready.
+
+```javascript
+function resetTheme() {
+  const root = document.documentElement;
+
+  root.style.removeProperty("--primary-color");
+  root.style.removeProperty("--background-color");
+}
+```
+
+Then:
+
+```javascript
+useEffect(() => {
+  resetTheme();
+  loadTenantTheme();
+}, [tenantId]);
+```
+
+For server-rendered applications, I would resolve the tenant and render its theme into the initial HTML to avoid FOUC.
+
+**Important:** A loading state alone is insufficient if the old theme remains applied to the document.
+
+## **16. How do you handle tenant switching across multiple browser tabs?**
+
+**Answer:**
+
+First, I distinguish authentication state from tenant context.
+
+* Authentication session can be shared across tabs.
+* Tenant context can remain independent per tab.
+* Tenant switching in one tab should not automatically change another tab's tenant.
+
+For cross-tab communication, use `BroadcastChannel`.
+
+```javascript
+const channel = new BroadcastChannel("auth-channel");
+
+channel.postMessage({
+  type: "SESSION_REFRESHED"
+});
+
+channel.onmessage = event => {
+  if (event.data.type === "SESSION_REVOKED") {
+    logoutCurrentTab();
+  }
+};
+```
+
+For refresh-token rotation, coordinate refresh attempts using the Web Locks API where supported, and make the backend refresh operation safe against concurrent retries.
+
+Never broadcast access tokens or refresh tokens.
+
+**Senior-level point:** BroadcastChannel is a notification mechanism, not an authorization mechanism.
+
+# **Level 3 — Senior Architecture and Security**
+
+## **17. How do you prevent cross-tenant data leakage?**
+
+**Answer:**
+
+I enforce tenant isolation at multiple layers.
+
+**Frontend:**
+
+* Tenant-aware React Query keys.
+* Tenant-specific Redux state.
+* Stale request rejection.
+* Cache cleanup on tenant switching.
+
+**Backend:**
+
+* Validate the authenticated user.
+* Resolve the trusted tenant.
+* Validate current tenant membership.
+* Enforce permissions.
+* Scope every database query by tenant ID.
+
+Example:
+
+```javascript
+const account = await Account.findOne({
+  _id: accountId,
+  tenantId: req.tenant.id
+});
+```
+
+**Database:**
+
+* Tenant-aware indexes.
+* Composite unique constraints.
+* Row-level security where supported.
+* Tenant-scoped repository methods.
+
+Also test cross-tenant access explicitly.
+
+Example:
+
+```plaintext
+User A belongs to ACME.
+User A requests a GLOBEX account.
+Expected: Access denied.
+```
+
+**Interview conclusion:** Frontend isolation improves correctness, but backend and database isolation enforce security.
+
+## **18. How do you handle membership revocation while the user is logged in?**
+
+**Scenario:**
+
+An administrator revokes a user's Acme membership while the user is viewing the Acme dashboard.
+
+**Answer:**
+
+I separate three concepts:
+
+1. Authentication session validity.
+2. Tenant membership validity.
+3. Operation authorization.
+
+Revoking Acme membership should not automatically revoke the user's entire login session if Globex membership remains active.
+
+Backend:
+
+* Update Acme membership to `REVOKED`.
+* Keep the global session active.
+* Validate current membership on Acme requests.
+* Deny new Acme requests with HTTP 403.
+* Continue allowing authorized Globex requests.
+
+Frontend:
+
+* Receive a revocation notification through WebSocket or SSE.
+* Clear Acme-specific cache and state.
+* Hide Acme data.
+* Redirect to an authorized tenant.
+
+For financial operations, authorization and transaction commit must be coordinated so that revocation cannot be bypassed by an earlier authorization check.
+
+**Important:** WebSocket notification is not enough. Backend validation remains mandatory even if the browser misses the notification.
+
+## **19. How do you rotate refresh tokens across multiple tabs?**
+
+**Answer:**
+
+The problem is that multiple tabs may attempt refresh-token rotation simultaneously.
+
+Example:
+
+```plaintext
+Tab 1 → Refresh RT1
+Tab 2 → Refresh RT1
+```
+
+If both refresh independently, one may invalidate the token used by the other.
+
+My solution:
+
+1. Store the refresh token in a Secure, HttpOnly cookie.
+2. Use Web Locks to coordinate refresh attempts across tabs.
+3. Check whether the session has already been refreshed.
+4. Refresh only when necessary.
+5. Notify other tabs through BroadcastChannel.
+6. Implement atomic refresh-token rotation on the backend.
+
+Backend should maintain refresh-token family information:
+
+```plaintext
+RT1 → RT2 → RT3
+```
+
+It should distinguish legitimate concurrent retries from actual token reuse.
+
+**Important:** Browser coordination is best effort. Backend rotation must be atomic and retry-safe regardless of tab coordination.
+
+## **20. How do you design tenant isolation at the database level?**
+
+**Answer:**
+
+There are three common approaches.
+
+| Strategy           | Description                    | Suitable for                      |
+| ------------------ | ------------------------------ | --------------------------------- |
+| Shared tables      | One database, tenant_id column | Many smaller tenants              |
+| Separate schemas   | One schema per tenant          | Stronger logical isolation        |
+| Separate databases | Dedicated database per tenant  | High-isolation enterprise clients |
+
+### **Shared table example**
+
+```sql
+CREATE TABLE accounts (
+    id BIGINT PRIMARY KEY,
+    tenant_id VARCHAR(100) NOT NULL,
+    account_number VARCHAR(100) NOT NULL,
+    balance DECIMAL(18,2) NOT NULL,
+
+    UNIQUE (tenant_id, account_number)
+);
+```
+
+Query:
+
+```sql
+SELECT *
+FROM accounts
+WHERE tenant_id = 'ACME'
+AND id = 1001;
+```
+
+### **Senior-level considerations**
+
+* Composite indexes beginning with tenant ID.
+* Tenant-aware unique constraints.
+* Database row-level security where appropriate.
+* Tenant-aware background jobs.
+* Tenant-aware file storage and exports.
+* Connection pool management for dedicated databases.
+* Automated cross-tenant isolation tests.
+
+The backend chooses the isolation strategy; React should not know about it.
+
+## **21. How do you handle CORS and cookies across subdomains?**
+
+**Answer:**
+
+Example:
+
+```plaintext
+Frontend:
+https://acme.myapp.com
+
+Backend:
+https://api.myapp.com
+```
+
+These are different origins, so credentialed CORS is needed for browser API requests.
+
+Axios:
+
+```javascript
+const api = axios.create({
+  baseURL: "https://api.myapp.com",
+  withCredentials: true
+});
+```
+
+Backend:
+
+```javascript
+app.use(cors({
+  origin: [
+    "https://acme.myapp.com",
+    "https://globex.myapp.com"
+  ],
+  credentials: true
+}));
+```
+
+Cookie:
+
+```javascript
+res.cookie("refresh_token", token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax",
+  path: "/api/auth"
+});
+```
+
+I prefer a host-only cookie on the API host unless cross-subdomain cookie sharing is genuinely required.
+
+For cookie-authenticated state-changing endpoints, I also implement CSRF protection.
+
+**Important:** CORS does not prevent unauthorized API access. Authentication and authorization are separate backend responsibilities.
+
+## **22. How do you ensure an old tenant API response cannot overwrite the current tenant's state?**
+
+**Scenario:**
+
+```plaintext
+Acme request starts.
+User switches to Globex.
+Globex request completes.
+Acme request completes later.
+```
+
+**Answer:**
+
+I use three protections:
+
+1. Abort previous tenant requests.
+2. Track the current tenant generation.
+3. Validate tenant identity before updating state.
+
+Example:
+
+```javascript
+let tenantGeneration = 0;
+
+function switchTenant(tenantId) {
+  tenantGeneration++;
+
+  return {
+    tenantId,
+    generation: tenantGeneration
+  };
+}
+```
+
+Request:
+
+```javascript
+async function fetchAccounts(context) {
+  const response = await api.get("/accounts", {
+    headers: {
+      "X-Tenant-ID": context.tenantId
+    }
+  });
+
+  if (context.generation !== tenantGeneration) {
+    throw new Error("STALE_RESPONSE");
+  }
+
+  return response.data;
+}
+```
+
+In Redux Toolkit, I would include `tenantId` and `generation` in the thunk payload and validate them in the reducer.
+
+**Senior-level point:** Cancellation is not sufficient. A response may already be completed or cancellation may arrive too late. State updates must reject stale data.
+
+## **23. How do you design tenant-aware WebSocket subscriptions?**
+
+**Answer:**
+
+When the user connects, the backend authenticates the connection and validates the tenant membership before subscribing the user to tenant-specific events.
+
+Example:
+
+```javascript
+socket.emit("subscribe", {
+  tenantId: "ACME"
+});
+```
+
+Backend pseudocode:
+
+```javascript
+socket.on("subscribe", async ({ tenantId }) => {
+  const allowed = await validateMembership(
+    socket.user.id,
+    tenantId
+  );
+
+  if (!allowed) {
+    socket.emit("error", {
+      code: "TENANT_ACCESS_DENIED"
+    });
+
+    return;
+  }
+
+  socket.join(`tenant:${tenantId}`);
+});
+```
+
+In production, also:
+
+* Derive the authenticated user from the verified connection.
+* Validate tenant identity against trusted configuration.
+* Check authorization for every subscription.
+* Revalidate or terminate subscriptions after membership revocation.
+* Avoid exposing sensitive information in event payloads.
+* Use event IDs or sequence numbers to handle duplicates and ordering.
+
+**Important:** Never trust a client-provided room name as authorization.
+
+## **24. How do you handle tenant switching during a financial transaction?**
+
+**Scenario:**
+
+A user starts a ₹50,000 transfer in Acme and switches to Globex before receiving the confirmation.
+
+**Answer:**
+
+I separate the financial transaction lifecycle from the current React tenant context.
+
+Once the user submits a transfer:
+
+1. Capture the original tenant ID.
+2. Generate a stable idempotency key.
+3. Submit the transfer to the backend.
+4. Backend validates membership and transaction permissions.
+5. Backend records the transaction with its tenant ID.
+6. Process external payment operations using a durable workflow.
+7. Reconcile uncertain outcomes rather than blindly retrying.
+
+Example request:
+
+```json
+{
+  "tenantId": "ACME",
+  "amount": 50000,
+  "idempotencyKey": "TRANSFER-10001"
+}
+```
+
+The backend validates that the authenticated user belongs to Acme and has permission to transfer.
+
+The tenant ID and idempotency key must be bound to the transaction record. A retry with the same key but a different tenant or payload must be rejected.
+
+If the user switches to Globex, the original Acme transaction continues independently.
+
+The frontend must not silently change the tenant associated with an already-submitted transaction.
+
+For external payment providers, I would use:
+
+* Transactional outbox.
+* Idempotent payment operations.
+* Durable transaction state machine.
+* Reconciliation jobs.
+* Compensating transactions where appropriate.
+
+**Interview conclusion:** Tenant switching must not change the identity, authorization context or financial lifecycle of an already-submitted transaction.
+
+## **25. How do you guarantee feature flags cannot bypass backend authorization?**
+
+**Answer:**
+
+I treat feature flags and authorization as two independent checks.
+
+Feature flag:
+
+```plaintext
+Is advanced analytics enabled for Acme?
+```
+
+Authorization:
+
+```plaintext
+Can this particular user access advanced analytics?
+```
+
+Both must be true.
+
+Frontend:
+
+```javascript
+{isFeatureEnabled &&
+ hasPermission("ANALYTICS_READ") && (
+   <AnalyticsDashboard />
+)}
+```
+
+Backend:
+
+```javascript
+if (!tenant.features.advancedAnalytics) {
+  return res.status(403).json({
+    code: "FEATURE_NOT_ENABLED"
+  });
+}
+
+if (!user.permissions.includes("ANALYTICS_READ")) {
+  return res.status(403).json({
+    code: "INSUFFICIENT_PERMISSION"
+  });
+}
+```
+
+The backend must independently load or validate current feature availability and permissions.
+
+A user must not be able to bypass restrictions by:
+
+* Editing Redux state.
+* Modifying React Context.
+* Changing local storage.
+* Calling APIs directly.
+* Manipulating request headers.
+* Accessing hidden routes manually.
+
+**Senior-level conclusion:** Feature flags control product availability; authorization controls access to functionality and data. Neither replaces the other.
+
+# **Final interview revision sheet**
+
+| Level   | Most important concept                                                             |
+| ------- | ---------------------------------------------------------------------------------- |
+| Level 1 | Tenant resolution, Context, routing, themes                                        |
+| Level 2 | Request cancellation, cache isolation, stale responses                             |
+| Level 3 | Backend authorization, database isolation, token rotation, transaction correctness |
+
+## **Self-assessment**
+
+**Track your interview preparation**
+
+**Fundamentals**
+
+0/8
+
+**Advanced React**
+
+0/8
+
+**Architecture and Security**
+
+0/9
+
+**Total completed**
+
+# **0/25**
+
+Reset progress
+
+**My recommendation:** Practise Levels 1 and 2 first, then spend extra time on Questions 17–25. Those questions distinguish a developer who knows React from a senior engineer who understands production architecture, security and distributed systems.

@@ -149,3 +149,326 @@ export default Example;
   "Completing 20")
 ];
 ```
+
+****************
+
+This is a good Senior React machine-coding question. It tests **batch processing, Promise.all, sequential execution, timers, useEffect cleanup, and asynchronous lifecycle management**.
+
+Your approach is conceptually correct, but the implementation has several important bugs.
+
+# **1. Problems in your current implementation**
+
+| Problem                        | Explanation                                                                             |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| Promises created during render | `asyncTask()` executes immediately, so all 20 timers start before batching begins.      |
+| First batch delay              | The 5-second timer is not cleaned up when the component unmounts.                       |
+| Stale closure                  | `asyncOperations` captures the current `index` and `subArrays`.                         |
+| Missing effect cleanup         | Old asynchronous operations may continue after unmounting.                              |
+| Strict Mode                    | React development Strict Mode can expose duplicate effect execution.                    |
+| No cancellation                | Pending API requests continue even if the component is no longer needed.                |
+| Error handling                 | `Promise.all` rejects when one task rejects, although the other tasks continue running. |
+
+**Most important bug:**
+
+```javascript
+const promises = [
+  asyncTask(1),
+  asyncTask(2),
+  // ...
+];
+```
+
+This does not create promises that execute when their batch is selected.
+
+It creates and starts all 20 asynchronous tasks immediately.
+
+Instead, create functions that return promises when invoked.
+
+# **2. Correct implementation — sequential batches of five**
+
+This implementation provides:
+
+- First batch starts after five seconds.
+- Five API calls execute concurrently.
+- Next batch starts only after the previous batch finishes.
+- After all four batches finish, processing starts again.
+- Timers are cleaned up.
+- Requests can be cancelled on unmount.
+- React Strict Mode is handled through effect cleanup.
+
+```javascript
+
+import React, { useEffect, useState } from "react";
+
+// Simulated API request
+const asyncTask = (id, signal) => {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      resolve(`Completed ${id}`);
+    }, 1000);
+
+    signal?.addEventListener(
+      "abort",
+      () => {
+        clearTimeout(timer);
+        reject(new DOMException("Aborted", "AbortError"));
+      },
+      { once: true }
+    );
+
+    if (signal?.aborted) {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    }
+  });
+};
+
+// Create batches
+const chop = (arr, size) => {
+  const result = [];
+
+  for (let i = 0; i < arr.length; i += size) {
+    result.push(arr.slice(i, i + size));
+  }
+
+  return result;
+};
+
+const Example = () => {
+  const [results, setResults] = useState([]);
+  const [batchIndex, setBatchIndex] = useState(0);
+  const [status, setStatus] = useState("Waiting");
+
+  const apiIds = Array.from(
+    { length: 20 },
+    (_, index) => index + 1
+  );
+
+  const batches = chop(apiIds, 5);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let timer;
+
+    const executeBatch = async () => {
+      try {
+        setStatus(`Processing batch ${batchIndex + 1}`);
+
+        const currentBatch = batches[batchIndex];
+
+        const response = await Promise.all(
+          currentBatch.map((id) =>
+            asyncTask(id, controller.signal)
+          )
+        );
+
+        if (controller.signal.aborted) return;
+
+        setResults((prev) => [...prev, ...response]);
+
+        if (batchIndex === batches.length - 1) {
+          // All batches completed. Reset for next cycle.
+          setStatus("Cycle completed. Restarting...");
+          setBatchIndex(0);
+        } else {
+          setBatchIndex((prev) => prev + 1);
+        }
+      } catch (error) {
+        if (error.name === "AbortError") return;
+
+        console.error("Batch failed:", error);
+        setStatus("Batch failed");
+      }
+    };
+
+    // Initial delay only.
+    if (batchIndex === 0) {
+      timer = setTimeout(executeBatch, 5000);
+    } else {
+      executeBatch();
+    }
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [batchIndex]);
+
+  return (
+    <div>
+      <h3>Sequential API Batch Processing</h3>
+
+      <p>Status: {status}</p>
+
+      <p>Current batch: {batchIndex + 1}</p>
+
+      <ul>
+        {results.map((result, index) => (
+          <li key={index}>{result}</li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default Example;
+
+```
+
+**One important limitation of this example:** It resets the batch index but retains previous results. Also, the final batch's completion causes the next cycle to wait another five seconds, which matches the interpretation that every new cycle starts with a five-second delay.
+
+# **3. Expected execution sequence**
+
+## **Batch execution timeline**
+
+1. **Initial delay**
+
+   5-second wait
+
+   No API calls execute during this period.
+2. **Batch 1**
+
+   Parallel execution
+
+   `1, 2, 3, 4, 5`
+
+   All five execute concurrently.
+3. **Batch 2**
+
+   `6, 7, 8, 9, 10`
+
+   Starts after batch 1 completes.
+4. **Batch 3**
+
+   `11, 12, 13, 14, 15`
+
+   Starts after batch 2 completes.
+5. **Batch 4**
+
+   `16, 17, 18, 19, 20`
+
+   Starts after batch 3 completes.
+6. **Reset**
+
+   Repeat cycle
+
+   Return to batch 1 after another five-second delay.
+
+# **4. Understand the execution timing**
+
+Assuming each API call takes exactly one second:
+
+| Operation         | Approximate time |
+| ----------------- | ---------------- |
+| Initial delay     | 5 seconds        |
+| Batch 1           | 1 second         |
+| Batch 2           | 1 second         |
+| Batch 3           | 1 second         |
+| Batch 4           | 1 second         |
+| Total first cycle | 9 seconds        |
+
+The batches execute sequentially, but requests inside each batch execute concurrently.
+
+\\[ T\_{cycle}=T\_{initial}+\sum\_{i=1}^{4}T\_{batch_i} \\]
+
+If all requests in a batch take one second, the first cycle takes approximately nine seconds.
+
+# **5. Senior-level improvements and edge cases**
+
+There are some important architectural decisions an interviewer may ask about.
+
+**A. What if one API fails?**
+
+Your current `Promise.all()` rejects immediately when one request rejects.
+
+Alternative:
+
+```javascript
+const response = await Promise.allSettled(
+  currentBatch.map((id) =>
+    asyncTask(id, controller.signal)
+  )
+);
+```
+
+This allows you to inspect every result and decide whether to continue, retry, or stop.
+
+**B. What if one API takes 30 seconds?**
+
+The next batch waits until that API settles.
+
+Possible solutions:
+
+- Request timeout.
+- Retry with exponential backoff.
+- Maximum batch execution time.
+- Explicit failure policy.
+
+**C. What if the component unmounts?**
+
+Cancel outstanding requests with `AbortController`.
+
+For actual HTTP requests:
+
+```javascript
+const response = await fetch(`/api/data/${id}`, {
+  signal: controller.signal
+});
+```
+
+**D. What if the browser tab becomes inactive?**
+
+Timers can be throttled in background tabs. Do not rely on `setTimeout` for precise scheduling. For strict scheduling, use server-side orchestration.
+
+**E. What if multiple users need the same processing?**
+
+Do not make React responsible for durable batch processing. Use a backend job queue such as BullMQ with Redis, worker concurrency controls, retries, and job persistence.
+
+# **6. Senior React interview questions**
+
+**Interview practice**
+
+7/8 revealed
+
+**Q1. Why should we create API functions instead of promises during component rendering?**
+
+Creating promises can immediately start asynchronous operations during render. React may render more than once. Creating functions allows us to start each request only when its batch is selected.
+
+**Q2. Why use Promise.all inside each batch?**
+
+It runs the five requests concurrently and waits until all five fulfill before proceeding to the next batch.
+
+**Q3. What is the difference between Promise.all and Promise.allSettled?**
+
+Promise.all rejects when one input rejects. Promise.allSettled waits for every input to settle and provides each individual outcome.
+
+**Q4. Why is AbortController needed in useEffect?**
+
+It allows pending fetch operations to be cancelled during cleanup, such as when the component unmounts or the effect reruns.
+
+**Q5. Does Promise.all cancel the other requests when one fails?**
+
+No. It rejects the aggregate promise, but the other operations continue unless explicitly cancelled.
+
+**Q6. How would you prevent duplicate API execution in React Strict Mode?**
+
+Use effect cleanup and cancellation for client requests. For consequential server operations, also use backend idempotency keys because client-side cleanup cannot guarantee exactly-once execution.
+
+**Q7. How would you process 1,000 APIs in batches of 10?**
+
+Generate batches lazily or iterate over slices, execute each batch with Promise.all or Promise.allSettled, and await completion before advancing. Avoid creating all requests upfront.
+
+**Q8. Would you implement recurring batch processing in React or Node.js?**
+
+Reveal answer
+
+**Final interview takeaway:**
+
+- `Promise.all()` = parallel execution inside a batch.
+- `await` = sequential execution between batches.
+- `setTimeout()` = initial scheduling delay.
+- `AbortController` = cancellation.
+- `useEffect` cleanup = lifecycle management.
+- Backend job queues = reliable production batch processing.
+
+The most important distinction is **parallel within a batch, sequential between batches, and controlled repetition across cycles.**

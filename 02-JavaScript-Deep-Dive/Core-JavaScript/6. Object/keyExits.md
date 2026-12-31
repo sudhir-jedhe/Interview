@@ -170,3 +170,274 @@ console.log(Object.hasOwn(user, secretKey)); // true
 | **`in` operator**             | **Yes**          | **Yes**                                    | Checking if a property exists anywhere on the object or its prototype chain. |
 | **`obj.hasOwnProperty(key)`** | No               | No                                         | Legacy alternative to `Object.hasOwn`.                                       |
 | **`obj.key !== undefined`**   | Depends          | **Yes**                                    | Fast check when you know values won't explicitly be set to `undefined`.      |
+
+# **JavaScript – Check Whether an Object Property Exists (Senior Interview Review)**
+
+Your notes are correct overall. The most important improvement is to make `Object.hasOwn()`**&#x20;the recommended modern approach** rather than directly calling `hasOwnProperty()`.
+
+Let's cover the concepts, edge cases, and practical interview scenarios.
+
+## **1. The four approaches**
+
+### **A.&#x20;**`in`**&#x20;operator – checks own and inherited properties**
+
+```javascript
+const parent = {
+  country: "India"
+};
+
+const user = Object.create(parent);
+
+user.name = "John";
+
+console.log("name" in user);    // true
+console.log("country" in user); // true
+console.log("age" in user);     // false
+```
+
+Use it when inherited properties should also count.
+
+### **B.&#x20;**`hasOwnProperty()`**&#x20;– checks only own properties**
+
+```javascript
+const user = {
+  name: "John"
+};
+
+console.log(user.hasOwnProperty("name"));    // true
+console.log(user.hasOwnProperty("toString")); // false
+```
+
+It excludes inherited properties.
+
+However, direct invocation is unsafe for certain objects.
+
+### **C.&#x20;**`Object.hasOwn()`**&#x20;– modern recommended approach**
+
+```javascript
+const user = {
+  name: "John",
+  age: undefined
+};
+
+console.log(Object.hasOwn(user, "name")); // true
+console.log(Object.hasOwn(user, "age"));  // true
+console.log(Object.hasOwn(user, "city")); // false
+```
+
+It works with null-prototype objects and objects that shadow `hasOwnProperty`.
+
+### **D.&#x20;**`undefined`**&#x20;comparison – checks the retrieved value**
+
+```javascript
+const user = {
+  name: "John",
+  age: undefined
+};
+
+console.log(user.name !== undefined); // true
+console.log(user.age !== undefined);  // false
+console.log(user.city !== undefined); // false
+```
+
+**Important:** This does not reliably determine whether a property exists.
+
+It also returns `true` for an inherited property whose value is not `undefined`.
+
+## **2. Important edge cases**
+
+### **Case 1: Property exists with undefined value**
+
+```javascript
+const user = {
+  name: "John",
+  age: undefined
+};
+
+console.log("age" in user);             // true
+console.log(Object.hasOwn(user, "age")); // true
+console.log(user.age !== undefined);    // false
+```
+
+### **Case 2: Inherited property**
+
+```javascript
+const parent = {
+  role: "Admin"
+};
+
+const user = Object.create(parent);
+
+user.name = "John";
+
+console.log("role" in user);              // true
+console.log(Object.hasOwn(user, "role")); // false
+console.log(user.role !== undefined);     // true
+```
+
+### **Case 3: Object created with null prototype**
+
+```javascript
+const user = Object.create(null);
+
+user.name = "John";
+
+console.log(Object.hasOwn(user, "name")); // true
+
+// Throws TypeError:
+// user.hasOwnProperty("name");
+```
+
+### **Case 4: hasOwnProperty is overwritten**
+
+```javascript
+const user = {
+  name: "John",
+  hasOwnProperty: false
+};
+
+// Throws TypeError:
+// user.hasOwnProperty("name");
+
+console.log(Object.hasOwn(user, "name")); // true
+```
+
+### **Case 5: Symbol properties**
+
+```javascript
+const id = Symbol("id");
+
+const user = {
+  [id]: 101
+};
+
+console.log(id in user);              // true
+console.log(Object.hasOwn(user, id)); // true
+```
+
+Both methods support symbol keys.
+
+## **3. Comparison table**
+
+| Method                   | Own properties | Inherited properties | Handles symbols | Null-prototype safe |
+| ------------------------ | -------------- | -------------------- | --------------- | ------------------- |
+| `in`                     | Yes            | Yes                  | Yes             | Yes                 |
+| `Object.hasOwn()`        | Yes            | No                   | Yes             | Yes                 |
+| `hasOwnProperty()`       | Yes            | No                   | Yes             | Not always          |
+| `obj[key] !== undefined` | Not reliably   | Yes                  | Yes             | Yes                 |
+
+## **4. Practical senior React / JavaScript scenarios**
+
+### **Scenario 1: API response validation**
+
+Suppose an API returns:
+
+```javascript
+const response = {
+  user: {
+    name: "John",
+    age: undefined
+  }
+};
+```
+
+You need to determine whether the `age` property was supplied.
+
+```javascript
+if (Object.hasOwn(response.user, "age")) {
+  console.log("Age field exists");
+} else {
+  console.log("Age field is missing");
+}
+```
+
+This distinguishes a missing field from a field explicitly supplied with `undefined`.
+
+### **Scenario 2: Configuration fallback**
+
+```javascript
+const config = {
+  timeout: 0
+};
+
+const timeout = Object.hasOwn(config, "timeout")
+  ? config.timeout
+  : 5000;
+
+console.log(timeout); // 0
+```
+
+Why not use this?
+
+```javascript
+const timeout = config.timeout || 5000;
+```
+
+Because `0` is falsy, so it incorrectly selects `5000`.
+
+### **Scenario 3: Safe dictionary lookup**
+
+```javascript
+const permissions = Object.create(null);
+
+permissions.admin = true;
+permissions.user = false;
+
+function hasPermission(role) {
+  return Object.hasOwn(permissions, role);
+}
+
+console.log(hasPermission("admin"));       // true
+console.log(hasPermission("constructor")); // false
+```
+
+This avoids accidentally treating inherited object properties as dictionary entries.
+
+## **5. Senior interview questions**
+
+**Q1. What is the difference between&#x20;**`in`**&#x20;and&#x20;**`Object.hasOwn()`**?**
+
+`in` checks both own and inherited properties. `Object.hasOwn()` checks only own properties.
+
+**Q2. Why is&#x20;**`Object.hasOwn()`**&#x20;better than&#x20;**`hasOwnProperty()`**?**
+
+It doesn't depend on the object's prototype and cannot be shadowed by an own property with the same name.
+
+**Q3. Can&#x20;**`in`**&#x20;check Symbol properties?**
+
+Yes. Both string and Symbol property keys are supported.
+
+**Q4. How do you distinguish between a missing property and an existing property with an undefined value?**
+
+Use `Object.hasOwn()`.
+
+**Q5. Does&#x20;**`Object.hasOwn()`**&#x20;check nested properties?**
+
+No. It checks only the specified object's direct properties.
+
+```javascript
+const user = {
+  profile: {
+    name: "John"
+  }
+};
+
+console.log(Object.hasOwn(user, "profile"));      // true
+console.log(Object.hasOwn(user, "name"));         // false
+console.log(Object.hasOwn(user.profile, "name")); // true
+```
+
+## **6. Final interview takeaway**
+
+Recommended
+
+**Use&#x20;**`Object.hasOwn(obj, key)`**&#x20;for own-property checks.**
+
+Remember these distinctions:
+
+- `in` → Does this property exist anywhere in the prototype chain?
+- `Object.hasOwn()` → Does this object directly own this property?
+- `hasOwnProperty()` → Older own-property checking method.
+- `!== undefined` → Is the retrieved value different from `undefined`?
+
+**Senior-level point:** Property existence and property value are two different concepts. Always choose the check based on the behavior your application actually requires.

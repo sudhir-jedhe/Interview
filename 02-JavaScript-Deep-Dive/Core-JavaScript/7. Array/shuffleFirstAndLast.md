@@ -147,3 +147,409 @@ console.log(shuffleFirstAndLast(array)); // Output: [5, 2, 3, 4, 1]
 
 - **Destructuring** and **array methods (`shift()`, `pop()`, `unshift()`, and `push()`)** provide clean, direct, and easy-to-understand solutions for swapping the first and last elements.
 - If you want to avoid mutating the original array, **creating a new array** is the best option.
+
+# `shuffleFirstAndLast.md`**&#x20;– Swap First and Last Elements in JavaScript**
+
+Your basic swapping implementation is correct. However, there are two important corrections:
+
+1. Your function performs a **swap**, not a random shuffle. A shuffle usually means rearranging elements randomly.
+2. Your `reverse().reverse()` alternative is incorrect for this task. Reversing twice restores the original array; it does not swap only the first and last elements.
+
+Let's review the approaches, complexity, and interview variations.
+
+## **1. Recommended approach – Temporary variable**
+
+Best for in-place swapping
+
+```javascript
+function swapFirstAndLast(arr) {
+  if (!Array.isArray(arr)) {
+    throw new TypeError("Expected an array");
+  }
+
+  if (arr.length <= 1) {
+    return arr;
+  }
+
+  const lastIndex = arr.length - 1;
+
+  const temp = arr[0];
+  arr[0] = arr[lastIndex];
+  arr[lastIndex] = temp;
+
+  return arr;
+}
+
+const arr = [1, 2, 3, 4, 5];
+
+console.log(swapFirstAndLast(arr));
+// [5, 2, 3, 4, 1]
+
+console.log(arr);
+// [5, 2, 3, 4, 1]
+```
+
+### **How it works**
+
+Initial array:
+
+```plaintext
+[1, 2, 3, 4, 5]
+```
+
+Step 1: Store the first element.
+
+```javascript
+temp = 1;
+```
+
+Step 2: Move the last element to the first position.
+
+```javascript
+arr[0] = 5;
+```
+
+Step 3: Move the stored first element to the last position.
+
+```javascript
+arr[4] = 1;
+```
+
+Final array:
+
+```plaintext
+[5, 2, 3, 4, 1]
+```
+
+**Complexity:**
+
+- Time: O(1)
+- Extra space: O(1)
+- Mutates original array.
+
+## **2. Alternative approaches**
+
+### **Approach 1 – Destructuring assignment**
+
+This is the cleanest syntax for swapping two positions.
+
+```javascript
+function swapFirstAndLast(arr) {
+  if (arr.length <= 1) return arr;
+
+  const lastIndex = arr.length - 1;
+
+  [arr[0], arr[lastIndex]] =
+    [arr[lastIndex], arr[0]];
+
+  return arr;
+}
+
+console.log(swapFirstAndLast([1, 2, 3, 4, 5]));
+// [5, 2, 3, 4, 1]
+```
+
+JavaScript evaluates the right-hand side before assigning the left-hand side, so no temporary variable is needed in your code.
+
+- Time: O(1)
+- Extra space: O(1) auxiliary, ignoring the small temporary array used by the destructuring expression.
+- Mutates original array.
+
+### **Approach 2 – Using pop(), shift(), unshift(), and push()**
+
+Your original alternative works, but the explanation should say that it uses `shift()` and `pop()`, not `pop()` and `unshift()` for removal.
+
+```javascript
+function swapFirstAndLast(arr) {
+  if (arr.length <= 1) return arr;
+
+  const first = arr.shift();
+  const last = arr.pop();
+
+  arr.unshift(last);
+  arr.push(first);
+
+  return arr;
+}
+
+console.log(swapFirstAndLast([1, 2, 3, 4, 5]));
+// [5, 2, 3, 4, 1]
+```
+
+**Complexity:**
+
+- Time: O(n), because `shift()` and `unshift()` move array elements.
+- Extra space: O(1) auxiliary.
+- Mutates original array.
+
+This is less efficient than direct index swapping.
+
+### **Approach 3 – Immutable approach using slice()**
+
+If you don't want to modify the original array:
+
+```javascript
+function swapFirstAndLast(arr) {
+  if (arr.length <= 1) return [...arr];
+
+  const result = arr.slice();
+
+  const lastIndex = result.length - 1;
+
+  [result[0], result[lastIndex]] =
+    [result[lastIndex], result[0]];
+
+  return result;
+}
+
+const original = [1, 2, 3, 4, 5];
+
+const result = swapFirstAndLast(original);
+
+console.log(result);
+// [5, 2, 3, 4, 1]
+
+console.log(original);
+// [1, 2, 3, 4, 5]
+```
+
+- Time: O(n), because copying the array takes O(n).
+- Extra space: O(n).
+- Does not mutate original array.
+
+### **Approach 4 – Using map()**
+
+```javascript
+function swapFirstAndLast(arr) {
+  return arr.map((value, index) => {
+    if (index === 0) {
+      return arr[arr.length - 1];
+    }
+
+    if (index === arr.length - 1) {
+      return arr[0];
+    }
+
+    return value;
+  });
+}
+
+console.log(swapFirstAndLast([1, 2, 3, 4, 5]));
+// [5, 2, 3, 4, 1]
+```
+
+- Time: O(n).
+- Extra space: O(n) for the output array.
+- Does not mutate original array.
+- Preserves sparse array holes in the mapped output.
+
+### **Approach 5 – Using spread and slice()**
+
+Your original immutable approach is also valid:
+
+```javascript
+function swapFirstAndLast(arr) {
+  if (arr.length <= 1) return [...arr];
+
+  const [first, ...middle] = arr;
+  const last = arr[arr.length - 1];
+
+  return [
+    last,
+    ...middle.slice(0, -1),
+    first
+  ];
+}
+
+console.log(swapFirstAndLast([1, 2, 3, 4, 5]));
+// [5, 2, 3, 4, 1]
+```
+
+- Time: O(n).
+- Extra space: O(n).
+- Does not mutate the original.
+
+For performance and readability, the `slice()` copy followed by destructuring is generally easier to maintain.
+
+### **Approach 6 – Using reverse() – Why your version is wrong**
+
+Your original code:
+
+```javascript
+return arr.reverse().reverse();
+```
+
+Actually restores the original array.
+
+Example:
+
+```plaintext
+Original:       [1, 2, 3, 4, 5]
+After reverse:  [5, 4, 3, 2, 1]
+After reverse:  [1, 2, 3, 4, 5]
+```
+
+It does not swap only the first and last elements.
+
+## **3. What if the interviewer means random shuffle?**
+
+There is an important difference:
+
+- **Swap first and last:** Deterministically exchange two positions.
+- **Shuffle array:** Randomly rearrange all elements.
+
+For a proper random shuffle, use Fisher–Yates:
+
+```javascript
+function shuffleArray(arr) {
+  const result = [...arr];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+console.log(shuffleArray([1, 2, 3, 4, 5]));
+// Example: [3, 1, 5, 2, 4]
+```
+
+- Time: O(n).
+- Extra space: O(n) for the copied array.
+- Produces a uniformly random permutation under the usual assumptions of `Math.random()`.
+
+## **4. Important edge cases**
+
+| Input             | Result            |
+| ----------------- | ----------------- |
+| `[]`              | `[]`              |
+| `[10]`            | `[10]`            |
+| `[10, 20]`        | `[20, 10]`        |
+| `[1, 2, 3]`       | `[3, 2, 1]`       |
+| `[1, 2, 3, 4, 5]` | `[5, 2, 3, 4, 1]` |
+| `["A", "B", "C"]` | `["C", "B", "A"]` |
+
+### **Special case: Sparse arrays**
+
+```javascript
+const arr = [1, , 3];
+
+console.log(arr.length); // 3
+console.log(1 in arr);    // false
+```
+
+A normal assignment-based swap can turn a hole at either endpoint into an explicit `undefined` value. This matters only if preserving sparse-array structure is part of the requirement.
+
+### **React scenario – Immutable state update**
+
+When updating React state, avoid mutating the existing array.
+
+```javascript
+function swapItems(items) {
+  if (items.length <= 1) return items;
+
+  const result = [...items];
+
+  const last = result.length - 1;
+
+  [result[0], result[last]] =
+    [result[last], result[0]];
+
+  return result;
+}
+
+// Usage:
+setItems(previousItems => swapItems(previousItems));
+```
+
+This creates a new array reference, allowing React to detect the state change.
+
+## **5. Complexity comparison**
+
+| Approach             | Time | Extra space    | Mutates original? |
+| -------------------- | ---- | -------------- | ----------------- |
+| Temporary variable   | O(1) | O(1)           | Yes               |
+| Destructuring        | O(1) | O(1) auxiliary | Yes               |
+| `shift()` + `pop()`  | O(n) | O(1) auxiliary | Yes               |
+| `slice()` + swap     | O(n) | O(n)           | No                |
+| `map()`              | O(n) | O(n)           | No                |
+| Spread + slice       | O(n) | O(n)           | No                |
+| Fisher–Yates shuffle | O(n) | O(n) with copy | No                |
+
+## **6. Senior JavaScript interview questions**
+
+**Interview practice**
+
+12/12 revealed
+
+1.What is the difference between swapping and shuffling?
+
+Swapping exchanges specific positions. Shuffling randomly rearranges the elements.
+
+2.What is the time complexity of swapping two array elements directly?
+
+O(1) time and O(1) auxiliary space.
+
+3.Why is destructuring useful for swapping?
+
+It evaluates the right-hand values before assigning them, so a separate temporary variable is unnecessary.
+
+4.Does destructuring create a temporary array?
+
+The array literal on the right-hand side creates a temporary array, although the auxiliary space remains constant.
+
+5.Why is shift() slower than direct index assignment?
+
+shift() moves the remaining elements to fill the first position, requiring O(n) work.
+
+6.How can you swap elements without modifying the original array?
+
+Create a shallow copy using slice() or spread, then swap the two positions in the copy.
+
+7.Why should React state arrays not be mutated directly?
+
+React relies on state identity comparisons. Mutating an existing array can prevent the expected update from being detected.
+
+8.What happens when the array is empty?
+
+There are no first or last elements to swap, so return an empty array or the original array, depending on the function's contract.
+
+9.What is the Fisher–Yates algorithm?
+
+It iterates backward through an array and swaps each position with a randomly selected position from the unprocessed portion.
+
+10.Why is reverse().reverse() not a valid first-last swap?
+
+The second reverse restores the original order, so no net change occurs.
+
+11.Does slice() create a deep copy?
+
+No. It creates a shallow copy. Nested objects remain shared references.
+
+12.What happens when you swap the endpoints of a sparse array?
+
+Ordinary assignments can convert missing positions into explicit undefined properties. Preserving holes requires handling property presence separately.
+
+Hide all answers
+
+## **7. Final interview takeaway**
+
+For a senior JavaScript interview, remember these three solutions:
+
+```javascript
+// 1. In-place swap: O(1)
+[arr[0], arr[arr.length - 1]] =
+  [arr[arr.length - 1], arr[0]];
+
+// 2. Immutable swap: O(n)
+const copy = [...arr];
+[copy[0], copy[copy.length - 1]] =
+  [copy[copy.length - 1], copy[0]];
+
+// 3. Random shuffle: Fisher–Yates, O(n)
+```
+
+**Recommendation:** Use direct destructuring for an in-place swap and a copied array for immutable updates. Use Fisher–Yates only when the requirement is a genuinely random shuffle.

@@ -180,3 +180,280 @@ const delistifyGrouped = (arr, getKey, getValue) =>
   }, {});
 
 ```
+
+# **Object to Array of Objects and Array of Objects to Object**
+
+Your `listify` and `delistify` implementations are correct. They use two complementary JavaScript methods:
+
+- `Object.entries()` converts an object into key-value pairs.
+- `Object.fromEntries()` converts key-value pairs back into an object.
+
+There are a few important details and improvements worth understanding for a senior JavaScript interview.
+
+## **1.&#x20;**`listify()`**&#x20;— Object to Array of Objects**
+
+**Implementation**
+
+```javascript
+const listify = (obj, mapFn = (key, value) => ({ key, value })) => {
+  return Object.entries(obj).map(([key, value]) => mapFn(key, value));
+};
+```
+
+**Example**
+
+```javascript
+const users = {
+  u101: { name: "John", age: 42 },
+  u102: { name: "Adam", age: 39 },
+  u103: { name: "David", age: 35 }
+};
+
+const result = listify(users, (id, user) => ({
+  id,
+  ...user
+}));
+
+console.log(result);
+```
+
+**Output**
+
+```javascript
+[
+  { id: "u101", name: "John", age: 42 },
+  { id: "u102", name: "Adam", age: 39 },
+  { id: "u103", name: "David", age: 35 }
+]
+```
+
+**How it works**
+
+1. `Object.entries(users)` produces:
+
+   ```javascript
+   [
+     ["u101", { name: "John", age: 42 }],
+     ["u102", { name: "Adam", age: 39 }],
+     ["u103", { name: "David", age: 35 }]
+   ]
+   ```
+
+2. `map()` processes each key-value pair.
+3. The mapper converts each pair into a new object.
+
+**Important:** If you pass an array to `listify()`, its keys will be array indexes (`"0"`, `"1"`, etc.), not object identifiers.
+
+## **2.&#x20;**`delistify()`**&#x20;— Array of Objects to Object**
+
+**Implementation**
+
+```javascript
+const delistify = (arr, mapFn = item => [item.id, item]) => {
+  return Object.fromEntries(arr.map(mapFn));
+};
+```
+
+**Example**
+
+```javascript
+const users = [
+  { id: "u101", name: "John", age: 42 },
+  { id: "u102", name: "Adam", age: 39 },
+  { id: "u103", name: "David", age: 35 }
+];
+
+const result = delistify(users, user => {
+  const { id, ...details } = user;
+  return [id, details];
+});
+
+console.log(result);
+```
+
+**Output**
+
+```javascript
+{
+  u101: { name: "John", age: 42 },
+  u102: { name: "Adam", age: 39 },
+  u103: { name: "David", age: 35 }
+}
+```
+
+**How it works**
+
+1. `map()` transforms each array element into a key-value pair.
+2. `Object.fromEntries()` builds an object from those pairs.
+3. Each user's `id` becomes the object key.
+
+## **3. Round-trip conversion**
+
+You can use both functions together to transform an object into an array and back.
+
+```javascript
+const original = {
+  u101: { name: "John", age: 42 },
+  u102: { name: "Adam", age: 39 }
+};
+
+const array = listify(original, (id, user) => ({
+  id,
+  ...user
+}));
+
+const restored = delistify(array, user => {
+  const { id, ...details } = user;
+  return [id, details];
+});
+
+console.log(restored);
+```
+
+Output:
+
+```javascript
+{
+  u101: { name: "John", age: 42 },
+  u102: { name: "Adam", age: 39 }
+}
+```
+
+The original structure is restored, assuming the mapper preserves all required information.
+
+## **4. Handling duplicate keys**
+
+A subtle issue with `Object.fromEntries()` is that duplicate keys overwrite earlier values.
+
+```javascript
+const users = [
+  { id: 1, name: "John" },
+  { id: 1, name: "Adam" },
+  { id: 2, name: "David" }
+];
+
+const result = Object.fromEntries(
+  users.map(user => [user.id, user])
+);
+
+console.log(result);
+```
+
+Output:
+
+```javascript
+{
+  1: { id: 1, name: "Adam" },
+  2: { id: 2, name: "David" }
+}
+```
+
+If you want to preserve all records with the same ID, group them:
+
+```javascript
+const groupById = (arr, getKey) => {
+  return arr.reduce((acc, item) => {
+    const key = getKey(item);
+
+    if (!Object.hasOwn(acc, key)) {
+      acc[key] = [];
+    }
+
+    acc[key].push(item);
+
+    return acc;
+  }, Object.create(null));
+};
+
+const result = groupById(users, user => user.id);
+
+console.log(result);
+```
+
+Output:
+
+```javascript
+{
+  1: [
+    { id: 1, name: "John" },
+    { id: 1, name: "Adam" }
+  ],
+  2: [
+    { id: 2, name: "David" }
+  ]
+}
+```
+
+Using `Object.create(null)` avoids inherited object properties interfering with grouping keys.
+
+## **5. Important edge cases**
+
+| Scenario                  | Behavior                                |
+| ------------------------- | --------------------------------------- |
+| Empty object `{}`         | `listify()` returns `[]`                |
+| Empty array `[]`          | `delistify()` returns `{}`              |
+| Duplicate keys            | Later entries overwrite earlier entries |
+| Missing `mapFn`           | Default mapper is used                  |
+| Symbol keys               | `Object.entries()` ignores symbol keys  |
+| Non-enumerable properties | `Object.entries()` ignores them         |
+| Numeric object keys       | Converted to strings                    |
+| Null input                | `Object.entries(null)` throws           |
+
+**Note:** `Object.entries()` only processes own enumerable string-keyed properties. It does not include inherited properties or symbol keys.
+
+## **6. Time and space complexity**
+
+Let:
+
+- `n` = number of object properties or array elements.
+- `mapFn` = mapper function.
+
+| Operation     | Time         | Additional space |
+| ------------- | ------------ | ---------------- |
+| `listify()`   | O(n)         | O(n)             |
+| `delistify()` | O(n)         | O(n)             |
+| `groupById()` | O(n) average | O(n)             |
+
+These complexities assume the mapper performs O(1) work per element.
+
+## **7. Senior JavaScript interview questions**
+
+Try answering these without looking at the explanations.
+
+**1. Why does Object.entries() ignore symbol properties?**
+
+Hide answer
+
+Because Object.entries() returns only own enumerable string-keyed properties. Use Reflect.ownKeys() when you need all own keys, including symbols and non-enumerable properties.
+
+**2. What happens when Object.fromEntries() receives duplicate keys?**
+
+Hide answer
+
+The last entry wins and overwrites the earlier value.
+
+**3. What is the difference between Object.entries() and for...in?**
+
+Hide answer
+
+Object.entries() returns own enumerable string-keyed pairs. for...in iterates enumerable string keys from both the object and its prototype chain.
+
+**4. Can Object.fromEntries() convert a Map into an object?**
+
+Hide answer
+
+Yes. Map is iterable and yields key-value pairs: Object.fromEntries(new Map([['a', 1], ['b', 2]])).
+
+**5. Does listify() perform a deep copy?**
+
+Hide answer
+
+No. It creates new outer objects only if the mapper does so. Nested object values remain shared references unless explicitly cloned.
+
+**6. How would you preserve duplicate IDs?**
+
+Hide answer
+
+Group values into arrays using reduce(), or use a Map when keys should retain their original types.
+
+**Senior interview takeaway:** `listify()` and `delistify()` are useful for converting API data between normalized object structures and UI-friendly arrays. Understand duplicate keys, property enumeration, shallow copying, and key type conversion—not just the syntax.

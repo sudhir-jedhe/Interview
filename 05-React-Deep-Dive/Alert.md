@@ -498,3 +498,398 @@ export default AlertStack;
 ---
 
 Would you like me to also show how to make the alerts **slide horizontally** (like toast notifications from the side) instead of vertical fade, for a more modern AlertBox style?
+
+************************
+
+This is a good senior React interview exercise because it covers **class components, lifecycle methods, timers,&#x20;**`useEffect`**, controlled state, cleanup, reusable components, and toast notifications**.
+
+Your original `AlertBox` works as a starting point, and the functional version adds useful features. However, there are some important bugs and architectural improvements to understand.
+
+## **1. Problems in the original class component**
+
+| Problem                               | Why it matters                                      | Recommended fix                              |
+| ------------------------------------- | --------------------------------------------------- | -------------------------------------------- |
+| Timer is not restarted safely         | Multiple timers can be created                      | Clear existing timer before starting another |
+| `componentDidUpdate` calls `setState` | Can cause unnecessary additional renders            | Synchronize state carefully                  |
+| Local `show` duplicates prop state    | Parent and child can disagree                       | Prefer controlled visibility                 |
+| Timer uses `this.props.show`          | It may not reflect the latest visibility state      | Use consistent state ownership               |
+| Close uses `<span>`                   | Not keyboard accessible                             | Use a button                                 |
+| No `role="alert"`                     | Screen readers may not announce the alert correctly | Add appropriate accessibility attributes     |
+
+### **Important bug: duplicated state**
+
+You have:
+
+```typescript
+state = {
+  show: this.props.show
+};
+```
+
+But the parent also controls visibility:
+
+```typescript
+<AlertBox show={isActive} />
+```
+
+This creates two sources of truth.
+
+For example:
+
+1. Parent sets `show={false}`.
+2. Child updates its internal state.
+3. Timer independently updates child state.
+4. Parent and child can become inconsistent.
+
+For this component, I recommend making `show` a controlled prop.
+
+## **2. Problems in the functional implementation**
+
+Your functional implementation is better structured, but it still has several issues.
+
+**Issue 1: Progress is not reset.**
+
+When a new alert appears, progress may retain the previous alert's value.
+
+Reset it when a new countdown starts:
+
+```typescript
+useEffect(() => {
+  if (!show || !autoClose) return;
+
+  setProgress(100);
+
+  // Start countdown...
+}, [show, autoClose, time]);
+```
+
+**Issue 2: Alert remains mounted after closing.**
+
+Your implementation renders the alert even when `visible` is false:
+
+```typescript
+<div className={cx("alertBox", { show: visible })}>
+```
+
+It only changes opacity. This can leave invisible alerts in the DOM.
+
+**Issue 3:&#x20;**`Date.now()`**&#x20;can produce duplicate IDs.**
+
+Use:
+
+```typescript
+const id = crypto.randomUUID();
+```
+
+**Issue 4:&#x20;**`AlertStack`**&#x20;retains closed alerts.**
+
+Your `handleClose` changes `show` to false but never removes the alert from the array. Over time, the array grows.
+
+**Issue 5: Multiple alerts share the same positional CSS classes.**
+
+Your `.top` and `.bottom` classes are applied to both the stack and individual alerts. This can create conflicting positioning and animation behavior.
+
+## **3. Recommended production implementation**
+
+I would separate responsibilities:
+
+- `Alert`: displays one alert and manages its countdown.
+- `AlertProvider`: manages multiple alerts.
+- `useAlert`: provides an API to trigger notifications.
+
+### **Alert.tsx**
+
+```typescript
+import { useEffect, useState } from "react";
+
+interface AlertProps {
+  id: string;
+  message: string;
+  variant: "primary" | "danger" | "basic";
+  autoClose: boolean;
+  time: number;
+  onClose: (id: string) => void;
+}
+
+export function Alert({
+  id,
+  message,
+  variant,
+  autoClose,
+  time,
+  onClose,
+}: AlertProps) {
+  const [progress, setProgress] = useState(100);
+
+  useEffect(() => {
+    if (!autoClose) return;
+
+    const startTime = Date.now();
+
+    const interval = window.setInterval(() => {
+      const elapsed = Date.now() - startTime;
+
+      const remaining = Math.max(
+        0,
+        100 - (elapsed / time) * 100
+      );
+
+      setProgress(remaining);
+    }, 50);
+
+    const timeout = window.setTimeout(() => {
+      onClose(id);
+    }, time);
+
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [id, autoClose, time, onClose]);
+
+  return (
+    <div className={`alertBox ${variant}`} role="alert">
+      <span>{message}</span>
+
+      <button
+        type="button"
+        aria-label="Close alert"
+        onClick={() => onClose(id)}
+      >
+        ×
+      </button>
+
+      {autoClose && (
+        <div className="progressBar">
+          <div
+            className={`progressFill ${variant}`}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+```
+
+### **AlertProvider.tsx**
+
+```typescript
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+} from "react";
+
+import { Alert } from "./Alert";
+
+interface AlertItem {
+  id: string;
+  message: string;
+  variant: "primary" | "danger" | "basic";
+  autoClose: boolean;
+  time: number;
+}
+
+interface AlertContextType {
+  addAlert: (
+    message: string,
+    variant?: AlertItem["variant"]
+  ) => void;
+}
+
+const AlertContext = createContext<AlertContextType | null>(null);
+
+export function AlertProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const [alerts, setAlerts] = useState<AlertItem[]>([]);
+
+  const addAlert = useCallback(
+    (
+      message: string,
+      variant: AlertItem["variant"] = "primary"
+    ) => {
+      setAlerts((previous) => [
+        ...previous,
+        {
+          id: crypto.randomUUID(),
+          message,
+          variant,
+          autoClose: true,
+          time: 3000,
+        },
+      ]);
+    },
+    []
+  );
+
+  const removeAlert = useCallback((id: string) => {
+    setAlerts((previous) =>
+      previous.filter((alert) => alert.id !== id)
+    );
+  }, []);
+
+  return (
+    <AlertContext.Provider value={{ addAlert }}>
+      {children}
+
+      <div className="alertStack" aria-label="Notifications">
+        {alerts.map((alert) => (
+          <Alert
+            key={alert.id}
+            {...alert}
+            onClose={removeAlert}
+          />
+        ))}
+      </div>
+    </AlertContext.Provider>
+  );
+}
+
+export function useAlert() {
+  const context = useContext(AlertContext);
+
+  if (!context) {
+    throw new Error("useAlert must be used inside AlertProvider");
+  }
+
+  return context;
+}
+```
+
+### **App.tsx**
+
+```typescript
+import { AlertProvider, useAlert } from "./AlertProvider";
+
+function Dashboard() {
+  const { addAlert } = useAlert();
+
+  return (
+    <div>
+      <button onClick={() => addAlert("Saved successfully", "primary")}>
+        Success
+      </button>
+
+      <button onClick={() => addAlert("Something went wrong", "danger")}>
+        Error
+      </button>
+
+      <button onClick={() => addAlert("New information available", "basic")}>
+        Info
+      </button>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AlertProvider>
+      <Dashboard />
+    </AlertProvider>
+  );
+}
+```
+
+The provider now owns the alert collection, and individual alerts own their countdown progress.
+
+## **4. Senior React interview questions**
+
+These are particularly important follow-up questions.
+
+### **Q1. What is the functional equivalent of&#x20;**`componentDidMount`**?**
+
+`useEffect` with an empty dependency array:
+
+```typescript
+useEffect(() => {
+  console.log("Mounted");
+
+  return () => {
+    console.log("Unmounted");
+  };
+}, []);
+```
+
+### **Q2. What is the equivalent of&#x20;**`componentWillUnmount`**?**
+
+The cleanup function returned from `useEffect`.
+
+In this alert component, it clears the interval and timeout.
+
+### **Q3. What happens if the component unmounts while the timer is running?**
+
+The cleanup function clears the timer, preventing callbacks from running after the component has been removed.
+
+### **Q4. Why use&#x20;**`useCallback`**&#x20;for&#x20;**`removeAlert`**?**
+
+Because `removeAlert` is passed to child components and used in their effect dependencies.
+
+Without `useCallback`, a new function reference is created on each provider render, potentially restarting every alert's countdown.
+
+### **Q5. Why use functional state updates?**
+
+Instead of:
+
+```typescript
+setAlerts([...alerts, newAlert]);
+```
+
+Use:
+
+```typescript
+setAlerts(previous => [...previous, newAlert]);
+```
+
+This ensures the update uses the latest state, which is particularly important when multiple notifications are triggered close together.
+
+### **Q6. How would you handle 100 alerts?**
+
+- Limit the number of visible alerts.
+- Remove expired alerts.
+- Use stable IDs.
+- Avoid unnecessary context updates.
+- Consider queueing notifications.
+- Use accessible live regions.
+
+### **Q7. What happens if the user clicks Close while auto-close is running?**
+
+The alert unmounts, and its effect cleanup clears both the timeout and interval.
+
+### **Q8. How would you support pause on hover?**
+
+Track whether the alert is hovered and calculate the remaining duration rather than restarting the original countdown.
+
+## **5. Class lifecycle vs Hooks**
+
+| Class component        | Functional component           |
+| ---------------------- | ------------------------------ |
+| `componentDidMount`    | `useEffect`                    |
+| `componentDidUpdate`   | `useEffect` with dependencies  |
+| `componentWillUnmount` | `useEffect` cleanup            |
+| `this.state`           | `useState`                     |
+| `this.setState`        | State setter                   |
+| Instance methods       | Functions and callbacks        |
+| `this.timer`           | `useRef` or effect-local timer |
+
+**One important distinction:** Hooks do not provide a direct one-to-one replacement for every lifecycle method. `useEffect` synchronizes with external systems, and its cleanup runs before an effect is re-established and when the component unmounts.
+
+## **6. Senior-level architecture**
+
+**Application components**
+
+Call useAlert()
+
+**AlertProvider**
+
+Owns alert collection and notification API
+
+**Alert components**
+
+Render message, variant, close button and countdown
+
+**My senior interview recommendation:** Be prepared to explain why timer cleanup, state ownership, callback identity, and multiple notification handling matter. These are more valuable than simply converting a class component into a functional component.

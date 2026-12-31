@@ -209,3 +209,312 @@ export const forOwnRight = (obj, fn) => {
 };
 
 ```
+
+# **JavaScript – Iterate Object Properties (Senior Interview Review)**
+
+Your implementations of `forOwn` and `forOwnRight` are correct for iterating over an object's own enumerable string properties.
+
+The additional recommendations are also useful. However, there are a few technical details worth correcting.
+
+## **1. Understand the original implementation**
+
+```javascript
+const forOwn = (obj, fn) =>
+  Object.keys(obj).forEach(key => fn(obj[key], key, obj));
+
+const user = {
+  name: "John",
+  age: 30
+};
+
+forOwn(user, (value, key, object) => {
+  console.log(key, value);
+});
+```
+
+Output:
+
+```plaintext
+name John
+age 30
+```
+
+`Object.keys()` returns an array of own enumerable string keys. `forEach()` then iterates over those keys.
+
+## **2. Reverse iteration**
+
+Your `forOwnRight` implementation is correct.
+
+```javascript
+const forOwnRight = (obj, fn) =>
+  Object.keys(obj)
+    .reverse()
+    .forEach(key => fn(obj[key], key, obj));
+
+const user = {
+  name: "John",
+  age: 30,
+  city: "Pune"
+};
+
+forOwnRight(user, (value, key) => {
+  console.log(key, value);
+});
+```
+
+Output:
+
+```plaintext
+city Pune
+age 30
+name John
+```
+
+`reverse()` modifies the keys array, not the original object.
+
+## **3. Important: Object.keys vs Object.entries vs Reflect.ownKeys**
+
+Consider this object:
+
+```javascript
+const id = Symbol("id");
+
+const user = {
+  name: "John",
+  age: 30,
+  [id]: 101
+};
+
+Object.defineProperty(user, "secret", {
+  value: "hidden",
+  enumerable: false
+});
+```
+
+Compare the methods:
+
+```javascript
+console.log(Object.keys(user));
+// ["name", "age"]
+
+console.log(Object.entries(user));
+// [["name", "John"], ["age", 30]]
+
+console.log(Reflect.ownKeys(user));
+// ["name", "age", "secret", Symbol(id)]
+```
+
+| Method              | Own properties | Inherited properties | Symbols | Non-enumerable |
+| ------------------- | -------------- | -------------------- | ------- | -------------- |
+| `Object.keys()`     | Yes            | No                   | No      | No             |
+| `Object.values()`   | Yes            | No                   | No      | No             |
+| `Object.entries()`  | Yes            | No                   | No      | No             |
+| `Reflect.ownKeys()` | Yes            | No                   | Yes     | Yes            |
+| `for...in`          | Yes            | Yes                  | No      | No             |
+
+**Important:** `Reflect.ownKeys()` returns all own keys, including non-enumerable properties. It does not filter by enumerability.
+
+## **4. Production-ready implementations**
+
+### **A. Forward iteration with early break**
+
+```javascript
+function forOwn(obj, callback) {
+  for (const key of Object.keys(obj)) {
+    const shouldContinue = callback(obj[key], key, obj);
+
+    if (shouldContinue === false) {
+      break;
+    }
+  }
+}
+```
+
+Example:
+
+```javascript
+const scores = {
+  john: 85,
+  david: -10,
+  mike: 90
+};
+
+forOwn(scores, (value, key) => {
+  console.log(key, value);
+
+  if (value < 0) {
+    return false;
+  }
+});
+```
+
+Output:
+
+```plaintext
+john 85
+david -10
+```
+
+### **B. Reverse iteration with early break**
+
+```javascript
+function forOwnRight(obj, callback) {
+  const keys = Object.keys(obj);
+
+  for (let i = keys.length - 1; i >= 0; i--) {
+    const key = keys[i];
+
+    if (callback(obj[key], key, obj) === false) {
+      break;
+    }
+  }
+}
+```
+
+### **C. Iterate over all own keys, including symbols**
+
+```javascript
+function forOwnAll(obj, callback) {
+  for (const key of Reflect.ownKeys(obj)) {
+    if (callback(obj[key], key, obj) === false) {
+      break;
+    }
+  }
+}
+```
+
+If you only want enumerable properties, including enumerable symbols:
+
+```javascript
+function forOwnEnumerable(obj, callback) {
+  for (const key of Reflect.ownKeys(obj)) {
+    if (!Object.prototype.propertyIsEnumerable.call(obj, key)) {
+      continue;
+    }
+
+    if (callback(obj[key], key, obj) === false) {
+      break;
+    }
+  }
+}
+```
+
+## **5. Important senior-level interview concepts**
+
+### **Q1. Why can't we use break inside forEach?**
+
+Because `forEach()` does not support loop-control statements such as `break` and `continue`.
+
+Use `for...of` or a traditional `for` loop when early termination is required.
+
+### **Q2. Does Object.keys() include inherited properties?**
+
+No. It returns only own enumerable string-keyed properties.
+
+```javascript
+const parent = { country: "India" };
+const child = Object.create(parent);
+
+child.name = "John";
+
+console.log(Object.keys(child));
+// ["name"]
+```
+
+### **Q3. What is the difference between Object.keys() and for...in?**
+
+```javascript
+const parent = { country: "India" };
+const child = Object.create(parent);
+
+child.name = "John";
+
+for (const key in child) {
+  console.log(key);
+}
+
+// name
+// country
+```
+
+`for...in` includes inherited enumerable properties.
+
+To restrict it to own properties:
+
+```javascript
+for (const key in child) {
+  if (Object.hasOwn(child, key)) {
+    console.log(key);
+  }
+}
+```
+
+### **Q4. Does JavaScript guarantee object property iteration order?**
+
+For ordinary objects, the order is defined:
+
+1. Integer-index keys in ascending numeric order.
+2. Other string keys in property creation order.
+3. Symbol keys in property creation order.
+
+Example:
+
+```javascript
+const obj = {
+  b: 1,
+  10: 2,
+  2: 3,
+  a: 4
+};
+
+console.log(Object.keys(obj));
+// ["2", "10", "b", "a"]
+```
+
+This is why saying that all object keys always follow insertion order is inaccurate.
+
+### **Q5. What happens if an object is modified during iteration?**
+
+`Object.keys()` creates a snapshot of the keys before iteration begins.
+
+```javascript
+const obj = {
+  a: 1,
+  b: 2
+};
+
+for (const key of Object.keys(obj)) {
+  console.log(key);
+
+  if (key === "a") {
+    obj.c = 3;
+    delete obj.b;
+  }
+}
+```
+
+Output:
+
+```plaintext
+a
+b
+```
+
+The newly added `c` is not in the original keys array. The deleted `b` is still in that array, although its value is now `undefined` when accessed.
+
+## **6. Final interview revision**
+
+| Requirement                        | Recommended approach      |
+| ---------------------------------- | ------------------------- |
+| Iterate own enumerable string keys | `Object.keys()`           |
+| Iterate own enumerable values      | `Object.values()`         |
+| Iterate key-value pairs            | `Object.entries()`        |
+| Iterate all own keys               | `Reflect.ownKeys()`       |
+| Include inherited enumerable keys  | `for...in`                |
+| Stop iteration early               | `for...of`                |
+| Reverse iteration                  | Reverse key array + `for` |
+| Check own property                 | `Object.hasOwn()`         |
+
+**Senior developer takeaway:** Choose the iteration method based on whether you need own or inherited properties, string or symbol keys, enumerable or non-enumerable properties, and early termination.
+
+One additional production consideration: these implementations access `obj[key]`, which can invoke getters or Proxy traps. For untrusted objects, property access may therefore have side effects.

@@ -227,3 +227,387 @@ If you frequently add and delete properties dynamically (e.g. `delete obj[key]`)
 | **Storing non-string keys (Objects, Functions, Numbers)** | `Map`                 |
 | **Low memory overhead for millions of tiny dictionaries** | `Object.create(null)` |
 | **Preserving strict insertion order during iteration**    | `Map`                 |
+
+# **JavaScript: How to Create an Object Without a Prototype**
+
+Your explanation is good. For a senior JavaScript interview, let's strengthen it with prototype-chain internals, prototype pollution, `Object.create(null)` vs `Map`, and practical implementation examples.
+
+## **1. Creating objects with and without prototypes**
+
+There are three common ways to create objects.
+
+**A. Object literal&#x20;**`{}`
+
+```javascript
+const user = {
+  name: "Alex"
+};
+
+console.log(Object.getPrototypeOf(user) === Object.prototype);
+// true
+
+console.log(user.toString());
+// [object Object]
+```
+
+The object inherits methods from `Object.prototype`.
+
+**B.&#x20;**`Object.create(null)`
+
+```javascript
+const user = Object.create(null);
+
+user.name = "Alex";
+
+console.log(Object.getPrototypeOf(user));
+// null
+
+console.log(user.toString);
+// undefined
+
+console.log(user.hasOwnProperty);
+// undefined
+```
+
+There is no prototype chain.
+
+**C.&#x20;**`Object.create(customPrototype)`
+
+```javascript
+const userPrototype = {
+  greet() {
+    return `Hello ${this.name}`;
+  }
+};
+
+const user = Object.create(userPrototype);
+
+user.name = "Alex";
+
+console.log(user.greet());
+// Hello Alex
+```
+
+Here, the object inherits from a custom prototype.
+
+## **2. Understanding the prototype chain**
+
+**Normal object**
+
+`user = {}`
+
+`Object.prototype`
+
+toString, hasOwnProperty, valueOf
+
+`null`
+
+**Prototype-less object**
+
+`Object.create(null)`
+
+`null`
+
+No inherited properties or methods
+
+## **3. Real-world use case: Dictionary or lookup table**
+
+Suppose an application needs to store dynamic user-defined keys.
+
+Using a normal object:
+
+```javascript
+const dictionary = {};
+
+dictionary["name"] = "Alex";
+dictionary["age"] = 30;
+
+console.log(dictionary.toString);
+```
+
+The object inherits `toString` from `Object.prototype`.
+
+With `Object.create(null)`:
+
+```javascript
+const dictionary = Object.create(null);
+
+dictionary["name"] = "Alex";
+dictionary["age"] = 30;
+dictionary["toString"] = "Custom value";
+
+console.log(dictionary["name"]);     // Alex
+console.log(dictionary["toString"]); // Custom value
+```
+
+This avoids collisions with inherited property names.
+
+## **4. Prototype pollution: Important security concept**
+
+Prototype pollution occurs when unsafe input or object-merging logic modifies prototype-related properties.
+
+Consider:
+
+```javascript
+const normalObject = {};
+
+normalObject["__proto__"] = {
+  isAdmin: true
+};
+
+console.log(normalObject.isAdmin);
+// true
+```
+
+The assignment above changes the object's prototype rather than creating an ordinary own data property.
+
+Now compare:
+
+```javascript
+const safeDictionary = Object.create(null);
+
+safeDictionary["__proto__"] = {
+  isAdmin: true
+};
+
+console.log(
+  Object.hasOwn(safeDictionary, "__proto__")
+);
+// true
+
+console.log(
+  Object.getPrototypeOf(safeDictionary)
+);
+// null
+```
+
+Here, `__proto__` is an ordinary property key.
+
+**Important security qualification:** Using `Object.create(null)` helps prevent this particular prototype-setter behavior, but it is not a complete defense against prototype pollution. Unsafe recursive merge operations and other objects still require validation and safe property handling.
+
+## **5. How to check properties on prototype-less objects**
+
+This will fail:
+
+```javascript
+const obj = Object.create(null);
+
+obj.name = "Alex";
+
+obj.hasOwnProperty("name");
+// TypeError
+```
+
+Why? Because `hasOwnProperty()` is inherited from `Object.prototype`, which this object does not inherit from.
+
+Use:
+
+```javascript
+Object.hasOwn(obj, "name");
+// true
+```
+
+Or the older compatible approach:
+
+```javascript
+Object.prototype.hasOwnProperty.call(
+  obj,
+  "name"
+);
+// true
+```
+
+## **6. Object.create(null) vs Map**
+
+This is a common senior interview comparison.
+
+| Feature           | `Object.create(null)`                                | `Map`                         |
+| ----------------- | ---------------------------------------------------- | ----------------------------- |
+| Prototype         | None                                                 | `Map.prototype`               |
+| Keys              | Strings and symbols                                  | Any value                     |
+| Key coercion      | Yes, except symbols                                  | No                            |
+| Insertion order   | Special ordering for integer keys                    | Insertion order               |
+| Size              | `Object.keys(obj).length` for enumerable string keys | `map.size`                    |
+| Iteration         | `Object.keys()`, `Reflect.ownKeys()`                 | `for...of`                    |
+| Frequent deletion | Object property deletion                             | Designed for dynamic updates  |
+| Built-in methods  | None inherited                                       | `set`, `get`, `delete`, `has` |
+
+### **Example: Object dictionary**
+
+```javascript
+const users = Object.create(null);
+
+users["101"] = "Alex";
+users["102"] = "John";
+
+console.log(users["101"]);
+```
+
+### **Example: Map**
+
+```javascript
+const users = new Map();
+
+const userObject = {
+  id: 101
+};
+
+users.set(userObject, "Alex");
+
+console.log(users.get(userObject));
+// Alex
+```
+
+A `Map` can use an object itself as a key. An ordinary object cannot do that without converting the key to a property key.
+
+**Performance note:** Avoid assuming that `Object.create(null)` is always faster or uses less memory than `Map`. Performance depends on the JavaScript engine, workload, number of keys, and access patterns. Benchmark your actual use case.
+
+## **7. Advanced: Implement a dictionary utility**
+
+Here is a practical implementation:
+
+```javascript
+function createDictionary(entries = []) {
+  const dictionary = Object.create(null);
+
+  for (const [key, value] of entries) {
+    dictionary[key] = value;
+  }
+
+  return dictionary;
+}
+
+const userDictionary = createDictionary([
+  ["name", "Alex"],
+  ["age", 30],
+  ["role", "Developer"]
+]);
+
+console.log(userDictionary.name);
+// Alex
+
+console.log(Object.hasOwn(userDictionary, "age"));
+// true
+
+console.log(Object.getPrototypeOf(userDictionary));
+// null
+```
+
+## **8. Important interview edge cases**
+
+**Q1. What is the difference between&#x20;**`{}`**&#x20;and&#x20;**`Object.create(null)`**?**
+
+`{}` inherits from `Object.prototype`; `Object.create(null)` has no prototype.
+
+**Q2. Does&#x20;**`Object.create(null)`**&#x20;support bracket notation?**
+
+Yes.
+
+```javascript
+const obj = Object.create(null);
+
+obj["name"] = "Alex";
+console.log(obj["name"]);
+```
+
+**Q3. Can we use&#x20;**`Object.keys()`**&#x20;on it?**
+
+Yes.
+
+```javascript
+const obj = Object.create(null);
+
+obj.name = "Alex";
+
+console.log(Object.keys(obj));
+// ["name"]
+```
+
+**Q4. Does&#x20;**`Object.create(null)`**&#x20;prevent every prototype pollution attack?**
+
+No. It prevents inherited prototype setters on that particular object, but unsafe merging and operations involving other objects can still introduce vulnerabilities.
+
+**Q5. What is the difference between&#x20;**`Object.create(null)`**&#x20;and&#x20;**`Object.freeze({})`**?**
+
+- `Object.create(null)` creates an object without a prototype.
+- `Object.freeze({})` creates an ordinary object with `Object.prototype` but prevents modifications to its own properties.
+
+**Q6. Can we add our own methods to a prototype-less object?**
+
+Yes.
+
+```javascript
+const obj = Object.create(null);
+
+obj.greet = function () {
+  return "Hello";
+};
+
+console.log(obj.greet());
+// Hello
+```
+
+## **9. Quick interview quiz**
+
+**1. Which method creates an object without a prototype?**
+
+Object.create({})
+
+Object.create(null)
+
+Object.freeze({})
+
+**2. What is Object.getPrototypeOf(Object.create(null))?**
+
+Object.prototype
+
+undefined
+
+null
+
+**3. Can Object.keys() work on a prototype-less object?**
+
+Yes
+
+No
+
+**4. Which data structure supports object-valued keys?**
+
+Object.create(null)
+
+Map
+
+Both
+
+**5. Does Object.create(null) automatically prevent every prototype pollution vulnerability?**
+
+Yes
+
+No
+
+Check answers
+
+## **10. Senior interview takeaway**
+
+Remember these three approaches:
+
+```javascript
+// Normal object
+const obj1 = {};
+
+// Custom prototype
+const obj2 = Object.create({
+  greet() {
+    return "Hello";
+  }
+});
+
+// No prototype
+const obj3 = Object.create(null);
+```
+
+**My recommendation:**
+
+- Use `{}` for ordinary application objects.
+- Use `Object.create(null)` for simple dictionaries where inherited keys could cause conflicts.
+- Use `Map` for dynamic key-value collections, especially when keys can be objects or other non-string values.

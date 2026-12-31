@@ -197,3 +197,323 @@ const findKeyPerformance = (obj, fn) => {
 | **`Object.keys().find()`**   | Short-circuiting early matches cleanly      | $O(N)$ key array       | String/Symbol keys only |
 | **`for...in` loop**          | Memory-critical performance on huge objects | $O(1)$ zero allocation | String/Symbol keys only |
 | **`Map.prototype`**          | Ordering critical across numeric/mixed keys | Built-in methods       | 100% insertion order    |
+
+# **find-matching-keys.md**
+
+Your implementations are correct for ordinary objects. Below is a more production-ready version with important interview-level details, including property ownership, key ordering, performance, and edge cases.
+
+## **1. Find all matching keys —&#x20;**`findKeys()`
+
+Returns an array containing every key whose value satisfies the callback.
+
+```javascript
+function findKeys(obj, predicate) {
+  if (obj === null || typeof obj !== "object") {
+    return [];
+  }
+
+  return Object.keys(obj).filter(key =>
+    predicate(obj[key], key, obj)
+  );
+}
+
+const ages = {
+  Leo: 20,
+  Zoey: 21,
+  Jane: 20,
+};
+
+console.log(findKeys(ages, value => value === 20));
+// ["Leo", "Jane"]
+```
+
+**Real-world example:** Find all employees whose status is active.
+
+```javascript
+const employees = {
+  emp1: { name: "John", active: true },
+  emp2: { name: "David", active: false },
+  emp3: { name: "Sarah", active: true },
+};
+
+const activeEmployees = findKeys(
+  employees,
+  employee => employee.active
+);
+
+console.log(activeEmployees);
+// ["emp1", "emp3"]
+```
+
+## **2. Find the first matching key —&#x20;**`findKey()`
+
+Uses `find()` to stop searching as soon as it finds a match.
+
+```javascript
+function findKey(obj, predicate) {
+  if (obj === null || typeof obj !== "object") {
+    return undefined;
+  }
+
+  for (const key of Object.keys(obj)) {
+    if (predicate(obj[key], key, obj)) {
+      return key;
+    }
+  }
+
+  return undefined;
+}
+
+const data = {
+  barney: { age: 36, active: true },
+  fred: { age: 40, active: false },
+  pebbles: { age: 1, active: true },
+};
+
+console.log(findKey(data, employee => employee.active));
+// "barney"
+```
+
+**Why use&#x20;**`find()`**&#x20;or a loop instead of&#x20;**`filter()`**?**
+
+- `filter()` checks every key.
+- `find()` stops after the first match.
+- A loop can avoid allocating the intermediate array created by `Object.keys()`.
+
+## **3. Find the last matching key —&#x20;**`findLastKey()`
+
+Modern JavaScript supports `findLast()` (ES2023).
+
+```javascript
+function findLastKey(obj, predicate) {
+  if (obj === null || typeof obj !== "object") {
+    return undefined;
+  }
+
+  return Object.keys(obj).findLast(key =>
+    predicate(obj[key], key, obj)
+  );
+}
+
+console.log(findLastKey(data, employee => employee.active));
+// "pebbles"
+```
+
+### **Older JavaScript compatibility**
+
+Use a reverse loop to avoid creating a reversed copy of the keys array.
+
+```javascript
+function findLastKey(obj, predicate) {
+  if (obj === null || typeof obj !== "object") {
+    return undefined;
+  }
+
+  const keys = Object.keys(obj);
+
+  for (let i = keys.length - 1; i >= 0; i--) {
+    const key = keys[i];
+
+    if (predicate(obj[key], key, obj)) {
+      return key;
+    }
+  }
+
+  return undefined;
+}
+```
+
+Note: `Object.keys(obj).reverse().find(...)` is also valid. `reverse()` only mutates the newly created keys array, not the original object.
+
+## **4. High-performance implementation**
+
+For finding the first match in a large object, use `for...in` with `Object.hasOwn()`.
+
+```javascript
+function findKeyOptimized(obj, predicate) {
+  if (obj === null || typeof obj !== "object") {
+    return undefined;
+  }
+
+  for (const key in obj) {
+    if (
+      Object.hasOwn(obj, key) &&
+      predicate(obj[key], key, obj)
+    ) {
+      return key;
+    }
+  }
+
+  return undefined;
+}
+```
+
+Why use `Object.hasOwn()`?
+
+Because `for...in` also iterates over inherited enumerable properties.
+
+```javascript
+const parent = { inherited: 100 };
+const child = Object.create(parent);
+
+child.own = 200;
+
+console.log(findKeyOptimized(child, value => value === 100));
+// undefined
+```
+
+The inherited property is correctly ignored.
+
+## **5. Important interview concepts**
+
+### **A. Object key ordering**
+
+JavaScript does not always enumerate object keys in insertion order.
+
+```javascript
+const obj = {
+  "10": "ten",
+  "2": "two",
+  first: "one",
+  second: "two",
+};
+
+console.log(Object.keys(obj));
+// ["2", "10", "first", "second"]
+```
+
+The general ordering is:
+
+1. Integer-index-like string keys in ascending numeric order.
+2. Other string keys in insertion order.
+3. Symbol keys in insertion order (for APIs that include symbols).
+
+`Object.keys()` does not return symbols.
+
+If strict insertion order for all key types matters, use `Map`.
+
+```javascript
+const users = new Map();
+
+users.set("10", "ten");
+users.set("2", "two");
+users.set("first", "one");
+
+console.log([...users.keys()]);
+// ["10", "2", "first"]
+```
+
+### **B. Handling falsy values**
+
+Never use a truthiness check to determine whether a key matches.
+
+```javascript
+const settings = {
+  enabled: false,
+  count: 0,
+  name: "",
+  value: null,
+};
+
+console.log(findKeys(settings, value => value === false));
+// ["enabled"]
+
+console.log(findKeys(settings, value => value === 0));
+// ["count"]
+
+console.log(findKeys(settings, value => value === null));
+// ["value"]
+```
+
+Always use the condition the caller actually wants.
+
+### **C. Finding a key with an explicit&#x20;**`undefined`**&#x20;value**
+
+```javascript
+const obj = {
+  first: undefined,
+  second: null,
+};
+
+console.log(findKeys(obj, value => value === undefined));
+// ["first"]
+```
+
+`Object.keys()` includes `first` because it is an existing own property, even though its value is `undefined`.
+
+### **D. Include symbol keys**
+
+`Object.keys()` ignores symbol properties. Use `Reflect.ownKeys()` if you need both string and symbol keys.
+
+```javascript
+const id = Symbol("id");
+
+const obj = {
+  name: "John",
+  [id]: 101,
+};
+
+function findAllOwnKeys(obj, predicate) {
+  return Reflect.ownKeys(obj).filter(key =>
+    predicate(obj[key], key, obj)
+  );
+}
+
+console.log(findAllOwnKeys(obj, value => value === 101));
+// [Symbol(id)]
+```
+
+This includes non-enumerable own properties too, unlike `Object.keys()`.
+
+## **6. Complexity comparison**
+
+Let `N` be the number of own enumerable string keys.
+
+| Approach        | Time complexity | Additional space | Behavior                  |
+| --------------- | --------------- | ---------------- | ------------------------- |
+| `filter()`      | O(N)            | O(N)             | Returns all matches       |
+| `find()`        | O(N) worst case | O(N)             | Returns first match       |
+| `findLast()`    | O(N) worst case | O(N)             | Returns last match        |
+| `for...in`      | O(N) worst case | O(1)             | Can stop at first match   |
+| `Map` iteration | O(N) worst case | O(1) for loop    | Preserves insertion order |
+
+The callback's own execution cost must also be included.
+
+## **7. Senior React developer scenario**
+
+**Scenario:** You are building a permission-management screen. You need to find the first permission that allows a user to access a particular feature.
+
+```javascript
+const permissions = {
+  dashboard: { read: true, write: false },
+  reports: { read: false, write: false },
+  settings: { read: true, write: true },
+};
+
+const firstWritableFeature = findKey(
+  permissions,
+  permission => permission.write
+);
+
+console.log(firstWritableFeature);
+// "settings"
+```
+
+In React, you could use the result to determine which feature to navigate to or display. Keep the lookup as a pure utility function so it can be tested independently of the component.
+
+## **8. Interview questions and answers**
+
+1\. What is the difference between find() and filter()?find() returns the first matching element and stops searching. filter() checks all elements and returns an array of every match.2. Does Object.keys() include inherited properties?No. It returns only own enumerable string-keyed properties.3. Does Object.keys() include symbol properties?No. Use Object.getOwnPropertySymbols() or Reflect.ownKeys() when symbol keys are required.4. What does find() return when there is no match?It returns undefined. Therefore, undefined should be treated as the not-found result.5. Does findLast() mutate the original array?No. It searches from the end without modifying the array.6. Does reverse() mutate an array?Yes. reverse() changes the array in place. In the fallback example, it is safe because Object.keys() creates a new array.7. How do you avoid inherited properties with for...in?Check Object.hasOwn(obj, key) before evaluating the property.8. What is the difference between Object and Map ordering?Map preserves insertion order for all keys. Ordinary object enumeration puts integer-index-like keys first in ascending order.9. How would you find all keys with a value of false?Use Object.keys(obj).filter(key => obj[key] === false). Avoid checking !obj[key] because that also matches other falsy values.10. Which approach is best for a very large object?For a first-match search, a for...in loop with Object.hasOwn() avoids allocating the Object.keys() array. Measure performance with realistic data before optimizing.
+
+## **Quick revision**
+
+| Requirement                                 | Method                         |
+| ------------------------------------------- | ------------------------------ |
+| All matching keys                           | `Object.keys().filter()`       |
+| First matching key                          | `Object.keys().find()`         |
+| Last matching key                           | `Object.keys().findLast()`     |
+| First match without key-array allocation    | `for...in` + `Object.hasOwn()` |
+| Include symbol keys                         | `Reflect.ownKeys()`            |
+| Preserve insertion order for every key type | `Map`                          |
+
+**Interview takeaway:** Choose `filter()` when you need all matches, `find()` when you need the first, and `findLast()` when you need the last. Always clarify whether the search should include inherited properties, symbols, and non-enumerable properties.

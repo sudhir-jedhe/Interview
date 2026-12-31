@@ -129,3 +129,101 @@ function Form({ onSubmit }) {
 | **`useEffectEvent`** | Non-reactive logic triggered by an effect (e.g., logging, toasts). | **No** (Strictly excluded)   | **Yes** (Always latest) |
 | **`useCallback`**    | Memoizing functions passed as props to children.                   | **Yes** (Its own deps)       | Only if in deps         |
 | **`useRef` Hack**    | Storing mutable values across renders.                             | **No**                       | Yes (Manual `.current`) |
+
+ Your explanation is largely correct and is a good senior-level React interview answer. However, there are **3 important technical clarifications** worth knowing.
+
+## **1. Important clarification:&#x20;**`useEffectEvent`**&#x20;is not a stable function reference**
+
+Your explanation says:
+
+> React guarantees that Effect Event functions are stable.
+
+This is misleading.
+
+The function returned by `useEffectEvent` is **not guaranteed to have a stable identity across renders**. You should not depend on its identity or include it in dependency arrays.
+
+Its important guarantee is that it reads the latest props and state when invoked.
+
+## **2. Effect Events are not general-purpose event handlers**
+
+You correctly mentioned this restriction.
+
+For example:
+
+```javascript
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  const logCount = useEffectEvent(() => {
+    console.log(count);
+  });
+
+  // ❌ Don't use as a regular event handler
+  return (
+    <button onClick={logCount}>
+      Log Count
+    </button>
+  );
+}
+```
+
+Instead, use it from an Effect-managed callback:
+
+```javascript
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  const logCount = useEffectEvent(() => {
+    console.log(count);
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      logCount();
+    }, 2000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return <p>{count}</p>;
+}
+```
+
+Here, the interval is established once, but `logCount()` reads the latest `count`.
+
+## **3. When should you actually use it?**
+
+Consider these real-world scenarios:
+
+| Scenario             | Reactive dependency | Non-reactive value    |
+| -------------------- | ------------------- | --------------------- |
+| Chat application     | roomId              | theme                 |
+| Analytics tracking   | page URL            | user preferences      |
+| WebSocket connection | server URL          | notification settings |
+| Timer                | timer configuration | latest counter value  |
+| Subscription         | subscription ID     | latest UI preferences |
+
+The important question is:
+
+**Does changing this value require synchronizing the external system again, or do I just need its latest value when something happens?**
+
+* If synchronization is required, use an effect dependency.
+* If you only need its latest value inside effect-triggered logic, consider `useEffectEvent`.
+
+## **4. Senior React interview:&#x20;**`useEffectEvent`**&#x20;vs&#x20;**`useCallback`**&#x20;vs&#x20;**`useRef`
+
+| Feature                  | useEffectEvent            | useCallback                           | useRef               |
+| ------------------------ | ------------------------- | ------------------------------------- | -------------------- |
+| Reads latest state       | Yes                       | Only with correct dependencies        | Yes, manually        |
+| Stable identity          | Not guaranteed            | Yes, while dependencies are unchanged | Ref object is stable |
+| Triggers re-render       | No                        | No                                    | No                   |
+| Main purpose             | Non-reactive Effect logic | Function memoization                  | Mutable values       |
+| Used in dependency array | No                        | Yes, when needed                      | Usually no           |
+
+Interview takeaway
+
+`useEffectEvent`**&#x20;separates synchronization logic from event logic inside Effects. It allows Effect-triggered callbacks to read the latest props and state without making those values dependencies of the Effect.**
+
+One final point: `useEffectEvent` is available in modern React (React 19.2+). Use a compatible version of `eslint-plugin-react-hooks` so its lint rules understand Effect Events.
+
+**A good senior-level follow-up question:** What is the difference between `useEffectEvent` and the traditional `useRef` pattern for solving stale closures?

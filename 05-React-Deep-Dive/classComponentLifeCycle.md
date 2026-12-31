@@ -248,3 +248,538 @@ Imagine building a long form, a blog post editor, or a settings page where users
 [React Class Component Lifecycle Methods: A Deep Dive](https://www.youtube.com/watch?v=w6m9J64xh80)
 
 This video provides a deep dive into React class component lifecycles and practical handling of side effects across different phases.
+
+# **React Class Component Lifecycle – Senior Developer Review**
+
+Your lifecycle notes cover the three main phases correctly: **Mounting, Updating, and Unmounting**.
+
+For a senior React interview, I would make a few important corrections:
+
+1. `getDerivedStateFromProps` does not run only when new props arrive; it runs before every render during mounting and updating.
+2. `shouldComponentUpdate` can prevent rendering and the subsequent commit lifecycle methods.
+3. `getSnapshotBeforeUpdate` runs after `render()` but immediately before React commits DOM changes.
+4. `componentDidUpdate` must use conditional checks before updating state or triggering another API request.
+5. React Strict Mode can cause additional lifecycle activity in development.
+
+Let's break these down.
+
+## **1. Complete lifecycle execution order**
+
+**Mounting phase**
+
+1. `constructor(props)`
+2. `static getDerivedStateFromProps(props, state)`
+3. `render()`
+4. `componentDidMount()`
+
+**Updating phase**
+
+1. `static getDerivedStateFromProps(props, state)`
+2. `shouldComponentUpdate(nextProps, nextState)`
+3. `render()`
+4. `getSnapshotBeforeUpdate(prevProps, prevState)`
+5. `componentDidUpdate(prevProps, prevState, snapshot)`
+
+**Unmounting phase**
+
+1. `componentWillUnmount()`
+
+Note: `getDerivedStateFromProps` and `shouldComponentUpdate` have special behavior. The latter can stop the normal update path before rendering.
+
+## **2. Important lifecycle corrections**
+
+### **A.&#x20;**`getDerivedStateFromProps`
+
+Your explanation is mostly correct, but this method is often misused.
+
+It is a static method, so it cannot access `this`.
+
+```javascript
+static getDerivedStateFromProps(props, state) {
+  if (props.userId !== state.previousUserId) {
+    return {
+      previousUserId: props.userId,
+      userData: null,
+    };
+  }
+
+  return null;
+}
+```
+
+It runs:
+
+- During initial mounting.
+- Before rendering on subsequent updates.
+
+**Senior recommendation:** Avoid copying props into state unless there is a specific synchronization requirement. Prefer deriving values directly from props.
+
+### **B.&#x20;**`shouldComponentUpdate`
+
+This lifecycle method helps avoid unnecessary rendering.
+
+```javascript
+shouldComponentUpdate(nextProps, nextState) {
+  return nextState.count !== this.state.count;
+}
+```
+
+If it returns `false`, React skips the normal render and commit lifecycle for that update.
+
+Important:
+
+- It is a performance optimization, not a correctness mechanism.
+- `React.PureComponent` provides shallow comparison automatically.
+- It does not prevent updates caused by context changes in the same way a props/state comparison might suggest.
+
+### **C.&#x20;**`getSnapshotBeforeUpdate`
+
+This method is particularly useful when you need to capture DOM information before React updates the DOM.
+
+A common example is preserving scroll position in a chat window.
+
+```javascript
+getSnapshotBeforeUpdate(prevProps) {
+  if (prevProps.messages.length < this.props.messages.length) {
+    const list = this.listRef.current;
+
+    if (list.scrollTop === 0) {
+      return list.scrollHeight;
+    }
+  }
+
+  return null;
+}
+```
+
+Then:
+
+```javascript
+componentDidUpdate(prevProps, prevState, snapshot) {
+  if (snapshot !== null) {
+    const list = this.listRef.current;
+
+    list.scrollTop = list.scrollHeight - snapshot;
+  }
+}
+```
+
+This is useful when older messages are inserted at the top and you want to preserve the user's viewing position.
+
+### **D.&#x20;**`componentDidUpdate`
+
+Your note correctly mentions conditional API calls. Here's a practical example:
+
+```javascript
+componentDidUpdate(prevProps) {
+  if (prevProps.userId !== this.props.userId) {
+    this.fetchUser(this.props.userId);
+  }
+}
+```
+
+Without the condition, calling `setState()` or triggering another update carelessly can create an infinite update loop.
+
+## **3. Problems in your lifecycle demo code**
+
+There are three improvements I would make.
+
+### **Problem 1: State updates should use functional setState**
+
+Your code:
+
+```javascript
+<button
+  onClick={() =>
+    this.setState({ count: this.state.count + 1 })
+  }
+>
+  Increment Count
+</button>
+```
+
+Better:
+
+```javascript
+<button
+  onClick={() =>
+    this.setState(prevState => ({
+      count: prevState.count + 1
+    }))
+  }
+>
+  Increment Count
+</button>
+```
+
+Why?
+
+React can batch state updates. The functional updater uses the latest pending state instead of relying on a potentially stale value.
+
+### **Problem 2: AppContainer should also use functional updates**
+
+Your code:
+
+```javascript
+this.setState({
+  showComponent: !this.state.showComponent
+});
+```
+
+Better:
+
+```javascript
+this.setState(prevState => ({
+  showComponent: !prevState.showComponent
+}));
+```
+
+### **Problem 3: Understand Strict Mode behavior**
+
+In development, React Strict Mode can intentionally repeat certain lifecycle operations to help detect unsafe side effects.
+
+For example, with a Strict Mode root, you may observe:
+
+```plaintext
+constructor
+render
+componentDidMount
+componentWillUnmount
+componentDidMount
+```
+
+This development-only behavior helps verify that mounting and cleanup logic are safe.
+
+Do not interpret every repeated lifecycle log as a production bug.
+
+## **4. Improved lifecycle demo**
+
+Here is a cleaner version of your example.
+
+```javascript
+import React, { Component } from "react";
+
+class LifecycleDemo extends Component {
+  state = {
+    count: 0
+  };
+
+  timer = null;
+
+  constructor(props) {
+    super(props);
+    console.log("constructor");
+  }
+
+  static getDerivedStateFromProps(props, state) {
+    console.log("getDerivedStateFromProps");
+    return null;
+  }
+
+  componentDidMount() {
+    console.log("componentDidMount");
+
+    this.timer = setInterval(() => {
+      console.log("Timer running...");
+    }, 5000);
+  }
+
+  shouldComponentUpdate(nextProps, nextState) {
+    console.log("shouldComponentUpdate");
+
+    return nextState.count !== this.state.count;
+  }
+
+  getSnapshotBeforeUpdate(prevProps, prevState) {
+    console.log("getSnapshotBeforeUpdate");
+
+    return null;
+  }
+
+  componentDidUpdate(prevProps, prevState, snapshot) {
+    console.log("componentDidUpdate");
+
+    console.log("Previous count:", prevState.count);
+    console.log("Current count:", this.state.count);
+  }
+
+  componentWillUnmount() {
+    console.log("componentWillUnmount");
+
+    clearInterval(this.timer);
+  }
+
+  increment = () => {
+    this.setState(prevState => ({
+      count: prevState.count + 1
+    }));
+  };
+
+  render() {
+    console.log("render");
+
+    return (
+      <div>
+        <h2>Lifecycle Demo</h2>
+
+        <p>Count: {this.state.count}</p>
+
+        <button onClick={this.increment}>
+          Increment
+        </button>
+      </div>
+    );
+  }
+}
+
+export default LifecycleDemo;
+```
+
+The `shouldComponentUpdate` implementation above only compares the count because this demo has no meaningful changing props. In a real component, account for every prop and state value that affects its output.
+
+## **5. Lifecycle methods and their functional component equivalents**
+
+This is one of the most frequently asked React interview questions.
+
+| Class component              | Function component                                                   |
+| ---------------------------- | -------------------------------------------------------------------- |
+| `constructor()`              | `useState` initial value / initialization logic                      |
+| `componentDidMount()`        | `useEffect(() => {}, [])`                                            |
+| `componentDidUpdate()`       | `useEffect` with dependencies                                        |
+| `componentWillUnmount()`     | `useEffect` cleanup                                                  |
+| `getSnapshotBeforeUpdate()`  | No exact direct equivalent; sometimes `useLayoutEffect` with refs    |
+| `shouldComponentUpdate()`    | `React.memo`                                                         |
+| `getDerivedStateFromProps()` | Usually derive values during render; sometimes state synchronization |
+| `componentDidCatch()`        | No built-in function-component equivalent for an error boundary      |
+
+### **Example: componentDidMount equivalent**
+
+Class:
+
+```javascript
+componentDidMount() {
+  fetchUsers();
+}
+```
+
+Function:
+
+```javascript
+useEffect(() => {
+  fetchUsers();
+}, []);
+```
+
+### **Example: componentDidUpdate equivalent**
+
+Class:
+
+```javascript
+componentDidUpdate(prevProps) {
+  if (prevProps.userId !== this.props.userId) {
+    fetchUser(this.props.userId);
+  }
+}
+```
+
+Function:
+
+```javascript
+useEffect(() => {
+  fetchUser(userId);
+}, [userId]);
+```
+
+### **Example: componentWillUnmount equivalent**
+
+Class:
+
+```javascript
+componentWillUnmount() {
+  clearInterval(this.timer);
+}
+```
+
+Function:
+
+```javascript
+useEffect(() => {
+  const timer = setInterval(() => {
+    console.log("Running...");
+  }, 5000);
+
+  return () => {
+    clearInterval(timer);
+  };
+}, []);
+```
+
+**Important:** `useEffect` is not an exact one-to-one replacement for every class lifecycle method. Effects synchronize components with external systems, and their cleanup runs before an effect is re-established and when the component unmounts.
+
+## **6. Real-world scenario: Auto-saving a draft**
+
+Your auto-save example is a good practical use case. However, there is an important production consideration.
+
+Suppose a user types a document and the application automatically saves it after two seconds of inactivity.
+
+A class implementation might look like this:
+
+```javascript
+class DraftEditor extends React.Component {
+  state = {
+    content: ""
+  };
+
+  saveTimer = null;
+
+  handleChange = (event) => {
+    const content = event.target.value;
+
+    this.setState({ content }, () => {
+      clearTimeout(this.saveTimer);
+
+      this.saveTimer = setTimeout(() => {
+        this.saveDraft(this.state.content);
+      }, 2000);
+    });
+  };
+
+  saveDraft = async (content) => {
+    try {
+      await fetch("/api/drafts", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ content })
+      });
+    } catch (error) {
+      console.error("Draft save failed", error);
+    }
+  };
+
+  componentWillUnmount() {
+    clearTimeout(this.saveTimer);
+  }
+
+  render() {
+    return (
+      <textarea
+        value={this.state.content}
+        onChange={this.handleChange}
+      />
+    );
+  }
+}
+```
+
+This demonstrates debounced saving, but it has limitations:
+
+- A pending save is discarded when the component unmounts.
+- Network requests can finish out of order.
+- A failed request needs retry handling.
+- Unmounting does not guarantee that the last draft is saved.
+
+For production, I would also consider:
+
+1. Saving drafts locally as the user types.
+2. Using request IDs or versions to prevent stale saves overwriting newer content.
+3. Keeping save status visible.
+4. Implementing retry and reconciliation.
+5. Using a backend mechanism that supports version checks.
+
+**Important:** Don't rely on `componentWillUnmount()` to guarantee a final network save. Browser navigation or termination does not guarantee that asynchronous work will complete.
+
+## **7. Deprecated lifecycle methods**
+
+Senior interviews often ask about older lifecycle methods.
+
+| Deprecated method             | Recommended alternative                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `componentWillMount()`        | `constructor()` for initialization or `componentDidMount()` for side effects |
+| `componentWillReceiveProps()` | `getDerivedStateFromProps()` or better state/prop design                     |
+| `componentWillUpdate()`       | `getSnapshotBeforeUpdate()` or `componentDidUpdate()` depending on purpose   |
+
+These older methods were marked unsafe because their timing can conflict with modern React rendering behavior.
+
+You may see their renamed versions:
+
+```javascript
+UNSAFE_componentWillMount()
+UNSAFE_componentWillReceiveProps()
+UNSAFE_componentWillUpdate()
+```
+
+Avoid using them in new code.
+
+## **8. Senior-level lifecycle interview questions**
+
+These are important real-world scenarios to prepare.
+
+| #   | Interview question                                      | Main concept                       |
+| --- | ------------------------------------------------------- | ---------------------------------- |
+| 1   | Does componentDidMount run after every render?          | Mounting vs updating               |
+| 2   | Does componentDidUpdate run on initial render?          | Lifecycle execution                |
+| 3   | What happens if shouldComponentUpdate returns false?    | Render optimization                |
+| 4   | Can setState be called inside componentDidUpdate?       | Conditional updates                |
+| 5   | Why is getSnapshotBeforeUpdate needed?                  | DOM measurement                    |
+| 6   | What happens if an API request completes after unmount? | Async cleanup                      |
+| 7   | Why does Strict Mode repeat lifecycle activity?         | Development checks                 |
+| 8   | What happens when a component's key changes?            | Unmount and remount                |
+| 9   | Where should event listeners be registered?             | Mounting and cleanup               |
+| 10  | Difference between useEffect and useLayoutEffect?       | Post-commit effects and DOM timing |
+| 11  | How do you prevent duplicate API calls?                 | Idempotency and effect design      |
+| 12  | How do error boundaries work?                           | Error handling lifecycle           |
+
+## **9. Important scenario: What happens when a component's key changes?**
+
+Consider:
+
+```javascript
+<UserProfile key={userId} userId={userId} />
+```
+
+When `userId` changes, React treats this as a different component identity.
+
+The old component is unmounted, and a new component is mounted.
+
+Conceptually:
+
+```plaintext
+Old UserProfile
+      |
+      v
+componentWillUnmount()
+      |
+      v
+New UserProfile
+      |
+      v
+constructor()
+      |
+      v
+render()
+      |
+      v
+componentDidMount()
+```
+
+This is useful when you intentionally want to reset component-local state, but changing keys unnecessarily can cause lost state and repeated API requests.
+
+## **10. Final interview answer**
+
+**Question: Explain the React class component lifecycle.**
+
+"The React class component lifecycle consists of three main phases: mounting, updating, and unmounting.
+
+During mounting, React calls the constructor, getDerivedStateFromProps, render, and componentDidMount.
+
+During updating, React calls getDerivedStateFromProps, shouldComponentUpdate, render, getSnapshotBeforeUpdate, and componentDidUpdate, subject to the update path and optimization decisions.
+
+During unmounting, componentWillUnmount runs so we can clean up timers, event listeners, subscriptions, and other external resources.
+
+For API calls, I generally use componentDidMount for initial fetching and componentDidUpdate for conditional fetching when relevant props change. I use componentWillUnmount for cleanup.
+
+In modern React, function components and Hooks are preferred for new development, but understanding class lifecycle methods is important for maintaining existing applications and debugging their behavior."
+
+**My recommendation:** Pay special attention to `componentDidUpdate`, `getSnapshotBeforeUpdate`, `shouldComponentUpdate`, and `componentWillUnmount`. These four methods frequently appear in senior-level scenario-based interviews.

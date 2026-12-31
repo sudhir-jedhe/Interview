@@ -290,3 +290,442 @@ console.log(obj);
 - **Method shorthand**: In modern JavaScript (ES6+), methods inside objects can be written without the `function` keyword.
 
 Let me know if you have any more questions!
+
+# **JavaScript Object Keys – Senior Developer Interview Review**
+
+Your notes cover three important concepts:
+
+1. `Object.keys()` and object property iteration.
+2. `Reflect.ownKeys()` and sparse arrays.
+3. Object property shorthand and computed property names.
+
+The implementations are mostly correct, but there are some important edge cases and corrections.
+
+## **1. Review: Custom&#x20;**`keys()`**&#x20;implementation**
+
+Your implementation:
+
+```javascript
+function isObject(object) {
+  return object && typeof object === "object";
+}
+
+function keys(object) {
+  return isObject(object) ? Object.keys(object) : [];
+}
+```
+
+This works for ordinary objects, arrays, and other non-null objects, but `isObject()` has a few issues.
+
+For example:
+
+```javascript
+console.log(isObject(null));       // null
+console.log(isObject([]));         // true
+console.log(isObject({}));         // true
+console.log(isObject(() => {}));   // false
+```
+
+Notice that `isObject(null)` returns `null`, not `false`.
+
+### **Improved implementation**
+
+```javascript
+function isObject(value) {
+  return value !== null && typeof value === "object";
+}
+
+function keys(value) {
+  return isObject(value) ? Object.keys(value) : [];
+}
+```
+
+Test:
+
+```javascript
+console.log(keys({ name: "John", age: 25 }));
+// ["name", "age"]
+
+console.log(keys(["A", "B"]));
+// ["0", "1"]
+
+console.log(keys(null));
+// []
+
+console.log(keys("hello"));
+// []
+```
+
+**Important:** Functions are not considered objects by this particular `isObject()` implementation, even though functions are objects in JavaScript's broader object model.
+
+If you want to include functions:
+
+```javascript
+function isObjectLike(value) {
+  return value !== null &&
+    (typeof value === "object" || typeof value === "function");
+}
+```
+
+## **2. Object.keys() – Property ordering**
+
+JavaScript follows specific property ordering rules.
+
+There are three categories:
+
+1. Integer-index keys: ascending numeric order.
+2. Other string keys: insertion order.
+3. Symbol keys: insertion order, but excluded from `Object.keys()`.
+
+Example:
+
+```javascript
+const obj = {
+  b: "Banana",
+  10: "Ten",
+  2: "Two",
+  a: "Apple",
+  1: "One"
+};
+
+console.log(Object.keys(obj));
+```
+
+Output:
+
+```javascript
+["1", "2", "10", "b", "a"]
+```
+
+### **Important distinction: integer-index keys**
+
+Not every numeric-looking string is an integer index.
+
+```javascript
+const obj = {
+  "10": "Ten",
+  "2": "Two",
+  "01": "Leading zero",
+  "-1": "Negative",
+  "1.5": "Decimal",
+  "a": "Apple"
+};
+
+console.log(Object.keys(obj));
+```
+
+Output:
+
+```javascript
+["2", "10", "01", "-1", "1.5", "a"]
+```
+
+The canonical array-index keys are ordered numerically. Other string keys follow creation order.
+
+## **3. Reflect.ownKeys() – Understanding sparse arrays**
+
+This is an especially useful interview topic.
+
+Arrays are objects. Their indexes are own properties, and they also have a non-enumerable `length` property.
+
+Let's examine your examples.
+
+### **Example 1: Empty array**
+
+```javascript
+console.log(Reflect.ownKeys([]));
+```
+
+Output:
+
+```javascript
+["length"]
+```
+
+**Correction:** Your notes say the output is `[]`, but that is incorrect. Every array has its own `length` property.
+
+### **Example 2: Sparse array**
+
+```javascript
+console.log(Reflect.ownKeys([,]));
+```
+
+Output:
+
+```javascript
+["length", "0"]
+```
+
+The array has length 1, but index `0` is a hole.
+
+### **Example 3: Sparse array with two values**
+
+```javascript
+console.log(Reflect.ownKeys([1, , 2]));
+```
+
+Output:
+
+```javascript
+["0", "2", "length"]
+```
+
+Index `1` is missing, so it is not returned.
+
+### **Example 4: Spread operator**
+
+```javascript
+console.log(Reflect.ownKeys([...[1, , 2]]));
+```
+
+Output:
+
+```javascript
+["0", "1", "2", "length"]
+```
+
+Why?
+
+The spread operator iterates over the original array. A hole is read as `undefined`, and the resulting array gets an actual property at that index.
+
+Let's verify:
+
+```javascript
+const original = [1, , 2];
+const copied = [...original];
+
+console.log(1 in original); // false
+console.log(1 in copied);   // true
+
+console.log(copied[1]);    // undefined
+console.log(copied.length); // 3
+```
+
+### **Visual comparison**
+
+**Original sparse array**
+
+**0**
+
+# **1**
+
+Present
+
+**1**
+
+# **—**
+
+Hole
+
+**2**
+
+# **2**
+
+Present
+
+**After spreading**
+
+**0**
+
+## **1**
+
+Present
+
+**1**
+
+## **undefined**
+
+Present
+
+**2**
+
+## **2**
+
+Present
+
+## **4. Object.keys() vs Reflect.ownKeys()**
+
+Consider:
+
+```javascript
+const id = Symbol("id");
+
+const user = {
+  name: "John",
+  [id]: 101
+};
+
+Object.defineProperty(user, "secret", {
+  value: "hidden",
+  enumerable: false
+});
+```
+
+Compare:
+
+```javascript
+console.log(Object.keys(user));
+// ["name"]
+
+console.log(Reflect.ownKeys(user));
+// ["name", "secret", Symbol(id)]
+```
+
+| Feature             | Object.keys() | Reflect.ownKeys() |
+| ------------------- | ------------- | ----------------- |
+| Own string keys     | Yes           | Yes               |
+| Own symbol keys     | No            | Yes               |
+| Non-enumerable keys | No            | Yes               |
+| Inherited keys      | No            | No                |
+| Returns array       | Yes           | Yes               |
+
+**Correction to your notes:** `Object.keys()` does not ignore properties because their values are `undefined`. It ignores properties that are not enumerable, as well as symbols.
+
+```javascript
+const obj = {
+  name: undefined
+};
+
+console.log(Object.keys(obj));
+// ["name"]
+```
+
+## **5. Object property shorthand**
+
+Your shorthand explanation is correct.
+
+### **A. Normal property assignment**
+
+```javascript
+const lang = "JS";
+
+const obj = {
+  lang: lang
+};
+```
+
+### **B. Property shorthand**
+
+```javascript
+const lang = "JS";
+
+const obj = {
+  lang
+};
+
+console.log(obj);
+// { lang: "JS" }
+```
+
+Both are equivalent.
+
+### **C. Computed property names**
+
+```javascript
+const key = "version";
+
+const obj = {
+  [key]: "React"
+};
+
+console.log(obj);
+// { version: "React" }
+```
+
+Square brackets evaluate the expression to determine the property name.
+
+### **D. Method shorthand**
+
+```javascript
+const obj = {
+  getLang() {
+    return "JavaScript";
+  }
+};
+
+console.log(obj.getLang());
+// JavaScript
+```
+
+### **E. Combining all three**
+
+```javascript
+const lang = "JS";
+const lib = "React";
+const key = "version";
+
+const obj = {
+  lang,
+  [key]: lib,
+
+  getLang() {
+    return this.lang;
+  }
+};
+
+console.log(obj.lang);       // JS
+console.log(obj.version);    // React
+console.log(obj.getLang());  // JS
+```
+
+## **6. Important senior interview questions**
+
+**Q1. What is the difference between Object.keys() and Reflect.ownKeys()?**
+
+`Object.keys()` returns own enumerable string keys. `Reflect.ownKeys()` returns all own keys, including symbols and non-enumerable properties.
+
+**Q2. Why does Reflect.ownKeys([]) return&#x20;**`["length"]`**?**
+
+Because every array has an own, non-enumerable `length` property.
+
+**Q3. What is a sparse array?**
+
+An array containing missing indexes, also called holes.
+
+```javascript
+const arr = [1, , 3];
+
+console.log(arr.length); // 3
+console.log(1 in arr);   // false
+```
+
+**Q4. What is the difference between a hole and undefined?**
+
+```javascript
+const arr1 = [,];
+const arr2 = [undefined];
+
+console.log(0 in arr1); // false
+console.log(0 in arr2); // true
+```
+
+A hole means the property does not exist. An `undefined` element is an existing property with an undefined value.
+
+**Q5. Does spread preserve sparse array holes?**
+
+No. Spread converts holes into actual elements containing `undefined`.
+
+**Q6. Does Object.keys() include inherited properties?**
+
+No. It only returns own enumerable string-keyed properties.
+
+**Q7. Does Object.keys() return numeric keys as numbers?**
+
+No. Object property keys are strings or symbols. Numeric-looking property names are returned as strings.
+
+## **7. Final revision sheet**
+
+| Concept                | Key takeaway                         |
+| ---------------------- | ------------------------------------ |
+| `Object.keys()`        | Own enumerable string keys           |
+| `Object.values()`      | Own enumerable values                |
+| `Object.entries()`     | Own enumerable key-value pairs       |
+| `Reflect.ownKeys()`    | All own keys, including symbols      |
+| Sparse array           | Contains missing indexes             |
+| Array `length`         | Own, non-enumerable property         |
+| Spread on sparse array | Converts holes to undefined elements |
+| Property shorthand     | `{ lang }`                           |
+| Computed property      | `{ [key]: value }`                   |
+| Method shorthand       | `{ getLang() {} }`                   |
+
+**Senior-level takeaway:** Understand the difference between a property's existence, its enumerability, its key type, and its value. These four concepts explain most of the surprising behavior of JavaScript object iteration.

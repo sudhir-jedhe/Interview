@@ -226,3 +226,442 @@ Before approving React pull requests in production repositories, verify:
 * [ ] No manual data fetching (`fetch`/`axios`) sits inside a `useEffect` without request cancellation, caching, and race-condition guards.
 * [ ] Props are not passed through more than two intermediary components without utilizing composition (`children`) or context/store hooks.
 * [ ] `useState` is reserved strictly for independent source-of-truth data, with all dependent calculations derived during render.
+
+****************
+
+# **Review: 5 React Mistakes I Still See in Production Code**
+
+This is a strong senior React interview topic. It covers five common problems involving reconciliation, component architecture, server state, state management, and rendering performance.
+
+However, a few statements need refinement. In a senior-level code review, **the goal is not simply to replace one pattern with another; it is to understand when the pattern is appropriate and what trade-offs it introduces.**
+
+## **1. Stable keys vs. index keys**
+
+Correct concept
+
+Your explanation is correct.
+
+React uses keys to identify elements among siblings across renders. An index key can associate component state with the wrong logical item when the list changes.
+
+**Example scenario:** An employee table has editable rows. A user edits the second employee and then sorts the table. With index keys, the input's local state may appear against a different employee.
+
+```typescript
+// Avoid for dynamic lists
+{users.map((user, index) => (
+  <UserCard key={index} user={user} />
+))}
+
+// Preferred
+{users.map((user) => (
+  <UserCard key={user.id} user={user} />
+))}
+```
+
+Important clarification:
+
+* Index keys are acceptable for truly static lists whose ordering and membership never change.
+* Generate IDs when creating or ingesting data, not during rendering.
+* A key must be unique among siblings, not necessarily across the entire application.
+* Changing a key intentionally resets that component's state.
+
+**Senior interview question:** What happens if two sibling elements have the same key?
+
+React may produce a warning and reconciliation becomes unreliable because it cannot unambiguously identify the elements.
+
+## **2. Monolithic components**
+
+Needs correction
+
+Component decomposition is a good architectural practice, but this statement is misleading:
+
+> Every state change inside the file forces the entire monster component and its un-memoized descendants to re-render.
+
+A component's state update causes that component to render again. Its descendants may also render as part of the normal rendering process, but React can skip work in some cases through memoization, compiler optimizations, or other mechanisms.
+
+Also, splitting a component into smaller components does not automatically improve performance.
+
+**Better example:**
+
+```typescript
+function Dashboard() {
+  return (
+    <DashboardLayout>
+      <DashboardHeader />
+      <DashboardStats />
+      <DashboardFilters />
+      <DashboardTable />
+    </DashboardLayout>
+  );
+}
+```
+
+For better render isolation, colocate frequently changing state close to the component that needs it.
+
+```typescript
+function DashboardFilters() {
+  const [search, setSearch] = useState("");
+
+  return (
+    <input
+      value={search}
+      onChange={(e) => setSearch(e.target.value)}
+      placeholder="Search users"
+    />
+  );
+}
+```
+
+**Important distinction:**
+
+| Concern         | Benefit of decomposition                   |
+| --------------- | ------------------------------------------ |
+| Maintainability | Smaller, understandable components         |
+| Testing         | Easier isolated testing                    |
+| Reusability     | Reusable UI and business logic             |
+| Performance     | Potential render isolation, not guaranteed |
+| Collaboration   | Easier ownership across teams              |
+
+Don't use an arbitrary 200–300 line limit as a strict rule. A cohesive component can be longer, while a short component can still have poor architecture.
+
+## **3. Manual fetching in useEffect**
+
+Important technical correction
+
+Your recommendation to consider TanStack Query, SWR, or RTK Query is good.
+
+However, manual fetching with `useEffect` is not inherently wrong. It becomes problematic when the application needs caching, deduplication, retries, synchronization, request cancellation, and complex server-state management.
+
+There is also an important bug in the original example:
+
+```typescript
+fetch(`/api/users?query=${query}`)
+  .then((res) => res.json())
+```
+
+`fetch()` does not reject automatically for HTTP errors such as 404 or 500. Check `response.ok`.
+
+### **Improved manual fetching example**
+
+```typescript
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function loadUsers() {
+    try {
+      setLoading(true);
+      setError(null);
+
+      const response = await fetch(
+        `/api/users?query=${encodeURIComponent(query)}`,
+        { signal: controller.signal }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch users");
+      }
+
+      const result = await response.json();
+      setUsers(result);
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.name !== "AbortError"
+      ) {
+        setError(error.message);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  }
+
+  loadUsers();
+
+  return () => controller.abort();
+}, [query]);
+```
+
+### **TanStack Query example**
+
+```typescript
+const {
+  data: users = [],
+  isPending,
+  isError,
+  error,
+} = useQuery({
+  queryKey: ["users", query],
+  queryFn: ({ signal }) => fetchUsers(query, signal),
+  staleTime: 5 * 60 * 1000,
+});
+```
+
+Notice that the query function receives an `AbortSignal`. Pass it to `fetch` if you want cancellation to work.
+
+```typescript
+async function fetchUsers(query: string, signal?: AbortSignal) {
+  const response = await fetch(
+    `/api/users?query=${encodeURIComponent(query)}`,
+    { signal }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch users");
+  }
+
+  return response.json();
+}
+```
+
+**Senior-level distinction:**
+
+| State type          | Examples                  | Recommended approach |
+| ------------------- | ------------------------- | -------------------- |
+| Local UI state      | Modal open, selected tab  | useState             |
+| Complex local state | Multi-step workflow       | useReducer           |
+| Server state        | API users, products       | TanStack Query / SWR |
+| Shared client state | Theme, UI preferences     | Context / Zustand    |
+| URL state           | Search params, pagination | Router               |
+
+One important point: TanStack Query manages server-state caching and synchronization. It does not replace all application state management.
+
+## **4. Deep prop drilling**
+
+Good concept, but add composition
+
+Your Zustand example is valid, but there is an important architectural decision before introducing a global store.
+
+Consider this hierarchy:
+
+```plaintext
+App
+ └── Layout
+      └── Dashboard
+           └── Sidebar
+                └── ProfileAvatar
+```
+
+If only `ProfileAvatar` needs user information, you have three possible approaches.
+
+**Approach A: Composition**
+
+Use when intermediate components only need to position or display children.
+
+```typescript
+function Layout({ children }) {
+  return <main>{children}</main>;
+}
+
+function App() {
+  return (
+    <Layout>
+      <ProfileAvatar />
+    </Layout>
+  );
+}
+```
+
+**Approach B: Context API**
+
+Use when multiple components need the same shared value.
+
+```typescript
+const UserContext = createContext(null);
+
+function ProfileAvatar() {
+  const user = useContext(UserContext);
+
+  return <div>{user?.name}</div>;
+}
+```
+
+**Approach C: Zustand**
+
+Use when shared state needs selective subscriptions, actions, or more flexible access across component trees.
+
+```typescript
+import { create } from "zustand";
+
+type UserStore = {
+  currentUser: { name: string } | null;
+  setCurrentUser: (user: { name: string } | null) => void;
+};
+
+const useUserStore = create<UserStore>((set) => ({
+  currentUser: null,
+  setCurrentUser: (user) => set({ currentUser: user }),
+}));
+
+function ProfileAvatar() {
+  const currentUser = useUserStore(
+    (state) => state.currentUser
+  );
+
+  return <div>{currentUser?.name}</div>;
+}
+```
+
+**Important interview point:** Context is not automatically a performance optimization. When a context value changes, consumers of that context can re-render. Split contexts or use selector-based state management when necessary.
+
+Also, avoid storing server data in Zustand merely because it is shared. A server-state library may be more appropriate.
+
+## **5. Duplicated or redundant state**
+
+Correct concept
+
+This is one of the most important React design principles.
+
+If a value can be calculated from existing state or props, don't store another copy unless there is a specific reason.
+
+### **Incorrect approach**
+
+```typescript
+const [firstName, setFirstName] = useState("Jane");
+const [lastName, setLastName] = useState("Doe");
+const [fullName, setFullName] = useState("Jane Doe");
+
+useEffect(() => {
+  setFullName(`${firstName} ${lastName}`);
+}, [firstName, lastName]);
+```
+
+This introduces unnecessary synchronization.
+
+### **Better approach**
+
+```typescript
+const [firstName, setFirstName] = useState("Jane");
+const [lastName, setLastName] = useState("Doe");
+
+const fullName = `${firstName} ${lastName}`;
+```
+
+For expensive calculations:
+
+```typescript
+const filteredList = useMemo(() => {
+  return largeDataset.filter(
+    (item) => item.category === selectedCategory
+  );
+}, [largeDataset, selectedCategory]);
+```
+
+Remember:
+
+* Derive simple values directly during render.
+* Use `useMemo` only when computation or referential stability justifies it.
+* Don't use `useEffect` to synchronize derived state.
+* Keep independently editable values in state.
+
+## **Additional production mistakes worth adding**
+
+Your five examples are good, but for a senior React developer, I would add these five to your code-review checklist.
+
+| Additional mistake            | Better practice                                            |
+| ----------------------------- | ---------------------------------------------------------- |
+| Missing effect cleanup        | Remove subscriptions, listeners, timers and abort requests |
+| Incorrect effect dependencies | Include all reactive dependencies                          |
+| Mutating state directly       | Use immutable updates                                      |
+| Missing error boundaries      | Handle rendering errors at appropriate boundaries          |
+| Unnecessary memoization       | Profile before using memo, useMemo and useCallback         |
+
+### **Example: Direct state mutation**
+
+```typescript
+// ❌ Incorrect
+users.push(newUser);
+setUsers(users);
+
+// ✅ Correct
+setUsers((previousUsers) => [
+  ...previousUsers,
+  newUser,
+]);
+```
+
+Direct mutation can prevent React from detecting the expected change because the array reference remains the same.
+
+## **Senior React interview scenarios**
+
+Test your understanding with these production situations.
+
+**Production code review quiz**
+
+5/5 answered
+
+**Q1. An editable table displays the wrong employee's input value after sorting. What would you investigate first?**
+
+React keys and component identity
+
+useMemo dependencies
+
+CSS z-index
+
+**Correct**
+
+Index keys can cause component state to follow positions instead of logical records.
+
+**Q2. A dashboard has 20 components and typing in a search box causes unnecessary rendering. What is your first step?**
+
+Add React.memo everywhere
+
+Profile the render behavior and locate state
+
+Move every state variable into Redux
+
+**Correct**
+
+Measure first. Then colocate state, reduce subscriptions, or memoize where useful.
+
+**Q3. A user changes a search filter quickly and an older API response overwrites the latest results. What should you use?**
+
+A stable key
+
+Request cancellation or query management
+
+useCallback on the component
+
+**Correct answer: Request cancellation or query management**
+
+Cancellation and query-key-based server-state management help prevent stale responses.
+
+**Q4. Five nested components pass a theme prop without consuming it. What is a good alternative?**
+
+Composition or Context
+
+useEffect
+
+useRef
+
+**Correct answer: Composition or Context**
+
+Composition can remove pass-through props; Context works for genuinely shared values.
+
+**Q5. A fullName state variable is synchronized from firstName and lastName using useEffect. What is better?**
+
+useReducer
+
+Compute fullName during render
+
+useLayoutEffect
+
+**Correct**
+
+A synchronous derived value should generally not be duplicated in state.
+
+**Score: 3 / 5**
+
+Try again
+
+## **Final interview-ready answer**
+
+If an interviewer asks, **"What React mistakes do you commonly identify during production code reviews?"**, you can answer:
+
+> I commonly look for unstable list keys, monolithic components, improper server-state management, unnecessary prop drilling, and redundant state.
+>
+> I prefer stable domain IDs for list reconciliation, component composition for maintainability, TanStack Query for server-state management, Context or external stores for genuinely shared client state, and derived values instead of duplicated state.
+>
+> I also review effect cleanup, dependency correctness, immutable updates, accessibility, and unnecessary rendering. My approach is to prioritize correctness and maintainability first, then use profiling to identify and optimize actual performance bottlenecks.
+
+**Key senior-level takeaway:** Don't blindly replace every `useEffect`, prop, or state variable with a library or abstraction. Understand the problem, choose the simplest suitable solution, and validate performance with measurements.

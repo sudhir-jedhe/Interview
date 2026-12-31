@@ -300,3 +300,501 @@ console.log(get(data, 'users[0].active'));     // false (Preserved correctly)
 console.log(get(data, 'users[0].missing', 42));// 42 (Fallback default)
 
 ```
+
+# **get-nested-object-value.md**
+
+Your notes cover four useful approaches to retrieving nested JavaScript values: `deepGet`, `deepGetByPaths`, `dig`, and `get`.
+
+The main improvements are:
+
+- Handle `null` and `undefined` safely.
+- Preserve valid falsy values such as `0`, `false`, and `""`.
+- Support multi-digit array indexes.
+- Handle circular references when searching recursively.
+- Distinguish a missing property from a property whose value is `undefined`.
+- Support a default value when a path cannot be resolved.
+
+## **1.&#x20;**`deepGet()`**&#x20;– Access a value using an array of keys**
+
+### **Basic implementation**
+
+```javascript
+const deepGet = (obj, keys) =>
+  keys.reduce((current, key) => current?.[key] ?? null, obj);
+
+const data = {
+  user: {
+    profile: {
+      name: "Alex",
+      address: {
+        city: "Pune"
+      }
+    }
+  }
+};
+
+console.log(deepGet(data, ["user", "profile", "name"]));
+// Alex
+
+console.log(deepGet(data, ["user", "profile", "address", "city"]));
+// Pune
+
+console.log(deepGet(data, ["user", "profile", "age"]));
+// null
+```
+
+### **Important limitation**
+
+The `?? null` expression converts both `null` and `undefined` into `null`.
+
+It also means a property explicitly containing `null` cannot be distinguished from a missing property.
+
+A more flexible implementation:
+
+```javascript
+const deepGet = (obj, keys, defaultValue = undefined) => {
+  let current = obj;
+
+  for (const key of keys) {
+    if (current === null || current === undefined) {
+      return defaultValue;
+    }
+
+    current = current[key];
+  }
+
+  return current === undefined ? defaultValue : current;
+};
+```
+
+**Interview point:** Use `??` when you want to replace both `null` and `undefined`, not when you want to preserve `null`.
+
+## **2.&#x20;**`deepGetByPaths()`**&#x20;– Retrieve multiple nested values**
+
+This function accepts multiple paths and returns their corresponding values.
+
+```javascript
+const deepGetByPaths = (obj, ...paths) =>
+  paths.map(path =>
+    deepGet(
+      obj,
+      path.replace(/\[([^\[\]]*)\]/g, ".$1")
+          .split(".")
+          .filter(Boolean)
+    )
+  );
+
+const data = {
+  user: {
+    name: "Alex",
+    skills: ["React", "JavaScript", "Node.js"]
+  }
+};
+
+console.log(
+  deepGetByPaths(
+    data,
+    "user.name",
+    "user.skills[1]",
+    "user.skills[5]"
+  )
+);
+
+// ["Alex", "JavaScript", null]
+```
+
+### **How it works**
+
+1. `replace()` converts bracket notation into dot notation.
+2. `split(".")` converts the path into an array of keys.
+3. `filter(Boolean)` removes empty segments.
+4. `deepGet()` retrieves the value.
+5. `map()` returns all requested values.
+
+**Limitation:** This simple parser doesn't support every possible property name. For example, a key containing a literal dot needs a more sophisticated path format.
+
+## **3.&#x20;**`dig()`**&#x20;– Search recursively for a property name**
+
+Unlike `deepGet()`, which follows a specific path, `dig()` searches the entire nested object for a matching property name.
+
+### **Basic implementation**
+
+```javascript
+const dig = (obj, target) => {
+  if (obj === null || typeof obj !== "object") {
+    return undefined;
+  }
+
+  if (Object.hasOwn(obj, target)) {
+    return obj[target];
+  }
+
+  for (const value of Object.values(obj)) {
+    const result = dig(value, target);
+
+    if (result !== undefined) {
+      return result;
+    }
+  }
+
+  return undefined;
+};
+
+const data = {
+  user: {
+    profile: {
+      name: "Alex"
+    }
+  },
+  settings: {
+    theme: "dark"
+  }
+};
+
+console.log(dig(data, "name"));  // Alex
+console.log(dig(data, "theme")); // dark
+console.log(dig(data, "age"));   // undefined
+```
+
+### **Production improvement: circular reference protection**
+
+Consider:
+
+```javascript
+const data = {
+  user: {
+    name: "Alex"
+  }
+};
+
+data.self = data;
+```
+
+Without cycle detection, recursive searching can repeatedly visit the same object.
+
+Use `WeakSet`:
+
+```javascript
+const dig = (obj, target, visited = new WeakSet()) => {
+  if (obj === null || typeof obj !== "object") {
+    return undefined;
+  }
+
+  if (visited.has(obj)) {
+    return undefined;
+  }
+
+  visited.add(obj);
+
+  if (Object.hasOwn(obj, target)) {
+    return obj[target];
+  }
+
+  for (const value of Object.values(obj)) {
+    const result = dig(value, target, visited);
+
+    if (result !== undefined) {
+      return result;
+    }
+  }
+
+  return undefined;
+};
+```
+
+### **Important interview consideration**
+
+This implementation uses `undefined` to indicate that no result was found.
+
+That creates ambiguity if the matching property actually exists and its value is `undefined`.
+
+A more reliable version returns a result object:
+
+```javascript
+const dig = (obj, target, visited = new WeakSet()) => {
+  if (obj === null || typeof obj !== "object") {
+    return { found: false };
+  }
+
+  if (visited.has(obj)) {
+    return { found: false };
+  }
+
+  visited.add(obj);
+
+  if (Object.hasOwn(obj, target)) {
+    return {
+      found: true,
+      value: obj[target]
+    };
+  }
+
+  for (const value of Object.values(obj)) {
+    const result = dig(value, target, visited);
+
+    if (result.found) {
+      return result;
+    }
+  }
+
+  return { found: false };
+};
+```
+
+Usage:
+
+```javascript
+const data = {
+  user: {
+    name: undefined
+  }
+};
+
+console.log(dig(data, "name"));
+// { found: true, value: undefined }
+
+console.log(dig(data, "age"));
+// { found: false }
+```
+
+**Note:** `Object.values()` searches only own enumerable string-keyed properties. It does not traverse symbol properties, non-enumerable properties, or Map/Set entries.
+
+## **4.&#x20;**`get()`**&#x20;– Universal nested property getter**
+
+This is the most useful general-purpose utility because it supports:
+
+- Dot notation: `"user.profile.name"`
+- Bracket notation: `"users[0].name"`
+- Array paths: `["users", 0, "name"]`
+- Multi-digit indexes: `"users[12].name"`
+- Falsy values: `0`, `false`, `""`
+- Default fallback values.
+
+### **Step 1: Normalize the path**
+
+```javascript
+const parsePath = (path) => {
+  if (Array.isArray(path)) {
+    return path;
+  }
+
+  return String(path)
+    .replace(/\[([^\[\]]*)\]/g, ".$1")
+    .split(".")
+    .filter(Boolean);
+};
+```
+
+Examples:
+
+```javascript
+console.log(parsePath("user.profile.name"));
+// ["user", "profile", "name"]
+
+console.log(parsePath("users[12].name"));
+// ["users", "12", "name"]
+
+console.log(parsePath(["users", 0, "name"]));
+// ["users", 0, "name"]
+```
+
+### **Step 2: Implement the getter**
+
+```javascript
+const get = (obj, path, defaultValue = undefined) => {
+  const keys = parsePath(path);
+
+  let current = obj;
+
+  for (const key of keys) {
+    if (current === null || current === undefined) {
+      return defaultValue;
+    }
+
+    current = current[key];
+  }
+
+  return current === undefined ? defaultValue : current;
+};
+```
+
+### **Step 3: Test different scenarios**
+
+```javascript
+const data = {
+  users: [
+    {
+      name: "Alex",
+      age: 25,
+      active: false,
+      score: 0,
+      address: {
+        city: "Pune"
+      }
+    }
+  ]
+};
+
+console.log(get(data, "users[0].name"));
+// Alex
+
+console.log(get(data, "users[0].age"));
+// 25
+
+console.log(get(data, "users[0].active"));
+// false
+
+console.log(get(data, "users[0].score"));
+// 0
+
+console.log(get(data, "users[0].address.city"));
+// Pune
+
+console.log(get(data, "users[0].missing", "Not Found"));
+// Not Found
+
+console.log(get(data, "users[5].name"));
+// undefined
+```
+
+### **Important limitation**
+
+This parser supports simple dot and bracket paths. It does not fully implement JavaScript property-expression syntax.
+
+For example, keys containing dots, quoted bracket keys, or escaped characters need a more advanced parser.
+
+If a path is supplied as an array, prefer it when property names may contain special characters:
+
+```javascript
+const data = {
+  user: {
+    "first.name": "Alex"
+  }
+};
+
+console.log(get(data, ["user", "first.name"]));
+// Alex
+```
+
+## **5. Important edge cases for interviews**
+
+| Scenario                               | Expected behavior                   |
+| -------------------------------------- | ----------------------------------- |
+| Missing property                       | Return default value                |
+| Intermediate `null`                    | Return default value                |
+| Intermediate `undefined`               | Return default value                |
+| Final value `0`                        | Preserve `0`                        |
+| Final value `false`                    | Preserve `false`                    |
+| Final value `""`                       | Preserve empty string               |
+| Array index `[12]`                     | Treat `12` as one key               |
+| Circular object in `dig()`             | Avoid infinite recursion            |
+| Property explicitly set to `undefined` | Default getter treats it as missing |
+
+### **Missing property vs explicit&#x20;**`undefined`
+
+```javascript
+const obj = {
+  name: undefined
+};
+
+console.log(obj.name);
+// undefined
+
+console.log(Object.hasOwn(obj, "name"));
+// true
+
+console.log(Object.hasOwn(obj, "age"));
+// false
+```
+
+If you need to distinguish these cases in `get()`, use a result object:
+
+```javascript
+const getResult = (obj, path) => {
+  const keys = parsePath(path);
+  let current = obj;
+
+  for (const key of keys) {
+    if (
+      current === null ||
+      current === undefined ||
+      !Object.hasOwn(Object(current), key)
+    ) {
+      return { found: false };
+    }
+
+    current = current[key];
+  }
+
+  return {
+    found: true,
+    value: current
+  };
+};
+```
+
+This version checks own properties only. It does not follow inherited properties.
+
+## **6. Real-world React example**
+
+Imagine an API returns nested customer information:
+
+```javascript
+const customer = {
+  id: 101,
+  profile: {
+    personal: {
+      firstName: "Alex",
+      lastName: "Smith"
+    },
+    contact: {
+      address: {
+        city: "Pune"
+      }
+    }
+  }
+};
+```
+
+Instead of repeatedly writing long optional-chaining expressions:
+
+```javascript
+const city = customer?.profile?.contact?.address?.city;
+const firstName = customer?.profile?.personal?.firstName;
+```
+
+You can use a reusable getter:
+
+```javascript
+const city = get(customer, "profile.contact.address.city");
+const firstName = get(customer, "profile.personal.firstName");
+```
+
+In React, this is useful for rendering data from APIs with variable nesting. However, optional chaining is still preferable for simple, fixed property paths.
+
+## **7. Complexity comparison**
+
+Let `D` be the depth of a specified path, `N` the number of visited object properties, and `P` the number of requested paths.
+
+| Function           | Time complexity        | Additional space                       |
+| ------------------ | ---------------------- | -------------------------------------- |
+| `deepGet()`        | O(D)                   | O(1)                                   |
+| `deepGetByPaths()` | O(P × D) approximately | O(P + D)                               |
+| `dig()`            | O(N)                   | O(D) recursion plus visited references |
+| `get()`            | O(D)                   | O(D) for parsed path                   |
+
+For `dig()`, the actual traversal depends on the object graph and how early a match is found.
+
+## **8. Senior JavaScript interview questions**
+
+1\. What is the difference between deepGet and dig?deepGet follows a predefined path. dig searches recursively for a property name throughout an object graph.2. Why is optional chaining useful?It safely stops property access when an intermediate value is null or undefined, avoiding a TypeError.3. Why should you avoid \`return value ? value : undefined\`?It treats valid values such as 0, false, and an empty string as missing.4. Why use WeakSet in recursive object traversal?It tracks visited objects by identity and prevents repeated traversal of circular references.5. What is the difference between \`in\` and Object.hasOwn()?The in operator includes inherited properties. Object.hasOwn() checks only properties directly owned by the object.6. How do you support multi-digit array indexes?Parse the entire bracket segment, such as [12], as one path token rather than processing individual characters.7. How do you distinguish a missing property from an undefined value?Use Object.hasOwn() or return a result object containing a found flag.8. What happens when an intermediate property is null?Direct access throws a TypeError. Optional chaining or an explicit null check safely returns a fallback.9. Can Object.values() traverse Map entries?No. Map entries are stored internally and are not returned by Object.values(). Use Map iteration.10. When would you use a path array instead of a string?When keys contain dots, brackets, spaces, or other characters that make string-path parsing ambiguous.11. Should a generic getter access inherited properties?It depends on the contract. Use ordinary property access for inherited lookup, or Object.hasOwn() when only own properties are allowed.12. What is the time complexity of retrieving a nested value?O(D), where D is the number of path segments, assuming ordinary property access.
+
+## **Final recommendation**
+
+For a senior JavaScript interview, focus on these three implementations:
+
+1. `deepGet()` – accessing a known nested path.
+2. `dig()` – recursively searching an object by property name.
+3. `get()` – reusable path-based getter with default values.
+
+The most important concepts to explain are optional chaining, nullish coalescing, `Object.hasOwn()`, recursion, `WeakSet`, falsy values, and time complexity.

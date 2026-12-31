@@ -110,3 +110,180 @@ This implementation is optimal in terms of both time and space for the given pro
 ### **Conclusion:**
 
 Your solution is effective for managing the parking system with three types of parking spaces. It correctly implements the required logic, and the input-output example works as expected.
+
+# **LeetCode 1603 — Design Parking System**
+
+Your solution is correct for the LeetCode problem **1603. Design Parking System**.
+
+It uses a fixed-size array to track available parking spaces and provides an efficient O(1) implementation.
+
+Here is a senior-interview-oriented review with a few improvements.
+
+## **1. JavaScript implementation**
+
+```javascript
+var ParkingSystem = function (big, medium, small) {
+  this.count = [big, medium, small];
+};
+
+ParkingSystem.prototype.addCar = function (carType) {
+  const index = carType - 1;
+
+  if (this.count[index] <= 0) {
+    return false;
+  }
+
+  this.count[index]--;
+
+  return true;
+};
+```
+
+## **2. TypeScript implementation**
+
+```typescript
+class ParkingSystem {
+  private count: [number, number, number];
+
+  constructor(big: number, medium: number, small: number) {
+    this.count = [big, medium, small];
+  }
+
+  addCar(carType: number): boolean {
+    const index = carType - 1;
+
+    if (this.count[index] <= 0) {
+      return false;
+    }
+
+    this.count[index]--;
+
+    return true;
+  }
+}
+```
+
+**Small improvement:** Using `<= 0` instead of `=== 0` protects against accidentally decrementing a negative count. For valid LeetCode inputs, both work.
+
+## **3. Dry run**
+
+Input:
+
+```javascript
+const parking = new ParkingSystem(1, 1, 0);
+
+console.log(parking.addCar(1));
+console.log(parking.addCar(2));
+console.log(parking.addCar(3));
+console.log(parking.addCar(1));
+```
+
+Execution:
+
+| Operation | Type   | Available before | Available after | Result |
+| --------- | ------ | ---------------- | --------------- | ------ |
+| addCar(1) | Big    | 1                | 0               | true   |
+| addCar(2) | Medium | 1                | 0               | true   |
+| addCar(3) | Small  | 0                | 0               | false  |
+| addCar(1) | Big    | 0                | 0               | false  |
+
+Output:
+
+```javascript
+[true, true, false, false]
+```
+
+## **4. Complexity analysis**
+
+| Operation   | Time complexity         | Space complexity |
+| ----------- | ----------------------- | ---------------- |
+| Constructor | O(1)                    | O(1)             |
+| addCar()    | O(1)                    | O(1)             |
+| Overall     | O(n) for n addCar calls | O(1)             |
+
+The class stores exactly three counters, regardless of the number of cars.
+
+## **5. Alternative implementation using a Map**
+
+This approach is useful when parking systems have dynamically configurable vehicle types.
+
+```javascript
+class ParkingSystem {
+  constructor(big, medium, small) {
+    this.spaces = new Map([
+      [1, big],
+      [2, medium],
+      [3, small]
+    ]);
+  }
+
+  addCar(carType) {
+    const available = this.spaces.get(carType);
+
+    if (available === undefined || available <= 0) {
+      return false;
+    }
+
+    this.spaces.set(carType, available - 1);
+
+    return true;
+  }
+}
+```
+
+For this particular LeetCode problem, the array implementation is simpler and preferable.
+
+## **6. Senior JavaScript interview questions**
+
+**1. Why do we use carType - 1 as the array index?**
+
+Hide answer
+
+Car types are numbered 1, 2 and 3, while JavaScript arrays are zero-indexed. Subtracting one maps each type to its corresponding counter.
+
+**2. Why is an array better than an object here?**
+
+Hide answer
+
+There are exactly three fixed vehicle types, so an array provides simple, direct O(1) indexing with minimal overhead.
+
+**3. What happens if the parking space count is zero?**
+
+Hide answer
+
+addCar() returns false without changing the counter.
+
+**4. Can the same parking slot be allocated twice?**
+
+Hide answer
+
+No. Once the available counter reaches zero, subsequent requests for that vehicle type return false.
+
+**5. What is the space complexity?**
+
+Hide answer
+
+O(1), because the implementation always stores exactly three counters.
+
+**6. How would you extend this system to support electric vehicles?**
+
+Hide answer
+
+Introduce another vehicle or slot category and track its available capacity separately. A Map can be useful if categories are dynamic.
+
+**7. Is this implementation suitable for a concurrent multi-user parking application?**
+
+Hide answer
+
+Not by itself. Concurrent requests need atomic allocation or transaction handling to prevent two requests from claiming the same remaining slot.
+
+## **7. Important edge cases**
+
+| Test case                                | Expected result                                                              |
+| ---------------------------------------- | ---------------------------------------------------------------------------- |
+| `new ParkingSystem(0, 0, 0)`             | Every request returns false                                                  |
+| `addCar(1)` repeatedly with one big slot | First true, then false                                                       |
+| `new ParkingSystem(2, 3, 4)`             | Each type has independent capacity                                           |
+| Invalid type such as `addCar(4)`         | Original LeetCode constraints exclude it; production code should validate it |
+
+**Interview takeaway:** This is a simple example of state management using an array. The key idea is to maintain an independent capacity counter for each vehicle type and update it only after successful allocation.

@@ -86,3 +86,213 @@ console.log(obj4 + obj5); // Output: 0
 ### Conclusion
 
 By overriding `[Symbol.toPrimitive]`, we ensure that the `+` operator correctly adds the values of the arrays, while still maintaining the desired behavior for `String()`. The solution now handles both the sum operation and the string conversion as required.
+
+# **ArrayWrapper – JavaScript Interview Problem**
+
+Your implementation is close, but there is one important JavaScript concept to correct: **the&#x20;**`+`**&#x20;operator uses the&#x20;**`default`**&#x20;primitive conversion hint, not the&#x20;**`number`**&#x20;hint.**
+
+This means your current `Symbol.toPrimitive` implementation has a bug.
+
+## **1. Correct implementation**
+
+Recommended solution
+
+```javascript
+class ArrayWrapper {
+    constructor(arr) {
+        this.arr = arr;
+    }
+
+    valueOf() {
+        return this.arr.reduce((sum, num) => sum + num, 0);
+    }
+
+    toString() {
+        return `[${this.arr.join(",")}]`;
+    }
+
+    [Symbol.toPrimitive](hint) {
+        if (hint === "string") {
+            return this.toString();
+        }
+
+        // Handles both "number" and "default" hints
+        return this.valueOf();
+    }
+}
+```
+
+### **Testing**
+
+```javascript
+const obj1 = new ArrayWrapper([1, 2]);
+const obj2 = new ArrayWrapper([3, 4]);
+
+console.log(obj1 + obj2);
+// 10
+
+const obj3 = new ArrayWrapper([23, 98, 42, 70]);
+
+console.log(String(obj3));
+// "[23,98,42,70]"
+
+const obj4 = new ArrayWrapper([]);
+const obj5 = new ArrayWrapper([]);
+
+console.log(obj4 + obj5);
+// 0
+```
+
+## **2. Why was your original implementation incorrect?**
+
+Your original code:
+
+```javascript
+[Symbol.toPrimitive](hint) {
+    if (hint === "number") {
+        return this.valueOf();
+    }
+
+    return this.toString();
+}
+```
+
+The problem is this condition:
+
+```javascript
+hint === "number"
+```
+
+When JavaScript evaluates:
+
+```javascript
+obj1 + obj2
+```
+
+The `+` operator requests primitive conversion using the **default hint**.
+
+Therefore, your method effectively does:
+
+```javascript
+obj1[Symbol.toPrimitive]("default");
+obj2[Symbol.toPrimitive]("default");
+```
+
+Your implementation returns strings for both objects, resulting in string concatenation instead of numeric addition.
+
+For example, it would produce:
+
+```javascript
+"[1,2]" + "[3,4]"
+
+// "[1,2][3,4]"
+```
+
+The corrected implementation handles the `"default"` hint as numeric conversion.
+
+## **3. Understand JavaScript primitive conversion**
+
+| Operation                 | Conversion hint |
+| ------------------------- | --------------- |
+| `String(obj)`             | `"string"`      |
+| `Number(obj)`             | `"number"`      |
+| `obj + anotherObj`        | `"default"`     |
+| `obj * 2`                 | `"number"`      |
+| Template literal `${obj}` | `"string"`      |
+
+The important distinction:
+
+- `Symbol.toPrimitive` has the highest priority when defined.
+- Otherwise, JavaScript uses `valueOf()` and `toString()` according to the conversion hint.
+- The `+` operator is special because it can perform either addition or string concatenation.
+
+## **4. Alternative implementation without Symbol.toPrimitive**
+
+You can also solve this problem using only `valueOf()` and `toString()`:
+
+```javascript
+class ArrayWrapper {
+    constructor(arr) {
+        this.arr = arr;
+    }
+
+    valueOf() {
+        return this.arr.reduce((sum, num) => sum + num, 0);
+    }
+
+    toString() {
+        return `[${this.arr.join(",")}]`;
+    }
+}
+```
+
+Why does this work?
+
+For ordinary objects, the default primitive conversion hint uses `valueOf()` first.
+
+Since `valueOf()` returns a number, JavaScript uses numeric addition.
+
+`String(obj)` calls `toString()` through its string conversion process.
+
+This is a simpler solution for this particular problem.
+
+## **5. Advanced interview questions**
+
+**Test your understanding**
+
+10/10
+
+1\. Why does JavaScript call Symbol.toPrimitive?
+
+It provides explicit control over how an object converts into a primitive value.
+
+2\. What are the three conversion hints?
+
+string, number, and default.
+
+3\. Which hint does the + operator use?
+
+The default hint.
+
+4\. What happens if Symbol.toPrimitive returns an object?
+
+JavaScript throws a TypeError because the method must return a primitive.
+
+5\. What is the difference between valueOf() and toString()?
+
+valueOf() typically returns a primitive value representing the object; toString() returns a string representation.
+
+6\. What happens when valueOf() returns an object?
+
+JavaScript tries toString() for ordinary default or number conversion. If neither produces a primitive, it throws TypeError.
+
+7\. What happens with obj \* 2?
+
+JavaScript requests numeric conversion, so the number hint is used.
+
+8\. Why does String(obj) return a bracketed string?
+
+The string conversion hint causes the custom Symbol.toPrimitive implementation to call toString().
+
+9\. Can two objects with custom primitive conversion be added?
+
+Yes. Each object is converted to a primitive, then JavaScript chooses addition or concatenation based on the resulting primitive types.
+
+10\. Does ArrayWrapper modify the original array?
+
+No. The current implementation only reads its elements when calculating the sum or creating the string.
+
+Hide all answers
+
+## **6. Complexity analysis**
+
+Let `n` be the number of elements in an ArrayWrapper instance.
+
+| Operation     | Time     | Extra space    |
+| ------------- | -------- | -------------- |
+| Constructor   | O(1)     | O(1)           |
+| `valueOf()`   | O(n)     | O(1)           |
+| `toString()`  | O(n)     | O(n)           |
+| `obj1 + obj2` | O(n + m) | O(1) auxiliary |
+
+**Senior-level interview takeaway:** Understand the difference between `valueOf()`, `toString()`, and `Symbol.toPrimitive`. In particular, remember that `+` uses the `"default"` hint. This is the key concept being tested by this problem.

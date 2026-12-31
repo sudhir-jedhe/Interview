@@ -167,3 +167,304 @@ const groupBy = (array, key) => {
 | --------------------------- | ------------------------ | --------------------------------------- | ------------------------------------- |
 | **Plain Object (`{}`)**     | Coerced to String/Symbol | Merged into single key `"28"`           | Stored under string key `"undefined"` |
 | **`Map` / `Map.groupBy()**` | Preserves exact type     | Kept as separate keys (`"28"` and `28`) | Stored under literal `undefined` key  |
+
+# `groupByKey.md`**&#x20;– Group Array of Objects by a Property**
+
+Your implementation is correct for basic grouping. However, there are a few important JavaScript behaviors and edge cases worth understanding for a senior developer interview.
+
+## **1. Basic implementation using&#x20;**`reduce()`
+
+```javascript
+const people = [
+  { name: "Alice", age: 28 },
+  { name: "Bob", age: 35 },
+  { name: "Charlie", age: 28 },
+  { name: "David", age: 42 },
+];
+
+function groupBy(array, key) {
+  return array.reduce((result, obj) => {
+    (result[obj[key]] ??= []).push(obj);
+    return result;
+  }, Object.create(null));
+}
+
+console.log(groupBy(people, "age"));
+```
+
+**Output:**
+
+```javascript
+{
+  "28": [
+    { name: "Alice", age: 28 },
+    { name: "Charlie", age: 28 }
+  ],
+  "35": [
+    { name: "Bob", age: 35 }
+  ],
+  "42": [
+    { name: "David", age: 42 }
+  ]
+}
+```
+
+### **How does this expression work?**
+
+```javascript
+(result[obj[key]] ??= []).push(obj);
+```
+
+It combines three operations:
+
+1. Read the grouping key from the current object.
+2. Create an empty array if the group doesn't exist (`??=`).
+3. Push the current object into that group.
+
+`Object.create(null)` creates an object without inherited properties. This avoids collisions with inherited names such as `constructor` and `toString`.
+
+## **2. Important JavaScript key behavior**
+
+Plain object keys are converted to property keys: strings or symbols.
+
+```javascript
+const result = {};
+
+result[28] = "number";
+result["28"] = "string";
+
+console.log(result);
+// { "28": "string" }
+```
+
+Both values refer to the same property.
+
+| Input key      | Plain object property |
+| -------------- | --------------------- |
+| `28`           | `"28"`                |
+| `"28"`         | `"28"`                |
+| `true`         | `"true"`              |
+| `undefined`    | `"undefined"`         |
+| `null`         | `"null"`              |
+| `Symbol("id")` | Symbol key            |
+
+**Interview point:** A plain object cannot distinguish number `28` from string `"28"` as separate property keys.
+
+## **3. Handling missing properties**
+
+Consider:
+
+```javascript
+const people = [
+  { name: "Alice" },
+  { name: "Bob" }
+];
+
+console.log(groupBy(people, "age"));
+```
+
+Since `age` is missing, `obj.age` evaluates to `undefined`. Both objects are grouped under the `"undefined"` property.
+
+If you want to skip missing or undefined values:
+
+```javascript
+function groupBy(array, key) {
+  return array.reduce((result, obj) => {
+    if (obj[key] === undefined) {
+      return result;
+    }
+
+    (result[obj[key]] ??= []).push(obj);
+    return result;
+  }, Object.create(null));
+}
+```
+
+Note that this still groups `null` values under `"null"`.
+
+If you want to skip both `null` and `undefined`:
+
+```javascript
+if (obj[key] == null) return result;
+```
+
+This is one of the few intentional uses of loose equality: it matches both `null` and `undefined`.
+
+## **4. Using&#x20;**`Map`**&#x20;to preserve key types**
+
+If you need to distinguish `"28"` from `28`, use `Map`.
+
+```javascript
+function groupByMap(array, key) {
+  return array.reduce((result, obj) => {
+    const value = obj[key];
+
+    if (!result.has(value)) {
+      result.set(value, []);
+    }
+
+    result.get(value).push(obj);
+
+    return result;
+  }, new Map());
+}
+```
+
+Example:
+
+```javascript
+const people = [
+  { name: "Alice", age: "28" },
+  { name: "Bob", age: 28 }
+];
+
+const grouped = groupByMap(people, "age");
+
+console.log(grouped.get("28"));
+// [{ name: "Alice", age: "28" }]
+
+console.log(grouped.get(28));
+// [{ name: "Bob", age: 28 }]
+```
+
+`Map` also supports object, function, and other values as keys. It uses SameValueZero equality to compare keys.
+
+## **5. Modern JavaScript:&#x20;**`Object.groupBy()`
+
+Modern JavaScript provides a built-in grouping method.
+
+```javascript
+const grouped = Object.groupBy(
+  people,
+  person => person.age
+);
+
+console.log(grouped);
+```
+
+You can also group by a property dynamically:
+
+```javascript
+const grouped = Object.groupBy(
+  people,
+  person => person["age"]
+);
+```
+
+For arbitrary key types, use `Map.groupBy()`:
+
+```javascript
+const grouped = Map.groupBy(
+  people,
+  person => person.age
+);
+```
+
+| Feature                   | `Object.groupBy()`         | `Map.groupBy()`                |
+| ------------------------- | -------------------------- | ------------------------------ |
+| Return type               | Object                     | Map                            |
+| String keys               | Yes                        | Yes                            |
+| Symbol keys               | Yes                        | Yes                            |
+| Number/string distinction | No                         | Yes                            |
+| Object keys               | Converted to property keys | Preserved as object references |
+| Access                    | `grouped["28"]`            | `grouped.get(28)`              |
+
+**Important:** `Object.groupBy()` returns an object with a null prototype. Use `Object.hasOwn()` to check its groups rather than calling `grouped.hasOwnProperty()`.
+
+## **6. Real-world React example**
+
+Suppose an order dashboard displays orders grouped by status.
+
+```javascript
+const orders = [
+  { id: 1, status: "Pending", amount: 500 },
+  { id: 2, status: "Completed", amount: 1200 },
+  { id: 3, status: "Pending", amount: 800 },
+  { id: 4, status: "Cancelled", amount: 300 }
+];
+
+const groupedOrders = Object.groupBy(
+  orders,
+  order => order.status
+);
+
+console.log(groupedOrders.Pending);
+```
+
+In React:
+
+```javascript
+function OrderDashboard({ orders }) {
+  const groupedOrders = React.useMemo(() => {
+    return Object.groupBy(
+      orders,
+      order => order.status
+    );
+  }, [orders]);
+
+  return (
+    <div>
+      {Object.entries(groupedOrders).map(([status, items]) => (
+        <section key={status}>
+          <h2>{status}</h2>
+
+          {items.map(order => (
+            <p key={order.id}>
+              Order #{order.id} - ₹{order.amount}
+            </p>
+          ))}
+        </section>
+      ))}
+    </div>
+  );
+}
+```
+
+`useMemo` avoids recalculating the groups on every render when the `orders` reference hasn't changed.
+
+## **7. Complexity analysis**
+
+Let `N` be the number of input objects and `G` the number of distinct groups.
+
+| Operation                      | Complexity                 |
+| ------------------------------ | -------------------------- |
+| Iterating through the array    | O(N)                       |
+| Looking up or creating a group | O(1) average               |
+| Adding an object to a group    | O(1) amortized             |
+| Total time                     | O(N) average               |
+| Additional space               | O(N + G), effectively O(N) |
+
+## **8. Senior React / JavaScript interview questions**
+
+**Q1. What happens if the grouping property doesn't exist?**
+
+`obj[key]` returns `undefined`, so the object is grouped under the `"undefined"` key unless you explicitly skip it.
+
+**Q2. Can an object distinguish between&#x20;**`1`**&#x20;and&#x20;**`"1"`**&#x20;as keys?**
+
+No. Both are converted to the string `"1"`. Use `Map` if the distinction matters.
+
+**Q3. Why use&#x20;**`Object.create(null)`**&#x20;instead of&#x20;**`{}`**?**
+
+It creates a dictionary without inherited properties, avoiding collisions with names such as `constructor` and `toString`.
+
+**Q4. What is the difference between&#x20;**`||=`**&#x20;and&#x20;**`??=`**?**
+
+`||=` initializes when the current value is falsy. `??=` initializes only when it is `null` or `undefined`.
+
+**Q5. Does grouping modify the original array?**
+
+No. The accumulator is new, but the grouped arrays contain references to the original objects.
+
+**Q6. When would you choose&#x20;**`Map.groupBy()`**&#x20;over&#x20;**`Object.groupBy()`**?**
+
+When grouping keys need to preserve their original types, especially object references or number-versus-string distinctions.
+
+## **9. Quick interview takeaway**
+
+- Use `reduce()` to implement custom grouping logic.
+- Use `Object.create(null)` for a safer dictionary accumulator.
+- Use `Object.groupBy()` for straightforward property-key grouping.
+- Use `Map.groupBy()` when key types must be preserved.
+- Handle missing values explicitly if they should not form a group.
+- Remember that grouping does not clone the original objects.

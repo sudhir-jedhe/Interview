@@ -549,3 +549,403 @@ const merged = mergeWithVersionCheck(
 ```
 
 > **Note on equal versions:** Using `>` keeps the existing entry on version ties (`v2 === v2`). Switch to `>=` if you want incoming records to win when versions match.
+
+# **Merge Sorted Array – JavaScript Interview Problem**
+
+**Problem:** Given two sorted arrays `nums1` and `nums2`, merge `nums2` into `nums1` in sorted order.
+
+* `nums1` has length `m + n`.
+* Its first `m` elements contain valid values.
+* Its remaining `n` positions are empty slots (`0` placeholders).
+* `nums2` has `n` sorted elements.
+* Modify `nums1` in-place without creating another array.
+
+## **1. Example**
+
+```javascript
+Input:
+nums1 = [1, 2, 3, 0, 0, 0]
+m = 3
+
+nums2 = [2, 5, 6]
+n = 3
+
+Output:
+[1, 2, 2, 3, 5, 6]
+```
+
+## **2. Optimal solution – Three pointers**
+
+Recommended – O(m + n)
+
+Start from the end of both arrays and fill `nums1` from right to left.
+
+```javascript
+function merge(nums1, m, nums2, n) {
+  let i = m - 1;
+  let j = n - 1;
+  let k = m + n - 1;
+
+  while (j >= 0) {
+    if (i >= 0 && nums1[i] > nums2[j]) {
+      nums1[k] = nums1[i];
+      i--;
+    } else {
+      nums1[k] = nums2[j];
+      j--;
+    }
+
+    k--;
+  }
+
+  return nums1;
+}
+
+console.log(
+  merge([1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3)
+);
+
+// [1, 2, 2, 3, 5, 6]
+```
+
+## **3. Dry run**
+
+Input:
+
+```javascript
+nums1 = [1, 2, 3, 0, 0, 0]
+nums2 = [2, 5, 6]
+
+i = 2
+j = 2
+k = 5
+```
+
+| Step | Comparison | Placement    | nums1         |
+| ---- | ---------- | ------------ | ------------- |
+| 1    | 3 vs 6     | 6 at index 5 | [1,2,3,0,0,6] |
+| 2    | 3 vs 5     | 5 at index 4 | [1,2,3,0,5,6] |
+| 3    | 3 vs 2     | 3 at index 3 | [1,2,3,3,5,6] |
+| 4    | 2 vs 2     | 2 at index 2 | [1,2,2,3,5,6] |
+
+The remaining elements of `nums1` are already in their correct positions.
+
+## **4. Why start from the end?**
+
+If you start from the beginning, you may overwrite values in `nums1` that you haven't processed yet.
+
+Starting from the end avoids this problem because the last `n` positions are available for merged values.
+
+## **5. Complexity analysis**
+
+| Metric                | Complexity |
+| --------------------- | ---------- |
+| Time                  | O(m + n)   |
+| Extra space           | O(1)       |
+| Sorting required      | No         |
+| In-place modification | Yes        |
+
+## **6. Important edge cases**
+
+```javascript
+// Both arrays contain elements
+merge([1, 2, 3, 0, 0, 0], 3, [2, 5, 6], 3);
+// [1, 2, 2, 3, 5, 6]
+
+// nums2 is empty
+merge([1], 1, [], 0);
+// [1]
+
+// nums1 has no valid elements
+merge([0], 0, [1], 1);
+// [1]
+
+// nums1 contains larger values
+merge([4, 5, 6, 0, 0, 0], 3, [1, 2, 3], 3);
+// [1, 2, 3, 4, 5, 6]
+
+// Duplicate values
+merge([1, 2, 2, 0, 0, 0], 3, [2, 2, 3], 3);
+// [1, 2, 2, 2, 2, 3]
+```
+
+## **7. Senior interview follow-up questions**
+
+1. Why do we use three pointers instead of two?
+2. Why is merging from the end safer than merging from the beginning?
+3. Can you solve this without using `sort()`?
+4. What happens when `nums2` is empty?
+5. What is the time and space complexity?
+6. How would you merge two sorted arrays if neither array had extra capacity?
+
+**Interview takeaway:** This problem tests the two-pointer technique, in-place array modification, and how to avoid overwriting unprocessed elements.
+
+# **Merge Sorted Array – 6 Senior Interview Questions and Answers**
+
+## **1. Why do we use three pointers instead of two?**
+
+We use three pointers because we need to track three different positions:
+
+```javascript
+let i = m - 1;       // Last valid element in nums1
+let j = n - 1;       // Last element in nums2
+let k = m + n - 1;   // Last available position in nums1
+```
+
+Each pointer has a separate responsibility.
+
+* `i`: Reads elements from the first array.
+* `j`: Reads elements from the second array.
+* `k`: Writes the largest element into the correct position.
+
+Example:
+
+```javascript
+nums1 = [1, 2, 3, 0, 0, 0];
+nums2 = [2, 5, 6];
+
+i = 2;
+j = 2;
+k = 5;
+```
+
+Compare `nums1[i]` and `nums2[j]`.
+
+* 3 vs 6 → place 6 at index 5.
+* 3 vs 5 → place 5 at index 4.
+* 3 vs 2 → place 3 at index 3.
+
+**Interview answer:** Three pointers independently track two read positions and one write position, allowing an in-place merge without overwriting unprocessed values.
+
+## **2. Why is merging from the end safer than merging from the beginning?**
+
+Because `nums1` already contains valid elements that we must preserve.
+
+Consider:
+
+```javascript
+nums1 = [1, 2, 3, 0, 0, 0];
+nums2 = [2, 5, 6];
+```
+
+If we start from index 0, placing `2` or `5` can overwrite existing values in `nums1` before we have processed them.
+
+Instead, we start from the last available index.
+
+**Visual explanation**
+
+STARTING ARRAYS
+
+**1**
+
+0
+
+**2**
+
+1
+
+**3**
+
+2
+
+**0**
+
+3
+
+**0**
+
+4
+
+**0**
+
+5
+
+Read valid values
+
+Write available slots
+
+FINAL MERGED ARRAY
+
+**1**
+
+0
+
+**2**
+
+1
+
+**2**
+
+2
+
+**3**
+
+3
+
+**5**
+
+4
+
+**6**
+
+5
+
+**Interview answer:** Starting from the end protects the original valid elements because we always write into an unused position or a position whose original value has already been processed.
+
+## **3. Can you solve this without using sort()?**
+
+Yes. Use the two-pointer comparison technique with a third pointer for writing.
+
+```javascript
+function merge(nums1, m, nums2, n) {
+  let i = m - 1;
+  let j = n - 1;
+  let k = m + n - 1;
+
+  while (j >= 0) {
+    if (i >= 0 && nums1[i] > nums2[j]) {
+      nums1[k--] = nums1[i--];
+    } else {
+      nums1[k--] = nums2[j--];
+    }
+  }
+}
+```
+
+Why no `sort()`?
+
+Both arrays are already sorted. We only need to compare their largest remaining elements.
+
+Sorting again would perform unnecessary work.
+
+## **4. What happens when nums2 is empty?**
+
+If `n = 0`, the while loop never executes because `j = -1`.
+
+```javascript
+function merge(nums1, m, nums2, n) {
+  let i = m - 1;
+  let j = n - 1;
+  let k = m + n - 1;
+
+  while (j >= 0) {
+    if (i >= 0 && nums1[i] > nums2[j]) {
+      nums1[k--] = nums1[i--];
+    } else {
+      nums1[k--] = nums2[j--];
+    }
+  }
+
+  return nums1;
+}
+
+console.log(merge([1, 2, 3], 3, [], 0));
+// [1, 2, 3]
+```
+
+No additional logic is required.
+
+**Important:** We loop while `j >= 0`, not while `i >= 0`, because the remaining elements in `nums1` are already in their correct positions.
+
+## **5. What is the time and space complexity?**
+
+| Complexity   | Explanation  |
+| ------------ | ------------ |
+| Time         | O(m + n)     |
+| Extra space  | O(1)         |
+| Sorting      | Not required |
+| Modification | In-place     |
+
+Each element from `nums1` and `nums2` is processed at most once.
+
+The algorithm does not create another array.
+
+## **6. How would you merge two sorted arrays if neither array had extra capacity?**
+
+This is a different problem.
+
+Suppose:
+
+```javascript
+nums1 = [1, 4, 7, 8];
+nums2 = [2, 3, 9];
+```
+
+Neither array has extra capacity.
+
+We can use the **Gap Method**, which is useful when we want to merge without allocating a third array.
+
+### **Gap Method implementation**
+
+```javascript
+function mergeWithoutExtraSpace(arr1, arr2) {
+  const n = arr1.length;
+  const m = arr2.length;
+
+  function nextGap(gap) {
+    if (gap <= 1) return 0;
+    return Math.ceil(gap / 2);
+  }
+
+  for (
+    let gap = nextGap(n + m);
+    gap > 0;
+    gap = nextGap(gap)
+  ) {
+    let left = 0;
+    let right = gap;
+
+    while (right < n + m) {
+      let leftValue =
+        left < n ? arr1[left] : arr2[left - n];
+
+      let rightValue =
+        right < n ? arr1[right] : arr2[right - n];
+
+      if (leftValue > rightValue) {
+        if (left < n && right < n) {
+          [arr1[left], arr1[right]] =
+            [arr1[right], arr1[left]];
+        } else if (left < n) {
+          [arr1[left], arr2[right - n]] =
+            [arr2[right - n], arr1[left]];
+        } else {
+          [arr2[left - n], arr2[right - n]] =
+            [arr2[right - n], arr2[left - n]];
+        }
+      }
+
+      left++;
+      right++;
+    }
+  }
+}
+
+const arr1 = [1, 4, 7, 8];
+const arr2 = [2, 3, 9];
+
+mergeWithoutExtraSpace(arr1, arr2);
+
+console.log(arr1); // [1, 2, 3, 4]
+console.log(arr2); // [7, 8, 9]
+```
+
+**Result:** The two arrays remain separate, but together their values are sorted.
+
+Complexity:
+
+* Time: O((m + n) log(m + n)).
+* Auxiliary space: O(1).
+
+## **Final interview revision**
+
+| Question            | Key concept                      |
+| ------------------- | -------------------------------- |
+| Why three pointers? | Two readers + one writer         |
+| Why from the end?   | Avoid overwriting valid elements |
+| Without sort()?     | Two-pointer comparison           |
+| Empty nums2?        | Loop doesn't execute             |
+| Complexity?         | O(m+n) time, O(1) extra space    |
+| No extra capacity?  | Gap Method                       |
+
+**Senior-level takeaway:** Understand both variations. The standard Merge Sorted Array problem uses three pointers from the end. When neither array has extra capacity, the Gap Method is one in-place alternative.

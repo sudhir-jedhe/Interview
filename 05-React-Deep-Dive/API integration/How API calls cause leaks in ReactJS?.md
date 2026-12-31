@@ -398,3 +398,681 @@ Here are **5 rapid-fire interview questions and answers** covering Axios `401` r
 * **Answer:** A Saga worker using `call(api.get, '/users')` yields plain **effect descriptor objects** without actually firing the HTTP request—so you can step through `gen.next()` and assert the object directly with no network mocking. A Thunk executes `await api.get('/users')` imperatively, so you typically have to mock the API module (e.g., `jest.mock('./api')`) and pass a mocked `dispatch` (and `getState`) to verify what it dispatches.
 
 ---
+
+***********************
+
+Let's prepare this as a **Senior React Developer Interview Preparation Guide (8+ Years Experience)**.
+
+We'll cover all four areas:
+
+1. Clean, reorganized React API debugging notes.
+2. 20 additional senior-level real-world scenario questions and answers.
+3. Practical code examples for Axios interceptors, refresh-token queues, Redux middleware, and async testing.
+4. Interactive mock interview with one question at a time, feedback, scoring, and ideal answers.
+
+# **Part 1. React API debugging – organized interview notes**
+
+## **1. API calls and asynchronous data handling**
+
+| Topic              | Important concept                           |
+| ------------------ | ------------------------------------------- |
+| API loading        | Loading, success, error states              |
+| Race conditions    | Older responses overwriting newer responses |
+| Cancellation       | AbortController                             |
+| API caching        | TanStack Query, SWR, RTK Query              |
+| Duplicate requests | Request deduplication                       |
+| Retry mechanism    | Exponential backoff with jitter             |
+| Timeout            | AbortController and timeout handling        |
+| HTTP errors        | Check `response.ok`                         |
+| Content validation | Check response Content-Type                 |
+| Pagination         | Page-based and cursor-based pagination      |
+| Infinite scrolling | Intersection Observer                       |
+| Optimistic updates | Update UI before server confirmation        |
+| Authentication     | Access token and refresh token              |
+
+## **2. Memory leaks and cleanup**
+
+Important scenarios:
+
+* Pending API requests after component unmount.
+* WebSocket connections not closed.
+* Event listeners not removed.
+* Axios interceptors registered repeatedly.
+* Timers and subscriptions not cleared.
+* Large closures unnecessarily retaining objects.
+
+**Important interview point:** An unresolved Promise does not automatically mean a memory leak. A completed or aborted request can release its references when nothing else retains them. The real concern is unnecessarily retained resources and long-lived references.
+
+## **3. Chrome DevTools debugging**
+
+| DevTools feature      | Purpose                               |
+| --------------------- | ------------------------------------- |
+| Network → Fetch/XHR   | Identify API requests                 |
+| Initiator             | Find which code triggered the request |
+| Waterfall             | Identify overlapping requests         |
+| Payload               | Inspect request body                  |
+| Response              | Inspect backend response              |
+| Headers               | Inspect status and request headers    |
+| Preserve log          | Retain requests during navigation     |
+| XHR/fetch Breakpoints | Pause when a matching request starts  |
+| Ignore List           | Skip framework and vendor code        |
+| Pretty Print          | Format minified JavaScript            |
+| Local Overrides       | Test local changes                    |
+| Block Request URL     | Test failure scenarios                |
+
+## **4. Production debugging and source maps**
+
+Recommended production workflow:
+
+1. Generate source maps during CI/CD.
+2. Upload source maps privately to Sentry.
+3. Associate artifacts with the correct release or Debug ID.
+4. Remove map files from the public deployment directory.
+5. Capture production errors and stack traces.
+6. Use Sentry to identify the original React component and source line.
+
+Never expose Sentry authentication tokens in frontend environment variables.
+
+## **5. Axios and authentication**
+
+Important concepts:
+
+* Request interceptors.
+* Response interceptors.
+* Handling HTTP 401.
+* Refresh-token mechanism.
+* Preventing infinite refresh loops.
+* Handling simultaneous 401 responses.
+* Replaying failed requests.
+* Logging out when refresh fails.
+* Preventing duplicate POST operations using idempotency keys.
+
+## **6. Redux middleware**
+
+Remember these concepts:
+
+* Middleware execution order.
+* `next(action)` versus `dispatch(action)`.
+* Redux Thunk internals.
+* Redux Saga effects.
+* Error-handling middleware.
+* Logging and analytics middleware.
+* API request lifecycle management.
+
+## **7. Async unit testing**
+
+Important testing topics:
+
+* Mock Axios and Fetch.
+* Mock successful responses.
+* Mock rejected promises.
+* Test loading states.
+* Test API error states.
+* Test retry mechanisms.
+* Test request cancellation.
+* Test user interactions.
+* Use `waitFor` and `findByRole`.
+* Avoid testing implementation details.
+
+# **Part 2. 20 additional senior-level React scenario questions**
+
+### **A. API race conditions and performance**
+
+**Q1. Two API requests execute simultaneously for different user IDs. What happens?**
+
+**Answer:** Each request should have its own identity and state management. If using TanStack Query, use a unique query key.
+
+```javascript
+const { data } = useQuery({
+  queryKey: ["user", userId],
+  queryFn: () => fetchUser(userId),
+});
+```
+
+This prevents user 1's cached response from being confused with user 2's response.
+
+**Q2. How do you prevent an older API response from overwriting newer data?**
+
+**Answer:** Use AbortController, request identifiers, or a data-fetching library.
+
+```javascript
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function load() {
+    try {
+      const response = await fetch(`/api/users?q=${query}`, {
+        signal: controller.signal,
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      const result = await response.json();
+      setUsers(result);
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        setError(error);
+      }
+    }
+  }
+
+  load();
+
+  return () => controller.abort();
+}, [query]);
+```
+
+**Q3. A user navigates away while an API request is running. How do you cancel it?**
+
+**Answer:** Use AbortController in the effect cleanup function. This prevents unnecessary network work and stale state updates.
+
+**Q4. How do you implement API caching across multiple components?**
+
+**Answer:** Use TanStack Query or RTK Query.
+
+```javascript
+const { data } = useQuery({
+  queryKey: ["products"],
+  queryFn: fetchProducts,
+  staleTime: 5 * 60 * 1000,
+});
+```
+
+Multiple components using the same query key can share cached data.
+
+**Q5. How do you prevent duplicate API calls?**
+
+**Answer:**
+
+* Use query deduplication through TanStack Query.
+* Debounce search inputs.
+* Avoid unnecessary effect dependencies.
+* Use a shared cache.
+* Prevent repeated user submissions.
+* Use an in-flight request registry where appropriate.
+
+**Q6. How would you implement pagination and infinite scrolling?**
+
+**Answer:** Use page-based or cursor-based pagination. For infinite scrolling, use Intersection Observer to detect when the user reaches the bottom.
+
+```javascript
+const observer = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting && hasNextPage) {
+    fetchNextPage();
+  }
+});
+
+observer.observe(loaderRef.current);
+```
+
+In production, disconnect the observer during cleanup and prevent duplicate page requests.
+
+**Q7. How do you implement optimistic updates?**
+
+**Answer:** Update the UI immediately before the server responds. If the API fails, roll back to the previous state.
+
+```javascript
+const mutation = useMutation({
+  mutationFn: updateTodo,
+
+  onMutate: async (newTodo) => {
+    await queryClient.cancelQueries({
+      queryKey: ["todos"],
+    });
+
+    const previous = queryClient.getQueryData(["todos"]);
+
+    queryClient.setQueryData(["todos"], (old = []) =>
+      old.map((todo) =>
+        todo.id === newTodo.id ? newTodo : todo
+      )
+    );
+
+    return { previous };
+  },
+
+  onError: (_error, _newTodo, context) => {
+    queryClient.setQueryData(["todos"], context.previous);
+  },
+
+  onSettled: () => {
+    queryClient.invalidateQueries({ queryKey: ["todos"] });
+  },
+});
+```
+
+**Q8. How do you handle an expired authentication token?**
+
+**Answer:**
+
+1. Detect HTTP 401.
+2. Attempt to refresh the access token.
+3. Queue other failed requests while refreshing.
+4. Retry original requests with the new token.
+5. If refresh fails, clear authentication and redirect to login.
+
+**Q9. How do you prevent duplicate records when retrying failed POST requests?**
+
+**Answer:** Use an idempotency key.
+
+```javascript
+await axios.post(
+  "/api/payments",
+  paymentData,
+  {
+    headers: {
+      "Idempotency-Key": crypto.randomUUID(),
+    },
+  }
+);
+```
+
+The backend must store and enforce the key. Repeated requests with the same key should return the original result instead of creating another payment.
+
+**Q10. How do you handle 100 dashboard widgets making API calls simultaneously?**
+
+**Answer:**
+
+* Use API aggregation where appropriate.
+* Cache shared API responses.
+* Deduplicate identical requests.
+* Lazy-load widgets outside the viewport.
+* Use pagination for large datasets.
+* Limit concurrency.
+* Prioritize critical dashboard widgets.
+* Use virtualization for large lists.
+* Use WebSockets for appropriate real-time updates.
+
+### **B. Advanced React debugging scenarios**
+
+**Q11. Your API is returning HTTP 200, but the React component displays empty data. How do you debug it?**
+
+**Answer:**
+
+* Inspect the Network response.
+* Verify the response structure.
+* Check whether the application expects `response.data` or `response.data.results`.
+* Check state updates.
+* Check rendering conditions.
+* Inspect console errors.
+
+**Q12. Your application fires duplicate requests only in production. How do you investigate?**
+
+**Answer:**
+
+* Inspect the Network Initiator column.
+* Check whether multiple components request the same resource.
+* Inspect effect dependencies.
+* Check retry configurations.
+* Inspect service workers.
+* Check whether multiple application instances are mounted.
+
+**Q13. Your search API is slow, and users keep typing. How do you optimize it?**
+
+**Answer:** Combine debounce, request cancellation, caching, and pagination.
+
+```javascript
+useEffect(() => {
+  const controller = new AbortController();
+
+  const timer = setTimeout(async () => {
+    try {
+      const res = await fetch(
+        `/api/search?q=${encodeURIComponent(search)}`,
+        { signal: controller.signal }
+      );
+
+      if (!res.ok) throw new Error("Search failed");
+
+      setResults(await res.json());
+    } catch (error) {
+      if (error.name !== "AbortError") setError(error);
+    }
+  }, 300);
+
+  return () => {
+    clearTimeout(timer);
+    controller.abort();
+  };
+}, [search]);
+```
+
+**Q14. Your API returns an HTML error page instead of JSON. How do you prevent the application from crashing?**
+
+**Answer:** Check HTTP status and Content-Type before parsing JSON. Handle empty responses such as HTTP 204 separately.
+
+**Q15. Your dashboard shows stale data after updating a record. How do you fix it?**
+
+**Answer:** Invalidate the relevant query cache or update it directly after a successful mutation.
+
+**Q16. Your Axios response interceptor executes multiple times. What could be wrong?**
+
+**Answer:** Interceptors might be registered inside components without being ejected.
+
+```javascript
+useEffect(() => {
+  const id = axios.interceptors.response.use(
+    response => response,
+    error => Promise.reject(error)
+  );
+
+  return () => {
+    axios.interceptors.response.eject(id);
+  };
+}, []);
+```
+
+**Q17. Your React application has hundreds of API requests during initial loading. How would you optimize it?**
+
+**Answer:**
+
+* Identify critical versus non-critical data.
+* Fetch independent resources in parallel.
+* Aggregate related backend endpoints.
+* Lazy-load non-essential widgets.
+* Cache common responses.
+* Avoid component-level duplicate fetching.
+* Use server-side fetching where appropriate.
+
+**Q18. A user clicks Save multiple times, creating duplicate records. How do you prevent this?**
+
+**Answer:** Disable the button while submitting, use a submission state, and enforce idempotency on the backend.
+
+```javascript
+const [saving, setSaving] = useState(false);
+
+async function handleSave() {
+  if (saving) return;
+
+  setSaving(true);
+
+  try {
+    await saveData();
+  } finally {
+    setSaving(false);
+  }
+}
+```
+
+**Q19. Your production API fails intermittently with 502 and 503 errors. What strategy would you implement?**
+
+**Answer:**
+
+* Retry transient server errors.
+* Use exponential backoff with jitter.
+* Set request timeouts.
+* Limit retry attempts.
+* Add monitoring and logging.
+* Avoid automatically retrying non-idempotent mutations without backend protection.
+
+**Q20. Your React application displays incorrect user information after quickly switching between accounts. How do you fix it?**
+
+**Answer:** Use unique query keys, cancel obsolete requests, reset or isolate account-specific state, and verify authentication boundaries. Never rely solely on the UI to enforce user-data isolation; the backend must authorize every request.
+
+# **Part 3. Practical senior-level code examples**
+
+## **1. Axios refresh-token queue**
+
+This is a common senior React interview topic.
+
+**Problem:** Five API requests receive 401 simultaneously. Instead of sending five refresh requests, we should send only one.
+
+```javascript
+
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "/api",
+});
+
+let isRefreshing = false;
+let failedQueue = [];
+
+function processQueue(error, token = null) {
+  failedQueue.forEach(({ resolve, reject }) => {
+    if (error) {
+      reject(error);
+    } else {
+      resolve(token);
+    }
+  });
+
+  failedQueue = [];
+}
+
+api.interceptors.response.use(
+  response => response,
+
+  async error => {
+    const originalRequest = error.config;
+
+    if (
+      error.response?.status !== 401 ||
+      originalRequest._retry ||
+      originalRequest.url?.includes("/auth/refresh")
+    ) {
+      return Promise.reject(error);
+    }
+
+    originalRequest._retry = true;
+
+    if (isRefreshing) {
+      return new Promise((resolve, reject) => {
+        failedQueue.push({ resolve, reject });
+      }).then(token => {
+        originalRequest.headers.Authorization =
+          `Bearer ${token}`;
+
+        return api(originalRequest);
+      });
+    }
+
+    isRefreshing = true;
+
+    try {
+      const response = await api.post("/auth/refresh");
+
+      const newToken = response.data.accessToken;
+
+      processQueue(null, newToken);
+
+      originalRequest.headers.Authorization =
+        `Bearer ${newToken}`;
+
+      return api(originalRequest);
+    } catch (refreshError) {
+      processQueue(refreshError, null);
+
+      // Clear authentication and initiate logout.
+      return Promise.reject(refreshError);
+    } finally {
+      isRefreshing = false;
+    }
+  }
+);
+
+export default api;
+
+```
+
+**Interview points:**
+
+* `isRefreshing` ensures one refresh request.
+* `failedQueue` holds pending requests.
+* `_retry` prevents infinite retry loops.
+* `processQueue()` resolves or rejects waiting requests.
+
+Production considerations: coordinate token updates centrally, use a secure refresh-token strategy (preferably HttpOnly cookies), and handle logout and concurrent refreshes across browser tabs. Do not assume this simplified example handles every authentication architecture.
+
+## **2. Redux middleware internals**
+
+```javascript
+
+const loggerMiddleware = store => next => action => {
+  console.log("Previous state:", store.getState());
+
+  console.log("Action:", action);
+
+  const result = next(action);
+
+  console.log("Next state:", store.getState());
+
+  return result;
+};
+
+export default loggerMiddleware;
+
+```
+
+**Interview explanation:**
+
+The Redux middleware signature is:
+
+```javascript
+const middleware = store => next => action => {};
+```
+
+* `store`: Access to `getState()` and `dispatch()`.
+* `next`: Passes the action to the next middleware.
+* `action`: Current Redux action.
+
+Difference:
+
+| next(action)                           | store.dispatch(action)              |
+| -------------------------------------- | ----------------------------------- |
+| Continues through remaining middleware | Starts from the beginning           |
+| Forwards current action                | Dispatches an action again          |
+| Used for normal middleware flow        | Used to dispatch additional actions |
+
+## **3. Async API unit testing with React Testing Library**
+
+Example component:
+
+```javascript
+
+import { useEffect, useState } from "react";
+import axios from "axios";
+
+export function Users() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    axios.get("/api/users")
+      .then(response => setUsers(response.data))
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Failed to load users</p>;
+
+  return (
+    <ul>
+      {users.map(user => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  );
+}
+
+```
+
+Test example using Jest:
+
+```javascript
+
+import { render, screen } from "@testing-library/react";
+import axios from "axios";
+import { Users } from "./Users";
+
+jest.mock("axios");
+
+test("displays users after successful API response", async () => {
+  axios.get.mockResolvedValue({
+    data: [
+      { id: 1, name: "John" },
+      { id: 2, name: "David" },
+    ],
+  });
+
+  render(<Users />);
+
+  expect(screen.getByText("Loading...")).toBeInTheDocument();
+
+  expect(await screen.findByText("John"))
+    .toBeInTheDocument();
+
+  expect(screen.getByText("David"))
+    .toBeInTheDocument();
+});
+
+test("displays error when API fails", async () => {
+  axios.get.mockRejectedValue(new Error("API failed"));
+
+  render(<Users />);
+
+  expect(await screen.findByText("Failed to load users"))
+    .toBeInTheDocument();
+});
+
+```
+
+**Senior interview point:** Test observable behavior rather than internal implementation. For more complex API tests, MSW (Mock Service Worker) is also useful because it mocks requests at the network boundary.
+
+# **Part 4. Interactive Senior React Mock Interview**
+
+Interview starts now
+
+**Interview format**
+
+* 10 practical questions.
+* One question at a time.
+* Real-world project scenarios.
+* Difficulty: Senior (8+ years).
+* I'll evaluate your answer before moving forward.
+
+Your score will be based on:
+
+| Evaluation               | Marks  |
+| ------------------------ | ------ |
+| Technical knowledge      | 4      |
+| Practical implementation | 3      |
+| Edge cases and debugging | 2      |
+| Communication            | 1      |
+| **Total**                | **10** |
+
+## **Question 1 – API debugging and race conditions**
+
+Senior level
+
+You are developing a React banking application.
+
+A user searches for customer details using a search box.
+
+When the user types quickly:
+
+* Request 1: `GET /api/customers?q=jo`
+* Request 2: `GET /api/customers?q=joh`
+* Request 3: `GET /api/customers?q=john`
+
+Request 3 completes first, but Request 1 completes last.
+
+The UI displays the old `jo` results instead of `john`.
+
+**How would you solve this problem in a production React application?**
+
+Explain:
+
+1. Why does this race condition happen?
+2. How would you use AbortController?
+3. Would you implement debounce?
+4. How would you solve it using TanStack Query?
+5. How would you ensure loading indicators remain correct?
+
+**Your interview answer**
+
+Submit answer
+
+I'll evaluate your answer, correct technical mistakes, provide an ideal implementation, and then move to Question 2.

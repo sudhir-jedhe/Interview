@@ -231,3 +231,484 @@ function deepFreeze(object) {
 }
 
 ```
+
+# **Object.preventExtensions() vs Object.seal() vs Object.freeze()**
+
+Your corrected explanation is technically much better. The two misconceptions you identified are important senior JavaScript interview topics.
+
+There are a few additional details worth adding, especially around property descriptors, strict mode, nested objects, and the `deepFreeze()` implementation.
+
+## **1. Core differences**
+
+**1. Object.preventExtensions()**
+
+Least restrictive
+
+Prevents adding properties. Existing properties can still be modified or deleted if their descriptors permit it.
+
+**2. Object.seal()**
+
+Medium restriction
+
+Prevents additions and deletions. Existing writable property values can still change.
+
+**3. Object.freeze()**
+
+Most restrictive
+
+Prevents additions, deletions, and changes to existing data property values.
+
+### **Comparison table**
+
+| Feature                        | preventExtensions | seal            | freeze |
+| ------------------------------ | ----------------- | --------------- | ------ |
+| Add properties                 | No                | No              | No     |
+| Delete properties              | Yes\*             | No              | No     |
+| Modify data values             | Yes\*             | Yes\*           | No     |
+| Change writable descriptor     | Yes\*             | Yes\*           | No     |
+| Change configurable descriptor | Yes\*             | No              | No     |
+| Change enumerable descriptor   | Yes\*             | No              | No     |
+| Extensible                     | No                | No              | No     |
+| Sealed                         | Not necessarily   | Yes             | Yes    |
+| Frozen                         | Not necessarily   | Not necessarily | Yes    |
+
+`*` Subject to the property's existing descriptor restrictions.
+
+**Important:** `Object.seal()` and `Object.freeze()` also prevent extensions.
+
+## **2. Property descriptor differences**
+
+Let's examine what happens to property descriptors.
+
+```javascript
+const obj = {
+  name: "John"
+};
+
+console.log(Object.getOwnPropertyDescriptor(obj, "name"));
+```
+
+Initially:
+
+```javascript
+{
+  value: "John",
+  writable: true,
+  enumerable: true,
+  configurable: true
+}
+```
+
+### **After preventExtensions()**
+
+```javascript
+Object.preventExtensions(obj);
+
+console.log(Object.getOwnPropertyDescriptor(obj, "name"));
+```
+
+Result:
+
+```javascript
+{
+  value: "John",
+  writable: true,
+  enumerable: true,
+  configurable: true
+}
+```
+
+Only the object's extensibility changes.
+
+### **After seal()**
+
+```javascript
+const obj = { name: "John" };
+
+Object.seal(obj);
+
+console.log(Object.getOwnPropertyDescriptor(obj, "name"));
+```
+
+Result:
+
+```javascript
+{
+  value: "John",
+  writable: true,
+  enumerable: true,
+  configurable: false
+}
+```
+
+### **After freeze()**
+
+```javascript
+const obj = { name: "John" };
+
+Object.freeze(obj);
+
+console.log(Object.getOwnPropertyDescriptor(obj, "name"));
+```
+
+Result:
+
+```javascript
+{
+  value: "John",
+  writable: false,
+  enumerable: true,
+  configurable: false
+}
+```
+
+Notice that `enumerable` remains `true`.
+
+This is why:
+
+```javascript
+const obj = Object.freeze({
+  name: "John",
+  age: 30
+});
+
+console.log(Object.keys(obj));
+
+// ["name", "age"]
+```
+
+**Interview takeaway:** Freeze does not change the enumerable attribute.
+
+## **3. Strict mode vs non-strict mode**
+
+One important detail missing from your examples: operations that violate these restrictions behave differently depending on strict mode.
+
+### **Non-strict mode**
+
+```javascript
+const user = Object.freeze({
+  name: "John"
+});
+
+user.name = "David";
+user.age = 30;
+delete user.name;
+
+console.log(user);
+
+// { name: "John" }
+```
+
+The failed operations generally do not throw errors.
+
+### **Strict mode**
+
+```javascript
+"use strict";
+
+const user = Object.freeze({
+  name: "John"
+});
+
+user.name = "David"; // TypeError
+```
+
+Similar errors occur when attempting prohibited additions, deletions, or descriptor changes.
+
+**Senior interview question:** Does `Object.freeze()` throw an error when modifying an object?
+
+Answer: It depends on strict mode. In strict mode, prohibited assignments throw a TypeError; otherwise, they generally fail silently.
+
+## **4. Object.freeze() is shallow**
+
+Your nested object example is correct.
+
+```javascript
+const user = Object.freeze({
+  name: "John",
+  address: {
+    city: "Pune"
+  }
+});
+
+user.name = "David"; // Cannot change
+
+user.address.city = "Mumbai"; // Can change
+
+console.log(user);
+```
+
+Output:
+
+```javascript
+{
+  name: "John",
+  address: {
+    city: "Mumbai"
+  }
+}
+```
+
+Why?
+
+`Object.freeze()` freezes the top-level object, not the objects referenced by its properties.
+
+**Object reference visualization**
+
+**user**
+
+Frozen
+
+name: "John"
+
+address reference
+
+**address**
+
+Not frozen
+
+city: "Pune" → "Mumbai"
+
+## **5. Correct deepFreeze() implementation**
+
+Your recursive implementation is a good starting point, but it needs additional protection.
+
+Potential problems:
+
+1. Circular references can cause infinite recursion.
+2. Getter properties can execute when accessed.
+3. It should avoid repeatedly freezing objects already visited.
+4. It should inspect property descriptors rather than invoking getters.
+5. Functions can also have properties that need freezing.
+
+### **Improved implementation**
+
+```javascript
+function deepFreeze(object, seen = new WeakSet()) {
+  if (
+    object === null ||
+    (typeof object !== "object" && typeof object !== "function")
+  ) {
+    return object;
+  }
+
+  // Handle circular references
+  if (seen.has(object)) {
+    return object;
+  }
+
+  seen.add(object);
+
+  // Inspect all own keys, including symbols
+  for (const key of Reflect.ownKeys(object)) {
+    const descriptor = Object.getOwnPropertyDescriptor(
+      object,
+      key
+    );
+
+    // Traverse data properties without invoking getters
+    if (descriptor && "value" in descriptor) {
+      deepFreeze(descriptor.value, seen);
+    }
+  }
+
+  return Object.freeze(object);
+}
+```
+
+### **Example 1: Nested object**
+
+```javascript
+const user = {
+  name: "John",
+  address: {
+    city: "Pune",
+    location: {
+      country: "India"
+    }
+  }
+};
+
+deepFreeze(user);
+
+user.name = "David";
+user.address.city = "Mumbai";
+user.address.location.country = "USA";
+
+console.log(user.address.city); // Pune
+console.log(user.address.location.country); // India
+```
+
+### **Example 2: Circular reference**
+
+```javascript
+const obj = {
+  name: "John"
+};
+
+obj.self = obj;
+
+deepFreeze(obj);
+
+console.log(Object.isFrozen(obj)); // true
+```
+
+The `WeakSet` prevents infinite recursion.
+
+### **Important limitations**
+
+Even this implementation is not a universal deep-immutability solution:
+
+- `Map` and `Set` entries can still be changed using methods such as `.set()` and `.add()`, even if the Map or Set object itself is frozen.
+- Freezing a `Date` does not prevent its internal date value from changing through methods such as `setTime()`.
+- Accessor properties are not recursively evaluated, intentionally avoiding getter side effects.
+- Objects with custom internal state or host-specific behavior may need special handling.
+
+For application-level immutability, consider immutable data structures or controlled update patterns rather than relying only on `Object.freeze()`.
+
+## **6. Object.isExtensible(), Object.isSealed(), Object.isFrozen()**
+
+JavaScript provides three methods to check object status.
+
+```javascript
+const obj = {
+  name: "John"
+};
+
+console.log(Object.isExtensible(obj)); // true
+console.log(Object.isSealed(obj));     // false
+console.log(Object.isFrozen(obj));     // false
+```
+
+After preventExtensions:
+
+```javascript
+Object.preventExtensions(obj);
+
+console.log(Object.isExtensible(obj)); // false
+console.log(Object.isSealed(obj));     // false
+console.log(Object.isFrozen(obj));     // false
+```
+
+After seal:
+
+```javascript
+const obj = { name: "John" };
+
+Object.seal(obj);
+
+console.log(Object.isExtensible(obj)); // false
+console.log(Object.isSealed(obj));     // true
+console.log(Object.isFrozen(obj));     // false
+```
+
+After freeze:
+
+```javascript
+const obj = { name: "John" };
+
+Object.freeze(obj);
+
+console.log(Object.isExtensible(obj)); // false
+console.log(Object.isSealed(obj));     // true
+console.log(Object.isFrozen(obj));     // true
+```
+
+Remember:
+
+- Every frozen object is sealed.
+- Every sealed object is non-extensible.
+- A non-extensible object is not necessarily sealed or frozen.
+
+## **7. Real-world JavaScript scenarios**
+
+| Scenario                                       | Recommended method           | Reason                                       |
+| ---------------------------------------------- | ---------------------------- | -------------------------------------------- |
+| Lock object structure but allow value updates  | preventExtensions            | Existing writable values remain mutable      |
+| Lock object properties but allow value updates | seal                         | Prevents adding, deleting, and reconfiguring |
+| Protect application configuration              | freeze                       | Prevents top-level data property changes     |
+| Protect nested configuration                   | deepFreeze or immutable data | Native freeze is shallow                     |
+| Prevent accidental changes to constants        | freeze                       | Useful for shared static configuration       |
+
+Example: Application configuration.
+
+```javascript
+const CONFIG = Object.freeze({
+  API_URL: "https://api.example.com",
+  TIMEOUT: 5000,
+  RETRY_COUNT: 3
+});
+```
+
+This prevents accidental changes to the top-level configuration properties.
+
+## **8. Senior JavaScript interview questions**
+
+**Interview practice**
+
+0/12 revealed
+
+**1. Does Object.freeze() make an object deeply immutable?**
+
+Show answer
+
+**2. Does Object.freeze() make properties non-enumerable?**
+
+Show answer
+
+**3. Does Object.seal() allow modifying property values?**
+
+Show answer
+
+**4. Can you delete properties after Object.preventExtensions()?**
+
+Show answer
+
+**5. Is every frozen object sealed?**
+
+Show answer
+
+**6. Is every non-extensible object frozen?**
+
+Show answer
+
+**7. What is the difference between writable and configurable?**
+
+Show answer
+
+**8. Does Object.freeze() freeze a Map's entries?**
+
+Show answer
+
+**9. How do you handle circular references in deepFreeze()?**
+
+Show answer
+
+**10. Does Object.freeze() prevent changes to Date values?**
+
+Show answer
+
+**11. What happens when you assign to a frozen property in strict mode?**
+
+Show answer
+
+**12. Can Object.freeze() be used on arrays?**
+
+Show answer
+
+## **9. Final revision notes**
+
+| Method                       | One-line explanation                                     |
+| ---------------------------- | -------------------------------------------------------- |
+| `Object.preventExtensions()` | Prevents adding new properties.                          |
+| `Object.seal()`              | Prevents adding, deleting, and reconfiguring properties. |
+| `Object.freeze()`            | Also prevents changing existing data property values.    |
+| `Object.isExtensible()`      | Checks whether new properties can be added.              |
+| `Object.isSealed()`          | Checks whether an object is sealed.                      |
+| `Object.isFrozen()`          | Checks whether an object is frozen.                      |
+
+**Remember these three senior interview traps:**
+
+1. `Object.freeze()` does not make properties non-enumerable.
+2. `Object.freeze()` is shallow, not deep.
+3. Freezing a `Map`, `Set`, or `Date` does not necessarily prevent changes to its internal data.

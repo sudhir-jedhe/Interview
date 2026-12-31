@@ -394,3 +394,672 @@ console.log(omitByPath(data, "a.b.c"));
 | **Built-in Objects**    | Objects like `Date`, `RegExp`, or `Map` are typeof `'object'` but shouldn't be iterated over as plain key-value maps. | Guard with `instanceof Date` or `instanceof RegExp` to return them as leaf values.           |
 | **Array Preservation**  | `Object.entries([10, 20])` yields `[['0', 10], ['1', 20]]`. Plain iteration turns arrays into numeric key objects.    | Check `Array.isArray(val)` separately and use `.map()` to preserve array structure.          |
 | **Circular References** | Objects pointing to themselves (e.g., `a.self = a`) cause infinite stack recursion calls.                             | Use a `WeakSet` to track visited objects if processing arbitrary user-supplied graph inputs. |
+
+# `filter-object-keys.md`**&#x20;– JavaScript Pick, Omit, Deep Pick and Deep Omit**
+
+Your notes cover four useful object utilities:
+
+- `pick()` – select properties by key.
+- `omit()` – remove properties by key.
+- `deepPick()` – select matching properties recursively.
+- `deepOmit()` – remove matching properties recursively.
+
+There are some important corrections to make in the recursive implementations, particularly around circular references, arrays, built-in objects, and how `deepPick()` handles nested properties.
+
+## **1. Shallow pick and omit**
+
+### **A.&#x20;**`pick()`**&#x20;– Select specific properties**
+
+```javascript
+function pick(obj, keys) {
+  const keySet = new Set(keys);
+  const result = {};
+
+  for (const key of keySet) {
+    if (Object.hasOwn(obj, key)) {
+      result[key] = obj[key];
+    }
+  }
+
+  return result;
+}
+
+const user = {
+  id: 101,
+  name: "John",
+  age: 30,
+  city: "Pune",
+};
+
+console.log(pick(user, ["name", "age"]));
+```
+
+Output:
+
+```javascript
+{
+  name: "John",
+  age: 30
+}
+```
+
+### **B.&#x20;**`omit()`**&#x20;– Exclude specific properties**
+
+```javascript
+function omit(obj, keys) {
+  const keySet = new Set(keys);
+  const result = {};
+
+  for (const key of Reflect.ownKeys(obj)) {
+    if (!keySet.has(key)) {
+      const descriptor =
+        Object.getOwnPropertyDescriptor(obj, key);
+
+      if (descriptor.enumerable) {
+        result[key] = obj[key];
+      }
+    }
+  }
+
+  return result;
+}
+
+const user = {
+  id: 101,
+  name: "John",
+  password: "secret",
+  city: "Pune",
+};
+
+console.log(omit(user, ["password"]));
+```
+
+Output:
+
+```javascript
+{
+  id: 101,
+  name: "John",
+  city: "Pune"
+}
+```
+
+This version considers symbol keys as well as string keys, but intentionally copies only enumerable properties.
+
+## **2.&#x20;**`pickBy()`**&#x20;and&#x20;**`omitBy()`
+
+These functions filter based on a callback rather than a predefined list of keys.
+
+```javascript
+function pickBy(obj, callback) {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([key, value]) =>
+      callback(value, key)
+    )
+  );
+}
+
+function omitBy(obj, callback) {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([key, value]) =>
+      !callback(value, key)
+    )
+  );
+}
+```
+
+Example:
+
+```javascript
+const employee = {
+  name: "John",
+  age: 30,
+  salary: 50000,
+  active: true,
+};
+
+console.log(
+  pickBy(employee, value => typeof value === "number")
+);
+```
+
+Output:
+
+```javascript
+{
+  age: 30,
+  salary: 50000
+}
+```
+
+**Performance tip:** `Set.has()` is generally preferable to repeatedly using `Array.includes()` when filtering many properties against a large key list.
+
+## **3. Deep pick – Select properties recursively**
+
+Consider this object:
+
+```javascript
+const user = {
+  id: 101,
+  password: "secret",
+  profile: {
+    name: "John",
+    age: 30,
+    address: {
+      city: "Pune",
+      zip: 411001,
+      secretNote: "Private",
+    },
+  },
+  settings: {
+    theme: "dark",
+    language: "English",
+  },
+};
+```
+
+Suppose you want to select `name`, `city`, and `zip`, regardless of their nesting level.
+
+Expected result:
+
+```javascript
+{
+  profile: {
+    name: "John",
+    address: {
+      city: "Pune",
+      zip: 411001
+    }
+  }
+}
+```
+
+### **Implementation**
+
+```javascript
+function deepPick(value, keys) {
+  const keySet = new Set(keys);
+
+  function pickRecursive(current) {
+    if (
+      current === null ||
+      typeof current !== "object" ||
+      current instanceof Date ||
+      current instanceof RegExp
+    ) {
+      return current;
+    }
+
+    if (Array.isArray(current)) {
+      return current
+        .map(pickRecursive)
+        .filter(item => item !== EMPTY);
+    }
+
+    const result = {};
+
+    for (const [key, child] of Object.entries(current)) {
+      if (keySet.has(key)) {
+        result[key] = child;
+      } else if (
+        child !== null &&
+        typeof child === "object"
+      ) {
+        const nested = pickRecursive(child);
+
+        if (nested !== EMPTY && hasSelectedProperties(nested)) {
+          result[key] = nested;
+        }
+      }
+    }
+
+    return Object.keys(result).length ? result : EMPTY;
+  }
+
+  function hasSelectedProperties(value) {
+    if (Array.isArray(value)) {
+      return value.length > 0;
+    }
+
+    if (value !== null && typeof value === "object") {
+      return Object.keys(value).length > 0;
+    }
+
+    return false;
+  }
+
+  const EMPTY = Symbol("empty");
+  const result = pickRecursive(value);
+
+  return result === EMPTY ? {} : result;
+}
+```
+
+Usage:
+
+```javascript
+const result = deepPick(user, [
+  "name",
+  "city",
+  "zip",
+]);
+
+console.log(result);
+```
+
+**Important behavior:** This implementation preserves a selected property as-is, including its nested value. When a key is not selected, it searches its nested objects for matching keys.
+
+For example, selecting `profile` keeps the entire `profile` value rather than recursively filtering its children. This is a useful and deliberate distinction.
+
+## **4. Deep omit – Remove properties recursively**
+
+Unlike `omit()`, which only removes top-level properties, `deepOmit()` removes matching keys at every nesting level.
+
+Example:
+
+```javascript
+const user = {
+  id: 101,
+  password: "secret",
+  profile: {
+    name: "John",
+    password: "nested-secret",
+    address: {
+      city: "Pune",
+      password: "another-secret",
+    },
+  },
+};
+```
+
+Expected result after omitting `password`:
+
+```javascript
+{
+  id: 101,
+  profile: {
+    name: "John",
+    address: {
+      city: "Pune"
+    }
+  }
+}
+```
+
+### **Implementation**
+
+```javascript
+function deepOmit(value, keys) {
+  const keySet = new Set(keys);
+  const seen = new WeakMap();
+
+  function omitRecursive(current) {
+    if (
+      current === null ||
+      typeof current !== "object" ||
+      current instanceof Date ||
+      current instanceof RegExp
+    ) {
+      return current;
+    }
+
+    // Preserve circular references and shared references.
+    if (seen.has(current)) {
+      return seen.get(current);
+    }
+
+    if (Array.isArray(current)) {
+      const result = [];
+      seen.set(current, result);
+
+      for (const item of current) {
+        result.push(omitRecursive(item));
+      }
+
+      return result;
+    }
+
+    const result = {};
+    seen.set(current, result);
+
+    for (const [key, child] of Object.entries(current)) {
+      if (!keySet.has(key)) {
+        result[key] = omitRecursive(child);
+      }
+    }
+
+    return result;
+  }
+
+  return omitRecursive(value);
+}
+```
+
+Usage:
+
+```javascript
+const result = deepOmit(user, ["password"]);
+
+console.log(result);
+```
+
+This implementation:
+
+- Removes matching keys at every depth.
+- Preserves arrays.
+- Preserves `Date` and `RegExp` references.
+- Handles circular references and shared references.
+- Does not mutate the original object.
+
+**Limitation:** This version is designed for ordinary objects, arrays, dates, and regular expressions. It does not recursively clone the contents of `Map` or `Set`, and it copies enumerable string-keyed properties rather than symbols or non-enumerable properties.
+
+## **5. Important difference: Deep pick vs path-based pick**
+
+There are two different interpretations of deep picking.
+
+**Global key-based selection**
+
+```javascript
+deepPick(user, ["city"]);
+```
+
+Selects every matching `city` property, wherever it appears.
+
+**Path-based selection**
+
+```javascript
+deepPickByPath(user, [
+  "profile.address.city",
+]);
+```
+
+Selects only the property at that exact path.
+
+These are different requirements. For production utilities, path-based selection is often more precise.
+
+### **Path-based deep pick**
+
+```javascript
+function deepPickByPath(obj, paths) {
+  const result = {};
+
+  for (const path of paths) {
+    const parts = Array.isArray(path)
+      ? path
+      : path.split(".");
+
+    if (!parts.length) continue;
+
+    let source = obj;
+    let target = result;
+    let valid = true;
+
+    for (let i = 0; i < parts.length; i++) {
+      const key = parts[i];
+
+      if (
+        source === null ||
+        typeof source !== "object" ||
+        !Object.hasOwn(source, key)
+      ) {
+        valid = false;
+        break;
+      }
+
+      if (i === parts.length - 1) {
+        target[key] = source[key];
+      } else {
+        if (
+          target[key] === undefined ||
+          target[key] === null ||
+          typeof target[key] !== "object"
+        ) {
+          target[key] = Array.isArray(source[key]) ? [] : {};
+        }
+
+        source = source[key];
+        target = target[key];
+      }
+    }
+
+    if (!valid) continue;
+  }
+
+  return result;
+}
+```
+
+Example:
+
+```javascript
+const data = {
+  id: 1,
+  profile: {
+    name: "John",
+    address: {
+      city: "Pune",
+      zip: 411001,
+    },
+  },
+  settings: {
+    theme: "dark",
+  },
+};
+
+console.log(
+  deepPickByPath(data, [
+    "profile.name",
+    "profile.address.city",
+  ])
+);
+```
+
+Output:
+
+```javascript
+{
+  profile: {
+    name: "John",
+    address: {
+      city: "Pune"
+    }
+  }
+}
+```
+
+This simple implementation assumes ordinary object paths and does not handle conflicting paths where a selected parent is also selected as a complete value. For property names containing dots or symbol keys, pass path segments as arrays rather than dot-separated strings.
+
+## **6. Edge cases and implementation corrections**
+
+| Edge case                 | What to consider                                                         |
+| ------------------------- | ------------------------------------------------------------------------ |
+| `null`                    | `typeof null` is `"object"`; handle it explicitly.                       |
+| Arrays                    | Process separately to preserve array structure.                          |
+| Date and RegExp           | Treat as special objects rather than ordinary records.                   |
+| Circular references       | Use `WeakMap` to avoid infinite recursion and preserve cycles.           |
+| Shared references         | Reuse the same cloned reference through `WeakMap`.                       |
+| Symbol keys               | `Object.entries()` ignores symbols; use `Reflect.ownKeys()` if required. |
+| Inherited properties      | `Object.entries()` ignores inherited properties.                         |
+| Non-enumerable properties | Not copied by `Object.entries()`.                                        |
+| Empty nested objects      | Decide whether to retain or remove branches with no selected properties. |
+| Deep recursion            | Very deeply nested input can exceed the call stack.                      |
+
+### **A correction to the original&#x20;**`deepPick()`
+
+This pattern:
+
+```javascript
+const nested = deepPick(value, keys);
+
+if (Object.keys(nested).length > 0) {
+  result[key] = nested;
+}
+```
+
+has a subtle issue: an array of primitive values can be considered nonempty even though none of its elements contain a matching key.
+
+You should explicitly define whether arrays with no matching object properties should be retained or removed. The expected behavior depends on the utility's contract.
+
+Also, a `WeakSet` alone is not enough to preserve circular references in a cloned result. A `WeakMap` is more appropriate because it maps each original object to its corresponding output object.
+
+## **7. Time and space complexity**
+
+Let:
+
+- `N` = number of properties and array elements traversed.
+- `K` = number of keys to pick or omit.
+
+| Function          | Typical time complexity | Additional space |
+| ----------------- | ----------------------- | ---------------- |
+| `pick()` with Set | O(N + K)                | O(K)             |
+| `omit()` with Set | O(N + K)                | O(N)             |
+| `pickBy()`        | O(N)                    | O(N)             |
+| `omitBy()`        | O(N)                    | O(N)             |
+| `deepPick()`      | O(N + K)                | O(N) worst case  |
+| `deepOmit()`      | O(N + K)                | O(N)             |
+
+The recursive functions traverse the object graph. The `WeakMap` also requires memory proportional to the number of visited objects.
+
+These estimates assume ordinary property access. Getters, proxies, and custom behavior can add costs or side effects.
+
+## **8. Real-world React scenario**
+
+**Scenario:** An API returns a user object containing private fields. You want to prepare a safe object for a profile component.
+
+```javascript
+const apiUser = {
+  id: 101,
+  name: "John",
+  passwordHash: "secret",
+  profile: {
+    email: "john@example.com",
+    phone: "1234567890",
+    internalToken: "abc123",
+  },
+};
+```
+
+Use an allowlist with `pick()`:
+
+```javascript
+const profileData = pick(apiUser, [
+  "id",
+  "name",
+  "profile",
+]);
+
+console.log(profileData);
+```
+
+For nested filtering, use an explicit nested selection:
+
+```javascript
+const safeProfile = {
+  ...pick(apiUser, ["id", "name"]),
+  profile: pick(apiUser.profile, ["email", "phone"]),
+};
+```
+
+In React:
+
+```javascript
+function UserProfile({ user }) {
+  const safeProfile = {
+    ...pick(user, ["id", "name"]),
+    profile: pick(user.profile ?? {}, ["email", "phone"]),
+  };
+
+  return (
+    <div>
+      <h2>{safeProfile.name}</h2>
+      <p>{safeProfile.profile.email}</p>
+      <p>{safeProfile.profile.phone}</p>
+    </div>
+  );
+}
+```
+
+**Security recommendation:** Prefer allowlisting with `pick()` when preparing data for display or transmission. Do not rely on `omit()` alone to secure sensitive information, because new sensitive fields may be added to an API response later. Backend authorization and data filtering are still essential.
+
+## **9. Senior JavaScript interview questions**
+
+**Interview revision**
+
+12/12 revealed
+
+1\. What is the difference between pick and omit?
+
+pick creates an object containing selected keys. omit creates an object excluding specified keys.
+
+2\. What is the difference between shallow pick and deep pick?
+
+Shallow pick checks only top-level keys. Deep pick recursively searches nested objects and arrays according to its defined selection rules.
+
+3\. How would you remove a property at every nesting level?
+
+Use recursive traversal with a Set of excluded keys and reconstruct each object and array.
+
+4\. How do you handle circular references in deepOmit?
+
+Use a WeakMap mapping each original object to its output clone. Register the clone before traversing its children.
+
+5\. Why is WeakSet insufficient for cloning circular objects?
+
+WeakSet only records whether an object was visited. It cannot tell you which output object corresponds to the original.
+
+6\. How do you preserve arrays during recursive filtering?
+
+Check Array.isArray() and recursively process each element into a new array.
+
+7\. How do you preserve symbol keys?
+
+Use Reflect.ownKeys() instead of Object.entries(), and decide whether non-enumerable properties should also be copied.
+
+8\. What is the difference between deepPick by key and deepPick by path?
+
+Key-based selection matches a key at any depth. Path-based selection matches only a specific property path.
+
+9\. Does deepOmit automatically clone Date, Map and Set?
+
+No. Each built-in type needs appropriate handling. Returning a Date unchanged preserves its reference, not an independent clone.
+
+10\. How would you optimize pick for a large object?
+
+Use a Set for key lookup, or iterate over the requested keys directly when the requested key list is smaller than the object.
+
+11\. Why should an API response use allowlisting?
+
+It ensures only explicitly approved fields are included, reducing the risk of accidentally exposing newly added sensitive fields.
+
+12\. Can recursive deep filtering cause stack overflow?
+
+Yes. Extremely deep structures can exceed the JavaScript call stack. An iterative traversal with an explicit stack can avoid recursive call-stack growth.
+
+Hide all answers
+
+## **10. Final interview cheat sheet**
+
+```javascript
+// Pick by keys
+pick(obj, ["name", "age"]);
+
+// Omit by keys
+omit(obj, ["password"]);
+
+// Pick by condition
+pickBy(obj, value => typeof value === "number");
+
+// Omit by condition
+omitBy(obj, value => value === null);
+
+// Pick recursively by matching key names
+deepPick(obj, ["name", "city"]);
+
+// Omit recursively by matching key names
+deepOmit(obj, ["password", "token"]);
+
+// Pick using exact paths
+deepPickByPath(obj, ["profile.address.city"]);
+```
+
+**Senior interview takeaway:** The most important part of implementing these utilities is not just using `filter()` or recursion. It is defining the expected behavior for nested objects, arrays, circular references, symbols, built-in objects, and shared references before writing the implementation.

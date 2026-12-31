@@ -357,3 +357,425 @@ console.log(Reflect.ownKeys(item));
 | **`Object.getOwnPropertyNames(obj)`**   | ✅               | ❌                     | ❌           | ✅                   |
 | **`Object.getOwnPropertySymbols(obj)`** | ❌               | ❌                     | ✅           | ✅                   |
 | **`Reflect.ownKeys(obj)`**              | ✅               | ❌                     | ✅           | ✅                   |
+
+# `hasOwnProperty.md`**&#x20;– JavaScript Object Property Ownership**
+
+This is an important JavaScript interview topic, especially when working with object iteration, prototypes, inheritance, and security.
+
+Your explanation is mostly correct. The most important modern recommendation is:
+
+**Prefer&#x20;**`Object.hasOwn(obj, key)`**&#x20;over&#x20;**`obj.hasOwnProperty(key)`**.**
+
+Let's organize the topic into interview-ready sections.
+
+## **1. Understanding own and inherited properties**
+
+JavaScript objects can have two kinds of accessible properties:
+
+- **Own properties:** Properties directly defined on the object.
+- **Inherited properties:** Properties available through the object's prototype chain.
+
+```javascript
+const parent = {
+  company: "ABC Technologies"
+};
+
+const employee = Object.create(parent);
+
+employee.name = "John";
+employee.role = "Developer";
+
+console.log(employee.name);    // John
+console.log(employee.company); // ABC Technologies
+```
+
+Here:
+
+| Property  | Ownership |
+| --------- | --------- |
+| `name`    | Own       |
+| `role`    | Own       |
+| `company` | Inherited |
+
+Although `company` can be accessed through `employee`, it does not belong directly to the employee object.
+
+## **2.&#x20;**`Object.hasOwn()`**&#x20;– Recommended approach**
+
+Introduced in ES2022, it checks whether an object directly owns a property.
+
+```javascript
+const parent = {
+  company: "ABC"
+};
+
+const employee = Object.create(parent);
+
+employee.name = "John";
+
+console.log(Object.hasOwn(employee, "name"));    // true
+console.log(Object.hasOwn(employee, "company")); // false
+console.log(Object.hasOwn(employee, "toString")); // false
+```
+
+Important characteristics:
+
+- Checks own properties only.
+- Works with enumerable and non-enumerable properties.
+- Works with objects created using `Object.create(null)`.
+- Works when an object overrides `hasOwnProperty`.
+
+## **3.&#x20;**`Object.prototype.hasOwnProperty()`
+
+This is the traditional approach.
+
+```javascript
+const employee = {
+  name: "John",
+  role: "Developer"
+};
+
+console.log(employee.hasOwnProperty("name"));  // true
+console.log(employee.hasOwnProperty("salary")); // false
+```
+
+However, there are two important problems.
+
+**Problem 1: Null-prototype objects**
+
+```javascript
+const obj = Object.create(null);
+
+obj.name = "John";
+
+console.log(Object.hasOwn(obj, "name")); // true
+
+// Throws TypeError:
+// obj.hasOwnProperty("name");
+```
+
+**Problem 2: Overridden method**
+
+```javascript
+const obj = {
+  name: "John",
+  hasOwnProperty: false
+};
+
+// Throws TypeError:
+// obj.hasOwnProperty("name");
+
+// Works correctly:
+console.log(Object.hasOwn(obj, "name")); // true
+```
+
+For older JavaScript environments that don't support `Object.hasOwn()`, use:
+
+```javascript
+Object.prototype.hasOwnProperty.call(obj, "name");
+```
+
+## **4.&#x20;**`for...in`**&#x20;– Own and inherited properties**
+
+The `for...in` loop iterates over enumerable string-keyed properties, including inherited enumerable properties.
+
+```javascript
+const parent = {
+  company: "ABC"
+};
+
+const employee = Object.create(parent);
+
+employee.name = "John";
+employee.role = "Developer";
+
+for (const key in employee) {
+  console.log(key, employee[key]);
+}
+```
+
+Output:
+
+```plaintext
+name John
+role Developer
+company ABC
+```
+
+To iterate only over own properties:
+
+```javascript
+for (const key in employee) {
+  if (Object.hasOwn(employee, key)) {
+    console.log(key, employee[key]);
+  }
+}
+```
+
+Output:
+
+```plaintext
+name John
+role Developer
+```
+
+## **5.&#x20;**`Object.keys()`**,&#x20;**`Object.values()`**&#x20;and&#x20;**`Object.entries()`
+
+These methods work with own enumerable properties.
+
+```javascript
+const employee = {
+  name: "John",
+  role: "Developer",
+  salary: 50000
+};
+
+console.log(Object.keys(employee));
+// ["name", "role", "salary"]
+
+console.log(Object.values(employee));
+// ["John", "Developer", 50000]
+
+console.log(Object.entries(employee));
+// [
+//   ["name", "John"],
+//   ["role", "Developer"],
+//   ["salary", 50000]
+// ]
+```
+
+You don't need `Object.hasOwn()` when using these methods to filter inherited properties because they already exclude inherited properties.
+
+## **6. Non-enumerable properties**
+
+A property can belong to an object but remain hidden from normal enumeration.
+
+```javascript
+const employee = {
+  name: "John"
+};
+
+Object.defineProperty(employee, "salary", {
+  value: 50000,
+  enumerable: false
+});
+
+console.log(Object.hasOwn(employee, "salary"));
+// true
+
+console.log(Object.keys(employee));
+// ["name"]
+
+console.log(employee.salary);
+// 50000
+```
+
+Remember:
+
+- `Object.hasOwn()` checks ownership regardless of enumerability.
+- `Object.keys()` returns only own enumerable string keys.
+- `for...in` returns enumerable string keys from own and inherited properties.
+
+## **7. Symbol properties**
+
+JavaScript property keys can be strings or symbols.
+
+```javascript
+const secretKey = Symbol("secret");
+
+const employee = {
+  name: "John",
+  [secretKey]: "Private information"
+};
+
+console.log(Object.keys(employee));
+// ["name"]
+
+console.log(Object.hasOwn(employee, secretKey));
+// true
+
+console.log(Object.getOwnPropertySymbols(employee));
+// [Symbol(secret)]
+```
+
+`for...in`, `Object.keys()`, `Object.values()`, and `Object.entries()` ignore symbol-keyed properties.
+
+## **8.&#x20;**`Reflect.ownKeys()`**&#x20;– Retrieve all own properties**
+
+If you need every own property, including symbols and non-enumerable properties, use `Reflect.ownKeys()`.
+
+```javascript
+const secretKey = Symbol("secret");
+
+const employee = {
+  name: "John",
+  [secretKey]: "Private"
+};
+
+Object.defineProperty(employee, "salary", {
+  value: 50000,
+  enumerable: false
+});
+
+console.log(Reflect.ownKeys(employee));
+
+// ["name", "salary", Symbol(secret)]
+```
+
+## **9. Complete comparison table**
+
+| Method                           | Own properties   | Inherited properties | Non-enumerable | Symbols |
+| -------------------------------- | ---------------- | -------------------- | -------------- | ------- |
+| `Object.hasOwn()`                | Checks one       | No                   | Yes            | Yes     |
+| `hasOwnProperty()`               | Checks one       | No                   | Yes            | Yes     |
+| `Object.keys()`                  | Returns keys     | No                   | No             | No      |
+| `Object.values()`                | Returns values   | No                   | No             | No      |
+| `Object.entries()`               | Returns pairs    | No                   | No             | No      |
+| `for...in`                       | Iterates         | Yes                  | No             | No      |
+| `Object.getOwnPropertyNames()`   | Returns names    | No                   | Yes            | No      |
+| `Object.getOwnPropertySymbols()` | Returns symbols  | No                   | Yes            | Yes     |
+| `Reflect.ownKeys()`              | Returns all keys | No                   | Yes            | Yes     |
+
+## **10. Real-world scenario: API response validation**
+
+Suppose an API returns employee information. You need to check whether the response actually contains a `salary` property.
+
+```javascript
+const employee = {
+  name: "John",
+  salary: undefined
+};
+
+if (Object.hasOwn(employee, "salary")) {
+  console.log("Salary property exists");
+} else {
+  console.log("Salary property is missing");
+}
+```
+
+Output:
+
+```plaintext
+Salary property exists
+```
+
+Compare this with:
+
+```javascript
+console.log(employee.salary !== undefined);
+// false
+```
+
+The distinction matters:
+
+- `Object.hasOwn()` checks whether the property exists.
+- `employee.salary !== undefined` checks whether its value is not `undefined`.
+
+A property can exist and still contain `undefined`.
+
+## **11. Practical interview questions**
+
+**Q1. What is the difference between&#x20;**`in`**&#x20;and&#x20;**`Object.hasOwn()`**?**
+
+```javascript
+const parent = { role: "Developer" };
+const child = Object.create(parent);
+child.name = "John";
+
+console.log("role" in child);          // true
+console.log(Object.hasOwn(child, "role")); // false
+```
+
+`in` checks the entire prototype chain. `Object.hasOwn()` checks only own properties.
+
+**Q2. Does&#x20;**`Object.hasOwn()`**&#x20;check non-enumerable properties?**
+
+Yes. Enumerability does not affect property ownership.
+
+**Q3. Why is&#x20;**`for...in`**&#x20;not recommended for array iteration?**
+
+It iterates enumerable property names rather than array values. It can also include inherited and custom enumerable properties. Prefer `for...of`, `forEach()`, or array methods.
+
+**Q4. Does&#x20;**`Object.keys()`**&#x20;return inherited properties?**
+
+No. It returns only own enumerable string-keyed properties.
+
+**Q5. How do you retrieve all own properties, including symbols and non-enumerable properties?**
+
+Use `Reflect.ownKeys()`.
+
+**Q6. What happens if an object has a property named&#x20;**`hasOwnProperty`**?**
+
+Calling `obj.hasOwnProperty()` may fail or invoke the overridden property. Use `Object.hasOwn(obj, key)`.
+
+**Q7. Does&#x20;**`Object.hasOwn()`**&#x20;protect against prototype pollution?**
+
+No. It is a property ownership check, not a general security mechanism. Validate untrusted keys and avoid unsafe object assignment or path manipulation.
+
+## **12. Senior-level coding exercise**
+
+**Scenario:** You receive an object with own and inherited properties. Return only its own enumerable properties in a new object.
+
+```javascript
+const parent = {
+  department: "IT",
+  location: "Pune"
+};
+
+const employee = Object.create(parent);
+
+employee.name = "John";
+employee.role = "Developer";
+
+Object.defineProperty(employee, "salary", {
+  value: 50000,
+  enumerable: false
+});
+```
+
+Expected output:
+
+```javascript
+{
+  name: "John",
+  role: "Developer"
+}
+```
+
+**Solution 1 –&#x20;**`Object.entries()`
+
+```javascript
+function getOwnEnumerableProperties(obj) {
+  return Object.fromEntries(Object.entries(obj));
+}
+
+console.log(getOwnEnumerableProperties(employee));
+```
+
+**Solution 2 –&#x20;**`for...in`**&#x20;and&#x20;**`Object.hasOwn()`
+
+```javascript
+function getOwnEnumerableProperties(obj) {
+  const result = {};
+
+  for (const key in obj) {
+    if (Object.hasOwn(obj, key)) {
+      result[key] = obj[key];
+    }
+  }
+
+  return result;
+}
+```
+
+Both solutions intentionally exclude inherited and non-enumerable properties.
+
+## **Final interview takeaway**
+
+The four concepts to remember:
+
+1. `Object.hasOwn(obj, key)` – checks own property existence.
+2. `key in obj` – checks own and inherited property existence.
+3. `Object.keys(obj)` – gets own enumerable string keys.
+4. `Reflect.ownKeys(obj)` – gets all own keys, including symbols and non-enumerable properties.
+
+**Best practice:** Use `Object.hasOwn()` for ownership checks in modern JavaScript.

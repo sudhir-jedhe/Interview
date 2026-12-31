@@ -189,3 +189,322 @@ While this pattern originated in the early days of React (especially popular whe
 
 - Instead of creating wrapper container components just to fetch data or manage state, modern React often abstracts that logic into **Custom Hooks** (e.g., `useUsers()`).
 - You can then use those custom hooks directly inside your functional components, blending logic and UI more cleanly without needing deep wrapper hierarchies, though the core philosophy of separating logic from markup remains a best practice.
+
+Your explanation is correct. For a **Senior React Developer interview**, the important point is understanding when to use this pattern, how it evolved with Hooks, and how to apply it in a real-world application.
+
+# **1. What is the Presentational vs Container Component pattern?**
+
+It separates a component's responsibilities into two areas:
+
+- **Container component:** Handles data, state, API calls, and business logic.
+- **Presentational component:** Handles UI rendering and receives data through props.
+
+Think of an e-commerce application:
+
+- Container: Fetches products, handles filtering, pagination, and sorting.
+- Presentational: Displays product cards, product names, prices, and images.
+
+**Component architecture**
+
+**Container Component**
+
+API calls · State · Business logic
+
+Pass data and callbacks through props
+
+**Presentational Component**
+
+UI · Styling · Rendering
+
+# **2. Real-world example: Product listing page**
+
+Imagine you are developing a banking application that displays customer accounts.
+
+The container handles:
+
+- Fetching account information.
+- Loading and error states.
+- Business logic.
+- Account selection.
+
+The presentational component handles:
+
+- Displaying account details.
+- Rendering the account list.
+- Handling clicks through callback props.
+
+### **Step 1: Presentational component**
+
+`AccountList.jsx`
+
+```javascript
+export default function AccountList({
+  accounts,
+  loading,
+  error,
+  onAccountSelect
+}) {
+  if (loading) return <p>Loading accounts...</p>;
+
+  if (error) return <p>{error}</p>;
+
+  if (!accounts.length) {
+    return <p>No accounts found.</p>;
+  }
+
+  return (
+    <div>
+      <h2>Customer Accounts</h2>
+
+      {accounts.map(account => (
+        <div key={account.id}>
+          <span>{account.accountNumber}</span>
+
+          <button
+            onClick={() => onAccountSelect(account)}
+          >
+            View Details
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+```
+
+Notice:
+
+- No API calls.
+- No external store dependency.
+- No business logic.
+- All required data comes through props.
+
+### **Step 2: Container component**
+
+`AccountContainer.jsx`
+
+```javascript
+import { useEffect, useState } from "react";
+import AccountList from "./AccountList";
+
+export default function AccountContainer() {
+  const [accounts, setAccounts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchAccounts() {
+      try {
+        const response = await fetch("/api/accounts", {
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch accounts");
+        }
+
+        const data = await response.json();
+        setAccounts(data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchAccounts();
+
+    return () => controller.abort();
+  }, []);
+
+  const handleAccountSelect = (account) => {
+    console.log("Selected account:", account);
+  };
+
+  return (
+    <AccountList
+      accounts={accounts}
+      loading={loading}
+      error={error}
+      onAccountSelect={handleAccountSelect}
+    />
+  );
+}
+```
+
+**What is happening?**
+
+The container manages the application logic and passes the required information to the presentational component.
+
+# **3. How has this pattern changed with React Hooks?**
+
+Earlier, developers commonly created separate container classes.
+
+Modern React allows us to extract reusable business logic into custom hooks.
+
+For example:
+
+`useAccounts.js`
+
+```javascript
+import { useEffect, useState } from "react";
+
+export function useAccounts() {
+  const [accounts, setAccounts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchAccounts() {
+      try {
+        const response = await fetch("/api/accounts", {
+          signal: controller.signal
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch accounts");
+        }
+
+        const data = await response.json();
+        setAccounts(data);
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          setError(err.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchAccounts();
+
+    return () => controller.abort();
+  }, []);
+
+  return { accounts, loading, error };
+}
+```
+
+Now the UI component can use the custom hook:
+
+```javascript
+import { useAccounts } from "./useAccounts";
+
+export default function AccountPage() {
+  const { accounts, loading, error } = useAccounts();
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>{error}</p>;
+
+  return (
+    <div>
+      {accounts.map(account => (
+        <p key={account.id}>
+          {account.accountNumber}
+        </p>
+      ))}
+    </div>
+  );
+}
+```
+
+The custom hook contains reusable stateful logic, while the component focuses on rendering.
+
+**Important:** A custom hook does not replace a container component in every situation. It extracts logic; you can still use a separate container when it improves component composition or architecture.
+
+# **4. Container vs Presentational vs Custom Hook**
+
+| Feature             | Container                    | Presentational          | Custom Hook     |
+| ------------------- | ---------------------------- | ----------------------- | --------------- |
+| Main responsibility | Orchestration and logic      | UI rendering            | Reusable logic  |
+| API calls           | Usually                      | No                      | Can             |
+| State management    | Yes                          | Optional local UI state | Yes             |
+| UI rendering        | Usually delegates            | Yes                     | No JSX required |
+| Reusability         | Usually application-specific | High                    | High            |
+| Example             | `AccountContainer`           | `AccountList`           | `useAccounts`   |
+
+# **5. What are the advantages?**
+
+1. **Separation of concerns:** UI and business logic are easier to understand independently.
+2. **Reusability:** Presentational components can be reused in different pages.
+3. **Testability:** UI can be tested with mock props without making API calls.
+4. **Maintainability:** Changes to API logic don't necessarily affect UI components.
+5. **Consistency:** Shared UI components can maintain a consistent design.
+
+# **6. What are the disadvantages?**
+
+This is an important senior-level interview discussion.
+
+- Too many wrapper components can create unnecessary component hierarchy.
+- Passing many props through multiple layers can cause prop drilling.
+- Strictly separating every component can lead to unnecessary abstraction.
+- Small components may become unnecessarily complicated if separated without a clear benefit.
+
+**Modern solution:** Use custom hooks, Context, or state-management libraries where appropriate. Keep the architecture as simple as the feature requires.
+
+# **7. When would you use this pattern in a real project?**
+
+| Scenario              | Recommended approach                           |
+| --------------------- | ---------------------------------------------- |
+| Reusable button       | Presentational component                       |
+| Reusable table        | Presentational component                       |
+| Customer API fetching | Custom hook or container                       |
+| Complex dashboard     | Feature-level container and UI components      |
+| Shared business logic | Custom hook                                    |
+| Redux-connected page  | Container or feature component using selectors |
+
+# **8. Senior React interview questions**
+
+**Interview practice**
+
+8/8 answered
+
+**1. Can a presentational component use useState?**
+
+Yes. It can maintain local UI state, such as dropdown visibility or selected tabs. The distinction is about responsibility, not whether state exists.
+
+**2. Can a container component render JSX?**
+
+Yes. A container is still a React component. It can render layouts or delegate most UI to child components.
+
+**3. Why did Hooks reduce the need for container components?**
+
+Custom hooks allow stateful logic and side effects to be extracted and reused without introducing extra wrapper components.
+
+**4. How do you avoid prop drilling in this architecture?**
+
+Use composition, Context, or a state-management library when data needs to be shared across distant components.
+
+**5. How would you test a presentational component?**
+
+Render it with mock props and verify displayed content and callback behavior using React Testing Library.
+
+**6. Can a presentational component connect directly to Redux?**
+
+Technically yes, but doing so couples it to the store. If reusability and separation are priorities, pass the required data through props.
+
+**7. Should every React component follow this pattern?**
+
+No. Use it when separation provides a meaningful benefit. Avoid unnecessary abstraction for simple components.
+
+**8. How would you reuse API logic across two different pages?**
+
+Extract the shared behavior into a custom hook or service and let each page render its own UI.
+
+Reset
+
+## **Interview-ready summary**
+
+"Presentational and container components separate UI rendering from business logic. Presentational components receive data and callbacks through props, while containers manage state, API calls, and application behavior. With modern React Hooks, we can extract reusable logic into custom hooks instead of creating unnecessary wrapper components. I use this approach when it improves reusability, testability, and maintainability."
+
+**Senior-level tip:** Don't say that presentational components must always be stateless or that containers are obsolete. The important principle is separation of responsibilities, not rigid component rules.

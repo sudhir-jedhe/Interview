@@ -95,3 +95,278 @@ console.log(o["prop1"]);  // undefined
 - **Use Bracket Notation**: When you need to access the value directly and can handle `undefined` as a result if the property doesn't exist.
 
 Each method has its specific use case depending on whether you want to include inherited properties or if you're simply checking for existence or retrieving values directly.
+
+# **JavaScript: How to Check If a Property Exists in an Object**
+
+Your explanation is correct. For a senior JavaScript interview, there are a few additional concepts worth understanding, especially `Object.hasOwn()`, properties with `undefined` values, inherited properties, and objects without prototypes.
+
+## **1. Using the&#x20;**`in`**&#x20;operator**
+
+Checks whether a property exists anywhere in the object's prototype chain.
+
+```javascript
+const user = {
+  name: "Alex",
+  age: 30
+};
+
+console.log("name" in user);  // true
+console.log("email" in user); // false
+```
+
+**Important:** It includes inherited properties.
+
+```javascript
+const user = {
+  name: "Alex"
+};
+
+console.log("toString" in user); // true
+```
+
+Why? Because `toString` is inherited from `Object.prototype`.
+
+## **2. Using&#x20;**`Object.hasOwn()`**&#x20;– Recommended**
+
+Checks whether a property belongs directly to the object, excluding inherited properties.
+
+```javascript
+const user = {
+  name: "Alex",
+  age: 30
+};
+
+console.log(Object.hasOwn(user, "name"));     // true
+console.log(Object.hasOwn(user, "email"));    // false
+console.log(Object.hasOwn(user, "toString")); // false
+```
+
+This is the modern recommended approach for checking own properties.
+
+### **Why prefer it over&#x20;**`hasOwnProperty()`**?**
+
+Consider:
+
+```javascript
+const user = {
+  name: "Alex",
+  hasOwnProperty: "custom value"
+};
+
+console.log(user.hasOwnProperty("name"));
+// TypeError: user.hasOwnProperty is not a function
+```
+
+The object's own property shadows the inherited method.
+
+Use:
+
+```javascript
+console.log(Object.hasOwn(user, "name"));
+// true
+```
+
+It also works with objects created without prototypes.
+
+```javascript
+const user = Object.create(null);
+
+user.name = "Alex";
+
+console.log(Object.hasOwn(user, "name"));
+// true
+```
+
+## **3. Using&#x20;**`hasOwnProperty()`
+
+The traditional approach:
+
+```javascript
+const user = {
+  name: "Alex"
+};
+
+console.log(
+  Object.prototype.hasOwnProperty.call(user, "name")
+); // true
+```
+
+Using `Object.prototype.hasOwnProperty.call()` is safer than calling the method directly because the object might override it.
+
+## **4. Using bracket notation**
+
+Bracket notation retrieves a property's value, but does not independently establish whether the property exists.
+
+```javascript
+const user = {
+  name: "Alex",
+  age: undefined
+};
+
+console.log(user["name"]);  // Alex
+console.log(user["email"]); // undefined
+console.log(user["age"]);   // undefined
+```
+
+Notice the problem: `age` exists, but its value is `undefined`.
+
+To distinguish these cases:
+
+```javascript
+console.log(
+  Object.hasOwn(user, "age")
+); // true
+
+console.log(
+  Object.hasOwn(user, "email")
+); // false
+```
+
+## **5. Comparison of all approaches**
+
+| Method                                   | Own property | Inherited property | Handles undefined value |
+| ---------------------------------------- | ------------ | ------------------ | ----------------------- |
+| `in`                                     | Yes          | Yes                | Yes                     |
+| `Object.hasOwn()`                        | Yes          | No                 | Yes                     |
+| `hasOwnProperty()`                       | Yes          | No                 | Yes                     |
+| `Object.prototype.hasOwnProperty.call()` | Yes          | No                 | Yes                     |
+| `obj[key] !== undefined`                 | Not reliably | Yes                | No                      |
+
+## **6. Real-world scenario: API response validation**
+
+Imagine an API returns:
+
+```javascript
+const response = {
+  userId: 101,
+  name: "Alex",
+  email: undefined,
+  isActive: false
+};
+```
+
+You need to determine whether the API actually supplied the `email` property.
+
+Incorrect approach:
+
+```javascript
+if (response.email !== undefined) {
+  console.log("Email exists");
+}
+```
+
+This incorrectly treats an existing `undefined` property as missing.
+
+Correct approach:
+
+```javascript
+if (Object.hasOwn(response, "email")) {
+  console.log("Email property exists");
+} else {
+  console.log("Email property is missing");
+}
+```
+
+This distinction is useful when validating API payloads, handling optional fields, and implementing form updates.
+
+## **7. Important edge cases**
+
+**Case 1: Property exists with null**
+
+```javascript
+const obj = { name: null };
+
+console.log(Object.hasOwn(obj, "name")); // true
+```
+
+**Case 2: Property exists with false**
+
+```javascript
+const obj = { isActive: false };
+
+console.log(Object.hasOwn(obj, "isActive")); // true
+```
+
+**Case 3: Inherited property**
+
+```javascript
+const parent = {
+  role: "Admin"
+};
+
+const child = Object.create(parent);
+
+console.log("role" in child);           // true
+console.log(Object.hasOwn(child, "role")); // false
+```
+
+**Case 4: Symbol property**
+
+```javascript
+const id = Symbol("id");
+
+const obj = {
+  [id]: 101
+};
+
+console.log(Object.hasOwn(obj, id)); // true
+```
+
+All these property-existence methods support symbol keys.
+
+## **8. Senior JavaScript interview questions**
+
+**1. Which operator checks both own and inherited properties?**
+
+Object.hasOwn()
+
+in
+
+Object.keys()
+
+**2. What is the recommended modern method for checking own properties?**
+
+Object.hasOwn()
+
+obj.hasOwnProperty()
+
+obj[key] !== undefined
+
+**3. What does Object.hasOwn() return for an existing property whose value is undefined?**
+
+false
+
+undefined
+
+true
+
+**4. Can Object.hasOwn() check symbol properties?**
+
+Yes
+
+No
+
+**5. Does 'toString' in {} return true?**
+
+Yes
+
+No
+
+Check answers
+
+## **9. Final interview takeaway**
+
+Remember these three distinctions:
+
+```javascript
+// Own + inherited properties
+" name " in obj;
+
+// Own properties only
+Object.hasOwn(obj, "name");
+
+// Retrieve property value
+obj["name"];
+```
+
+**Senior-level recommendation:** Prefer `Object.hasOwn()` when validating own properties, use `in` when inherited properties should count, and use bracket notation when you need the actual value.

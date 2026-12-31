@@ -216,3 +216,458 @@ Always pass `receiver` to `Reflect.get(target, prop, receiver)`. Skipping `recei
 | **Handler**      | The configuration object containing traps (interceptor functions).                         |
 | **Common Traps** | `get`, `set`, `has` (`in` operator), `deleteProperty`, `ownKeys`, `apply` (for functions). |
 | **Reflect API**  | Companion object used inside traps to forward default behavior cleanly to the target.      |
+
+# **JavaScript Proxy – Complete Explanation and Senior Interview Preparation**
+
+Your `proxy.md` covers three useful real-world JavaScript Proxy patterns:
+
+1. Automatically incrementing a property when accessed.
+2. Supporting negative array indexing.
+3. Supporting both negative-index reads and writes.
+
+The concepts are correct, but there are some important bugs and edge cases in the implementations. Let's review them.
+
+## **1. What is a Proxy?**
+
+A **Proxy** is an object that wraps another object and allows you to intercept fundamental operations performed on that object.
+
+Syntax:
+
+```javascript
+const proxy = new Proxy(target, handler);
+```
+
+- **Target:** Original object or array.
+- **Handler:** Object containing interception methods called traps.
+- **Trap:** Function that customizes an operation.
+
+Example:
+
+```javascript
+const user = {
+  name: "John",
+  age: 25,
+};
+
+const proxyUser = new Proxy(user, {
+  get(target, property, receiver) {
+    console.log(`Reading property: ${String(property)}`);
+    return Reflect.get(target, property, receiver);
+  },
+
+  set(target, property, value, receiver) {
+    console.log(`Updating property: ${String(property)}`);
+    return Reflect.set(target, property, value, receiver);
+  },
+});
+
+console.log(proxyUser.name);
+proxyUser.age = 30;
+```
+
+Output:
+
+```plaintext
+Reading property: name
+John
+Updating property: age
+```
+
+Notice that the Proxy intercepts the operations, while `Reflect` forwards them to their normal behavior.
+
+## **2. Automatically increment property using Proxy**
+
+Your original implementation:
+
+```javascript
+let obj = {
+  i: 0,
+};
+
+obj = new Proxy(obj, {
+  get(target, property) {
+    if (property === "i") {
+      target[property] = target[property] + 1;
+      return target[property];
+    }
+  },
+});
+```
+
+There is one important bug: accessing any property other than `i` returns `undefined`, because there is no fallback.
+
+### **Improved implementation**
+
+```javascript
+const obj = {
+  i: 0,
+  name: "JavaScript",
+};
+
+const proxy = new Proxy(obj, {
+  get(target, property, receiver) {
+    if (property === "i") {
+      target.i += 1;
+      return target.i;
+    }
+
+    return Reflect.get(target, property, receiver);
+  },
+});
+
+console.log(proxy.i);    // 1
+console.log(proxy.i);    // 2
+console.log(proxy.i);    // 3
+console.log(proxy.name); // JavaScript
+```
+
+**Important:** A `get` trap is normally expected to read a value. Modifying the target inside `get` creates a side effect. This is useful as a demonstration, but should be used carefully in production code.
+
+## **3. Negative indexing using Proxy**
+
+JavaScript arrays don't natively support Python-style negative indexing.
+
+```javascript
+const arr = [10, 20, 30, 40, 50];
+
+console.log(arr[-1]); // undefined
+console.log(arr[-2]); // undefined
+```
+
+We can implement this behavior using a Proxy.
+
+**Negative index mapping**
+
+**10**
+
+Index 0
+
+-5
+
+**20**
+
+Index 1
+
+-4
+
+**30**
+
+Index 2
+
+-3
+
+**40**
+
+Index 3
+
+-2
+
+**50**
+
+Index 4
+
+-1
+
+For an array of length 5, index -1 maps to 4, -2 maps to 3, and so on.
+
+### **Basic get implementation**
+
+```javascript
+const arr = [10, 20, 30, 40, 50];
+
+const proxy = new Proxy(arr, {
+  get(target, prop, receiver) {
+    const index = Number(prop);
+
+    if (Number.isInteger(index) && index < 0) {
+      prop = String(target.length + index);
+    }
+
+    return Reflect.get(target, prop, receiver);
+  },
+});
+
+console.log(proxy[-1]); // 50
+console.log(proxy[-2]); // 40
+console.log(proxy[-3]); // 30
+```
+
+### **Important correction**
+
+This implementation from your notes:
+
+```javascript
+const index = Number(prop);
+```
+
+must be followed by a numeric validation.
+
+Why?
+
+Because JavaScript properties can be symbols:
+
+```javascript
+const prop = Symbol.iterator;
+
+console.log(Number(prop)); // TypeError
+```
+
+The corrected code avoids converting a symbol into a number by checking the property type first.
+
+## **4. Complete negative indexing with get and set**
+
+Here is a more robust implementation.
+
+```javascript
+function createNegativeArray(array) {
+  return new Proxy(array, {
+    get(target, prop, receiver) {
+      if (typeof prop === "string" && /^-\d+$/.test(prop)) {
+        const index = Number(prop);
+        prop = String(target.length + index);
+      }
+
+      return Reflect.get(target, prop, receiver);
+    },
+
+    set(target, prop, value, receiver) {
+      if (typeof prop === "string" && /^-\d+$/.test(prop)) {
+        const index = Number(prop);
+        prop = String(target.length + index);
+      }
+
+      return Reflect.set(target, prop, value, receiver);
+    },
+  });
+}
+
+const numbers = createNegativeArray([10, 20, 30, 40, 50]);
+
+// Read
+console.log(numbers[-1]); // 50
+console.log(numbers[-2]); // 40
+
+// Update
+numbers[-1] = 100;
+
+console.log(numbers[-1]); // 100
+console.log(numbers[4]);  // 100
+
+// Normal array methods
+console.log(numbers.map((n) => n * 2));
+// [20, 40, 60, 80, 200]
+
+console.log(numbers.length); // 5
+```
+
+The original array is also modified because the Proxy operates on the original target.
+
+### **Edge cases to consider**
+
+The implementation above intentionally supports negative integer property names only.
+
+| Operation              | Result                     |
+| ---------------------- | -------------------------- |
+| `arr[-1]`              | Last element               |
+| `arr[-2]`              | Second-last element        |
+| `arr[0]`               | First element              |
+| `arr[-10]`             | `undefined` if length is 5 |
+| `arr["-1"]`            | Last element               |
+| `arr["-1.5"]`          | Ordinary property lookup   |
+| `arr[Symbol.iterator]` | Normal iterator access     |
+| `arr.length`           | Normal array length        |
+
+One subtlety: assigning to an out-of-range negative index can create a normal property with a negative name.
+
+For example:
+
+```javascript
+numbers[-10] = 500;
+
+console.log(numbers[-10]); // 500
+```
+
+If you want strict array-index semantics, you should reject negative indexes outside the array's bounds rather than allowing them to become ordinary properties.
+
+## **5. Important Proxy traps**
+
+These are useful for senior JavaScript interviews.
+
+| Trap                       | Operation intercepted      | Example                             |
+| -------------------------- | -------------------------- | ----------------------------------- |
+| `get`                      | Property read              | `obj.name`                          |
+| `set`                      | Property assignment        | `obj.name = "John"`                 |
+| `has`                      | Property existence         | `"name" in obj`                     |
+| `deleteProperty`           | Property deletion          | `delete obj.name`                   |
+| `ownKeys`                  | Own key enumeration        | `Object.keys(obj)`                  |
+| `getOwnPropertyDescriptor` | Property descriptor lookup | `Object.getOwnPropertyDescriptor()` |
+| `defineProperty`           | Define property            | `Object.defineProperty()`           |
+| `getPrototypeOf`           | Prototype lookup           | `Object.getPrototypeOf()`           |
+| `setPrototypeOf`           | Prototype modification     | `Object.setPrototypeOf()`           |
+| `apply`                    | Function invocation        | `fn()`                              |
+| `construct`                | Constructor invocation     | `new Fn()`                          |
+
+## **6. Real-world Proxy examples**
+
+### **Example A: Validate object properties**
+
+Imagine an application where an employee's age must be a positive number.
+
+```javascript
+const employee = new Proxy({}, {
+  set(target, property, value, receiver) {
+    if (property === "age") {
+      if (typeof value !== "number" || value <= 0) {
+        throw new Error("Age must be a positive number");
+      }
+    }
+
+    return Reflect.set(target, property, value, receiver);
+  },
+});
+
+employee.age = 25;
+
+console.log(employee.age); // 25
+
+// employee.age = -5; // Throws an error
+```
+
+### **Example B: Log property access**
+
+```javascript
+const user = {
+  name: "John",
+  role: "Developer",
+};
+
+const loggedUser = new Proxy(user, {
+  get(target, property, receiver) {
+    console.log(`Accessed: ${String(property)}`);
+
+    return Reflect.get(target, property, receiver);
+  },
+});
+
+console.log(loggedUser.name);
+console.log(loggedUser.role);
+```
+
+### **Example C: Prevent deletion**
+
+```javascript
+const user = new Proxy(
+  { id: 1, name: "John" },
+  {
+    deleteProperty(target, property) {
+      if (property === "id") {
+        return false;
+      }
+
+      return Reflect.deleteProperty(target, property);
+    },
+  }
+);
+
+delete user.name;
+
+console.log(user); // { id: 1 }
+```
+
+In strict mode, attempting to delete a property when the trap returns `false` throws a `TypeError`.
+
+## **7. Proxy vs Reflect**
+
+| Proxy                 | Reflect                                     |
+| --------------------- | ------------------------------------------- |
+| Intercepts operations | Provides methods for forwarding operations  |
+| Customizes behavior   | Provides default object operation semantics |
+| Uses handler traps    | Uses static methods                         |
+| Wraps a target        | Does not wrap a target                      |
+
+Example:
+
+```javascript
+const user = { name: "John" };
+
+const proxy = new Proxy(user, {
+  get(target, property, receiver) {
+    return Reflect.get(target, property, receiver);
+  },
+});
+```
+
+Why use `Reflect`?
+
+- Preserves normal JavaScript operation behavior.
+- Provides useful return values.
+- Handles receiver behavior correctly for getters and setters.
+- Makes Proxy handlers easier to maintain.
+
+## **8. Senior interview questions**
+
+**Test your understanding**
+
+12/12
+
+1\. What is a Proxy in JavaScript?
+
+A Proxy wraps an object and intercepts operations through handler traps, allowing custom behavior.
+
+2\. What are target, handler, and trap?
+
+Target is the original object; handler contains trap methods; a trap intercepts an operation such as get or set.
+
+3\. What is the difference between get and set traps?
+
+get intercepts property reads. set intercepts property assignments and should return a boolean indicating success.
+
+4\. Why do we use Reflect inside Proxy traps?
+
+Reflect forwards operations using standard JavaScript semantics and supports the receiver argument.
+
+5\. Does a Proxy modify the original object?
+
+A Proxy itself does not copy the target. Operations forwarded to the target can modify the original object.
+
+6\. Can a Proxy intercept array methods?
+
+Yes. Accessing methods such as map and push can trigger get. Their internal property operations can also interact with Proxy traps.
+
+7\. What happens if a get trap does not return a value?
+
+The property access evaluates to undefined, even if the target contains that property.
+
+8\. Can a Proxy be revoked?
+
+Yes. Proxy.revocable(target, handler) returns a proxy and a revoke function. After revocation, operations on the proxy throw TypeError.
+
+9\. Can a Proxy be used with functions?
+
+Yes. Function proxies can use apply and construct traps to intercept calls and construction.
+
+10\. What are Proxy invariants?
+
+Rules that traps must obey regarding non-configurable properties and other target constraints. Violating them can cause TypeError.
+
+11\. Can Proxy improve application performance?
+
+Usually it adds interception overhead. It is primarily a flexibility and metaprogramming feature, not a performance optimization.
+
+12\. What is the difference between Proxy and Object.defineProperty?
+
+Object.defineProperty defines property descriptors. Proxy can intercept a broader range of operations on an object.
+
+Hide all answers
+
+## **9. Final interview revision**
+
+Remember these five points:
+
+1. `Proxy` intercepts operations on objects.
+2. `get` handles reads; `set` handles assignments.
+3. `Reflect` forwards operations using standard JavaScript behavior.
+4. Proxies can implement validation, logging, access control, and custom array behavior.
+5. Proxy traps must respect JavaScript's invariants, especially for non-configurable properties.
+
+**Most important senior-level distinction:** A Proxy is not a copy of an object. It is a wrapper around the original target, and the behavior depends on which operations its handler intercepts.

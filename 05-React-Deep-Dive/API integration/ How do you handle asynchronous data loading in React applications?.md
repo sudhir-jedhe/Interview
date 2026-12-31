@@ -1060,3 +1060,1902 @@ export default SearchUsers;
 ### Note on Security & Retries for Non-`GET` Requests
 
 * For **`POST` / `PATCH` / `DELETE`** requests, retrying on `5xx` errors can occasionally cause duplicate writes if the server processed the request before returning an error. In production, you typically want to pass `maxRetries: 0` for non-idempotent mutations (or include an `Idempotency-Key` header).
+
+*******************************
+
+Let's organize your `useFetch` custom hook into a clean, production-oriented structure. I'll separate the helper functions, hook implementation, usage examples, and important design decisions.
+
+We'll also fix a few subtle issues in the previous implementation:
+
+1. Avoid stale data when the URL changes.
+2. Handle timeout separately from manual cancellation.
+3. Prevent old requests from updating state.
+4. Support JSON, text, and empty responses.
+5. Retry only appropriate HTTP errors.
+6. Support custom headers, methods, and request bodies.
+7. Avoid unnecessary `useEffect` executions.
+8. Provide manual `refetch()` functionality.
+
+# **1. Recommended folder structure**
+
+```plaintext
+src/
+ ├── hooks/
+ │    ├── useFetch.js
+ │    └── fetchUtils.js
+ │
+ ├── components/
+ │    ├── UserList.jsx
+ │    ├── UserDetails.jsx
+ │    ├── CreateUser.jsx
+ │    ├── SearchUsers.jsx
+ │    └── ProductList.jsx
+ │
+ └── App.jsx
+```
+
+# **2. Fetch utility functions (**`fetchUtils.js`**)**
+
+Keep reusable logic outside the custom hook.
+
+```javascript
+
+// fetchUtils.js
+
+// 1. Check whether response contains JSON
+export function isJsonResponse(response) {
+  const contentType = response.headers.get("content-type") || "";
+
+  return (
+    contentType.includes("application/json") ||
+    contentType.includes("+json")
+  );
+}
+
+// 2. Generate exponential backoff with random jitter
+export function getBackoffDelay(
+  attempt,
+  baseDelayMs = 500,
+  maxDelayMs = 10000
+) {
+  const exponential = Math.min(
+    maxDelayMs,
+    baseDelayMs * 2 ** attempt
+  );
+
+  return Math.floor(Math.random() * exponential);
+}
+
+// 3. Abortable delay
+export function wait(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException("Request aborted", "AbortError"));
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+
+    function onAbort() {
+      clearTimeout(timer);
+      reject(new DOMException("Request aborted", "AbortError"));
+    }
+
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+// 4. Parse API response safely
+export async function parseResponse(response, responseType = "json") {
+  if (response.status === 204 || response.status === 205) {
+    return null;
+  }
+
+  if (responseType === "text") {
+    return response.text();
+  }
+
+  if (responseType === "blob") {
+    return response.blob();
+  }
+
+  if (responseType === "arrayBuffer") {
+    return response.arrayBuffer();
+  }
+
+  if (!isJsonResponse(response)) {
+    throw new Error("API returned an unexpected content-type");
+  }
+
+  return response.json();
+}
+
+```
+
+# **3. Complete custom hook (**`useFetch.js`**)**
+
+This is the main reusable hook.
+
+```javascript
+
+import { useState, useEffect, useCallback, useRef } from "react";
+
+import {
+  getBackoffDelay,
+  wait,
+  parseResponse,
+} from "./fetchUtils";
+
+export function useFetch(
+  url,
+  {
+    method = "GET",
+    headers = {},
+    body = null,
+
+    timeoutMs = 10000,
+    maxRetries = 3,
+    baseDelayMs = 500,
+    maxDelayMs = 10000,
+
+    enabled = true,
+    responseType = "json",
+    keepPreviousData = false,
+
+    // Change this when external request inputs change.
+    requestKey = "",
+  } = {}
+) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(Boolean(url && enabled));
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // Always access the latest request options.
+  const optionsRef = useRef({ method, headers, body });
+
+  optionsRef.current = { method, headers, body };
+
+  // Manual refresh
+  const refetch = useCallback(() => {
+    setReloadKey((previous) => previous + 1);
+  }, []);
+
+  useEffect(() => {
+    if (!url || !enabled) {
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
+    const controller = new AbortController();
+    let active = true;
+    let timedOut = false;
+
+    const run = async () => {
+      setLoading(true);
+      setError(null);
+
+      if (!keepPreviousData) {
+        setData(null);
+      }
+
+      try {
+        const { method, headers, body } = optionsRef.current;
+
+        // Retry only safe/idempotent requests by default.
+        const retryAllowed =
+          ["GET", "HEAD", "OPTIONS", "PUT", "DELETE"].includes(
+            method.toUpperCase()
+          );
+
+        const retries = retryAllowed ? maxRetries : 0;
+
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          if (controller.signal.aborted) return;
+
+          let timeoutId;
+
+          try {
+            timeoutId = setTimeout(() => {
+              timedOut = true;
+              controller.abort();
+            }, timeoutMs);
+
+            const response = await fetch(url, {
+              method,
+              headers,
+              body,
+              signal: controller.signal,
+            });
+
+            clearTimeout(timeoutId);
+
+            // Retry server errors (5xx).
+            if (response.status >= 500 && response.status < 600) {
+              if (attempt < retries) {
+                await wait(
+                  getBackoffDelay(
+                    attempt,
+                    baseDelayMs,
+                    maxDelayMs
+                  ),
+                  controller.signal
+                );
+
+                continue;
+              }
+
+              throw new Error(`Server error: HTTP ${response.status}`);
+            }
+
+            if (!response.ok) {
+              throw new Error(`HTTP Error: ${response.status}`);
+            }
+
+            const result = await parseResponse(
+              response,
+              responseType
+            );
+
+            if (active && !controller.signal.aborted) {
+              setData(result);
+            }
+
+            return;
+          } finally {
+            clearTimeout(timeoutId);
+          }
+        }
+      } catch (err) {
+        if (!active) return;
+
+        if (timedOut) {
+          setError(new Error(`Request timed out after ${timeoutMs}ms`));
+        } else if (err.name !== "AbortError") {
+          setError(err);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    run();
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+
+  }, [
+    url,
+    enabled,
+    timeoutMs,
+    maxRetries,
+    baseDelayMs,
+    maxDelayMs,
+    responseType,
+    keepPreviousData,
+    requestKey,
+    reloadKey,
+  ]);
+
+  return {
+    data,
+    loading,
+    error,
+    refetch,
+  };
+}
+
+```
+
+**Important design note:** `requestKey` is an explicit trigger for changes to headers or body that should cause a new request. For example, use the search query or a token version. This avoids putting a newly created options object in the effect dependency array. Do not pass an unstable object as `requestKey`.
+
+For mutations, this hook deliberately disables automatic retries for POST and PATCH-style requests. If you need mutation retries, use an API-supported idempotency key.
+
+# **4. Real-world usage examples**
+
+## **Example 1: GET request – Fetch user details**
+
+Basic
+
+```javascript
+
+import { useFetch } from "../hooks/useFetch";
+
+function UserDetails({ userId }) {
+  const {
+    data,
+    loading,
+    error,
+    refetch
+  } = useFetch(`/api/users/${userId}`);
+
+  if (loading) return <p>Loading user...</p>;
+
+  if (error) {
+    return (
+      <div>
+        <p>{error.message}</p>
+        <button onClick={refetch}>Retry</button>
+      </div>
+    );
+  }
+
+  if (!data) return <p>User not found.</p>;
+
+  return (
+    <div>
+      <h2>{data.name}</h2>
+      <p>{data.email}</p>
+      <button onClick={refetch}>Refresh</button>
+    </div>
+  );
+}
+
+export default UserDetails;
+
+```
+
+## **Example 2: GET request – Fetch user list**
+
+List rendering
+
+```javascript
+
+function UserList() {
+  const { data, loading, error } = useFetch("/api/users");
+
+  if (loading) return <p>Loading users...</p>;
+  if (error) return <p>{error.message}</p>;
+
+  if (!Array.isArray(data) || data.length === 0) {
+    return <p>No users available.</p>;
+  }
+
+  return (
+    <ul>
+      {data.map((user) => (
+        <li key={user.id}>
+          {user.name} - {user.email}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+```
+
+## **Example 3: POST request – Create a user**
+
+POST
+
+```javascript
+
+import { useState } from "react";
+import { useFetch } from "../hooks/useFetch";
+
+function CreateUser() {
+  const [form, setForm] = useState({
+    name: "",
+    email: ""
+  });
+
+  const [requestKey, setRequestKey] = useState(0);
+
+  const {
+    data,
+    loading,
+    error
+  } = useFetch(
+    "/api/users",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(form),
+      enabled: false,
+      requestKey
+    }
+  );
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    setRequestKey((key) => key + 1);
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input
+        placeholder="Name"
+        value={form.name}
+        onChange={(e) =>
+          setForm({ ...form, name: e.target.value })
+        }
+      />
+
+      <input
+        placeholder="Email"
+        value={form.email}
+        onChange={(e) =>
+          setForm({ ...form, email: e.target.value })
+        }
+      />
+
+      <button type="submit">Create User</button>
+
+      {loading && <p>Creating...</p>}
+      {error && <p>{error.message}</p>}
+      {data && <p>User created successfully!</p>}
+    </form>
+  );
+}
+
+```
+
+*Note:* This example demonstrates request triggering, but for production mutations I would use a dedicated `useMutation` implementation (for example, TanStack Query), rather than treating a POST as ordinary query data.
+
+## **Example 4: GET request – Search with dynamic query**
+
+Real-world search
+
+Scenario: A user searches employees by name. Every new search query triggers a new API request.
+
+```javascript
+
+import { useState } from "react";
+import { useFetch } from "../hooks/useFetch";
+
+function SearchUsers() {
+  const [search, setSearch] = useState("");
+
+  const {
+    data,
+    loading,
+    error
+  } = useFetch(
+    `/api/users?search=${encodeURIComponent(search)}`,
+    {
+      enabled: search.trim().length >= 3,
+      requestKey: search,
+      keepPreviousData: true
+    }
+  );
+
+  return (
+    <div>
+      <input
+        value={search}
+        placeholder="Search users..."
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      {loading && <p>Searching...</p>}
+      {error && <p>{error.message}</p>}
+
+      {Array.isArray(data) && (
+        <ul>
+          {data.map((user) => (
+            <li key={user.id}>{user.name}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+```
+
+## **Example 5: GET request – Authorization token**
+
+Authentication
+
+Scenario: Fetch the logged-in user's profile using an authorization token.
+
+```javascript
+
+function Profile({ token }) {
+  const {
+    data,
+    loading,
+    error
+  } = useFetch("/api/profile", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    },
+    enabled: Boolean(token),
+    requestKey: token
+  });
+
+  if (loading) return <p>Loading profile...</p>;
+  if (error) return <p>{error.message}</p>;
+  if (!data) return null;
+
+  return (
+    <div>
+      <h2>{data.name}</h2>
+      <p>{data.email}</p>
+    </div>
+  );
+}
+
+```
+
+In production, avoid exposing sensitive tokens in URLs or logs. Use an appropriate secure authentication strategy, such as HttpOnly cookies where applicable.
+
+## **Example 6: Conditional API request**
+
+Dependent API calls
+
+Scenario: Fetch order details only after the user selects an order.
+
+```javascript
+
+function OrderDetails() {
+  const [orderId, setOrderId] = useState("");
+
+  const {
+    data,
+    loading,
+    error
+  } = useFetch(
+    orderId ? `/api/orders/${orderId}` : null,
+    {
+      enabled: Boolean(orderId)
+    }
+  );
+
+  return (
+    <div>
+      <select
+        value={orderId}
+        onChange={(e) => setOrderId(e.target.value)}
+      >
+        <option value="">Select order</option>
+        <option value="101">Order 101</option>
+        <option value="102">Order 102</option>
+      </select>
+
+      {loading && <p>Loading order...</p>}
+      {error && <p>{error.message}</p>}
+      {data && <p>Order: {data.orderNumber}</p>}
+    </div>
+  );
+}
+
+```
+
+## **Example 7: Fetch plain text instead of JSON**
+
+Different response types
+
+Scenario: An API returns a plain-text server message.
+
+```javascript
+
+function ServerStatus() {
+  const {
+    data,
+    loading,
+    error,
+    refetch
+  } = useFetch("/api/server/status", {
+    responseType: "text"
+  });
+
+  if (loading) return <p>Checking server...</p>;
+  if (error) return <p>{error.message}</p>;
+
+  return (
+    <div>
+      <p>Server status: {data}</p>
+      <button onClick={refetch}>Check again</button>
+    </div>
+  );
+}
+
+```
+
+## **Example 8: Refresh API data manually**
+
+Manual refetch
+
+Scenario: An administrator updates records and wants to refresh the dashboard without reloading the page.
+
+```javascript
+
+function Dashboard() {
+  const {
+    data,
+    loading,
+    error,
+    refetch
+  } = useFetch("/api/dashboard");
+
+  return (
+    <div>
+      <h2>Dashboard</h2>
+
+      <button
+        onClick={refetch}
+        disabled={loading}
+      >
+        Refresh Dashboard
+      </button>
+
+      {loading && <p>Updating dashboard...</p>}
+      {error && <p>{error.message}</p>}
+
+      {data && (
+        <div>
+          <p>Total Users: {data.totalUsers}</p>
+          <p>Total Orders: {data.totalOrders}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+```
+
+# **5. Important concepts for senior React interviews**
+
+| Feature             | Purpose                                                  |
+| ------------------- | -------------------------------------------------------- |
+| AbortController     | Cancels unnecessary requests                             |
+| useEffect           | Controls when fetching happens                           |
+| useCallback         | Keeps refetch function stable                            |
+| useRef              | Stores latest request options without triggering renders |
+| Exponential backoff | Increases retry delay                                    |
+| Random jitter       | Spreads retry requests                                   |
+| Content-Type        | Validates response format                                |
+| requestKey          | Triggers requests when external inputs change            |
+| keepPreviousData    | Retains old data during a new request                    |
+| enabled             | Controls conditional fetching                            |
+
+# **6. Important improvements to make before production**
+
+There are two corrections worth making to the examples above.
+
+**Correction 1: POST example**
+
+Change:
+
+```javascript
+enabled: false,
+requestKey
+```
+
+To:
+
+```javascript
+enabled: requestKey > 0,
+requestKey
+```
+
+Otherwise, the POST request will never execute because `enabled` remains false.
+
+**Correction 2: Timeout should cover response parsing too**
+
+In `useFetch.js`, remove the immediate `clearTimeout(timeoutId)` after `fetch()` resolves.
+
+Instead, clear the timeout before entering retry backoff:
+
+```javascript
+if (response.status >= 500 && response.status < 600) {
+  clearTimeout(timeoutId);
+
+  if (attempt < retries) {
+    await wait(
+      getBackoffDelay(attempt, baseDelayMs, maxDelayMs),
+      controller.signal
+    );
+
+    continue;
+  }
+}
+```
+
+The existing `finally` block will clear the timer after successful response parsing or an error. This ensures the timeout covers both receiving and parsing the response.
+
+# **7. Which approach should you use in real projects?**
+
+| Requirement                  | Recommended solution      |
+| ---------------------------- | ------------------------- |
+| Simple API calls             | Custom `useFetch`         |
+| Large applications           | TanStack Query            |
+| API caching                  | TanStack Query / SWR      |
+| Redux-based applications     | RTK Query                 |
+| POST, PUT, DELETE mutations  | Dedicated mutation hook   |
+| Server-side fetching         | Next.js Server Components |
+| Complex pagination           | TanStack Query            |
+| Automatic background refetch | TanStack Query            |
+
+**My recommendation:** Understand how to build `useFetch` yourself because it demonstrates advanced React knowledge. For large production applications, prefer TanStack Query rather than maintaining all this custom infrastructure yourself.
+
+# **8. More senior-level interview scenarios**
+
+Here are some practical questions based on this hook:
+
+1. What happens if two API requests execute simultaneously for different user IDs?
+2. How do you prevent an older API response from overwriting newer data?
+3. How would you implement request cancellation when a user navigates away?
+4. How would you implement API caching across multiple components?
+5. How would you prevent duplicate API calls?
+6. How would you implement pagination and infinite scrolling?
+7. How would you implement optimistic updates?
+8. How would you handle an expired authentication token?
+9. How would you prevent retrying failed POST requests from creating duplicate records?
+10. How would you handle 100 dashboard widgets making API calls simultaneously?
+
+These are particularly useful topics for a senior React developer interview.
+
+# **10 Senior React Developer Interview Questions – API Handling**
+
+These are real-world scenarios based on your `useFetch` custom hook. I'll explain each with:
+
+* Scenario
+* Problem
+* Recommended solution
+* React code example
+* Senior-level interview answer
+
+The examples use React Hooks and JavaScript.
+
+## **1. What happens if two API requests execute simultaneously for different user IDs?**
+
+**Scenario:** You have a user profile page. The user clicks User 101 and immediately clicks User 102.
+
+Two API requests are triggered:
+
+```plaintext
+Request 1 → /api/users/101
+Request 2 → /api/users/102
+```
+
+**Problem:**
+
+Suppose Request 2 completes first, followed by Request 1.
+
+Without proper handling, the UI might display User 101 even though User 102 was selected.
+
+[Secure, Compliant Digital Banking Messaging — Bird](https://images.openai.com/static-rsc-4/a-zX5p8OFXaF2yCKtTK7BhnBdD_Yjc83x8jxBRj0LzeEBi9fpBXLKuFPW4k_sqcnz1qgZakC6ai0afJsr6lNmhRzhqqQTTOIz0SJXU1sEYOuaPuKr30YbBmoqV2ditPuknRTsd-jxR7TtygFNrkJGrX9By1gERxYbqA0xXq7EaE?purpose=inline)
+
+**Solution: AbortController + useEffect cleanup**
+
+```javascript
+import { useState, useEffect } from "react";
+
+function UserProfile({ userId }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchUser() {
+      setLoading(true);
+
+      try {
+        const response = await fetch(
+          `/api/users/${userId}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch user");
+        }
+
+        const result = await response.json();
+
+        if (!controller.signal.aborted) {
+          setUser(result);
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchUser();
+
+    return () => controller.abort();
+
+  }, [userId]);
+
+  if (loading) return <p>Loading...</p>;
+
+  return <h2>{user?.name}</h2>;
+}
+```
+
+**Interview answer:**
+
+When the user ID changes, React runs the previous effect's cleanup function. AbortController cancels the previous request, ensuring that an outdated response does not update the current UI.
+
+## **2. How do you prevent an older API response from overwriting newer data?**
+
+**Scenario:** An employee search screen has a search box.
+
+The user types:
+
+```plaintext
+A → API Request 1
+An → API Request 2
+And → API Request 3
+```
+
+The third request finishes first, but the first request finishes last.
+
+**Problem:** Older search results can overwrite the latest results.
+
+**Solution 1: Request ID tracking**
+
+```javascript
+import { useEffect, useRef, useState } from "react";
+
+function EmployeeSearch({ search }) {
+  const [employees, setEmployees] = useState([]);
+  const requestId = useRef(0);
+
+  useEffect(() => {
+    const currentRequestId = ++requestId.current;
+
+    async function searchEmployees() {
+      try {
+        const response = await fetch(
+          `/api/employees?search=${encodeURIComponent(search)}`
+        );
+
+        if (!response.ok) {
+          throw new Error("API failed");
+        }
+
+        const result = await response.json();
+
+        if (currentRequestId === requestId.current) {
+          setEmployees(result);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    searchEmployees();
+
+  }, [search]);
+
+  return (
+    <ul>
+      {employees.map((employee) => (
+        <li key={employee.id}>{employee.name}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+**Solution 2:** Use AbortController to cancel previous requests.
+
+**Senior-level difference:**
+
+* AbortController cancels unnecessary network work.
+* Request ID tracking prevents stale responses from updating the UI.
+* Both can be combined for additional protection.
+
+## **3. How would you implement request cancellation when a user navigates away?**
+
+**Scenario:** A user opens a product details page. The API takes five seconds to respond. Before completion, the user navigates to another page.
+
+**Problem:** The previous request is no longer needed.
+
+**Solution: AbortController with useEffect cleanup**
+
+```javascript
+function ProductDetails({ productId }) {
+  const [product, setProduct] = useState(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchProduct = async () => {
+      try {
+        const response = await fetch(
+          `/api/products/${productId}`,
+          {
+            signal: controller.signal
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Product API failed");
+        }
+
+        const result = await response.json();
+
+        setProduct(result);
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      }
+    };
+
+    fetchProduct();
+
+    return () => {
+      controller.abort();
+    };
+
+  }, [productId]);
+
+  return <div>{product?.name}</div>;
+}
+```
+
+**Interview answer:**
+
+I use AbortController to cancel pending fetch requests during component unmounting or dependency changes. This prevents unnecessary network consumption and stale UI updates.
+
+Note: React Router loaders and TanStack Query also provide cancellation mechanisms.
+
+## **4. How would you implement API caching across multiple components?**
+
+**Scenario:** Three components need the same employee information.
+
+```plaintext
+EmployeeHeader  → /api/employees/101
+EmployeeDetails → /api/employees/101
+EmployeeSidebar → /api/employees/101
+```
+
+**Problem:** Without caching, three components might make three separate API requests.
+
+**Solution: TanStack Query**
+
+```javascript
+import {
+  useQuery
+} from "@tanstack/react-query";
+
+function useEmployee(employeeId) {
+  return useQuery({
+    queryKey: ["employee", employeeId],
+
+    queryFn: async () => {
+      const response = await fetch(
+        `/api/employees/${employeeId}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch employee");
+      }
+
+      return response.json();
+    },
+
+    staleTime: 5 * 60 * 1000
+  });
+}
+```
+
+Use the same hook in multiple components:
+
+```javascript
+function EmployeeHeader() {
+  const { data, isLoading } = useEmployee(101);
+
+  if (isLoading) return <p>Loading...</p>;
+
+  return <h2>{data.name}</h2>;
+}
+
+function EmployeeDetails() {
+  const { data } = useEmployee(101);
+
+  return <p>{data?.email}</p>;
+}
+
+function EmployeeSidebar() {
+  const { data } = useEmployee(101);
+
+  return <p>{data?.department}</p>;
+}
+```
+
+Configure the application:
+
+```javascript
+import {
+  QueryClient,
+  QueryClientProvider
+} from "@tanstack/react-query";
+
+const queryClient = new QueryClient();
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <EmployeeHeader />
+      <EmployeeDetails />
+      <EmployeeSidebar />
+    </QueryClientProvider>
+  );
+}
+```
+
+**Interview answer:**
+
+I use TanStack Query because it provides shared caching, request deduplication, stale-time management, background refetching, and cache invalidation. Components using the same query key can share cached data.
+
+## **5. How would you prevent duplicate API calls?**
+
+**Scenario:** Multiple components call the same API simultaneously, or a user clicks the Submit button multiple times.
+
+**Problem:**
+
+* Duplicate network requests.
+* Unnecessary server load.
+* Duplicate database operations.
+* Inconsistent UI states.
+
+There are two different situations to handle.
+
+**A. Duplicate GET requests – TanStack Query**
+
+```javascript
+import { useQuery } from "@tanstack/react-query";
+
+function useProducts() {
+  return useQuery({
+    queryKey: ["products"],
+
+    queryFn: async () => {
+      const response = await fetch("/api/products");
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch products");
+      }
+
+      return response.json();
+    }
+  });
+}
+```
+
+If multiple components use `useProducts()` with the same query key, TanStack Query can share the same in-flight request.
+
+**B. Duplicate POST requests – Prevent multiple submissions**
+
+```javascript
+import { useState } from "react";
+
+function CreateEmployee() {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
+    if (submitting) return;
+
+    setSubmitting(true);
+
+    try {
+      const response = await fetch("/api/employees", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: "John"
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create employee");
+      }
+
+      console.log("Employee created");
+
+    } catch (error) {
+      console.error(error);
+
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <button
+      disabled={submitting}
+      onClick={handleSubmit}
+    >
+      {submitting ? "Submitting..." : "Create Employee"}
+    </button>
+  );
+}
+```
+
+For stronger protection against rapid duplicate clicks, use a `useRef` lock because state updates are not synchronous.
+
+```javascript
+const submittingRef = useRef(false);
+
+const handleSubmit = async () => {
+  if (submittingRef.current) return;
+
+  submittingRef.current = true;
+
+  try {
+    await createEmployee();
+  } finally {
+    submittingRef.current = false;
+  }
+};
+```
+
+**Interview answer:**
+
+For GET requests, I use query caching and request deduplication. For POST requests, I prevent repeated submissions using a synchronous lock and disable the submit button. At the backend, I also use idempotency keys to prevent duplicate operations.
+
+## **6. How would you implement pagination and infinite scrolling?**
+
+**Scenario:** An employee management application contains 50,000 employee records.
+
+Loading all records at once affects performance.
+
+**Problem:**
+
+* Large API responses.
+* Slow rendering.
+* High memory consumption.
+* Poor user experience.
+
+### **A. Pagination using page and limit**
+
+```javascript
+import { useState, useEffect } from "react";
+
+function EmployeeList() {
+  const [page, setPage] = useState(1);
+  const [employees, setEmployees] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const limit = 10;
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchEmployees() {
+      setLoading(true);
+
+      try {
+        const response = await fetch(
+          `/api/employees?page=${page}&limit=${limit}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch employees");
+        }
+
+        const result = await response.json();
+
+        setEmployees(result.data);
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchEmployees();
+
+    return () => controller.abort();
+
+  }, [page]);
+
+  return (
+    <div>
+      {loading && <p>Loading...</p>}
+
+      {employees.map((employee) => (
+        <p key={employee.id}>{employee.name}</p>
+      ))}
+
+      <button
+        disabled={page === 1 || loading}
+        onClick={() => setPage((p) => p - 1)}
+      >
+        Previous
+      </button>
+
+      <span> Page {page} </span>
+
+      <button
+        disabled={loading || employees.length < limit}
+        onClick={() => setPage((p) => p + 1)}
+      >
+        Next
+      </button>
+    </div>
+  );
+}
+```
+
+### **B. Infinite scrolling using IntersectionObserver**
+
+Scenario: Load additional employees automatically when the user reaches the bottom of the list.
+
+```javascript
+import { useEffect, useRef, useState } from "react";
+
+function InfiniteEmployeeList() {
+  const [employees, setEmployees] = useState([]);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+
+  const observerRef = useRef(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadEmployees() {
+      setLoading(true);
+
+      try {
+        const response = await fetch(
+          `/api/employees?page=${page}&limit=10`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error("Failed to load employees");
+        }
+
+        const result = await response.json();
+
+        if (controller.signal.aborted) return;
+
+        setEmployees((previous) => [
+          ...previous,
+          ...result.data
+        ]);
+
+        setHasMore(result.data.length === 10);
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadEmployees();
+
+    return () => controller.abort();
+
+  }, [page]);
+
+  useEffect(() => {
+    if (loading || !hasMore) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPage((previous) => previous + 1);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    const current = observerRef.current;
+
+    if (current) observer.observe(current);
+
+    return () => observer.disconnect();
+
+  }, [loading, hasMore]);
+
+  return (
+    <div>
+      {employees.map((employee) => (
+        <p key={employee.id}>{employee.name}</p>
+      ))}
+
+      {hasMore && <div ref={observerRef} />}
+
+      {loading && <p>Loading more employees...</p>}
+
+      {!hasMore && <p>No more records.</p>}
+    </div>
+  );
+}
+```
+
+**Interview answer:**
+
+For large datasets, I prefer server-side pagination because it reduces the amount of data transferred and rendered. For social feeds or continuously loaded lists, I use infinite scrolling with IntersectionObserver. For very large lists, I also use virtualization with libraries such as React Window or TanStack Virtual.
+
+## **7. How would you implement optimistic updates?**
+
+**Scenario:** A user clicks the Like button on a social media post.
+
+Instead of waiting for the API response, the UI immediately updates the like count.
+
+[Social media app, press the button like images](https://images.openai.com/static-rsc-4/EvcVpj2YFtndEIYxUeqXrQQxFDwyN9CSlSqTNMHho_AnAmnIlB4aT8V3pCYI9NNX49aMwazKZiEbk7MQGrq0rX4petGy1wB_pkUNfa0ZKq1d10E77tXEvP4rL1m0xKWvsZ-9HQflgbBNyogCTey1Qfq-Budz8M167eW1dCTj0JRnY5X_STiONhS7hxAU2qCM?purpose=inline)
+
+**Problem:**
+
+If the API takes two seconds to respond, the user experiences unnecessary delay.
+
+**Solution: Update the UI before the API response and rollback if it fails.**
+
+Using TanStack Query:
+
+```javascript
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
+function LikePost({ post }) {
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation({
+    mutationFn: async (liked) => {
+      const response = await fetch(
+        `/api/posts/${post.id}/like`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ liked })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to update like");
+      }
+
+      return response.json();
+    },
+
+    onMutate: async (liked) => {
+      await queryClient.cancelQueries({
+        queryKey: ["posts"]
+      });
+
+      const previousPosts = queryClient.getQueryData([
+        "posts"
+      ]);
+
+      queryClient.setQueryData(["posts"], (old) =>
+        old.map((item) =>
+          item.id === post.id
+            ? {
+                ...item,
+                liked,
+                likes: item.likes + (liked ? 1 : -1)
+              }
+            : item
+        )
+      );
+
+      return { previousPosts };
+    },
+
+    onError: (_error, _liked, context) => {
+      queryClient.setQueryData(
+        ["posts"],
+        context.previousPosts
+      );
+    },
+
+    onSettled: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["posts"]
+      });
+    }
+  });
+
+  return (
+    <button
+      onClick={() => mutation.mutate(!post.liked)}
+      disabled={mutation.isPending}
+    >
+      {post.liked ? "Unlike" : "Like"}
+    </button>
+  );
+}
+```
+
+**Interview answer:**
+
+Optimistic updates improve perceived performance by updating the UI before the server confirms the operation. I save the previous cache, update it immediately, roll back on failure, and invalidate the query after completion to synchronize with the server.
+
+## **8. How would you handle an expired authentication token?**
+
+**Scenario:** A user logs into a banking application. After some time, their access token expires while they are using the application.
+
+**Problem:**
+
+The API returns:
+
+```plaintext
+401 Unauthorized
+```
+
+The application should refresh the token instead of immediately forcing the user to log in again.
+
+**Solution: Token refresh flow**
+
+```plaintext
+
+User makes API request
+        |
+        v
+API returns 401
+        |
+        v
+Check whether refresh is possible
+        |
+        v
+Call refresh-token API
+        |
+        v
+Receive new access token
+        |
+        v
+Retry original API request
+        |
+        v
+Success → Update UI
+        |
+        v
+Refresh failed → Logout user
+
+```
+
+Example:
+
+```javascript
+let refreshPromise = null;
+
+async function refreshAccessToken() {
+  if (!refreshPromise) {
+    refreshPromise = fetch("/api/auth/refresh", {
+      method: "POST",
+      credentials: "include"
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error("Session expired");
+        }
+
+        return response.json();
+      })
+      .finally(() => {
+        refreshPromise = null;
+      });
+  }
+
+  return refreshPromise;
+}
+
+async function apiFetch(url, options = {}) {
+  let response = await fetch(url, {
+    ...options,
+    credentials: "include"
+  });
+
+  if (response.status === 401) {
+    await refreshAccessToken();
+
+    response = await fetch(url, {
+      ...options,
+      credentials: "include"
+    });
+  }
+
+  return response;
+}
+```
+
+The `refreshPromise` ensures simultaneous 401 responses share one token-refresh operation instead of creating multiple refresh requests.
+
+**Important security considerations:**
+
+* Keep refresh tokens in Secure, HttpOnly, SameSite cookies where appropriate.
+* Protect cookie-authenticated requests against CSRF.
+* Avoid storing sensitive authentication tokens in localStorage.
+* Do not retry indefinitely if the refreshed token also fails.
+* Handle refresh failure by clearing the session and redirecting to login.
+
+**Interview answer:**
+
+I implement a centralized API interceptor or fetch wrapper. When a 401 occurs, I refresh the access token and retry the original request. I also use a shared refresh promise to prevent multiple simultaneous token-refresh calls.
+
+## **9. How would you prevent retrying failed POST requests from creating duplicate records?**
+
+**Scenario:** A customer clicks Pay Now. The frontend sends a payment request, but the server times out before returning a response.
+
+The customer clicks Pay Now again.
+
+**Problem:**
+
+The first request might have successfully processed the payment even though the frontend never received the response.
+
+Retrying can create duplicate payments.
+
+**Solution: Idempotency Key**
+
+Generate a unique key for each logical payment operation and send it with the request.
+
+```javascript
+async function makePayment(paymentData) {
+  const idempotencyKey = crypto.randomUUID();
+
+  const response = await fetch("/api/payments", {
+    method: "POST",
+
+    headers: {
+      "Content-Type": "application/json",
+      "Idempotency-Key": idempotencyKey
+    },
+
+    body: JSON.stringify(paymentData)
+  });
+
+  if (!response.ok) {
+    throw new Error("Payment failed");
+  }
+
+  return response.json();
+}
+```
+
+**Important:** The idempotency key must remain the same when retrying the same payment. Generate it once per payment operation, not once per network attempt.
+
+Backend responsibilities:
+
+1. Receive the idempotency key.
+2. Check whether that key was already processed.
+3. If already processed, return the previously stored result.
+4. Otherwise, process the payment.
+5. Store the result against that key atomically.
+
+**Interview answer:**
+
+I use idempotency keys to prevent duplicate operations. The frontend generates a unique key for each logical transaction, and the backend guarantees that repeated requests with the same key do not execute the operation again. I never blindly retry non-idempotent POST requests.
+
+## **10. How would you handle 100 dashboard widgets making API calls simultaneously?**
+
+Advanced senior-level scenario
+
+**Scenario:** You are developing a wealth management dashboard containing 100 widgets.
+
+Examples:
+
+* Customer portfolio
+* Investment summary
+* Account balance
+* Mutual fund performance
+* Stock market data
+* Transaction history
+* Tax reports
+* Insurance details
+* Retirement planning
+* Financial goals
+
+[Finance - Dashboard by Dipa Product for Dipa Inhouse on Dribbble](https://images.openai.com/static-rsc-4/KQetGh_ghZcoRc8MhMwp_RlE9lJRVO8QfBgzwipOeyu0aa3JWiVagY5hOKx4tpLuzFqBuMLDxtQWcQhYyNaWJDVPtad1pgAcvrcIxWBQqzDfYf4KHBRa7cpXM41Be5uFn1hJsqRKsLsqz82ss1p9BcDJp-84zZq0kwu9MLqucAc?purpose=inline)
+
+**Problem:**
+
+If all 100 components independently make API requests:
+
+* Browser network congestion.
+* Backend API overload.
+* Increased page loading time.
+* Excessive React rendering.
+* Duplicate requests.
+* Poor user experience.
+
+### **Solution 1: Use a dashboard aggregation API**
+
+Instead of calling 100 individual endpoints, ask the backend to provide a consolidated dashboard response.
+
+```javascript
+function Dashboard() {
+  const {
+    data,
+    loading,
+    error
+  } = useFetch("/api/dashboard/summary");
+
+  if (loading) return <p>Loading dashboard...</p>;
+  if (error) return <p>{error.message}</p>;
+
+  return (
+    <div>
+      <PortfolioWidget data={data.portfolio} />
+
+      <InvestmentWidget data={data.investments} />
+
+      <TransactionWidget data={data.transactions} />
+
+      <InsuranceWidget data={data.insurance} />
+    </div>
+  );
+}
+```
+
+The backend can aggregate data from multiple services and return a single response.
+
+### **Solution 2: Parallel API calls**
+
+If independent APIs are required, use `Promise.allSettled()` so one failed widget doesn't prevent other widgets from displaying.
+
+```javascript
+import { useEffect, useState } from "react";
+
+function Dashboard() {
+  const [dashboardData, setDashboardData] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchDashboard() {
+      const endpoints = [
+        "portfolio",
+        "investments",
+        "transactions",
+        "insurance"
+      ];
+
+      try {
+        const results = await Promise.allSettled(
+          endpoints.map(async (endpoint) => {
+            const response = await fetch(
+              `/api/${endpoint}`,
+              { signal: controller.signal }
+            );
+
+            if (!response.ok) {
+              throw new Error(`${endpoint} API failed`);
+            }
+
+            return response.json();
+          })
+        );
+
+        if (controller.signal.aborted) return;
+
+        const result = {};
+
+        endpoints.forEach((endpoint, index) => {
+          const item = results[index];
+
+          result[endpoint] =
+            item.status === "fulfilled"
+              ? item.value
+              : null;
+        });
+
+        setDashboardData(result);
+
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchDashboard();
+
+    return () => controller.abort();
+
+  }, []);
+
+  if (loading) return <p>Loading dashboard...</p>;
+
+  return (
+    <div>
+      {dashboardData.portfolio && (
+        <PortfolioWidget data={dashboardData.portfolio} />
+      )}
+
+      {dashboardData.investments && (
+        <InvestmentWidget data={dashboardData.investments} />
+      )}
+
+      {dashboardData.transactions && (
+        <TransactionWidget data={dashboardData.transactions} />
+      )}
+
+      {dashboardData.insurance && (
+        <InsuranceWidget data={dashboardData.insurance} />
+      )}
+    </div>
+  );
+}
+```
+
+### **Solution 3: Limit concurrent API requests**
+
+When you genuinely need many independent requests, don't start all 100 simultaneously.
+
+A simple concurrency limiter:
+
+```javascript
+async function runWithConcurrency(tasks, limit = 5) {
+  const results = new Array(tasks.length);
+  let nextIndex = 0;
+
+  async function worker() {
+    while (true) {
+      const index = nextIndex++;
+
+      if (index >= tasks.length) return;
+
+      results[index] = await tasks[index]();
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(limit, tasks.length) },
+    () => worker()
+  );
+
+  await Promise.all(workers);
+
+  return results;
+}
+```
+
+Usage:
+
+```javascript
+const tasks = endpoints.map((endpoint) => {
+  return () => fetch(`/api/${endpoint}`).then((res) => {
+    if (!res.ok) throw new Error("API failed");
+    return res.json();
+  });
+});
+
+const results = await runWithConcurrency(tasks, 5);
+```
+
+This executes at most five tasks concurrently.
+
+### **Solution 4: Use lazy loading**
+
+Load important dashboard widgets first and defer less important widgets.
+
+```javascript
+import React, { lazy, Suspense } from "react";
+
+const PortfolioWidget = lazy(
+  () => import("./PortfolioWidget")
+);
+
+const TaxWidget = lazy(
+  () => import("./TaxWidget")
+);
+
+function Dashboard() {
+  return (
+    <div>
+      <PortfolioWidget />
+
+      <Suspense fallback={<p>Loading tax widget...</p>}>
+        <TaxWidget />
+      </Suspense>
+    </div>
+  );
+}
+```
+
+For actual on-demand loading, combine lazy imports with visibility-based rendering or route-based loading.
+
+### **Solution 5: Use caching and virtualization**
+
+* TanStack Query: Shared API cache and request deduplication.
+* React.memo: Avoid unnecessary component rendering.
+* useMemo: Cache expensive calculations.
+* React.lazy: Split JavaScript bundles.
+* TanStack Virtual: Render only visible rows.
+* Debouncing: Reduce unnecessary search API calls.
+
+**Interview answer:**
+
+For a dashboard with 100 widgets, I would first evaluate whether the backend can provide an aggregation API. For independent endpoints, I would use parallel fetching with controlled concurrency, Promise.allSettled for independent failures, and TanStack Query for caching and deduplication. I would also prioritize important widgets, lazy-load less important sections, and use virtualization for large datasets.
+
+# **11. Quick senior interview revision**
+
+| No. | Interview question              | Main concept                |
+| --- | ------------------------------- | --------------------------- |
+| 1   | Simultaneous requests           | AbortController             |
+| 2   | Older response overwrites newer | Request ID / cancellation   |
+| 3   | Cancel requests on navigation   | useEffect cleanup           |
+| 4   | Cache across components         | TanStack Query              |
+| 5   | Prevent duplicate API calls     | Deduplication / idempotency |
+| 6   | Pagination and infinite scroll  | IntersectionObserver        |
+| 7   | Optimistic updates              | Cache update / rollback     |
+| 8   | Expired authentication token    | Token refresh               |
+| 9   | Duplicate POST requests         | Idempotency key             |
+| 10  | 100 dashboard API calls         | Aggregation / concurrency   |
+
+## **12. Test your senior React knowledge**
+
+Try answering these additional scenario-based questions without looking at the answers.
+
+**Practice questions**
+
+5/5 revealed
+
+**Q1. Your search API takes 3 seconds. The user types 10 characters quickly. How would you reduce unnecessary requests?**
+
+**SUGGESTED ANSWER**
+
+Use debounce, AbortController, and stale-response protection. For example, debounce the search input by 300ms and cancel the previous request.
+
+Hide answer
+
+**Q2. Two components update the same cached employee data. How do you keep them synchronized?**
+
+**SUGGESTED ANSWER**
+
+Use a shared TanStack Query cache with a common query key and invalidate or update that cache after mutations.
+
+Hide answer
+
+**Q3. Your dashboard has one API returning 500 while nine other APIs succeed. Should the entire dashboard fail?**
+
+**SUGGESTED ANSWER**
+
+No. Use Promise.allSettled or independently managed queries so successful widgets render while the failed widget displays its own error state.
+
+Hide answer
+
+**Q4. The user changes filters while an earlier API request is still running. How do you handle it?**
+
+**SUGGESTED ANSWER**
+
+Cancel the old request with AbortController or let TanStack Query manage cancellation using its AbortSignal. Ensure stale results cannot update the current view.
+
+Hide answer
+
+**Q5. A payment request times out, but the payment may have succeeded on the server. What should happen next?**
+
+**SUGGESTED ANSWER**
+
+Do not blindly send a new payment. Retry or check the transaction using the same idempotency key and let the backend return the original transaction result.
+
+Hide answer
+
+**My recommendation for your senior React interview preparation:** Focus particularly on request cancellation, race conditions, caching, optimistic updates, token refresh, and handling large dashboards. These topics demonstrate practical architecture and problem-solving skills beyond basic React Hooks.

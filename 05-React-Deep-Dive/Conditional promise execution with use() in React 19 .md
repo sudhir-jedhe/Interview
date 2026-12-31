@@ -160,3 +160,189 @@ function BadComponent({ id, shouldFetch }) {
 | **`useContext(Context)`**    | ❌ No                       | ❌ No             | ❌ No                       | ❌ No                            |
 | **`use(Context)`**           | ✅ **Yes**                  | ✅ **Yes**        | ✅ **Yes**                  | ❌ No                            |
 | **`use(Promise)`**           | ✅ **Yes**                  | ✅ **Yes**        | ✅ **Yes**                  | ✅ **Yes** (inside `<Suspense>`) |
+
+Your notes explain an important React 19 feature correctly: the use() API is an exception to the traditional Rules of Hooks. It can be called conditionally, inside loops, and after early returns.
+
+However, there are a few important corrections and senior-level nuances to make this interview-ready.
+
+1. What is use() in React 19?
+React's use() API reads a resource during rendering.
+
+It supports two important use cases:
+
+1. use(promise) — reads the result of a Promise.
+2. use(context) — reads a Context value.
+When reading a Promise:
+
+- If it is fulfilled, use() returns its resolved value.
+* If it is pending, React suspends rendering and the nearest Suspense boundary can display its fallback.
+* If it is rejected, the error is propagated to the nearest Error Boundary.
+Unlike ordinary Hooks, use() can be called conditionally.
+
+2. Your examples: what is correct?
+Example Valid? Explanation
+use(promise) inside if Yes Conditional Promise reading is supported.
+use(promise) inside switch Yes Normal JavaScript branching is allowed.
+use(promise) inside a loop Yes Unlike ordinary Hooks, use can be called in loops.
+use(promise) after an early return Yes It does not need to be called on every render.
+useState() inside if No Ordinary Hooks must follow the Rules of Hooks.
+Your first three examples are valid patterns, assuming the Promise is stable and the component is rendered under an appropriate Suspense boundary.
+2. Important missing restriction: use() cannot be inside try/catch
+Although use() can be conditional, it cannot be wrapped in a try/catch block.
+
+Incorrect:
+function UserProfile({ userPromise }) {
+  try {
+    const user = use(userPromise);
+    return <h2>{user.name}</h2>;
+  } catch (error) {
+    return <p>Something went wrong</p>;
+  }
+}
+
+Correct:
+function UserProfile({ userPromise }) {
+  const user = use(userPromise);
+
+  return <h2>{user.name}</h2>;
+}
+
+Handle pending and rejected Promises using the appropriate boundaries:
+<ErrorBoundary fallback={<p>Unable to load user.</p>}>
+  <Suspense fallback={<p>Loading user...</p>}>
+    <UserProfile userPromise={userPromise} />
+  </Suspense>
+</ErrorBoundary>
+
+* Suspense handles the pending state.
+* Error Boundary handles the rejected state.
+
+4. Promise creation: an important distinction
+Your anti-pattern is correct in principle, but the explanation needs a little precision.
+
+Consider:
+function BadComponent({ id }) {
+  const data = use(
+    fetch(`/api/users/${id}`).then(res => res.json())
+  );
+
+  return <h2>{data.name}</h2>;
+}
+
+Every render creates a new Promise. If React retries rendering because the Promise is pending, it can encounter another Promise instead of the original one.
+
+This can lead to repeated suspension and prevent the component from resolving correctly.
+
+The rule is: keep the Promise reference stable across renders.
+Option A: Create the Promise in a Server Component
+// Server Component
+export default function Page() {
+  const userPromise = fetchUser();
+
+  return <UserProfile userPromise={userPromise} />;
+}
+
+// Client Component
+'use client';
+
+import { use } from 'react';
+
+function UserProfile({ userPromise }) {
+  const user = use(userPromise);
+
+  return <h2>{user.name}</h2>;
+}
+
+This is a useful React Server Components pattern: start the request on the server and pass the Promise to a Client Component.
+Option B: Create the Promise in an event handler
+'use client';
+
+import { use, useState, Suspense } from 'react';
+
+function Comments() {
+  const [commentsPromise, setCommentsPromise] = useState(null);
+
+  function handleOpen() {
+    setCommentsPromise(fetchComments());
+  }
+
+  return (
+    <>
+      <button onClick={handleOpen}>
+        Load comments
+      </button>
+
+      {commentsPromise && (
+        <Suspense fallback={<p>Loading comments...</p>}>
+          <CommentsList promise={commentsPromise} />
+        </Suspense>
+      )}
+    </>
+  );
+}
+
+function CommentsList({ promise }) {
+  const comments = use(promise);
+
+  return comments.map(comment => (
+    <p key={comment.id}>{comment.text}</p>
+  ));
+}
+
+Here, the Promise is created in the event handler and stored in state. Its reference remains stable across subsequent renders.
+Option C: Use a server-side cache
+React.cache() can memoize data-fetching functions in Server Components.
+
+Important: React.cache() is intended for server-side use. For client-side applications, use an appropriate caching solution, such as TanStack Query or a framework-provided data cache.
+5. Corrected Rules of Hooks comparison
+API Conditional calls Loops After early return Can suspend?
+useState No No No No
+useEffect No No No No
+useMemo No No No No
+useContext No No No No
+use(Context) Yes Yes Yes No
+use(Promise) Yes Yes Yes Yes
+Remember that use() must still be called from a React component or custom Hook, and not inside a try/catch.
+6. Senior React interview questions
+These are useful scenarios to understand beyond the basic definition.
+
+Q1. What happens if a Promise passed to use() is pending?
+
+React suspends rendering of that component and shows the nearest Suspense fallback.
+
+Q2. What happens if the Promise rejects?
+
+The rejection is propagated to the nearest Error Boundary.
+
+Q3. Can we call use() inside a loop?
+
+Yes. Unlike traditional Hooks, use() can be called inside loops and conditional branches.
+
+Q4. Does use() automatically make an API request?
+
+No. It reads a Promise. The application or framework is responsible for creating and managing that Promise.
+
+Q5. Can we use use() with Context?
+
+Yes.
+const theme = use(ThemeContext);
+
+It can also be called conditionally, unlike useContext().
+
+Q6. Why shouldn't we create a Promise directly during every render?
+
+Because React may retry rendering, and each render could create a different Promise. The Promise should be cached or otherwise kept stable.
+
+Q7. Can use() replace useEffect for every API call?
+
+No. They solve different problems. use() reads a Promise during rendering; useEffect synchronizes a component with external systems after rendering.
+Final interview takeaway
+React 19 introduced the use() API, which is a special exception to the Rules of Hooks. Unlike traditional Hooks, it can be called conditionally, inside loops, and after early returns.
+
+When used with a Promise, it returns the resolved value, suspends rendering while the Promise is pending, and propagates rejected Promises to an Error Boundary.
+
+The Promise must have a stable reference across renders. We should avoid creating a new Promise during every render.
+
+It can also read Context values conditionally, making it more flexible than useContext().
+
+Most important distinction: use() is not simply another version of useEffect or useState. It is a React API for reading resources during rendering.

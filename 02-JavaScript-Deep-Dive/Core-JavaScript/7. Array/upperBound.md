@@ -91,3 +91,267 @@ console.log(upperBound(arr, 9));  // Output: 5, because there's no element great
 ### **Conclusion**
 
 This implementation provides a fast and efficient way to find the upper bound of an element in a sorted array. By using binary search, the function can handle large arrays efficiently, making it ideal for problems involving sorted data.
+
+# **Upper Bound in JavaScript – Senior Developer Interview Notes**
+
+Your implementation is correct. It uses **binary search with a half-open interval&#x20;**`[left, right)` and runs in \\(O(\log n)\\).
+
+Let's extend it with alternative approaches, related problems, and real-world interview scenarios.
+
+## **1. Core implementation**
+
+```javascript
+function upperBound(arr, x) {
+    let left = 0;
+    let right = arr.length;
+
+    while (left < right) {
+        const mid = left + Math.floor((right - left) / 2);
+
+        if (arr[mid] <= x) {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+
+    return left;
+}
+```
+
+**Why does it work?**
+
+At every iteration:
+
+- `arr[mid] <= x`: The current element cannot be the answer, so search right.
+- `arr[mid] > x`: This could be the answer, so search left for an earlier qualifying element.
+- When `left === right`, both pointers identify the first index where the value is greater than `x`.
+
+## **2. Alternative approaches**
+
+### **Approach 1: Linear search**
+
+```javascript
+function upperBoundLinear(arr, x) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] > x) {
+            return i;
+        }
+    }
+
+    return arr.length;
+}
+```
+
+- Time: \\(O(n)\\)
+- Space: \\(O(1)\\)
+- Best for small arrays or unsorted data when you need the first qualifying element in the existing order.
+
+### **Approach 2: Binary search with a candidate answer**
+
+```javascript
+function upperBoundCandidate(arr, x) {
+    let left = 0;
+    let right = arr.length - 1;
+    let answer = arr.length;
+
+    while (left <= right) {
+        const mid = Math.floor((left + right) / 2);
+
+        if (arr[mid] > x) {
+            answer = mid;
+            right = mid - 1;
+        } else {
+            left = mid + 1;
+        }
+    }
+
+    return answer;
+}
+```
+
+- Time: \\(O(\log n)\\)
+- Space: \\(O(1)\\)
+- Advantage: Explicitly maintains the best candidate found so far.
+- Difference: Uses a closed interval `[left, right]` instead of `[left, right)`.
+
+### **Approach 3: JavaScript built-in insertion-point approach**
+
+JavaScript does not provide a native `upperBound()` method for arrays. You can implement a reusable helper, as above, or use a library that provides binary-search insertion points.
+
+## **3. Upper Bound vs Lower Bound**
+
+This is a common senior-level interview question.
+
+| Operation   | Condition       | Meaning                                    |
+| ----------- | --------------- | ------------------------------------------ |
+| Lower Bound | `arr[mid] >= x` | First element greater than or equal to `x` |
+| Upper Bound | `arr[mid] > x`  | First element strictly greater than `x`    |
+
+Example:
+
+```javascript
+const arr = [1, 2, 2, 2, 3, 4];
+const x = 2;
+
+console.log(lowerBound(arr, x)); // 1
+console.log(upperBound(arr, x)); // 4
+```
+
+The number of occurrences of `x` is:
+
+```javascript
+const count = upperBound(arr, x) - lowerBound(arr, x);
+
+console.log(count); // 3
+```
+
+## **4. Real-world applications**
+
+1. **Pagination:** Find the first record with an ID greater than a cursor value.
+2. **Time-series data:** Find the first event occurring after a given timestamp.
+3. **Scheduling:** Find the first available time slot after a specified time.
+4. **Price ranges:** Find the first price strictly greater than a target price.
+5. **Leaderboard:** Find the first score above a particular score.
+
+Example: finding the first event after a timestamp.
+
+```javascript
+const events = [
+    { time: 100 },
+    { time: 200 },
+    { time: 200 },
+    { time: 300 },
+    { time: 400 }
+];
+
+function findNextEvent(events, timestamp) {
+    let left = 0;
+    let right = events.length;
+
+    while (left < right) {
+        const mid = Math.floor((left + right) / 2);
+
+        if (events[mid].time <= timestamp) {
+            left = mid + 1;
+        } else {
+            right = mid;
+        }
+    }
+
+    return events[left] ?? null;
+}
+
+console.log(findNextEvent(events, 200));
+// { time: 300 }
+```
+
+**Important:** Binary search requires the array to be sorted according to the same comparison rule used by the search.
+
+## **5. Interview questions to practice**
+
+**15 interview questions**
+
+15/15 revealed
+
+**1. What is the difference between upper bound and lower bound?**
+
+**ANSWER**
+
+Lower bound finds the first element >= x. Upper bound finds the first element > x.
+
+**2. Why do we initialize right to arr.length instead of arr.length - 1?**
+
+**ANSWER**
+
+We use a half-open interval [left, right). This allows arr.length to represent the valid insertion position when every element is <= x.
+
+**3. Why do we use left < right instead of left <= right?**
+
+**ANSWER**
+
+The half-open interval becomes empty when left === right. At that point, left is the insertion position.
+
+**4. What happens when duplicate values exist?**
+
+**ANSWER**
+
+Upper bound skips every duplicate equal to x and returns the index immediately after the last occurrence.
+
+**5. How do you count occurrences of a number?**
+
+**ANSWER**
+
+Subtract lowerBound(arr, x) from upperBound(arr, x).
+
+**6. What if the array is not sorted?**
+
+**ANSWER**
+
+Binary search is not valid. Sort a copy first, or use linear search if original order matters.
+
+**7. Can upper bound return arr.length?**
+
+**ANSWER**
+
+Yes. It returns arr.length when no element is strictly greater than x.
+
+**8. What is the space complexity?**
+
+**ANSWER**
+
+O(1) auxiliary space for the iterative implementation.
+
+**9. How would you find the first element greater than or equal to x?**
+
+**ANSWER**
+
+Implement lower bound by changing the comparison to arr[mid] < x.
+
+**10. How would you find the last element less than or equal to x?**
+
+**ANSWER**
+
+Calculate upperBound(arr, x) - 1. Check that the resulting index is non-negative.
+
+**11. How would you search objects by timestamp?**
+
+**ANSWER**
+
+Use the same algorithm but compare arr[mid].timestamp with the target timestamp. Ensure the array is sorted by timestamp.
+
+**12. Can binary search work on descending arrays?**
+
+**ANSWER**
+
+Yes, but the comparison directions must be reversed to match the descending order.
+
+**13. Why is binary search O(log n)?**
+
+**ANSWER**
+
+Each iteration reduces the remaining search interval to approximately half its previous size.
+
+**14. How would you avoid integer overflow in other languages?**
+
+**ANSWER**
+
+Calculate mid as left + floor((right - left) / 2), rather than (left + right) / 2.
+
+**15. How would you test the implementation?**
+
+**ANSWER**
+
+Test empty arrays, all duplicates, values below and above the range, exact matches, missing values, and single-element arrays.
+
+Hide all answers
+
+## **6. Complexity summary**
+
+| Approach                           | Time            | Space      |
+| ---------------------------------- | --------------- | ---------- |
+| Linear search                      | \\(O(n)\\)      | \\(O(1)\\) |
+| Binary search – half-open interval | \\(O(\log n)\\) | \\(O(1)\\) |
+| Binary search – candidate answer   | \\(O(\log n)\\) | \\(O(1)\\) |
+
+**Senior interview takeaway:** Understand the boundary condition, interval convention, duplicate handling, and the difference between `>` and `>=`. These concepts are more important than memorizing the code.

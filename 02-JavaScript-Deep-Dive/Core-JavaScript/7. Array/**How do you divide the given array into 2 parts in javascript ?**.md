@@ -98,3 +98,40 @@ console.log(arr.slice(mid));
 ```
 
 Think about how `Math.floor()` differs from `Math.ceil()` when the array has an odd number of elements.
+
+*************
+
+### **Practice question – Answer**
+
+```javascript
+const arr = [1, 2, 3, 4, 5, 6, 7];
+
+const mid = Math.floor(arr.length / 2);
+
+console.log(arr.slice(0, mid));
+console.log(arr.slice(mid));
+```
+
+**Output:**
+
+```javascript
+[1, 2, 3]
+[4, 5, 6, 7]
+```
+
+### **Why?**
+
+- `arr.length = 7`
+- `7 / 2 = 3.5`
+- `Math.floor(3.5) = 3`
+- `slice(0, 3)` returns the first 3 elements.
+- `slice(3)` returns the remaining 4 elements.
+
+### **Math.floor() vs Math.ceil()**
+
+| Method          | Middle index | First part | Second part |
+| --------------- | ------------ | ---------- | ----------- |
+| Math.floor(7/2) | 3            | 3 elements | 4 elements  |
+| Math.ceil(7/2)  | 4            | 4 elements | 3 elements  |
+
+**Senior React/JavaScript interview tip:** Remember that `slice()` does not mutate the original array, making it useful when working with React state and immutable data updates.

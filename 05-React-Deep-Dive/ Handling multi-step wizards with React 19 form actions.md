@@ -244,3 +244,113 @@ export function RegistrationWizard() {
 * **Resilient Draft State:** Moving backward and forward restores values seamlessly using `state.data` bound to each field's `defaultValue`.
 * **Isolated Step Validation:** The server action validates only the submitted step's fields, preventing premature errors for steps the user hasn't seen yet.
 * **Built-in Async Transitions:** Loading states (`useFormStatus`), disabled buttons, and validation error updates are handled inside transition boundaries without manual `isSubmitting` booleans.
+
+This is a useful React 19 interview topic: **building multi-step forms using&#x20;**`useActionState`**, Server Actions,&#x20;**`FormData`**, and step-specific validation.**
+
+Your implementation has the right basic structure, but there are several important issues a senior React developer should identify before using it in production.
+
+## **1. How the architecture works**
+
+**Step 1 – Personal Information**
+
+Full name + Email
+
+Submit FormData
+
+**Server Action**
+
+Validate → Merge → Return updated state
+
+**Step 2 – Plan Selection**
+
+Plan + Billing Period
+
+**Final Validation and Database Save**
+
+The key concept is:
+
+```javascript
+const [state, formAction, isPending] =
+  useActionState(wizardAction, initialState);
+```
+
+* `state`: latest state returned by the action.
+* `formAction`: connects the form submission to the action.
+* `isPending`: indicates that the action is pending.
+
+The accumulated `state.data` preserves information from earlier steps even though their input elements are no longer mounted.
+
+## **2. Important issues in your implementation**
+
+| Issue                                | Why it matters                                          | Improvement                                 |
+| ------------------------------------ | ------------------------------------------------------- | ------------------------------------------- |
+| No step validation on Back           | Previous navigation should not accidentally submit data | Keep Back as a separate action              |
+| Step comes from FormData             | Client can manipulate hidden fields                     | Validate the step against server-side state |
+| No billing period validation         | Unexpected values could reach the database              | Use Zod enum validation                     |
+| No final schema validation           | Earlier step validation alone is insufficient           | Validate the complete payload               |
+| No duplicate submission protection   | User may submit twice or retry after timeout            | Use an idempotency key                      |
+| Database errors expose `err.message` | May leak internal details                               | Return a safe error message                 |
+| No persistent draft                  | Refreshing can lose wizard progress                     | Persist drafts server-side when needed      |
+
+**Important:** A hidden input is not a security boundary. Never trust `step`, `plan`, user ID, or accumulated form data just because they came from your React form.
+
+Also, `useActionState` is not a database-backed persistence mechanism. Its state is useful for the current action flow, but a production wizard requiring refresh recovery should store its draft on the server.
+
+## **3. Senior-level improvement: separate validation from transitions**
+
+I would separate the architecture into four responsibilities:
+
+```plaintext
+React Form
+    |
+    v
+Server Action
+    |
+    +---- Validate request and current workflow state
+    |
+    +---- Validate active step using Zod
+    |
+    +---- Merge validated data
+    |
+    +---- Determine next permitted step
+    |
+    +---- Persist draft / final submission
+    |
+    v
+Return updated WizardState
+```
+
+For dynamic branching, use a step graph and history stack rather than relying on `currentStep + 1`. This also handles changing an earlier answer and removing obsolete branch data.
+
+## **4. Advanced real-world interview scenario**
+
+Senior React + Backend Architecture
+
+Imagine you are building a banking customer onboarding wizard.
+
+The workflow is:
+
+1. Customer selects Individual or Business.
+2. Individual customers complete personal KYC.
+3. Business customers complete company KYC and ownership details.
+4. Customer reviews and submits.
+5. KYC verification is performed by an external service.
+
+Now consider this production situation:
+
+* Customer completes Business KYC.
+* Customer navigates backward and changes Business to Individual.
+* Old company details still exist in the previous draft.
+* The browser submits the final form twice because of a network timeout.
+* The first request successfully creates the onboarding record, but its response never reaches React.
+* Meanwhile, an administrator changes the onboarding validation rules.
+
+**How would you design this wizard to prevent:**
+
+1. Stale branch data from reaching the database?
+2. Duplicate onboarding records?
+3. Submission using outdated validation rules?
+4. Incorrect success messages when the API times out?
+5. Concurrent draft updates overwriting newer customer data?
+
+Try answering this as a senior React developer. I can evaluate your architecture out of 10 and then show a production-grade solution.

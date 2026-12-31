@@ -2121,3 +2121,604 @@ const zoomVariants = {
 };
 
 ```
+
+# **Review: Complete React Layout Architecture**
+
+This is a good starting point for a documentation/dashboard application. It combines several important senior React concepts:
+
+* Nested React Router routes and dynamic breadcrumbs.
+* Loader-based data fetching.
+* Deferred data and error boundaries.
+* Hover-based route prefetching.
+* Global command palette (`Ctrl+K` / `Cmd+K`).
+* Dark mode and persistent sidebar preferences.
+* Framer Motion page transitions.
+* IntersectionObserver-based scroll spy.
+
+However, I would not call the implementation production-ready yet. There are several architectural issues, especially around loader data, prefetching, accessibility, scroll behavior and route transitions.
+
+I'll review the important ones and show how I would structure the final implementation.
+
+## **1. Recommended architecture**
+
+Separate the application shell, route configuration, navigation utilities and page-specific functionality.
+
+```plaintext
+src/
+├── app/
+│   ├── App.jsx
+│   ├── router.jsx
+│   └── providers/
+│       └── QueryProvider.jsx
+│
+├── layouts/
+│   ├── MainLayout.jsx
+│   ├── Sidebar.jsx
+│   ├── TopNavbar.jsx
+│   └── AnimatedOutlet.jsx
+│
+├── components/
+│   ├── breadcrumbs/
+│   │   ├── Breadcrumbs.jsx
+│   │   └── BreadcrumbLink.jsx
+│   ├── command-menu/
+│   │   └── CommandMenu.jsx
+│   └── table-of-contents/
+│       └── TableOfContents.jsx
+│
+├── hooks/
+│   ├── useLocalStorage.js
+│   ├── useTheme.js
+│   └── useScrollSpy.js
+│
+├── pages/
+│   ├── HomePage.jsx
+│   ├── DocsPage.jsx
+│   ├── ProjectPage.jsx
+│   └── SettingsPage.jsx
+│
+└── services/
+    └── projectService.js
+```
+
+The key principle is to keep the application shell persistent while only the route content changes.
+
+**BrowserRouter / RouterProvider**
+
+**MainLayout**
+
+**TopNavbar**
+
+Search, theme, drawer
+
+**Sidebar**
+
+Navigation links
+
+**Main Content**
+
+Breadcrumbs
+
+AnimatePresence → AnimatedOutlet
+
+Route Page → Article + Table of Contents
+
+## **2. Important corrections in your current implementation**
+
+| Area             | Problem                                                                           | Recommended correction                                      |
+| ---------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Breadcrumbs      | Formatting raw path segments doesn't support dynamic names                        | Use route `handle.crumb`                                    |
+| Loader data      | `match.data` must be interpreted as that route's loader result                    | Pass it directly to `crumb(data, params)`                   |
+| Deferred data    | A Promise cannot be displayed directly as a label                                 | Use `Await` with a deferred loader result                   |
+| Loader errors    | Failed loader data isn't guaranteed to be available to the normal route component | Use `errorElement` and a safe breadcrumb fallback           |
+| Prefetch         | Calling loaders manually bypasses Router's normal data lifecycle                  | Use React Router navigation or a shared query cache         |
+| Sidebar          | `setIsSidebarOpen(!isSidebarOpen)` can use a stale closure                        | Use functional updates                                      |
+| Theme            | Theme is applied in an effect, potentially causing a light-theme flash            | Initialize theme before the first paint                     |
+| Scroll spy       | Multiple intersecting headings can update active state unpredictably              | Select the heading nearest the observer's activation line   |
+| Command palette  | Missing focus trap, focus restoration and background interaction control          | Use a dialog implementation                                 |
+| Page transitions | Keying a fragment may not provide the intended transition boundary                | Key the actual motion element                               |
+| Scroll position  | Navigation may retain an old scroll position                                      | Explicitly reset or restore scroll based on navigation type |
+
+There is also an important version distinction: `defer()` is from the older React Router deferred-data API. For a new application, check the installed React Router version and its current loader/streaming APIs rather than assuming `defer()` is available or required.
+
+## **3. Dynamic breadcrumbs with loader data**
+
+This is the approach I recommend.
+
+### **Route configuration**
+
+```javascript
+// router.jsx
+import {
+  createBrowserRouter
+} from "react-router-dom";
+
+import { MainLayout } from "./layouts/MainLayout";
+import { ProjectPage } from "./pages/ProjectPage";
+import { projectLoader } from "./services/projectService";
+
+export const router = createBrowserRouter([
+  {
+    id: "root",
+    path: "/",
+    element: <MainLayout />,
+    handle: {
+      crumb: () => ({
+        label: "Home",
+        to: "/"
+      })
+    },
+    children: [
+      {
+        id: "projects",
+        path: "projects",
+        handle: {
+          crumb: () => ({
+            label: "Projects",
+            to: "/projects"
+          })
+        },
+        children: [
+          {
+            id: "project",
+            path: ":projectId",
+            loader: projectLoader,
+            element: <ProjectPage />,
+            handle: {
+              crumb: (data, params) => ({
+                label:
+                  data?.project?.name ??
+                  `Project ${params.projectId}`,
+                to: `/projects/${params.projectId}`
+              })
+            }
+          }
+        ]
+      }
+    ]
+  }
+]);
+```
+
+### **Loader**
+
+```javascript
+// projectService.js
+
+export async function projectLoader({ params, request }) {
+  const response = await fetch(
+    `/api/projects/${params.projectId}`,
+    { signal: request.signal }
+  );
+
+  if (!response.ok) {
+    throw new Response("Project not found", {
+      status: response.status
+    });
+  }
+
+  const project = await response.json();
+
+  return { project };
+}
+```
+
+### **Breadcrumb component**
+
+```javascript
+import {
+  Link,
+  useMatches
+} from "react-router-dom";
+
+export function Breadcrumbs() {
+  const matches = useMatches();
+
+  const crumbs = matches.flatMap((match) => {
+    const crumb = match.handle?.crumb;
+
+    if (!crumb) return [];
+
+    const result = crumb(match.data, match.params);
+
+    return [{
+      id: match.id,
+      label: result.label,
+      to: result.to ?? match.pathname
+    }];
+  });
+
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="flex items-center gap-2">
+        {crumbs.map((crumb, index) => {
+          const isLast = index === crumbs.length - 1;
+
+          return (
+            <li key={crumb.id} className="flex items-center gap-2">
+              {isLast ? (
+                <span aria-current="page">
+                  {crumb.label}
+                </span>
+              ) : (
+                <Link to={crumb.to}>
+                  {crumb.label}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+```
+
+The important detail is:
+
+```javascript
+crumb(match.data, match.params)
+```
+
+Each matched route receives its own loader data and route parameters. The project breadcrumb doesn't need to fetch the project again.
+
+## **4. Correct loader prefetching**
+
+Your manual loader invocation is the biggest architectural issue in the prefetch section.
+
+For example:
+
+```javascript
+match.route.loader({
+  params: match.params,
+  request: new Request(...)
+});
+```
+
+This does not reproduce React Router's complete navigation lifecycle. It bypasses its normal management of loader execution, navigation cancellation, revalidation, errors and data commits.
+
+### **Recommended: TanStack Query integration**
+
+Use a shared query definition.
+
+```javascript
+// projectQueries.js
+
+export const projectQuery = (projectId) => ({
+  queryKey: ["project", projectId],
+
+  queryFn: async ({ signal }) => {
+    const response = await fetch(
+      `/api/projects/${projectId}`,
+      { signal }
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load project");
+    }
+
+    return response.json();
+  },
+
+  staleTime: 30_000
+});
+```
+
+Loader:
+
+```javascript
+export const projectLoader =
+  (queryClient) =>
+  async ({ params }) => {
+    const project = await queryClient.ensureQueryData(
+      projectQuery(params.projectId)
+    );
+
+    return { project };
+  };
+```
+
+Hover-enabled breadcrumb:
+
+```javascript
+import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+
+export function ProjectBreadcrumb({ projectId, children }) {
+  const queryClient = useQueryClient();
+
+  const prefetch = () => {
+    queryClient.prefetchQuery(
+      projectQuery(projectId)
+    );
+  };
+
+  return (
+    <Link
+      to={`/projects/${projectId}`}
+      onMouseEnter={prefetch}
+      onFocus={prefetch}
+    >
+      {children}
+    </Link>
+  );
+}
+```
+
+This gives you:
+
+* Shared cache between loaders and components.
+* Request deduplication for matching query keys.
+* Configurable stale time.
+* Cancellation support through the query function's signal.
+* Reuse of already-fetched data.
+
+One important distinction: TanStack Query's cache is the source of prefetched server data here; React Router still controls navigation and route matching.
+
+For routes that don't use a query cache, a Router-aware prefetch strategy is preferable to manually invoking route loaders.
+
+## **5. Production-ready sidebar persistence**
+
+Your custom storage hook needs a few improvements:
+
+* Functional state updates.
+* SSR protection.
+* Safe parsing.
+* Storage write error handling.
+* Cross-tab synchronization if multiple tabs should share the preference.
+
+A simple version:
+
+```javascript
+import { useState, useEffect } from "react";
+
+export function useLocalStorage(key, initialValue) {
+  const [value, setValue] = useState(() => {
+    if (typeof window === "undefined") {
+      return initialValue;
+    }
+
+    try {
+      const stored = localStorage.getItem(key);
+
+      return stored === null
+        ? initialValue
+        : JSON.parse(stored);
+    } catch {
+      return initialValue;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        key,
+        JSON.stringify(value)
+      );
+    } catch {
+      // Storage may be unavailable or full.
+    }
+  }, [key, value]);
+
+  useEffect(() => {
+    const handleStorage = (event) => {
+      if (event.key !== key) return;
+
+      try {
+        setValue(
+          event.newValue === null
+            ? initialValue
+            : JSON.parse(event.newValue)
+        );
+      } catch {
+        setValue(initialValue);
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, [key, initialValue]);
+
+  return [value, setValue];
+}
+```
+
+Use it like this:
+
+```javascript
+const [isSidebarOpen, setIsSidebarOpen] =
+  useLocalStorage("sidebar_open", true);
+
+<button
+  onClick={() => setIsSidebarOpen(prev => !prev)}
+  aria-expanded={isSidebarOpen}
+  aria-controls="app-sidebar"
+>
+  Toggle sidebar
+</button>
+```
+
+For an application with SSR, consider whether the initial server-rendered value must match the stored browser preference. A post-hydration read can otherwise cause a visual change.
+
+## **6. Scroll spy: improve IntersectionObserver**
+
+Your current implementation has a subtle problem:
+
+```javascript
+entries.forEach((entry) => {
+  if (entry.isIntersecting) {
+    setActiveId(entry.target.id);
+  }
+});
+```
+
+Multiple headings can intersect during one observer callback. The last entry processed isn't necessarily the heading closest to the top of the reading area.
+
+A better approach is to track visible headings and select the one nearest the activation line.
+
+```javascript
+import { useEffect, useState } from "react";
+
+export function useScrollSpy(sections, containerRef) {
+  const [activeId, setActiveId] = useState("");
+
+  useEffect(() => {
+    const root = containerRef.current;
+    const visible = new Map();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visible.set(entry.target.id, entry.boundingClientRect.top);
+          } else {
+            visible.delete(entry.target.id);
+          }
+        });
+
+        const candidates = [...visible.entries()]
+          .sort((a, b) => a[1] - b[1]);
+
+        if (candidates.length > 0) {
+          setActiveId(candidates[0][0]);
+        }
+      },
+      {
+        root,
+        rootMargin: "-10% 0px -75% 0px",
+        threshold: 0
+      }
+    );
+
+    sections.forEach(({ id }) => {
+      const element = document.getElementById(id);
+
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [sections, containerRef]);
+
+  return activeId;
+}
+```
+
+This is still a simplified scroll-spy strategy. For a robust documentation page, also handle the initial active heading, the situation where no headings intersect, and the final section near the bottom of the scroll container.
+
+Also, keep the `sections` array stable with `useMemo` or define it outside the component. Otherwise, the observer effect may repeatedly disconnect and reconnect.
+
+## **7. Command palette: production accessibility**
+
+Your current `CommandMenu` is a good prototype, but it is missing some important behaviors.
+
+| Feature          | Current implementation | Production requirement                                               |
+| ---------------- | ---------------------- | -------------------------------------------------------------------- |
+| Cmd/Ctrl+K       | Yes                    | Ignore shortcut when appropriate, such as composing text with an IME |
+| Focus input      | Timeout                | Focus after dialog is mounted                                        |
+| Escape           | Yes                    | Restore focus to trigger                                             |
+| Arrow navigation | Yes                    | Keep selected result in view                                         |
+| Tab behavior     | Incomplete             | Contain focus inside modal                                           |
+| Background       | Clickable backdrop     | Prevent background interaction                                       |
+| Screen readers   | Incomplete             | Dialog name, description and result announcements                    |
+| Empty results    | Yes                    | Reset active index safely                                            |
+| Dynamic results  | Local array            | Support async search, loading and errors                             |
+
+For a production application, I recommend using an accessible dialog primitive rather than implementing all focus-management behavior yourself.
+
+Also, this expression is unsafe during server rendering:
+
+```javascript
+navigator.platform
+```
+
+Prefer feature detection after mounting, or use a server-safe shortcut label with a client-side update.
+
+## **8. Framer Motion route transitions**
+
+Your original implementation keys a fragment:
+
+```javascript
+<React.Fragment key={location.pathname}>
+  <AnimatedPage>{outlet}</AnimatedPage>
+</React.Fragment>
+```
+
+This can work in some arrangements, but it is clearer to key the actual motion element that owns the enter and exit animation.
+
+### **Improved&#x20;**`AnimatedOutlet.jsx`
+
+```javascript
+import { useLocation, useOutlet } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+
+export function AnimatedOutlet() {
+  const location = useLocation();
+  const outlet = useOutlet();
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -10 }}
+        transition={{ duration: 0.2, ease: "easeInOut" }}
+        className="w-full"
+      >
+        {outlet}
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+```
+
+### **Important production considerations**
+
+1. `mode="wait"` delays the entering page until the exiting page finishes. This is visually clean, but navigation feels slower if the exit animation is long.
+2. Keying by `pathname` triggers a transition for every pathname change. Query-string changes won't trigger it. Choose the key based on which navigation changes should animate.
+3. Persistent layouts should remain outside `AnimatePresence`; animate only the route content.
+4. Reset the scroll position intentionally when changing pages.
+5. Respect `prefers-reduced-motion`. Avoid forced movement for users who request reduced motion.
+6. Be careful with nested routes: keying an entire outlet can remount child content and reset local state.
+
+For a documentation application, I would use a short fade transition rather than a large slide or scale animation.
+
+## **9. Additional senior-level scenarios**
+
+These are useful questions to practise after implementing the architecture.
+
+| #   | Scenario                                                              | What the interviewer expects                             |
+| --- | --------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1   | User navigates to another route while the previous loader is running. | Abort signals and stale-result handling.                 |
+| 2   | User hovers over 10 breadcrumbs quickly.                              | Prefetch throttling, deduplication and cache management. |
+| 3   | Project name changes on the server.                                   | Loader revalidation and query invalidation.              |
+| 4   | User opens the application in two tabs and changes the theme.         | Cross-tab storage synchronization.                       |
+| 5   | A heading is removed dynamically.                                     | Observer cleanup and active-section reconciliation.      |
+| 6   | Search results return after the modal is closed.                      | Request cancellation or stale-request protection.        |
+| 7   | User presses Ctrl+K while editing a text field.                       | Keyboard shortcut policy and event handling.             |
+| 8   | Route animation runs while a loader fails.                            | Error boundary placement and transition behavior.        |
+| 9   | User prefers reduced motion.                                          | Accessible animation alternatives.                       |
+| 10  | User refreshes `/projects/42/settings`.                               | Server fallback configuration and direct-route support.  |
+| 11  | User presses Back after scrolling.                                    | Scroll restoration policy.                               |
+| 12  | A dynamic breadcrumb has no loader data.                              | Safe route-param fallback.                               |
+
+## **10. Final interview-ready architecture explanation**
+
+If an interviewer asks you to design this layout, you could answer:
+
+> I would build the application around a persistent layout using React Router's nested routes and Outlet.
+>
+> The top navigation and sidebar remain mounted while the central route content changes. I would use route handles and `useMatches()` to generate breadcrumbs, with loader data supplying dynamic titles instead of relying on URL segments.
+>
+> For server data, I would integrate a query cache such as TanStack Query with React Router loaders. This lets me prefetch data on breadcrumb hover and reuse cached responses during navigation.
+>
+> The documentation page would use IntersectionObserver for scroll tracking and a table of contents for section navigation. The command palette would support global keyboard shortcuts with proper dialog accessibility.
+>
+> I would persist user preferences such as theme and sidebar visibility, use Framer Motion for subtle route transitions, and respect reduced-motion preferences.
+>
+> Finally, I would handle loader failures with route error boundaries, cancellation with AbortSignals, and navigation-related scroll restoration explicitly.
+
+**My recommendation:** Build the application shell first, then add route loaders and breadcrumbs, followed by the command palette, scroll spy, persistence and animations. That order keeps the architecture understandable and makes each feature independently testable.
