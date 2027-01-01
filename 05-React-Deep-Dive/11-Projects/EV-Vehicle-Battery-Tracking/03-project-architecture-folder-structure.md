@@ -1,3 +1,5 @@
+# Project Architecture & Folder Structure
+
 Here is a production-grade, full-featured **EV Vehicle & Battery Fleet IoT Tracking Admin Portal** (**Spiro IoTHub**) built from scratch with **React 18/19**, modular custom hooks, an in-memory Axios mock API adapter layer, SVG charts/gauges, interactive maps, RBAC authentication/authorization, breadcrumbs, dense searchable/sortable tables, tabs, and drawer controls.
 
 ---

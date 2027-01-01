@@ -1,3 +1,5 @@
+# Method 4: Handling Errors with useOptimistic (Auto-Rollback)
+
 ## Method 4: Handling Errors with `useOptimistic` (Auto-Rollback)
 
 When performing optimistic UI updates via `useOptimistic`, if the underlying async action throws an error, **React automatically rolls back the optimistic UI state** to match the server state.

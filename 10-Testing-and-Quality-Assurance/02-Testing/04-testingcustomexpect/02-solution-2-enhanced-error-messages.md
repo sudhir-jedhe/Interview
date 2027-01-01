@@ -1,3 +1,5 @@
+# Solution 2: Enhanced Error Messages
+
 ### **Solution 2: Enhanced Error Messages**
 
 ```javascript

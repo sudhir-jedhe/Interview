@@ -1,3 +1,5 @@
+# Question 7: What are props in React?
+
 ### Question 7: What are props in React?
 
 - **Category:** Concept | **Level:** Beginner

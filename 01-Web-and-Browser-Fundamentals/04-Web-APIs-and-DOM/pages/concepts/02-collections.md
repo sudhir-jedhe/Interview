@@ -1,3 +1,5 @@
+# Show the different ways of creating an array
+
 ### 1. Show the different ways of creating an array
 
 - Arrays are the collection of values in javascript. Array is a special type of object in JavaScript

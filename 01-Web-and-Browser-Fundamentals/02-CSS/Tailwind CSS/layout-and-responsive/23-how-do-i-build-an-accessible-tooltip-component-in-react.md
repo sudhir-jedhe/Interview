@@ -1,3 +1,5 @@
+# Step 1: Install Dependencies
+
 To build a conditional tooltip that only activates when text is truncated by `line-clamp` (or `truncate`), compare the element's actual layout bounds (`clientWidth`, `clientHeight`) against its scrollable content dimensions (`scrollWidth`, `scrollHeight`) using a `ResizeObserver`.
 
 ---

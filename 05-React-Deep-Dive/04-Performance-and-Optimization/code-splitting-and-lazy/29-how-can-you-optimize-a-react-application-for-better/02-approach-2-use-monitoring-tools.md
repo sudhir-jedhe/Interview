@@ -1,3 +1,5 @@
+# Approach 2: Use monitoring tools
+
 ### **Approach 2: Use monitoring tools**
 
 | Tool                      | Purpose                                       |

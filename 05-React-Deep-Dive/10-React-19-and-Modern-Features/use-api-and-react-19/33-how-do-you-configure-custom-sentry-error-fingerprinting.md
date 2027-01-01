@@ -1,3 +1,5 @@
+# Configure Source Map Generation & Uploads
+
 In production, React 19 component stacks can become heavily minified, causing generic errors (like minified invariant codes or generic `TypeError` exceptions) to group into a single misleading Sentry issue.
 
 To resolve this, you must configure **automated Source Map uploads** (via Vite, Webpack, or Next.js plugins) and implement **custom fingerprinting via `beforeSend**`using React 19's`componentStack`.

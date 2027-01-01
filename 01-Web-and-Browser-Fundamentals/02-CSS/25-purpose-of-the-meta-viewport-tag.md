@@ -1,3 +1,5 @@
+# Purpose of the Meta Viewport Tag
+
 The **meta viewport tag** plays a crucial role in **responsive web design**, ensuring that web pages are displayed correctly across various screen sizes and devices, particularly on mobile devices.
 
 Here’s a detailed breakdown of its purpose and how it works:

@@ -1,3 +1,5 @@
+# How do __dirname, __filename, and import.meta work in ESM vs CommonJS?
+
 ### 22. How do `__dirname`, `__filename`, and `import.meta` work in ESM vs CommonJS?
 
 **Deep Dive:**

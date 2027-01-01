@@ -1,3 +1,5 @@
+# Method 1: Named Prop Slots (Simple & Standard)
+
 ### Method 1: Named Prop Slots (Simple & Standard)
 
 The simplest way to implement slots in React is by defining props that accept `React.ReactNode`.

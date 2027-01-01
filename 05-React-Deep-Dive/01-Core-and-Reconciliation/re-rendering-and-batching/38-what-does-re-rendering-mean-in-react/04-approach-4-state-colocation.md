@@ -1,3 +1,5 @@
+# Approach 4: State colocation
+
 ### **Approach 4: State colocation**
 
 Keep state close to the component that needs it.

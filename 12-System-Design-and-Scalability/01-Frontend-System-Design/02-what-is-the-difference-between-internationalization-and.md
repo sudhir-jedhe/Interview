@@ -1,3 +1,5 @@
+# Internationalization (i18n)
+
 **Internationalization (i18n)** and **Localization (l10n)** are two important concepts used to build applications that support users from different countries, languages, and cultures.
 
 ## **1. Internationalization (i18n)**

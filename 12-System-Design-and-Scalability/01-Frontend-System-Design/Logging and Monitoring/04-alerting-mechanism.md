@@ -1,3 +1,5 @@
+# The Front-End Alerting Architecture
+
 In **Front-End System Design**, an **Alerting Mechanism** is an automated monitoring pipeline that continuously evaluates client-side telemetry streams (errors, Core Web Vitals, API failure rates, and synthetic journey results) against predefined thresholds or statistical anomalies.
 
 When a regression or outage occurs, the alerting mechanism triggers **timely, actionable notifications** to on-call engineering teams via channels like Slack, PagerDuty, Datadog, or email—enabling fast incident resolution before widespread user disruption occurs.

@@ -1,3 +1,5 @@
+# How would you set up a CI/CD pipeline for a Node.js application?
+
 ### 69. How would you set up a CI/CD pipeline for a Node.js application?
 
 A standard GitHub Actions pipeline executes sequential stages:

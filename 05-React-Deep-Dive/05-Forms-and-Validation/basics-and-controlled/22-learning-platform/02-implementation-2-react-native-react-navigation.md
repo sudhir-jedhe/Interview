@@ -1,3 +1,5 @@
+# Implementation 2: React Native & React Navigation
+
 ### Implementation 2: React Native & React Navigation
 
 If building a cross-platform mobile/tablet version using `@react-navigation`:

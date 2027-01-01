@@ -1,3 +1,5 @@
+# Method 1: The Native Class Component (Standard React)
+
 ### Method 1: The Native Class Component (Standard React)
 
 Because React does not currently have a Hook equivalent for `componentDidCatch`, native Error Boundaries **must** be written as Class Components.

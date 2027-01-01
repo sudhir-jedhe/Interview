@@ -1,3 +1,5 @@
+# Widget Attributes
+
 **ARIA (Accessible Rich Internet Applications)** is a set of roles, states, and properties defined by the W3C to make web content and dynamic user interface controls accessible to assistive technologies like screen readers.
 
 While **roles** define what an element is (e.g., `role="button"`), **ARIA attributes** (states and properties) describe its status, relationships, and characteristics.

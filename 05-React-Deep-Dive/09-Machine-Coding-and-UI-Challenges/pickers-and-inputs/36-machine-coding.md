@@ -1,3 +1,5 @@
+# Machine Coding
+
 Here is the updated, single-file **HTML/CSS/JS** app combining all 8 machine coding challenges in a clean tabbed interface. Save it as `index.html` and open it directly in your browser.
 
 ```html

@@ -1,3 +1,5 @@
+# Approach 2: Forward the error to an Error Boundary
+
 ### **Approach 2: Forward the error to an Error Boundary**
 
 ```js

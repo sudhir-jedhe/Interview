@@ -1,3 +1,5 @@
+# Key Concepts in Heap Snapshots
+
 Finding and fixing memory leaks—especially **detached DOM nodes**—is one of the most impactful performance optimizations for single-page applications (SPAs).
 
 A **detached DOM node** occurs when an HTML element is removed from the visible DOM tree, but a JavaScript variable, event listener, timer, or closure still retains a reference to it. Because the garbage collector (GC) sees a reachable reference, it cannot free the node—nor can it free any of the node's children or attached data.

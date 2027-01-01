@@ -1,3 +1,5 @@
+# The HTML & CSS Setup
+
 Browsers download a CSS `background-image` the moment a selector containing `url(...)` matches an element in the DOM. To lazy load background images, keep the `url(...)` out of the default stylesheet and apply it via a CSS modifier class or inline style only when the element enters the viewport via `IntersectionObserver`.
 
 ---

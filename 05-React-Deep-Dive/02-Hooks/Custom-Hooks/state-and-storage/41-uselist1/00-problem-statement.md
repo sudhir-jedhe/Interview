@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useList` matching your specification, providing clean, immutable mutations for collections where each item has a unique string `id`.
 
 ---

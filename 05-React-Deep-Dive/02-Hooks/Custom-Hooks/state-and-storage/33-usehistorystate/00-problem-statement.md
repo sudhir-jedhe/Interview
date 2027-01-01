@@ -1,3 +1,5 @@
+# Implementation
+
 `useHistoryState` (from `@uidotdev/usehooks`) is a custom React hook that wraps a state value with undo, redo, and reset capabilities. It maintains three internal slices—`past`, `present`, and `future`—inside a `useReducer`, returning `{ state, set, undo, redo, clear, canUndo, canRedo }`.
 
 ### Implementation

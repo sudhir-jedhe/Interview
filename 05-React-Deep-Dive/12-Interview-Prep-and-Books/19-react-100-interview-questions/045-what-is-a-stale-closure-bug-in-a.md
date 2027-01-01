@@ -1,3 +1,5 @@
+# Question 45: What is a stale closure bug in a React Effect, and how would you fix it?
+
 ### Question 45: What is a stale closure bug in a React Effect, and how would you fix it?
 
 - **Category:** Scenario | **Level:** Intermediate

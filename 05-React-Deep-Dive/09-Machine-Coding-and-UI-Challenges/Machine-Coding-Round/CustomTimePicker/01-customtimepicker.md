@@ -1164,10 +1164,10 @@ outline-offset:
 2px;
 
 }
+```
 
 This aligns with accessibility practices that emphasise keyboard navigation, focus handling, ARIA attributes and operable interfaces.
 
 Senior React Interview Answer
 
 For holiday tooltips, I follow the ARIA Tooltip pattern by connecting the tooltip to the date cell with aria-describedby and using role="tooltip" on the popup. The tooltip opens on hover and keyboard focus, closes on blur or Escape, and remains accessible to screen readers. For a custom TimePicker, I model the input as a combobox with a listbox popup, expose validation through aria-invalid, and announce errors through role="alert". Responsive tooltip design uses viewport-aware widths, proper layering, focus indicators, and mobile-friendly positioning to avoid clipping and overflow.
-```

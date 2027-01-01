@@ -1,3 +1,5 @@
+# What is Critical Rendering Path (CRP)?
+
 ## **What is Critical Rendering Path (CRP)?**
 
 **Critical Rendering Path** is the sequence of steps the browser performs to convert HTML, CSS, and JavaScript into visible pixels on the screen.

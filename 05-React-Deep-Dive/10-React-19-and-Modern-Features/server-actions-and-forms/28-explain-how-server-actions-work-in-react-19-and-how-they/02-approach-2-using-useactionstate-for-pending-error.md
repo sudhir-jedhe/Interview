@@ -1,3 +1,5 @@
+# Approach 2: Using useActionState for Pending & Error States
+
 ### Approach 2: Using `useActionState` for Pending & Error States
 
 When you need to track loading state or capture error messages returned by the server, pair the action with React 19's **`useActionState`**:

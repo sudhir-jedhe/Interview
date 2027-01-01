@@ -1,3 +1,5 @@
+# The Implementation
+
 Here is the standard, production-ready way to fetch data on component mount and continuously poll it every 10 seconds using React hooks (`useState` and `useEffect`).
 
 ---

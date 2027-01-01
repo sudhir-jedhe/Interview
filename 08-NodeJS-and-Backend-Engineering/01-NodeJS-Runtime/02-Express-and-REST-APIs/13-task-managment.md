@@ -1,3 +1,5 @@
+# Key Considerations
+
 Designing a RESTful API for a task management app involves creating endpoints that represent the tasks and their relationships to other resources, such as users, projects, or categories. The API should follow the principles of REST (Representational State Transfer) and be designed to be scalable, easy to maintain, and simple to understand.
 
 ### Key Considerations

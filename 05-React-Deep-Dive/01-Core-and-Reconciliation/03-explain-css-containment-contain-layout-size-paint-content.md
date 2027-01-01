@@ -1,3 +1,5 @@
+# The 4 Core Containment Types
+
 **CSS Containment** allows developers to explicitly tell the browser engine: *"Treat this subtree as an isolated island from the rest of the document."*
 
 By default, DOM elements are deeply coupled to their surroundings—a layout change in a small card can invalidate parent and sibling geometries. The `contain` property sets rendering boundaries so the engine can skip calculation work outside (or inside) that subtree.

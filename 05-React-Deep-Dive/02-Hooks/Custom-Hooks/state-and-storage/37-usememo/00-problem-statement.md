@@ -1,3 +1,5 @@
+# Syntax
+
 **`useMemo`** is a built-in React Hook that **caches (memoizes) the calculated result of a function** between component re-renders.
 
 While `useCallback` caches a _function instance_, `useMemo` caches the _return value_ of a function calculation.

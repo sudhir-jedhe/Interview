@@ -1,3 +1,5 @@
+# Advanced Routing Mechanics, Parameter Validation & ReDoS Protection
+
 ### 44. Advanced Routing Mechanics, Parameter Validation & ReDoS Protection
 
 **Deep Dive:**

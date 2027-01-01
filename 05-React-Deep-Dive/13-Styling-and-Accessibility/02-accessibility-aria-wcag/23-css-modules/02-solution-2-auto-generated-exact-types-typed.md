@@ -1,3 +1,5 @@
+# Solution 2: Auto-Generated Exact Types (typed-css-modules)
+
 ### Solution 2: Auto-Generated Exact Types (`typed-css-modules`)
 
 For strict autocompletion of exact class names, use `typed-css-modules` or Vite plugins like `vite-plugin-typescript-transform`:

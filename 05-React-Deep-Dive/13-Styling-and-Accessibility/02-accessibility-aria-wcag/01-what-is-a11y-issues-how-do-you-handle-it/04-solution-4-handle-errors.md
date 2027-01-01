@@ -1,3 +1,5 @@
+# Solution 4: Handle errors
+
 ### **Solution 4: Handle errors**
 
 ```javascript

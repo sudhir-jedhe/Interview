@@ -1,3 +1,5 @@
+# useState
+
 In React, both `useState` and `useReducer` are hooks used to manage state within a functional component. However, they serve different purposes and are typically used in different scenarios. Here's a breakdown of the differences, when to use each, and the advantages and disadvantages of each:
 
 ### `useState`

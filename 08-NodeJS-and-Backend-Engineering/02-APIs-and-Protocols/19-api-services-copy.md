@@ -1,3 +1,5 @@
+# Project Structure
+
 Here is the complete, self-contained implementation of the **Enterprise React API Service Architecture** reconstructed from scratch. It integrates:
 
 - **Centralized Axios API Client** with request/response interceptors.

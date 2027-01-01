@@ -1,6 +1,6 @@
 # Searchable Index: 03-TypeScript-Mastery
 
-> Auto-generated from real repository files. **Total notes:** `477` · **With code examples:** `396` (83.0%)  
+> Auto-generated from real repository files. **Total notes:** `477` · **With code examples:** `399` (83.6%)  
 > Tip: Press `Cmd+F` / `Ctrl+F` to jump straight to any concept or code example, or return to [Track README](README.md) · [Master README](../README.md) · [Interview Hub](../14-Interview-Preparation-and-Mastery/00-INTERVIEW-HUB.md).
 
 ## Module Overview
@@ -10,7 +10,7 @@
 | (root) | 1 | 1 | 100% |
 | [01-Advanced-TypeScript](01-Advanced-TypeScript/README.md) | 1 | 0 | 0% |
 | [02-TypeScript-Interview-Mastery](02-TypeScript-Interview-Mastery/README.md) | 447 | 372 | 83% |
-| [03-Core-Notes](03-Core-Notes/README.md) | 23 | 19 | 83% |
+| [03-Core-Notes](03-Core-Notes/README.md) | 23 | 22 | 96% |
 | [04-Interview-and-PDFs](04-Interview-and-PDFs/README.md) | 5 | 4 | 80% |
 
 ## All Notes
@@ -458,7 +458,7 @@
 | `02-TypeScript-Interview-Mastery` | [06-generic-list-usage.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/snippets/06-generic-list-usage.md) | ✅ | 30 | Using a generic List component with inferred item type |
 | `02-TypeScript-Interview-Mastery` | [07-context-with-hook-guard.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/snippets/07-context-with-hook-guard.md) | ✅ | 18 | Context typed as T / undefined, guarded by a custom hook |
 | `02-TypeScript-Interview-Mastery` | [01-typing-component-props.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/theory/01-typing-component-props.md) | ✅ | 101 | Typing Function Component Props |
-| `02-TypeScript-Interview-Mastery` | [02-typing-usestate.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/theory/02-typing-usestate.md) | ✅ | 77 | Typing useState |
+| `02-TypeScript-Interview-Mastery` | [02-typing-usestate.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/theory/02-typing-usestate.md) | ✅ | 78 | Typing useState |
 | `02-TypeScript-Interview-Mastery` | [03-typing-event-handlers.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/theory/03-typing-event-handlers.md) | ✅ | 86 | Typing Event Handlers |
 | `02-TypeScript-Interview-Mastery` | [04-typing-useref.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/theory/04-typing-useref.md) | ✅ | 81 | Typing useRef: DOM Nodes vs. Mutable Values |
 | `02-TypeScript-Interview-Mastery` | [05-typing-custom-hooks.md](02-TypeScript-Interview-Mastery/14-typescript-with-react/theory/05-typing-custom-hooks.md) | ✅ | 80 | Typing Custom Hooks: Tuple vs. Object Returns |
@@ -466,31 +466,31 @@
 | `02-TypeScript-Interview-Mastery` | [README.md](02-TypeScript-Interview-Mastery/README.md) | — | 29 | TypeScript Interview Mastery |
 | `02-TypeScript-Interview-Mastery` | [SOURCE-MAP.md](02-TypeScript-Interview-Mastery/SOURCE-MAP.md) | — | 32 | Source Map — js_polyfills/Typescript → this repo |
 | `02-TypeScript-Interview-Mastery` | [STUDY-PLAN.md](02-TypeScript-Interview-Mastery/STUDY-PLAN.md) | — | 38 | Suggested Study Plan |
-| `03-Core-Notes` | [01-ts-basic.md](03-Core-Notes/01-ts-basic.md) | ✅ | 186 | 1. Static Type-Checking |
-| `03-Core-Notes` | [02-enum.md](03-Core-Notes/02-enum.md) | — | 0 | *(empty file)* |
-| `03-Core-Notes` | [03-generics.md](03-Core-Notes/03-generics.md) | — | 0 | *(empty file)* |
-| `03-Core-Notes` | [04-interface.md](03-Core-Notes/04-interface.md) | — | 0 | *(empty file)* |
-| `03-Core-Notes` | [05-tsenum.md](03-Core-Notes/05-tsenum.md) | ✅ | 71 | 1. When You Need Predictability |
-| `03-Core-Notes` | [06-typescript-types-vs-interface.md](03-Core-Notes/06-typescript-types-vs-interface.md) | ✅ | 148 | 1. Basic Syntax: |
-| `03-Core-Notes` | [07-ts-tuple.md](03-Core-Notes/07-ts-tuple.md) | ✅ | 123 | 1. What are tuples? |
-| `03-Core-Notes` | [08-how-do-you-properly-configure-no-unused-vars-and-no-undef.md](03-Core-Notes/08-how-do-you-properly-configure-no-unused-vars-and-no-undef.md) | ✅ | 143 | Recommended Setup |
-| `03-Core-Notes` | [09-how-do-you-migrate-a-typescript-project-from-legacy.md](03-Core-Notes/09-how-do-you-migrate-a-typescript-project-from-legacy.md) | ✅ | 190 | 1. Update Dependencies |
-| `03-Core-Notes` | [10-typescript-ambient.md](03-Core-Notes/10-typescript-ambient.md) | ✅ | 102 | Ambient Declarations |
-| `03-Core-Notes` | [11-typescript-generics.md](03-Core-Notes/11-typescript-generics.md) | ✅ | 179 | Generic Types in TypeScript |
-| `03-Core-Notes` | [12-typescript-never-any-unknow.md](03-Core-Notes/12-typescript-never-any-unknow.md) | ✅ | 88 | 1. any Type |
-| `03-Core-Notes` | [13-typescript-access-modifier.md](03-Core-Notes/13-typescript-access-modifier.md) | ✅ | 233 | Access Modifiers in TypeScript |
-| `03-Core-Notes` | [14-typescript-advanced-types.md](03-Core-Notes/14-typescript-advanced-types.md) | ✅ | 380 | 1. Generics - Types that Take Parameters |
-| `03-Core-Notes` | [15-typescript-vs-javascript.md](03-Core-Notes/15-typescript-vs-javascript.md) | ✅ | 163 | TypeScript vs JavaScript: Key Differences |
-| `03-Core-Notes` | [16-how-do-i-write-a-parser-in-typescript-to-convert-vtt-and.md](03-Core-Notes/16-how-do-i-write-a-parser-in-typescript-to-convert-vtt-and.md) | ✅ | 353 | Step 1: Define the TypeScript Interfaces |
-| `03-Core-Notes` | [17-how-do-i-modify-the-typescript-token-generator-to-export.md](03-Core-Notes/17-how-do-i-modify-the-typescript-token-generator-to-export.md) | ✅ | 308 | Step 1: Extended TypeScript Generator (scripts/generate-tokens-studio.ts) |
-| `03-Core-Notes` | [18-group-array-of-objects-by-multiple-keys-ts.md](03-Core-Notes/18-group-array-of-objects-by-multiple-keys-ts.md) | ✅ | 558 | Group an Array of Objects by Multiple Keys (TypeScript) |
-| `03-Core-Notes` | [19-trycatch.md](03-Core-Notes/19-trycatch.md) | ✅ | 594 | Basic Syntax |
-| `03-Core-Notes` | [20-typescript.md](03-Core-Notes/20-typescript.md) | ✅ | 677 | 1. Entry & Basic Questions (Screenshots 1 & 2) |
-| `03-Core-Notes` | [21-create-mapped-types-using-record-type.md](03-Core-Notes/21-create-mapped-types-using-record-type.md) | ✅ | 469 | 1. Basic Record with Union Keys (Exhaustive Dictionaries) |
-| `03-Core-Notes` | [22-show-me-how-to-implement-type-safe-custom-error.md](03-Core-Notes/22-show-me-how-to-implement-type-safe-custom-error.md) | ✅ | 589 | 1. TypeScript Configuration |
+| `03-Core-Notes` | [01-ts-basic.md](03-Core-Notes/01-ts-basic.md) | ✅ | 188 | Static Type-Checking |
+| `03-Core-Notes` | [02-enum.md](03-Core-Notes/02-enum.md) | ✅ | 38 | TypeScript Enums vs. Union Types vs. as const |
+| `03-Core-Notes` | [03-generics.md](03-Core-Notes/03-generics.md) | ✅ | 43 | TypeScript Generics — Complete Practical Guide |
+| `03-Core-Notes` | [04-interface.md](03-Core-Notes/04-interface.md) | ✅ | 40 | TypeScript interface vs type — Complete Guide |
+| `03-Core-Notes` | [05-tsenum.md](03-Core-Notes/05-tsenum.md) | ✅ | 73 | When You Need Predictability |
+| `03-Core-Notes` | [06-typescript-types-vs-interface.md](03-Core-Notes/06-typescript-types-vs-interface.md) | ✅ | 150 | Basic Syntax: |
+| `03-Core-Notes` | [07-ts-tuple.md](03-Core-Notes/07-ts-tuple.md) | ✅ | 125 | What are tuples? |
+| `03-Core-Notes` | [08-how-do-you-properly-configure-no-unused-vars-and-no-undef.md](03-Core-Notes/08-how-do-you-properly-configure-no-unused-vars-and-no-undef.md) | ✅ | 145 | Recommended Setup |
+| `03-Core-Notes` | [09-how-do-you-migrate-a-typescript-project-from-legacy.md](03-Core-Notes/09-how-do-you-migrate-a-typescript-project-from-legacy.md) | ✅ | 192 | Update Dependencies |
+| `03-Core-Notes` | [10-typescript-ambient.md](03-Core-Notes/10-typescript-ambient.md) | ✅ | 104 | Ambient Declarations |
+| `03-Core-Notes` | [11-typescript-generics.md](03-Core-Notes/11-typescript-generics.md) | ✅ | 181 | Generic Types in TypeScript |
+| `03-Core-Notes` | [12-typescript-never-any-unknow.md](03-Core-Notes/12-typescript-never-any-unknow.md) | ✅ | 90 | any Type |
+| `03-Core-Notes` | [13-typescript-access-modifier.md](03-Core-Notes/13-typescript-access-modifier.md) | ✅ | 235 | Access Modifiers in TypeScript |
+| `03-Core-Notes` | [14-typescript-advanced-types.md](03-Core-Notes/14-typescript-advanced-types.md) | ✅ | 382 | Generics - Types that Take Parameters |
+| `03-Core-Notes` | [15-typescript-vs-javascript.md](03-Core-Notes/15-typescript-vs-javascript.md) | ✅ | 165 | TypeScript vs JavaScript: Key Differences |
+| `03-Core-Notes` | [16-how-do-i-write-a-parser-in-typescript-to-convert-vtt-and.md](03-Core-Notes/16-how-do-i-write-a-parser-in-typescript-to-convert-vtt-and.md) | ✅ | 355 | Step 1: Define the TypeScript Interfaces |
+| `03-Core-Notes` | [17-how-do-i-modify-the-typescript-token-generator-to-export.md](03-Core-Notes/17-how-do-i-modify-the-typescript-token-generator-to-export.md) | ✅ | 310 | Step 1: Extended TypeScript Generator (scripts/generate-tokens-studio.ts) |
+| `03-Core-Notes` | [18-group-array-of-objects-by-multiple-keys-ts.md](03-Core-Notes/18-group-array-of-objects-by-multiple-keys-ts.md) | ✅ | 560 | Group Array Of Objects By Multiple Keys Ts |
+| `03-Core-Notes` | [19-trycatch.md](03-Core-Notes/19-trycatch.md) | ✅ | 596 | Basic Syntax |
+| `03-Core-Notes` | [20-typescript.md](03-Core-Notes/20-typescript.md) | ✅ | 679 | Entry & Basic Questions (Screenshots 1 & 2) |
+| `03-Core-Notes` | [21-create-mapped-types-using-record-type.md](03-Core-Notes/21-create-mapped-types-using-record-type.md) | ✅ | 471 | Basic Record with Union Keys (Exhaustive Dictionaries) |
+| `03-Core-Notes` | [22-show-me-how-to-implement-type-safe-custom-error.md](03-Core-Notes/22-show-me-how-to-implement-type-safe-custom-error.md) | ✅ | 591 | TypeScript Configuration |
 | `03-Core-Notes` | [README.md](03-Core-Notes/README.md) | — | 41 | Study Guide: 03-Core-Notes |
-| `04-Interview-and-PDFs` | [01-typescript-solve.md](04-Interview-and-PDFs/01-typescript-solve.md) | ✅ | 119 | 1. Lack of Static Typing: |
-| `04-Interview-and-PDFs` | [02-bfe-dev.md](04-Interview-and-PDFs/02-bfe-dev.md) | ✅ | 997 | Here is the complete, cleanly separated implementation of BFE.dev coding/type challenges 1 |
-| `04-Interview-and-PDFs` | [03-interview.md](04-Interview-and-PDFs/03-interview.md) | ✅ | 159 | How Generics Help in Large-Scale Applications |
-| `04-Interview-and-PDFs` | [04-typescript-interview.md](04-Interview-and-PDFs/04-typescript-interview.md) | ✅ | 275 | Basic Questions |
+| `04-Interview-and-PDFs` | [01-typescript-solve.md](04-Interview-and-PDFs/01-typescript-solve.md) | ✅ | 121 | Lack of Static Typing: |
+| `04-Interview-and-PDFs` | [02-bfe-dev.md](04-Interview-and-PDFs/02-bfe-dev.md) | ✅ | 999 | Bfe Dev |
+| `04-Interview-and-PDFs` | [03-interview.md](04-Interview-and-PDFs/03-interview.md) | ✅ | 161 | How Generics Help in Large-Scale Applications |
+| `04-Interview-and-PDFs` | [04-typescript-interview.md](04-Interview-and-PDFs/04-typescript-interview.md) | ✅ | 277 | Basic Questions |
 | `04-Interview-and-PDFs` | [README.md](04-Interview-and-PDFs/README.md) | — | 16 | Study Guide: 04-Interview-and-PDFs |

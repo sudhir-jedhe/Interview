@@ -1,3 +1,5 @@
+# The Anti-Pattern: Direct Execution
+
 To avoid recreating expensive initial state on every re-render in React, pass an **initializer function** (also called **lazy initialization**) instead of executing the expensive operation directly inside `useState` or `useReducer`.
 
 ---

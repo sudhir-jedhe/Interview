@@ -1,3 +1,5 @@
+# Question 84: Why does React provide useSyncExternalStore instead of recommending a normal 
+
 ### Question 84: Why does React provide `useSyncExternalStore` instead of recommending a normal Effect subscription for external stores?
 
 - **Category:** Concept | **Level:** Advanced

@@ -1,3 +1,5 @@
+# What are microservices?
+
 ### 1. **What are microservices?**
 
 **Microservices** is an architectural style where a system is divided into small, independent services that communicate with each other over a network. Each microservice is responsible for a specific business capability, can be deployed and scaled independently, and typically has its own database and data management model.

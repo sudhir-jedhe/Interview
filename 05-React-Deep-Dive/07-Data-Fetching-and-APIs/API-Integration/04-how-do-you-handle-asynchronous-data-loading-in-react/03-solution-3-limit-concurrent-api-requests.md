@@ -1,3 +1,5 @@
+# Solution 3: Limit concurrent API requests
+
 ### **Solution 3: Limit concurrent API requests**
 
 When you genuinely need many independent requests, don't start all 100 simultaneously.

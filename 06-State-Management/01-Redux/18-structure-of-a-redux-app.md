@@ -1,3 +1,5 @@
+# Basic Redux App Structure
+
 The structure of a Redux app typically revolves around organizing the application's **state management** in a way that is scalable, maintainable, and easy to reason about. While there is no one "correct" way to organize a Redux app, there are common patterns and best practices that developers follow. Below is a general guide to the structure of a Redux-based application.
 
 ### **Basic Redux App Structure**

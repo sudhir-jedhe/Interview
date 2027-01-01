@@ -1,3 +1,5 @@
+# Solution 2: Vanilla JavaScript (DOM Tree Traversal)
+
 ### Solution 2: Vanilla JavaScript (DOM Tree Traversal)
 
 If the interviewer asks for a zero-framework Vanilla JS implementation using DOM event delegation:

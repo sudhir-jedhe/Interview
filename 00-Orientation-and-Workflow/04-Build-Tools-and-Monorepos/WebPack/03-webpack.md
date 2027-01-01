@@ -1,3 +1,5 @@
+# What is Webpack and how does it work?
+
 ### 1. What is Webpack and how does it work?
 
 **Webpack** is a powerful and highly configurable JavaScript module bundler. It takes your application files (JavaScript, CSS, HTML, images, etc.) and bundles them into a single output file (or a set of files) that can be served by the browser. Webpack processes your source code, and as it processes, it optimizes the assets.

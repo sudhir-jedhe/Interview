@@ -1,3 +1,5 @@
+# React Won't Trigger a Re-render
+
 In React, you should never update (mutate) state directly—such as writing `state.count = 5` or `user.name = 'Alex'`—because **React relies on state immutability to detect changes and schedule re-renders.**
 
 Here are the key reasons why direct state mutation breaks your application:

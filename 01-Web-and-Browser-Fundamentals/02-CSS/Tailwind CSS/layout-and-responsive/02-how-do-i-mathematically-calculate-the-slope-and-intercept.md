@@ -1,3 +1,5 @@
+# The Mathematical Formula
+
 Fluid typography with `clamp()` uses the linear equation formula:
 
 $$y = mx + b$$

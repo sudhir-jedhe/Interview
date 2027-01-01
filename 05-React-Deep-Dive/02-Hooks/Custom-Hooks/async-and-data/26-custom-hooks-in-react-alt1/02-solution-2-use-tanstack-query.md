@@ -1,3 +1,5 @@
+# Solution 2: Use TanStack Query
+
 ### **Solution 2: Use TanStack Query**
 
 ```javascript

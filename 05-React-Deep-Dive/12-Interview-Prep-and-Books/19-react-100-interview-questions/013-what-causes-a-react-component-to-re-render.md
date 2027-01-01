@@ -1,3 +1,5 @@
+# Question 13: What causes a React component to re-render?
+
 ### Question 13: What causes a React component to re-render?
 
 - **Category:** Concept | **Level:** Beginner

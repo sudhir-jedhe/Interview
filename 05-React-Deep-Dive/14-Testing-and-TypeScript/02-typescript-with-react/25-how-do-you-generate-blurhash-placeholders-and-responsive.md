@@ -1,3 +1,5 @@
+# Step 1: Install BlurHash Encoder
+
 Generating **BlurHash placeholders** and a responsive image pyramid (`small`, `medium`, `large` WebP variants) on the client eliminates heavy server-side image processing pipelines (e.g., Sharp Lambda layers).
 
 The client:

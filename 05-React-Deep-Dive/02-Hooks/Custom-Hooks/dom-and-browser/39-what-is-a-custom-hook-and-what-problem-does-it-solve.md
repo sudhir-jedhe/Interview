@@ -1,3 +1,5 @@
+# The Problem It Solves
+
 A **custom hook** is a regular JavaScript function whose name starts with `use` (e.g., `useDebounce`, `useFetch`) and that calls one or more built-in React hooks (`useState`, `useEffect`, `useRef`, etc.) to encapsulate reusable **stateful logic**.
 
 ---

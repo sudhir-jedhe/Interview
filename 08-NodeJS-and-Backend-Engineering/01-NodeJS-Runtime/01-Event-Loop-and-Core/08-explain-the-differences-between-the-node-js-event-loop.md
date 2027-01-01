@@ -1,3 +1,5 @@
+# Architectural Difference Overview
+
 While both the **Browser** and **Node.js** use an event loop to execute non-blocking, asynchronous JavaScript on top of a single main thread, their underlying architecture and implementation details differ significantly.
 
 * **The Browser Event Loop** is defined by the **HTML5 Specification** and revolves around user interactions, microtasks, and maintaining a smooth 60fps/120fps UI rendering pipeline.

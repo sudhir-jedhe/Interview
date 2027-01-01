@@ -1,3 +1,5 @@
+# Zustand Store (counterStore.js)
+
 Here is a complete, production-ready React **Counter Application** built with **Zustand** (or standard React `useReducer`) that covers **every single requirement**: increment, decrement, reset, and increment/decrement by a custom dynamic value.
 
 ### 1. Zustand Store (`counterStore.js`)

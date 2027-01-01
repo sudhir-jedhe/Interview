@@ -1,3 +1,5 @@
+# Question 86: What is the difference between createRoot and hydrateRoot?
+
 ### Question 86: What is the difference between `createRoot` and `hydrateRoot`?
 
 - **Category:** Comparison | **Level:** Advanced

@@ -1,3 +1,5 @@
+# Architecture & In-Memory Pipeline
+
 Drizzle Query Builder Implement a simplified in-memory query builder inspired by Drizzle ORM, with table helpers, filters, sorting, and pagination
 
 ### Architecture & In-Memory Pipeline

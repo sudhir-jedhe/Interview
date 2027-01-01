@@ -1,3 +1,5 @@
+# In Next.js (App Router)
+
 Implementing route prefetching and prerendering on hover accelerates page transitions from hundreds of milliseconds to near-instantaneous (0–50ms).
 
 ---

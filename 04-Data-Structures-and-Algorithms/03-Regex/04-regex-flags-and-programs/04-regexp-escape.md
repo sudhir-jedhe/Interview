@@ -1,3 +1,5 @@
+# RegExp.escape()
+
 ### 4. `RegExp.escape()`
 
 *Escapes all special regex syntax characters (`[`, `]`, `(`, `)`, `*`, `+`, `?`, `.`, `^`, `$`, `\`, `|`) so a string can safely be passed as a literal pattern to `new RegExp()`.*

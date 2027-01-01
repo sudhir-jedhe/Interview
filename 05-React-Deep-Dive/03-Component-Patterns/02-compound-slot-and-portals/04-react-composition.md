@@ -1,3 +1,5 @@
+# The Core Pattern: children Prop
+
 **React Composition** is a fundamental design pattern in React where components are built by **combining simpler, smaller components together** rather than relying on class inheritance or deep prop drilling.
 
 Instead of asking _"What properties does this component inherit?"_, React asks _"What components can I combine inside this component?"_

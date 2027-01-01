@@ -1,3 +1,5 @@
+# WebSocket Backend Server (server.js)
+
 A complete, real-time multi-user polling application featuring a lightweight **Node.js + WebSockets** backend and a **React** client with live voting percentages, progress bars, and duplicate vote prevention.
 
 ---

@@ -1,3 +1,5 @@
+# The Anti-Pattern
+
 Copying props into state (e.g., `const [email, setEmail] = useState(props.initialEmail)`) is a common source of synchronization bugs in React. When the parent passes a new prop, the child component ignores it because `useState` only initializes state on the component's initial mount.
 
 Developers often try to patch this with `useEffect`, which introduces cascading renders, visual flicker, and race conditions. Refactoring this anti-pattern comes down to two declarative patterns: **resetting with `key**` or **lifting state up to make the component fully controlled**.

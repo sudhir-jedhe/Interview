@@ -1,3 +1,5 @@
+# Solution 2: Request ID
+
 ### **Solution 2: Request ID**
 
 Useful when cancellation is unavailable or when operations cannot be cancelled.

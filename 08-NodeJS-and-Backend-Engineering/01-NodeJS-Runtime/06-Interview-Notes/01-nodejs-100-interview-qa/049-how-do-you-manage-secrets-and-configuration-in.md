@@ -1,3 +1,5 @@
+# How do you manage secrets and configuration in a production Node.js application?
+
 ### 49. How do you manage secrets and configuration in a production Node.js application?
 
 Never store secrets in source control. Follow **12-Factor App** guidelines:

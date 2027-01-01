@@ -1,3 +1,5 @@
+# Method 2: Persistence using URL Query Parameters (Deep-Linkable)
+
 ## Method 2: Persistence using URL Query Parameters (Deep-Linkable)
 
 This approach stores step counters and non-sensitive options directly in the URL query string (e.g., `?step=2&plan=pro`). It allows users to copy/paste or bookmark their exact location in the wizard.

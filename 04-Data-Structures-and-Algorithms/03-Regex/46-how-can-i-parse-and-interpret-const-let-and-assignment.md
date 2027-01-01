@@ -1,3 +1,5 @@
+# Scope-Aware Environment
+
 To support `const`, `let`, and assignment (`=`), your engine needs to step up from evaluating isolated expressions to executing a **sequence of statements** within a scoped environment.
 
 This requires three main pieces:

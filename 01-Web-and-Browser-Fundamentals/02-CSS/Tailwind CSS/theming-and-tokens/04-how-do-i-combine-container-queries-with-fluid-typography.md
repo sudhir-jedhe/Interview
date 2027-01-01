@@ -1,3 +1,5 @@
+# Step 1: Define Fluid Tokens in @theme
+
 Combining container queries with fluid typography means text scales smoothly based on the **parent container's width** rather than the full viewport.
 
 In modern CSS, this is achieved using `clamp()` paired with Container Query Units:

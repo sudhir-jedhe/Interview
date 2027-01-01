@@ -1,3 +1,5 @@
+# Approach 2: Update individual resources
+
 ### **Approach 2: Update individual resources**
 
 ```javascript

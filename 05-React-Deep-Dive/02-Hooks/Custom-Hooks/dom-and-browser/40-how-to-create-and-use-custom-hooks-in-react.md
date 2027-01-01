@@ -1,3 +1,5 @@
+# What is a Custom Hook?
+
 ## What is a Custom Hook?
 
 A Custom Hook is a JavaScript function whose name starts with use and that can call other React hooks (like useState, useEffect, useRef, etc.) []. [1, 2, 3, 4, 5]

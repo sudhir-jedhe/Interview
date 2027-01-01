@@ -1,3 +1,5 @@
+# Basic onClick event
+
 Yes. In React, we handle a button click using the `onClick`** event handler**.
 
 There are different ways to implement it depending on the requirement.

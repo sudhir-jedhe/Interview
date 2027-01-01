@@ -1,3 +1,5 @@
+# CSS Media Query example
+
 Sure! Here is a practical **CSS Media Query example** to make a React application responsive across mobile, tablet and desktop screens.
 
 ## **1. CSS Media Query example**

@@ -1,3 +1,5 @@
+# Shadow DOM vs. Virtual DOM
+
 ### Shadow DOM vs. Virtual DOM
 
 **Shadow DOM** and **Virtual DOM** are both techniques used to improve performance and simplify the management of UI in modern web development, but they serve different purposes and are used in different contexts. Below is a comparison between the two:

@@ -1,3 +1,5 @@
+# Syntax & Mechanics
+
 `useReducer` is a built-in React Hook designed for managing **complex local component state**. It is an alternative to `useState` that follows the Redux pattern: state transitions are handled by a central **reducer function** in response to dispatched **actions**.
 
 ---

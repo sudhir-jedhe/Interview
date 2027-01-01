@@ -1,3 +1,5 @@
+# File Structure
+
 Here is a complete, production-ready implementation of **Authentication and Role-Based Access Control (RBAC)** using Node.js, Express, MongoDB (Mongoose), `bcryptjs`, and JSON Web Tokens (`jsonwebtoken`).
 
 ---

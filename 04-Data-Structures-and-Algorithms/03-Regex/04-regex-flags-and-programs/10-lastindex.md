@@ -1,3 +1,5 @@
+# lastIndex
+
 ### 10. `lastIndex`
 
 *Specifies the index from which to start the next match in `/g` or `/y` searches.*

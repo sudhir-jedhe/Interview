@@ -18,49 +18,49 @@
 | :--- | :--- | :---: | ---: | :--- |
 | `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 61 | State Management & Data Flow — Quick Cheat Sheet |
 | `01-Redux` | [00-CHEAT-SHEET.md](01-Redux/00-CHEAT-SHEET.md) | — | 11 | Redux Toolkit (RTK) & RTK Query — Quick Cheat Sheet |
-| `01-Redux` | [01-what-is-redux-and-its-principle.md](01-Redux/01-what-is-redux-and-its-principle.md) | ✅ | 75 | 1. Single Source of Truth |
-| `01-Redux` | [02-what-is-reducer-in-redux-and-how-it-works.md](01-Redux/02-what-is-reducer-in-redux-and-how-it-works.md) | ✅ | 260 | What is reducer in Redux and How It Works? |
-| `01-Redux` | [03-what-is-middleware-in-redux.md](01-Redux/03-what-is-middleware-in-redux.md) | ✅ | 508 | What is Middleware in Redux? |
+| `01-Redux` | [01-what-is-redux-and-its-principle.md](01-Redux/01-what-is-redux-and-its-principle.md) | ✅ | 77 | Single Source of Truth |
+| `01-Redux` | [02-what-is-reducer-in-redux-and-how-it-works.md](01-Redux/02-what-is-reducer-in-redux-and-how-it-works.md) | ✅ | 262 | What is reducer in Redux and How It Works? |
+| `01-Redux` | [03-what-is-middleware-in-redux.md](01-Redux/03-what-is-middleware-in-redux.md) | ✅ | 510 | What is Middleware in Redux? |
 | `01-Redux` | [04-createasyncthunk-vs-createapi-when-to-use-each-short-rule.md](01-Redux/04-createasyncthunk-vs-createapi-when-to-use-each-short-rule.md) | — | 7 | createAsyncThunk vs createApi — When to use each (short rule) |
-| `01-Redux` | [05-core-principles-of-redux-predictable-testable-debuggable.md](01-Redux/05-core-principles-of-redux-predictable-testable-debuggable.md) | ✅ | 43 | 1. Single Source of Truth |
-| `01-Redux` | [06-why-redux-is-predictable-the-time-travel-advantage.md](01-Redux/06-why-redux-is-predictable-the-time-travel-advantage.md) | — | 34 | The Mechanics: How Time-Travel Works |
-| `01-Redux` | [07-createslice-in-rtk-pizza-slice-state-explained-no.md](01-Redux/07-createslice-in-rtk-pizza-slice-state-explained-no.md) | ✅ | 94 | The Anatomy of a Slice |
-| `01-Redux` | [08-role-of-immer-write-mutable-code-stay-immutable.md](01-Redux/08-role-of-immer-write-mutable-code-stay-immutable.md) | ✅ | 108 | The Problem: The "Spread Hell" of Manual Immutability |
-| `01-Redux` | [09-useselector.md](01-Redux/09-useselector.md) | ✅ | 70 | Optimizing useSelector Usage in React-Redux |
-| `01-Redux` | [10-handling-async-in-redux-middleware-the-signal-system.md](01-Redux/10-handling-async-in-redux-middleware-the-signal-system.md) | ✅ | 103 | Why the Signal System Is Necessary |
-| `01-Redux` | [11-redux-vs-context-api-why-pipeline-beats-buckets.md](01-Redux/11-redux-vs-context-api-why-pipeline-beats-buckets.md) | ✅ | 76 | 1. Granular Subscriptions vs. All-or-Nothing Notifications |
-| `01-Redux` | [12-redux-vs-redux-toolkit-raw-engine-vs-turbocharged-redux.md](01-Redux/12-redux-vs-redux-toolkit-raw-engine-vs-turbocharged-redux.md) | ✅ | 92 | Key Architectural Differences |
+| `01-Redux` | [05-core-principles-of-redux-predictable-testable-debuggable.md](01-Redux/05-core-principles-of-redux-predictable-testable-debuggable.md) | ✅ | 45 | Single Source of Truth |
+| `01-Redux` | [06-why-redux-is-predictable-the-time-travel-advantage.md](01-Redux/06-why-redux-is-predictable-the-time-travel-advantage.md) | — | 36 | The Mechanics: How Time-Travel Works |
+| `01-Redux` | [07-createslice-in-rtk-pizza-slice-state-explained-no.md](01-Redux/07-createslice-in-rtk-pizza-slice-state-explained-no.md) | ✅ | 96 | The Anatomy of a Slice |
+| `01-Redux` | [08-role-of-immer-write-mutable-code-stay-immutable.md](01-Redux/08-role-of-immer-write-mutable-code-stay-immutable.md) | ✅ | 110 | The Problem: The "Spread Hell" of Manual Immutability |
+| `01-Redux` | [09-useselector.md](01-Redux/09-useselector.md) | ✅ | 72 | Optimizing useSelector Usage in React-Redux |
+| `01-Redux` | [10-handling-async-in-redux-middleware-the-signal-system.md](01-Redux/10-handling-async-in-redux-middleware-the-signal-system.md) | ✅ | 105 | Why the Signal System Is Necessary |
+| `01-Redux` | [11-redux-vs-context-api-why-pipeline-beats-buckets.md](01-Redux/11-redux-vs-context-api-why-pipeline-beats-buckets.md) | ✅ | 78 | Granular Subscriptions vs. All-or-Nothing Notifications |
+| `01-Redux` | [12-redux-vs-redux-toolkit-raw-engine-vs-turbocharged-redux.md](01-Redux/12-redux-vs-redux-toolkit-raw-engine-vs-turbocharged-redux.md) | ✅ | 94 | Key Architectural Differences |
 | `01-Redux` | [13-rtk-query-vs-thunk-stop-boilerplate-start-caching-magic.md](01-Redux/13-rtk-query-vs-thunk-stop-boilerplate-start-caching-magic.md) | ✅ | 138 | Key Structural Differences |
-| `01-Redux` | [14-purpose-of-selectors-in-redux.md](01-Redux/14-purpose-of-selectors-in-redux.md) | ✅ | 179 | Purpose of Selectors in Redux |
-| `01-Redux` | [15-how-do-i-structure-redux-toolkit-slices-to-handle-global.md](01-Redux/15-how-do-i-structure-redux-toolkit-slices-to-handle-global.md) | ✅ | 222 | 1. Domain-Driven Slice Structure |
-| `01-Redux` | [16-useselector-vs-usedispatch.md](01-Redux/16-useselector-vs-usedispatch.md) | ✅ | 176 | 1. useSelector |
-| `01-Redux` | [17-role-of-actions-in-redux.md](01-Redux/17-role-of-actions-in-redux.md) | ✅ | 234 | Role of Actions in Redux |
-| `01-Redux` | [18-structure-of-a-redux-app.md](01-Redux/18-structure-of-a-redux-app.md) | ✅ | 270 | Basic Redux App Structure |
-| `01-Redux` | [00-problem-statement.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/00-problem-statement.md) | ✅ | 93 | Creating the Redux Store and Accessing Its State |
-| `01-Redux` | [01-method-1-using-getstate-to-access-the.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/01-method-1-using-getstate-to-access-the.md) | ✅ | 16 | #### Method 1: Using getState() to Access the Store |
-| `01-Redux` | [02-method-2-using-useselector-hook-for-functional.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/02-method-2-using-useselector-hook-for-functional.md) | ✅ | 35 | #### Method 2: Using useSelector() Hook (For Functional Components) |
-| `01-Redux` | [03-method-3-using-mapstatetoprops-with-connect-for.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/03-method-3-using-mapstatetoprops-with-connect-for.md) | ✅ | 81 | #### Method 3: Using mapStateToProps with connect (For Class Components) |
+| `01-Redux` | [14-purpose-of-selectors-in-redux.md](01-Redux/14-purpose-of-selectors-in-redux.md) | ✅ | 181 | Purpose of Selectors in Redux |
+| `01-Redux` | [15-how-do-i-structure-redux-toolkit-slices-to-handle-global.md](01-Redux/15-how-do-i-structure-redux-toolkit-slices-to-handle-global.md) | ✅ | 224 | Domain-Driven Slice Structure |
+| `01-Redux` | [16-useselector-vs-usedispatch.md](01-Redux/16-useselector-vs-usedispatch.md) | ✅ | 178 | useSelector |
+| `01-Redux` | [17-role-of-actions-in-redux.md](01-Redux/17-role-of-actions-in-redux.md) | ✅ | 236 | Role of Actions in Redux |
+| `01-Redux` | [18-structure-of-a-redux-app.md](01-Redux/18-structure-of-a-redux-app.md) | ✅ | 272 | Basic Redux App Structure |
+| `01-Redux` | [00-problem-statement.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/00-problem-statement.md) | ✅ | 95 | Creating the Redux Store and Accessing Its State |
+| `01-Redux` | [01-method-1-using-getstate-to-access-the.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/01-method-1-using-getstate-to-access-the.md) | ✅ | 18 | Method 1: Using getState() to Access the Store |
+| `01-Redux` | [02-method-2-using-useselector-hook-for-functional.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/02-method-2-using-useselector-hook-for-functional.md) | ✅ | 36 | Method 2: Using useSelector() Hook (For Functional Components) |
+| `01-Redux` | [03-method-3-using-mapstatetoprops-with-connect-for.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/03-method-3-using-mapstatetoprops-with-connect-for.md) | ✅ | 83 | Method 3: Using mapStateToProps with connect (For Class Components) |
 | `01-Redux` | [README.md](01-Redux/19-creating-the-redux-store-and-accessing-its-state/README.md) | — | 12 | 19-creating-the-redux-store-and-accessing-its-state — Multiple Solutions (3 Approaches) |
-| `01-Redux` | [20-mapstatetoprops-vs-mapdispatchtoprops-in-redux.md](01-Redux/20-mapstatetoprops-vs-mapdispatchtoprops-in-redux.md) | ✅ | 206 | mapStateToProps vs mapDispatchToProps in Redux |
-| `01-Redux` | [21-purpose-of-connect-in-react-redux.md](01-Redux/21-purpose-of-connect-in-react-redux.md) | ✅ | 186 | Purpose of connect() in React Redux |
-| `01-Redux` | [22-optimizing-a-redux-based-react-application.md](01-Redux/22-optimizing-a-redux-based-react-application.md) | ✅ | 239 | 1. Avoid Passing Large State to Components |
-| `01-Redux` | [23-show-how-to-convert-this-redux-toolkit-auth-slice-to-use.md](01-Redux/23-show-how-to-convert-this-redux-toolkit-auth-slice-to-use.md) | ✅ | 284 | File Structure |
-| `01-Redux` | [24-redux-toolkit-in-react.md](01-Redux/24-redux-toolkit-in-react.md) | ✅ | 395 | Redux Toolkit in React |
-| `01-Redux` | [25-redux-vs-context-api.md](01-Redux/25-redux-vs-context-api.md) | ✅ | 169 | Redux vs Context API |
-| `01-Redux` | [26-handling-asynchronous-operations-in-redux.md](01-Redux/26-handling-asynchronous-operations-in-redux.md) | ✅ | 358 | 1. Handling Async Operations with Redux Thunk |
-| `01-Redux` | [00-problem-statement.md](01-Redux/27-createstoreredux/00-problem-statement.md) | ✅ | 1,668 | Custom createStore Implementation: |
-| `01-Redux` | [01-solution-1-use-multiple-selectors.md](01-Redux/27-createstoreredux/01-solution-1-use-multiple-selectors.md) | ✅ | 9 | Solution 1: Use multiple selectors |
-| `01-Redux` | [02-solution-2-use-shallowequal.md](01-Redux/27-createstoreredux/02-solution-2-use-shallowequal.md) | ✅ | 15 | Solution 2: Use shallowEqual |
-| `01-Redux` | [03-solution-3-memoized-selectors.md](01-Redux/27-createstoreredux/03-solution-3-memoized-selectors.md) | ✅ | 501 | Solution 3: Memoized selectors |
+| `01-Redux` | [20-mapstatetoprops-vs-mapdispatchtoprops-in-redux.md](01-Redux/20-mapstatetoprops-vs-mapdispatchtoprops-in-redux.md) | ✅ | 208 | mapStateToProps vs mapDispatchToProps in Redux |
+| `01-Redux` | [21-purpose-of-connect-in-react-redux.md](01-Redux/21-purpose-of-connect-in-react-redux.md) | ✅ | 188 | Purpose of connect() in React Redux |
+| `01-Redux` | [22-optimizing-a-redux-based-react-application.md](01-Redux/22-optimizing-a-redux-based-react-application.md) | ✅ | 241 | Avoid Passing Large State to Components |
+| `01-Redux` | [23-show-how-to-convert-this-redux-toolkit-auth-slice-to-use.md](01-Redux/23-show-how-to-convert-this-redux-toolkit-auth-slice-to-use.md) | ✅ | 299 | File Structure |
+| `01-Redux` | [24-redux-toolkit-in-react.md](01-Redux/24-redux-toolkit-in-react.md) | ✅ | 397 | Redux Toolkit in React |
+| `01-Redux` | [25-redux-vs-context-api.md](01-Redux/25-redux-vs-context-api.md) | ✅ | 171 | Redux vs Context API |
+| `01-Redux` | [26-handling-asynchronous-operations-in-redux.md](01-Redux/26-handling-asynchronous-operations-in-redux.md) | ✅ | 360 | Handling Async Operations with Redux Thunk |
+| `01-Redux` | [00-problem-statement.md](01-Redux/27-createstoreredux/00-problem-statement.md) | ✅ | 1,649 | Custom createStore Implementation: |
+| `01-Redux` | [01-solution-1-use-multiple-selectors.md](01-Redux/27-createstoreredux/01-solution-1-use-multiple-selectors.md) | ✅ | 11 | Solution 1: Use multiple selectors |
+| `01-Redux` | [02-solution-2-use-shallowequal.md](01-Redux/27-createstoreredux/02-solution-2-use-shallowequal.md) | ✅ | 17 | Solution 2: Use shallowEqual |
+| `01-Redux` | [03-solution-3-memoized-selectors.md](01-Redux/27-createstoreredux/03-solution-3-memoized-selectors.md) | ✅ | 481 | Solution 3: Memoized selectors |
 | `01-Redux` | [README.md](01-Redux/27-createstoreredux/README.md) | — | 12 | 27-createstoreredux — Multiple Solutions (3 Approaches) |
-| `01-Redux` | [00-problem-statement.md](01-Redux/28-thunk-vs-saga/00-problem-statement.md) | ✅ | 2,025 | Redux-Thunk vs Redux-Saga |
-| `01-Redux` | [01-method-1-modern-rtk-query-infinite-scroll.md](01-Redux/28-thunk-vs-saga/01-method-1-modern-rtk-query-infinite-scroll.md) | ✅ | 46 | Method 1: Modern RTK Query Infinite Scroll (serializeQueryArgs + merge) |
-| `01-Redux` | [02-method-2-manual-infinite-scroll-manipulation-via.md](01-Redux/28-thunk-vs-saga/02-method-2-manual-infinite-scroll-manipulation-via.md) | ✅ | 42 | Method 2: Manual Infinite Scroll Manipulation via updateQueryData |
-| `01-Redux` | [03-method-3-handling-discrete-page-caching-with.md](01-Redux/28-thunk-vs-saga/03-method-3-handling-discrete-page-caching-with.md) | ✅ | 714 | Method 3: Handling Discrete Page Caching with updateQueryData |
+| `01-Redux` | [00-problem-statement.md](01-Redux/28-thunk-vs-saga/00-problem-statement.md) | ✅ | 1,997 | Redux-Thunk vs Redux-Saga |
+| `01-Redux` | [01-method-1-modern-rtk-query-infinite-scroll.md](01-Redux/28-thunk-vs-saga/01-method-1-modern-rtk-query-infinite-scroll.md) | ✅ | 48 | Method 1: Modern RTK Query Infinite Scroll (serializeQueryArgs + merge) |
+| `01-Redux` | [02-method-2-manual-infinite-scroll-manipulation-via.md](01-Redux/28-thunk-vs-saga/02-method-2-manual-infinite-scroll-manipulation-via.md) | ✅ | 44 | Method 2: Manual Infinite Scroll Manipulation via updateQueryData |
+| `01-Redux` | [03-method-3-handling-discrete-page-caching-with.md](01-Redux/28-thunk-vs-saga/03-method-3-handling-discrete-page-caching-with.md) | ✅ | 716 | Method 3: Handling Discrete Page Caching with updateQueryData |
 | `01-Redux` | [README.md](01-Redux/28-thunk-vs-saga/README.md) | — | 12 | 28-thunk-vs-saga — Multiple Solutions (3 Approaches) |
-| `01-Redux` | [29-react-redux-quiz.md](01-Redux/29-react-redux-quiz.md) | ✅ | 237 | 1. How to make an AJAX request in Redux? |
-| `01-Redux` | [30-common-rtk-mistakes-three-traps-that-break-apps.md](01-Redux/30-common-rtk-mistakes-three-traps-that-break-apps.md) | ✅ | 487 | Trap 1: Mutating and Returning State Simultaneously in Immer |
-| `01-Redux` | [31-redux-interview.md](01-Redux/31-redux-interview.md) | ✅ | 1,235 | Q1: Do you need to keep all component states in Redux store? |
+| `01-Redux` | [29-react-redux-quiz.md](01-Redux/29-react-redux-quiz.md) | ✅ | 239 | How to make an AJAX request in Redux? |
+| `01-Redux` | [30-common-rtk-mistakes-three-traps-that-break-apps.md](01-Redux/30-common-rtk-mistakes-three-traps-that-break-apps.md) | ✅ | 525 | Trap 1: Mutating and Returning State Simultaneously in Immer |
+| `01-Redux` | [31-redux-interview.md](01-Redux/31-redux-interview.md) | ✅ | 1,237 | Q1: Do you need to keep all component states in Redux store? |
 | `01-Redux` | [README.md](01-Redux/README.md) | — | 200 | Study Guide: 01-Redux |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/assets/README.md) | — | 2 | Relevant images/PDFs from your original notes for this topic will be added here — see ../. |
 | `01-Redux` | [redux Interview.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/from-your-notes/redux%20Interview.md) | ✅ | 1,235 | Q1: Do you need to keep all component states in Redux store? |
@@ -78,7 +78,7 @@
 | `01-Redux` | [07-immer-mutation-in-rtk.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/output-based/07-immer-mutation-in-rtk.md) | ✅ | 31 | Output: "Mutating" state inside createSlice — safe or not? |
 | `01-Redux` | [01-implement-createStore.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/problems/01-implement-createStore.md) | ✅ | 94 | Problem: Implement createStore From Scratch |
 | `01-Redux` | [02-implement-combineReducers.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/problems/02-implement-combineReducers.md) | ✅ | 88 | Problem: Implement combineReducers From Scratch |
-| `01-Redux` | [03-trace-add-to-cart-data-flow.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/problems/03-trace-add-to-cart-data-flow.md) | ✅ | 102 | Problem: Trace and Diagram the Full "Add to Cart" Data Flow |
+| `01-Redux` | [03-trace-add-to-cart-data-flow.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/problems/03-trace-add-to-cart-data-flow.md) | ✅ | 100 | Problem: Trace and Diagram the Full "Add to Cart" Data Flow |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/README.md) | — | 72 | 01 — Redux Core Concepts |
 | `01-Redux` | [01-cross-team-shared-cart-state.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/scenarios/01-cross-team-shared-cart-state.md) | ✅ | 42 | Scenario: Cart badge, mini-cart, and checkout page all drift out of sync |
 | `01-Redux` | [02-overusing-redux-for-a-modal.md](01-Redux/redux-interview-mastery/01-redux-core-concepts/scenarios/02-overusing-redux-for-a-modal.md) | ✅ | 34 | Scenario: A junior engineer put every modal's open/closed flag in Redux |
@@ -153,24 +153,24 @@
 | `01-Redux` | [03-performance-and-rerenders.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/interview-qa/03-performance-and-rerenders.md) | — | 14 | Interview Q&A: Performance and Re-renders |
 | `01-Redux` | [01-new-array-every-render.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/01-new-array-every-render.md) | ✅ | 23 | Output: How many times does this component render after 5 unrelated dispatches? |
 | `01-Redux` | [02-shallowEqual-fixes-it.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/02-shallowEqual-fixes-it.md) | ✅ | 21 | Output: Does adding shallowEqual fix the previous re-render problem? |
-| `01-Redux` | [03-useDispatch-reference-stability.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/03-useDispatch-reference-stability.md) | ✅ | 28 | Output: Is dispatch from useDispatch a stable reference across renders? |
+| `01-Redux` | [03-useDispatch-reference-stability.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/03-useDispatch-reference-stability.md) | ✅ | 30 | Output: Is dispatch from useDispatch a stable reference across renders? |
 | `01-Redux` | [04-connect-mapStateToProps-shallow-merge.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/04-connect-mapStateToProps-shallow-merge.md) | ✅ | 23 | Output: Does connect re-render on every dispatch, or does it also check equality? |
 | `01-Redux` | [05-useSelector-outside-provider.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/05-useSelector-outside-provider.md) | ✅ | 16 | Output: Using useSelector in a component not wrapped by Provider |
 | `01-Redux` | [06-mapDispatchToProps-object-shorthand.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/06-mapDispatchToProps-object-shorthand.md) | ✅ | 23 | Output: What does this.props.itemAdded(x) actually do with the object shorthand? |
-| `01-Redux` | [07-multiple-useSelector-vs-one-object-selector.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/07-multiple-useSelector-vs-one-object-selector.md) | ✅ | 30 | Output: Two separate useSelector calls vs one combined object selector |
+| `01-Redux` | [07-multiple-useSelector-vs-one-object-selector.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/output-based/07-multiple-useSelector-vs-one-object-selector.md) | ✅ | 38 | Output: Two separate useSelector calls vs one combined object selector |
 | `01-Redux` | [01-fix-rerender-on-every-dispatch.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/problems/01-fix-rerender-on-every-dispatch.md) | ✅ | 84 | Problem: Fix a Component That Re-renders on Every Dispatch |
-| `01-Redux` | [02-convert-connect-to-hooks.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/problems/02-convert-connect-to-hooks.md) | ✅ | 95 | Problem: Convert a Class Component Using connect to Function-Component Hooks |
-| `01-Redux` | [03-implement-useReduxSelector-with-logging.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/problems/03-implement-useReduxSelector-with-logging.md) | ✅ | 73 | Problem: Implement a useReduxSelector Wrapper With Development-Mode Change Logging |
+| `01-Redux` | [02-convert-connect-to-hooks.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/problems/02-convert-connect-to-hooks.md) | ✅ | 103 | Problem: Convert a Class Component Using connect to Function-Component Hooks |
+| `01-Redux` | [03-implement-useReduxSelector-with-logging.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/problems/03-implement-useReduxSelector-with-logging.md) | ✅ | 76 | Problem: Implement a useReduxSelector Wrapper With Development-Mode Change Logging |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/README.md) | — | 73 | 04 — React-Redux Hooks |
-| `01-Redux` | [01-laggy-list-during-typing.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/scenarios/01-laggy-list-during-typing.md) | ✅ | 40 | Scenario: A large list component makes the whole app feel laggy while typing in an unrelat |
-| `01-Redux` | [02-testing-a-connected-component.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/scenarios/02-testing-a-connected-component.md) | ✅ | 40 | Scenario: Writing a test for a component that uses useSelector/useDispatch |
+| `01-Redux` | [01-laggy-list-during-typing.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/scenarios/01-laggy-list-during-typing.md) | ✅ | 54 | Scenario: A large list component makes the whole app feel laggy while typing in an unrelat |
+| `01-Redux` | [02-testing-a-connected-component.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/scenarios/02-testing-a-connected-component.md) | ✅ | 55 | Scenario: Writing a test for a component that uses useSelector/useDispatch |
 | `01-Redux` | [03-migrating-class-components-during-a-feature-freeze.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/scenarios/03-migrating-class-components-during-a-feature-freeze.md) | ✅ | 30 | Scenario: Migrating connect-based class components to hooks during an active feature freez |
 | `01-Redux` | [04-debugging-mystery-rerenders-in-code-review.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/scenarios/04-debugging-mystery-rerenders-in-code-review.md) | ✅ | 34 | Scenario: A code reviewer flags a useSelector call before it ships |
-| `01-Redux` | [01-useSelector.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/01-useSelector.md) | ✅ | 78 | useSelector |
-| `01-Redux` | [02-useDispatch.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/02-useDispatch.md) | ✅ | 65 | useDispatch |
+| `01-Redux` | [01-useSelector.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/01-useSelector.md) | ✅ | 84 | useSelector |
+| `01-Redux` | [02-useDispatch.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/02-useDispatch.md) | ✅ | 63 | useDispatch |
 | `01-Redux` | [03-connect-hoc-legacy.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/03-connect-hoc-legacy.md) | ✅ | 55 | The Legacy connect(mapStateToProps, mapDispatchToProps) Pattern |
-| `01-Redux` | [04-provider.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/04-provider.md) | ✅ | 51 | The Provider Component |
-| `01-Redux` | [05-avoiding-unnecessary-rerenders.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/05-avoiding-unnecessary-rerenders.md) | ✅ | 81 | Avoiding Unnecessary Re-renders with useSelector |
+| `01-Redux` | [04-provider.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/04-provider.md) | ✅ | 57 | The Provider Component |
+| `01-Redux` | [05-avoiding-unnecessary-rerenders.md](01-Redux/redux-interview-mastery/04-react-redux-hooks/theory/05-avoiding-unnecessary-rerenders.md) | ✅ | 89 | Avoiding Unnecessary Re-renders with useSelector |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/05-redux-toolkit/assets/README.md) | — | 2 | Relevant images/PDFs from your original notes for this topic will be added here — see ../. |
 | `01-Redux` | [How do I structure Redux Toolkit slices to handle global data sha...](01-Redux/redux-interview-mastery/05-redux-toolkit/from-your-notes/How%20do%20I%20structure%20Redux%20Toolkit%20slices%20to%20handle%20global%20data%20sharing%20and%20actions%20across%20feature%20modules%3F.md) | ✅ | 222 | 1. Domain-Driven Slice Structure |
 | `01-Redux` | [Redux Toolkit in React.md](01-Redux/redux-interview-mastery/05-redux-toolkit/from-your-notes/Redux%20Toolkit%20in%20React.md) | ✅ | 395 | Redux Toolkit in React |
@@ -211,14 +211,14 @@
 | `01-Redux` | [05-race-condition-out-of-order-responses.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/output-based/05-race-condition-out-of-order-responses.md) | ✅ | 28 | Which search result ends up displayed? |
 | `01-Redux` | [06-dispatch-inside-thunk-timing.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/output-based/06-dispatch-inside-thunk-timing.md) | ✅ | 37 | In what order do the subscriber logs fire? |
 | `01-Redux` | [07-thunk-vs-plain-object-action.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/output-based/07-thunk-vs-plain-object-action.md) | ✅ | 25 | Will the logger middleware below log this dispatch? |
-| `01-Redux` | [01-hand-written-async-thunk-with-cancellation.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/problems/01-hand-written-async-thunk-with-cancellation.md) | ✅ | 89 | Problem 1: Hand-Written Async Thunk With Loading/Error State and Cancellation |
+| `01-Redux` | [01-hand-written-async-thunk-with-cancellation.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/problems/01-hand-written-async-thunk-with-cancellation.md) | ✅ | 94 | Problem 1: Hand-Written Async Thunk With Loading/Error State and Cancellation |
 | `01-Redux` | [02-sequential-multi-action-thunk.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/problems/02-sequential-multi-action-thunk.md) | ✅ | 73 | Problem 2: A Thunk That Dispatches Multiple Actions in Sequence, With Per-Step Error Handl |
 | `01-Redux` | [03-debounced-dispatch-thunk.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/problems/03-debounced-dispatch-thunk.md) | ✅ | 88 | Problem 3: Debounced Dispatch for Search-As-You-Type |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/README.md) | — | 67 | 06 — Async Redux with Thunks |
 | `01-Redux` | [01-cancel-fetch-on-unmount.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/scenarios/01-cancel-fetch-on-unmount.md) | ✅ | 48 | Scenario: "Can't Perform a State Update on an Unmounted Component" |
 | `01-Redux` | [02-multi-step-checkout-flow.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/scenarios/02-multi-step-checkout-flow.md) | ✅ | 60 | Scenario: A Checkout Flow Where Step 2 Failing Shouldn't Undo Step 1 |
 | `01-Redux` | [03-debounced-search-as-you-type.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/scenarios/03-debounced-search-as-you-type.md) | ✅ | 64 | Scenario: Search-As-You-Type Is Hammering the API and Flickering Results |
-| `01-Redux` | [04-retry-with-backoff.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/scenarios/04-retry-with-backoff.md) | ✅ | 62 | Scenario: A Flaky Third-Party API Needs Automatic Retries With Backoff |
+| `01-Redux` | [04-retry-with-backoff.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/scenarios/04-retry-with-backoff.md) | ✅ | 75 | Scenario: A Flaky Third-Party API Needs Automatic Retries With Backoff |
 | `01-Redux` | [01-why-middleware-for-async.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/theory/01-why-middleware-for-async.md) | ✅ | 32 | Why Redux Needs Middleware for Async Work |
 | `01-Redux` | [02-redux-thunk-mechanics.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/theory/02-redux-thunk-mechanics.md) | ✅ | 55 | redux-thunk Mechanics: Action Creators That Return Functions |
 | `01-Redux` | [03-async-flow-pending-fulfilled-rejected.md](01-Redux/redux-interview-mastery/06-async-redux-thunks/theory/03-async-flow-pending-fulfilled-rejected.md) | ✅ | 52 | The Standard Async Flow: Pending → Fulfilled / Rejected |
@@ -238,10 +238,10 @@
 | `01-Redux` | [06-createSelector-multiple-args.md](01-Redux/redux-interview-mastery/07-selectors-reselect/output-based/06-createSelector-multiple-args.md) | ✅ | 31 | What does selectExpensiveInStock(state, 20) return, and how many input selectors ran? |
 | `01-Redux` | [07-selector-equality-check.md](01-Redux/redux-interview-mastery/07-selectors-reselect/output-based/07-selector-equality-check.md) | ✅ | 23 | Does this component re-render when an unrelated slice updates? |
 | `01-Redux` | [01-memoized-filtered-sorted-list.md](01-Redux/redux-interview-mastery/07-selectors-reselect/problems/01-memoized-filtered-sorted-list.md) | ✅ | 85 | Problem 1: A Memoized Selector for a Filtered + Sorted List |
-| `01-Redux` | [02-fix-shared-selector-factory.md](01-Redux/redux-interview-mastery/07-selectors-reselect/problems/02-fix-shared-selector-factory.md) | ✅ | 93 | Problem 2: Fix the Shared-Selector-Instance Memoization Bug |
+| `01-Redux` | [02-fix-shared-selector-factory.md](01-Redux/redux-interview-mastery/07-selectors-reselect/problems/02-fix-shared-selector-factory.md) | ✅ | 101 | Problem 2: Fix the Shared-Selector-Instance Memoization Bug |
 | `01-Redux` | [03-implement-createSelector-from-scratch.md](01-Redux/redux-interview-mastery/07-selectors-reselect/problems/03-implement-createSelector-from-scratch.md) | ✅ | 81 | Problem 3: Implement a Simplified createSelector From Scratch |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/07-selectors-reselect/README.md) | — | 64 | 07 — Selectors and Reselect |
-| `01-Redux` | [01-expensive-derived-list-perf.md](01-Redux/redux-interview-mastery/07-selectors-reselect/scenarios/01-expensive-derived-list-perf.md) | ✅ | 55 | Scenario: A Product List Page Freezes for a Moment on Every Keystroke |
+| `01-Redux` | [01-expensive-derived-list-perf.md](01-Redux/redux-interview-mastery/07-selectors-reselect/scenarios/01-expensive-derived-list-perf.md) | ✅ | 70 | Scenario: A Product List Page Freezes for a Moment on Every Keystroke |
 | `01-Redux` | [02-per-row-selector-in-list.md](01-Redux/redux-interview-mastery/07-selectors-reselect/scenarios/02-per-row-selector-in-list.md) | ✅ | 38 | Scenario: A Large Table Re-Renders Every Row on Every Keystroke Elsewhere |
 | `01-Redux` | [03-cross-slice-derived-data.md](01-Redux/redux-interview-mastery/07-selectors-reselect/scenarios/03-cross-slice-derived-data.md) | ✅ | 37 | Scenario: A Dashboard Widget Needs Data Assembled From Three Unrelated Slices |
 | `01-Redux` | [04-search-filter-sort-dashboard.md](01-Redux/redux-interview-mastery/07-selectors-reselect/scenarios/04-search-filter-sort-dashboard.md) | ✅ | 49 | Scenario: A Selector That Works in Testing but "Breaks Memoization" in Staging |
@@ -256,7 +256,7 @@
 | `01-Redux` | [03-tradeoffs-and-when-not-to-normalize.md](01-Redux/redux-interview-mastery/08-normalizing-state/interview-qa/03-tradeoffs-and-when-not-to-normalize.md) | — | 14 | Interview Q&A: Trade-offs and When Not to Normalize |
 | `01-Redux` | [01-mutating-nested-array-in-adapter.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/01-mutating-nested-array-in-adapter.md) | ✅ | 48 | What does this log? |
 | `01-Redux` | [02-updateOne-on-missing-entity.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/02-updateOne-on-missing-entity.md) | ✅ | 24 | What does this log? |
-| `01-Redux` | [03-stale-denormalized-snapshot.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/03-stale-denormalized-snapshot.md) | ✅ | 27 | What's wrong with this component, and what will the user see? |
+| `01-Redux` | [03-stale-denormalized-snapshot.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/03-stale-denormalized-snapshot.md) | ✅ | 29 | What's wrong with this component, and what will the user see? |
 | `01-Redux` | [04-sortcomparer-and-updateOne.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/04-sortcomparer-and-updateOne.md) | ✅ | 32 | What does state.ids equal after this runs? |
 | `01-Redux` | [05-deleting-post-leaves-orphan-comments.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/05-deleting-post-leaves-orphan-comments.md) | ✅ | 43 | After this dispatch, what's in state.comments? |
 | `01-Redux` | [06-array-includes-vs-object-lookup.md](01-Redux/redux-interview-mastery/08-normalizing-state/output-based/06-array-includes-vs-object-lookup.md) | ✅ | 29 | Which of these two selectors is O(1) and which is O(n)? What logs, and why does it matter  |
@@ -282,10 +282,10 @@
 | `01-Redux` | [02-zustand-selector-vs-whole-store.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/02-zustand-selector-vs-whole-store.md) | ✅ | 28 | Which of these two components re-renders when increment is called, and which doesn't need  |
 | `01-Redux` | [03-jotai-derived-atom-recompute.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/03-jotai-derived-atom-recompute.md) | ✅ | 21 | Does expensiveTotalAtom's compute function run when unrelatedAtom changes? |
 | `01-Redux` | [04-rtk-query-cache-dedup.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/04-rtk-query-cache-dedup.md) | ✅ | 27 | How many network requests fire when both components mount at the same time? |
-| `01-Redux` | [05-context-value-identity-in-useeffect.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/05-context-value-identity-in-useeffect.md) | ✅ | 25 | Does this useEffect run on every render of AppProvider, or only once? |
+| `01-Redux` | [05-context-value-identity-in-useeffect.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/05-context-value-identity-in-useeffect.md) | ✅ | 27 | Does this useEffect run on every render of AppProvider, or only once? |
 | `01-Redux` | [06-zustand-set-merge-behavior.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/06-zustand-set-merge-behavior.md) | ✅ | 25 | After this runs, what does useStore.getState() return? |
 | `01-Redux` | [07-recoil-atom-family-key-collision.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/output-based/07-recoil-atom-family-key-collision.md) | ✅ | 18 | What breaks, and why, when this module is imported twice (e.g., via a hot-reload or two di |
-| `01-Redux` | [01-rebuild-slice-with-context-and-usereducer.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/problems/01-rebuild-slice-with-context-and-usereducer.md) | ✅ | 70 | Problem 1: Rebuild a Redux Slice Using useContext + useReducer |
+| `01-Redux` | [01-rebuild-slice-with-context-and-usereducer.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/problems/01-rebuild-slice-with-context-and-usereducer.md) | ✅ | 78 | Problem 1: Rebuild a Redux Slice Using useContext + useReducer |
 | `01-Redux` | [02-rebuild-same-slice-in-zustand.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/problems/02-rebuild-same-slice-in-zustand.md) | ✅ | 38 | Problem 2: Rebuild the Same Cart Slice in Zustand, and Compare |
 | `01-Redux` | [03-decision-checklist-tool.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/problems/03-decision-checklist-tool.md) | ✅ | 93 | Problem 3: Build a Decision Checklist for "Which State Solution?" |
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/README.md) | — | 62 | 09 — Redux vs Alternatives |
@@ -293,7 +293,7 @@
 | `01-Redux` | [02-scaling-team-outgrows-context.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/scenarios/02-scaling-team-outgrows-context.md) | — | 18 | Scenario: A Growing Team's Context-Based State Is Becoming Unmanageable |
 | `01-Redux` | [03-form-heavy-editor-choosing-atoms.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/scenarios/03-form-heavy-editor-choosing-atoms.md) | — | 18 | Scenario: A Form-Heavy Document Editor Has a Redux Re-Render Problem |
 | `01-Redux` | [04-server-state-masquerading-as-redux-slices.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/scenarios/04-server-state-masquerading-as-redux-slices.md) | — | 18 | Scenario: A Codebase Has 12 Nearly-Identical Redux Slices, All Just Fetching Data |
-| `01-Redux` | [01-redux-vs-react-context.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/theory/01-redux-vs-react-context.md) | ✅ | 56 | Redux vs React Context |
+| `01-Redux` | [01-redux-vs-react-context.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/theory/01-redux-vs-react-context.md) | ✅ | 60 | Redux vs React Context |
 | `01-Redux` | [02-redux-vs-zustand.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/theory/02-redux-vs-zustand.md) | ✅ | 60 | Redux vs Zustand |
 | `01-Redux` | [03-recoil-jotai-atomic-model.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/theory/03-recoil-jotai-atomic-model.md) | ✅ | 45 | Redux vs Recoil/Jotai: Atomic State vs Single-Store State |
 | `01-Redux` | [04-when-redux-still-wins.md](01-Redux/redux-interview-mastery/09-redux-vs-alternatives/theory/04-when-redux-still-wins.md) | — | 24 | When Redux Is Still the Right Choice Today |
@@ -306,8 +306,8 @@
 | `01-Redux` | [02-serializablecheck-warning-source.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/02-serializablecheck-warning-source.md) | ✅ | 33 | What warning does RTK's default middleware log, and which line caused it? |
 | `01-Redux` | [03-derived-total-drifts-out-of-sync.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/03-derived-total-drifts-out-of-sync.md) | ✅ | 39 | After these three dispatches, what does state.totalPrice equal — and is it correct? |
 | `01-Redux` | [04-fragmented-dispatch-intermediate-state.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/04-fragmented-dispatch-intermediate-state.md) | ✅ | 25 | A useEffect fires between these two dispatches. What does it see, and is that a bug? |
-| `01-Redux` | [05-handrolled-cache-staleness.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/05-handrolled-cache-staleness.md) | ✅ | 38 | After createUser succeeds, does the users list on screen update? Why or why not? |
-| `01-Redux` | [06-inline-selector-rerender-storm.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/06-inline-selector-rerender-storm.md) | ✅ | 21 | How many times does ExpensiveList re-render after 5 unrelated themeToggled dispatches? |
+| `01-Redux` | [05-handrolled-cache-staleness.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/05-handrolled-cache-staleness.md) | ✅ | 42 | After createUser succeeds, does the users list on screen update? Why or why not? |
+| `01-Redux` | [06-inline-selector-rerender-storm.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/06-inline-selector-rerender-storm.md) | ✅ | 27 | How many times does ExpensiveList re-render after 5 unrelated themeToggled dispatches? |
 | `01-Redux` | [07-nested-mutation-through-shared-reference.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/output-based/07-nested-mutation-through-shared-reference.md) | ✅ | 45 | What does previousSnapshot show after this dispatch — and why is that dangerous? |
 | `01-Redux` | [01-refactor-derived-total-to-selector.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/problems/01-refactor-derived-total-to-selector.md) | ✅ | 81 | Problem 1: Refactor a Stored "Total Price" Field Into a Selector |
 | `01-Redux` | [02-find-and-fix-non-serializable-value.md](01-Redux/redux-interview-mastery/10-patterns-anti-patterns/problems/02-find-and-fix-non-serializable-value.md) | ✅ | 80 | Problem 2: Find and Fix a Non-Serializable Value in State |
@@ -325,26 +325,26 @@
 | `01-Redux` | [README.md](01-Redux/redux-interview-mastery/README.md) | — | 25 | Redux Interview Mastery |
 | `01-Redux` | [SOURCE-MAP.md](01-Redux/redux-interview-mastery/SOURCE-MAP.md) | — | 17 | Source Map — js_polyfills/Redux → this repo |
 | `01-Redux` | [STUDY-PLAN.md](01-Redux/redux-interview-mastery/STUDY-PLAN.md) | — | 32 | Suggested Study Plan |
-| `01-Redux` | [00-problem-statement.md](01-Redux/Redux-RTK-Notes/01-interview/00-problem-statement.md) | ✅ | 584 | 1. Core Concepts & Architecture |
-| `01-Redux` | [01-option-1-using-createlistenermiddleware-recommended-mode.md](01-Redux/Redux-RTK-Notes/01-interview/01-option-1-using-createlistenermiddleware-recommended-mode.md) | ✅ | 64 | Option 1: Using createListenerMiddleware (Recommended Modern RTK) |
+| `01-Redux` | [00-problem-statement.md](01-Redux/Redux-RTK-Notes/01-interview/00-problem-statement.md) | ✅ | 586 | _interview.md_ |
+| `01-Redux` | [01-option-1-using-createlistenermiddleware-recommended-mode.md](01-Redux/Redux-RTK-Notes/01-interview/01-option-1-using-createlistenermiddleware-recommended-mode.md) | ✅ | 66 | Option 1: Using createListenerMiddleware (Recommended Modern RTK) |
 | `01-Redux` | [02-option-2-traditional-custom-redux-middleware.md](01-Redux/Redux-RTK-Notes/01-interview/02-option-2-traditional-custom-redux-middleware.md) | ✅ | 1,555 | Option 2: Traditional Custom Redux Middleware |
 | `01-Redux` | [README.md](01-Redux/Redux-RTK-Notes/01-interview/README.md) | — | 11 | 01-interview — Multiple Solutions (2 Approaches) |
 | `02-Zustand` | [README.md](02-Zustand/README.md) | — | 7 | Study Guide: 02-Zustand |
-| `03-Server-State-and-Context` | [01-why-dispatch-is-not-in-the-dependency-array.md](03-Server-State-and-Context/01-why-dispatch-is-not-in-the-dependency-array.md) | ✅ | 87 | Question |
-| `03-Server-State-and-Context` | [02-effective-state-management.md](03-Server-State-and-Context/02-effective-state-management.md) | ✅ | 112 | 1. Combine Related State |
-| `03-Server-State-and-Context` | [03-how-do-you-communicate-complex-technical-decisions-to-non.md](03-Server-State-and-Context/03-how-do-you-communicate-complex-technical-decisions-to-non.md) | — | 64 | 1. Invert the Communication Pyramid (Bottom-Line Up Front) |
+| `03-Server-State-and-Context` | [01-why-dispatch-is-not-in-the-dependency-array.md](03-Server-State-and-Context/01-why-dispatch-is-not-in-the-dependency-array.md) | ✅ | 81 | Question |
+| `03-Server-State-and-Context` | [02-effective-state-management.md](03-Server-State-and-Context/02-effective-state-management.md) | ✅ | 114 | Combine Related State |
+| `03-Server-State-and-Context` | [03-how-do-you-communicate-complex-technical-decisions-to-non.md](03-Server-State-and-Context/03-how-do-you-communicate-complex-technical-decisions-to-non.md) | — | 66 | Invert the Communication Pyramid (Bottom-Line Up Front) |
 | `03-Server-State-and-Context` | [04-props-drilling.md](03-Server-State-and-Context/04-props-drilling.md) | ✅ | 255 | What is Props Drilling? |
-| `03-Server-State-and-Context` | [05-shoppingcardwithredux.md](03-Server-State-and-Context/05-shoppingcardwithredux.md) | ✅ | 520 | Shopping Cart with Redux Toolkit + TypeScript |
-| `03-Server-State-and-Context` | [06-handle-global-state-in-react.md](03-Server-State-and-Context/06-handle-global-state-in-react.md) | ✅ | 317 | 1. React Context API (Built-in Solution) |
+| `03-Server-State-and-Context` | [05-shoppingcardwithredux.md](03-Server-State-and-Context/05-shoppingcardwithredux.md) | ✅ | 512 | Shopping Cart with Redux Toolkit + TypeScript |
+| `03-Server-State-and-Context` | [06-handle-global-state-in-react.md](03-Server-State-and-Context/06-handle-global-state-in-react.md) | ✅ | 319 | React Context API (Built-in Solution) |
 | `03-Server-State-and-Context` | [07-design-it-as-a-system-through-which-data-flows-predictably.md](03-Server-State-and-Context/07-design-it-as-a-system-through-which-data-flows-predictably.md) | ✅ | 327 | 1. The four architectural layers |
 | `03-Server-State-and-Context` | [08-context-api-vs-react-query.md](03-Server-State-and-Context/08-context-api-vs-react-query.md) | ✅ | 438 | Context API vs React Query — Senior React Developer Explanation |
-| `03-Server-State-and-Context` | [09-how-to-scale-a-react-application.md](03-Server-State-and-Context/09-how-to-scale-a-react-application.md) | ✅ | 431 | How to scale a React application – Senior Developer Interview Answer |
+| `03-Server-State-and-Context` | [09-how-to-scale-a-react-application.md](03-Server-State-and-Context/09-how-to-scale-a-react-application.md) | ✅ | 429 | How to scale a React application – Senior Developer Interview Answer |
 | `03-Server-State-and-Context` | [10-how-react-query-works.md](03-Server-State-and-Context/10-how-react-query-works.md) | ✅ | 748 | TanStack Query (React Query) – Senior-Level Deep Dive |
-| `03-Server-State-and-Context` | [11-react-context-api.md](03-Server-State-and-Context/11-react-context-api.md) | ✅ | 581 | 1. The Core Architecture |
+| `03-Server-State-and-Context` | [11-react-context-api.md](03-Server-State-and-Context/11-react-context-api.md) | ✅ | 579 | The Core Architecture |
 | `03-Server-State-and-Context` | [12-propdrilling.md](03-Server-State-and-Context/12-propdrilling.md) | — | 2,537 | propDrilling |
 | `03-Server-State-and-Context` | [00-problem-statement.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/00-problem-statement.md) | ✅ | 1,189 | 5 Senior React Production Scenarios — Interview Answers |
-| `03-Server-State-and-Context` | [01-option-1-different-polling-intervals-same-query.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/01-option-1-different-polling-intervals-same-query.md) | ✅ | 31 | Option 1: Different polling intervals, same query |
-| `03-Server-State-and-Context` | [02-option-2-split-queries-by-data-responsibility.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/02-option-2-split-queries-by-data-responsibility.md) | ✅ | 37 | Option 2: Split queries by data responsibility |
+| `03-Server-State-and-Context` | [01-option-1-different-polling-intervals-same-query.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/01-option-1-different-polling-intervals-same-query.md) | ✅ | 33 | Option 1: Different polling intervals, same query |
+| `03-Server-State-and-Context` | [02-option-2-split-queries-by-data-responsibility.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/02-option-2-split-queries-by-data-responsibility.md) | ✅ | 39 | Option 2: Split queries by data responsibility |
 | `03-Server-State-and-Context` | [03-option-3-websocket-or-server-sent-events.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/03-option-3-websocket-or-server-sent-events.md) | ✅ | 538 | Option 3: WebSocket or Server-Sent Events |
 | `03-Server-State-and-Context` | [README.md](03-Server-State-and-Context/13-what-actually-belongs-in-global-state/README.md) | — | 12 | 13-what-actually-belongs-in-global-state — Multiple Solutions (3 Approaches) |
 | `03-Server-State-and-Context` | [README.md](03-Server-State-and-Context/README.md) | — | 34 | Study Guide: 03-Server-State-and-Context |

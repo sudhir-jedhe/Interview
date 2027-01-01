@@ -1,3 +1,5 @@
+# Why Does React Use Synthetic Events?
+
 **Synthetic Events** are React's cross-browser wrapper around the browser's native event system. They ensure that events work identically across all different browsers, providing a consistent API for handling user interactions like clicks, typing, and form submissions.
 
 ---

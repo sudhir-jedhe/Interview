@@ -1,3 +1,5 @@
+# Scenario: Production JWT + Database Entitlements Auth Middleware
+
 ### 94. Scenario: Production JWT + Database Entitlements Auth Middleware
 
 **Architecture Breakdown:**

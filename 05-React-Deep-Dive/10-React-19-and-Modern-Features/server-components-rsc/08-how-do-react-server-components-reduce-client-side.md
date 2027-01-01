@@ -1,3 +1,5 @@
+# Zero-Bundle-Size Server Components
+
 How do React Server Components reduce client-side hydration bundle size?
 
 React Server Components (RSC) reduce client-side hydration bundle size by fundamentally altering **what code gets sent to the browser**.

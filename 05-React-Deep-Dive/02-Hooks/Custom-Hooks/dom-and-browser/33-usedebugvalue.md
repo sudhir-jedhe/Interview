@@ -1,3 +1,5 @@
+# Syntax & Basic Example
+
 `useDebugValue` is a built-in React hook that lets you display a custom label next to a **custom hook** inside **React DevTools**. Unlike `useDebugInformation` (which logs render diffs to the browser console), `useDebugValue` is strictly for inspecting the internal state of reusable custom hooks in the DevTools component tree without cluttering the console.
 
 ### Syntax & Basic Example

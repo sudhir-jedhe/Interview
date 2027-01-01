@@ -1,3 +1,5 @@
+# Architectural Foundation: Atomic Design Hierarchy
+
 Designing a scalable, reusable component library requires separating headless logic, design tokens, and visual presentation into a multi-tiered architecture that scales across teams and product domains.
 
 ---

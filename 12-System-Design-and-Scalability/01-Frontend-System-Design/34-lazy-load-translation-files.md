@@ -1,3 +1,5 @@
+# Lazy load translation files
+
 In a large-scale React application, loading all localization files upfront can increase the JavaScript bundle size, network requests, and initial page-loading time.
 
 I would optimize this using **lazy loading, code splitting, caching, translation namespaces, and fallback strategies** without affecting the user's language experience.

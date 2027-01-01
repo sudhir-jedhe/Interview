@@ -107,11 +107,11 @@ Follow steps **1 → 5** so theory builds naturally into code, quizzes, and hand
 
 ### Step 5: Practice, Problems & Challenges (171)
 
-- [2.md](Challenges/04-2.md) ✅
-- [3.md](Challenges/01-3.md) ✅
-- [4.md](Challenges/07-4.md) ✅
-- [5.md](Challenges/05-5.md) ✅
-- [6.md](Challenges/06-6.md) ✅
+- [2.md](Challenges/04-do-hooks-replace-render-props-and-higher.md) ✅
+- [3.md](Challenges/01-step-zero-set-up-your-environment.md) ✅
+- [4.md](Challenges/07-implement-a-pagination-component.md) ✅
+- [5.md](Challenges/05-how-to-display-dynamic-html-data-in.md) ✅
+- [6.md](Challenges/06-arrow-function-and-what-is-the-difference.md) ✅
 - [Custom State Management System.md](Challenges/08-custom-state-management-system.md) ✅
 - [challenge1.md](Challenges/03-challenge1.md) ✅
 - [challenge2.md](Challenges/02-challenge2.md) ✅

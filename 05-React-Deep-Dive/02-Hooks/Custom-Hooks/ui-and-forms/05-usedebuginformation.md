@@ -1,3 +1,5 @@
+# Implementation
+
 `useDebugInformation` is a custom React hook used during development to log and track why a component re-renders, which props changed between renders, and how long renders take. It is not built into React itself (unlike `useDebugValue`), so developers typically implement it themselves or grab it from utility libraries like `usehooks`.
 
 ### Implementation

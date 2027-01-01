@@ -1,3 +1,5 @@
+# Use semantic HTML elements
+
 You're developing a complex React application and need to ensure proper accessibility for users with disabilities. How would you approach implementing accessible navigation menus?
 
 For a complex React application, I would implement accessible navigation menus by following **WCAG guidelines, semantic HTML, keyboard navigation, ARIA attributes, and screen-reader compatibility**.

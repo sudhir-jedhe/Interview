@@ -1,3 +1,5 @@
+# Prerequisites & Architecture
+
 Implementing passwordless **WebAuthn / Passkeys** authentication requires two distinct ceremonies: **Registration** (creating a public/private keypair bound to Touch ID, Face ID, Windows Hello, or 1Password) and **Authentication** (signing a server challenge with the stored private key).
 
 The industry standard library for Node.js and React is **`@simplewebauthn`**, which converts raw binary ArrayBuffers into JSON-serializable payloads automatically.

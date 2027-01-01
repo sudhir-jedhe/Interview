@@ -1,3 +1,5 @@
+# What is Server-Side Rendering (SSR) with Node.js, and why would you use it?
+
 ### 93. What is Server-Side Rendering (SSR) with Node.js, and why would you use it?
 
 SSR renders dynamic front-end components (React, Vue) into static HTML strings on the Node.js server before sending them to the client. This improves initial load performance and search engine indexability (SEO).

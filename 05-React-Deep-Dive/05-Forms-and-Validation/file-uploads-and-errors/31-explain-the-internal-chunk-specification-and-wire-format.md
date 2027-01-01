@@ -1,3 +1,5 @@
+# High-Level Framing & Line Structure
+
 The **React Flight protocol** is React’s internal, line-delimited streaming wire format for **React Server Components (RSC)**. It enables the server to serialize an arbitrary Virtual DOM tree, module metadata, async promises, and binary data into an incremental stream that the client reconstructs into live React elements.
 
 Unlike standard JSON, Flight supports circular references, deferred/out-of-order resolution, and types like `Date`, `BigInt`, `Map`, `Set`, `Promise`, and Server Actions.

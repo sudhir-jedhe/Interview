@@ -1,3 +1,5 @@
+# The Problem with useEffect Fetching vs. use()
+
 In React 19, the new **`use()` API** lets you read the value of a Promise (or a Context) directly inside the render phase. When paired with `<Suspense>` and `<ErrorBoundary>`, it completely replaces boilerplate-heavy `useEffect` data fetching.
 
 ---

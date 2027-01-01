@@ -1,3 +1,5 @@
+# Monolithic architecture
+
 Monolithic architecture is a software design approach in which the major components of an application, such as the user interface, business logic, and data access layer, are packaged and deployed as a single application unit.
 
 Simplicity: A single deployment unit can make initial development, testing, and deployment easier.

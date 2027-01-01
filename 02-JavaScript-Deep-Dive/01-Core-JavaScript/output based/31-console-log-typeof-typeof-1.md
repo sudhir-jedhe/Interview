@@ -641,7 +641,8 @@ Here are the exact outputs and step-by-step solutions for each screenshot:
 ```text
 Mohit
 Mohit
-``` *(after 1000ms)*
+```
+*(after 1000ms)*
 
 ```
 
@@ -957,7 +958,6 @@ undefined
 
 ---
 
-```
 ### 6. React.js Machine Coding Round Resources List (Transcription)
 
 * **Great Frontend Dev:** [https://greatfrontend.com](https://greatfrontend.com)

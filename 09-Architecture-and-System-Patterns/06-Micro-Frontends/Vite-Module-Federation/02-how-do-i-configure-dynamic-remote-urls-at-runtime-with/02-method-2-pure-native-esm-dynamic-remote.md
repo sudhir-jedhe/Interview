@@ -1,3 +1,5 @@
+# Method 2: Pure Native ESM Dynamic Remote Loader (No Bundler Lock-in)
+
 ### Method 2: Pure Native ESM Dynamic Remote Loader (No Bundler Lock-in)
 
 Because Vite builds standard ECMAScript modules (`esnext`), you can load exposed components directly via browser-native `import(/* @vite-ignore */ url)` at runtime. This approach works completely dynamically without defining the remote in `vite.config.ts` upfront.

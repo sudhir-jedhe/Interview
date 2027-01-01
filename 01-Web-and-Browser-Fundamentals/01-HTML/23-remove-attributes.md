@@ -1,3 +1,5 @@
+# Removing the src Attribute from an  Element
+
 The code you've provided demonstrates how to remove specific attributes from HTML elements using JavaScript, including removing all attributes from an element. Let's break down both parts:
 
 ### 1. **Removing the `src` Attribute from an `<img>` Element**

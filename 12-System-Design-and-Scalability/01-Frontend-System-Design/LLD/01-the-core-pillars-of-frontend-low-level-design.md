@@ -1,3 +1,5 @@
+# The Core Pillars of Frontend Low-Level Design
+
 In Frontend System Design, **Low-Level Design (LLD)** is the phase where high-level architectural concepts (HLD) are translated into **concrete code structures, component APIs, design patterns, state algorithms, and data structures**.
 
 While High-Level Design focuses on the broader system architecture (e.g., SSR vs. CSR, caching strategies, PWA setup, Module Federation), Low-Level Design focuses on **how specific UI components and modules are actually coded, structured, and interacted with**.

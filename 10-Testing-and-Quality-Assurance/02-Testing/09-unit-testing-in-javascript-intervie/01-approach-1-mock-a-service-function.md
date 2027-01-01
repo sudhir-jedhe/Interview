@@ -1,3 +1,5 @@
+# Approach 1: Mock a service function
+
 ### **Approach 1: Mock a service function**
 
 ```javascript

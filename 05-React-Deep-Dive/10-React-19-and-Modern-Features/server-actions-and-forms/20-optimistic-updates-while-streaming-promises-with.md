@@ -1,3 +1,5 @@
+# The Architecture & Data Flow
+
 Combining **streamed promises via `use()**` with **`useOptimistic`\*\* allows you to render server-streamed data progressively while simultaneously providing zero-latency optimistic updates when the user triggers mutations.
 
 The key architecture pattern is establishing a **two-layer state pipeline**:

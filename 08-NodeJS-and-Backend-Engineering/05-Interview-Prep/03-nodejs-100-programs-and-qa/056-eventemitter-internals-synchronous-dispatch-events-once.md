@@ -1,3 +1,5 @@
+# EventEmitter Internals, Synchronous Dispatch & events.once()
+
 ### 56. `EventEmitter` Internals, Synchronous Dispatch & `events.once()`
 
 **Deep Dive:**

@@ -1,3 +1,5 @@
+# Part 1: Using search() method on a string
+
 Let's break down your code and understand the functionality step by step.
 
 ### Part 1: Using `search()` method on a string

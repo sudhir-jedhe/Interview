@@ -1,3 +1,5 @@
+# Explain what OpenTelemetry is and its role in modern applications
+
 ### 73. Explain what OpenTelemetry is and its role in modern applications
 
 OpenTelemetry (OTel) is a vendor-neutral, open-source observability framework providing a single set of APIs, SDKs, and instrumentation libraries to collect traces, metrics, and logs from distributed microservices.

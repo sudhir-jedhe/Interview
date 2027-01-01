@@ -1,3 +1,5 @@
+# Solution 1: Basic Approach
+
 ### **Solution 1: Basic Approach**
 
 ```javascript

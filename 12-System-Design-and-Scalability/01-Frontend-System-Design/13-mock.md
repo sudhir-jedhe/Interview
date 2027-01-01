@@ -1,3 +1,5 @@
+# Component implementation
+
 To test a React component that fetches data using **Axios**, I would mock Axios using **Jest's **`jest.mock()` so that tests don't make actual API calls.
 
 This allows us to test loading, success, and error states independently of the backend API.

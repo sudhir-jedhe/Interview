@@ -1,3 +1,5 @@
+# The Two-Stage Deployment Strategy
+
 To eliminate `ChunkLoadError` during deployments, the CI/CD pipeline must treat static chunks as **immutable, cumulative artifacts** rather than replacing the storage bucket wholesale on every release.
 
 When a user is actively browsing an app during a deployment, their client still requests chunks from the previous build manifest. If the pipeline deletes those old chunks or runs `aws s3 sync --delete` on everything, any lazy-loaded route (`React.lazy()`) or dynamic import requested by that user immediately crashes.

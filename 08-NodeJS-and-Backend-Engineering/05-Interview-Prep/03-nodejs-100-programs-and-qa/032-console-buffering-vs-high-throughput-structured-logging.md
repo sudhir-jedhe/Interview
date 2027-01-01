@@ -1,3 +1,5 @@
+# console Buffering vs High-Throughput Structured Logging
+
 ### 32. `console` Buffering vs High-Throughput Structured Logging
 
 **Deep Dive:**

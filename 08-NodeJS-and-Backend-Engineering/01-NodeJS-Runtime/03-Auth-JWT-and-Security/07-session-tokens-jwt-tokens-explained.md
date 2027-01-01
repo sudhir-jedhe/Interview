@@ -1,3 +1,5 @@
+# Traditional Session Tokens (Stateful Authentication)
+
 **Session Tokens** (stateful) and **JSON Web Tokens (JWTs)** (stateless) are the two primary mechanisms used to maintain user authentication across HTTP requests.
 
 ---

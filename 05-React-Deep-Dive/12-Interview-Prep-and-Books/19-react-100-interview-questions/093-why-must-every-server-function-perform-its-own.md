@@ -1,3 +1,5 @@
+# Question 93: Why must every Server Function perform its own validation and authorization?
+
 ### Question 93: Why must every Server Function perform its own validation and authorization?
 
 - **Category:** Scenario | **Level:** Advanced

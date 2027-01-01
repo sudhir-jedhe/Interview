@@ -1,3 +1,5 @@
+# Solution 1: Use predefined variants
+
 ### **Solution 1: Use predefined variants**
 
 ```javascript

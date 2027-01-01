@@ -1,3 +1,5 @@
+# Define styled components outside React components
+
 When using CSS-in-JS libraries like **Styled Components**, performance can be optimized by reducing unnecessary style generation, avoiding unnecessary React re-renders, minimizing runtime styling overhead, and using efficient styling patterns.
 
 In large-scale React applications, especially dashboards with hundreds of components, these optimizations become important.

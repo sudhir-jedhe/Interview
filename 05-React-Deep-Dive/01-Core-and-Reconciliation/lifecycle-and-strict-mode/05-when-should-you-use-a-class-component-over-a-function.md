@@ -1,3 +1,5 @@
+# Summary
+
 In modern React (especially with React 19 and the introduction of hooks, Server Components, and the React Compiler), **you should almost never write new class components**. Function components are the universal standard.
 
 However, from a practical standpoint, there are only two scenarios where you might still encounter or need to use a class component:

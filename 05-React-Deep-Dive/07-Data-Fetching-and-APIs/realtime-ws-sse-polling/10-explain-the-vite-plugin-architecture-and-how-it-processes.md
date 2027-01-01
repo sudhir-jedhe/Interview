@@ -1,3 +1,5 @@
+# Vite Plugin Architecture
+
 ### 1. Vite Plugin Architecture
 
 Vite’s plugin system extends **Rollup’s plugin interface**, adding Vite-specific hooks for the development server and HMR. This design allows most Rollup plugins to work out of the box in both dev and production.

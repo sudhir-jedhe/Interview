@@ -1,3 +1,5 @@
+# Client-Side Rendering (CSR)
+
 Here are the 5 core rendering patterns used in modern web development, detailing how each works, its advantages, and its trade-offs.
 
 ---

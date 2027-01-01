@@ -1,3 +1,5 @@
+# Scenario: Proxy-Aware Multi-Tier Rate Limiting (trust proxy & Fail-Open)
+
 ### 98. Scenario: Proxy-Aware Multi-Tier Rate Limiting (`trust proxy` & Fail-Open)
 
 **Architecture Breakdown:**

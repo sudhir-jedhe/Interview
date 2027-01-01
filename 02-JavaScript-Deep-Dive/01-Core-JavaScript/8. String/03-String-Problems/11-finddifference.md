@@ -1,6 +1,6 @@
 # Finddifference
 
-```js
+```ts
 function findTheDifference(s: string, t: string): string {
     const cnt: number[] = Array(26).fill(0);
     for (const c of s) {
@@ -15,8 +15,7 @@ function findTheDifference(s: string, t: string): string {
         }
     }
 }
-
-
+```
 
 This solution for **LeetCode 389: Find the Difference** is functionally correct. It uses a **Frequency Array (Character Counting)** approach to determine which character was added to `t`.
 
@@ -99,4 +98,3 @@ Example 2:
 Input: s = "", t = "y"
 Output: "y"
 
-```

@@ -1,3 +1,5 @@
+# Differentiate between local and global package installation using the CLI
+
 ### 8. Differentiate between local and global package installation using the CLI
 
 * **Local (`npm i <pkg>`):** Placed in the project's `./node_modules` directory and recorded in `package.json`. Used for libraries imported directly into application code.

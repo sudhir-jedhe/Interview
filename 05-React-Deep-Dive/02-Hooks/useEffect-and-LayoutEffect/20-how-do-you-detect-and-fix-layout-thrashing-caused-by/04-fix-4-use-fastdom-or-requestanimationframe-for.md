@@ -1,3 +1,5 @@
+# Fix 4: Use FastDOM or requestAnimationFrame for Synchronized Writes
+
 #### Fix 4: Use FastDOM or `requestAnimationFrame` for Synchronized Writes
 
 If you must calculate and apply styles based on dynamic sibling measurements across uncoordinated components, schedule writes for the next animation frame:

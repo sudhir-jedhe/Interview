@@ -1,3 +1,5 @@
+# Resetting Error Boundaries with Transitions
+
 Resetting Error Boundaries with React transitions
 React 19 onUncaughtError and onCaughtError root handlers
 

@@ -1,3 +1,5 @@
+# Method 2: Detached Elements Profiling
+
 ## Method 2: Detached Elements Profiling
 
 ### Steps

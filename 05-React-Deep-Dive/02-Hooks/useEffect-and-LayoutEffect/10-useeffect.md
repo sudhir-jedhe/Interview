@@ -1,3 +1,5 @@
+# Basic Syntax
+
 `useEffect` is a React Hook that synchronizes a component with an external system (such as fetching data, subscribing to services, setting up timers, or manually manipulating the DOM).
 
 It bridges the **React rendering cycle** with **side effects** that happen outside of React.

@@ -1,3 +1,5 @@
+# Implementation (Modern useEffectEvent — React 19.2+)
+
 useRandomInterval
 Execute a callback function at a random interval with useRandomInterval.
 

@@ -1,3 +1,5 @@
+# Solution 2: Using setTimeout() recursively
+
 ### **Solution 2: Using **`setTimeout()`** recursively**
 
 ```javascript

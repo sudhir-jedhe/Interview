@@ -1,3 +1,5 @@
+# Option 2: React Context
+
 ### **Option 2: React Context**
 
 ```js

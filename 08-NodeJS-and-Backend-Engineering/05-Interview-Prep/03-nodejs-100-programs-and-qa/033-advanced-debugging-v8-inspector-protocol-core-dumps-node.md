@@ -1,3 +1,5 @@
+# Advanced Debugging: V8 Inspector Protocol, Core Dumps & NODE_DEBUG
+
 ### 33. Advanced Debugging: V8 Inspector Protocol, Core Dumps & `NODE_DEBUG`
 
 **Deep Dive:**

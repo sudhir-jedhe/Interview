@@ -1,3 +1,5 @@
+# Reference
+
 **`renderToReadableStream`** is the modern Server-Side Rendering (SSR) API designed specifically for **Edge runtimes** and environments that use standard **Web Streams** (such as Cloudflare Workers, Deno, and Vercel Edge).
 
 It is the Web API equivalent of `renderToPipeableStream` (which is strictly for Node.js). It fully supports React 18's concurrent features, allowing you to stream HTML to the browser in chunks as data resolves within `<Suspense>` boundaries.

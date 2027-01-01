@@ -1,3 +1,5 @@
+# Step 1: Implement the Presigned Download Server Action
+
 Generating secure, short-lived presigned `GET` URLs inside Server Actions allows users to download private files directly from S3 without proxying heavy binary data through your server.
 
 This pattern requires three core controls:

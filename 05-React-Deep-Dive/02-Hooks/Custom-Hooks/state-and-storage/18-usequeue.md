@@ -1,3 +1,5 @@
+# Implementation
+
 `useQueue` is a custom React hook that manages a **FIFO (First-In, First-Out)** queue data structure in reactive state, providing `add` (enqueue), `remove` (dequeue), `clear`, and `reset` helpers alongside read-only properties like `first`, `last`, `size`, and `queue`.
 
 ### Implementation

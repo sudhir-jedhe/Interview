@@ -38,7 +38,7 @@ Follow steps **1 → 5** so theory builds naturally into code, quizzes, and hand
 - [dynamic Role-Based Access Control (RBAC) guards and an automatic breadcrumb e...](12-dynamic-role-based-access-control-rbac-guards-and-an.md) ✅
 - [routing.md](15-routing.md) ✅
 - [1.md](Role%20based%20%20nested%20routing/01-key-concepts.md) ✅
-- [6.4.md](Router/02-4.md) ✅
+- [6.4.md](Router/02-complete-code-setup.md) ✅
 - [How do you handle expired JWT tokens and silent refresh when navigating prote...](Router/01-how-do-you-handle-expired-jwt-tokens-and-silent-refresh.md) ✅
 - [interview.md](Router/03-interview.md) ✅
 

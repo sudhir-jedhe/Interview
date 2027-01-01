@@ -1,3 +1,5 @@
+# Redis Client Setup
+
 Implementing caching using Redis in a backend application (like Node.js / Express) typically follows the **Cache-Aside (Lazy Loading)** pattern. This pattern fetches data from Redis first; if present (Cache Hit), it returns immediately. If missing (Cache Miss), it fetches the data from the primary database, populates Redis with an expiration time (TTL), and returns the data.
 
 Here is a step-by-step guide and production-ready implementation.

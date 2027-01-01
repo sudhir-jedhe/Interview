@@ -1,3 +1,5 @@
+# Solution 4: HTTP Browser Caching & Service Workers
+
 ### Solution 4: HTTP Browser Caching & Service Workers
 
 At the network layer, you can leverage native HTTP caching headers sent by the backend:

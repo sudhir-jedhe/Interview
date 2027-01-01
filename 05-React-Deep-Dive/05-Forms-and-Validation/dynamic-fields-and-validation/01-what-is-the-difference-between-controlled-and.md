@@ -1,3 +1,5 @@
+# Quick Summary Comparison
+
 In React, the difference between **controlled** and **uncontrolled** components comes down to **where the form data's state lives**.
 
 ---

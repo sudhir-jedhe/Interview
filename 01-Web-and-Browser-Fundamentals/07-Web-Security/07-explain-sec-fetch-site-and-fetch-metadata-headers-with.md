@@ -1,3 +1,5 @@
+# The 4 Core Fetch Metadata Headers
+
 **Fetch Metadata** headers are a suite of `Sec-Fetch-*` HTTP request headers sent automatically by modern browsers. They give your backend server exact context about **who initiated the request, where it came from, and how it will be used** before the server processes or responds to it.
 
 Because these headers start with `Sec-`, they are **forbidden header names**—meaning malicious JavaScript running in the browser cannot forge, modify, or strip them via `fetch()` or `XMLHttpRequest`.

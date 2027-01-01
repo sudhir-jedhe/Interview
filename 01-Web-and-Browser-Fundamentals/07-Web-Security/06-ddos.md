@@ -1,3 +1,5 @@
+# Q1: What is a DDoS attack?
+
 Here are detailed answers to all 16 Web Application Security questions from your image, tailored with explanations, key technical concepts, and interview tips.
 
 ---

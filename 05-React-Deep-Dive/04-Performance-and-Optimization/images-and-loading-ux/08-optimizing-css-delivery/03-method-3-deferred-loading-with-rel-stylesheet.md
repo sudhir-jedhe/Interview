@@ -1,3 +1,5 @@
+# Method 3: Deferred Loading with rel="stylesheet"
+
 #### Method 3: **Deferred Loading with `rel="stylesheet"`**
 
 This method is typically used for non-essential CSS (for example, for additional components or content not visible above the fold). This ensures the CSS file does not block the page render.

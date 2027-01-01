@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 When you need to stream private S3 files while guaranteeing **compliance audit logging** (e.g., logging exact bytes served, tracking completed downloads, or preventing direct S3 URL sharing), use a **Next.js Route Handler** with **Node.js/Web `ReadableStream` piping**.
 
 This ensures every request passes through authentication, records access logs in your database, and streams the binary data chunk-by-chunk without loading the entire file into server RAM.

@@ -1,3 +1,5 @@
+# Core Conceptual Differences
+
 Yes. While both CSS properties move an element on the screen, they operate at fundamentally different stages of the browser's rendering engine and use completely different reference points for coordinates.
 
 ---

@@ -1,3 +1,5 @@
+# Explanation of the Code Using the Tab Character (\t)
+
 ### Explanation of the Code Using the Tab Character (`\t`)
 
 The tab character (`\t`) is used to represent a horizontal tab in regular expressions and strings. This is generally used for formatting text in a structured way, like separating columns in tables or aligning text.

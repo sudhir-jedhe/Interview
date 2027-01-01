@@ -1,3 +1,5 @@
+# How do you use AI while coding?
+
 Here is a comprehensive, production-tested guide to answering modern **AI-in-Engineering** interview questions.
 
 Senior engineering interviews have shifted: companies no longer just want to know if you can write code—they want to know if you are a **high-leverage developer** who uses AI to accelerate output without sacrificing code quality, security, or core architectural decisions.

@@ -1,3 +1,5 @@
+# String.prototype.replaceAll(regexp, replacement)
+
 ### 4. `String.prototype.replaceAll(regexp, replacement)`
 
 *Returns a new string replacing ALL occurrences matching the regexp. **Note:** The regexp MUST have the `/g` flag set, or it throws a `TypeError`.*

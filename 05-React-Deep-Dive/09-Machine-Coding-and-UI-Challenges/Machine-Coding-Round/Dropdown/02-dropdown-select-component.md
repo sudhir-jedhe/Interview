@@ -1,3 +1,5 @@
+# Complete Single-File Component
+
 Building a custom Accessible Dropdown (Select) component from scratch in React requires handling three core mechanics:
 
 1. **Keyboard Navigation** (ArrowDown, ArrowUp, Enter, Escape, Home, End).

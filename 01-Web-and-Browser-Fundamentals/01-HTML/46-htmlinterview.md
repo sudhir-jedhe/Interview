@@ -1,3 +1,5 @@
+# Q1: What is the purpose of the alt attribute on images?
+
 Here are detailed, interview-ready answers for the HTML questions from your screenshots, categorized cleanly with clear examples.
 
 ---

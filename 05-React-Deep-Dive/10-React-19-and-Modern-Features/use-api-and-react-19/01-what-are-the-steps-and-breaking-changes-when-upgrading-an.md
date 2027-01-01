@@ -1,3 +1,5 @@
+# Upgrade Steps
+
 Upgrading an application to React 19 involves both updating package dependencies and addressing several breaking changes where older patterns and APIs have been formally deprecated or removed.
 
 ---

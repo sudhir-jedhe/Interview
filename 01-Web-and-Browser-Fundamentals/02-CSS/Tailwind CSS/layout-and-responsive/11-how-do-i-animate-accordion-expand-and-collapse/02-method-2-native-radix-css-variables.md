@@ -1,3 +1,5 @@
+# Method 2: Native Radix CSS Variables
+
 ### Method 2: Native Radix CSS Variables
 
 Radix UI automatically measures the DOM content and injects custom properties `--radix-accordion-content-height` and `--radix-accordion-content-width` directly on the element.

@@ -1,3 +1,5 @@
+# The Serialization Protocol (React Flight)
+
 When rendering React Server Components (RSC) during streaming Server-Side Rendering (SSR), the server outputs two interleaved streams over the single HTTP response:
 
 1. **The HTML Stream:** Rendered markup for fast initial paint.

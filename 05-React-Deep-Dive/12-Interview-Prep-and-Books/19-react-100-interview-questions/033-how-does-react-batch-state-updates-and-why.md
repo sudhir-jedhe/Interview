@@ -1,3 +1,5 @@
+# Question 33: How does React batch state updates, and why does it matter?
+
 ### Question 33: How does React batch state updates, and why does it matter?
 
 - **Category:** Concept | **Level:** Intermediate

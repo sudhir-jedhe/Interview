@@ -1,3 +1,5 @@
+# Method 1: The Modern CSS Grid Trick (Zero Hardcoded Heights)
+
 ### Method 1: The Modern CSS Grid Trick (Zero Hardcoded Heights)
 
 CSS Grid can smoothly animate `grid-template-rows` between `0fr` (collapsed) and `1fr` (expanded).

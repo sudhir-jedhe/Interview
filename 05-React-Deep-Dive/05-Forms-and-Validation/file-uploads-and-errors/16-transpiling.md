@@ -1,3 +1,5 @@
+# The Need for Transpilation: ECMAScript Evolution
+
 **Transpiling** (source-to-source compiling) is the process of taking source code written in one programming language or specification version and translating it into equivalent source code in another language or older version at the same abstraction level.
 
 In JavaScript, transpilation almost always means converting **modern ECMAScript (ES6+) code, JSX, or TypeScript** into **backwards-compatible JavaScript (typically ES5)** so that older browsers, runtimes, or environments can execute it without runtime errors.

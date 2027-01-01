@@ -1,3 +1,5 @@
+# Installation
+
 Building a performant, accessible Data Table requires combining headless state and column management (**TanStack Table v8**), DOM node recycling for massive datasets (**TanStack Virtual v3**), and strict adherence to **WAI-ARIA grid/table patterns**.
 
 ---

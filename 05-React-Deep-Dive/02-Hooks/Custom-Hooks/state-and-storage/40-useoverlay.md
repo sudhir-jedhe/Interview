@@ -1,3 +1,5 @@
+# Hook Implementation
+
 Here is the complete implementation of `useOverlay` matching your exact interface and argument specifications.
 
 ### Hook Implementation

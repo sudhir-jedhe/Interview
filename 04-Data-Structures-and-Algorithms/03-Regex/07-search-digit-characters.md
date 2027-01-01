@@ -1,3 +1,5 @@
+# Using \d to match digits in a string:
+
 Let's break down your code and understand how it works with regular expressions and string manipulation.
 
 ### **Using `\d` to match digits in a string:**

@@ -1,3 +1,5 @@
+# Core Architecture & Types
+
 Building an enterprise data table engine from scratch requires modular architecture: separating core state calculation (headless logic), filter/sort operators, rendering adapters, and virtualization/export pipelines.
 
 ---

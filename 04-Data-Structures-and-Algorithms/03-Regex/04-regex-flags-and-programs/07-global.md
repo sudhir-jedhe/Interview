@@ -1,3 +1,5 @@
+# global
+
 ### 7. `global`
 
 *Returns `true` if the `/g` flag is set.*

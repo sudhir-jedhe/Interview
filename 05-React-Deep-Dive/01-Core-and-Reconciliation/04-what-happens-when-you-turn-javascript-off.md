@@ -1,3 +1,5 @@
+# The Three Architectures Compared
+
 ![alt text](image-3.png)
 
 **Title:** What Happens When You Turn JavaScript Off (Progressive Enhancement Explained)

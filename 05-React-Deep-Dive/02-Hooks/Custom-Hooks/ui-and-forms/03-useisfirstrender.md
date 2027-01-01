@@ -1,3 +1,5 @@
+# Implementation
+
 `useIsFirstRender` is a lightweight custom React hook that returns `true` during a component's initial mount render and `false` on every subsequent re-render. It uses `useRef` so flipping the flag after the first render does not trigger an extra re-render cycle.
 
 ### Implementation

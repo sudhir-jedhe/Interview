@@ -1,3 +1,5 @@
+# How do you parse and harden JSON request bodies in Node.js?
+
 ### 46. How do you parse and harden JSON request bodies in Node.js?
 
 **Deep Dive:**

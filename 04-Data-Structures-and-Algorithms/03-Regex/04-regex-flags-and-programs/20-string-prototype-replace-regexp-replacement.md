@@ -1,3 +1,5 @@
+# String.prototype.replace(regexp, replacement)
+
 ### 3. `String.prototype.replace(regexp, replacement)`
 
 *Returns a new string where matched pattern(s) are replaced by a replacement string or function.*

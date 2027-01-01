@@ -1,3 +1,5 @@
+# Solution 3: React 19 / React Compiler (Auto-Memoization)
+
 #### Solution 3: React 19 / React Compiler (Auto-Memoization)
 
 With the **React Compiler** enabled, React automatically memoizes function inputs, default values, and dependencies at build time, preventing unnecessary re-evaluations without requiring manual `useMemo` or external constants.

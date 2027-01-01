@@ -1,3 +1,5 @@
+# What Are Core Web Vitals?
+
 ### What Are Core Web Vitals?
 
 **Core Web Vitals** are a set of user-centric performance metrics introduced by Google that are used to measure the quality of a user's experience on a web page. These metrics are focused on providing an optimal and smooth user experience by evaluating factors like loading speed, interactivity, and visual stability. Core Web Vitals are part of Google's overall Web Vitals initiative, which aims to give web developers clear, standardized metrics to optimize the user experience.

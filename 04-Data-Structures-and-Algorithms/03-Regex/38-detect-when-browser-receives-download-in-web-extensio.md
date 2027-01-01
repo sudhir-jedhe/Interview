@@ -1,3 +1,5 @@
+# Explanation of the Code
+
 The code snippet you've provided involves detecting when a browser receives a download in a web extension, specifically in a Firefox extension using the `browser.downloads.onCreated` API. This API listens for the creation of new downloads and provides information about them.
 
 ### Explanation of the Code

@@ -1,3 +1,5 @@
+# sticky
+
 ### 13. `sticky`
 
 *Returns `true` if the `/y` flag is set (matches strictly at `lastIndex`).*

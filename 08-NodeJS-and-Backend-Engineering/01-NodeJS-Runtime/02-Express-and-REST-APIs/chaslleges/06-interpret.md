@@ -1,3 +1,5 @@
+# Stages of Building an Interpreter
+
 Building an interpreter involves a systematic process of scanning, parsing, evaluating expressions, and executing statements. In this challenge, we’ll focus on implementing various stages of an interpreter. Here's a breakdown of the process and how each stage contributes to building an interpreter:
 
 ### Stages of Building an Interpreter

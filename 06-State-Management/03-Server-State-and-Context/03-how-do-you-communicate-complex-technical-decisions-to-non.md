@@ -1,3 +1,5 @@
+# Invert the Communication Pyramid (Bottom-Line Up Front)
+
 Communicating complex technical decisions to non-technical stakeholders (e.g., Product Managers, Executives, Sales, or Operations) requires translating **implementation details into business trade-offs**.
 
 ---

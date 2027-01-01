@@ -1,3 +1,5 @@
+# Question 2: Is React a library or a framework?
+
 ### Question 2: Is React a library or a framework?
 
 - **Category:** Comparison | **Level:** Beginner

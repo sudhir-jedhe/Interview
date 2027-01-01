@@ -1,3 +1,5 @@
+# Step 1: Install Dependencies
+
 Integrating **`redux-persist`** with **Redux Toolkit (RTK)** automates the synchronization of your Redux state with `localStorage` (or `sessionStorage`), ensuring user state persists across page reloads without needing manual `localStorage` calls inside individual reducers.
 
 Here is a complete setup using RTK and `redux-persist`.

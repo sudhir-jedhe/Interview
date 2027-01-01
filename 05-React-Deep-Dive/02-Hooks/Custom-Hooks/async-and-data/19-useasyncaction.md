@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useAsyncAction` matching your exact specification, including race condition cancellation (newer runs ignore older resolutions), re-throwing errors from `run()`, and a `reset()` method.
 
 ---

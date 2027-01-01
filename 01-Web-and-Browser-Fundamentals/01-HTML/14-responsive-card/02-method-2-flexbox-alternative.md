@@ -1,3 +1,5 @@
+# Method 2: Flexbox Alternative
+
 ### Method 2: Flexbox Alternative
 
 If you need Flexbox to control how trailing items behave:

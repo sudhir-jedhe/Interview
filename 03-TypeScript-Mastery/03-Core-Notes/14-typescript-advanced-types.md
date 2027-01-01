@@ -1,3 +1,5 @@
+# Generics - Types that Take Parameters
+
 Here’s an in-depth explanation and examples for each type operator in TypeScript's advanced type system:
 
 ---

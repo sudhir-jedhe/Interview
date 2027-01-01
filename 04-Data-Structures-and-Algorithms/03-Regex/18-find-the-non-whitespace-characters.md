@@ -1,3 +1,5 @@
+# Example 1: Using \S to Find Non-Whitespace Characters
+
 In these two JavaScript code snippets, you're using the `\S` (non-whitespace) regular expression to find all non-whitespace characters in a string. Let me walk you through both examples to explain how they work.
 
 ### Example 1: Using `\S` to Find Non-Whitespace Characters

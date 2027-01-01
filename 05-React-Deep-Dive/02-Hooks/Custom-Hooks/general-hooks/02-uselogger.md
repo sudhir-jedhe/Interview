@@ -1,3 +1,5 @@
+# Uselogger
+
 ```js
 import React from "react";
 import useLogger from "./useLogger";

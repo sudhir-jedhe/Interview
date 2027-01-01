@@ -1,3 +1,5 @@
+# The Problem: The "Spread Hell" of Manual Immutability
+
 **Immer** is the engine embedded directly inside Redux Toolkit that resolves one of JavaScript’s biggest pain points: updating complex nested state immutably without drowning in boilerplate spread syntax.
 
 It lets you write straightforward, imperative code that looks like direct mutation, while guaranteeing the underlying state remains strictly immutable.

@@ -1,3 +1,5 @@
+# Reference
+
 > **Note:** `useEffectEvent` is currently an **experimental** React Hook available in React's canary and experimental channels. Its API and name may change before becoming part of a stable React release.
 
 **`useEffectEvent`** is a React Hook that solves one of the most common frustrations with `useEffect`: separating reactive dependencies (things that should trigger the Effect to re-run) from non-reactive dependencies (things you just want to read the latest value of, without triggering a re-run).

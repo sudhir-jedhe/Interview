@@ -1,3 +1,5 @@
+# The Mechanics: How Time-Travel Works
+
 Redux achieves predictability because it models state transitions not as random mutations, but as a deterministic mathematical formula:
 
 $$\text{State}_{\text{next}} = \text{Reducer}(\text{State}_{\text{current}}, \text{Action})$$

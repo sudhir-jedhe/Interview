@@ -1,3 +1,5 @@
+# Question 63: When would you use useImperativeHandle in React?
+
 ### Question 63: When would you use `useImperativeHandle` in React?
 
 - **Category:** Practical | **Level:** Intermediate

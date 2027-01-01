@@ -1,3 +1,5 @@
+# Core Concepts & Architecture
+
 Here is a curated list of top **Vite** interview questions, organized from core fundamentals to advanced architectural concepts, complete with clear, technical answers.
 
 ---

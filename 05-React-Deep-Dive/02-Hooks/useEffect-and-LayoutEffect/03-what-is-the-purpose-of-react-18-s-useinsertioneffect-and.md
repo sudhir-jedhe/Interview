@@ -1,3 +1,5 @@
+# The Complete React 18 Effect Timeline
+
 **`useInsertionEffect`** is a specialized hook introduced in React 18 specifically designed for **runtime CSS-in-JS library authors** (such as Styled-Components or Emotion). Its sole purpose is to inject `<style>` tags or CSS rules into the DOM **before** React reads layout or the browser calculates layout and paints.
 
 Application developers rarely write `useInsertionEffect` directly—it is an infrastructure hook for styling libraries.

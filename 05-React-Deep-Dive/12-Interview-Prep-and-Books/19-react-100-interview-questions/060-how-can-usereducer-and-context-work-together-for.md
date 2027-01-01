@@ -1,3 +1,5 @@
+# Question 60: How can useReducer and Context work together for a complex screen?
+
 ### Question 60: How can `useReducer` and Context work together for a complex screen?
 
 - **Category:** Practical | **Level:** Intermediate

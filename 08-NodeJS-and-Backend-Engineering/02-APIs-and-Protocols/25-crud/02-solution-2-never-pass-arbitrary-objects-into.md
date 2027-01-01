@@ -1,3 +1,5 @@
+# Solution 2: Never pass arbitrary objects into queries
+
 ### **Solution 2: Never pass arbitrary objects into queries**
 
 Avoid:

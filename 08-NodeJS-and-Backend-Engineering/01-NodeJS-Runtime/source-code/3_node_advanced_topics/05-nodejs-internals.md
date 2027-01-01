@@ -1,3 +1,5 @@
+# main js thread
+
 // v8 engine -> executes js
 // fs, timers
 

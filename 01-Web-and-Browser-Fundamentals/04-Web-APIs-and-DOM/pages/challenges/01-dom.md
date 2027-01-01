@@ -1,3 +1,5 @@
+# Show the different ways of selecting an element from DOM
+
 ### 1. Show the different ways of selecting an element from DOM
 
 - The element can be selected using its tagname, id, attribute, value etc

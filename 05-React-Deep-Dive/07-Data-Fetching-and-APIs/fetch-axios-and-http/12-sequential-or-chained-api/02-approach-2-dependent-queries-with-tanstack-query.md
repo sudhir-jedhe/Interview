@@ -1,3 +1,5 @@
+# Approach 2: Dependent Queries with TanStack Query (React Query)
+
 ## Approach 2: Dependent Queries with TanStack Query (React Query)
 
 If you use a data-fetching library like **TanStack Query** (recommended for modern React applications), you can model dependencies declaratively using the `enabled` option.

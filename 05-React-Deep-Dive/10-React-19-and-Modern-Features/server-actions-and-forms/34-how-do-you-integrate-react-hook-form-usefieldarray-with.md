@@ -1,3 +1,5 @@
+# Step 1: Define Schemas and Server Action
+
 Integrating **React Hook Form (`useFieldArray`)** with **React 19’s `useActionState**` requires bridging controlled/uncontrolled client form state with React’s progressive enhancement action pipeline.
 
 The most robust pattern uses:

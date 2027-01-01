@@ -1,3 +1,5 @@
+# Step 1: Profile and Diagnose the Bottleneck
+
 Eliminating unnecessary re-renders in a large application requires a diagnostic-first workflow: measure real bottlenecks, identify root causes, and apply structural fixes before defaulting to low-level memoization.
 
 ---

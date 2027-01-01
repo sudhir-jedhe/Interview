@@ -1,3 +1,5 @@
+# The Front-End Monitoring Framework
+
 In **Front-End System Design**, **Logging and Monitoring** is the practice of capturing, collecting, analyzing, and visualizing client-side errors, application performance metrics, network failures, and user interactions in real time.
 
 Because front-end applications run across thousands of untrusted user devices (varying operating systems, browser engines, network conditions, and screen sizes), client-side logging and monitoring act as the **flight data recorder** for your application. Without it, developers are completely blind to production bugs, slow page loads, memory leaks, and broken user flows.

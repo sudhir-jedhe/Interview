@@ -1,3 +1,5 @@
+# Core Architecture: Browser History vs. Memory History
+
 Coordinating client-side routing between a host container (Application Shell) and child Micro-Frontends (MFEs) requires solving two primary problems:
 
 1. **Preventing Router Collisions:** Avoiding multiple routers fighting over `window.history` and causing infinite navigation loops or missed state syncs.

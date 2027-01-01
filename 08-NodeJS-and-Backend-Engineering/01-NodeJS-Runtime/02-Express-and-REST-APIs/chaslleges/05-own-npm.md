@@ -1,3 +1,5 @@
+# Stages to Build Your Own NPM
+
 Building your own `npm` (Node Package Manager) from scratch is an ambitious and rewarding project. It will allow you to learn how package management systems work, how to interact with the file system, manage dependencies, and more.
 
 Here’s a high-level breakdown of the process to build a simple version of `npm`:

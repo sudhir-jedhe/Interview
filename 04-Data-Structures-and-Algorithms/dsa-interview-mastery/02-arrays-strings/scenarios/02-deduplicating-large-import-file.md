@@ -1,0 +1,7 @@
+# De-duplicating a Large CSV Import Without Blowing Up Memory
+
+**Scenario:** You're importing a CSV of 5 million email addresses and need to remove duplicates before inserting into a database. A teammate suggests a nested-loop comparison ("check each row against every other row"). What do you tell them, and what would you actually implement?
+
+**Reasoning:** A nested-loop comparison across 5,000,000 rows is `O(n²)` — roughly `2.5 × 10^13` comparisons, which would take an infeasible amount of time regardless of hardware. The right approach is a single pass with a `Set`: iterate the rows once, and for each email, check `Set.has(email)` (O(1) average) before adding it — `O(n)` total time. Memory is the real constraint to discuss: a `Set` of 5 million strings does cost real memory (proportional to `n`, `O(n)` space), so if that's a concern on a memory-limited machine, the alternative is an external/streaming approach — sort the file first (`O(n log n)`, can be done in chunks with external merge sort if it doesn't fit in memory) and then de-dupe adjacent entries in a single linear pass (`O(n)` time, `O(1)` extra space beyond the sort itself) — trading time for a bounded memory footprint.
+
+**Key takeaway:** at real-world scale (millions of rows), the difference between `O(n²)` and `O(n)` or `O(n log n)` isn't a performance nicety, it's the difference between "finishes in seconds" and "never finishes" — and when even `O(n)` extra space is too much, sort-then-scan is the standard fallback that trades some time for a much smaller memory footprint.

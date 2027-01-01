@@ -1,3 +1,5 @@
+# Optimizing useSelector Usage in React-Redux
+
 ### Optimizing `useSelector` Usage in React-Redux
 
 The `useSelector` hook in React-Redux allows components to access the state from the Redux store. However, it's important to be mindful of how we access the state in order to avoid unnecessary re-renders and performance issues, especially when the store gets updated.

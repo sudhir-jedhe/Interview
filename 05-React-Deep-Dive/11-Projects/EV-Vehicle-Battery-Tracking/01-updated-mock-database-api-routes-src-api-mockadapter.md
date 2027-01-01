@@ -1,3 +1,5 @@
+# Updated Mock Database & API Routes (src/api/mockAdapter.js)
+
 Here is the updated implementation adding **Trip History Route Playback** (with a timeline scrubber, speed multiplier, and moving vehicle pin), **Real-Time Geofencing & Polygon Breach Alerts**, and **Remote Vehicle Lock/Unlock OTA Controls** (with simulated command delays and confirmation dialogs).
 
 ---

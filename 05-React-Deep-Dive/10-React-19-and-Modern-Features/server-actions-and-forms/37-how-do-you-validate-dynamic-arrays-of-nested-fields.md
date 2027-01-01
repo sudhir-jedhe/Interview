@@ -1,3 +1,5 @@
+# Schema Definition with Nested Array
+
 Validating dynamic arrays of nested fields (like line items in an invoice, team members, or dynamic variants) requires parsing structured form inputs from a flat `FormData` object into a nested JavaScript array before passing it to **Zod’s array schema**.
 
 ---

@@ -1,3 +1,5 @@
+# Mathematics & Headless Hook (usePagination)
+
 Here is the complete zero-dependency implementation of a **Pagination & Table Pagination Component System built from scratch** in React and TypeScript.
 
 ---

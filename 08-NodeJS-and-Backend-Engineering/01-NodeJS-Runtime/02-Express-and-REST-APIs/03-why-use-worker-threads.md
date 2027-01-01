@@ -1,3 +1,5 @@
+# Why Use Worker Threads?
+
 Here’s how you can use **worker_threads** in Node.js to offload CPU-bound tasks and keep your application fast and responsive:
 
 ---

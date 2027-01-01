@@ -1,3 +1,5 @@
+# Method 1: Run Script Directly
+
 ## Method 1: Run Script Directly
 
 Instead of:

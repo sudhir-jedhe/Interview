@@ -1,3 +1,5 @@
+# Question 1: What is React, and why is it used?
+
 ### Question 1: What is React, and why is it used?
 
 - **Category:** Concept | **Level:** Beginner

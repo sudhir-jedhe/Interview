@@ -1,3 +1,5 @@
+# Full Code
+
 Certainly! Here's the solution with your original approach (the `expect` function), but now implementing the function composition using the expected structure.
 
 ### Full Code

@@ -1,3 +1,5 @@
+# Approach 1: Mock hooks used inside HOCs
+
 ### Approach 1: Mock hooks used inside HOCs
 
 If `withAuth` uses `useUser`:

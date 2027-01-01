@@ -1,3 +1,5 @@
+# How do you use the require() function to import a node module?
+
 ### 6. How do you use the `require()` function to import a node module?
 
 `require()` is the CommonJS synchronous dependency resolver. It resolves paths, loads the script, wraps it in an execution function, runs it, and caches `module.exports`.

@@ -1,3 +1,5 @@
+# Question 15: How do you handle events in React?
+
 ### Question 15: How do you handle events in React?
 
 - **Category:** Practical | **Level:** Beginner

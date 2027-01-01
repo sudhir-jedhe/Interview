@@ -1,3 +1,5 @@
+# Key Fixes
+
 `React.memo` uses **shallow comparison** (`Object.is`) to check if props have changed.
 
 Because non-primitive values (objects, arrays, functions) are compared by **reference** rather than content, creating an inline object creates a new memory reference on every parent render. As a result, `Object.is(prevProp, nextProp)` evaluates to `false`, causing the memoized component to re-render.

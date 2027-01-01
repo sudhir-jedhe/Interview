@@ -1,3 +1,5 @@
+# How WebAuthn Defeats Standard AitM Reverse-Proxy Phishing
+
 WebAuthn / FIDO2 provides cryptographic phishing resistance by design. It makes standard **Adversary-in-the-Middle (AitM) reverse proxies** (e.g., Evilginx, Modlishka) and **malicious QR code relay attacks** mathematically impossible to execute, even if a user is completely tricked by a fraudulent website.
 
 Here is how WebAuthn neutralizes both attack vectors at the protocol level.

@@ -1,3 +1,5 @@
+# Operating System Non-Blocking I/O vs. Thread Pool
+
 While Node.js is often described as "single-threaded," that only applies to the **V8 JavaScript main thread** and the **event loop**.
 
 Under the hood, asynchronous operations that cannot be handled via non-blocking OS kernel primitives are offloaded to **libuv's internal C-level Worker Thread Pool**.

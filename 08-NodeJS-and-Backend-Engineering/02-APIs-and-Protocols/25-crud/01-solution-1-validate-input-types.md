@@ -1,3 +1,5 @@
+# Solution 1: Validate input types
+
 ### **Solution 1: Validate input types**
 
 ```typescript

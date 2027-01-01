@@ -1,3 +1,5 @@
+# Question 40: What makes a well-designed reducer in React?
+
 ### Question 40: What makes a well-designed reducer in React?
 
 - **Category:** Concept | **Level:** Intermediate

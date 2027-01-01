@@ -1,3 +1,5 @@
+# Babel: An Overview
+
 ### **Babel: An Overview**
 
 **Babel** is a widely used JavaScript compiler that allows you to use the latest JavaScript features (ES6/ES7/ESNext) in your code, while ensuring compatibility with older browsers or environments. It transforms (or **transpiles**) modern JavaScript into a backward-compatible version, enabling you to write modern code without worrying about browser support.

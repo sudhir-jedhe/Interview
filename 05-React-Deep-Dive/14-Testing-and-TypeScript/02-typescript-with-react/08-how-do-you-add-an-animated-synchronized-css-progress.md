@@ -1,3 +1,5 @@
+# Add the CSS Keyframe Animation
+
 To add a synchronized progress countdown bar to individual undo toasts without triggering continuous React re-renders, use **GPU-accelerated CSS keyframe animations** keyed to the exact timer duration.
 
 By delegating the frame-by-frame animation to the browser's compositor thread, React only manages the initial mounting and unmounting of each toast.

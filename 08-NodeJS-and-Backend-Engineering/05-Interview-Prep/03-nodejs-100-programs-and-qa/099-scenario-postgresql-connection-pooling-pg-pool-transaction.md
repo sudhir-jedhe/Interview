@@ -1,3 +1,5 @@
+# Scenario: PostgreSQL Connection Pooling (pg.Pool), Transactions & Statement Timeouts
+
 ### 99. Scenario: PostgreSQL Connection Pooling (`pg.Pool`), Transactions & Statement Timeouts
 
 **Architecture Breakdown:**

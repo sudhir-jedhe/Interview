@@ -1,3 +1,5 @@
+# Detached DOM Nodes (Retained Elements)
+
 When component code looks clean on the surface, memory leaks that crash tabs over long sessions are almost always caused by **retaining references living outside the component lifecycle**—in shared closure scopes, global registries, detached DOM nodes, or unmanaged third-party SDK lifecycles.
 
 Here is what is actually holding onto the memory and preventing garbage collection (GC).

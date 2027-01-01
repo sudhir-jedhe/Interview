@@ -1,3 +1,5 @@
+# The Complete Event Loop Lifecycle
+
 The Node.js event loop is powered by **libuv**, a multi-platform C library that handles asynchronous non-blocking I/O.
 
 Unlike the browser event loop (which maintains a single general task queue), libuv structures execution into **6 distinct phases** that execute sequentially in a tick. Between every phase and individual callback execution, Node.js checks and drains the **`nextTickQueue`** and the **Microtask Queue** (Promises).

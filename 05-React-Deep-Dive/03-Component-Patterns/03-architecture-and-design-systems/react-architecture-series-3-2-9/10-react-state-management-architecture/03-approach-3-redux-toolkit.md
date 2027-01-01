@@ -1,3 +1,5 @@
+# Approach 3: Redux Toolkit
+
 ### **Approach 3: Redux Toolkit**
 
 Centralized state and explicit actions/reducers.

@@ -1,3 +1,5 @@
+# Solution 1: Server-side pagination
+
 ### **Solution 1: Server-side pagination**
 
 Instead of fetching all records:

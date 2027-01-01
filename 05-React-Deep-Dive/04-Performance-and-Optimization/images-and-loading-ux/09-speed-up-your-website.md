@@ -1,3 +1,5 @@
+# Optimize Images and Media
+
 Here’s a more detailed breakdown of the strategies to speed up your website:
 
 ---

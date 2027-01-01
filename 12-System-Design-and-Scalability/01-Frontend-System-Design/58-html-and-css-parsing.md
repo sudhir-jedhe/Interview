@@ -1,3 +1,5 @@
+# Overview of the Pipelines
+
 HTML parsing and CSS parsing are two fundamental pipelines within the browser engine. While both convert raw source code into structured in-memory trees, they differ significantly in **execution strategy**, **blocking behavior**, and **how they handle errors**.
 
 ---

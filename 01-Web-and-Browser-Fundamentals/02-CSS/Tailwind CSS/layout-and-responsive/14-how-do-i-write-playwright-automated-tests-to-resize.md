@@ -1,3 +1,5 @@
+# Step 1: Create Container Resizing Test Helpers
+
 Because container queries respond to the inline size of their parent element rather than the browser window, testing them requires resizing the **container element itself** (or its parent wrapper) and verifying the computed styles or DOM changes.
 
 ---

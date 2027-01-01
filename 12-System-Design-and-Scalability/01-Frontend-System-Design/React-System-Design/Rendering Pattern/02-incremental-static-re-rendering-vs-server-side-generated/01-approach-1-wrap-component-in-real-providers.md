@@ -1,3 +1,5 @@
+# Approach 1: Wrap Component in Real Providers
+
 ## Approach 1: Wrap Component in Real Providers
 
 Most realistic approach.

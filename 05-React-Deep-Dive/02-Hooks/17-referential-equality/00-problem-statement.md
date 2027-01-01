@@ -1,3 +1,5 @@
+# The Code Representation
+
 This is a classic **Atlassian interview question** that tests understanding of **Referential Equality (Object/Array reference identity)** in React.
 
 ---

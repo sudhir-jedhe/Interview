@@ -1,3 +1,5 @@
+# Approach 2: Mock Auth to reject login
+
 ### Approach 2: Mock Auth to reject login
 
 ```js

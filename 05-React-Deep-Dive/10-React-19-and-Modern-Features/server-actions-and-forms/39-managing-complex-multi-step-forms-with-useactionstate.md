@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 Managing multi-step wizard forms with React 19’s `useActionState` requires coordinating **step navigation**, **incremental validation**, and **accumulated state persistence** across server roundtrips.
 
 The cleanest architecture treats the form state as a **single accumulated state machine** returned and updated by the Server Action on each step transition.

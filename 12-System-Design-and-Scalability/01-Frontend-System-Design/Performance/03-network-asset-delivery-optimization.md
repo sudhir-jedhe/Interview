@@ -1,3 +1,5 @@
+# Network Asset Delivery Optimization
+
 In Front-End System Design, **Performance Optimization** is not an afterthought or a collection of quick tweaks—it is a core architectural requirement. Optimizing for speed and efficiency requires treating performance across four distinct operational phases: **Network & Delivery**, **Asset Parsing & Execution**, **DOM Rendering & Frame Rates**, and **Perceived Performance**.
 
 ```text

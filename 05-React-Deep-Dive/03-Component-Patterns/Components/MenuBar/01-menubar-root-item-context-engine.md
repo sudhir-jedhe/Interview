@@ -1,3 +1,5 @@
+# Menubar Root Item Context Engine
+
 Here is a complete, production-ready **Menubar Component System built from scratch** in React and TypeScript following modern headless / Base UI compound component patterns.
 
 It features:

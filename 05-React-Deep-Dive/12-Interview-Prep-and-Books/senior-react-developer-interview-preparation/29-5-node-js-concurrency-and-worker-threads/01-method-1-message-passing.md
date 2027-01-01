@@ -1,3 +1,5 @@
+# Method 1: Message Passing
+
 ### **Method 1: Message Passing**
 
 Use `postMessage()` and `parentPort`.

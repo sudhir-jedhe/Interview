@@ -1,3 +1,5 @@
+# Performance Issue
+
 Your click handler takes 20ms. So why does your UI take 500ms to respond?
 You optimize the handler, but the page still feels slow.
 

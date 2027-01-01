@@ -1,3 +1,5 @@
+# Method 2: The key Reset Trick (React-Specific)
+
 ## Method 2: The `key` Reset Trick (React-Specific)
 
 In React, changing the `key` prop on a component forces React to destroy the old component and completely mount a new one. By attaching a dynamic `key` to your `<form>`, you can force it to remount (and thus clear all inputs) whenever the server returns a new timestamp or unique ID.

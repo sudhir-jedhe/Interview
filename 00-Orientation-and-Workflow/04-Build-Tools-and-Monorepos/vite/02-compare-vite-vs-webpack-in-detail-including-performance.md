@@ -1,3 +1,5 @@
+# Key Architectural Differences
+
 While both Vite and Webpack serve as the backbone for modern JavaScript and React applications, they represent fundamentally different architectural paradigms. **Webpack** is a monolithic bundler built for the bundle-first era, whereas **Vite** is a modern dev-server and build engine designed around browser-native ES Modules (ESM).
 
 ---

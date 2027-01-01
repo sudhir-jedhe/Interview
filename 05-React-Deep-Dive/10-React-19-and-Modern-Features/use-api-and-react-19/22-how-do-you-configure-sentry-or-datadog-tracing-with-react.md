@@ -1,3 +1,5 @@
+# Sentry Configuration (React 19 Client Entry)
+
 React 19’s root configuration options (`onCaughtError`, `onUncaughtError`, and `onRecoverableError`) provide native hooks to feed full component stacks and error contexts directly into monitoring platforms like Sentry or Datadog without needing legacy `componentDidCatch` wrappers on every boundary.
 
 ---

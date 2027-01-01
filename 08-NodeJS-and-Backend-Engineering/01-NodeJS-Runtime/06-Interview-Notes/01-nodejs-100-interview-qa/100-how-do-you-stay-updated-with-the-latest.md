@@ -1,3 +1,5 @@
+# How do you stay updated with the latest trends and best practices in the Node.js community
+
 ### 100. How do you stay updated with the latest trends and best practices in the Node.js community?
 
 * **Node.js Official Releases & TC39 Proposals:** Review the official Node.js GitHub releases, changelogs, and TC39 stage-3 ECMAScript features.

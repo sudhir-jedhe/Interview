@@ -1,3 +1,5 @@
+# The Problem Fiber Solved: Stack Reconciler
+
 React Fiber is a complete rewrite of React’s core reconciliation engine, designed to enable **incremental rendering** and **concurrency** by breaking rendering work into interruptible units of execution.
 
 ---

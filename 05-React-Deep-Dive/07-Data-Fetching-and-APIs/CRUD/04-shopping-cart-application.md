@@ -1,3 +1,5 @@
+# Key Features Implemented
+
 Here is a complete, production-structured **Full-Stack Shopping Cart Application** built with **Node.js + Express** (Backend API) and **React + TypeScript + Redux Toolkit** (Frontend), following clean **Atomic Design** and state management patterns.
 
 ### Key Features Implemented

@@ -1,3 +1,5 @@
+# Types & Context Engine
+
 Here is a complete, production-ready, zero-dependency implementation of the **Stepper Component System** (Horizontal, Vertical, Non-Linear, Alternative Label, Collapse Transitions, Custom Icons, Error States, and Mobile Steppers with Text/Dots/Progress) built from scratch in React with TypeScript.
 
 ---

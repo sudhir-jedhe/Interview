@@ -64,12 +64,12 @@ Follow steps **1 → 5** so theory builds naturally into code, quizzes, and hand
 - [useCallback.md](API-Integration/rest-integration/src/hooks/useCallback.md) ✅
 - [useActionState.md](API-Integration/rest-integration/src/react19/useActionState.md) ✅
 - [1.md](CRUD/11-1/README.md) ✅
-- [2.md](CRUD/10-2.md) ✅
+- [2.md](CRUD/10-complete-single-file-component.md) ✅
 - [3.md](CRUD/05-3.md) ✅
 - [4.md](CRUD/06-4.md) ✅
 - [5.md](CRUD/03-5.md) ✅
 - [6.md](CRUD/02-6.md) ✅
-- [7.md](CRUD/01-7.md) ✅
+- [7.md](CRUD/01-project-file-tree.md) ✅
 - [Digital Clock & Time-Suite Application.md](CRUD/12-digital-clock-time-suite-application.md) ✅
 - [Phone Contact Manager.md](CRUD/08-phone-contact-manager.md) ✅
 - [School Management System.md](CRUD/13-school-management-system.md) ✅

@@ -1,3 +1,5 @@
+# Dev Mode vs. Production Build
+
 Vite treats CSS as a first-class citizen in its module graph. You do not need dedicated loaders (like Webpack’s `css-loader` or `style-loader`)—importing CSS works out of the box.
 
 ---

@@ -1,3 +1,5 @@
+# Approach 2: Promise.catch()
+
 ### **Approach 2: Promise.catch()**
 
 You can also handle errors using `.catch()`.

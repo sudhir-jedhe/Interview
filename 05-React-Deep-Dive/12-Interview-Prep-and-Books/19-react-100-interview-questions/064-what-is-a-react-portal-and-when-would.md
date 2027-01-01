@@ -1,3 +1,5 @@
+# Question 64: What is a React portal, and when would you use one?
+
 ### Question 64: What is a React portal, and when would you use one?
 
 - **Category:** Concept | **Level:** Intermediate

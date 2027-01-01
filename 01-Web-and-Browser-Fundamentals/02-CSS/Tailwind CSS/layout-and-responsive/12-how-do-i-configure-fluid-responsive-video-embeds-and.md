@@ -1,3 +1,5 @@
+# Step 1: Register Aspect Ratio & Height Constraints in @theme
+
 In Tailwind CSS v4, responsive video embeds and `iframe` containers rely on native CSS `aspect-ratio` with dimension clamping (`min-h`, `max-h`), eliminating the need for legacy padding-hack wrappers (`pb-[56.25%]`).
 
 ---

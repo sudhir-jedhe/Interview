@@ -1,3 +1,5 @@
+# Solution 1: Idempotency key
+
 ## **Solution 1: Idempotency key**
 
 The frontend generates one unique key for each logical payment attempt.

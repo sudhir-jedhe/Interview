@@ -1,3 +1,5 @@
+# Solution 1: TanStack Query (React Query) — The Industry Standard
+
 ### Solution 1: TanStack Query (React Query) — The Industry Standard
 
 Using **TanStack Query** (or **RTK Query**) is the most modern, production-grade way to handle server state in React.

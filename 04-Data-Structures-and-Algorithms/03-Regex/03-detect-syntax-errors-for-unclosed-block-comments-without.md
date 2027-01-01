@@ -1,3 +1,5 @@
+# The Grammar Rule
+
 In JavaScript lexical analysis, distinguishing between a **division operator** (`/` or `/=`) and a **Regular Expression Literal** (`/abc/gi`) is one of the classic lexical ambiguities.
 
 Because both start with a forward slash `/`, you **cannot** solve this with regular expression patterns alone. A single static regex doesn't know whether `/` is an operator or a regex literal.

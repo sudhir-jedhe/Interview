@@ -1,3 +1,5 @@
+# The Core Bottlenecks of Traditional SSR + Hydration
+
 ### The Core Bottlenecks of Traditional SSR + Hydration
 
 In standard Server-Side Rendering (SSR), the browser and server execute an "all-or-nothing" waterfall:

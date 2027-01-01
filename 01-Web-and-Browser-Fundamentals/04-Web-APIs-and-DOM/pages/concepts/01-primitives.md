@@ -1,3 +1,5 @@
+# Show the usage of typeof operator on different types of values
+
 ### 1. Show the usage of `typeof` operator on different types of values
 
 - The `typeof` operator returns a string indicating the type of the operand

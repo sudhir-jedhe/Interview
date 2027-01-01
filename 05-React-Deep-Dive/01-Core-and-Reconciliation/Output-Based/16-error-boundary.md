@@ -1,3 +1,5 @@
+# Error Boundary
+
 ```js
 // This is a React Quiz from BFE.dev
 

@@ -1,3 +1,5 @@
+# Solution 1: Context API
+
 ### **Solution 1: Context API**
 
 Use Context when multiple components need shared information, such as authentication, theme, or user preferences.

@@ -1,3 +1,5 @@
+# Stage 1: Initialize the .git Directory
+
 Building your own Git implementation from scratch is a challenging and educational project that will help you learn about Git internals, including objects (blobs, trees, commits), and plumbing commands (the core low-level commands used in Git).
 
 We’ll break the project into stages and walk through each step to build a simple version control system.

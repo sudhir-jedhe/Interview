@@ -1,3 +1,5 @@
+# Part 1: Common Causes of React Memory Leaks
+
 A **memory leak** in React occurs when a component allocates memory—such as subscribing to an event, initiating an interval, or creating an un-cancelled network request—and fails to release that memory when the component unmounts or when dependencies update.
 
 Over time, accumulated memory leaks lead to high RAM consumption, UI lag, frozen tabs, and browser crashes.

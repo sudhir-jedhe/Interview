@@ -1,3 +1,5 @@
+# Question 14: What are the render and commit phases in React?
+
 ### Question 14: What are the render and commit phases in React?
 
 - **Category:** Comparison | **Level:** Beginner

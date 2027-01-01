@@ -1,3 +1,5 @@
+# Prerequisites & Browser Constraints
+
 The **Periodic Background Sync API** enables Progressive Web Apps (PWAs) to periodically fetch fresh data in the background (e.g., daily news, stock updates, dashboard metrics) even when the app is completely closed.
 
 ---

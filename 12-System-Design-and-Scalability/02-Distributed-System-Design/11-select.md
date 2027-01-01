@@ -1,3 +1,5 @@
+# High-Level Architecture & API Design
+
 Designing an enterprise-grade, accessible, and headless-first `Select` component requires balancing API ergonomics, accessibility (WAI-ARIA), keyboard navigation, positioning, virtualization for large lists, and asynchronous data fetching.
 
 ---

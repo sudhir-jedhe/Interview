@@ -1,3 +1,5 @@
+# The Separation of Concerns
+
 To achieve fluid 60fps (or 120fps) user interfaces, React must prioritize urgent interactions—like typing into a text input or dragging a slider—over non-urgent tasks—like rendering a heavy data grid or processing background network fetches.
 
 React achieves this fine-grained control through two cooperating engines:

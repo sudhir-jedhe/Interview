@@ -1,3 +1,5 @@
+# Project Architecture Overview
+
 An enterprise-level error handling architecture in Express.js should meet four core objectives:
 
 1. **Centralized Error Handling:** No duplicated `try/catch` logic across controllers.

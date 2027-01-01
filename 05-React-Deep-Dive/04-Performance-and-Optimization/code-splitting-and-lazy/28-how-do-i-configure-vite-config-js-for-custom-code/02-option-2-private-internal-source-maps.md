@@ -1,3 +1,5 @@
+# Option 2: Private / Internal Source Maps
+
 #### Option 2: Private / Internal Source Maps
 
 If your team needs to debug live production environments using browser DevTools, restrict access to `.map` files at the server/CDN level so only internal company IP addresses or authenticated sessions can download them.

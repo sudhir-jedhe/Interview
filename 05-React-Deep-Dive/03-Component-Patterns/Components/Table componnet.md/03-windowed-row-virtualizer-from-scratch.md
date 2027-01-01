@@ -1,3 +1,5 @@
+# Windowed Row Virtualizer From Scratch
+
 Here is the full implementation covering windowed row virtualization, multi-level nested column headers with recursive tree rows, and complete Storybook stories written in pure React and TypeScript without external table or UI dependencies.
 
 ---

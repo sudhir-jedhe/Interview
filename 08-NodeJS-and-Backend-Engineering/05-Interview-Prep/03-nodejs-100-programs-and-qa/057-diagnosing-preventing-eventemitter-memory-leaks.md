@@ -1,3 +1,5 @@
+# Diagnosing & Preventing EventEmitter Memory Leaks
+
 ### 57. Diagnosing & Preventing `EventEmitter` Memory Leaks
 
 **Deep Dive:**

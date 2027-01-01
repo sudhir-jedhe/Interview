@@ -27,9 +27,9 @@ Follow steps **1 → 5** so theory builds naturally into code, quizzes, and hand
 
 ### Step 1: Fundamentals & Core Concepts (121)
 
-- [containerWithMaxWater.md](03-containerwithmaxwater.md)
-- [flood-fill-algorithm.md](01-flood-fill-algorithm.md)
-- [k-means.md](02-k-means.md)
+- [containerWithMaxWater.md](../02-Algorithms/03-containerwithmaxwater.md)
+- [flood-fill-algorithm.md](../02-Algorithms/01-flood-fill-algorithm.md)
+- [k-means.md](../02-Algorithms/02-k-means.md)
 - [BST.md](BinarySearchTree/01-bst.md)
 - [BinaryTree.md](BinaryTree/02-binarytree.md)
 - [isSymmetric.md](BinaryTree/01-issymmetric.md)

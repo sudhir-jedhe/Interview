@@ -1,3 +1,5 @@
+# JSON Serialization Edge Cases (BigInt, Circular Graphs, Prototype Pollution)
+
 ### 31. JSON Serialization Edge Cases (`BigInt`, Circular Graphs, Prototype Pollution)
 
 **Deep Dive:**

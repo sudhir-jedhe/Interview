@@ -1,3 +1,5 @@
+# What is Node Package Manager (NPM), and how do you use it to manage packages?
+
 ### 7. What is Node Package Manager (NPM), and how do you use it to manage packages?
 
 NPM consists of an online registry of open-source packages and a CLI client used to install, version, update, and manage dependencies.

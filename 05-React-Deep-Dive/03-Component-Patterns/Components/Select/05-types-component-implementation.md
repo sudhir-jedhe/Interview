@@ -1,3 +1,5 @@
+# Types & Component Implementation
+
 Here is a complete, lightweight, zero-dependency **Custom Select / Dropdown** component built from scratch in React with TypeScript.
 
 It includes **click-outside dismissal**, **keyboard navigation** (Arrow keys, Enter, Escape), **search/filter**, and **custom option rendering**.

@@ -1,3 +1,5 @@
+# Step 1: Install Dependencies
+
 Integrating the `cn()` helper with **`class-variance-authority` (CVA)** gives you a strongly-typed component API where props automatically map to Tailwind classes, while external `className` overrides are resolved cleanly without specificity conflicts.
 
 ---

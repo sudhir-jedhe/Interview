@@ -1,3 +1,5 @@
+# MongoDB Indexing
+
 ### 1. MongoDB Indexing
 
 Indexes improve query execution speed by preventing MongoDB from performing full collection scans (`COLLSCAN`). Without an index, MongoDB scans every document in a collection to match the query criteria. An index creates a sorted, $B\text{-tree}$ data structure storing a small portion of the collection's data set in an easily traversable form.

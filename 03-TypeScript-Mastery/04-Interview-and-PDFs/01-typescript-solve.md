@@ -1,3 +1,5 @@
+# Lack of Static Typing:
+
 TypeScript is a statically typed superset of JavaScript that adds type safety and other features to JavaScript. It helps solve several common issues encountered in JavaScript development:
 
 ### 1. **Lack of Static Typing:**

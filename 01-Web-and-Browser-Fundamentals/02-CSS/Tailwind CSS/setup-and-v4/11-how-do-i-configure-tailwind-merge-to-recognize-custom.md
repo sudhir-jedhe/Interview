@@ -1,3 +1,5 @@
+# Step 1: Create a Custom twMerge Instance
+
 By default, `tailwind-merge` knows standard Tailwind class names. When you introduce custom `@theme` namespaces, custom utilities via `@utility`, or non-standard class patterns in Tailwind v4, `tailwind-merge` won't know which CSS properties they target and might not merge them properly.
 
 To fix this, configure a custom merger using **`createTailwindMerge`** and **`extendTailwindMerge`**.

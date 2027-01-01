@@ -1,3 +1,5 @@
+# Basic Syntax:
+
 In TypeScript, both `types` and `interfaces` are used to define shapes of objects, and they serve a similar purpose but have some key differences in how they can be used and extended. Here's a comparison between the two:
 
 ### 1. **Basic Syntax:**

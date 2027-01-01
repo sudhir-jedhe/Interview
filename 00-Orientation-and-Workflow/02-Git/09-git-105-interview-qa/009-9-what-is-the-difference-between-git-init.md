@@ -1,3 +1,5 @@
+# What is the difference between git init and git init --bare?
+
 **9. What is the difference between `git init` and `git init --bare`?**
 
 * `git init`: Creates a repository with an active working directory for everyday development.

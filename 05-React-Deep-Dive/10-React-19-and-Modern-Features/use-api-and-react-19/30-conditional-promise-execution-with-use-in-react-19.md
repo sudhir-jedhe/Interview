@@ -1,3 +1,5 @@
+# Conditional Unwrapping of Optional Streams
+
 Unlike standard React hooks (`useState`, `useEffect`, `useMemo`), the **`use()` API is not bound by the traditional Rules of Hooks**. You can call `use()` conditionally inside **`if` statements, ternary operators, `switch` blocks, loops, and after early returns**.
 
 This allows you to defer suspending a component and reading a Promise until specific conditions (such as user interactions, role checks, or prop flags) are met.

@@ -1,3 +1,5 @@
+# Database Schema (Prisma / SQL Example)
+
 This architecture implements **Token Rotation with Automatic Reuse Detection**:
 
 1. **Access Token (JWT):** Short-lived (15 min), returned in the response body or stored in memory.

@@ -1,3 +1,5 @@
+# Option 1: Flush on Unmount Inside useUndoDelete (Recommended Default)
+
 ### Option 1: Flush on Unmount Inside `useUndoDelete` (Recommended Default)
 
 In `useUndoDelete.js`, add a `flushOnUnmount` option (defaulting to `true`). When the list page unmounts because the user clicked a `<Link>` to `/settings` or `/profile`, `flushAll()` fires `onFlush` immediately before clearing timers.

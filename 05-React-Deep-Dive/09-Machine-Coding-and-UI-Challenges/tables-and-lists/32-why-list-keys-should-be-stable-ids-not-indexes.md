@@ -1,3 +1,5 @@
+# State Corruption in Uncontrolled and Stateful Children
+
 Using array indices as keys ties an element's identity to its **position** rather than its **data**.
 
 When an array is static and never reorders, filters, prepends, or deletes, index keys appear to work fine. The moment the list mutates, index keys subvert React's reconciliation engine, causing three major classes of bugs: state pollution, animation glitches, and performance degradation.

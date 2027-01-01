@@ -1,3 +1,5 @@
+# Approach 2: Separate app and server
+
 ### **Approach 2: Separate app and server**
 
 Recommended project structure:

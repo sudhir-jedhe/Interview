@@ -1,3 +1,5 @@
+# How would you implement rate-limiting on an API?
+
 ### 82. How would you implement rate-limiting on an API?
 
 Use token-bucket or sliding-window algorithms (typically backed by Redis) via middleware like `express-rate-limit` to restrict client requests based on IP address or API key.

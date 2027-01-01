@@ -1,3 +1,5 @@
+# Method 2: Continuous Session Recording with the Performance Panel
+
 ### Method 2: Continuous Session Recording with the Performance Panel
 
 If you need to correlate JS Heap growth with specific user events, network calls, or long tasks over a longer recording window, use the **Performance Panel Memory Track**.

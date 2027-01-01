@@ -1,3 +1,5 @@
+# Complete Architecture & Example
+
 Combining React 19's **`useActionState`** and **`useOptimistic`** creates a seamless user experience for asynchronous form submissions:
 
 1. **`useOptimistic`** instantly updates the UI with expected data _before_ the network request completes.

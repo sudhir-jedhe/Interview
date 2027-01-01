@@ -1,3 +1,5 @@
+# Multi-Filter Component (ProductCatalog.jsx)
+
 A complete, multi-criteria filtering system in React supporting free-text search, multi-select checkboxes (categories), a range slider (price), and an in-stock toggle using derived state with `useMemo`.
 
 ### 1. Multi-Filter Component (`ProductCatalog.jsx`)

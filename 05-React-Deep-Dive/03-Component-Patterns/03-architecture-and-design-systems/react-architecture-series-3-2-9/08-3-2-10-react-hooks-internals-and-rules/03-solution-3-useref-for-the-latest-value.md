@@ -1,3 +1,5 @@
+# Solution 3: useRef for the latest value
+
 ### **Solution 3: useRef for the latest value**
 
 A ref can retain mutable information without triggering rendering.

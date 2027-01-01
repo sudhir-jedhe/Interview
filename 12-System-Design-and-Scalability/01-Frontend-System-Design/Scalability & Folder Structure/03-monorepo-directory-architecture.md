@@ -1,3 +1,5 @@
+# Monorepo Directory Architecture
+
 Setting up a Turborepo monorepo with a shared design system and API client requires a clean separation between **applications** (`/apps`) and **shared workspace packages** (`/packages`).
 
 This architecture allows multiple apps (e.g., a Next.js marketing site and a Vite client app) to consume shared Tailwind CSS styles and typed API calls without publishing to npm.

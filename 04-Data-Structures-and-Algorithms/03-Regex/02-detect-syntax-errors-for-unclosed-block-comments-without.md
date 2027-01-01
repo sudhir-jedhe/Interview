@@ -1,3 +1,5 @@
+# Lexer Rules for Unclosed Literals
+
 When a string or block comment isn't closed, a standard regex like `"(?:\\.|[^"\\])*"` simply fails to match. If it fails, the opening delimiter (`"`, `'`, ```, or `/*`) drops through to your fallback rules, causing confusing cascade errors later in the file.
 
 To catch these cleanly, add **explicit patterns for the unclosed variations** directly into the regex alternations, placed immediately after the valid closed rules. If an unclosed variant matches, you can immediately construct and throw a compiler-grade `SyntaxError` referencing the exact starting location.

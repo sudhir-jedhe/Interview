@@ -1,3 +1,5 @@
+# Implementation
+
 `useDisclosure` is a lightweight custom React hook designed to handle common open/close toggle states (modals, drawers, tooltips, accordions, and dropdowns) without manually wiring up `useState(false)`, `setIsOpen(true)`, and `setIsOpen(false)` every time.
 
 ### Implementation

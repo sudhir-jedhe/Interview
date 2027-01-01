@@ -1,3 +1,5 @@
+# Solution 2: Optimistic locking
+
 ### **Solution 2: Optimistic locking**
 
 Use a version column:

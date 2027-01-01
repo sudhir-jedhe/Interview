@@ -1,3 +1,5 @@
+# In Data Grid And Table Ui Design Action Menus Vary
+
 In data grid and table UI design, action menus vary significantly depending on the target scope:
 
 | Scope                  | Trigger Location                            | Primary Actions       | Typical Use Case |

@@ -1,3 +1,5 @@
+# Approach 1: React Context (Host Exposes Context & Provider)
+
 ### Approach 1: React Context (Host Exposes Context & Provider)
 
 In this setup, the Host defines the `AuthContext` and `AuthProvider`, wraps its application tree with it, and exposes it so the Remote can import and consume the exact same context instance.

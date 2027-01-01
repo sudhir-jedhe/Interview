@@ -1,3 +1,5 @@
+# Method 3: Using mapStateToProps with connect (For Class Components)
+
 #### **Method 3: Using `mapStateToProps` with `connect` (For Class Components)**
 
 For **class components**, you can use `connect` from `react-redux` to map the Redux store’s state to component props.

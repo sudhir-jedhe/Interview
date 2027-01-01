@@ -1,3 +1,5 @@
+# What is Git and how does it differ from Centralized Version Control Systems (CVCS like SVN
+
 **1. What is Git and how does it differ from Centralized Version Control Systems (CVCS like SVN)?**
 
 * Git is a **Distributed Version Control System (DVCS)**. Every developer clones a full-fledged repository with complete history, branch references, and commits on their local disk.

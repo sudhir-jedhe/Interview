@@ -1,3 +1,5 @@
+# Explain the role of a router in Express.js
+
 ### 46. Explain the role of a router in Express.js
 
 `express.Router` instances act as isolated mini-applications, enabling modular routing structures grouped by resource.

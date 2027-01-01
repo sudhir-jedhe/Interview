@@ -1,3 +1,5 @@
+# Recommended Architecture
+
 When an async Action fails in React 19, `useOptimistic` automatically discards the temporary state and rolls back to the base state. To trigger a user-facing toast notification and restore form state on failure, you can intercept the error inside a custom action wrapper or return structured error states from `useActionState`.
 
 ---

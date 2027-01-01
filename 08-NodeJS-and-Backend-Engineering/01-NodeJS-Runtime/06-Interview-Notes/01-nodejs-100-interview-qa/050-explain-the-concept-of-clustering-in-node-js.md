@@ -1,3 +1,5 @@
+# Explain the concept of clustering in Node.js for handling multiple instances
+
 ### 50. Explain the concept of clustering in Node.js for handling multiple instances
 
 The built-in `cluster` module forks multiple worker processes that share server ports. A master/primary process listens on the network port and uses an internal round-robin algorithm to distribute incoming connections across workers, utilizing all CPU cores.

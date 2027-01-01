@@ -1,3 +1,5 @@
+# Method 2: Two-Stage Job with docker/metadata-action
+
 ### Method 2: Two-Stage Job with `docker/metadata-action`
 
 If you prefer using official Docker GitHub Actions (`docker/build-push-action` and `docker/metadata-action`) to generate full SemVer flavor tags (`2.4.1`, `2.4`, `2`, `latest`), you can have `@semantic-release/exec` write the new version to `$GITHUB_OUTPUT`.

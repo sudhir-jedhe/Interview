@@ -1,3 +1,5 @@
+# Offloading CPU-Intensive Tasks: Workers, Queues & Cooperative Chunking
+
 ### 74. Offloading CPU-Intensive Tasks: Workers, Queues & Cooperative Chunking
 
 **Deep Dive:**

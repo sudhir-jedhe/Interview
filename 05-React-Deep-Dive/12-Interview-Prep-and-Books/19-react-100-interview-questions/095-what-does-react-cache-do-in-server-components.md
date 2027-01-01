@@ -1,3 +1,5 @@
+# Question 95: What does React cache do in Server Components, and how is it different from u
+
 ### Question 95: What does React `cache` do in Server Components, and how is it different from `useMemo`?
 
 - **Category:** Comparison | **Level:** Advanced

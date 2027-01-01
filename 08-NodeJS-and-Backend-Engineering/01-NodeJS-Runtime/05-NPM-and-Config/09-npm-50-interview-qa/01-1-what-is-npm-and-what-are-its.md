@@ -1,3 +1,5 @@
+# What is npm and what are its main components?
+
 **1. What is npm and what are its main components?**
 
 * The npm CLI (the command-line tool).

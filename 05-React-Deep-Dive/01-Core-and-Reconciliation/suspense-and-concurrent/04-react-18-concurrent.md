@@ -1,3 +1,5 @@
+# useTransition: Non-Blocking State Updates
+
 Before React 18, all state updates were treated with equal, urgent priority. If a large list re-rendered or a heavy chart recalculated while a user was typing in an input field, the browser main thread blocked, causing visible UI lag or frozen typing indicators.
 
 React 18 introduced **Concurrent Rendering**—a mechanism that allows React to interrupt, pause, or yield long-running renders to prioritize urgent user interactions like typing, clicking, or dragging.

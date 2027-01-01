@@ -1,3 +1,5 @@
+# What is a REST API?
+
 ### What is a REST API?
 
 A **REST API** (Representational State Transfer Application Programming Interface) is a set of rules and conventions for building and interacting with web services. REST is an architectural style that defines a set of principles for creating web services that are scalable, stateless, and simple to integrate with other applications.

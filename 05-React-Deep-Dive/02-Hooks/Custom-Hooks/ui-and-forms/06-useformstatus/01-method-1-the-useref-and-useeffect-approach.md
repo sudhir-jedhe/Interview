@@ -1,3 +1,5 @@
+# Method 1: The useRef and useEffect Approach (Standard)
+
 ## Method 1: The `useRef` and `useEffect` Approach (Standard)
 
 The most common approach is to attach a React `ref` to the `<form>` element. You can then watch the `state` returned by your action using a `useEffect` hook. When the state indicates a success, you trigger the native HTML `reset()` method.

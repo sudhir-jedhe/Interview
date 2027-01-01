@@ -1,3 +1,5 @@
+# Syntax
+
 **`useSyncExternalStore`** is a specialized React hook introduced in **React 18** designed for subscribing to external state stores outside of React (such as Redux, Zustand, browser APIs, or custom global stores).
 
 It guarantees that your components subscribe to external stores safely without causing **tearing**—a visual bug in Concurrent React where different parts of the screen display different values for the exact same state.

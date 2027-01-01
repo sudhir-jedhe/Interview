@@ -1,3 +1,5 @@
+# The Mechanical Breakdown
+
 Passing components via the `children` prop (or other named props) prevents unnecessary re-renders by leveraging **referential equality** in React. This pattern is widely known as "lifting content up" or "composition."
 
 When you pass a component as `children`, the React Element (the lightweight JavaScript object describing the component) is created in the scope of the **parent**, not the wrapper.

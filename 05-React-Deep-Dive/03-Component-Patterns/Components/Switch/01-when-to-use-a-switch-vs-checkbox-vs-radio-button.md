@@ -1,3 +1,5 @@
+# When to Use a Switch vs. Checkbox vs. Radio Button
+
 Here is a complete, production-ready guide and zero-dependency implementation of a **Switch (Toggle)** component system built from scratch in React with TypeScript.
 
 ---

@@ -1,0 +1,13 @@
+# Interview Q&A — Monotonic Stack and Composite Patterns
+
+**Q: What is a monotonic stack, and why does it achieve O(n) despite having a nested `while` loop inside a `for` loop?**
+A monotonic stack maintains its elements in strictly increasing or strictly decreasing order, popping off elements that would violate that order before pushing a new one. Although the code structurally looks like a nested loop, each element is pushed exactly once and popped at most once across the *entire* run — so total work summed over the whole algorithm is O(n), not O(n²); this is the same "count total operations across the whole run, not per-iteration" reasoning used in amortized analysis.
+
+**Q: How would you recognize that a problem calls for a monotonic stack rather than a plain nested loop?**
+Look for phrasing like "for each element, find the next/previous element to the left/right that's greater/smaller than it," or "days until a warmer temperature," or "largest rectangle" style problems. The signature is: a per-element query about the *nearest* qualifying neighbor under some ordering condition — a naive approach answers each query with an O(n) scan (O(n²) total), while a monotonic stack answers all of them in a single O(n) pass by resolving each query the instant it becomes resolvable.
+
+**Q: How do you implement a queue using two stacks, and what's the resulting complexity?**
+Use an `inStack` for incoming elements (`enqueue` just pushes there, O(1)) and an `outStack` to serve elements out; when `outStack` is empty and a `dequeue` is requested, pop everything from `inStack` onto `outStack` (which reverses their order back to FIFO), then pop from `outStack`. `enqueue` is always O(1); `dequeue` is O(1) amortized, because each element is transferred between the two stacks at most once across its entire lifetime in the queue, even though any single `dequeue` call can occasionally be O(n) when a transfer is triggered.
+
+**Q: Why can't a stack be simulated with two queues achieving O(1) on both `push` and `pop`, the way a queue-from-two-stacks achieves O(1) amortized on both ends?**
+Simulating LIFO order with only FIFO primitives requires actively repositioning elements on every operation to keep the "most recently added" element accessible from the front — either every `push` must rotate the entire queue to move the new element to the front (O(n) per push), or every `pop` must do the equivalent rotation in the other direction. Unlike the two-stack queue (where each element only ever needs to move between the two stacks once, total, across its whole lifetime), there's no way to defer or amortize this cost with only two queues — one operation is structurally forced to be O(n) on every single call.

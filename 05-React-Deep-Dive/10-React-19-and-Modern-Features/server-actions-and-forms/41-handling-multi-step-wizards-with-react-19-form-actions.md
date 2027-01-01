@@ -1,3 +1,5 @@
+# Step 1: Define the Wizard Action & State Schema
+
 In React 19, you can build multi-step wizards without external state management libraries by combining **`useActionState`**, **hidden `<input>` fields / progressive `FormData` accumulation**, and server or client validation.
 
 The standard pattern uses the accumulated `state` returned from `useActionState` to track the current step, collect values across previous steps, and execute the final mutation on the last step.

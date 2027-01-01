@@ -1,3 +1,5 @@
+# Architecture Overview
+
 Uploading large files directly through Server Actions routes heavy binary payloads through your server, consuming bandwidth and easily exceeding default request body size limits (e.g., Next.js's default 1MB cap).
 
 The **direct-to-S3 presigned URL pattern** bypasses server payload limits:

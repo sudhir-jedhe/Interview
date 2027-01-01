@@ -1,3 +1,5 @@
+# Render Layer vs. Graphics Layer (Compositing Layer)
+
 You have hit on critical concepts in browser rendering architecture.
 
 ---

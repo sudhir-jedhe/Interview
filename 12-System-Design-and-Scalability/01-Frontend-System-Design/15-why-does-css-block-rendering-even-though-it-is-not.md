@@ -1,3 +1,5 @@
+# The Rendering Pipeline: DOM + CSSOM = Render Tree
+
 Even though CSS does not contain executable logic like JavaScript, it is classified as a **render-blocking resource** by the browser for a very fundamental reason: **to prevent unstyled content layout flashes (FOUC) and avoid expensive, redundant layout recalculations.**
 
 Here is the step-by-step breakdown of why browsers deliberately pause rendering while downloading and parsing CSS.

@@ -1,3 +1,5 @@
+# Traditional Semantic CSS vs. Utility-First
+
 The **utility-first** approach builds custom user interfaces by composing small, single-purpose CSS classes directly in your markup, rather than writing dedicated CSS class names for every component.
 
 Instead of creating abstract semantic classes like `.card`, `.btn-primary`, or `.author-bio`, you apply atomic classes like `flex`, `p-4`, `rounded-xl`, and `text-sm` to assemble elements.

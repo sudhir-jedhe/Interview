@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 Streaming large binary files directly through Server Actions or Next.js server runtimes causes memory spikes, network timeouts, and function execution limits.
 
 The standard production pattern decouples **direct client-to-S3 storage uploads via presigned URLs** from **metadata and step progression handled by `useActionState**`.

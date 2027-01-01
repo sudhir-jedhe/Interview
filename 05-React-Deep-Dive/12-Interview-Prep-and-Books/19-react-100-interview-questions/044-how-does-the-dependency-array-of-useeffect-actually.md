@@ -1,3 +1,5 @@
+# Question 44: How does the dependency array of useEffect actually work?
+
 ### Question 44: How does the dependency array of `useEffect` actually work?
 
 - **Category:** Concept | **Level:** Intermediate

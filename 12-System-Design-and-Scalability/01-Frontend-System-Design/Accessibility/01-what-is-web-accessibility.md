@@ -1,3 +1,5 @@
+# The Four Principles: POUR Framework
+
 **Web Accessibility** (often abbreviated as **a11y**) is the practice of designing and developing websites and web applications so that people with disabilities can perceive, understand, navigate, interact with, and contribute to the digital world.
 
 It ensures that digital products do not create artificial barriers for individuals with visual, auditory, motor, speech, or cognitive impairments—as well as people experiencing situational or temporary limitations (such as a broken arm or bright outdoor sunlight).

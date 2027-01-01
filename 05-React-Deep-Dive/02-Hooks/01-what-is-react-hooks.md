@@ -1,3 +1,5 @@
+# What are the Benefits of Using Hooks?
+
 **Hooks** are special JavaScript functions introduced in React 16.8 that allow you to "hook into" React features—such as state, lifecycle methods, context, and refs—from inside **function components**, without needing to write class components.
 
 ---

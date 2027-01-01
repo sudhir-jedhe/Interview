@@ -1,3 +1,5 @@
+# Strategy 1: In-Memory Action Queue (Chaining per clientId)
+
 Handling subsequent actions (edits, deletions) on an item whose creation is still in-flight is the hardest part of optimistic UI. If you naively dispatch requests, you hit race conditions: a `DELETE /items/undefined` error, or a `PATCH` arriving before the `POST` finishes on the server.
 
 There are three robust strategies to handle this. The industry standard is **Client-Side Action Queuing (Chaining Promises)**, paired with **Client-Generated IDs**.

@@ -1,3 +1,5 @@
+# Implementation
+
 To preserve previously filled form data when moving backward and forward in a multi-step component, the key pattern in React is to **lift the form state up** to the parent wizard component (or a global store) instead of keeping it inside individual step components.
 
 When a step unmounts and remounts, local step state is wiped. Lifting the state keeps the values intact across transitions.

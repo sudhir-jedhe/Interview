@@ -1,3 +1,5 @@
+# Approach 3: Using URL constructor with additional checks
+
 ### **Approach 3: Using `URL` constructor with additional checks**
 
 ```javascript

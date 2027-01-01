@@ -1,3 +1,5 @@
+# The 3-Step Screen Update Lifecycle
+
 The **Render Phase** and **Commit Phase** are the two distinct stages React goes through every time it displays or updates a component on the screen.
 
 React separates this work into two phases so it can pause, yield, or batch work in memory without showing an incomplete or glitched UI to the user.

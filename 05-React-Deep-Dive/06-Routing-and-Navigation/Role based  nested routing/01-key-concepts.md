@@ -1,3 +1,5 @@
+# Key Concepts
+
 Here is a complete, production-ready implementation of **Role-Based Routing, Authentication, Authorization, and Protected Routes** in **React (v6 / v7)** using `React Router`, Context API, and JWT handling patterns.
 
 ---

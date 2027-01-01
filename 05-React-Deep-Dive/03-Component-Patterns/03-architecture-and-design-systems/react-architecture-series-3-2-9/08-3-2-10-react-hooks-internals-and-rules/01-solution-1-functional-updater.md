@@ -1,3 +1,5 @@
+# Solution 1: Functional updater
+
 ### **Solution 1: Functional updater**
 
 ```js

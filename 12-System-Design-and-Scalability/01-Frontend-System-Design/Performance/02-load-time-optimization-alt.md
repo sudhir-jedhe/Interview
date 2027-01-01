@@ -1,3 +1,5 @@
+# Load-Time Optimization
+
 In front-end system design, performance is not an afterthought or a quick code-cleanup task—**performance is a core architectural feature**. Slow applications degrade user experience, hurt conversion rates, and consume unnecessary client-side memory and CPU resources.
 
 To systematically optimize performance, we divide techniques into two architectural goals:

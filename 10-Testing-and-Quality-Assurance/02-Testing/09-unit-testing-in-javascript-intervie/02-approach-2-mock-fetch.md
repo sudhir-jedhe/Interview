@@ -1,3 +1,5 @@
+# Approach 2: Mock fetch
+
 ### **Approach 2: Mock fetch**
 
 ```javascript

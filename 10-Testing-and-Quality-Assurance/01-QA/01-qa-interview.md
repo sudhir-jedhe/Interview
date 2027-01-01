@@ -1,3 +1,5 @@
+# What does quality mean to you as a QA engineer?
+
 Here are concise, interview-ready answers to all 15 questions from **QA Mindset, Team Collaboration & Growth**.  
 
 ### 1. What does quality mean to you as a QA engineer?

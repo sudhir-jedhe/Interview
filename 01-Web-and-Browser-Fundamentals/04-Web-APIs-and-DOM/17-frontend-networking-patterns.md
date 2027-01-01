@@ -1,3 +1,5 @@
+# Frontend Networking Patterns
+
 Users keep typing, clicking and switching pages while your app waits for the network.
 
 Responses can arrive out of order. A connection can drop halfway through a save. Your website has to decide what to show, what to keep and when it’s safe to retry.

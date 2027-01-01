@@ -1,3 +1,5 @@
+# Step 1: Set Up a New React Project
+
 To create a **React project** that includes all of the requested features, we will break the task down into key steps. This guide will help you build a responsive, user-friendly app with guest login, dynamic content loading, advanced search functionality, and performance optimization.
 
 ---

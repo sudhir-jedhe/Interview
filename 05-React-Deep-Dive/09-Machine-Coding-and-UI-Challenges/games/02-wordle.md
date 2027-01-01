@@ -1,3 +1,5 @@
+# The Duplicate-Letter Algorithm
+
 Here is a complete, production-ready Wordle game implemented in React and TypeScript.
 
 It handles the classic 6-guess $\times$ 5-letter grid, physical and on-screen keyboard synchronization, exact duplicate-letter evaluation (avoiding false-positive yellows), shake/pop animations, and screen reader announcements.

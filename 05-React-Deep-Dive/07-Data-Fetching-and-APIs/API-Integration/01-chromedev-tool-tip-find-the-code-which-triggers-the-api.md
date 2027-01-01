@@ -1,3 +1,5 @@
+# Method 1: The Network Tab "Initiator" Column (Quickest)
+
 Here is how to locate the exact line of frontend code that triggers a network/API call using Chrome DevTools:
 
 ---

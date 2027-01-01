@@ -1,3 +1,5 @@
+# The Core contain Values Explained
+
 The CSS `contain` property isolates subtrees of the DOM from the rest of the document. By explicitly telling the browser engine, _"Changes inside this container will never affect elements outside it,"_ the browser restricts style recalculations, layout reflows, and repaints strictly to that subtree rather than invalidating the entire page tree.
 
 In React applications with rapid state updates, animations, or dynamic lists, using `contain` eliminates **forced synchronous reflows (layout thrashing)** and keeps interactions at a consistent 60fps.

@@ -1,3 +1,5 @@
+# FLIP Animation & Geometry Utilities
+
 Here is the complete zero-dependency implementation covering **Marquee Drag-to-Select (Bounding Box)**, **Column Resizing with Ghost Guidelines**, and **Hardware-Accelerated FLIP (First, Last, Invert, Play) Row Animations**.
 
 ---

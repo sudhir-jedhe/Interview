@@ -1,3 +1,5 @@
+# Example
+
 In **uncontrolled components**, form data is managed by the **DOM itself**, rather than being stored in React state.
 
 We typically access the input values using **React refs (**`useRef`**)** when we need to read the data.

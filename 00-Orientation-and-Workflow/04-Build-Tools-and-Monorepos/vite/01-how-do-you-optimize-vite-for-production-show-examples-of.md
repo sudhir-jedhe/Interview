@@ -1,3 +1,5 @@
+# Production Optimization Checklist
+
 Optimizing Vite for production involves fine-tuning its underlying production bundler (**Rollup**). By leveraging manual code-splitting, tree-shaking, CSS optimizations, asset compression, and bundle analysis, you can significantly lower Initial Page Load times and First Contentful Paint (FCP).
 
 ---

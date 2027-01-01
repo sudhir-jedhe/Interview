@@ -1,3 +1,5 @@
+# How Automatic Reset Works Under the Hood
+
 In React 19, form reset behavior is integrated directly into the lifecycle of **uncontrolled forms powered by Actions and Transitions**.
 
 When a form is submitted using an Action (`<form action={...}>` or via `useActionState`), React automatically manages whether and when the native form elements reset based on whether the action succeeded or failed.

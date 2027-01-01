@@ -1,3 +1,5 @@
+# The Strict CSP Policy Header
+
 A strict, nonce-based **Content Security Policy (CSP)** blocks Cross-Site Scripting (XSS) by preventing arbitrary inline scripts, eval execution, and unauthorized third-party origins from running.
 
 Because a cryptographic **nonce** (_number used once_) must be unique per HTTP request, a strict nonce-based CSP cannot be purely static; it requires your **serving layer** (Node.js/Express, Nginx, or Edge Worker) to generate a unique random string on every document request and inject it into both the **HTTP Response Header** and the **HTML `<script>` tags**.

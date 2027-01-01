@@ -1,3 +1,5 @@
+# Option 1: Pure CSS Transitions
+
 ## Option 1: Pure CSS Transitions
 
 Add:

@@ -1,3 +1,5 @@
+# Steps to Build a Code Formatter
+
 Building your own **Code Formatter** is an exciting project that teaches you about parsing, syntax analysis, and code transformation. A code formatter takes unformatted or inconsistently formatted code and outputs it in a well-structured, consistent style. This can be applied to languages like JavaScript, Python, or even JSON.
 
 Here’s how to build a basic **JavaScript Code Formatter** using Node.js:

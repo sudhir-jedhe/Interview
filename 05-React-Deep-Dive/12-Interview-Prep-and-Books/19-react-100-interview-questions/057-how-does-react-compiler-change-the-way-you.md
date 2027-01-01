@@ -1,3 +1,5 @@
+# Question 57: How does React Compiler change the way you think about memo, useMemo, and use
+
 ### Question 57: How does React Compiler change the way you think about `memo`, `useMemo`, and `useCallback`?
 
 - **Category:** Concept | **Level:** Intermediate

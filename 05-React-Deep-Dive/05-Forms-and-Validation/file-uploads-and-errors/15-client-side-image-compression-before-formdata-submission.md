@@ -1,3 +1,5 @@
+# Step 1: Canvas Compression Utility
+
 Compressing images on the client before submitting them via `FormData` reduces bandwidth usage, prevents server payload limit errors (e.g., Next.js 1MB/4MB body limits), and accelerates upload speeds.
 
 The standard client-side implementation uses the native **HTML Canvas API** (or `OffscreenCanvas` / Web Workers) to resize dimensions, re-encode as WebP/JPEG, and convert the result into a lightweight `Blob`/`File` object before appending it to `FormData`.

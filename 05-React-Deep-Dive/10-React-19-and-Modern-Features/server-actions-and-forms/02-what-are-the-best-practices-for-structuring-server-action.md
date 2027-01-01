@@ -1,3 +1,5 @@
+# Define a Standard Action Result Type
+
 Structuring Server Action responses properly ensures type safety, clean error rendering, and smooth interoperability with React 19’s `useActionState`.
 
 The industry standard pattern is to use a **Discriminated Union / Result Object** pattern rather than throwing uncaught exceptions for expected validation or business logic errors.

@@ -1,3 +1,5 @@
+# Zustand Store (useStore.js)
+
 Here is the complete **React To-Do List application built with Zustand**, featuring user authentication (login/logout), task management, filtering, and `localStorage` persistence.
 
 Zustand is lightweight, requires no boilerplate or Provider wrappers, and makes state management feel as simple as writing standard React hooks.

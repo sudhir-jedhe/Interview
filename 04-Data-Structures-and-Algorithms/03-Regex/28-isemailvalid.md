@@ -1,3 +1,5 @@
+# Regular Expression Explanation
+
 const isEmailValid = address => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address);
 
 Your code correctly implements a basic regular expression to validate email addresses. Let's break it down:

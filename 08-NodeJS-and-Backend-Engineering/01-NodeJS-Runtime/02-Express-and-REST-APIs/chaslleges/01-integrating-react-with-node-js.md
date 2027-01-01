@@ -1,3 +1,5 @@
+# The Plan
+
 Integrating React with Node.js allows you to build powerful full-stack applications by combining React's dynamic front-end capabilities with Node.js's robust server-side features. Here's how to set up this integration step by step.
 
 ---

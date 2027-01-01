@@ -1,3 +1,5 @@
+# CSS @import Inlining
+
 Vite processes CSS via an internal PostCSS pipeline that handles two historically painful frontend issues out of the box: **`@import` inlining** and **asset `url()` rebasing**.
 
 ---

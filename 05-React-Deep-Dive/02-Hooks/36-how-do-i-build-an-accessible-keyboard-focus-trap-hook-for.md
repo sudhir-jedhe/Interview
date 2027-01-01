@@ -1,3 +1,5 @@
+# Focusable Selectors & Helper Utilities (utils/focusUtils.ts)
+
 A custom focus trap hook must satisfy four core accessibility requirements:
 
 1. **Initial Focus:** Move focus to the first focusable element (or the modal container itself) upon mounting.

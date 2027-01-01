@@ -1,3 +1,5 @@
+# Avoid Contradictory States (State Machines over Flag Soups)
+
 The multi-boolean pattern represents a classic **impossible state bug**—where $n$ independent booleans create $2^n$ theoretical states, even if only 3 or 4 are valid in the real world.
 
 Here is how each of the five state design principles translates into production code and interview evaluation criteria:

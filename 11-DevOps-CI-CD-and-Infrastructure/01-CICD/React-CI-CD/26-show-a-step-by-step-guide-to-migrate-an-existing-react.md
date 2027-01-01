@@ -1,3 +1,5 @@
+# Step 1: Remove CRA Dependencies
+
 Migrating from **Create React App (CRA)** to **Vite** significantly reduces cold server startup times and provides instantaneous Hot Module Replacement (HMR).
 
 Here is a step-by-step guide to migrating your React project.

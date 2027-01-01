@@ -1,3 +1,5 @@
+# The Structure of the RSC Wire Format
+
 The **RSC Payload** (or RSC Wire Format) is a compact, streaming, JSON-like string format that serializes the output of React Server Components.
 
 Unlike traditional SSR, which outputs standard HTML strings, the server sends a stream of serialized Virtual DOM nodes, client component references, and resolved data promises.

@@ -1,3 +1,5 @@
+# Offload Execution to a Web Worker (Partytown)
+
 When a third-party script cannot be removed, you have to transition from treating it as a standard dependency to isolating, deferring, or offloading it.
 
 Here are the practical strategies to neutralize an 800ms main-thread block, ordered from most isolated to least invasive.

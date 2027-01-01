@@ -1,3 +1,5 @@
+# Creating Custom Variants with @custom-variant
+
 In Tailwind CSS v4, custom variant behaviors are handled via two dedicated CSS directives:
 
 - **`@custom-variant`**: Defines a new variant modifier prefix (e.g., `pointer-fine:`, `theme-cyber:`, `active-tab:`).

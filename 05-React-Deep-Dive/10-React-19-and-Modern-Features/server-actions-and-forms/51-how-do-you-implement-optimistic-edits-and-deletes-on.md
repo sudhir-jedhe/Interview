@@ -1,3 +1,5 @@
+# The Optimistic Action Types and Reducer
+
 To handle multiple mutation types (create, update, delete) on stream-resolved data, structure the `useOptimistic` reducer around an **action-based pattern** (similar to a standard Redux/`useReducer` dispatcher).
 
 This allows a single optimistic state pipeline to resolve items from `use(promise)` while handling in-place edits, soft deletions, and instant status updates.

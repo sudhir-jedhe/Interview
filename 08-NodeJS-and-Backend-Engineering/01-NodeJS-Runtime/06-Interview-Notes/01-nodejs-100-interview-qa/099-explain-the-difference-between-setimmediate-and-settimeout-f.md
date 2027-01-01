@@ -1,3 +1,5 @@
+# Explain the difference between setImmediate() and setTimeout(fn, 0)
+
 ### 99. Explain the difference between `setImmediate()` and `setTimeout(fn, 0)`
 
 * **`setTimeout(fn, 0)`:** Schedules a timer that executes in the **Timers phase** once its minimum delay threshold has elapsed (clamped by the engine to $\ge 1\text{ms}$).

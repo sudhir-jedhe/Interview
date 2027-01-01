@@ -1,3 +1,5 @@
+# Role of Actions in Redux
+
 ### **Role of Actions in Redux**
 
 In Redux, **actions** play a crucial role in describing **what happened** in the application. They are the only way to communicate with the Redux store to trigger a state change. Actions are **plain JavaScript objects** that describe an intention to change the state, but they do not actually perform the state update. The actual state update is done by **reducers** in response to these actions.

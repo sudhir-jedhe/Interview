@@ -1,3 +1,5 @@
+# Architecture & Lifecycle Flow
+
 An optimistic undo pattern lets users delete or archive items instantly from the UI while giving them a short grace period (e.g., 5 seconds) to cancel the action before the permanent Server Action commits to the database.
 
 To implement this cleanly in React 19, you coordinate **`useOptimistic`** for immediate removal with a **client-side countdown timer** that defers the Server Action execution.

@@ -1,3 +1,5 @@
+# Production-Ready CSP Header String
+
 Below is a production-ready **Content Security Policy (CSP)** configuration tailored for a modern React Single Page Application (SPA) deployed via reverse proxies (like Nginx), cloud hostings (Cloudflare, Vercel, AWS CloudFront), or server headers.
 
 ---

@@ -1,3 +1,5 @@
+# node:crypto: Authenticated Encryption (AES-256-GCM), scrypt, and timingSafeEqual
+
 ### 58. `node:crypto`: Authenticated Encryption (AES-256-GCM), `scrypt`, and `timingSafeEqual`
 
 **Deep Dive:**

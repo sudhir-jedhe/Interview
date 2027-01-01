@@ -1,3 +1,5 @@
+# Formula
+
 A responsive React EMI (Equated Monthly Installment) Calculator with interactive input sliders, dynamic monthly interest computation, and visual split breakdown.
 
 ---

@@ -1,3 +1,5 @@
+# Compression and Minimizing React App for Optimal Performance
+
 **Compression and Minimizing React App for Optimal Performance**
 
 Optimizing your React app's performance involves several strategies, and **compression** is one of the most effective ways to reduce the size of the application bundle, thus improving loading times and reducing bandwidth usage. Compression ensures that the JavaScript, CSS, and other assets served to the user are as small as possible, resulting in faster load times and better performance. In addition to compression, it's also important to minimize other aspects of your app.

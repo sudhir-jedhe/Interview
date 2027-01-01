@@ -1,3 +1,5 @@
+# useMemo
+
 In React, `useMemo` and `useCallback` are both hooks that optimize performance by preventing unnecessary recalculations or re-creations of values and functions. While they serve similar purposes, they are used in different situations.
 
 Here’s a detailed explanation of both:

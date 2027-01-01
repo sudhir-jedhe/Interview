@@ -1,3 +1,5 @@
+# The Anatomy of a Slice
+
 Think of your global Redux store as a **whole pizza**. Instead of managing the entire pie at once with sprawling switch statements and action files, **`createSlice`** lets you carve out a single, self-contained **pizza slice** (a specific feature domain, like `cart`, `auth`, or `orders`).
 
 A slice packages everything that belongs to that specific piece of the pie in one spot: its slice of state, the actions that can modify it, and the reducer logic.

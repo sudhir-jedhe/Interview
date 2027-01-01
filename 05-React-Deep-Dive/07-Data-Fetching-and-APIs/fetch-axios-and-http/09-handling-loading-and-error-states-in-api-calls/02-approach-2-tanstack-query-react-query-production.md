@@ -1,3 +1,5 @@
+# Approach 2: TanStack Query / React Query (Production Recommended)
+
 #### Approach 2: TanStack Query / React Query (Production Recommended)
 
 React Query automatically handles loading states, error states, retries, and caching out of the box.

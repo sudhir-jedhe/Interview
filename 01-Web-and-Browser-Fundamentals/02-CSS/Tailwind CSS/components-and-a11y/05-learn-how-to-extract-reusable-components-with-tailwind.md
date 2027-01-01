@@ -1,3 +1,5 @@
+# Strategy 1: Component-Driven Extraction (Recommended)
+
 In modern frontend development, extracting reusable components with Tailwind CSS is typically handled at the **template/component layer** rather than writing custom CSS classes.
 
 ---

@@ -1,3 +1,5 @@
+# Approach 2: Ignore Failed Promises
+
 ## Approach 2: Ignore Failed Promises
 
 Interview follow-up:

@@ -1,3 +1,5 @@
+# The Fundamental Difference in Architecture
+
 Zero-runtime and compile-time CSS solutions eliminate the need for `useInsertionEffect` because **they do not generate or inject CSS dynamically into the DOM during the JavaScript runtime**.
 
 Instead, they resolve styles **at build time** and output standard, static `.css` stylesheets.

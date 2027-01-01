@@ -1,3 +1,5 @@
+# The Core Mechanics: Event Delegation, useRef, and Closing Events
+
 Building and optimizing interactive overlay components (like modals, dropdowns, and tooltips) requires balancing DOM performance, accessibility (WAI-ARIA), keyboard interactions, and cleanup lifecycles.
 
 ---

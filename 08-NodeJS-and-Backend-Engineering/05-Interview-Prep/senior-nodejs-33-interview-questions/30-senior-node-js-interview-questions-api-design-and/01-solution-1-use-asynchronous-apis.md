@@ -1,3 +1,5 @@
+# Solution 1: Use asynchronous APIs
+
 ### **Solution 1: Use asynchronous APIs**
 
 If the work is I/O-bound, use asynchronous APIs rather than synchronous APIs.

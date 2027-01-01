@@ -1,3 +1,5 @@
+# Solution 1: Using setInterval()
+
 ### **Solution 1: Using **`setInterval()`
 
 ```javascript

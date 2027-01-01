@@ -1,3 +1,5 @@
+# React Element
+
 In React, the terms "element" and "component" refer to different concepts:
 
 ### 1. **React Element**

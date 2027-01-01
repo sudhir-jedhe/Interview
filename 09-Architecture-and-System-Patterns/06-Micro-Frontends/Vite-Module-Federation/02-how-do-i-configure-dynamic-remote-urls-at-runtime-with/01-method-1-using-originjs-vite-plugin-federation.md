@@ -1,3 +1,5 @@
+# Method 1: Using @originjs/vite-plugin-federation Dynamic Remotes (Promise / Function URL)
+
 ### Method 1: Using `@originjs/vite-plugin-federation` Dynamic Remotes (Promise / Function URL)
 
 `@originjs/vite-plugin-federation` allows you to declare remotes as an object with `external` returning a Promise or dynamic URL string, or using the `__federation_method_getRemote` utility.

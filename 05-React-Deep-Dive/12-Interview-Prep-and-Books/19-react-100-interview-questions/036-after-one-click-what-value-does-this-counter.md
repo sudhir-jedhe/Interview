@@ -1,3 +1,5 @@
+# Question 36: After one click, what value does this counter display when updater functions 
+
 ### Question 36: After one click, what value does this counter display when updater functions are used?
 
 - **Category:** Code Output | **Level:** Intermediate

@@ -1,3 +1,5 @@
+# The Internal Hook Object Structure
+
 In React, function components do not have class instances (`this`) to store instance properties across re-renders. Instead, React attaches all hook state directly to the component's **Fiber node**.
 
 Internally, React manages hooks using a **singly-linked list** attached to the `memoizedState` property of the Fiber node.

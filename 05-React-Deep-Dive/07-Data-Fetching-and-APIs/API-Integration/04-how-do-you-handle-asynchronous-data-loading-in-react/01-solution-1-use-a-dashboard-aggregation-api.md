@@ -1,3 +1,5 @@
+# Solution 1: Use a dashboard aggregation API
+
 ### **Solution 1: Use a dashboard aggregation API**
 
 Instead of calling 100 individual endpoints, ask the backend to provide a consolidated dashboard response.

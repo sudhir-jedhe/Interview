@@ -1,3 +1,5 @@
+# Check if a String Contains Only Alphabetic Characters (a-zA-Z)
+
 Great! You're asking about using regular expressions to check whether a string contains only alphabetic or alphanumeric characters. Below are two useful examples for string validation and how you can easily adapt these patterns for more complex needs:
 
 ### 1. **Check if a String Contains Only Alphabetic Characters (a-zA-Z)**

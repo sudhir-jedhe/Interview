@@ -1,3 +1,5 @@
+# Implementation: N-Thumb Segment Multi-Slider from Scratch
+
 A **Multi-Slider** (or Multi-Thumb / Range Slider) typically serves one of three common use cases:
 
 | Variant                            | Thumb Count          | How It Works                                                                           | Common Applications                                                                        |

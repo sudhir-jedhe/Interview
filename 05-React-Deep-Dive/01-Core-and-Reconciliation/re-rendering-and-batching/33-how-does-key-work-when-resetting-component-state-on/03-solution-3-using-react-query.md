@@ -1,3 +1,5 @@
+# Solution 3: Using React Query
+
 ## **Solution 3: Using React Query**
 
 For larger banking applications, a server-state library such as TanStack Query can help manage caching, request lifecycles and stale data.

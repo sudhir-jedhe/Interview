@@ -1,3 +1,5 @@
+# Why DOM Manipulation is Expensive in the Browser
+
 ### Why DOM Manipulation is Expensive in the Browser
 
 The **DOM (Document Object Model)** is an interface that browsers use to interact with HTML and XML documents. When we manipulate the DOM through JavaScript (like adding, removing, or modifying elements), the browser needs to process these changes, which can be an expensive operation. There are several reasons for this:

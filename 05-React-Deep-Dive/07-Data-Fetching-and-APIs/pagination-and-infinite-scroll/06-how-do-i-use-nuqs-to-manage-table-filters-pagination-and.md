@@ -1,3 +1,5 @@
+# Installation & Provider Setup
+
 `nuqs` (Type-safe Search Params for React/Next.js) gives you type-safe URL query state that works like `useState`, but automatically syncs with the browser address bar for shareable, bookmarkable table states.
 
 ---

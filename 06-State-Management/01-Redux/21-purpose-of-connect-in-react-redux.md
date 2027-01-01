@@ -1,3 +1,5 @@
+# Purpose of connect() in React Redux
+
 ### **Purpose of `connect()` in React Redux**
 
 The `connect()` function is part of the **React Redux** library, and it plays a key role in linking **React components** with the **Redux store**. It is used to **connect a React component to the Redux store**, allowing it to access the Redux state and dispatch actions without having to manage the store directly within the component.

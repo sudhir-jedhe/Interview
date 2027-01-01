@@ -1,3 +1,5 @@
+# Folder Structure
+
 Here is a complete, production-ready CRUD API setup built with **Node.js, Express, MongoDB (Mongoose)**, featuring explicit request validation using **Zod**, centralized error handling middleware, and standard pagination.
 
 ---

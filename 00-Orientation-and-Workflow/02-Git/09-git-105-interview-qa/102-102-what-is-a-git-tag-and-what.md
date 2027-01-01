@@ -1,3 +1,5 @@
+# What is a Git Tag and what are the two types?
+
 **102. What is a Git Tag and what are the two types?**
 
 * A permanent bookmark pointing to a specific commit, typically used for releases (e.g., `v1.0.0`).

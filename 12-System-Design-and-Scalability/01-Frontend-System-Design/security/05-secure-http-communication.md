@@ -1,3 +1,5 @@
+# Architectural Pillars of Secure HTTP Communication
+
 In Front-End System Design, **Secure Communication** ensures that all data in transit between the client browser and the server remains **confidential** (encrypted against eavesdropping), **intact** (protected against tampering), and **authenticated** (guaranteeing communication with the legitimate server).
 
 Achieving secure HTTP communication requires controls at the **Transport Layer (TLS)**, **Protocol Headers**, and **Client-Side Request Management**.

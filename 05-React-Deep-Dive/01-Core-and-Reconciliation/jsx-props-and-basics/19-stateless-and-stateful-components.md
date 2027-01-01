@@ -1,3 +1,5 @@
+# Stateless Component
+
 In React, **stateless** and **stateful** components are terms used to describe the way components handle state. Let's break down their differences, when to use each, and why it matters.
 
 ### 1. **Stateless Component**

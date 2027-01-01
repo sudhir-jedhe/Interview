@@ -1,3 +1,5 @@
+# Step 1: IndexedDB Storage Helper
+
 To make S3 multipart uploads resumable across browser sessions, crashes, or page reloads, you must persist two things:
 
 1. **The Upload Session Metadata in IndexedDB:** Stores `uploadId`, `key`, `fileName`, `fileSize`, `lastModified`, and the array of already completed `{ PartNumber, ETag }` chunks.

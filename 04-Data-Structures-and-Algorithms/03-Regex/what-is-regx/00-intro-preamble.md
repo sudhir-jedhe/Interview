@@ -1,3 +1,5 @@
+# Regular Expression Syntax
+
 The text you've provided explains various aspects of **Regular Expressions (RegEx)**, including syntax, modifiers, methods, and usage examples. Let's break down the main concepts in detail:
 
 ### **1. Regular Expression Syntax**

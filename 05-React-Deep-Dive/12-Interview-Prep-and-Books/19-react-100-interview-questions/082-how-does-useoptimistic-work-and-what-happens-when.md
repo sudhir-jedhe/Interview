@@ -1,3 +1,5 @@
+# Question 82: How does useOptimistic work, and what happens when an Action fails?
+
 ### Question 82: How does `useOptimistic` work, and what happens when an Action fails?
 
 - **Category:** Concept | **Level:** Advanced

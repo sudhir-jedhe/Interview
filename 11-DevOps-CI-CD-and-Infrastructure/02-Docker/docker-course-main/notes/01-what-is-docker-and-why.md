@@ -1,3 +1,5 @@
+# Why Docker Exists: The Core Problems It Solves
+
 Docker is an open-source platform designed to build, package, ship, and run applications inside lightweight, portable units called **containers**.
 
 A container packages an application alongside everything it needs to execute—source code, runtime, system libraries, configuration files, and dependencies—isolated from the host operating system.

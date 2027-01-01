@@ -1,3 +1,5 @@
+# Core CI/CD Architecture Flow
+
 Handling independent CI/CD pipelines for Micro Frontends (MFEs) without breaking the Host application requires decoupling the Host's deployment lifecycle from the Remotes.
 
 If changing a Remote MFE requires rebuilding or re-deploying the Host, you have a **distributed monolith**, not a true micro-frontend architecture.

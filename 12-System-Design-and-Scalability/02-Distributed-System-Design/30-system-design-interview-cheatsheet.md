@@ -1,3 +1,5 @@
+# System Design Interview Cheatsheet
+
 System design interview cheatsheet I wish existed when I was interviewing as a candidate:
 
 → Fundamentals

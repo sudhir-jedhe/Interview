@@ -1,3 +1,5 @@
+# Conditional Rendering (DOM Removal)
+
 In React, showing and hiding elements boils down to controlling what gets rendered or displayed based on state, props, or conditions.
 
 Depending on your requirements (DOM removal vs. CSS hiding, transition animations, or layout constraints), here are the most common scenarios and how to handle them.

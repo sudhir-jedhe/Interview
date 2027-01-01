@@ -1,3 +1,5 @@
+# The Problem: Legacy useEffect + State Mutation Workflow
+
 In traditional React, handling async mutations (like form submissions, liking a post, or updating records) often devolved into a tangle of `useState`, `useEffect`, manual loading flags, and error state tracking.
 
 React 19 replaces this with **Actions**, centered around two hooks:

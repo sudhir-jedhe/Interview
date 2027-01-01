@@ -1,3 +1,5 @@
+# Complete vite.config.js Setup
+
 Configuring Vite for production optimization involves customizing its underlying bundler, **Rollup**, via the `build.rollupOptions` setting in `vite.config.js`.
 
 Here is a complete, production-ready configuration covering **custom code splitting**, **manual chunking strategies**, **terser minification**, and **asset optimization**.

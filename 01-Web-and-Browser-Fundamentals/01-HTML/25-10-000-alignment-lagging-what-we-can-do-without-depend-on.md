@@ -1,3 +1,5 @@
+# Virtualize the List / Grid (Most Effective)
+
 When rendering or updating 10,000 elements causes severe UI lag, the bottleneck is almost entirely in the browser's **DOM operations, layout calculations (reflow), and painting**.
 
 You can resolve this purely on the front end without altering backend responses:

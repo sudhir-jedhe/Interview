@@ -1,3 +1,5 @@
+# Method 2: Using the Modern Fetch API with TransformStream
+
 ## Method 2: Using the Modern `Fetch API` with `TransformStream`
 
 Standard `fetch()` does not expose an `onprogress` callback for uploads. However, modern browsers allow passing a **`ReadableStream`** directly as the `body` parameter of a request. By reading a file chunk-by-chunk and tracking read bytes, you can monitor upload progress natively using `fetch`.

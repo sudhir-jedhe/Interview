@@ -1,3 +1,5 @@
+# Basic example – Dynamic button styling
+
 In **Styled Components**, we can define dynamic styles using **props**. We pass values to a styled component and use those values inside a template literal to conditionally change CSS properties.
 
 This is useful when the styling depends on component state, user interaction, themes or application data.

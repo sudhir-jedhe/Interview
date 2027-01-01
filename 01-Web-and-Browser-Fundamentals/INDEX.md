@@ -22,145 +22,145 @@
 | :--- | :--- | :---: | ---: | :--- |
 | `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 79 | Web, HTML, CSS, DOM & Browser Security — Quick Cheat Sheet |
 | `01-HTML` | [00-CHEAT-SHEET.md](01-HTML/00-CHEAT-SHEET.md) | — | 23 | HTML5 & Semantic Accessibility — Quick Cheat Sheet |
-| `01-HTML` | [01-what-is-semantic-tag-or-element.md](01-HTML/01-what-is-semantic-tag-or-element.md) | — | 42 | Key Semantic Elements |
+| `01-HTML` | [01-what-is-semantic-tag-or-element.md](01-HTML/01-what-is-semantic-tag-or-element.md) | — | 44 | Key Semantic Elements |
 | `01-HTML` | [02-what-is-difference-between-an-html-element-and-an-html-tag.md](01-HTML/02-what-is-difference-between-an-html-element-and-an-html-tag.md) | ✅ | 82 | what is Difference Between an HTML Element and an HTML Tag |
-| `01-HTML` | [03-what-is-the-exact-difference-between-async-and-defer.md](01-HTML/03-what-is-the-exact-difference-between-async-and-defer.md) | ✅ | 69 | Visual Pipeline Comparison |
-| `01-HTML` | [04-what-is-the-difference-between-link-rel-preload-link-rel.md](01-HTML/04-what-is-the-difference-between-link-rel-preload-link-rel.md) | ✅ | 68 | Comparison Matrix |
+| `01-HTML` | [03-what-is-the-exact-difference-between-async-and-defer.md](01-HTML/03-what-is-the-exact-difference-between-async-and-defer.md) | ✅ | 71 | Visual Pipeline Comparison |
+| `01-HTML` | [04-what-is-the-difference-between-link-rel-preload-link-rel.md](01-HTML/04-what-is-the-difference-between-link-rel-preload-link-rel.md) | ✅ | 70 | Comparison Matrix |
 | `01-HTML` | [05-what-is-differenc-between-sync-and-asyn-script-in-js.md](01-HTML/05-what-is-differenc-between-sync-and-asyn-script-in-js.md) | ✅ | 92 | what is differenc between sync and asyn script in js |
 | `01-HTML` | [06-what-is-difference-between-inline-and-block-level-elements.md](01-HTML/06-what-is-difference-between-inline-and-block-level-elements.md) | ✅ | 62 | what is difference between Inline and block level Elements |
 | `01-HTML` | [07-what-are-attributes-in-html.md](01-HTML/07-what-are-attributes-in-html.md) | ✅ | 178 | What Are Attributes in HTML |
-| `01-HTML` | [08-what-is-difference-between-div-and-span-in-html.md](01-HTML/08-what-is-difference-between-div-and-span-in-html.md) | ✅ | 119 | / Aspect           / <div>                                                                 |
-| `01-HTML` | [09-what-is-data-attributes.md](01-HTML/09-what-is-data-attributes.md) | ✅ | 364 | Data Attributes in HTML, JavaScript, and React |
-| `01-HTML` | [10-what-are-semantic-tags-in-html.md](01-HTML/10-what-are-semantic-tags-in-html.md) | ✅ | 398 | What are Semantic Tags in HTML? |
+| `01-HTML` | [08-what-is-difference-between-div-and-span-in-html.md](01-HTML/08-what-is-difference-between-div-and-span-in-html.md) | ✅ | 121 | Detailed Explanation: |
+| `01-HTML` | [09-what-is-data-attributes.md](01-HTML/09-what-is-data-attributes.md) | ✅ | 366 | Data Attributes in HTML, JavaScript, and React |
+| `01-HTML` | [10-what-are-semantic-tags-in-html.md](01-HTML/10-what-are-semantic-tags-in-html.md) | ✅ | 400 | What are Semantic Tags in HTML? |
 | `01-HTML` | [11-what-is-semantic-tags-why-use-them-value-benefit-benefit.md](01-HTML/11-what-is-semantic-tags-why-use-them-value-benefit-benefit.md) | ✅ | 424 | Semantic HTML Tags – Senior React Developer Interview |
-| `01-HTML` | [12-what-are-aria-attributes.md](01-HTML/12-what-are-aria-attributes.md) | ✅ | 712 | What are ARIA Attributes? |
+| `01-HTML` | [12-what-are-aria-attributes.md](01-HTML/12-what-are-aria-attributes.md) | ✅ | 714 | What are ARIA Attributes? |
 | `01-HTML` | [13-1.md](01-HTML/13-1.md) | — | 0 | *(empty file)* |
-| `01-HTML` | [00-problem-statement.md](01-HTML/14-responsive-card/00-problem-statement.md) | ✅ | 23 | HTML Structure |
-| `01-HTML` | [01-method-1-css-grid-recommended.md](01-HTML/14-responsive-card/01-method-1-css-grid-recommended.md) | ✅ | 41 | Method 1: CSS Grid (Recommended) |
-| `01-HTML` | [02-method-2-flexbox-alternative.md](01-HTML/14-responsive-card/02-method-2-flexbox-alternative.md) | ✅ | 36 | Method 2: Flexbox Alternative |
-| `01-HTML` | [03-method-3-tailwind-css-if-using-utility.md](01-HTML/14-responsive-card/03-method-3-tailwind-css-if-using-utility.md) | ✅ | 11 | Method 3: Tailwind CSS (If using utility classes) |
+| `01-HTML` | [00-problem-statement.md](01-HTML/14-responsive-card/00-problem-statement.md) | ✅ | 25 | HTML Structure |
+| `01-HTML` | [01-method-1-css-grid-recommended.md](01-HTML/14-responsive-card/01-method-1-css-grid-recommended.md) | ✅ | 43 | Method 1: CSS Grid (Recommended) |
+| `01-HTML` | [02-method-2-flexbox-alternative.md](01-HTML/14-responsive-card/02-method-2-flexbox-alternative.md) | ✅ | 38 | Method 2: Flexbox Alternative |
+| `01-HTML` | [03-method-3-tailwind-css-if-using-utility.md](01-HTML/14-responsive-card/03-method-3-tailwind-css-if-using-utility.md) | ✅ | 13 | Method 3: Tailwind CSS (If using utility classes) |
 | `01-HTML` | [README.md](01-HTML/14-responsive-card/README.md) | — | 12 | 14-responsive-card — Multiple Solutions (3 Approaches) |
-| `01-HTML` | [15-htmlemoji.md](01-HTML/15-htmlemoji.md) | ✅ | 63 | 1. The Prerequisite: UTF-8 |
-| `01-HTML` | [16-how-to-center-a-div-there-are-how-many-ways-to-do-is.md](01-HTML/16-how-to-center-a-div-there-are-how-many-ways-to-do-is.md) | ✅ | 113 | The Latest Feature: align-content on Block Layouts |
-| `01-HTML` | [17-html-character-entities.md](01-HTML/17-html-character-entities.md) | — | 46 | 1. Why Do We Need Them? (Reserved Characters) |
+| `01-HTML` | [15-htmlemoji.md](01-HTML/15-htmlemoji.md) | ✅ | 65 | The Prerequisite: UTF-8 |
+| `01-HTML` | [16-how-to-center-a-div-there-are-how-many-ways-to-do-is.md](01-HTML/16-how-to-center-a-div-there-are-how-many-ways-to-do-is.md) | ✅ | 115 | The Latest Feature: align-content on Block Layouts |
+| `01-HTML` | [17-html-character-entities.md](01-HTML/17-html-character-entities.md) | — | 48 | Why Do We Need Them? (Reserved Characters) |
 | `01-HTML` | [18-difference-between-the-picture-and-img.md](01-HTML/18-difference-between-the-picture-and-img.md) | ✅ | 62 | difference between the picture and img |
-| `01-HTML` | [19-dom-manipulation-and-events.md](01-HTML/19-dom-manipulation-and-events.md) | ✅ | 97 | 52. Add an event listener to multiple elements |
-| `01-HTML` | [20-em-vs-i-tag.md](01-HTML/20-em-vs-i-tag.md) | ✅ | 75 | 1. <em> (Emphasis) |
-| `01-HTML` | [21-what-use-of-head-tag.md](01-HTML/21-what-use-of-head-tag.md) | ✅ | 69 | 1. What is the <head> Tag? |
-| `01-HTML` | [22-sticky-header-of-flickering-stacking-bug-or-anything-else.md](01-HTML/22-sticky-header-of-flickering-stacking-bug-or-anything-else.md) | ✅ | 83 | Common Causes and Fixes |
-| `01-HTML` | [23-remove-attributes.md](01-HTML/23-remove-attributes.md) | ✅ | 94 | 1. Removing the src Attribute from an <img> Element |
-| `01-HTML` | [24-highlighttext.md](01-HTML/24-highlighttext.md) | ✅ | 79 | Adjusted Code |
-| `01-HTML` | [25-10-000-alignment-lagging-what-we-can-do-without-depend-on.md](01-HTML/25-10-000-alignment-lagging-what-we-can-do-without-depend-on.md) | ✅ | 101 | 1. Virtualize the List / Grid (Most Effective) |
-| `01-HTML` | [26-load-js-asynchronous.md](01-HTML/26-load-js-asynchronous.md) | ✅ | 102 | 1. The async Attribute (Independent Scripts) |
-| `01-HTML` | [27-generatecssselector.md](01-HTML/27-generatecssselector.md) | ✅ | 110 | Key Steps in the Code |
-| `01-HTML` | [28-how-do-i-lazy-load-css-background-image-properties-using.md](01-HTML/28-how-do-i-lazy-load-css-background-image-properties-using.md) | ✅ | 140 | 1. The HTML & CSS Setup |
-| `01-HTML` | [29-lazy-load-images.md](01-HTML/29-lazy-load-images.md) | ✅ | 152 | 1. Native HTML Lazy Loading (Recommended) |
-| `01-HTML` | [30-generatetableofcontents.md](01-HTML/30-generatetableofcontents.md) | ✅ | 151 | Step-by-step Breakdown |
-| `01-HTML` | [31-elementisvisibleinviewport.md](01-HTML/31-elementisvisibleinviewport.md) | ✅ | 125 | Enhanced Visibility Check: |
-| `01-HTML` | [32-id-vs-class.md](01-HTML/32-id-vs-class.md) | ✅ | 124 | 1. id Attribute |
-| `01-HTML` | [33-infinite-scroll-feed.md](01-HTML/33-infinite-scroll-feed.md) | ✅ | 169 | 1. Loader Handling: |
-| `01-HTML` | [34-digitalclock.md](01-HTML/34-digitalclock.md) | ✅ | 205 | Steps |
-| `01-HTML` | [35-imagesrc.md](01-HTML/35-imagesrc.md) | ✅ | 184 | 1. Same image with different resolutions |
-| `01-HTML` | [36-difference-between-local-storage-session-storage-and.md](01-HTML/36-difference-between-local-storage-session-storage-and.md) | ✅ | 237 | Difference between Local Storage, Session Storage and Cookies |
-| `01-HTML` | [37-dom.md](01-HTML/37-dom.md) | ✅ | 284 | 1. Different ways to select an element from the DOM |
-| `01-HTML` | [38-viewport.md](01-HTML/38-viewport.md) | ✅ | 133 | 1. HTML: Setting the Viewport (The Meta Tag) |
-| `01-HTML` | [39-prettyhtml.md](01-HTML/39-prettyhtml.md) | ✅ | 240 | 1. prettyHTML Function: |
-| `01-HTML` | [40-trafic-light.md](01-HTML/40-trafic-light.md) | ✅ | 340 | HTML |
-| `01-HTML` | [41-responsive-images-with-the-html.md](01-HTML/41-responsive-images-with-the-html.md) | ✅ | 401 | 1. Best approach: HTML <picture> element |
-| `01-HTML` | [42-why-doctype-is-important.md](01-HTML/42-why-doctype-is-important.md) | ✅ | 227 | Why Do We Use <!DOCTYPE> in HTML? |
+| `01-HTML` | [19-dom-manipulation-and-events.md](01-HTML/19-dom-manipulation-and-events.md) | ✅ | 99 | Add an event listener to multiple elements |
+| `01-HTML` | [20-em-vs-i-tag.md](01-HTML/20-em-vs-i-tag.md) | ✅ | 77 | (Emphasis) |
+| `01-HTML` | [21-what-use-of-head-tag.md](01-HTML/21-what-use-of-head-tag.md) | ✅ | 71 | What is the  Tag? |
+| `01-HTML` | [22-sticky-header-of-flickering-stacking-bug-or-anything-else.md](01-HTML/22-sticky-header-of-flickering-stacking-bug-or-anything-else.md) | ✅ | 85 | Common Causes and Fixes |
+| `01-HTML` | [23-remove-attributes.md](01-HTML/23-remove-attributes.md) | ✅ | 96 | Removing the src Attribute from an  Element |
+| `01-HTML` | [24-highlighttext.md](01-HTML/24-highlighttext.md) | ✅ | 81 | Adjusted Code |
+| `01-HTML` | [25-10-000-alignment-lagging-what-we-can-do-without-depend-on.md](01-HTML/25-10-000-alignment-lagging-what-we-can-do-without-depend-on.md) | ✅ | 103 | Virtualize the List / Grid (Most Effective) |
+| `01-HTML` | [26-load-js-asynchronous.md](01-HTML/26-load-js-asynchronous.md) | ✅ | 104 | The async Attribute (Independent Scripts) |
+| `01-HTML` | [27-generatecssselector.md](01-HTML/27-generatecssselector.md) | ✅ | 112 | Key Steps in the Code |
+| `01-HTML` | [28-how-do-i-lazy-load-css-background-image-properties-using.md](01-HTML/28-how-do-i-lazy-load-css-background-image-properties-using.md) | ✅ | 142 | The HTML & CSS Setup |
+| `01-HTML` | [29-lazy-load-images.md](01-HTML/29-lazy-load-images.md) | ✅ | 154 | Native HTML Lazy Loading (Recommended) |
+| `01-HTML` | [30-generatetableofcontents.md](01-HTML/30-generatetableofcontents.md) | ✅ | 153 | Step-by-step Breakdown |
+| `01-HTML` | [31-elementisvisibleinviewport.md](01-HTML/31-elementisvisibleinviewport.md) | ✅ | 127 | Enhanced Visibility Check: |
+| `01-HTML` | [32-id-vs-class.md](01-HTML/32-id-vs-class.md) | ✅ | 126 | id Attribute |
+| `01-HTML` | [33-infinite-scroll-feed.md](01-HTML/33-infinite-scroll-feed.md) | ✅ | 171 | Loader Handling: |
+| `01-HTML` | [34-digitalclock.md](01-HTML/34-digitalclock.md) | ✅ | 207 | Steps |
+| `01-HTML` | [35-imagesrc.md](01-HTML/35-imagesrc.md) | ✅ | 186 | Same image with different resolutions |
+| `01-HTML` | [36-difference-between-local-storage-session-storage-and.md](01-HTML/36-difference-between-local-storage-session-storage-and.md) | ✅ | 231 | Difference between Local Storage, Session Storage and Cookies |
+| `01-HTML` | [37-dom.md](01-HTML/37-dom.md) | ✅ | 286 | Different ways to select an element from the DOM |
+| `01-HTML` | [38-viewport.md](01-HTML/38-viewport.md) | ✅ | 135 | HTML: Setting the Viewport (The Meta Tag) |
+| `01-HTML` | [39-prettyhtml.md](01-HTML/39-prettyhtml.md) | ✅ | 242 | prettyHTML Function: |
+| `01-HTML` | [40-trafic-light.md](01-HTML/40-trafic-light.md) | ✅ | 342 | HTML |
+| `01-HTML` | [41-responsive-images-with-the-html.md](01-HTML/41-responsive-images-with-the-html.md) | ✅ | 374 | Best approach: HTML  element |
+| `01-HTML` | [42-why-doctype-is-important.md](01-HTML/42-why-doctype-is-important.md) | ✅ | 229 | Why Do We Use <!DOCTYPE> in HTML? |
 | `01-HTML` | [43-robots-txt.md](01-HTML/43-robots-txt.md) | ✅ | 478 | What is robots.txt? |
-| `01-HTML` | [44-why-we-use-meta-tag.md](01-HTML/44-why-we-use-meta-tag.md) | ✅ | 353 | 1. Making Sites Mobile-Responsive (Viewport) |
-| `01-HTML` | [45-what-ahppen-when-ypo-type-a-url-in-browser.md](01-HTML/45-what-ahppen-when-ypo-type-a-url-in-browser.md) | ✅ | 349 | When you type a URL into a browser, a series of steps occur behind the scenes to retrieve  |
-| `01-HTML` | [46-htmlinterview.md](01-HTML/46-htmlinterview.md) | ✅ | 347 | Q1: What is the purpose of the alt attribute on images? |
-| `01-HTML` | [01-what-are-aria-list-all-attribute.md](01-HTML/accessibility/01-what-are-aria-list-all-attribute.md) | — | 83 | Widget Attributes |
-| `01-HTML` | [02-role-button-and-button.md](01-HTML/accessibility/02-role-button-and-button.md) | ✅ | 98 | 1. <button> Element |
-| `01-HTML` | [03-accesskey.md](01-HTML/accessibility/03-accesskey.md) | ✅ | 106 | How accesskey Works: |
-| `01-HTML` | [04-accessible-navigation-menu.md](01-HTML/accessibility/04-accessible-navigation-menu.md) | ✅ | 182 | Example of an Accessible Navigation Menu |
-| `01-HTML` | [05-best-practices-for-handling-form-errors.md](01-HTML/accessibility/05-best-practices-for-handling-form-errors.md) | ✅ | 166 | 1. Use Semantic HTML Elements |
-| `01-HTML` | [06-have-you-ever-testing-any-website-through-screen-readers.md](01-HTML/accessibility/06-have-you-ever-testing-any-website-through-screen-readers.md) | ✅ | 317 | 1. Interview-ready answer |
-| `01-HTML` | [07-concept.md](01-HTML/accessibility/07-concept.md) | ✅ | 223 | 1. Use Semantic HTML |
-| `01-HTML` | [08-focus-managment.md](01-HTML/accessibility/08-focus-managment.md) | ✅ | 651 | Why Focus Management is Important in SPAs |
-| `01-HTML` | [09-dropdown.md](01-HTML/accessibility/09-dropdown.md) | ✅ | 433 | Key Features to Implement |
-| `01-HTML` | [10-aria-hidden-in-dynamic-content.md](01-HTML/accessibility/10-aria-hidden-in-dynamic-content.md) | ✅ | 362 | Common Use Cases for aria-hidden in Dynamic Content: |
-| `01-HTML` | [11-autocomplete.md](01-HTML/accessibility/11-autocomplete.md) | ✅ | 944 | Accessible Autocomplete (Combobox) in React |
-| `01-HTML` | [12-tabindex-and-focus-order-in-forms.md](01-HTML/accessibility/12-tabindex-and-focus-order-in-forms.md) | ✅ | 477 | tabindex Attribute in HTML |
-| `01-HTML` | [13-accessibility-react.md](01-HTML/accessibility/13-accessibility-react.md) | ✅ | 929 | Accessibility in HTML and React.js |
+| `01-HTML` | [44-why-we-use-meta-tag.md](01-HTML/44-why-we-use-meta-tag.md) | ✅ | 355 | Making Sites Mobile-Responsive (Viewport) |
+| `01-HTML` | [45-what-ahppen-when-ypo-type-a-url-in-browser.md](01-HTML/45-what-ahppen-when-ypo-type-a-url-in-browser.md) | ✅ | 351 | Browser Parsing the URL |
+| `01-HTML` | [46-htmlinterview.md](01-HTML/46-htmlinterview.md) | ✅ | 349 | Q1: What is the purpose of the alt attribute on images? |
+| `01-HTML` | [01-what-are-aria-list-all-attribute.md](01-HTML/accessibility/01-what-are-aria-list-all-attribute.md) | — | 85 | Widget Attributes |
+| `01-HTML` | [02-role-button-and-button.md](01-HTML/accessibility/02-role-button-and-button.md) | ✅ | 100 | Element |
+| `01-HTML` | [03-accesskey.md](01-HTML/accessibility/03-accesskey.md) | ✅ | 108 | How accesskey Works: |
+| `01-HTML` | [04-accessible-navigation-menu.md](01-HTML/accessibility/04-accessible-navigation-menu.md) | ✅ | 218 | Example of an Accessible Navigation Menu |
+| `01-HTML` | [05-best-practices-for-handling-form-errors.md](01-HTML/accessibility/05-best-practices-for-handling-form-errors.md) | ✅ | 178 | Use Semantic HTML Elements |
+| `01-HTML` | [06-have-you-ever-testing-any-website-through-screen-readers.md](01-HTML/accessibility/06-have-you-ever-testing-any-website-through-screen-readers.md) | ✅ | 309 | 1. Interview-ready answer |
+| `01-HTML` | [07-concept.md](01-HTML/accessibility/07-concept.md) | ✅ | 239 | Use Semantic HTML |
+| `01-HTML` | [08-focus-managment.md](01-HTML/accessibility/08-focus-managment.md) | ✅ | 606 | Why Focus Management is Important in SPAs |
+| `01-HTML` | [09-dropdown.md](01-HTML/accessibility/09-dropdown.md) | ✅ | 458 | Key Features to Implement |
+| `01-HTML` | [10-aria-hidden-in-dynamic-content.md](01-HTML/accessibility/10-aria-hidden-in-dynamic-content.md) | ✅ | 387 | Common Use Cases for aria-hidden in Dynamic Content: |
+| `01-HTML` | [11-autocomplete.md](01-HTML/accessibility/11-autocomplete.md) | ✅ | 814 | Accessible Autocomplete (Combobox) in React |
+| `01-HTML` | [12-tabindex-and-focus-order-in-forms.md](01-HTML/accessibility/12-tabindex-and-focus-order-in-forms.md) | ✅ | 490 | tabindex Attribute in HTML |
+| `01-HTML` | [13-accessibility-react.md](01-HTML/accessibility/13-accessibility-react.md) | ✅ | 877 | Accessibility in HTML and React.js |
 | `01-HTML` | [14-accessibility.md](01-HTML/accessibility/14-accessibility.md) | ✅ | 1,661 | Web Accessibility – Senior React Developer Interview Answers |
-| `01-HTML` | [15-html-accessibility-for-custom-elements.md](01-HTML/accessibility/15-html-accessibility-for-custom-elements.md) | ✅ | 84 | 1. Semantics and ARIA |
+| `01-HTML` | [15-html-accessibility-for-custom-elements.md](01-HTML/accessibility/15-html-accessibility-for-custom-elements.md) | ✅ | 86 | Semantics and ARIA |
 | `01-HTML` | [README.md](01-HTML/accessibility/README.md) | — | 29 | accessibility |
-| `01-HTML` | [00-intro-preamble.md](01-HTML/accessibility/table-accessible/00-intro-preamble.md) | ✅ | 318 | Steps to Make a Table Accessible for Screen Readers |
+| `01-HTML` | [00-intro-preamble.md](01-HTML/accessibility/table-accessible/00-intro-preamble.md) | ✅ | 320 | Steps to Make a Table Accessible for Screen Readers |
 | `01-HTML` | [01-react-table-accessibility-wcag-+-aria-best-practices.md](01-HTML/accessibility/table-accessible/01-react-table-accessibility-wcag-%2B-aria-best-practices.md) | — | 7 | React Table Accessibility (WCAG + ARIA Best Practices) |
-| `01-HTML` | [02-1-use-semantic-html-table-elements.md](01-HTML/accessibility/table-accessible/02-1-use-semantic-html-table-elements.md) | ✅ | 42 | 1. Use Semantic HTML Table Elements |
-| `01-HTML` | [03-2-always-use-table-headers-th.md](01-HTML/accessibility/table-accessible/03-2-always-use-table-headers-th.md) | ✅ | 31 | 2. Always Use Table Headers (th) |
-| `01-HTML` | [04-3-add-scope.md](01-HTML/accessibility/table-accessible/04-3-add-scope.md) | ✅ | 21 | 3. Add scope |
-| `01-HTML` | [05-4-use-a-table-caption.md](01-HTML/accessibility/table-accessible/05-4-use-a-table-caption.md) | ✅ | 25 | 4. Use a Table Caption |
-| `01-HTML` | [06-5-accessible-sortable-columns.md](01-HTML/accessibility/table-accessible/06-5-accessible-sortable-columns.md) | ✅ | 30 | 5. Accessible Sortable Columns |
-| `01-HTML` | [07-6-keyboard-accessible-sorting.md](01-HTML/accessibility/table-accessible/07-6-keyboard-accessible-sorting.md) | ✅ | 34 | 6. Keyboard Accessible Sorting |
-| `01-HTML` | [08-7-complex-tables-with-header-associations.md](01-HTML/accessibility/table-accessible/08-7-complex-tables-with-header-associations.md) | ✅ | 19 | 7. Complex Tables with Header Associations |
-| `01-HTML` | [09-8-loading-state-accessibility.md](01-HTML/accessibility/table-accessible/09-8-loading-state-accessibility.md) | ✅ | 19 | 8. Loading State Accessibility |
-| `01-HTML` | [10-9-empty-table-state.md](01-HTML/accessibility/table-accessible/10-9-empty-table-state.md) | ✅ | 21 | 9. Empty Table State |
-| `01-HTML` | [11-10-accessible-data-table-component.md](01-HTML/accessibility/table-accessible/11-10-accessible-data-table-component.md) | ✅ | 51 | 10. Accessible Data Table Component |
-| `01-HTML` | [12-accessible-paginated-table.md](01-HTML/accessibility/table-accessible/12-accessible-paginated-table.md) | ✅ | 25 | Accessible Paginated Table |
-| `01-HTML` | [13-virtualised-tables-react-window.md](01-HTML/accessibility/table-accessible/13-virtualised-tables-react-window.md) | ✅ | 33 | Virtualised Tables (React Window) |
-| `01-HTML` | [14-common-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/14-common-accessibility-mistakes.md) | ✅ | 51 | Common Accessibility Mistakes |
+| `01-HTML` | [02-1-use-semantic-html-table-elements.md](01-HTML/accessibility/table-accessible/02-1-use-semantic-html-table-elements.md) | ✅ | 41 | 1. Use Semantic HTML Table Elements |
+| `01-HTML` | [03-2-always-use-table-headers-th.md](01-HTML/accessibility/table-accessible/03-2-always-use-table-headers-th.md) | ✅ | 30 | 2. Always Use Table Headers (th) |
+| `01-HTML` | [04-3-add-scope.md](01-HTML/accessibility/table-accessible/04-3-add-scope.md) | ✅ | 18 | 3. Add scope |
+| `01-HTML` | [05-4-use-a-table-caption.md](01-HTML/accessibility/table-accessible/05-4-use-a-table-caption.md) | ✅ | 20 | 4. Use a Table Caption |
+| `01-HTML` | [06-5-accessible-sortable-columns.md](01-HTML/accessibility/table-accessible/06-5-accessible-sortable-columns.md) | ✅ | 22 | 5. Accessible Sortable Columns |
+| `01-HTML` | [07-6-keyboard-accessible-sorting.md](01-HTML/accessibility/table-accessible/07-6-keyboard-accessible-sorting.md) | ✅ | 28 | 6. Keyboard Accessible Sorting |
+| `01-HTML` | [08-7-complex-tables-with-header-associations.md](01-HTML/accessibility/table-accessible/08-7-complex-tables-with-header-associations.md) | ✅ | 18 | 7. Complex Tables with Header Associations |
+| `01-HTML` | [09-8-loading-state-accessibility.md](01-HTML/accessibility/table-accessible/09-8-loading-state-accessibility.md) | ✅ | 16 | 8. Loading State Accessibility |
+| `01-HTML` | [10-9-empty-table-state.md](01-HTML/accessibility/table-accessible/10-9-empty-table-state.md) | ✅ | 18 | 9. Empty Table State |
+| `01-HTML` | [11-10-accessible-data-table-component.md](01-HTML/accessibility/table-accessible/11-10-accessible-data-table-component.md) | ✅ | 36 | 10. Accessible Data Table Component |
+| `01-HTML` | [12-accessible-paginated-table.md](01-HTML/accessibility/table-accessible/12-accessible-paginated-table.md) | ✅ | 18 | Accessible Paginated Table |
+| `01-HTML` | [13-virtualised-tables-react-window.md](01-HTML/accessibility/table-accessible/13-virtualised-tables-react-window.md) | ✅ | 28 | Virtualised Tables (React Window) |
+| `01-HTML` | [14-common-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/14-common-accessibility-mistakes.md) | ✅ | 44 | Common Accessibility Mistakes |
 | `01-HTML` | [15-wcag-checklist-for-react-tables.md](01-HTML/accessibility/table-accessible/15-wcag-checklist-for-react-tables.md) | — | 27 | WCAG Checklist for React Tables |
 | `01-HTML` | [16-senior-react-interview-answer.md](01-HTML/accessibility/table-accessible/16-senior-react-interview-answer.md) | — | 5 | Senior React Interview Answer |
-| `01-HTML` | [17-accessible-react-table-with-keyboard-navigation.md](01-HTML/accessibility/table-accessible/17-accessible-react-table-with-keyboard-navigation.md) | ✅ | 119 | Accessible React Table with Keyboard Navigation |
-| `01-HTML` | [18-sortable-table-example.md](01-HTML/accessibility/table-accessible/18-sortable-table-example.md) | ✅ | 27 | Sortable Table Example |
-| `01-HTML` | [19-aria-roles-for-complex-react-tables.md](01-HTML/accessibility/table-accessible/19-aria-roles-for-complex-react-tables.md) | ✅ | 131 | ARIA Roles for Complex React Tables |
-| `01-HTML` | [20-complex-data-grid-accessibility.md](01-HTML/accessibility/table-accessible/20-complex-data-grid-accessibility.md) | ✅ | 22 | Complex Data Grid Accessibility |
-| `01-HTML` | [21-common-react-table-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/21-common-react-table-accessibility-mistakes.md) | ✅ | 162 | Common React Table Accessibility Mistakes |
+| `01-HTML` | [17-accessible-react-table-with-keyboard-navigation.md](01-HTML/accessibility/table-accessible/17-accessible-react-table-with-keyboard-navigation.md) | ✅ | 102 | Accessible React Table with Keyboard Navigation |
+| `01-HTML` | [18-sortable-table-example.md](01-HTML/accessibility/table-accessible/18-sortable-table-example.md) | ✅ | 20 | Sortable Table Example |
+| `01-HTML` | [19-aria-roles-for-complex-react-tables.md](01-HTML/accessibility/table-accessible/19-aria-roles-for-complex-react-tables.md) | ✅ | 114 | ARIA Roles for Complex React Tables |
+| `01-HTML` | [20-complex-data-grid-accessibility.md](01-HTML/accessibility/table-accessible/20-complex-data-grid-accessibility.md) | ✅ | 21 | Complex Data Grid Accessibility |
+| `01-HTML` | [21-common-react-table-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/21-common-react-table-accessibility-mistakes.md) | ✅ | 143 | Common React Table Accessibility Mistakes |
 | `01-HTML` | [22-interview-answer-senior-react.md](01-HTML/accessibility/table-accessible/22-interview-answer-senior-react.md) | — | 5 | Interview Answer (Senior React) |
-| `01-HTML` | [23-accessible-react-table-with-keyboard-navigation-+.md](01-HTML/accessibility/table-accessible/23-accessible-react-table-with-keyboard-navigation-%2B.md) | ✅ | 233 | Accessible React Table with Keyboard Navigation + Sortable Columns + ARIA |
-| `01-HTML` | [24-keyboard-focus-management.md](01-HTML/accessibility/table-accessible/24-keyboard-focus-management.md) | ✅ | 59 | Keyboard Focus Management |
-| `01-HTML` | [25-implementing-sortable-columns-with-aria.md](01-HTML/accessibility/table-accessible/25-implementing-sortable-columns-with-aria.md) | ✅ | 64 | Implementing Sortable Columns with ARIA |
-| `01-HTML` | [26-aria-example-for-complex-tables.md](01-HTML/accessibility/table-accessible/26-aria-example-for-complex-tables.md) | ✅ | 45 | ARIA Example for Complex Tables |
-| `01-HTML` | [27-best-practices-for-testing-react-table-accessibility.md](01-HTML/accessibility/table-accessible/27-best-practices-for-testing-react-table-accessibility.md) | ✅ | 131 | Best Practices for Testing React Table Accessibility |
+| `01-HTML` | [23-accessible-react-table-with-keyboard-navigation-+.md](01-HTML/accessibility/table-accessible/23-accessible-react-table-with-keyboard-navigation-%2B.md) | ✅ | 143 | Accessible React Table with Keyboard Navigation + Sortable Columns + ARIA |
+| `01-HTML` | [24-keyboard-focus-management.md](01-HTML/accessibility/table-accessible/24-keyboard-focus-management.md) | ✅ | 55 | Keyboard Focus Management |
+| `01-HTML` | [25-implementing-sortable-columns-with-aria.md](01-HTML/accessibility/table-accessible/25-implementing-sortable-columns-with-aria.md) | ✅ | 57 | Implementing Sortable Columns with ARIA |
+| `01-HTML` | [26-aria-example-for-complex-tables.md](01-HTML/accessibility/table-accessible/26-aria-example-for-complex-tables.md) | ✅ | 40 | ARIA Example for Complex Tables |
+| `01-HTML` | [27-best-practices-for-testing-react-table-accessibility.md](01-HTML/accessibility/table-accessible/27-best-practices-for-testing-react-table-accessibility.md) | ✅ | 126 | Best Practices for Testing React Table Accessibility |
 | `01-HTML` | [28-most-common-react-table-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/28-most-common-react-table-accessibility-mistakes.md) | — | 31 | Most Common React Table Accessibility Mistakes |
 | `01-HTML` | [29-1-associating-related-controls-with-fieldset.md](01-HTML/accessibility/table-accessible/29-1-associating-related-controls-with-fieldset.md) | ✅ | 24 | 1. Associating Related Controls with <fieldset> |
-| `01-HTML` | [30-react-example.md](01-HTML/accessibility/table-accessible/30-react-example.md) | ✅ | 35 | React Example |
+| `01-HTML` | [30-react-example.md](01-HTML/accessibility/table-accessible/30-react-example.md) | ✅ | 24 | React Example |
 | `01-HTML` | [31-2-grouping-checkboxes.md](01-HTML/accessibility/table-accessible/31-2-grouping-checkboxes.md) | ✅ | 19 | 2. Grouping Checkboxes |
 | `01-HTML` | [32-3-grouping-related-fields.md](01-HTML/accessibility/table-accessible/32-3-grouping-related-fields.md) | — | 9 | 3. Grouping Related Fields |
-| `01-HTML` | [33-4-associating-related-controls-with-wai-aria.md](01-HTML/accessibility/table-accessible/33-4-associating-related-controls-with-wai-aria.md) | ✅ | 46 | 4. Associating Related Controls with WAI-ARIA |
+| `01-HTML` | [33-4-associating-related-controls-with-wai-aria.md](01-HTML/accessibility/table-accessible/33-4-associating-related-controls-with-wai-aria.md) | ✅ | 40 | 4. Associating Related Controls with WAI-ARIA |
 | `01-HTML` | [34-5-grouping-items-in-select-using-optgroup.md](01-HTML/accessibility/table-accessible/34-5-grouping-items-in-select-using-optgroup.md) | ✅ | 23 | 5. Grouping Items in <select> Using <optgroup> |
-| `01-HTML` | [35-react-example.md](01-HTML/accessibility/table-accessible/35-react-example.md) | ✅ | 19 | React Example |
-| `01-HTML` | [36-accessibility-best-practice-summary.md](01-HTML/accessibility/table-accessible/36-accessibility-best-practice-summary.md) | ✅ | 34 | Accessibility Best Practice Summary |
+| `01-HTML` | [35-react-example.md](01-HTML/accessibility/table-accessible/35-react-example.md) | ✅ | 18 | React Example |
+| `01-HTML` | [36-accessibility-best-practice-summary.md](01-HTML/accessibility/table-accessible/36-accessibility-best-practice-summary.md) | ✅ | 33 | Accessibility Best Practice Summary |
 | `01-HTML` | [37-senior-react-accessibility-interview-answer.md](01-HTML/accessibility/table-accessible/37-senior-react-accessibility-interview-answer.md) | — | 5 | Senior React Accessibility Interview Answer |
-| `01-HTML` | [38-1-react-example-using-role-group-with-aria.md](01-HTML/accessibility/table-accessible/38-1-react-example-using-role-group-with-aria.md) | ✅ | 100 | 1. React Example Using role="group" with aria-labelledby |
-| `01-HTML` | [39-2-fieldset-vs-aria-grouping.md](01-HTML/accessibility/table-accessible/39-2-fieldset-vs-aria-grouping.md) | ✅ | 90 | 2. fieldset vs ARIA Grouping |
-| `01-HTML` | [40-3-best-practices-for-accessible-select-dropdowns.md](01-HTML/accessibility/table-accessible/40-3-best-practices-for-accessible-select-dropdowns.md) | ✅ | 163 | 3. Best Practices for Accessible Select Dropdowns |
-| `01-HTML` | [41-common-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/41-common-accessibility-mistakes.md) | ✅ | 51 | Common Accessibility Mistakes |
+| `01-HTML` | [38-1-react-example-using-role-group-with-aria.md](01-HTML/accessibility/table-accessible/38-1-react-example-using-role-group-with-aria.md) | ✅ | 69 | 1. React Example Using role="group" with aria-labelledby |
+| `01-HTML` | [39-2-fieldset-vs-aria-grouping.md](01-HTML/accessibility/table-accessible/39-2-fieldset-vs-aria-grouping.md) | ✅ | 87 | 2. fieldset vs ARIA Grouping |
+| `01-HTML` | [40-3-best-practices-for-accessible-select-dropdowns.md](01-HTML/accessibility/table-accessible/40-3-best-practices-for-accessible-select-dropdowns.md) | ✅ | 156 | 3. Best Practices for Accessible Select Dropdowns |
+| `01-HTML` | [41-common-accessibility-mistakes.md](01-HTML/accessibility/table-accessible/41-common-accessibility-mistakes.md) | ✅ | 50 | Common Accessibility Mistakes |
 | `01-HTML` | [42-senior-react-accessibility-interview-answer.md](01-HTML/accessibility/table-accessible/42-senior-react-accessibility-interview-answer.md) | — | 5 | Senior React Accessibility Interview Answer |
 | `01-HTML` | [43-aria-roles-accessible-rich-internet-applications.md](01-HTML/accessibility/table-accessible/43-aria-roles-accessible-rich-internet-applications.md) | — | 9 | ARIA Roles (Accessible Rich Internet Applications) |
-| `01-HTML` | [44-1-landmark-roles.md](01-HTML/accessibility/table-accessible/44-1-landmark-roles.md) | ✅ | 36 | 1. Landmark Roles |
-| `01-HTML` | [45-2-form-roles.md](01-HTML/accessibility/table-accessible/45-2-form-roles.md) | ✅ | 34 | 2. Form Roles |
-| `01-HTML` | [46-3-button-role.md](01-HTML/accessibility/table-accessible/46-3-button-role.md) | ✅ | 26 | 3. Button Role |
-| `01-HTML` | [47-4-dialog-modal-role.md](01-HTML/accessibility/table-accessible/47-4-dialog-modal-role.md) | ✅ | 21 | 4. Dialog / Modal Role |
-| `01-HTML` | [48-5-table-roles-for-custom-tables.md](01-HTML/accessibility/table-accessible/48-5-table-roles-for-custom-tables.md) | ✅ | 99 | 5. Table Roles (for Custom Tables) |
-| `01-HTML` | [49-9-status-and-live-region-roles.md](01-HTML/accessibility/table-accessible/49-9-status-and-live-region-roles.md) | ✅ | 28 | 9. Status and Live Region Roles |
-| `01-HTML` | [50-10-progress-bar.md](01-HTML/accessibility/table-accessible/50-10-progress-bar.md) | ✅ | 21 | 10. Progress Bar |
+| `01-HTML` | [44-1-landmark-roles.md](01-HTML/accessibility/table-accessible/44-1-landmark-roles.md) | ✅ | 35 | 1. Landmark Roles |
+| `01-HTML` | [45-2-form-roles.md](01-HTML/accessibility/table-accessible/45-2-form-roles.md) | ✅ | 24 | 2. Form Roles |
+| `01-HTML` | [46-3-button-role.md](01-HTML/accessibility/table-accessible/46-3-button-role.md) | ✅ | 18 | 3. Button Role |
+| `01-HTML` | [47-4-dialog-modal-role.md](01-HTML/accessibility/table-accessible/47-4-dialog-modal-role.md) | ✅ | 12 | 4. Dialog / Modal Role |
+| `01-HTML` | [48-5-table-roles-for-custom-tables.md](01-HTML/accessibility/table-accessible/48-5-table-roles-for-custom-tables.md) | ✅ | 78 | 5. Table Roles (for Custom Tables) |
+| `01-HTML` | [49-9-status-and-live-region-roles.md](01-HTML/accessibility/table-accessible/49-9-status-and-live-region-roles.md) | ✅ | 23 | 9. Status and Live Region Roles |
+| `01-HTML` | [50-10-progress-bar.md](01-HTML/accessibility/table-accessible/50-10-progress-bar.md) | ✅ | 19 | 10. Progress Bar |
 | `01-HTML` | [51-common-aria-attributes.md](01-HTML/accessibility/table-accessible/51-common-aria-attributes.md) | — | 17 | Common ARIA Attributes |
-| `01-HTML` | [52-react-example-accessible-accordion.md](01-HTML/accessibility/table-accessible/52-react-example-accessible-accordion.md) | ✅ | 33 | React Example (Accessible Accordion) |
-| `01-HTML` | [53-common-aria-mistakes.md](01-HTML/accessibility/table-accessible/53-common-aria-mistakes.md) | ✅ | 44 | Common ARIA Mistakes |
+| `01-HTML` | [52-react-example-accessible-accordion.md](01-HTML/accessibility/table-accessible/52-react-example-accessible-accordion.md) | ✅ | 26 | React Example (Accessible Accordion) |
+| `01-HTML` | [53-common-aria-mistakes.md](01-HTML/accessibility/table-accessible/53-common-aria-mistakes.md) | ✅ | 39 | Common ARIA Mistakes |
 | `01-HTML` | [54-react-accessibility-interview-cheat-sheet.md](01-HTML/accessibility/table-accessible/54-react-accessibility-interview-cheat-sheet.md) | ✅ | 37 | React Accessibility Interview Cheat Sheet |
 | `01-HTML` | [55-react-examples-using-aria-roles-for-custom-widgets.md](01-HTML/accessibility/table-accessible/55-react-examples-using-aria-roles-for-custom-widgets.md) | — | 15 | React Examples Using ARIA Roles for Custom Widgets |
-| `01-HTML` | [56-1-custom-toggle-button.md](01-HTML/accessibility/table-accessible/56-1-custom-toggle-button.md) | ✅ | 55 | 1. Custom Toggle Button |
-| `01-HTML` | [57-2-accessible-custom-tab-component.md](01-HTML/accessibility/table-accessible/57-2-accessible-custom-tab-component.md) | ✅ | 60 | 2. Accessible Custom Tab Component |
-| `01-HTML` | [58-3-custom-modal-dialog.md](01-HTML/accessibility/table-accessible/58-3-custom-modal-dialog.md) | ✅ | 48 | 3. Custom Modal Dialog |
-| `01-HTML` | [59-4-accordion-widget.md](01-HTML/accessibility/table-accessible/59-4-accordion-widget.md) | ✅ | 47 | 4. Accordion Widget |
-| `01-HTML` | [60-5-accessible-custom-dropdown.md](01-HTML/accessibility/table-accessible/60-5-accessible-custom-dropdown.md) | ✅ | 99 | 5. Accessible Custom Dropdown |
+| `01-HTML` | [56-1-custom-toggle-button.md](01-HTML/accessibility/table-accessible/56-1-custom-toggle-button.md) | ✅ | 46 | 1. Custom Toggle Button |
+| `01-HTML` | [57-2-accessible-custom-tab-component.md](01-HTML/accessibility/table-accessible/57-2-accessible-custom-tab-component.md) | ✅ | 49 | 2. Accessible Custom Tab Component |
+| `01-HTML` | [58-3-custom-modal-dialog.md](01-HTML/accessibility/table-accessible/58-3-custom-modal-dialog.md) | ✅ | 34 | 3. Custom Modal Dialog |
+| `01-HTML` | [59-4-accordion-widget.md](01-HTML/accessibility/table-accessible/59-4-accordion-widget.md) | ✅ | 35 | 4. Accordion Widget |
+| `01-HTML` | [60-5-accessible-custom-dropdown.md](01-HTML/accessibility/table-accessible/60-5-accessible-custom-dropdown.md) | ✅ | 79 | 5. Accessible Custom Dropdown |
 | `01-HTML` | [61-most-common-aria-roles-in-react-interviews.md](01-HTML/accessibility/table-accessible/61-most-common-aria-roles-in-react-interviews.md) | — | 16 | Most Common ARIA Roles in React Interviews |
-| `01-HTML` | [62-important-interview-rule.md](01-HTML/accessibility/table-accessible/62-important-interview-rule.md) | ✅ | 41 | Important Interview Rule |
-| `01-HTML` | [63-1-aria-label.md](01-HTML/accessibility/table-accessible/63-1-aria-label.md) | ✅ | 19 | 1. aria-label |
-| `01-HTML` | [64-2-aria-labelledby.md](01-HTML/accessibility/table-accessible/64-2-aria-labelledby.md) | ✅ | 24 | 2. aria-labelledby |
-| `01-HTML` | [65-3-aria-describedby.md](01-HTML/accessibility/table-accessible/65-3-aria-describedby.md) | ✅ | 27 | 3. aria-describedby |
-| `01-HTML` | [66-4-focus-management.md](01-HTML/accessibility/table-accessible/66-4-focus-management.md) | ✅ | 39 | 4. Focus Management |
-| `01-HTML` | [67-5-accordion.md](01-HTML/accessibility/table-accessible/67-5-accordion.md) | ✅ | 40 | 5. Accordion |
-| `01-HTML` | [68-6-tabs.md](01-HTML/accessibility/table-accessible/68-6-tabs.md) | ✅ | 53 | 6. Tabs |
-| `01-HTML` | [69-7-tree-view-nested-tree.md](01-HTML/accessibility/table-accessible/69-7-tree-view-nested-tree.md) | ✅ | 49 | 7. Tree View (Nested Tree) |
-| `01-HTML` | [70-8-dropdown-combobox.md](01-HTML/accessibility/table-accessible/70-8-dropdown-combobox.md) | ✅ | 69 | 8. Dropdown (Combobox) |
-| `01-HTML` | [71-9-modal-dialog.md](01-HTML/accessibility/table-accessible/71-9-modal-dialog.md) | ✅ | 74 | 9. Modal Dialog |
-| `01-HTML` | [72-12-live-region.md](01-HTML/accessibility/table-accessible/72-12-live-region.md) | ✅ | 56 | 12. Live Region |
+| `01-HTML` | [62-important-interview-rule.md](01-HTML/accessibility/table-accessible/62-important-interview-rule.md) | ✅ | 36 | Important Interview Rule |
+| `01-HTML` | [63-1-aria-label.md](01-HTML/accessibility/table-accessible/63-1-aria-label.md) | ✅ | 16 | 1. aria-label |
+| `01-HTML` | [64-2-aria-labelledby.md](01-HTML/accessibility/table-accessible/64-2-aria-labelledby.md) | ✅ | 16 | 2. aria-labelledby |
+| `01-HTML` | [65-3-aria-describedby.md](01-HTML/accessibility/table-accessible/65-3-aria-describedby.md) | ✅ | 21 | 3. aria-describedby |
+| `01-HTML` | [66-4-focus-management.md](01-HTML/accessibility/table-accessible/66-4-focus-management.md) | ✅ | 30 | 4. Focus Management |
+| `01-HTML` | [67-5-accordion.md](01-HTML/accessibility/table-accessible/67-5-accordion.md) | ✅ | 33 | 5. Accordion |
+| `01-HTML` | [68-6-tabs.md](01-HTML/accessibility/table-accessible/68-6-tabs.md) | ✅ | 37 | 6. Tabs |
+| `01-HTML` | [69-7-tree-view-nested-tree.md](01-HTML/accessibility/table-accessible/69-7-tree-view-nested-tree.md) | ✅ | 34 | 7. Tree View (Nested Tree) |
+| `01-HTML` | [70-8-dropdown-combobox.md](01-HTML/accessibility/table-accessible/70-8-dropdown-combobox.md) | ✅ | 55 | 8. Dropdown (Combobox) |
+| `01-HTML` | [71-9-modal-dialog.md](01-HTML/accessibility/table-accessible/71-9-modal-dialog.md) | ✅ | 53 | 9. Modal Dialog |
+| `01-HTML` | [72-12-live-region.md](01-HTML/accessibility/table-accessible/72-12-live-region.md) | ✅ | 50 | 12. Live Region |
 | `01-HTML` | [73-most-important-aria-attributes-for-interviews.md](01-HTML/accessibility/table-accessible/73-most-important-aria-attributes-for-interviews.md) | ✅ | 31 | Most Important ARIA Attributes for Interviews |
 | `01-HTML` | [74-most-important-aria-roles-for-interviews.md](01-HTML/accessibility/table-accessible/74-most-important-aria-roles-for-interviews.md) | ✅ | 33 | Most Important ARIA Roles for Interviews |
 | `01-HTML` | [75-golden-accessibility-rule.md](01-HTML/accessibility/table-accessible/75-golden-accessibility-rule.md) | ✅ | 20 | Golden Accessibility Rule |
@@ -216,7 +216,7 @@
 | `01-HTML` | [02-accessible-error-messaging.md](01-HTML/html-interview-mastery/02-forms-validation/scenarios/02-accessible-error-messaging.md) | ✅ | 42 | Scenario: Accessible Error Messaging for Screen Reader Users |
 | `01-HTML` | [03-file-upload-form-with-formdata.md](01-HTML/html-interview-mastery/02-forms-validation/scenarios/03-file-upload-form-with-formdata.md) | ✅ | 63 | Scenario: Building a File Upload Form with Progress and Validation |
 | `01-HTML` | [04-password-confirmation-custom-validity.md](01-HTML/html-interview-mastery/02-forms-validation/scenarios/04-password-confirmation-custom-validity.md) | ✅ | 36 | Scenario: Password-Confirmation Field Stuck Permanently Invalid |
-| `01-HTML` | [05-controlled-vs-uncontrolled-react-form.md](01-HTML/html-interview-mastery/02-forms-validation/scenarios/05-controlled-vs-uncontrolled-react-form.md) | ✅ | 51 | Scenario: Choosing Controlled vs. Uncontrolled for a Large React Form |
+| `01-HTML` | [05-controlled-vs-uncontrolled-react-form.md](01-HTML/html-interview-mastery/02-forms-validation/scenarios/05-controlled-vs-uncontrolled-react-form.md) | ✅ | 55 | Scenario: Choosing Controlled vs. Uncontrolled for a Large React Form |
 | `01-HTML` | [01-basic-login-form-with-labels.md](01-HTML/html-interview-mastery/02-forms-validation/snippets/01-basic-login-form-with-labels.md) | ✅ | 21 | Snippet: Basic Login Form with Proper Labels |
 | `01-HTML` | [02-newer-input-types.md](01-HTML/html-interview-mastery/02-forms-validation/snippets/02-newer-input-types.md) | ✅ | 30 | Snippet: Newer Input Types |
 | `01-HTML` | [03-required-pattern-min-max-validation.md](01-HTML/html-interview-mastery/02-forms-validation/snippets/03-required-pattern-min-max-validation.md) | ✅ | 29 | Snippet: required, pattern, min/max Validation |
@@ -229,7 +229,7 @@
 | `01-HTML` | [03-constraint-validation-api-and-custom-validity.md](01-HTML/html-interview-mastery/02-forms-validation/theory/03-constraint-validation-api-and-custom-validity.md) | ✅ | 82 | The Constraint Validation API and setCustomValidity |
 | `01-HTML` | [04-form-submission-mechanics.md](01-HTML/html-interview-mastery/02-forms-validation/theory/04-form-submission-mechanics.md) | ✅ | 77 | Form Submission Mechanics: GET vs. POST, enctype, FormData |
 | `01-HTML` | [05-labels-fieldset-legend-accessibility.md](01-HTML/html-interview-mastery/02-forms-validation/theory/05-labels-fieldset-legend-accessibility.md) | ✅ | 66 | Labels, Fieldset/Legend, and Form Accessibility |
-| `01-HTML` | [06-autocomplete-controlled-vs-uncontrolled.md](01-HTML/html-interview-mastery/02-forms-validation/theory/06-autocomplete-controlled-vs-uncontrolled.md) | ✅ | 61 | Autocomplete, and Controlled vs. Uncontrolled Inputs |
+| `01-HTML` | [06-autocomplete-controlled-vs-uncontrolled.md](01-HTML/html-interview-mastery/02-forms-validation/theory/06-autocomplete-controlled-vs-uncontrolled.md) | ✅ | 70 | Autocomplete, and Controlled vs. Uncontrolled Inputs |
 | `01-HTML` | [README.md](01-HTML/html-interview-mastery/03-accessibility-aria/assets/README.md) | — | 4 | Diagrams and reference images for accessibility & ARIA (e.g. a focus-order flow diagram fo |
 | `01-HTML` | [01-wcag-aria-fundamentals-qa.md](01-HTML/html-interview-mastery/03-accessibility-aria/interview-qa/01-wcag-aria-fundamentals-qa.md) | — | 20 | Interview Q&A — WCAG & ARIA Fundamentals |
 | `01-HTML` | [02-keyboard-focus-qa.md](01-HTML/html-interview-mastery/03-accessibility-aria/interview-qa/02-keyboard-focus-qa.md) | — | 20 | Interview Q&A — Keyboard Navigation & Focus |
@@ -247,7 +247,7 @@
 | `01-HTML` | [README.md](01-HTML/html-interview-mastery/03-accessibility-aria/README.md) | — | 26 | Accessibility & ARIA |
 | `01-HTML` | [01-accessible-modal-focus-trap.md](01-HTML/html-interview-mastery/03-accessibility-aria/scenarios/01-accessible-modal-focus-trap.md) | ✅ | 65 | Scenario: Building an Accessible Modal with Focus Trapping |
 | `01-HTML` | [02-accessible-custom-dropdown-combobox.md](01-HTML/html-interview-mastery/03-accessibility-aria/scenarios/02-accessible-custom-dropdown-combobox.md) | ✅ | 86 | Scenario: Building an Accessible Custom Dropdown (Combobox) |
-| `01-HTML` | [03-icon-only-buttons-screen-reader-text.md](01-HTML/html-interview-mastery/03-accessibility-aria/scenarios/03-icon-only-buttons-screen-reader-text.md) | ✅ | 46 | Scenario: A Toolbar of Icon-Only Buttons Announces as "button, button, button" |
+| `01-HTML` | [03-icon-only-buttons-screen-reader-text.md](01-HTML/html-interview-mastery/03-accessibility-aria/scenarios/03-icon-only-buttons-screen-reader-text.md) | ✅ | 52 | Scenario: A Toolbar of Icon-Only Buttons Announces as "button, button, button" |
 | `01-HTML` | [04-fixing-keyboard-trap-third-party-widget.md](01-HTML/html-interview-mastery/03-accessibility-aria/scenarios/04-fixing-keyboard-trap-third-party-widget.md) | ✅ | 31 | Scenario: A Third-Party Date Picker Widget Traps Keyboard Focus |
 | `01-HTML` | [05-color-contrast-audit-and-fix.md](01-HTML/html-interview-mastery/03-accessibility-aria/scenarios/05-color-contrast-audit-and-fix.md) | ✅ | 30 | Scenario: Color Contrast Audit Fails on a Brand-Driven Design |
 | `01-HTML` | [01-accessible-button-vs-div-onclick.md](01-HTML/html-interview-mastery/03-accessibility-aria/snippets/01-accessible-button-vs-div-onclick.md) | ✅ | 23 | Snippet: Accessible Button vs. <div onclick> |
@@ -404,184 +404,184 @@
 | `01-HTML` | [STUDY-PLAN.md](01-HTML/html-interview-mastery/STUDY-PLAN.md) | — | 28 | Suggested Study Plan |
 | `01-HTML` | [README.md](01-HTML/README.md) | — | 186 | Study Guide: 01-HTML |
 | `02-CSS` | [00-CHEAT-SHEET.md](02-CSS/00-CHEAT-SHEET.md) | — | 24 | CSS Layout, Cascade & Specificity — Quick Cheat Sheet |
-| `02-CSS` | [01-css-flexbox-overview.md](02-CSS/01-css-flexbox-overview.md) | ✅ | 477 | CSS Flexbox Overview |
+| `02-CSS` | [01-css-flexbox-overview.md](02-CSS/01-css-flexbox-overview.md) | ✅ | 479 | CSS Flexbox Overview |
 | `02-CSS` | [02-css-box-model.md](02-CSS/02-css-box-model.md) | ✅ | 658 | CSS Box Model |
-| `02-CSS` | [03-what-is-opacity-in-css.md](02-CSS/03-what-is-opacity-in-css.md) | ✅ | 676 | What is Opacity in CSS? |
-| `02-CSS` | [04-what-is-css-specificity.md](02-CSS/04-what-is-css-specificity.md) | ✅ | 1,121 | What is CSS Specificity? |
-| `02-CSS` | [05-matchselectorwithlink.md](02-CSS/05-matchselectorwithlink.md) | ✅ | 39 | CSS Selector for .zip, .Zip, .ZIP |
+| `02-CSS` | [03-what-is-opacity-in-css.md](02-CSS/03-what-is-opacity-in-css.md) | ✅ | 638 | What is Opacity in CSS? |
+| `02-CSS` | [04-what-is-css-specificity.md](02-CSS/04-what-is-css-specificity.md) | ✅ | 1,118 | What is CSS Specificity? |
+| `02-CSS` | [05-matchselectorwithlink.md](02-CSS/05-matchselectorwithlink.md) | ✅ | 41 | CSS Selector for .zip, .Zip, .ZIP |
 | `02-CSS` | [06-position.md](02-CSS/06-position.md) | — | 39 | position |
-| `02-CSS` | [07-css-media-query.md](02-CSS/07-css-media-query.md) | ✅ | 127 | 1. CSS Media Query example |
-| `02-CSS` | [08-cssmanipulation.md](02-CSS/08-cssmanipulation.md) | ✅ | 91 | 1. Checking if an element has a specific class (contains) |
-| `02-CSS` | [09-center-element.md](02-CSS/09-center-element.md) | ✅ | 146 | Use Flexbox to center a child element horizontally and vertically inside its parent contai |
-| `02-CSS` | [10-flexbox-vs-grid.md](02-CSS/10-flexbox-vs-grid.md) | ✅ | 117 | Quick Comparison |
-| `02-CSS` | [11-how-to-align-item-center-without-using-position-flex-box.md](02-CSS/11-how-to-align-item-center-without-using-position-flex-box.md) | ✅ | 100 | 1. Using text-align (for inline or inline-block elements) |
-| `02-CSS` | [12-general-sibling-selector-and-adjacent-sibling-selector.md](02-CSS/12-general-sibling-selector-and-adjacent-sibling-selector.md) | ✅ | 142 | 1. Adjacent Sibling Selector (+) |
-| `02-CSS` | [13-not-css-selector.md](02-CSS/13-not-css-selector.md) | ✅ | 144 | :not() CSS Selector |
-| `02-CSS` | [14-font-variant-in-css.md](02-CSS/14-font-variant-in-css.md) | ✅ | 118 | font-variant in CSS |
-| `02-CSS` | [15-display-none-and-visibility-hidden.md](02-CSS/15-display-none-and-visibility-hidden.md) | ✅ | 130 | 1. display: none |
-| `02-CSS` | [16-css-selectors.md](02-CSS/16-css-selectors.md) | ✅ | 280 | 1. Basic Selectors |
+| `02-CSS` | [07-css-media-query.md](02-CSS/07-css-media-query.md) | ✅ | 129 | CSS Media Query example |
+| `02-CSS` | [08-cssmanipulation.md](02-CSS/08-cssmanipulation.md) | ✅ | 93 | Checking if an element has a specific class (contains) |
+| `02-CSS` | [09-center-element.md](02-CSS/09-center-element.md) | ✅ | 146 | Center Element |
+| `02-CSS` | [10-flexbox-vs-grid.md](02-CSS/10-flexbox-vs-grid.md) | ✅ | 119 | Quick Comparison |
+| `02-CSS` | [11-how-to-align-item-center-without-using-position-flex-box.md](02-CSS/11-how-to-align-item-center-without-using-position-flex-box.md) | ✅ | 103 | Using text-align (for inline or inline-block elements) |
+| `02-CSS` | [12-general-sibling-selector-and-adjacent-sibling-selector.md](02-CSS/12-general-sibling-selector-and-adjacent-sibling-selector.md) | ✅ | 144 | Adjacent Sibling Selector (+) |
+| `02-CSS` | [13-not-css-selector.md](02-CSS/13-not-css-selector.md) | ✅ | 146 | :not() CSS Selector |
+| `02-CSS` | [14-font-variant-in-css.md](02-CSS/14-font-variant-in-css.md) | ✅ | 120 | font-variant in CSS |
+| `02-CSS` | [15-display-none-and-visibility-hidden.md](02-CSS/15-display-none-and-visibility-hidden.md) | ✅ | 132 | display: none |
+| `02-CSS` | [16-css-selectors.md](02-CSS/16-css-selectors.md) | ✅ | 282 | Basic Selectors |
 | `02-CSS` | [17-css.md](02-CSS/17-css.md) | — | 47 | CSS Interview Questions and Answers |
-| `02-CSS` | [18-prefix-css-property.md](02-CSS/18-prefix-css-property.md) | ✅ | 112 | Explanation |
-| `02-CSS` | [19-css-combinators.md](02-CSS/19-css-combinators.md) | ✅ | 190 | CSS Combinators |
-| `02-CSS` | [20-psudo-elemnts-in-css.md](02-CSS/20-psudo-elemnts-in-css.md) | ✅ | 174 | Syntax for Pseudo-Elements |
-| `02-CSS` | [21-css-flex.md](02-CSS/21-css-flex.md) | ✅ | 211 | 1. Basic Flexbox Structure |
-| `02-CSS` | [22-object-fit-and-object-position-in-css.md](02-CSS/22-object-fit-and-object-position-in-css.md) | ✅ | 161 | object-fit and object-position in CSS |
-| `02-CSS` | [23-cssom-tree-css-object-model-tree.md](02-CSS/23-cssom-tree-css-object-model-tree.md) | ✅ | 194 | 1. What is CSSOM Tree? |
+| `02-CSS` | [18-prefix-css-property.md](02-CSS/18-prefix-css-property.md) | ✅ | 114 | Explanation |
+| `02-CSS` | [19-css-combinators.md](02-CSS/19-css-combinators.md) | ✅ | 192 | CSS Combinators |
+| `02-CSS` | [20-psudo-elemnts-in-css.md](02-CSS/20-psudo-elemnts-in-css.md) | ✅ | 176 | Syntax for Pseudo-Elements |
+| `02-CSS` | [21-css-flex.md](02-CSS/21-css-flex.md) | ✅ | 213 | Basic Flexbox Structure |
+| `02-CSS` | [22-object-fit-and-object-position-in-css.md](02-CSS/22-object-fit-and-object-position-in-css.md) | ✅ | 163 | object-fit and object-position in CSS |
+| `02-CSS` | [23-cssom-tree-css-object-model-tree.md](02-CSS/23-cssom-tree-css-object-model-tree.md) | ✅ | 194 | What is CSSOM Tree? |
 | `02-CSS` | [24-css-reset.md](02-CSS/24-css-reset.md) | ✅ | 179 | CSS Reset |
-| `02-CSS` | [25-purpose-of-the-meta-viewport-tag.md](02-CSS/25-purpose-of-the-meta-viewport-tag.md) | ✅ | 140 | 1. Purpose of the Meta Viewport Tag |
-| `02-CSS` | [26-css-units-px-em-rem.md](02-CSS/26-css-units-px-em-rem.md) | ✅ | 169 | 1. px (Pixels) |
-| `02-CSS` | [27-native-css.md](02-CSS/27-native-css.md) | ✅ | 259 | 1. CSS Nesting (Experimental) |
-| `02-CSS` | [28-css-grid-system.md](02-CSS/28-css-grid-system.md) | ✅ | 276 | CSS Grid System |
-| `02-CSS` | [29-inline-inline-block-block-element.md](02-CSS/29-inline-inline-block-block-element.md) | ✅ | 200 | 1. Block-level Elements |
-| `02-CSS` | [30-prefer-framework.md](02-CSS/30-prefer-framework.md) | ✅ | 136 | 1. Which Style and Component Frameworks Are You Comfortable With? Which Do You Prefer? |
-| `02-CSS` | [31-pseudo-classes.md](02-CSS/31-pseudo-classes.md) | ✅ | 354 | 1. User Action Pseudo-Classes |
-| `02-CSS` | [32-mobile-first-vs-desktop-first-in-web-design.md](02-CSS/32-mobile-first-vs-desktop-first-in-web-design.md) | ✅ | 140 | Mobile-First vs Desktop-First in Web Design |
-| `02-CSS` | [33-css-shape.md](02-CSS/33-css-shape.md) | ✅ | 329 | How the Trick Works |
+| `02-CSS` | [25-purpose-of-the-meta-viewport-tag.md](02-CSS/25-purpose-of-the-meta-viewport-tag.md) | ✅ | 142 | Purpose of the Meta Viewport Tag |
+| `02-CSS` | [26-css-units-px-em-rem.md](02-CSS/26-css-units-px-em-rem.md) | ✅ | 171 | px (Pixels) |
+| `02-CSS` | [27-native-css.md](02-CSS/27-native-css.md) | ✅ | 261 | CSS Nesting (Experimental) |
+| `02-CSS` | [28-css-grid-system.md](02-CSS/28-css-grid-system.md) | ✅ | 278 | CSS Grid System |
+| `02-CSS` | [29-inline-inline-block-block-element.md](02-CSS/29-inline-inline-block-block-element.md) | ✅ | 202 | Block-level Elements |
+| `02-CSS` | [30-prefer-framework.md](02-CSS/30-prefer-framework.md) | ✅ | 138 | Which Style and Component Frameworks Are You Comfortable With? Which Do You Prefer? |
+| `02-CSS` | [31-pseudo-classes.md](02-CSS/31-pseudo-classes.md) | ✅ | 356 | User Action Pseudo-Classes |
+| `02-CSS` | [32-mobile-first-vs-desktop-first-in-web-design.md](02-CSS/32-mobile-first-vs-desktop-first-in-web-design.md) | ✅ | 142 | Mobile-First vs Desktop-First in Web Design |
+| `02-CSS` | [33-css-shape.md](02-CSS/33-css-shape.md) | ✅ | 331 | How the Trick Works |
 | `02-CSS` | [34-latest.md](02-CSS/34-latest.md) | ✅ | 1,040 | Latest CSS Features (CSS3 → Modern CSS 2024/2025) |
-| `02-CSS` | [35-css-units.md](02-CSS/35-css-units.md) | ✅ | 204 | CSS Units: Types and Differences |
-| `02-CSS` | [36-image-set-function-in-css.md](02-CSS/36-image-set-function-in-css.md) | ✅ | 328 | Interview Question: What is image-set() in CSS, and why do we use it? |
-| `02-CSS` | [37-media-query.md](02-CSS/37-media-query.md) | ✅ | 460 | What is a Media Query? |
-| `02-CSS` | [38-responsive-navigation-bar-using-css.md](02-CSS/38-responsive-navigation-bar-using-css.md) | ✅ | 447 | Does not have a tag with width or initial-scale |
-| `02-CSS` | [39-cssspecificity.md](02-CSS/39-cssspecificity.md) | ✅ | 688 | The Specificity Score (The 3-Column System) |
-| `02-CSS` | [40-rem-vs-em-vs-px.md](02-CSS/40-rem-vs-em-vs-px.md) | ✅ | 460 | 1. px (Pixels) |
+| `02-CSS` | [35-css-units.md](02-CSS/35-css-units.md) | ✅ | 206 | CSS Units: Types and Differences |
+| `02-CSS` | [36-image-set-function-in-css.md](02-CSS/36-image-set-function-in-css.md) | ✅ | 330 | Interview Question: What is image-set() in CSS, and why do we use it? |
+| `02-CSS` | [37-media-query.md](02-CSS/37-media-query.md) | ✅ | 462 | What is a Media Query? |
+| `02-CSS` | [38-responsive-navigation-bar-using-css.md](02-CSS/38-responsive-navigation-bar-using-css.md) | ✅ | 458 | Does not have a tag with width or initial-scale |
+| `02-CSS` | [39-cssspecificity.md](02-CSS/39-cssspecificity.md) | ✅ | 702 | The Specificity Score (The 3-Column System) |
+| `02-CSS` | [40-rem-vs-em-vs-px.md](02-CSS/40-rem-vs-em-vs-px.md) | ✅ | 457 | 1. px (Pixels) |
 | `02-CSS` | [41-css-counters.md](02-CSS/41-css-counters.md) | ✅ | 774 | CSS Counters |
-| `02-CSS` | [42-z-index.md](02-CSS/42-z-index.md) | ✅ | 676 | z-index in CSS |
-| `02-CSS` | [43-container-queries.md](02-CSS/43-container-queries.md) | ✅ | 874 | What Are Container Queries? |
-| `02-CSS` | [44-relative-absolute-sticky-fixed-static-position.md](02-CSS/44-relative-absolute-sticky-fixed-static-position.md) | ✅ | 809 | 1. Static Position (position: static) |
-| `02-CSS` | [45-style-naming-convention.md](02-CSS/45-style-naming-convention.md) | ✅ | 1,139 | 1. BEM (Block-Element-Modifier) |
-| `02-CSS` | [46-calc-in-css.md](02-CSS/46-calc-in-css.md) | ✅ | 1,392 | Senior-level CSS interview questions: calc(), min(), max(), and clamp() |
-| `02-CSS` | [47-bem-block-element-modifier-methodology.md](02-CSS/47-bem-block-element-modifier-methodology.md) | ✅ | 1,430 | 1. What is BEM in CSS? |
-| `02-CSS` | [48-sass-features.md](02-CSS/48-sass-features.md) | ✅ | 1,665 | Sass (Syntactically Awesome Stylesheets) is a CSS preprocessor that extends CSS with power |
-| `02-CSS` | [49-css-preprocessor.md](02-CSS/49-css-preprocessor.md) | ✅ | 1,906 | CSS Preprocessors – SASS Interview Questions |
-| `02-CSS` | [50-custom-data-attributes.md](02-CSS/50-custom-data-attributes.md) | ✅ | 141 | 1. Custom Data Attributes in HTML/JavaScript |
-| `02-CSS` | [51-optimizing-images-for-web-performance.md](02-CSS/51-optimizing-images-for-web-performance.md) | ✅ | 146 | 1. Choose the Right Image Format |
-| `02-CSS` | [52-css-interview.md](02-CSS/52-css-interview.md) | ✅ | 421 | Theoretical Questions |
+| `02-CSS` | [42-z-index.md](02-CSS/42-z-index.md) | ✅ | 652 | z-index in CSS |
+| `02-CSS` | [43-container-queries.md](02-CSS/43-container-queries.md) | ✅ | 842 | What Are Container Queries? |
+| `02-CSS` | [44-relative-absolute-sticky-fixed-static-position.md](02-CSS/44-relative-absolute-sticky-fixed-static-position.md) | ✅ | 806 | 1. Static Position (position: static) |
+| `02-CSS` | [45-style-naming-convention.md](02-CSS/45-style-naming-convention.md) | ✅ | 1,133 | 1. BEM (Block-Element-Modifier) |
+| `02-CSS` | [46-calc-in-css.md](02-CSS/46-calc-in-css.md) | ✅ | 1,376 | Senior-level CSS interview questions: calc(), min(), max(), and clamp() |
+| `02-CSS` | [47-bem-block-element-modifier-methodology.md](02-CSS/47-bem-block-element-modifier-methodology.md) | ✅ | 1,429 | 1. What is BEM in CSS? |
+| `02-CSS` | [48-sass-features.md](02-CSS/48-sass-features.md) | ✅ | 1,633 | Sass (Syntactically Awesome Stylesheets) is a CSS preprocessor that extends CSS with power |
+| `02-CSS` | [49-css-preprocessor.md](02-CSS/49-css-preprocessor.md) | ✅ | 1,888 | CSS Preprocessors – SASS Interview Questions |
+| `02-CSS` | [50-custom-data-attributes.md](02-CSS/50-custom-data-attributes.md) | ✅ | 143 | Custom Data Attributes in HTML/JavaScript |
+| `02-CSS` | [51-optimizing-images-for-web-performance.md](02-CSS/51-optimizing-images-for-web-performance.md) | ✅ | 148 | Choose the Right Image Format |
+| `02-CSS` | [52-css-interview.md](02-CSS/52-css-interview.md) | ✅ | 423 | Theoretical Questions |
 | `02-CSS` | [01-css-has-selector-game-changer.md](02-CSS/has/01-css-has-selector-game-changer.md) | ✅ | 19 | CSS :has() Selector (Game Changer 🚀) |
 | `02-CSS` | [02-1-style-parent-when-child-exists.md](02-CSS/has/02-1-style-parent-when-child-exists.md) | ✅ | 23 | 1. Style Parent When Child Exists |
 | `02-CSS` | [03-2-form-validation-very-common-interview-question.md](02-CSS/has/03-2-form-validation-very-common-interview-question.md) | ✅ | 23 | 2. Form Validation (Very Common Interview Question) |
-| `02-CSS` | [04-react-example.md](02-CSS/has/04-react-example.md) | ✅ | 28 | React Example |
-| `02-CSS` | [05-3-highlight-card-when-button-is-hovered.md](02-CSS/has/05-3-highlight-card-when-button-is-hovered.md) | ✅ | 33 | 3. Highlight Card When Button is Hovered |
-| `02-CSS` | [06-4-checkbox-toggle-without-javascript.md](02-CSS/has/06-4-checkbox-toggle-without-javascript.md) | ✅ | 37 | 4. Checkbox Toggle Without JavaScript |
-| `02-CSS` | [07-5-active-navigation-item.md](02-CSS/has/07-5-active-navigation-item.md) | ✅ | 26 | 5. Active Navigation Item |
+| `02-CSS` | [04-react-example.md](02-CSS/has/04-react-example.md) | ✅ | 24 | React Example |
+| `02-CSS` | [05-3-highlight-card-when-button-is-hovered.md](02-CSS/has/05-3-highlight-card-when-button-is-hovered.md) | ✅ | 29 | 3. Highlight Card When Button is Hovered |
+| `02-CSS` | [06-4-checkbox-toggle-without-javascript.md](02-CSS/has/06-4-checkbox-toggle-without-javascript.md) | ✅ | 29 | 4. Checkbox Toggle Without JavaScript |
+| `02-CSS` | [07-5-active-navigation-item.md](02-CSS/has/07-5-active-navigation-item.md) | ✅ | 21 | 5. Active Navigation Item |
 | `02-CSS` | [08-6-table-row-highlight.md](02-CSS/has/08-6-table-row-highlight.md) | ✅ | 28 | 6. Table Row Highlight |
-| `02-CSS` | [09-7-shopping-cart-example.md](02-CSS/has/09-7-shopping-cart-example.md) | ✅ | 28 | 7. Shopping Cart Example |
+| `02-CSS` | [09-7-shopping-cart-example.md](02-CSS/has/09-7-shopping-cart-example.md) | ✅ | 22 | 7. Shopping Cart Example |
 | `02-CSS` | [10-8-empty-state-detection.md](02-CSS/has/10-8-empty-state-detection.md) | ✅ | 26 | 8. Empty State Detection |
 | `02-CSS` | [11-9-multiple-conditions.md](02-CSS/has/11-9-multiple-conditions.md) | ✅ | 24 | 9. Multiple Conditions |
-| `02-CSS` | [12-10-modern-react-dashboard-example.md](02-CSS/has/12-10-modern-react-dashboard-example.md) | ✅ | 35 | 10. Modern React Dashboard Example |
+| `02-CSS` | [12-10-modern-react-dashboard-example.md](02-CSS/has/12-10-modern-react-dashboard-example.md) | ✅ | 28 | 10. Modern React Dashboard Example |
 | `02-CSS` | [13-before-vs-after-has.md](02-CSS/has/13-before-vs-after-has.md) | ✅ | 37 | Before vs After :has() |
 | `02-CSS` | [14-interview-examples.md](02-CSS/has/14-interview-examples.md) | ✅ | 43 | Interview Examples |
 | `02-CSS` | [15-senior-frontend-interview-answer.md](02-CSS/has/15-senior-frontend-interview-answer.md) | — | 4 | Senior Frontend Interview Answer |
 | `02-CSS` | [README.md](02-CSS/has/README.md) | — | 23 | Chapters (Read in Order) |
 | `02-CSS` | [README.md](02-CSS/README.md) | — | 100 | Study Guide: 02-CSS |
-| `02-CSS` | [01-how-does-twmerge-work-with-clsx-to-resolve-tailwind-class.md](02-CSS/Tailwind%20CSS/components-and-a11y/01-how-does-twmerge-work-with-clsx-to-resolve-tailwind-class.md) | ✅ | 110 | The Problem: Why clsx Alone Is Not Enough |
-| `02-CSS` | [02-how-do-i-integrate-radix-ui-accessible-state-primitives.md](02-CSS/Tailwind%20CSS/components-and-a11y/02-how-do-i-integrate-radix-ui-accessible-state-primitives.md) | ✅ | 97 | Integrating Radix Switch with CVA and Tailwind |
-| `02-CSS` | [03-how-do-i-animate-height-auto-using-pure-css-interpolate.md](02-CSS/Tailwind%20CSS/components-and-a11y/03-how-do-i-animate-height-auto-using-pure-css-interpolate.md) | ✅ | 116 | Step 1: Enable interpolate-size in Tailwind v4 |
-| `02-CSS` | [04-how-do-i-integrate-the-cn-helper-with-class-variance.md](02-CSS/Tailwind%20CSS/components-and-a11y/04-how-do-i-integrate-the-cn-helper-with-class-variance.md) | ✅ | 176 | Step 1: Install Dependencies |
-| `02-CSS` | [05-learn-how-to-extract-reusable-components-with-tailwind.md](02-CSS/Tailwind%20CSS/components-and-a11y/05-learn-how-to-extract-reusable-components-with-tailwind.md) | ✅ | 147 | Strategy 1: Component-Driven Extraction (Recommended) |
-| `02-CSS` | [06-how-do-i-generate-an-html-accessibility-report-from-axe.md](02-CSS/Tailwind%20CSS/components-and-a11y/06-how-do-i-generate-an-html-accessibility-report-from-axe.md) | ✅ | 190 | Step 1: Install Dependencies |
-| `02-CSS` | [07-how-do-compoundvariants-work-in-class-variance-authority.md](02-CSS/Tailwind%20CSS/components-and-a11y/07-how-do-compoundvariants-work-in-class-variance-authority.md) | ✅ | 174 | The Core Problem |
-| `02-CSS` | [08-how-do-i-write-automated-playwright-tests-to-verify.md](02-CSS/Tailwind%20CSS/components-and-a11y/08-how-do-i-write-automated-playwright-tests-to-verify.md) | ✅ | 149 | Step 1: Clipboard Testing Helper |
-| `02-CSS` | [09-how-do-i-integrate-axe-playwright-into-playwright-visual.md](02-CSS/Tailwind%20CSS/components-and-a11y/09-how-do-i-integrate-axe-playwright-into-playwright-visual.md) | ✅ | 191 | Step 1: Install Dependencies |
+| `02-CSS` | [01-how-does-twmerge-work-with-clsx-to-resolve-tailwind-class.md](02-CSS/Tailwind%20CSS/components-and-a11y/01-how-does-twmerge-work-with-clsx-to-resolve-tailwind-class.md) | ✅ | 107 | The Problem: Why clsx Alone Is Not Enough |
+| `02-CSS` | [02-how-do-i-integrate-radix-ui-accessible-state-primitives.md](02-CSS/Tailwind%20CSS/components-and-a11y/02-how-do-i-integrate-radix-ui-accessible-state-primitives.md) | ✅ | 101 | Integrating Radix Switch with CVA and Tailwind |
+| `02-CSS` | [03-how-do-i-animate-height-auto-using-pure-css-interpolate.md](02-CSS/Tailwind%20CSS/components-and-a11y/03-how-do-i-animate-height-auto-using-pure-css-interpolate.md) | ✅ | 124 | Step 1: Enable interpolate-size in Tailwind v4 |
+| `02-CSS` | [04-how-do-i-integrate-the-cn-helper-with-class-variance.md](02-CSS/Tailwind%20CSS/components-and-a11y/04-how-do-i-integrate-the-cn-helper-with-class-variance.md) | ✅ | 175 | Step 1: Install Dependencies |
+| `02-CSS` | [05-learn-how-to-extract-reusable-components-with-tailwind.md](02-CSS/Tailwind%20CSS/components-and-a11y/05-learn-how-to-extract-reusable-components-with-tailwind.md) | ✅ | 152 | Strategy 1: Component-Driven Extraction (Recommended) |
+| `02-CSS` | [06-how-do-i-generate-an-html-accessibility-report-from-axe.md](02-CSS/Tailwind%20CSS/components-and-a11y/06-how-do-i-generate-an-html-accessibility-report-from-axe.md) | ✅ | 192 | Step 1: Install Dependencies |
+| `02-CSS` | [07-how-do-compoundvariants-work-in-class-variance-authority.md](02-CSS/Tailwind%20CSS/components-and-a11y/07-how-do-compoundvariants-work-in-class-variance-authority.md) | ✅ | 178 | The Core Problem |
+| `02-CSS` | [08-how-do-i-write-automated-playwright-tests-to-verify.md](02-CSS/Tailwind%20CSS/components-and-a11y/08-how-do-i-write-automated-playwright-tests-to-verify.md) | ✅ | 151 | Step 1: Clipboard Testing Helper |
+| `02-CSS` | [09-how-do-i-integrate-axe-playwright-into-playwright-visual.md](02-CSS/Tailwind%20CSS/components-and-a11y/09-how-do-i-integrate-axe-playwright-into-playwright-visual.md) | ✅ | 193 | Step 1: Install Dependencies |
 | `02-CSS` | [10-how-do-i-use-clsx-tailwind-merge-and-class-variance.md](02-CSS/Tailwind%20CSS/components-and-a11y/10-how-do-i-use-clsx-tailwind-merge-and-class-variance.md) | ✅ | 177 | Step 1: Install Dependencies |
-| `02-CSS` | [11-how-do-i-assert-aria-live-region-announcements-and-screen.md](02-CSS/Tailwind%20CSS/components-and-a11y/11-how-do-i-assert-aria-live-region-announcements-and-screen.md) | ✅ | 173 | Step 1: Create an ARIA Live Region Interceptor Helper |
-| `02-CSS` | [12-how-do-i-configure-playwright-to-run-keyboard-navigation.md](02-CSS/Tailwind%20CSS/components-and-a11y/12-how-do-i-configure-playwright-to-run-keyboard-navigation.md) | ✅ | 210 | Step 1: Configure Multi-Browser Playwright Config |
-| `02-CSS` | [13-how-do-i-set-up-automated-visual-regression-tests-in.md](02-CSS/Tailwind%20CSS/components-and-a11y/13-how-do-i-set-up-automated-visual-regression-tests-in.md) | ✅ | 219 | Step 1: Install Playwright & Test Runner |
-| `02-CSS` | [14-how-do-i-add-directional-slide-and-fade-transitions-to.md](02-CSS/Tailwind%20CSS/components-and-a11y/14-how-do-i-add-directional-slide-and-fade-transitions-to.md) | ✅ | 218 | Step 1: Install Dependencies |
-| `02-CSS` | [15-how-do-i-write-automated-playwright-tests-to-verify.md](02-CSS/Tailwind%20CSS/components-and-a11y/15-how-do-i-write-automated-playwright-tests-to-verify.md) | ✅ | 199 | Step 1: Create Focus & Ring Assertion Helpers |
-| `02-CSS` | [16-how-do-i-mock-the-navigator-clipboard-api-in-playwright.md](02-CSS/Tailwind%20CSS/components-and-a11y/16-how-do-i-mock-the-navigator-clipboard-api-in-playwright.md) | ✅ | 195 | Step 1: Create the Clipboard Mock Fixture |
-| `02-CSS` | [17-how-do-i-style-radix-ui-dialog-or-dropdown-menu.md](02-CSS/Tailwind%20CSS/components-and-a11y/17-how-do-i-style-radix-ui-dialog-or-dropdown-menu.md) | ✅ | 200 | Step 1: Install Radix UI Primitives |
-| `02-CSS` | [18-configure-compound-variants-and-complex-conditionals-in.md](02-CSS/Tailwind%20CSS/components-and-a11y/18-configure-compound-variants-and-complex-conditionals-in.md) | ✅ | 301 | 1. Multi-Axis State Intersections |
-| `02-CSS` | [19-set-up-automated-keyboard-navigation-tests-in-playwright.md](02-CSS/Tailwind%20CSS/components-and-a11y/19-set-up-automated-keyboard-navigation-tests-in-playwright.md) | ✅ | 250 | Step 1: Create Shared Keyboard Navigation Helpers |
-| `02-CSS` | [20-how-do-i-add-an-accessible-wcag-compliant-play-pause.md](02-CSS/Tailwind%20CSS/components-and-a11y/20-how-do-i-add-an-accessible-wcag-compliant-play-pause.md) | ✅ | 268 | Step 1: Install Icons |
-| `02-CSS` | [21-how-do-i-add-full-wcag-grid-keyboard-navigation-with.md](02-CSS/Tailwind%20CSS/components-and-a11y/21-how-do-i-add-full-wcag-grid-keyboard-navigation-with.md) | ✅ | 377 | Step 1: Complete Accessible Grid Component |
-| `02-CSS` | [22-how-do-i-add-client-side-column-sorting-and-keyword.md](02-CSS/Tailwind%20CSS/components-and-a11y/22-how-do-i-add-client-side-column-sorting-and-keyword.md) | ✅ | 406 | Step 1: Install Icons |
-| `02-CSS` | [23-how-do-i-add-accessible-client-side-pagination-with-page.md](02-CSS/Tailwind%20CSS/components-and-a11y/23-how-do-i-add-accessible-client-side-pagination-with-page.md) | ✅ | 465 | Step 1: Install Icons |
-| `02-CSS` | [24-how-do-i-create-custom-variants-and-pseudo-class.md](02-CSS/Tailwind%20CSS/components-and-a11y/24-how-do-i-create-custom-variants-and-pseudo-class.md) | ✅ | 84 | 1. Creating Custom Variants with @custom-variant |
-| `02-CSS` | [25-how-do-i-configure-custom-keyframe-animations-and-easing.md](02-CSS/Tailwind%20CSS/components-and-a11y/25-how-do-i-configure-custom-keyframe-animations-and-easing.md) | ✅ | 180 | Step 1: Define Keyframes, Animations, and Easings in @theme |
-| `02-CSS` | [26-how-do-i-write-a-node-js-build-script-to-convert-json.md](02-CSS/Tailwind%20CSS/components-and-a11y/26-how-do-i-write-a-node-js-build-script-to-convert-json.md) | ✅ | 214 | Step 1: WebVTT Timestamp Formatting Rules |
-| `02-CSS` | [27-how-do-i-build-a-typescript-build-script-to-calculate.md](02-CSS/Tailwind%20CSS/components-and-a11y/27-how-do-i-build-a-typescript-build-script-to-calculate.md) | ✅ | 231 | Linear Interpolation Math |
-| `02-CSS` | [28-how-do-i-build-an-accessible-theme-selector-menu-light.md](02-CSS/Tailwind%20CSS/components-and-a11y/28-how-do-i-build-an-accessible-theme-selector-menu-light.md) | ✅ | 165 | Step 1: Install Dependencies |
-| `02-CSS` | [29-can-you-build-a-wcag-color-contrast-calculator-and.md](02-CSS/Tailwind%20CSS/components-and-a11y/29-can-you-build-a-wcag-color-contrast-calculator-and.md) | ✅ | 195 | Mathematical Model (OKLCH to Contrast Thresholds) |
-| `02-CSS` | [30-how-do-i-build-accessible-animated-tabs-with-a-sliding.md](02-CSS/Tailwind%20CSS/components-and-a11y/30-how-do-i-build-accessible-animated-tabs-with-a-sliding.md) | ✅ | 250 | Step 1: Install Dependencies |
-| `02-CSS` | [31-how-do-i-build-a-data-component-that-renders-as-a-table.md](02-CSS/Tailwind%20CSS/components-and-a11y/31-how-do-i-build-a-data-component-that-renders-as-a-table.md) | ✅ | 229 | Step 1: Define Custom Container Breakpoints (Optional) |
-| `02-CSS` | [32-how-do-i-implement-keyboard-shift+click-range-selection.md](02-CSS/Tailwind%20CSS/components-and-a11y/32-how-do-i-implement-keyboard-shift%2Bclick-range-selection.md) | ✅ | 296 | Step 1: Selection Range Algorithm |
+| `02-CSS` | [11-how-do-i-assert-aria-live-region-announcements-and-screen.md](02-CSS/Tailwind%20CSS/components-and-a11y/11-how-do-i-assert-aria-live-region-announcements-and-screen.md) | ✅ | 175 | Step 1: Create an ARIA Live Region Interceptor Helper |
+| `02-CSS` | [12-how-do-i-configure-playwright-to-run-keyboard-navigation.md](02-CSS/Tailwind%20CSS/components-and-a11y/12-how-do-i-configure-playwright-to-run-keyboard-navigation.md) | ✅ | 212 | Step 1: Configure Multi-Browser Playwright Config |
+| `02-CSS` | [13-how-do-i-set-up-automated-visual-regression-tests-in.md](02-CSS/Tailwind%20CSS/components-and-a11y/13-how-do-i-set-up-automated-visual-regression-tests-in.md) | ✅ | 221 | Step 1: Install Playwright & Test Runner |
+| `02-CSS` | [14-how-do-i-add-directional-slide-and-fade-transitions-to.md](02-CSS/Tailwind%20CSS/components-and-a11y/14-how-do-i-add-directional-slide-and-fade-transitions-to.md) | ✅ | 219 | Step 1: Install Dependencies |
+| `02-CSS` | [15-how-do-i-write-automated-playwright-tests-to-verify.md](02-CSS/Tailwind%20CSS/components-and-a11y/15-how-do-i-write-automated-playwright-tests-to-verify.md) | ✅ | 201 | Step 1: Create Focus & Ring Assertion Helpers |
+| `02-CSS` | [16-how-do-i-mock-the-navigator-clipboard-api-in-playwright.md](02-CSS/Tailwind%20CSS/components-and-a11y/16-how-do-i-mock-the-navigator-clipboard-api-in-playwright.md) | ✅ | 197 | Step 1: Create the Clipboard Mock Fixture |
+| `02-CSS` | [17-how-do-i-style-radix-ui-dialog-or-dropdown-menu.md](02-CSS/Tailwind%20CSS/components-and-a11y/17-how-do-i-style-radix-ui-dialog-or-dropdown-menu.md) | ✅ | 207 | Step 1: Install Radix UI Primitives |
+| `02-CSS` | [18-configure-compound-variants-and-complex-conditionals-in.md](02-CSS/Tailwind%20CSS/components-and-a11y/18-configure-compound-variants-and-complex-conditionals-in.md) | ✅ | 305 | Multi-Axis State Intersections |
+| `02-CSS` | [19-set-up-automated-keyboard-navigation-tests-in-playwright.md](02-CSS/Tailwind%20CSS/components-and-a11y/19-set-up-automated-keyboard-navigation-tests-in-playwright.md) | ✅ | 252 | Step 1: Create Shared Keyboard Navigation Helpers |
+| `02-CSS` | [20-how-do-i-add-an-accessible-wcag-compliant-play-pause.md](02-CSS/Tailwind%20CSS/components-and-a11y/20-how-do-i-add-an-accessible-wcag-compliant-play-pause.md) | ✅ | 281 | Step 1: Install Icons |
+| `02-CSS` | [21-how-do-i-add-full-wcag-grid-keyboard-navigation-with.md](02-CSS/Tailwind%20CSS/components-and-a11y/21-how-do-i-add-full-wcag-grid-keyboard-navigation-with.md) | ✅ | 379 | How Do I Add Full Wcag Grid Keyboard Navigation With |
+| `02-CSS` | [22-how-do-i-add-client-side-column-sorting-and-keyword.md](02-CSS/Tailwind%20CSS/components-and-a11y/22-how-do-i-add-client-side-column-sorting-and-keyword.md) | ✅ | 408 | Step 1: Install Icons |
+| `02-CSS` | [23-how-do-i-add-accessible-client-side-pagination-with-page.md](02-CSS/Tailwind%20CSS/components-and-a11y/23-how-do-i-add-accessible-client-side-pagination-with-page.md) | ✅ | 467 | Step 1: Install Icons |
+| `02-CSS` | [24-how-do-i-create-custom-variants-and-pseudo-class.md](02-CSS/Tailwind%20CSS/components-and-a11y/24-how-do-i-create-custom-variants-and-pseudo-class.md) | ✅ | 82 | Creating Custom Variants with @custom-variant |
+| `02-CSS` | [25-how-do-i-configure-custom-keyframe-animations-and-easing.md](02-CSS/Tailwind%20CSS/components-and-a11y/25-how-do-i-configure-custom-keyframe-animations-and-easing.md) | ✅ | 193 | Step 1: Define Keyframes, Animations, and Easings in @theme |
+| `02-CSS` | [26-how-do-i-write-a-node-js-build-script-to-convert-json.md](02-CSS/Tailwind%20CSS/components-and-a11y/26-how-do-i-write-a-node-js-build-script-to-convert-json.md) | ✅ | 216 | Step 1: WebVTT Timestamp Formatting Rules |
+| `02-CSS` | [27-how-do-i-build-a-typescript-build-script-to-calculate.md](02-CSS/Tailwind%20CSS/components-and-a11y/27-how-do-i-build-a-typescript-build-script-to-calculate.md) | ✅ | 233 | Linear Interpolation Math |
+| `02-CSS` | [28-how-do-i-build-an-accessible-theme-selector-menu-light.md](02-CSS/Tailwind%20CSS/components-and-a11y/28-how-do-i-build-an-accessible-theme-selector-menu-light.md) | ✅ | 184 | Step 1: Install Dependencies |
+| `02-CSS` | [29-can-you-build-a-wcag-color-contrast-calculator-and.md](02-CSS/Tailwind%20CSS/components-and-a11y/29-can-you-build-a-wcag-color-contrast-calculator-and.md) | ✅ | 197 | Mathematical Model (OKLCH to Contrast Thresholds) |
+| `02-CSS` | [30-how-do-i-build-accessible-animated-tabs-with-a-sliding.md](02-CSS/Tailwind%20CSS/components-and-a11y/30-how-do-i-build-accessible-animated-tabs-with-a-sliding.md) | ✅ | 260 | Step 1: Install Dependencies |
+| `02-CSS` | [31-how-do-i-build-a-data-component-that-renders-as-a-table.md](02-CSS/Tailwind%20CSS/components-and-a11y/31-how-do-i-build-a-data-component-that-renders-as-a-table.md) | ✅ | 230 | Step 1: Define Custom Container Breakpoints (Optional) |
+| `02-CSS` | [32-how-do-i-implement-keyboard-shift+click-range-selection.md](02-CSS/Tailwind%20CSS/components-and-a11y/32-how-do-i-implement-keyboard-shift%2Bclick-range-selection.md) | ✅ | 298 | Step 1: Selection Range Algorithm |
 | `02-CSS` | [33-how-do-i-build-an-accessible-collapsible-transcript-and.md](02-CSS/Tailwind%20CSS/components-and-a11y/33-how-do-i-build-an-accessible-collapsible-transcript-and.md) | ✅ | 361 | Step 1: Install Dependencies |
-| `02-CSS` | [34-how-do-i-implement-multi-row-selection-checkboxes-with.md](02-CSS/Tailwind%20CSS/components-and-a11y/34-how-do-i-implement-multi-row-selection-checkboxes-with.md) | ✅ | 396 | Step 1: Create an Indeterminate Checkbox Component |
+| `02-CSS` | [34-how-do-i-implement-multi-row-selection-checkboxes-with.md](02-CSS/Tailwind%20CSS/components-and-a11y/34-how-do-i-implement-multi-row-selection-checkboxes-with.md) | ✅ | 398 | Step 1: Create an Indeterminate Checkbox Component |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/components-and-a11y/README.md) | — | 44 | components and a11y |
-| `02-CSS` | [01-primary-purpose-of-the-container-class-in-tailwind-css.md](02-CSS/Tailwind%20CSS/layout-and-responsive/01-primary-purpose-of-the-container-class-in-tailwind-css.md) | ✅ | 70 | Core Behavior |
-| `02-CSS` | [02-how-do-i-mathematically-calculate-the-slope-and-intercept.md](02-CSS/Tailwind%20CSS/layout-and-responsive/02-how-do-i-mathematically-calculate-the-slope-and-intercept.md) | ✅ | 93 | The Mathematical Formula |
-| `02-CSS` | [03-how-do-container-queries-work-with-container-variables.md](02-CSS/Tailwind%20CSS/layout-and-responsive/03-how-do-container-queries-work-with-container-variables.md) | ✅ | 123 | 1. The Core Workflow |
-| `02-CSS` | [04-show-a-component-coded-in-traditional-css-vs-tailwind-css.md](02-CSS/Tailwind%20CSS/layout-and-responsive/04-show-a-component-coded-in-traditional-css-vs-tailwind-css.md) | ✅ | 122 | 1. Traditional CSS Approach |
-| `02-CSS` | [05-explain-the-concept-of-utility-first-in-tailwind-css.md](02-CSS/Tailwind%20CSS/layout-and-responsive/05-explain-the-concept-of-utility-first-in-tailwind-css.md) | ✅ | 87 | Traditional Semantic CSS vs. Utility-First |
-| `02-CSS` | [06-apply-linear-clamp-math-to-fluid-padding-and-gaps.md](02-CSS/Tailwind%20CSS/layout-and-responsive/06-apply-linear-clamp-math-to-fluid-padding-and-gaps.md) | ✅ | 135 | Spacing Mathematical Formula |
+| `02-CSS` | [01-primary-purpose-of-the-container-class-in-tailwind-css.md](02-CSS/Tailwind%20CSS/layout-and-responsive/01-primary-purpose-of-the-container-class-in-tailwind-css.md) | ✅ | 72 | Core Behavior |
+| `02-CSS` | [02-how-do-i-mathematically-calculate-the-slope-and-intercept.md](02-CSS/Tailwind%20CSS/layout-and-responsive/02-how-do-i-mathematically-calculate-the-slope-and-intercept.md) | ✅ | 95 | The Mathematical Formula |
+| `02-CSS` | [03-how-do-container-queries-work-with-container-variables.md](02-CSS/Tailwind%20CSS/layout-and-responsive/03-how-do-container-queries-work-with-container-variables.md) | ✅ | 125 | How do container queries work with --container- variables and the @container directive in |
+| `02-CSS` | [04-show-a-component-coded-in-traditional-css-vs-tailwind-css.md](02-CSS/Tailwind%20CSS/layout-and-responsive/04-show-a-component-coded-in-traditional-css-vs-tailwind-css.md) | ✅ | 124 | Traditional CSS Approach |
+| `02-CSS` | [05-explain-the-concept-of-utility-first-in-tailwind-css.md](02-CSS/Tailwind%20CSS/layout-and-responsive/05-explain-the-concept-of-utility-first-in-tailwind-css.md) | ✅ | 92 | Traditional Semantic CSS vs. Utility-First |
+| `02-CSS` | [06-apply-linear-clamp-math-to-fluid-padding-and-gaps.md](02-CSS/Tailwind%20CSS/layout-and-responsive/06-apply-linear-clamp-math-to-fluid-padding-and-gaps.md) | ✅ | 140 | Spacing Mathematical Formula |
 | `02-CSS` | [07-configure-fluid-spacing-and-container-padding-with-clamp.md](02-CSS/Tailwind%20CSS/layout-and-responsive/07-configure-fluid-spacing-and-container-padding-with-clamp.md) | ✅ | 124 | Step 1: Fluid Spacing Math Formula |
-| `02-CSS` | [08-tailwind-v4-named-container-queries-container-name-name.md](02-CSS/Tailwind%20CSS/layout-and-responsive/08-tailwind-v4-named-container-queries-container-name-name.md) | ✅ | 124 | Step-by-Step Implementation |
-| `02-CSS` | [09-how-do-i-use-container-and-container-queries-in-tailwind.md](02-CSS/Tailwind%20CSS/layout-and-responsive/09-how-do-i-use-container-and-container-queries-in-tailwind.md) | ✅ | 161 | Step 1: Core Mechanics |
+| `02-CSS` | [08-tailwind-v4-named-container-queries-container-name-name.md](02-CSS/Tailwind%20CSS/layout-and-responsive/08-tailwind-v4-named-container-queries-container-name-name.md) | ✅ | 117 | Step-by-Step Implementation |
+| `02-CSS` | [09-how-do-i-use-container-and-container-queries-in-tailwind.md](02-CSS/Tailwind%20CSS/layout-and-responsive/09-how-do-i-use-container-and-container-queries-in-tailwind.md) | ✅ | 160 | Step 1: Core Mechanics |
 | `02-CSS` | [10-how-do-i-combine-fluid-padding-fluid-text-and-css-aspect.md](02-CSS/Tailwind%20CSS/layout-and-responsive/10-how-do-i-combine-fluid-padding-fluid-text-and-css-aspect.md) | ✅ | 139 | Step 1: Register Fluid Spacing and Typography in @theme |
-| `02-CSS` | [00-problem-statement.md](02-CSS/Tailwind%20CSS/layout-and-responsive/11-how-do-i-animate-accordion-expand-and-collapse/00-problem-statement.md) | — | 7 | Animating dynamic-height elements (like accordions) from height: 0 to height: auto has his |
+| `02-CSS` | [00-problem-statement.md](02-CSS/Tailwind%20CSS/layout-and-responsive/11-how-do-i-animate-accordion-expand-and-collapse/00-problem-statement.md) | — | 9 | Problem Statement |
 | `02-CSS` | [01-method-1-the-modern-css-grid-trick.md](02-CSS/Tailwind%20CSS/layout-and-responsive/11-how-do-i-animate-accordion-expand-and-collapse/01-method-1-the-modern-css-grid-trick.md) | ✅ | 122 | Method 1: The Modern CSS Grid Trick (Zero Hardcoded Heights) |
-| `02-CSS` | [02-method-2-native-radix-css-variables.md](02-CSS/Tailwind%20CSS/layout-and-responsive/11-how-do-i-animate-accordion-expand-and-collapse/02-method-2-native-radix-css-variables.md) | ✅ | 83 | Method 2: Native Radix CSS Variables |
+| `02-CSS` | [02-method-2-native-radix-css-variables.md](02-CSS/Tailwind%20CSS/layout-and-responsive/11-how-do-i-animate-accordion-expand-and-collapse/02-method-2-native-radix-css-variables.md) | ✅ | 87 | Method 2: Native Radix CSS Variables |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/layout-and-responsive/11-how-do-i-animate-accordion-expand-and-collapse/README.md) | — | 11 | 11-how-do-i-animate-accordion-expand-and-collapse — Multiple Solutions (2 Approaches) |
 | `02-CSS` | [12-how-do-i-configure-fluid-responsive-video-embeds-and.md](02-CSS/Tailwind%20CSS/layout-and-responsive/12-how-do-i-configure-fluid-responsive-video-embeds-and.md) | ✅ | 181 | Step 1: Register Aspect Ratio & Height Constraints in @theme |
-| `02-CSS` | [13-tailwind-v4-named-container-queries-container-sidebar.md](02-CSS/Tailwind%20CSS/layout-and-responsive/13-tailwind-v4-named-container-queries-container-sidebar.md) | ✅ | 145 | Step 1: Define Named Container Sizes in @theme |
-| `02-CSS` | [14-how-do-i-write-playwright-automated-tests-to-resize.md](02-CSS/Tailwind%20CSS/layout-and-responsive/14-how-do-i-write-playwright-automated-tests-to-resize.md) | ✅ | 171 | Step 1: Create Container Resizing Test Helpers |
-| `02-CSS` | [15-how-do-i-animate-dynamic-height-changes-during-tab.md](02-CSS/Tailwind%20CSS/layout-and-responsive/15-how-do-i-animate-dynamic-height-changes-during-tab.md) | ✅ | 217 | Step 1: Install Dependencies |
-| `02-CSS` | [16-prevent-overflow-with-line-clamp-and-fluid-aspect.md](02-CSS/Tailwind%20CSS/layout-and-responsive/16-prevent-overflow-with-line-clamp-and-fluid-aspect.md) | ✅ | 178 | Step 1: Declaring Token Extensions in Tailwind CSS v4 |
-| `02-CSS` | [17-how-do-i-write-automated-playwright-tests-to-verify-drag.md](02-CSS/Tailwind%20CSS/layout-and-responsive/17-how-do-i-write-automated-playwright-tests-to-verify-drag.md) | ✅ | 203 | Step 1: Create Drag-and-Drop Test Helpers |
-| `02-CSS` | [18-how-do-i-update-the-clamp-script-to-use-container-query.md](02-CSS/Tailwind%20CSS/layout-and-responsive/18-how-do-i-update-the-clamp-script-to-use-container-query.md) | ✅ | 236 | Step 1: Updated TypeScript Generator Script (scripts/generate-container-tokens.ts) |
+| `02-CSS` | [13-tailwind-v4-named-container-queries-container-sidebar.md](02-CSS/Tailwind%20CSS/layout-and-responsive/13-tailwind-v4-named-container-queries-container-sidebar.md) | ✅ | 146 | Step 1: Define Named Container Sizes in @theme |
+| `02-CSS` | [14-how-do-i-write-playwright-automated-tests-to-resize.md](02-CSS/Tailwind%20CSS/layout-and-responsive/14-how-do-i-write-playwright-automated-tests-to-resize.md) | ✅ | 173 | Step 1: Create Container Resizing Test Helpers |
+| `02-CSS` | [15-how-do-i-animate-dynamic-height-changes-during-tab.md](02-CSS/Tailwind%20CSS/layout-and-responsive/15-how-do-i-animate-dynamic-height-changes-during-tab.md) | ✅ | 229 | Step 1: Install Dependencies |
+| `02-CSS` | [16-prevent-overflow-with-line-clamp-and-fluid-aspect.md](02-CSS/Tailwind%20CSS/layout-and-responsive/16-prevent-overflow-with-line-clamp-and-fluid-aspect.md) | ✅ | 182 | Step 1: Declaring Token Extensions in Tailwind CSS v4 |
+| `02-CSS` | [17-how-do-i-write-automated-playwright-tests-to-verify-drag.md](02-CSS/Tailwind%20CSS/layout-and-responsive/17-how-do-i-write-automated-playwright-tests-to-verify-drag.md) | ✅ | 205 | Step 1: Create Drag-and-Drop Test Helpers |
+| `02-CSS` | [18-how-do-i-update-the-clamp-script-to-use-container-query.md](02-CSS/Tailwind%20CSS/layout-and-responsive/18-how-do-i-update-the-clamp-script-to-use-container-query.md) | ✅ | 249 | Step 1: Updated TypeScript Generator Script (scripts/generate-container-tokens.ts) |
 | `02-CSS` | [19-how-do-i-add-a-click-to-copy-full-text-action-with.md](02-CSS/Tailwind%20CSS/layout-and-responsive/19-how-do-i-add-a-click-to-copy-full-text-action-with.md) | ✅ | 260 | Step 1: Install Dependencies |
-| `02-CSS` | [20-build-an-interactive-grid-of-fluid-aspect-ratio-cards.md](02-CSS/Tailwind%20CSS/layout-and-responsive/20-build-an-interactive-grid-of-fluid-aspect-ratio-cards.md) | ✅ | 49 | Architectural Core |
-| `02-CSS` | [21-show-an-example-of-building-a-reusable-responsive-card.md](02-CSS/Tailwind%20CSS/layout-and-responsive/21-show-an-example-of-building-a-reusable-responsive-card.md) | ✅ | 107 | Component Implementation (React / JSX) |
-| `02-CSS` | [22-create-custom-utility-classes-using-utility-directive.md](02-CSS/Tailwind%20CSS/layout-and-responsive/22-create-custom-utility-classes-using-utility-directive.md) | ✅ | 145 | Step 1: Define Custom Utilities in globals.css |
+| `02-CSS` | [20-build-an-interactive-grid-of-fluid-aspect-ratio-cards.md](02-CSS/Tailwind%20CSS/layout-and-responsive/20-build-an-interactive-grid-of-fluid-aspect-ratio-cards.md) | ✅ | 51 | Architectural Core |
+| `02-CSS` | [21-show-an-example-of-building-a-reusable-responsive-card.md](02-CSS/Tailwind%20CSS/layout-and-responsive/21-show-an-example-of-building-a-reusable-responsive-card.md) | ✅ | 114 | Component Implementation (React / JSX) |
+| `02-CSS` | [22-create-custom-utility-classes-using-utility-directive.md](02-CSS/Tailwind%20CSS/layout-and-responsive/22-create-custom-utility-classes-using-utility-directive.md) | ✅ | 162 | Step 1: Define Custom Utilities in globals.css |
 | `02-CSS` | [23-how-do-i-build-an-accessible-tooltip-component-in-react.md](02-CSS/Tailwind%20CSS/layout-and-responsive/23-how-do-i-build-an-accessible-tooltip-component-in-react.md) | ✅ | 196 | Step 1: Install Dependencies |
-| `02-CSS` | [24-set-up-custom-container-breakpoints-in-theme.md](02-CSS/Tailwind%20CSS/layout-and-responsive/24-set-up-custom-container-breakpoints-in-theme.md) | ✅ | 171 | Step 1: Define Custom Container Breakpoints in globals.css |
-| `02-CSS` | [25-how-do-i-build-dynamic-height-animated-tabs-using-native.md](02-CSS/Tailwind%20CSS/layout-and-responsive/25-how-do-i-build-dynamic-height-animated-tabs-using-native.md) | ✅ | 232 | Step 1: Create a Native useAutoHeight Hook |
-| `02-CSS` | [26-how-do-i-modify-the-typescript-clamp-generator-script-to.md](02-CSS/Tailwind%20CSS/layout-and-responsive/26-how-do-i-modify-the-typescript-clamp-generator-script-to.md) | ✅ | 258 | Step 1: Extended TypeScript Generator (scripts/generate-fluid-tokens.ts) |
+| `02-CSS` | [24-set-up-custom-container-breakpoints-in-theme.md](02-CSS/Tailwind%20CSS/layout-and-responsive/24-set-up-custom-container-breakpoints-in-theme.md) | ✅ | 166 | Step 1: Define Custom Container Breakpoints in globals.css |
+| `02-CSS` | [25-how-do-i-build-dynamic-height-animated-tabs-using-native.md](02-CSS/Tailwind%20CSS/layout-and-responsive/25-how-do-i-build-dynamic-height-animated-tabs-using-native.md) | ✅ | 234 | Step 1: Create a Native useAutoHeight Hook |
+| `02-CSS` | [26-how-do-i-modify-the-typescript-clamp-generator-script-to.md](02-CSS/Tailwind%20CSS/layout-and-responsive/26-how-do-i-modify-the-typescript-clamp-generator-script-to.md) | ✅ | 274 | Step 1: Extended TypeScript Generator (scripts/generate-fluid-tokens.ts) |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/layout-and-responsive/README.md) | — | 36 | layout and responsive |
-| `02-CSS` | [00-problem-statement.md](02-CSS/Tailwind%20CSS/setup-and-v4/01-install-and-configure-tailwind-css-in-vite-react-next/00-problem-statement.md) | — | 5 | Here is how to install and configure Tailwind CSS in both Vite + React and Next.js project |
-| `02-CSS` | [01-option-1-vite-react-project.md](02-CSS/Tailwind%20CSS/setup-and-v4/01-install-and-configure-tailwind-css-in-vite-react-next/01-option-1-vite-react-project.md) | ✅ | 53 | Option 1: Vite + React Project |
+| `02-CSS` | [00-problem-statement.md](02-CSS/Tailwind%20CSS/setup-and-v4/01-install-and-configure-tailwind-css-in-vite-react-next/00-problem-statement.md) | — | 7 | Problem Statement |
+| `02-CSS` | [01-option-1-vite-react-project.md](02-CSS/Tailwind%20CSS/setup-and-v4/01-install-and-configure-tailwind-css-in-vite-react-next/01-option-1-vite-react-project.md) | ✅ | 55 | Option 1: Vite + React Project |
 | `02-CSS` | [02-option-2-next-js-project.md](02-CSS/Tailwind%20CSS/setup-and-v4/01-install-and-configure-tailwind-css-in-vite-react-next/02-option-2-next-js-project.md) | ✅ | 70 | Option 2: Next.js Project |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/setup-and-v4/01-install-and-configure-tailwind-css-in-vite-react-next/README.md) | — | 11 | 01-install-and-configure-tailwind-css-in-vite-react-next — Multiple Solutions (2 Approache |
-| `02-CSS` | [02-what-are-the-source-and-reference-directives-in-tailwind.md](02-CSS/Tailwind%20CSS/setup-and-v4/02-what-are-the-source-and-reference-directives-in-tailwind.md) | ✅ | 85 | 1. @source (Explicit Source Scanning) |
-| `02-CSS` | [03-how-do-i-install-and-configure-the-typography-and.md](02-CSS/Tailwind%20CSS/setup-and-v4/03-how-do-i-install-and-configure-the-typography-and.md) | ✅ | 141 | Step 1: Container Queries (Built-in Core Feature) |
-| `02-CSS` | [00-problem-statement.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/00-problem-statement.md) | — | 5 | Setting up Tailwind CSS depends on your build tool or framework. Here are the step-by-step |
-| `02-CSS` | [01-option-1-next-js-app-router.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/01-option-1-next-js-app-router.md) | ✅ | 47 | Option 1: Next.js (App Router) |
-| `02-CSS` | [02-option-2-vite-react-vue-svelte-or.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/02-option-2-vite-react-vue-svelte-or.md) | ✅ | 36 | Option 2: Vite (React, Vue, Svelte, or Vanilla) |
-| `02-CSS` | [03-option-3-standalone-tailwind-cli-static-html.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/03-option-3-standalone-tailwind-cli-static-html.md) | ✅ | 44 | Option 3: Standalone Tailwind CLI (Static HTML / General Projects) |
+| `02-CSS` | [02-what-are-the-source-and-reference-directives-in-tailwind.md](02-CSS/Tailwind%20CSS/setup-and-v4/02-what-are-the-source-and-reference-directives-in-tailwind.md) | ✅ | 87 | @source (Explicit Source Scanning) |
+| `02-CSS` | [03-how-do-i-install-and-configure-the-typography-and.md](02-CSS/Tailwind%20CSS/setup-and-v4/03-how-do-i-install-and-configure-the-typography-and.md) | ✅ | 140 | Step 1: Container Queries (Built-in Core Feature) |
+| `02-CSS` | [00-problem-statement.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/00-problem-statement.md) | — | 7 | Problem Statement |
+| `02-CSS` | [01-option-1-next-js-app-router.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/01-option-1-next-js-app-router.md) | ✅ | 45 | Option 1: Next.js (App Router) |
+| `02-CSS` | [02-option-2-vite-react-vue-svelte-or.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/02-option-2-vite-react-vue-svelte-or.md) | ✅ | 38 | Option 2: Vite (React, Vue, Svelte, or Vanilla) |
+| `02-CSS` | [03-option-3-standalone-tailwind-cli-static-html.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/03-option-3-standalone-tailwind-cli-static-html.md) | ✅ | 46 | Option 3: Standalone Tailwind CLI (Static HTML / General Projects) |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/setup-and-v4/04-how-to-set-up-tailwind-css-in-a-project/README.md) | — | 12 | 04-how-to-set-up-tailwind-css-in-a-project — Multiple Solutions (3 Approaches) |
-| `02-CSS` | [05-how-do-i-set-up-playwright-test-sharding-to-run-tests.md](02-CSS/Tailwind%20CSS/setup-and-v4/05-how-do-i-set-up-playwright-test-sharding-to-run-tests.md) | ✅ | 170 | Step 1: Configure Playwright for Blob Reporting in CI |
-| `02-CSS` | [06-how-do-i-integrate-next-themes-for-ssr-safe-dark-mode-in.md](02-CSS/Tailwind%20CSS/setup-and-v4/06-how-do-i-integrate-next-themes-for-ssr-safe-dark-mode-in.md) | ✅ | 223 | Step 1: Install next-themes |
-| `02-CSS` | [07-configure-aria-live-region-announcement-testing-in.md](02-CSS/Tailwind%20CSS/setup-and-v4/07-configure-aria-live-region-announcement-testing-in.md) | ✅ | 205 | Step 1: Create the Playwright Live Region Fixture |
-| `02-CSS` | [08-how-do-i-configure-playwright-tests-to-emulate-prefers.md](02-CSS/Tailwind%20CSS/setup-and-v4/08-how-do-i-configure-playwright-tests-to-emulate-prefers.md) | ✅ | 251 | Step 1: Install Dependencies |
-| `02-CSS` | [09-how-do-i-configure-a-fluid-background-video-hero-banner.md](02-CSS/Tailwind%20CSS/setup-and-v4/09-how-do-i-configure-a-fluid-background-video-hero-banner.md) | ✅ | 213 | Step 1: Define Hero Aspect & Height Tokens in @theme |
-| `02-CSS` | [10-how-do-i-set-up-a-two-way-synchronization-pipeline.md](02-CSS/Tailwind%20CSS/setup-and-v4/10-how-do-i-set-up-a-two-way-synchronization-pipeline.md) | ✅ | 289 | Pipeline Architecture |
-| `02-CSS` | [11-how-do-i-configure-tailwind-merge-to-recognize-custom.md](02-CSS/Tailwind%20CSS/setup-and-v4/11-how-do-i-configure-tailwind-merge-to-recognize-custom.md) | ✅ | 109 | Step 1: Create a Custom twMerge Instance |
+| `02-CSS` | [05-how-do-i-set-up-playwright-test-sharding-to-run-tests.md](02-CSS/Tailwind%20CSS/setup-and-v4/05-how-do-i-set-up-playwright-test-sharding-to-run-tests.md) | ✅ | 172 | Step 1: Configure Playwright for Blob Reporting in CI |
+| `02-CSS` | [06-how-do-i-integrate-next-themes-for-ssr-safe-dark-mode-in.md](02-CSS/Tailwind%20CSS/setup-and-v4/06-how-do-i-integrate-next-themes-for-ssr-safe-dark-mode-in.md) | ✅ | 233 | Step 1: Install next-themes |
+| `02-CSS` | [07-configure-aria-live-region-announcement-testing-in.md](02-CSS/Tailwind%20CSS/setup-and-v4/07-configure-aria-live-region-announcement-testing-in.md) | ✅ | 207 | Step 1: Create the Playwright Live Region Fixture |
+| `02-CSS` | [08-how-do-i-configure-playwright-tests-to-emulate-prefers.md](02-CSS/Tailwind%20CSS/setup-and-v4/08-how-do-i-configure-playwright-tests-to-emulate-prefers.md) | ✅ | 253 | Step 1: Install Dependencies |
+| `02-CSS` | [09-how-do-i-configure-a-fluid-background-video-hero-banner.md](02-CSS/Tailwind%20CSS/setup-and-v4/09-how-do-i-configure-a-fluid-background-video-hero-banner.md) | ✅ | 214 | Step 1: Define Hero Aspect & Height Tokens in @theme |
+| `02-CSS` | [10-how-do-i-set-up-a-two-way-synchronization-pipeline.md](02-CSS/Tailwind%20CSS/setup-and-v4/10-how-do-i-set-up-a-two-way-synchronization-pipeline.md) | ✅ | 291 | Pipeline Architecture |
+| `02-CSS` | [11-how-do-i-configure-tailwind-merge-to-recognize-custom.md](02-CSS/Tailwind%20CSS/setup-and-v4/11-how-do-i-configure-tailwind-merge-to-recognize-custom.md) | ✅ | 111 | Step 1: Create a Custom twMerge Instance |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/setup-and-v4/README.md) | — | 21 | setup and v4 |
-| `02-CSS` | [01-what-is-tailwind-why-do-we-use-tailwind-css.md](02-CSS/Tailwind%20CSS/theming-and-tokens/01-what-is-tailwind-why-do-we-use-tailwind-css.md) | ✅ | 32 | Why We Use Tailwind CSS |
+| `02-CSS` | [01-what-is-tailwind-why-do-we-use-tailwind-css.md](02-CSS/Tailwind%20CSS/theming-and-tokens/01-what-is-tailwind-why-do-we-use-tailwind-css.md) | ✅ | 34 | Why We Use Tailwind CSS |
 | `02-CSS` | [02-tailwind-reusable-components-and-design-tokens.md](02-CSS/Tailwind%20CSS/theming-and-tokens/02-tailwind-reusable-components-and-design-tokens.md) | — | 25 | Tailwind-Reusable-Components-and-Design-Tokens |
-| `02-CSS` | [03-drop-shadow-in-tailwind-css.md](02-CSS/Tailwind%20CSS/theming-and-tokens/03-drop-shadow-in-tailwind-css.md) | ✅ | 104 | Standard drop-shadow Utility Scale |
-| `02-CSS` | [04-how-do-i-combine-container-queries-with-fluid-typography.md](02-CSS/Tailwind%20CSS/theming-and-tokens/04-how-do-i-combine-container-queries-with-fluid-typography.md) | ✅ | 92 | Step 1: Define Fluid Tokens in @theme |
-| `02-CSS` | [05-show-me-how-to-package-dynamic-fluid-typography-into-a.md](02-CSS/Tailwind%20CSS/theming-and-tokens/05-show-me-how-to-package-dynamic-fluid-typography-into-a.md) | ✅ | 156 | Step 1: Create the Reusable Preset File |
-| `02-CSS` | [06-how-do-i-export-tailwind-css-tokens-to-the-dtcg-design.md](02-CSS/Tailwind%20CSS/theming-and-tokens/06-how-do-i-export-tailwind-css-tokens-to-the-dtcg-design.md) | ✅ | 243 | 1. Understanding the DTCG JSON Format |
-| `02-CSS` | [07-generate-dark-mode-palette-variations-automatically-with.md](02-CSS/Tailwind%20CSS/theming-and-tokens/07-generate-dark-mode-palette-variations-automatically-with.md) | ✅ | 173 | Key Formulas for OKLCH Dark Mode Transforms |
-| `02-CSS` | [08-configure-fluid-spacing-and-padding-tokens-with-theme.md](02-CSS/Tailwind%20CSS/theming-and-tokens/08-configure-fluid-spacing-and-padding-tokens-with-theme.md) | ✅ | 137 | Step 1: Fluid Spacing Mathematical Formula |
-| `02-CSS` | [09-how-do-i-configure-fluid-responsive-typography-scales.md](02-CSS/Tailwind%20CSS/theming-and-tokens/09-how-do-i-configure-fluid-responsive-typography-scales.md) | ✅ | 166 | Step 1: Fluid Typography Math Formula |
-| `02-CSS` | [10-how-do-i-write-automated-playwright-tests-to-verify-dark.md](02-CSS/Tailwind%20CSS/theming-and-tokens/10-how-do-i-write-automated-playwright-tests-to-verify-dark.md) | ✅ | 217 | Step 1: Create Theme Testing Helpers |
-| `02-CSS` | [11-set-up-dark-mode-support.md](02-CSS/Tailwind%20CSS/theming-and-tokens/11-set-up-dark-mode-support.md) | ✅ | 236 | Step 1: Install next-themes |
-| `02-CSS` | [12-how-do-i-set-up-dynamic-theme-switching-using-css.md](02-CSS/Tailwind%20CSS/theming-and-tokens/12-how-do-i-set-up-dynamic-theme-switching-using-css.md) | ✅ | 272 | Step 1: Define Semantic CSS Variables & Themes |
-| `02-CSS` | [13-how-should-i-organize-design-system-tokens-between.md](02-CSS/Tailwind%20CSS/theming-and-tokens/13-how-should-i-organize-design-system-tokens-between.md) | ✅ | 181 | Tier 1 & 2: CSS Token Organization (globals.css) |
+| `02-CSS` | [03-drop-shadow-in-tailwind-css.md](02-CSS/Tailwind%20CSS/theming-and-tokens/03-drop-shadow-in-tailwind-css.md) | ✅ | 106 | Standard drop-shadow Utility Scale |
+| `02-CSS` | [04-how-do-i-combine-container-queries-with-fluid-typography.md](02-CSS/Tailwind%20CSS/theming-and-tokens/04-how-do-i-combine-container-queries-with-fluid-typography.md) | ✅ | 89 | Step 1: Define Fluid Tokens in @theme |
+| `02-CSS` | [05-show-me-how-to-package-dynamic-fluid-typography-into-a.md](02-CSS/Tailwind%20CSS/theming-and-tokens/05-show-me-how-to-package-dynamic-fluid-typography-into-a.md) | ✅ | 181 | Step 1: Create the Reusable Preset File |
+| `02-CSS` | [06-how-do-i-export-tailwind-css-tokens-to-the-dtcg-design.md](02-CSS/Tailwind%20CSS/theming-and-tokens/06-how-do-i-export-tailwind-css-tokens-to-the-dtcg-design.md) | ✅ | 245 | Understanding the DTCG JSON Format |
+| `02-CSS` | [07-generate-dark-mode-palette-variations-automatically-with.md](02-CSS/Tailwind%20CSS/theming-and-tokens/07-generate-dark-mode-palette-variations-automatically-with.md) | ✅ | 175 | Key Formulas for OKLCH Dark Mode Transforms |
+| `02-CSS` | [08-configure-fluid-spacing-and-padding-tokens-with-theme.md](02-CSS/Tailwind%20CSS/theming-and-tokens/08-configure-fluid-spacing-and-padding-tokens-with-theme.md) | ✅ | 145 | Step 1: Fluid Spacing Mathematical Formula |
+| `02-CSS` | [09-how-do-i-configure-fluid-responsive-typography-scales.md](02-CSS/Tailwind%20CSS/theming-and-tokens/09-how-do-i-configure-fluid-responsive-typography-scales.md) | ✅ | 168 | Step 1: Fluid Typography Math Formula |
+| `02-CSS` | [10-how-do-i-write-automated-playwright-tests-to-verify-dark.md](02-CSS/Tailwind%20CSS/theming-and-tokens/10-how-do-i-write-automated-playwright-tests-to-verify-dark.md) | ✅ | 219 | Step 1: Create Theme Testing Helpers |
+| `02-CSS` | [11-set-up-dark-mode-support.md](02-CSS/Tailwind%20CSS/theming-and-tokens/11-set-up-dark-mode-support.md) | ✅ | 243 | Step 1: Install next-themes |
+| `02-CSS` | [12-how-do-i-set-up-dynamic-theme-switching-using-css.md](02-CSS/Tailwind%20CSS/theming-and-tokens/12-how-do-i-set-up-dynamic-theme-switching-using-css.md) | ✅ | 273 | Step 1: Define Semantic CSS Variables & Themes |
+| `02-CSS` | [13-how-should-i-organize-design-system-tokens-between.md](02-CSS/Tailwind%20CSS/theming-and-tokens/13-how-should-i-organize-design-system-tokens-between.md) | ✅ | 182 | How Should I Organize Design System Tokens Between |
 | `02-CSS` | [14-set-up-automatic-high-contrast-accessibility-themes.md](02-CSS/Tailwind%20CSS/theming-and-tokens/14-set-up-automatic-high-contrast-accessibility-themes.md) | ✅ | 326 | Step 1: Define WCAG AAA Tokens in Tailwind CSS v4 |
-| `02-CSS` | [15-configure-system-theme-sync-with-auto-switching.md](02-CSS/Tailwind%20CSS/theming-and-tokens/15-configure-system-theme-sync-with-auto-switching.md) | ✅ | 349 | Step 1: Semantic Variable Architecture with Brand Presets |
-| `02-CSS` | [16-explore-dynamic-color-themes-with-css-variables-and-cva.md](02-CSS/Tailwind%20CSS/theming-and-tokens/16-explore-dynamic-color-themes-with-css-variables-and-cva.md) | ✅ | 286 | Architecture Overview |
-| `02-CSS` | [17-how-do-i-create-reusable-custom-utilities-using-the.md](02-CSS/Tailwind%20CSS/theming-and-tokens/17-how-do-i-create-reusable-custom-utilities-using-the.md) | ✅ | 100 | Basic Utility |
-| `02-CSS` | [18-how-do-i-configure-custom-theme-colors-fonts-and.md](02-CSS/Tailwind%20CSS/theming-and-tokens/18-how-do-i-configure-custom-theme-colors-fonts-and.md) | ✅ | 79 | Step 1: Add Custom Tokens in Your CSS File |
-| `02-CSS` | [19-how-can-i-create-reusable-css-calc-formulas-for-dynamic.md](02-CSS/Tailwind%20CSS/theming-and-tokens/19-how-can-i-create-reusable-css-calc-formulas-for-dynamic.md) | ✅ | 105 | The Universal Fluid Formula in Pure CSS |
-| `02-CSS` | [20-build-dynamic-runtime-theme-switcher-with-css-variables.md](02-CSS/Tailwind%20CSS/theming-and-tokens/20-build-dynamic-runtime-theme-switcher-with-css-variables.md) | ✅ | 77 | Complete @theme Variable Namespace Reference |
-| `02-CSS` | [21-create-a-css-only-clamp-calculator-using-custom-properties.md](02-CSS/Tailwind%20CSS/theming-and-tokens/21-create-a-css-only-clamp-calculator-using-custom-properties.md) | ✅ | 177 | Step 1: Pure CSS Clamp Calculator Engine |
-| `02-CSS` | [22-configure-custom-fonts-theme-colors-and-design-tokens.md](02-CSS/Tailwind%20CSS/theming-and-tokens/22-configure-custom-fonts-theme-colors-and-design-tokens.md) | ✅ | 291 | Step 1: Load Custom Fonts (next/font or @font-face) |
-| `02-CSS` | [23-build-an-interactive-theme-switcher-dropdown-allowing.md](02-CSS/Tailwind%20CSS/theming-and-tokens/23-build-an-interactive-theme-switcher-dropdown-allowing.md) | ✅ | 304 | 1. Contrast Calculation Engine (utils/contrast.ts) |
-| `02-CSS` | [24-build-an-interactive-theme-previewer-component.md](02-CSS/Tailwind%20CSS/theming-and-tokens/24-build-an-interactive-theme-previewer-component.md) | ✅ | 369 | Complete Component Implementation (React + Tailwind CSS) |
-| `02-CSS` | [25-why-does-tailwind-recommend-native-css-variables-over.md](02-CSS/Tailwind%20CSS/theming-and-tokens/25-why-does-tailwind-recommend-native-css-variables-over.md) | ✅ | 53 | Why Tailwind Recommends CSS Variables Over @apply |
+| `02-CSS` | [15-configure-system-theme-sync-with-auto-switching.md](02-CSS/Tailwind%20CSS/theming-and-tokens/15-configure-system-theme-sync-with-auto-switching.md) | ✅ | 351 | Step 1: Semantic Variable Architecture with Brand Presets |
+| `02-CSS` | [16-explore-dynamic-color-themes-with-css-variables-and-cva.md](02-CSS/Tailwind%20CSS/theming-and-tokens/16-explore-dynamic-color-themes-with-css-variables-and-cva.md) | ✅ | 287 | Architecture Overview |
+| `02-CSS` | [17-how-do-i-create-reusable-custom-utilities-using-the.md](02-CSS/Tailwind%20CSS/theming-and-tokens/17-how-do-i-create-reusable-custom-utilities-using-the.md) | ✅ | 92 | Basic Utility |
+| `02-CSS` | [18-how-do-i-configure-custom-theme-colors-fonts-and.md](02-CSS/Tailwind%20CSS/theming-and-tokens/18-how-do-i-configure-custom-theme-colors-fonts-and.md) | ✅ | 78 | Step 1: Add Custom Tokens in Your CSS File |
+| `02-CSS` | [19-how-can-i-create-reusable-css-calc-formulas-for-dynamic.md](02-CSS/Tailwind%20CSS/theming-and-tokens/19-how-can-i-create-reusable-css-calc-formulas-for-dynamic.md) | ✅ | 107 | The Universal Fluid Formula in Pure CSS |
+| `02-CSS` | [20-build-dynamic-runtime-theme-switcher-with-css-variables.md](02-CSS/Tailwind%20CSS/theming-and-tokens/20-build-dynamic-runtime-theme-switcher-with-css-variables.md) | ✅ | 79 | Complete @theme Variable Namespace Reference |
+| `02-CSS` | [21-create-a-css-only-clamp-calculator-using-custom-properties.md](02-CSS/Tailwind%20CSS/theming-and-tokens/21-create-a-css-only-clamp-calculator-using-custom-properties.md) | ✅ | 179 | Step 1: Pure CSS Clamp Calculator Engine |
+| `02-CSS` | [22-configure-custom-fonts-theme-colors-and-design-tokens.md](02-CSS/Tailwind%20CSS/theming-and-tokens/22-configure-custom-fonts-theme-colors-and-design-tokens.md) | ✅ | 297 | Step 1: Load Custom Fonts (next/font or @font-face) |
+| `02-CSS` | [23-build-an-interactive-theme-switcher-dropdown-allowing.md](02-CSS/Tailwind%20CSS/theming-and-tokens/23-build-an-interactive-theme-switcher-dropdown-allowing.md) | ✅ | 308 | Contrast Calculation Engine (utils/contrast.ts) |
+| `02-CSS` | [24-build-an-interactive-theme-previewer-component.md](02-CSS/Tailwind%20CSS/theming-and-tokens/24-build-an-interactive-theme-previewer-component.md) | ✅ | 371 | Complete Component Implementation (React + Tailwind CSS) |
+| `02-CSS` | [25-why-does-tailwind-recommend-native-css-variables-over.md](02-CSS/Tailwind%20CSS/theming-and-tokens/25-why-does-tailwind-recommend-native-css-variables-over.md) | ✅ | 55 | Why Tailwind Recommends CSS Variables Over @apply |
 | `02-CSS` | [README.md](02-CSS/Tailwind%20CSS/theming-and-tokens/README.md) | — | 35 | theming and tokens |
 | `03-CSS-Interview-Mastery` | [README.md](03-CSS-Interview-Mastery/01-selectors-specificity/assets/README.md) | — | 2 | Diagrams and reference images for selectors & specificity (e.g. a visual specificity-calcu |
 | `03-CSS-Interview-Mastery` | [01-selector-fundamentals-qa.md](03-CSS-Interview-Mastery/01-selectors-specificity/interview-qa/01-selector-fundamentals-qa.md) | — | 20 | Interview Q&A — Selector Fundamentals |
@@ -714,7 +714,7 @@
 | `03-CSS-Interview-Mastery` | [05-opacity-less-than-1-creates-new-stacking-context.md](03-CSS-Interview-Mastery/05-positioning-stacking/output-based/05-opacity-less-than-1-creates-new-stacking-context.md) | ✅ | 30 | Does This Element Establish a New Stacking Context? |
 | `03-CSS-Interview-Mastery` | [06-negative-z-index-vs-static-siblings.md](03-CSS-Interview-Mastery/05-positioning-stacking/output-based/06-negative-z-index-vs-static-siblings.md) | ✅ | 28 | Negative z-index vs. Normal-Flow Siblings |
 | `03-CSS-Interview-Mastery` | [01-build-sticky-table-header-first-column.md](03-CSS-Interview-Mastery/05-positioning-stacking/problems/01-build-sticky-table-header-first-column.md) | ✅ | 90 | Problem: Build a Table with a Sticky Header and a Sticky First Column |
-| `03-CSS-Interview-Mastery` | [02-build-modal-with-correct-stacking.md](03-CSS-Interview-Mastery/05-positioning-stacking/problems/02-build-modal-with-correct-stacking.md) | ✅ | 72 | Problem: Build a Modal with Guaranteed-Correct Stacking |
+| `03-CSS-Interview-Mastery` | [02-build-modal-with-correct-stacking.md](03-CSS-Interview-Mastery/05-positioning-stacking/problems/02-build-modal-with-correct-stacking.md) | ✅ | 73 | Problem: Build a Modal with Guaranteed-Correct Stacking |
 | `03-CSS-Interview-Mastery` | [03-build-dropdown-menu-escaping-overflow-clipping.md](03-CSS-Interview-Mastery/05-positioning-stacking/problems/03-build-dropdown-menu-escaping-overflow-clipping.md) | ✅ | 86 | Problem: Build a Dropdown Menu That Escapes Any Ancestor's overflow: hidden |
 | `03-CSS-Interview-Mastery` | [04-build-tooltip-positioning-system.md](03-CSS-Interview-Mastery/05-positioning-stacking/problems/04-build-tooltip-positioning-system.md) | ✅ | 78 | Problem: Build a Reusable Tooltip Positioning System |
 | `03-CSS-Interview-Mastery` | [README.md](03-CSS-Interview-Mastery/05-positioning-stacking/README.md) | — | 23 | Positioning & Stacking |
@@ -885,7 +885,7 @@
 | `03-CSS-Interview-Mastery` | [06-itcss-import-order-example.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/snippets/06-itcss-import-order-example.md) | ✅ | 21 | Snippet: An ITCSS-Style Import Order |
 | `03-CSS-Interview-Mastery` | [01-bem-naming-convention.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/01-bem-naming-convention.md) | ✅ | 45 | BEM: Block, Element, Modifier |
 | `03-CSS-Interview-Mastery` | [02-oocss-and-smacss.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/02-oocss-and-smacss.md) | ✅ | 53 | OOCSS and SMACSS |
-| `03-CSS-Interview-Mastery` | [03-utility-first-vs-component-scoped-css.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/03-utility-first-vs-component-scoped-css.md) | ✅ | 63 | Utility-First CSS vs Component-Scoped CSS |
+| `03-CSS-Interview-Mastery` | [03-utility-first-vs-component-scoped-css.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/03-utility-first-vs-component-scoped-css.md) | ✅ | 67 | Utility-First CSS vs Component-Scoped CSS |
 | `03-CSS-Interview-Mastery` | [04-specificity-management-at-scale.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/04-specificity-management-at-scale.md) | — | 26 | Specificity Management at Scale |
 | `03-CSS-Interview-Mastery` | [05-itcss-layering.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/05-itcss-layering.md) | ✅ | 40 | ITCSS: Inverted Triangle CSS |
 | `03-CSS-Interview-Mastery` | [06-cascade-layers-at-layer.md](03-CSS-Interview-Mastery/10-css-architecture-methodologies/theory/06-cascade-layers-at-layer.md) | ✅ | 53 | Native Cascade Layers: @layer |
@@ -923,89 +923,89 @@
 | `03-CSS-Interview-Mastery` | [SOURCE-MAP.md](03-CSS-Interview-Mastery/SOURCE-MAP.md) | — | 36 | Source Map — js_polyfills/CSS → this repo |
 | `03-CSS-Interview-Mastery` | [STUDY-PLAN.md](03-CSS-Interview-Mastery/STUDY-PLAN.md) | — | 36 | Suggested Study Plan |
 | `04-Web-APIs-and-DOM` | [00-CHEAT-SHEET.md](04-Web-APIs-and-DOM/00-CHEAT-SHEET.md) | — | 16 | DOM, BOM & Web APIs — Quick Cheat Sheet |
-| `04-Web-APIs-and-DOM` | [01-intersectionobserver.md](04-Web-APIs-and-DOM/01-intersectionobserver.md) | ✅ | 124 | Core Syntax & Basic Example |
-| `04-Web-APIs-and-DOM` | [02-on-demand-content-loading.md](04-Web-APIs-and-DOM/02-on-demand-content-loading.md) | ✅ | 178 | 1. The Core Architecture: Infinite Scroll / On-Demand Component |
-| `04-Web-APIs-and-DOM` | [03-interactiveshapes.md](04-Web-APIs-and-DOM/03-interactiveshapes.md) | ✅ | 368 | Interactive Shape in React (Machine Coding / Frontend Interview) |
-| `04-Web-APIs-and-DOM` | [04-live-search-box-vanilla-js.md](04-Web-APIs-and-DOM/04-live-search-box-vanilla-js.md) | ✅ | 383 | 1. HTML Structure |
-| `04-Web-APIs-and-DOM` | [05-explain-how-to-design-an-offline-first-chat-application.md](04-Web-APIs-and-DOM/05-explain-how-to-design-an-offline-first-chat-application.md) | ✅ | 302 | 1. High-Level Architecture: Single-Directional Sync Loop |
+| `04-Web-APIs-and-DOM` | [01-intersectionobserver.md](04-Web-APIs-and-DOM/01-intersectionobserver.md) | ✅ | 126 | Core Syntax & Basic Example |
+| `04-Web-APIs-and-DOM` | [02-on-demand-content-loading.md](04-Web-APIs-and-DOM/02-on-demand-content-loading.md) | ✅ | 177 | 1. The Core Architecture: Infinite Scroll / On-Demand Component |
+| `04-Web-APIs-and-DOM` | [03-interactiveshapes.md](04-Web-APIs-and-DOM/03-interactiveshapes.md) | ✅ | 308 | Interactive Shape in React (Machine Coding / Frontend Interview) |
+| `04-Web-APIs-and-DOM` | [04-live-search-box-vanilla-js.md](04-Web-APIs-and-DOM/04-live-search-box-vanilla-js.md) | ✅ | 385 | HTML Structure |
+| `04-Web-APIs-and-DOM` | [05-explain-how-to-design-an-offline-first-chat-application.md](04-Web-APIs-and-DOM/05-explain-how-to-design-an-offline-first-chat-application.md) | ✅ | 308 | High-Level Architecture: Single-Directional Sync Loop |
 | `04-Web-APIs-and-DOM` | [06-http-compression-gzip-vs-brotli-vs-zstandard.md](04-Web-APIs-and-DOM/06-http-compression-gzip-vs-brotli-vs-zstandard.md) | ✅ | 622 | HTTP Compression: GZIP vs Brotli vs Zstandard (Zstd) |
 | `04-Web-APIs-and-DOM` | [07-responsive-images.md](04-Web-APIs-and-DOM/07-responsive-images.md) | ✅ | 1,016 | Responsive Images — Complete Guide for React + TypeScript |
 | `04-Web-APIs-and-DOM` | [08-web-workers-api.md](04-Web-APIs-and-DOM/08-web-workers-api.md) | ✅ | 1,038 | Web Workers API – Complete Guide for Senior React Interviews |
 | `04-Web-APIs-and-DOM` | [09-http-cookies.md](04-Web-APIs-and-DOM/09-http-cookies.md) | ✅ | 959 | HTTP Cookies – Complete Senior Developer Interview Guide |
 | `04-Web-APIs-and-DOM` | [00-problem-statement.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/00-problem-statement.md) | ✅ | 811 | Cache API in JavaScript – Complete Interview Guide |
-| `04-Web-APIs-and-DOM` | [01-approach-1-delete-old-cache.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/01-approach-1-delete-old-cache.md) | ✅ | 17 | Approach 1: Delete old cache |
-| `04-Web-APIs-and-DOM` | [02-approach-2-update-individual-resources.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/02-approach-2-update-individual-resources.md) | ✅ | 15 | Approach 2: Update individual resources |
-| `04-Web-APIs-and-DOM` | [03-approach-3-time-based-expiration.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/03-approach-3-time-based-expiration.md) | ✅ | 584 | Approach 3: Time-based expiration |
+| `04-Web-APIs-and-DOM` | [01-approach-1-delete-old-cache.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/01-approach-1-delete-old-cache.md) | ✅ | 19 | Approach 1: Delete old cache |
+| `04-Web-APIs-and-DOM` | [02-approach-2-update-individual-resources.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/02-approach-2-update-individual-resources.md) | ✅ | 17 | Approach 2: Update individual resources |
+| `04-Web-APIs-and-DOM` | [03-approach-3-time-based-expiration.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/03-approach-3-time-based-expiration.md) | ✅ | 586 | Approach 3: Time-based expiration |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/10-cache-api-in-javascript/README.md) | — | 12 | 10-cache-api-in-javascript — Multiple Solutions (3 Approaches) |
 | `04-Web-APIs-and-DOM` | [11-resource-hints-dns-prefetch-preconnect-prefetch-prerender.md](04-Web-APIs-and-DOM/11-resource-hints-dns-prefetch-preconnect-prefetch-prerender.md) | ✅ | 1,576 | Resource Hints: DNS Prefetch, Preconnect, Prefetch, Prerender and Preload |
 | `04-Web-APIs-and-DOM` | [12-clipboard-api-in-javascript.md](04-Web-APIs-and-DOM/12-clipboard-api-in-javascript.md) | ✅ | 1,671 | Clipboard API in JavaScript – Complete Interview Guide |
 | `04-Web-APIs-and-DOM` | [13-mutationobserver-api.md](04-Web-APIs-and-DOM/13-mutationobserver-api.md) | ✅ | 1,680 | MutationObserver API in JavaScript |
 | `04-Web-APIs-and-DOM` | [14-service-worker-api.md](04-Web-APIs-and-DOM/14-service-worker-api.md) | ✅ | 2,261 | Service Worker API – Complete Guide for Senior React Interviews |
-| `04-Web-APIs-and-DOM` | [15-implement-a-web-worker-thread-pool-in-react.md](04-Web-APIs-and-DOM/15-implement-a-web-worker-thread-pool-in-react.md) | ✅ | 299 | Core Architecture |
-| `04-Web-APIs-and-DOM` | [16-how-do-you-implement-client-side-image-compression-in-web.md](04-Web-APIs-and-DOM/16-how-do-you-implement-client-side-image-compression-in-web.md) | ✅ | 347 | Step 1: Implement the Worker Script |
-| `04-Web-APIs-and-DOM` | [17-frontend-networking-patterns.md](04-Web-APIs-and-DOM/17-frontend-networking-patterns.md) | ✅ | 612 | Users keep typing, clicking and switching pages while your app waits for the network. |
+| `04-Web-APIs-and-DOM` | [15-implement-a-web-worker-thread-pool-in-react.md](04-Web-APIs-and-DOM/15-implement-a-web-worker-thread-pool-in-react.md) | ✅ | 304 | Core Architecture |
+| `04-Web-APIs-and-DOM` | [16-how-do-you-implement-client-side-image-compression-in-web.md](04-Web-APIs-and-DOM/16-how-do-you-implement-client-side-image-compression-in-web.md) | ✅ | 355 | Step 1: Implement the Worker Script |
+| `04-Web-APIs-and-DOM` | [17-frontend-networking-patterns.md](04-Web-APIs-and-DOM/17-frontend-networking-patterns.md) | ✅ | 608 | Frontend Networking Patterns |
 | `04-Web-APIs-and-DOM` | [18-javascript-performance-ap.md](04-Web-APIs-and-DOM/18-javascript-performance-ap.md) | ✅ | 861 | JavaScript Performance API — Senior React Interview Guide |
-| `04-Web-APIs-and-DOM` | [01-id-and-class.md](04-Web-APIs-and-DOM/browser-object-model/01-id-and-class.md) | ✅ | 155 | 1. Uniqueness |
-| `04-Web-APIs-and-DOM` | [02-bom.md](04-Web-APIs-and-DOM/browser-object-model/02-bom.md) | ✅ | 2,204 | What is BOM (Browser Object Model)? |
-| `04-Web-APIs-and-DOM` | [01-traversedombylevels.md](04-Web-APIs-and-DOM/document/01-traversedombylevels.md) | ✅ | 113 | Problem Description |
-| `04-Web-APIs-and-DOM` | [02-queryselectorall.md](04-Web-APIs-and-DOM/document/02-queryselectorall.md) | ✅ | 123 | How It Works |
-| `04-Web-APIs-and-DOM` | [03-findnodebyid.md](04-Web-APIs-and-DOM/document/03-findnodebyid.md) | ✅ | 155 | function findNodeById(node, id) { |
-| `04-Web-APIs-and-DOM` | [04-findnextrightsibling.md](04-Web-APIs-and-DOM/document/04-findnextrightsibling.md) | ✅ | 138 | function findNextRightSibling(root, target) { |
-| `04-Web-APIs-and-DOM` | [05-createdom.md](04-Web-APIs-and-DOM/document/05-createdom.md) | ✅ | 162 | function createDom(root) { |
-| `04-Web-APIs-and-DOM` | [06-traverse-dom-level-by-level.md](04-Web-APIs-and-DOM/document/06-traverse-dom-level-by-level.md) | ✅ | 182 | Problem Description |
-| `04-Web-APIs-and-DOM` | [07-domapi.md](04-Web-APIs-and-DOM/document/07-domapi.md) | ✅ | 214 | /User Implement DOM API  / |
-| `04-Web-APIs-and-DOM` | [08-updatecheckboxhierarchy.md](04-Web-APIs-and-DOM/document/08-updatecheckboxhierarchy.md) | ✅ | 143 | function updateCheckboxHierarchy(event) { |
+| `04-Web-APIs-and-DOM` | [01-id-and-class.md](04-Web-APIs-and-DOM/browser-object-model/01-id-and-class.md) | ✅ | 157 | Uniqueness |
+| `04-Web-APIs-and-DOM` | [02-bom.md](04-Web-APIs-and-DOM/browser-object-model/02-bom.md) | ✅ | 1,976 | What is BOM (Browser Object Model)? |
+| `04-Web-APIs-and-DOM` | [01-traversedombylevels.md](04-Web-APIs-and-DOM/document/01-traversedombylevels.md) | ✅ | 115 | Problem Description |
+| `04-Web-APIs-and-DOM` | [02-queryselectorall.md](04-Web-APIs-and-DOM/document/02-queryselectorall.md) | ✅ | 125 | How It Works |
+| `04-Web-APIs-and-DOM` | [03-findnodebyid.md](04-Web-APIs-and-DOM/document/03-findnodebyid.md) | ✅ | 157 | Findnodebyid |
+| `04-Web-APIs-and-DOM` | [04-findnextrightsibling.md](04-Web-APIs-and-DOM/document/04-findnextrightsibling.md) | ✅ | 140 | Findnextrightsibling |
+| `04-Web-APIs-and-DOM` | [05-createdom.md](04-Web-APIs-and-DOM/document/05-createdom.md) | ✅ | 164 | Createdom |
+| `04-Web-APIs-and-DOM` | [06-traverse-dom-level-by-level.md](04-Web-APIs-and-DOM/document/06-traverse-dom-level-by-level.md) | ✅ | 184 | Problem Description |
+| `04-Web-APIs-and-DOM` | [07-domapi.md](04-Web-APIs-and-DOM/document/07-domapi.md) | ✅ | 216 | Domapi |
+| `04-Web-APIs-and-DOM` | [08-updatecheckboxhierarchy.md](04-Web-APIs-and-DOM/document/08-updatecheckboxhierarchy.md) | ✅ | 145 | Updatecheckboxhierarchy |
 | `04-Web-APIs-and-DOM` | [01-dom-traversal-in-javascript.md](04-Web-APIs-and-DOM/document/domtravesal/01-dom-traversal-in-javascript.md) | ✅ | 20 | DOM Traversal in JavaScript |
 | `04-Web-APIs-and-DOM` | [02-parent-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/02-parent-traversal.md) | ✅ | 32 | Parent Traversal |
 | `04-Web-APIs-and-DOM` | [03-child-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/03-child-traversal.md) | ✅ | 56 | Child Traversal |
 | `04-Web-APIs-and-DOM` | [04-sibling-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/04-sibling-traversal.md) | ✅ | 37 | Sibling Traversal |
 | `04-Web-APIs-and-DOM` | [05-traversing-all-children.md](04-Web-APIs-and-DOM/document/domtravesal/05-traversing-all-children.md) | ✅ | 25 | Traversing All Children |
 | `04-Web-APIs-and-DOM` | [06-closest-method.md](04-Web-APIs-and-DOM/document/domtravesal/06-closest-method.md) | ✅ | 22 | Closest Method |
-| `04-Web-APIs-and-DOM` | [07-react-example-using-useref.md](04-Web-APIs-and-DOM/document/domtravesal/07-react-example-using-useref.md) | ✅ | 46 | React Example Using useRef |
+| `04-Web-APIs-and-DOM` | [07-react-example-using-useref.md](04-Web-APIs-and-DOM/document/domtravesal/07-react-example-using-useref.md) | ✅ | 26 | React Example Using useRef |
 | `04-Web-APIs-and-DOM` | [08-traversing-table-rows.md](04-Web-APIs-and-DOM/document/domtravesal/08-traversing-table-rows.md) | ✅ | 22 | Traversing Table Rows |
 | `04-Web-APIs-and-DOM` | [09-event-delegation-+-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/09-event-delegation-%2B-traversal.md) | ✅ | 37 | Event Delegation + Traversal |
 | `04-Web-APIs-and-DOM` | [10-common-dom-traversal-methods.md](04-Web-APIs-and-DOM/document/domtravesal/10-common-dom-traversal-methods.md) | — | 17 | Common DOM Traversal Methods |
 | `04-Web-APIs-and-DOM` | [11-interview-questions.md](04-Web-APIs-and-DOM/document/domtravesal/11-interview-questions.md) | ✅ | 61 | Interview Questions |
-| `04-Web-APIs-and-DOM` | [12-react-interview-example.md](04-Web-APIs-and-DOM/document/domtravesal/12-react-interview-example.md) | ✅ | 28 | React Interview Example |
+| `04-Web-APIs-and-DOM` | [12-react-interview-example.md](04-Web-APIs-and-DOM/document/domtravesal/12-react-interview-example.md) | ✅ | 22 | React Interview Example |
 | `04-Web-APIs-and-DOM` | [13-senior-react-interview-answer.md](04-Web-APIs-and-DOM/document/domtravesal/13-senior-react-interview-answer.md) | — | 5 | Senior React Interview Answer |
 | `04-Web-APIs-and-DOM` | [14-dom-traversal-with-event-delegation.md](04-Web-APIs-and-DOM/document/domtravesal/14-dom-traversal-with-event-delegation.md) | ✅ | 73 | DOM Traversal with Event Delegation |
-| `04-Web-APIs-and-DOM` | [15-react-example-using-useref-for-dom-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/15-react-example-using-useref-for-dom-traversal.md) | ✅ | 60 | React Example Using useRef for DOM Traversal |
-| `04-Web-APIs-and-DOM` | [16-traversing-children.md](04-Web-APIs-and-DOM/document/domtravesal/16-traversing-children.md) | ✅ | 49 | Traversing Children |
-| `04-Web-APIs-and-DOM` | [17-using-closest.md](04-Web-APIs-and-DOM/document/domtravesal/17-using-closest.md) | ✅ | 39 | Using closest() |
-| `04-Web-APIs-and-DOM` | [18-common-dom-traversal-pitfalls-in-react.md](04-Web-APIs-and-DOM/document/domtravesal/18-common-dom-traversal-pitfalls-in-react.md) | ✅ | 156 | Common DOM Traversal Pitfalls in React |
-| `04-Web-APIs-and-DOM` | [19-real-react-use-cases-for-dom-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/19-real-react-use-cases-for-dom-traversal.md) | ✅ | 46 | Real React Use Cases for DOM Traversal |
+| `04-Web-APIs-and-DOM` | [15-react-example-using-useref-for-dom-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/15-react-example-using-useref-for-dom-traversal.md) | ✅ | 36 | React Example Using useRef for DOM Traversal |
+| `04-Web-APIs-and-DOM` | [16-traversing-children.md](04-Web-APIs-and-DOM/document/domtravesal/16-traversing-children.md) | ✅ | 30 | Traversing Children |
+| `04-Web-APIs-and-DOM` | [17-using-closest.md](04-Web-APIs-and-DOM/document/domtravesal/17-using-closest.md) | ✅ | 30 | Using closest() |
+| `04-Web-APIs-and-DOM` | [18-common-dom-traversal-pitfalls-in-react.md](04-Web-APIs-and-DOM/document/domtravesal/18-common-dom-traversal-pitfalls-in-react.md) | ✅ | 144 | Common DOM Traversal Pitfalls in React |
+| `04-Web-APIs-and-DOM` | [19-real-react-use-cases-for-dom-traversal.md](04-Web-APIs-and-DOM/document/domtravesal/19-real-react-use-cases-for-dom-traversal.md) | ✅ | 42 | Real React Use Cases for DOM Traversal |
 | `04-Web-APIs-and-DOM` | [20-interview-answer.md](04-Web-APIs-and-DOM/document/domtravesal/20-interview-answer.md) | — | 7 | Interview Answer |
-| `04-Web-APIs-and-DOM` | [21-1-react-example-using-closest-for-event-delegation.md](04-Web-APIs-and-DOM/document/domtravesal/21-1-react-example-using-closest-for-event-delegation.md) | ✅ | 68 | 1. React Example Using closest() for Event Delegation |
-| `04-Web-APIs-and-DOM` | [22-2-managing-focus-with-useref.md](04-Web-APIs-and-DOM/document/domtravesal/22-2-managing-focus-with-useref.md) | ✅ | 115 | 2. Managing Focus with useRef |
-| `04-Web-APIs-and-DOM` | [23-3-best-practices-to-avoid-dom-traversal-issues-in.md](04-Web-APIs-and-DOM/document/domtravesal/23-3-best-practices-to-avoid-dom-traversal-issues-in.md) | ✅ | 173 | 3. Best Practices to Avoid DOM Traversal Issues in React |
+| `04-Web-APIs-and-DOM` | [21-1-react-example-using-closest-for-event-delegation.md](04-Web-APIs-and-DOM/document/domtravesal/21-1-react-example-using-closest-for-event-delegation.md) | ✅ | 59 | 1. React Example Using closest() for Event Delegation |
+| `04-Web-APIs-and-DOM` | [22-2-managing-focus-with-useref.md](04-Web-APIs-and-DOM/document/domtravesal/22-2-managing-focus-with-useref.md) | ✅ | 82 | 2. Managing Focus with useRef |
+| `04-Web-APIs-and-DOM` | [23-3-best-practices-to-avoid-dom-traversal-issues-in.md](04-Web-APIs-and-DOM/document/domtravesal/23-3-best-practices-to-avoid-dom-traversal-issues-in.md) | ✅ | 158 | 3. Best Practices to Avoid DOM Traversal Issues in React |
 | `04-Web-APIs-and-DOM` | [24-senior-react-interview-answer.md](04-Web-APIs-and-DOM/document/domtravesal/24-senior-react-interview-answer.md) | ✅ | 31 | Senior React Interview Answer |
-| `04-Web-APIs-and-DOM` | [25-accessible-file-explorer-example.md](04-Web-APIs-and-DOM/document/domtravesal/25-accessible-file-explorer-example.md) | ✅ | 24 | Accessible File Explorer Example |
-| `04-Web-APIs-and-DOM` | [26-component.md](04-Web-APIs-and-DOM/document/domtravesal/26-component.md) | ✅ | 139 | Component |
-| `04-Web-APIs-and-DOM` | [27-dom-navigation.md](04-Web-APIs-and-DOM/document/domtravesal/27-dom-navigation.md) | ✅ | 32 | DOM Navigation |
-| `04-Web-APIs-and-DOM` | [28-tree-structure-example.md](04-Web-APIs-and-DOM/document/domtravesal/28-tree-structure-example.md) | ✅ | 45 | Tree Structure Example |
-| `04-Web-APIs-and-DOM` | [29-using-closest-for-event-delegation.md](04-Web-APIs-and-DOM/document/domtravesal/29-using-closest-for-event-delegation.md) | ✅ | 36 | Using closest() for Event Delegation |
-| `04-Web-APIs-and-DOM` | [30-accessibility-best-practices.md](04-Web-APIs-and-DOM/document/domtravesal/30-accessibility-best-practices.md) | ✅ | 74 | Accessibility Best Practices |
+| `04-Web-APIs-and-DOM` | [25-accessible-file-explorer-example.md](04-Web-APIs-and-DOM/document/domtravesal/25-accessible-file-explorer-example.md) | ✅ | 23 | Accessible File Explorer Example |
+| `04-Web-APIs-and-DOM` | [26-component.md](04-Web-APIs-and-DOM/document/domtravesal/26-component.md) | ✅ | 69 | Component |
+| `04-Web-APIs-and-DOM` | [27-dom-navigation.md](04-Web-APIs-and-DOM/document/domtravesal/27-dom-navigation.md) | ✅ | 30 | DOM Navigation |
+| `04-Web-APIs-and-DOM` | [28-tree-structure-example.md](04-Web-APIs-and-DOM/document/domtravesal/28-tree-structure-example.md) | ✅ | 41 | Tree Structure Example |
+| `04-Web-APIs-and-DOM` | [29-using-closest-for-event-delegation.md](04-Web-APIs-and-DOM/document/domtravesal/29-using-closest-for-event-delegation.md) | ✅ | 27 | Using closest() for Event Delegation |
+| `04-Web-APIs-and-DOM` | [30-accessibility-best-practices.md](04-Web-APIs-and-DOM/document/domtravesal/30-accessibility-best-practices.md) | ✅ | 73 | Accessibility Best Practices |
 | `04-Web-APIs-and-DOM` | [31-senior-react-interview-answer.md](04-Web-APIs-and-DOM/document/domtravesal/31-senior-react-interview-answer.md) | ✅ | 22 | Senior React Interview Answer |
 | `04-Web-APIs-and-DOM` | [32-accessible-file-explorer-react-complete-example.md](04-Web-APIs-and-DOM/document/domtravesal/32-accessible-file-explorer-react-complete-example.md) | — | 21 | Accessible File Explorer (React) – Complete Example |
-| `04-Web-APIs-and-DOM` | [33-what-aria-roles-mean.md](04-Web-APIs-and-DOM/document/domtravesal/33-what-aria-roles-mean.md) | ✅ | 61 | What ARIA Roles Mean |
-| `04-Web-APIs-and-DOM` | [34-file-data.md](04-Web-APIs-and-DOM/document/domtravesal/34-file-data.md) | ✅ | 38 | File Data |
-| `04-Web-APIs-and-DOM` | [35-complete-react-component.md](04-Web-APIs-and-DOM/document/domtravesal/35-complete-react-component.md) | ✅ | 306 | Complete React Component |
+| `04-Web-APIs-and-DOM` | [33-what-aria-roles-mean.md](04-Web-APIs-and-DOM/document/domtravesal/33-what-aria-roles-mean.md) | ✅ | 60 | What ARIA Roles Mean |
+| `04-Web-APIs-and-DOM` | [34-file-data.md](04-Web-APIs-and-DOM/document/domtravesal/34-file-data.md) | ✅ | 37 | File Data |
+| `04-Web-APIs-and-DOM` | [35-complete-react-component.md](04-Web-APIs-and-DOM/document/domtravesal/35-complete-react-component.md) | ✅ | 172 | Complete React Component |
 | `04-Web-APIs-and-DOM` | [36-keyboard-support.md](04-Web-APIs-and-DOM/document/domtravesal/36-keyboard-support.md) | — | 14 | Keyboard Support |
-| `04-Web-APIs-and-DOM` | [37-focus-management-flow.md](04-Web-APIs-and-DOM/document/domtravesal/37-focus-management-flow.md) | ✅ | 25 | Focus Management Flow |
-| `04-Web-APIs-and-DOM` | [38-accessibility-best-practices.md](04-Web-APIs-and-DOM/document/domtravesal/38-accessibility-best-practices.md) | ✅ | 60 | Accessibility Best Practices |
+| `04-Web-APIs-and-DOM` | [37-focus-management-flow.md](04-Web-APIs-and-DOM/document/domtravesal/37-focus-management-flow.md) | ✅ | 23 | Focus Management Flow |
+| `04-Web-APIs-and-DOM` | [38-accessibility-best-practices.md](04-Web-APIs-and-DOM/document/domtravesal/38-accessibility-best-practices.md) | ✅ | 59 | Accessibility Best Practices |
 | `04-Web-APIs-and-DOM` | [39-senior-react-interview-answer.md](04-Web-APIs-and-DOM/document/domtravesal/39-senior-react-interview-answer.md) | ✅ | 24 | Senior React Interview Answer |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/document/domtravesal/README.md) | — | 47 | domTravesal |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/document/README.md) | — | 22 | document |
-| `04-Web-APIs-and-DOM` | [01-html-dom-animation.md](04-Web-APIs-and-DOM/DOM/01-html-dom-animation.md) | ✅ | 170 | 1. Modern Standard: requestAnimationFrame() |
-| `04-Web-APIs-and-DOM` | [02-the-dom-tree-structure.md](04-Web-APIs-and-DOM/DOM/02-the-dom-tree-structure.md) | ✅ | 316 | 1. The DOM Tree Structure |
-| `04-Web-APIs-and-DOM` | [03-properties.md](04-Web-APIs-and-DOM/DOM/03-properties.md) | ✅ | 341 | 1. Document Structure & Metadata Properties |
-| `04-Web-APIs-and-DOM` | [00-problem-statement.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/00-problem-statement.md) | ✅ | 426 | 1. Native HTML Validation vs. Custom JavaScript |
-| `04-Web-APIs-and-DOM` | [01-method-1-using-xmlhttprequest-simplest-most-broadly.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/01-method-1-using-xmlhttprequest-simplest-most-broadly.md) | ✅ | 104 | Method 1: Using XMLHttpRequest (Simplest & Most Broadly Supported) |
-| `04-Web-APIs-and-DOM` | [02-method-2-using-the-modern-fetch-api.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/02-method-2-using-the-modern-fetch-api.md) | ✅ | 107 | Method 2: Using the Modern Fetch API with TransformStream |
+| `04-Web-APIs-and-DOM` | [01-html-dom-animation.md](04-Web-APIs-and-DOM/DOM/01-html-dom-animation.md) | ✅ | 172 | Modern Standard: requestAnimationFrame() |
+| `04-Web-APIs-and-DOM` | [02-the-dom-tree-structure.md](04-Web-APIs-and-DOM/DOM/02-the-dom-tree-structure.md) | ✅ | 318 | The DOM Tree Structure |
+| `04-Web-APIs-and-DOM` | [03-properties.md](04-Web-APIs-and-DOM/DOM/03-properties.md) | ✅ | 343 | Document Structure & Metadata Properties |
+| `04-Web-APIs-and-DOM` | [00-problem-statement.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/00-problem-statement.md) | ✅ | 428 | Native HTML Validation vs. Custom JavaScript |
+| `04-Web-APIs-and-DOM` | [01-method-1-using-xmlhttprequest-simplest-most-broadly.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/01-method-1-using-xmlhttprequest-simplest-most-broadly.md) | ✅ | 106 | Method 1: Using XMLHttpRequest (Simplest & Most Broadly Supported) |
+| `04-Web-APIs-and-DOM` | [02-method-2-using-the-modern-fetch-api.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/02-method-2-using-the-modern-fetch-api.md) | ✅ | 109 | Method 2: Using the Modern Fetch API with TransformStream |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/DOM/04-native-html-validation-vs-custom-javascript/README.md) | — | 11 | 04-native-html-validation-vs-custom-javascript — Multiple Solutions (2 Approaches) |
-| `04-Web-APIs-and-DOM` | [05-the-3-pillar-technologies.md](04-Web-APIs-and-DOM/DOM/05-the-3-pillar-technologies.md) | ✅ | 685 | 1. The 3 Pillar Technologies |
+| `04-Web-APIs-and-DOM` | [05-the-3-pillar-technologies.md](04-Web-APIs-and-DOM/DOM/05-the-3-pillar-technologies.md) | ✅ | 687 | The 3 Pillar Technologies |
 | `04-Web-APIs-and-DOM` | [06-interview-quiz.md](04-Web-APIs-and-DOM/DOM/06-interview-quiz.md) | ✅ | 1,313 | 1. What is the DOM, and how does it relate to HTML? |
-| `04-Web-APIs-and-DOM` | [00-intro-preamble.md](04-Web-APIs-and-DOM/DOM/dom/00-intro-preamble.md) | — | 3 | Since you're preparing for Senior React / Tech Lead / Architect roles, interviewers usuall |
+| `04-Web-APIs-and-DOM` | [00-intro-preamble.md](04-Web-APIs-and-DOM/DOM/dom/00-intro-preamble.md) | — | 5 | Intro Preamble |
 | `04-Web-APIs-and-DOM` | [01-architect-level-dom-questions.md](04-Web-APIs-and-DOM/DOM/dom/01-architect-level-dom-questions.md) | — | 11 | Architect-Level DOM Questions |
 | `04-Web-APIs-and-DOM` | [02-explain-the-complete-browser-rendering-pipeline.md](04-Web-APIs-and-DOM/DOM/dom/02-explain-the-complete-browser-rendering-pipeline.md) | — | 7 | Explain the Complete Browser Rendering Pipeline: HTML → Pixels |
 | `04-Web-APIs-and-DOM` | [03-high-level-flow.md](04-Web-APIs-and-DOM/DOM/dom/03-high-level-flow.md) | ✅ | 27 | High-Level Flow |
@@ -1018,14 +1018,14 @@
 | `04-Web-APIs-and-DOM` | [10-step-7-layout-reflow.md](04-Web-APIs-and-DOM/DOM/dom/10-step-7-layout-reflow.md) | ✅ | 57 | Step 7: Layout (Reflow) |
 | `04-Web-APIs-and-DOM` | [100-1-direct-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/100-1-direct-dom-updates.md) | ✅ | 117 | 1. Direct DOM Updates |
 | `04-Web-APIs-and-DOM` | [101-2-documentfragment.md](04-Web-APIs-and-DOM/DOM/dom/101-2-documentfragment.md) | ✅ | 116 | 2. DocumentFragment |
-| `04-Web-APIs-and-DOM` | [102-3-virtual-dom.md](04-Web-APIs-and-DOM/DOM/dom/102-3-virtual-dom.md) | ✅ | 132 | 3. Virtual DOM |
+| `04-Web-APIs-and-DOM` | [102-3-virtual-dom.md](04-Web-APIs-and-DOM/DOM/dom/102-3-virtual-dom.md) | ✅ | 131 | 3. Virtual DOM |
 | `04-Web-APIs-and-DOM` | [103-architect-perspective.md](04-Web-APIs-and-DOM/DOM/dom/103-architect-perspective.md) | ✅ | 52 | Architect Perspective |
 | `04-Web-APIs-and-DOM` | [104-real-world-example.md](04-Web-APIs-and-DOM/DOM/dom/104-real-world-example.md) | ✅ | 39 | Real-World Example |
 | `04-Web-APIs-and-DOM` | [105-architect-level-answer-1-minute.md](04-Web-APIs-and-DOM/DOM/dom/105-architect-level-answer-1-minute.md) | — | 5 | Architect-Level Answer (1 Minute) |
 | `04-Web-APIs-and-DOM` | [106-compare-performance-impacts.md](04-Web-APIs-and-DOM/DOM/dom/106-compare-performance-impacts.md) | ✅ | 50 | Compare Performance Impacts |
 | `04-Web-APIs-and-DOM` | [107-2-documentfragment.md](04-Web-APIs-and-DOM/DOM/dom/107-2-documentfragment.md) | ✅ | 54 | 2. DocumentFragment |
 | `04-Web-APIs-and-DOM` | [108-3-virtual-dom.md](04-Web-APIs-and-DOM/DOM/dom/108-3-virtual-dom.md) | ✅ | 46 | 3. Virtual DOM |
-| `04-Web-APIs-and-DOM` | [109-security-considerations.md](04-Web-APIs-and-DOM/DOM/dom/109-security-considerations.md) | ✅ | 105 | Security Considerations |
+| `04-Web-APIs-and-DOM` | [109-security-considerations.md](04-Web-APIs-and-DOM/DOM/dom/109-security-considerations.md) | ✅ | 104 | Security Considerations |
 | `04-Web-APIs-and-DOM` | [11-step-8-paint.md](04-Web-APIs-and-DOM/DOM/dom/11-step-8-paint.md) | ✅ | 39 | Step 8: Paint |
 | `04-Web-APIs-and-DOM` | [110-best-use-cases.md](04-Web-APIs-and-DOM/DOM/dom/110-best-use-cases.md) | ✅ | 24 | Best Use Cases |
 | `04-Web-APIs-and-DOM` | [111-when-to-use-documentfragment.md](04-Web-APIs-and-DOM/DOM/dom/111-when-to-use-documentfragment.md) | ✅ | 33 | When to Use DocumentFragment |
@@ -1066,7 +1066,7 @@
 | `04-Web-APIs-and-DOM` | [143-3-typescript-event-contract.md](04-Web-APIs-and-DOM/DOM/dom/143-3-typescript-event-contract.md) | ✅ | 36 | 3. TypeScript Event Contract |
 | `04-Web-APIs-and-DOM` | [144-4-event-bus-implementation-using-eventtarget.md](04-Web-APIs-and-DOM/DOM/dom/144-4-event-bus-implementation-using-eventtarget.md) | ✅ | 58 | 4. Event Bus Implementation using EventTarget |
 | `04-Web-APIs-and-DOM` | [145-6-subscribing-to-an-event.md](04-Web-APIs-and-DOM/DOM/dom/145-6-subscribing-to-an-event.md) | ✅ | 23 | 6. Subscribing to an Event |
-| `04-Web-APIs-and-DOM` | [146-7-react-usage-example.md](04-Web-APIs-and-DOM/DOM/dom/146-7-react-usage-example.md) | ✅ | 24 | 7. React Usage Example |
+| `04-Web-APIs-and-DOM` | [146-7-react-usage-example.md](04-Web-APIs-and-DOM/DOM/dom/146-7-react-usage-example.md) | ✅ | 23 | 7. React Usage Example |
 | `04-Web-APIs-and-DOM` | [147-8-vanilla-javascript-version.md](04-Web-APIs-and-DOM/DOM/dom/147-8-vanilla-javascript-version.md) | ✅ | 31 | 8. Vanilla JavaScript Version |
 | `04-Web-APIs-and-DOM` | [148-9-when-is-dom-custom-event-bus-preferred.md](04-Web-APIs-and-DOM/DOM/dom/148-9-when-is-dom-custom-event-bus-preferred.md) | ✅ | 28 | 9. When is DOM Custom Event Bus Preferred? |
 | `04-Web-APIs-and-DOM` | [149-10-when-is-redux-better.md](04-Web-APIs-and-DOM/DOM/dom/149-10-when-is-redux-better.md) | ✅ | 32 | 10. When is Redux Better? |
@@ -1078,12 +1078,12 @@
 | `04-Web-APIs-and-DOM` | [154-15-architect-level-answer.md](04-Web-APIs-and-DOM/DOM/dom/154-15-architect-level-answer.md) | — | 13 | 15. Architect-Level Answer |
 | `04-Web-APIs-and-DOM` | [155-explain-how-react-s-virtual-dom-works-internally.md](04-Web-APIs-and-DOM/DOM/dom/155-explain-how-react-s-virtual-dom-works-internally.md) | — | 19 | Explain How React's Virtual DOM Works Internally and Why It Improves Performance |
 | `04-Web-APIs-and-DOM` | [156-1-what-is-the-real-dom.md](04-Web-APIs-and-DOM/DOM/dom/156-1-what-is-the-real-dom.md) | ✅ | 47 | 1. What is the Real DOM? |
-| `04-Web-APIs-and-DOM` | [157-2-what-is-virtual-dom.md](04-Web-APIs-and-DOM/DOM/dom/157-2-what-is-virtual-dom.md) | ✅ | 36 | 2. What is Virtual DOM? |
-| `04-Web-APIs-and-DOM` | [158-3-what-happens-when-state-changes.md](04-Web-APIs-and-DOM/DOM/dom/158-3-what-happens-when-state-changes.md) | ✅ | 37 | 3. What Happens When State Changes? |
+| `04-Web-APIs-and-DOM` | [157-2-what-is-virtual-dom.md](04-Web-APIs-and-DOM/DOM/dom/157-2-what-is-virtual-dom.md) | ✅ | 35 | 2. What is Virtual DOM? |
+| `04-Web-APIs-and-DOM` | [158-3-what-happens-when-state-changes.md](04-Web-APIs-and-DOM/DOM/dom/158-3-what-happens-when-state-changes.md) | ✅ | 36 | 3. What Happens When State Changes? |
 | `04-Web-APIs-and-DOM` | [159-4-reconciliation.md](04-Web-APIs-and-DOM/DOM/dom/159-4-reconciliation.md) | ✅ | 34 | 4. Reconciliation |
 | `04-Web-APIs-and-DOM` | [16-1-how-cssom-affects-the-rendering-pipeline.md](04-Web-APIs-and-DOM/DOM/dom/16-1-how-cssom-affects-the-rendering-pipeline.md) | ✅ | 107 | 1. How CSSOM Affects the Rendering Pipeline |
-| `04-Web-APIs-and-DOM` | [160-5-diffing-algorithm.md](04-Web-APIs-and-DOM/DOM/dom/160-5-diffing-algorithm.md) | ✅ | 42 | 5. Diffing Algorithm |
-| `04-Web-APIs-and-DOM` | [161-6-react-diffing-rules.md](04-Web-APIs-and-DOM/DOM/dom/161-6-react-diffing-rules.md) | ✅ | 72 | 6. React Diffing Rules |
+| `04-Web-APIs-and-DOM` | [160-5-diffing-algorithm.md](04-Web-APIs-and-DOM/DOM/dom/160-5-diffing-algorithm.md) | ✅ | 41 | 5. Diffing Algorithm |
+| `04-Web-APIs-and-DOM` | [161-6-react-diffing-rules.md](04-Web-APIs-and-DOM/DOM/dom/161-6-react-diffing-rules.md) | ✅ | 71 | 6. React Diffing Rules |
 | `04-Web-APIs-and-DOM` | [162-7-render-phase-vs-commit-phase.md](04-Web-APIs-and-DOM/DOM/dom/162-7-render-phase-vs-commit-phase.md) | ✅ | 47 | 7. Render Phase vs Commit Phase |
 | `04-Web-APIs-and-DOM` | [163-8-react-fiber-modern-react-internals.md](04-Web-APIs-and-DOM/DOM/dom/163-8-react-fiber-modern-react-internals.md) | ✅ | 33 | 8. React Fiber (Modern React Internals) |
 | `04-Web-APIs-and-DOM` | [164-how-fiber-works.md](04-Web-APIs-and-DOM/DOM/dom/164-how-fiber-works.md) | ✅ | 33 | How Fiber Works |
@@ -1091,7 +1091,7 @@
 | `04-Web-APIs-and-DOM` | [166-why-virtual-dom-improves-performance.md](04-Web-APIs-and-DOM/DOM/dom/166-why-virtual-dom-improves-performance.md) | ✅ | 65 | Why Virtual DOM Improves Performance |
 | `04-Web-APIs-and-DOM` | [167-important-interview-clarification.md](04-Web-APIs-and-DOM/DOM/dom/167-important-interview-clarification.md) | ✅ | 27 | Important Interview Clarification |
 | `04-Web-APIs-and-DOM` | [168-architect-level-answer-2-minutes.md](04-Web-APIs-and-DOM/DOM/dom/168-architect-level-answer-2-minutes.md) | ✅ | 122 | Architect-Level Answer (2 Minutes) |
-| `04-Web-APIs-and-DOM` | [169-react-diffing-algorithm-detailed.md](04-Web-APIs-and-DOM/DOM/dom/169-react-diffing-algorithm-detailed.md) | ✅ | 211 | React Diffing Algorithm (Detailed) |
+| `04-Web-APIs-and-DOM` | [169-react-diffing-algorithm-detailed.md](04-Web-APIs-and-DOM/DOM/dom/169-react-diffing-algorithm-detailed.md) | ✅ | 210 | React Diffing Algorithm (Detailed) |
 | `04-Web-APIs-and-DOM` | [17-2-what-triggers-reflow-layout.md](04-Web-APIs-and-DOM/DOM/dom/17-2-what-triggers-reflow-layout.md) | ✅ | 131 | 2. What Triggers Reflow (Layout)? |
 | `04-Web-APIs-and-DOM` | [170-render-phase-vs-commit-phase.md](04-Web-APIs-and-DOM/DOM/dom/170-render-phase-vs-commit-phase.md) | ✅ | 46 | Render Phase vs Commit Phase |
 | `04-Web-APIs-and-DOM` | [171-performance-benefits-virtual-dom-vs-direct-dom.md](04-Web-APIs-and-DOM/DOM/dom/171-performance-benefits-virtual-dom-vs-direct-dom.md) | ✅ | 79 | Performance Benefits: Virtual DOM vs Direct DOM |
@@ -1102,32 +1102,32 @@
 | `04-Web-APIs-and-DOM` | [176-1-canvas-rendering.md](04-Web-APIs-and-DOM/DOM/dom/176-1-canvas-rendering.md) | ✅ | 81 | 1. Canvas Rendering |
 | `04-Web-APIs-and-DOM` | [177-2-svg-editors.md](04-Web-APIs-and-DOM/DOM/dom/177-2-svg-editors.md) | ✅ | 53 | 2. SVG Editors |
 | `04-Web-APIs-and-DOM` | [178-3-high-frequency-charts.md](04-Web-APIs-and-DOM/DOM/dom/178-3-high-frequency-charts.md) | ✅ | 57 | 3. High-Frequency Charts |
-| `04-Web-APIs-and-DOM` | [179-4-animations.md](04-Web-APIs-and-DOM/DOM/dom/179-4-animations.md) | ✅ | 51 | 4. Animations |
+| `04-Web-APIs-and-DOM` | [179-4-animations.md](04-Web-APIs-and-DOM/DOM/dom/179-4-animations.md) | ✅ | 50 | 4. Animations |
 | `04-Web-APIs-and-DOM` | [18-3-what-triggers-repaint.md](04-Web-APIs-and-DOM/DOM/dom/18-3-what-triggers-repaint.md) | ✅ | 88 | 3. What Triggers Repaint? |
-| `04-Web-APIs-and-DOM` | [180-5-extremely-simple-dom-changes.md](04-Web-APIs-and-DOM/DOM/dom/180-5-extremely-simple-dom-changes.md) | ✅ | 27 | 5. Extremely Simple DOM Changes |
+| `04-Web-APIs-and-DOM` | [180-5-extremely-simple-dom-changes.md](04-Web-APIs-and-DOM/DOM/dom/180-5-extremely-simple-dom-changes.md) | ✅ | 26 | 5. Extremely Simple DOM Changes |
 | `04-Web-APIs-and-DOM` | [181-performance-comparison.md](04-Web-APIs-and-DOM/DOM/dom/181-performance-comparison.md) | — | 16 | Performance Comparison |
 | `04-Web-APIs-and-DOM` | [182-architect-rule.md](04-Web-APIs-and-DOM/DOM/dom/182-architect-rule.md) | ✅ | 49 | Architect Rule |
 | `04-Web-APIs-and-DOM` | [183-hybrid-architecture-what-architects-actually-do.md](04-Web-APIs-and-DOM/DOM/dom/183-hybrid-architecture-what-architects-actually-do.md) | ✅ | 38 | Hybrid Architecture (What Architects Actually Do) |
 | `04-Web-APIs-and-DOM` | [184-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/184-architect-level-interview-answer.md) | — | 5 | Architect-Level Interview Answer |
-| `04-Web-APIs-and-DOM` | [185-1-examples-of-virtual-dom-overhead-in-complex.md](04-Web-APIs-and-DOM/DOM/dom/185-1-examples-of-virtual-dom-overhead-in-complex.md) | ✅ | 172 | 1. Examples of Virtual DOM Overhead in Complex Applications |
-| `04-Web-APIs-and-DOM` | [186-2-how-to-optimise-react-for-animation-heavy-uis.md](04-Web-APIs-and-DOM/DOM/dom/186-2-how-to-optimise-react-for-animation-heavy-uis.md) | ✅ | 172 | 2. How to Optimise React for Animation-Heavy UIs |
+| `04-Web-APIs-and-DOM` | [185-1-examples-of-virtual-dom-overhead-in-complex.md](04-Web-APIs-and-DOM/DOM/dom/185-1-examples-of-virtual-dom-overhead-in-complex.md) | ✅ | 171 | 1. Examples of Virtual DOM Overhead in Complex Applications |
+| `04-Web-APIs-and-DOM` | [186-2-how-to-optimise-react-for-animation-heavy-uis.md](04-Web-APIs-and-DOM/DOM/dom/186-2-how-to-optimise-react-for-animation-heavy-uis.md) | ✅ | 171 | 2. How to Optimise React for Animation-Heavy UIs |
 | `04-Web-APIs-and-DOM` | [187-3-react-virtual-dom-vs-webgl-rendering.md](04-Web-APIs-and-DOM/DOM/dom/187-3-react-virtual-dom-vs-webgl-rendering.md) | ✅ | 45 | 3. React Virtual DOM vs WebGL Rendering |
 | `04-Web-APIs-and-DOM` | [188-performance-comparison.md](04-Web-APIs-and-DOM/DOM/dom/188-performance-comparison.md) | — | 17 | Performance Comparison |
 | `04-Web-APIs-and-DOM` | [189-real-world-mapping.md](04-Web-APIs-and-DOM/DOM/dom/189-real-world-mapping.md) | ✅ | 36 | Real-World Mapping |
-| `04-Web-APIs-and-DOM` | [19-4-react-s-virtual-dom-optimisation-process.md](04-Web-APIs-and-DOM/DOM/dom/19-4-react-s-virtual-dom-optimisation-process.md) | ✅ | 147 | 4. React's Virtual DOM Optimisation Process |
+| `04-Web-APIs-and-DOM` | [19-4-react-s-virtual-dom-optimisation-process.md](04-Web-APIs-and-DOM/DOM/dom/19-4-react-s-virtual-dom-optimisation-process.md) | ✅ | 146 | 4. React's Virtual DOM Optimisation Process |
 | `04-Web-APIs-and-DOM` | [190-architect-decision-matrix.md](04-Web-APIs-and-DOM/DOM/dom/190-architect-decision-matrix.md) | ✅ | 38 | Architect Decision Matrix |
 | `04-Web-APIs-and-DOM` | [191-architect-level-answer.md](04-Web-APIs-and-DOM/DOM/dom/191-architect-level-answer.md) | — | 11 | Architect-Level Answer |
 | `04-Web-APIs-and-DOM` | [192-if-react-already-uses-a-virtual-dom-why-do.md](04-Web-APIs-and-DOM/DOM/dom/192-if-react-already-uses-a-virtual-dom-why-do.md) | ✅ | 15 | If React Already Uses a Virtual DOM, Why Do Libraries Like React Window or AG Grid Still N |
 | `04-Web-APIs-and-DOM` | [193-what-virtual-dom-solves.md](04-Web-APIs-and-DOM/DOM/dom/193-what-virtual-dom-solves.md) | ✅ | 25 | What Virtual DOM Solves |
 | `04-Web-APIs-and-DOM` | [194-what-virtual-dom-does-not-solve.md](04-Web-APIs-and-DOM/DOM/dom/194-what-virtual-dom-does-not-solve.md) | ✅ | 25 | What Virtual DOM Does NOT Solve |
-| `04-Web-APIs-and-DOM` | [195-the-common-misunderstanding.md](04-Web-APIs-and-DOM/DOM/dom/195-the-common-misunderstanding.md) | ✅ | 39 | The Common Misunderstanding |
+| `04-Web-APIs-and-DOM` | [195-the-common-misunderstanding.md](04-Web-APIs-and-DOM/DOM/dom/195-the-common-misunderstanding.md) | ✅ | 38 | The Common Misunderstanding |
 | `04-Web-APIs-and-DOM` | [196-where-the-bottleneck-comes-from.md](04-Web-APIs-and-DOM/DOM/dom/196-where-the-bottleneck-comes-from.md) | ✅ | 27 | Where The Bottleneck Comes From |
 | `04-Web-APIs-and-DOM` | [197-what-virtualization-solves.md](04-Web-APIs-and-DOM/DOM/dom/197-what-virtualization-solves.md) | ✅ | 26 | What Virtualization Solves |
 | `04-Web-APIs-and-DOM` | [198-example.md](04-Web-APIs-and-DOM/DOM/dom/198-example.md) | ✅ | 39 | Example |
 | `04-Web-APIs-and-DOM` | [199-visual-comparison.md](04-Web-APIs-and-DOM/DOM/dom/199-visual-comparison.md) | ✅ | 37 | Visual Comparison |
 | `04-Web-APIs-and-DOM` | [20-architect-interview-answer-1-minute.md](04-Web-APIs-and-DOM/DOM/dom/20-architect-interview-answer-1-minute.md) | — | 7 | Architect Interview Answer (1 Minute) |
 | `04-Web-APIs-and-DOM` | [200-why-ag-grid-still-uses-virtualization.md](04-Web-APIs-and-DOM/DOM/dom/200-why-ag-grid-still-uses-virtualization.md) | ✅ | 30 | Why AG Grid Still Uses Virtualization |
-| `04-Web-APIs-and-DOM` | [201-real-world-example.md](04-Web-APIs-and-DOM/DOM/dom/201-real-world-example.md) | ✅ | 35 | Real-World Example |
+| `04-Web-APIs-and-DOM` | [201-real-world-example.md](04-Web-APIs-and-DOM/DOM/dom/201-real-world-example.md) | ✅ | 34 | Real-World Example |
 | `04-Web-APIs-and-DOM` | [202-performance-comparison.md](04-Web-APIs-and-DOM/DOM/dom/202-performance-comparison.md) | — | 15 | Performance Comparison |
 | `04-Web-APIs-and-DOM` | [203-architect-mental-model.md](04-Web-APIs-and-DOM/DOM/dom/203-architect-mental-model.md) | ✅ | 41 | Architect Mental Model |
 | `04-Web-APIs-and-DOM` | [204-why-both-are-needed.md](04-Web-APIs-and-DOM/DOM/dom/204-why-both-are-needed.md) | ✅ | 34 | Why Both Are Needed |
@@ -1137,7 +1137,7 @@
 | `04-Web-APIs-and-DOM` | [208-scrolling-flow.md](04-Web-APIs-and-DOM/DOM/dom/208-scrolling-flow.md) | ✅ | 44 | Scrolling Flow |
 | `04-Web-APIs-and-DOM` | [209-why-scrolling-becomes-smooth.md](04-Web-APIs-and-DOM/DOM/dom/209-why-scrolling-becomes-smooth.md) | ✅ | 30 | Why Scrolling Becomes Smooth |
 | `04-Web-APIs-and-DOM` | [21-how-browsers-optimize-reflows-and-repaints.md](04-Web-APIs-and-DOM/DOM/dom/21-how-browsers-optimize-reflows-and-repaints.md) | — | 13 | How Browsers Optimize Reflows and Repaints |
-| `04-Web-APIs-and-DOM` | [210-best-practices-for-combining-virtual-dom-and.md](04-Web-APIs-and-DOM/DOM/dom/210-best-practices-for-combining-virtual-dom-and.md) | ✅ | 207 | Best Practices for Combining Virtual DOM and Virtualization |
+| `04-Web-APIs-and-DOM` | [210-best-practices-for-combining-virtual-dom-and.md](04-Web-APIs-and-DOM/DOM/dom/210-best-practices-for-combining-virtual-dom-and.md) | ✅ | 206 | Best Practices for Combining Virtual DOM and Virtualization |
 | `04-Web-APIs-and-DOM` | [211-architect-level-answer.md](04-Web-APIs-and-DOM/DOM/dom/211-architect-level-answer.md) | — | 26 | Architect-Level Answer |
 | `04-Web-APIs-and-DOM` | [212-what-problems-does-shadow-dom-solve-that-css.md](04-Web-APIs-and-DOM/DOM/dom/212-what-problems-does-shadow-dom-solve-that-css.md) | ✅ | 17 | What Problems Does Shadow DOM Solve That CSS Modules Cannot? |
 | `04-Web-APIs-and-DOM` | [213-quick-answer.md](04-Web-APIs-and-DOM/DOM/dom/213-quick-answer.md) | ✅ | 41 | Quick Answer |
@@ -1148,11 +1148,11 @@
 | `04-Web-APIs-and-DOM` | [218-5-third-party-widget-safety.md](04-Web-APIs-and-DOM/DOM/dom/218-5-third-party-widget-safety.md) | ✅ | 38 | 5. Third-Party Widget Safety |
 | `04-Web-APIs-and-DOM` | [219-6-web-components-support.md](04-Web-APIs-and-DOM/DOM/dom/219-6-web-components-support.md) | ✅ | 36 | 6. Web Components Support |
 | `04-Web-APIs-and-DOM` | [22-1-render-queue-batching.md](04-Web-APIs-and-DOM/DOM/dom/22-1-render-queue-batching.md) | ✅ | 33 | 1. Render Queue (Batching) |
-| `04-Web-APIs-and-DOM` | [220-example.md](04-Web-APIs-and-DOM/DOM/dom/220-example.md) | ✅ | 49 | Example |
+| `04-Web-APIs-and-DOM` | [220-example.md](04-Web-APIs-and-DOM/DOM/dom/220-example.md) | ✅ | 48 | Example |
 | `04-Web-APIs-and-DOM` | [221-architect-comparison.md](04-Web-APIs-and-DOM/DOM/dom/221-architect-comparison.md) | — | 18 | Architect Comparison |
 | `04-Web-APIs-and-DOM` | [222-when-would-you-choose-each.md](04-Web-APIs-and-DOM/DOM/dom/222-when-would-you-choose-each.md) | ✅ | 44 | When Would You Choose Each? |
 | `04-Web-APIs-and-DOM` | [223-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/223-architect-level-interview-answer.md) | — | 5 | Architect-Level Interview Answer |
-| `04-Web-APIs-and-DOM` | [224-compare-shadow-dom-with-css-in-js-solutions.md](04-Web-APIs-and-DOM/DOM/dom/224-compare-shadow-dom-with-css-in-js-solutions.md) | ✅ | 89 | Compare Shadow DOM with CSS-in-JS Solutions |
+| `04-Web-APIs-and-DOM` | [224-compare-shadow-dom-with-css-in-js-solutions.md](04-Web-APIs-and-DOM/DOM/dom/224-compare-shadow-dom-with-css-in-js-solutions.md) | ✅ | 88 | Compare Shadow DOM with CSS-in-JS Solutions |
 | `04-Web-APIs-and-DOM` | [225-how-shadow-dom-affects-component-testing.md](04-Web-APIs-and-DOM/DOM/dom/225-how-shadow-dom-affects-component-testing.md) | ✅ | 119 | How Shadow DOM Affects Component Testing |
 | `04-Web-APIs-and-DOM` | [226-best-use-cases-for-shadow-dom.md](04-Web-APIs-and-DOM/DOM/dom/226-best-use-cases-for-shadow-dom.md) | ✅ | 130 | Best Use Cases for Shadow DOM |
 | `04-Web-APIs-and-DOM` | [227-when-not-to-use-shadow-dom.md](04-Web-APIs-and-DOM/DOM/dom/227-when-not-to-use-shadow-dom.md) | ✅ | 25 | When NOT to Use Shadow DOM |
@@ -1172,9 +1172,9 @@
 | `04-Web-APIs-and-DOM` | [24-3-layout-invalidation-tracking.md](04-Web-APIs-and-DOM/DOM/dom/24-3-layout-invalidation-tracking.md) | ✅ | 35 | 3. Layout Invalidation Tracking |
 | `04-Web-APIs-and-DOM` | [240-architect-question.md](04-Web-APIs-and-DOM/DOM/dom/240-architect-question.md) | ✅ | 32 | Architect Question |
 | `04-Web-APIs-and-DOM` | [241-high-level-architecture.md](04-Web-APIs-and-DOM/DOM/dom/241-high-level-architecture.md) | ✅ | 30 | High-Level Architecture |
-| `04-Web-APIs-and-DOM` | [242-communication-pattern-1-data-into-web-components.md](04-Web-APIs-and-DOM/DOM/dom/242-communication-pattern-1-data-into-web-components.md) | ✅ | 59 | Communication Pattern 1: Data Into Web Components |
+| `04-Web-APIs-and-DOM` | [242-communication-pattern-1-data-into-web-components.md](04-Web-APIs-and-DOM/DOM/dom/242-communication-pattern-1-data-into-web-components.md) | ✅ | 58 | Communication Pattern 1: Data Into Web Components |
 | `04-Web-APIs-and-DOM` | [243-communication-pattern-2-web-component-framework.md](04-Web-APIs-and-DOM/DOM/dom/243-communication-pattern-2-web-component-framework.md) | ✅ | 33 | Communication Pattern 2: Web Component → Framework |
-| `04-Web-APIs-and-DOM` | [244-react-listener.md](04-Web-APIs-and-DOM/DOM/dom/244-react-listener.md) | ✅ | 41 | React Listener |
+| `04-Web-APIs-and-DOM` | [244-react-listener.md](04-Web-APIs-and-DOM/DOM/dom/244-react-listener.md) | ✅ | 40 | React Listener |
 | `04-Web-APIs-and-DOM` | [245-communication-pattern-3-cross-framework-messaging.md](04-Web-APIs-and-DOM/DOM/dom/245-communication-pattern-3-cross-framework-messaging.md) | ✅ | 47 | Communication Pattern 3: Cross-Framework Messaging |
 | `04-Web-APIs-and-DOM` | [246-example.md](04-Web-APIs-and-DOM/DOM/dom/246-example.md) | ✅ | 39 | Example |
 | `04-Web-APIs-and-DOM` | [247-communication-pattern-4-parent-orchestrator.md](04-Web-APIs-and-DOM/DOM/dom/247-communication-pattern-4-parent-orchestrator.md) | ✅ | 33 | Communication Pattern 4: Parent Orchestrator |
@@ -1185,19 +1185,19 @@
 | `04-Web-APIs-and-DOM` | [251-architect-level-answer.md](04-Web-APIs-and-DOM/DOM/dom/251-architect-level-answer.md) | — | 7 | Architect-Level Answer |
 | `04-Web-APIs-and-DOM` | [252-react-listening-to-web-component-events.md](04-Web-APIs-and-DOM/DOM/dom/252-react-listening-to-web-component-events.md) | — | 7 | React Listening to Web Component Events |
 | `04-Web-APIs-and-DOM` | [253-1-web-component.md](04-Web-APIs-and-DOM/DOM/dom/253-1-web-component.md) | ✅ | 42 | 1. Web Component |
-| `04-Web-APIs-and-DOM` | [254-2-react-component.md](04-Web-APIs-and-DOM/DOM/dom/254-2-react-component.md) | ✅ | 31 | 2. React Component |
+| `04-Web-APIs-and-DOM` | [254-2-react-component.md](04-Web-APIs-and-DOM/DOM/dom/254-2-react-component.md) | ✅ | 30 | 2. React Component |
 | `04-Web-APIs-and-DOM` | [255-3-expected-output.md](04-Web-APIs-and-DOM/DOM/dom/255-3-expected-output.md) | ✅ | 20 | 3. Expected Output |
-| `04-Web-APIs-and-DOM` | [256-4-production-pattern-reusable-hook.md](04-Web-APIs-and-DOM/DOM/dom/256-4-production-pattern-reusable-hook.md) | ✅ | 33 | 4. Production Pattern (Reusable Hook) |
+| `04-Web-APIs-and-DOM` | [256-4-production-pattern-reusable-hook.md](04-Web-APIs-and-DOM/DOM/dom/256-4-production-pattern-reusable-hook.md) | ✅ | 32 | 4. Production Pattern (Reusable Hook) |
 | `04-Web-APIs-and-DOM` | [257-architect-level-best-practice.md](04-Web-APIs-and-DOM/DOM/dom/257-architect-level-best-practice.md) | ✅ | 55 | Architect-Level Best Practice |
 | `04-Web-APIs-and-DOM` | [258-how-would-you-architect-dom-updates-for.md](04-Web-APIs-and-DOM/DOM/dom/258-how-would-you-architect-dom-updates-for.md) | ✅ | 33 | How Would You Architect DOM Updates for Accessibility-First Applications? |
 | `04-Web-APIs-and-DOM` | [259-architecture-layers.md](04-Web-APIs-and-DOM/DOM/dom/259-architecture-layers.md) | ✅ | 31 | Architecture Layers |
 | `04-Web-APIs-and-DOM` | [26-5-gpu-compositing-layers.md](04-Web-APIs-and-DOM/DOM/dom/26-5-gpu-compositing-layers.md) | ✅ | 25 | 5. GPU Compositing Layers |
 | `04-Web-APIs-and-DOM` | [260-1-prefer-semantic-html-over-dom-manipulation.md](04-Web-APIs-and-DOM/DOM/dom/260-1-prefer-semantic-html-over-dom-manipulation.md) | ✅ | 27 | 1. Prefer Semantic HTML Over DOM Manipulation |
-| `04-Web-APIs-and-DOM` | [261-2-never-break-focus-during-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/261-2-never-break-focus-during-dom-updates.md) | ✅ | 46 | 2. Never Break Focus During DOM Updates |
-| `04-Web-APIs-and-DOM` | [262-3-centralised-live-region-announcer.md](04-Web-APIs-and-DOM/DOM/dom/262-3-centralised-live-region-announcer.md) | ✅ | 50 | 3. Centralised Live Region Announcer |
-| `04-Web-APIs-and-DOM` | [263-4-design-dom-updates-around-wcag-announcements.md](04-Web-APIs-and-DOM/DOM/dom/263-4-design-dom-updates-around-wcag-announcements.md) | ✅ | 33 | 4. Design DOM Updates Around WCAG Announcements |
+| `04-Web-APIs-and-DOM` | [261-2-never-break-focus-during-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/261-2-never-break-focus-during-dom-updates.md) | ✅ | 45 | 2. Never Break Focus During DOM Updates |
+| `04-Web-APIs-and-DOM` | [262-3-centralised-live-region-announcer.md](04-Web-APIs-and-DOM/DOM/dom/262-3-centralised-live-region-announcer.md) | ✅ | 49 | 3. Centralised Live Region Announcer |
+| `04-Web-APIs-and-DOM` | [263-4-design-dom-updates-around-wcag-announcements.md](04-Web-APIs-and-DOM/DOM/dom/263-4-design-dom-updates-around-wcag-announcements.md) | ✅ | 32 | 4. Design DOM Updates Around WCAG Announcements |
 | `04-Web-APIs-and-DOM` | [264-5-use-polite-vs-assertive-correctly.md](04-Web-APIs-and-DOM/DOM/dom/264-5-use-polite-vs-assertive-correctly.md) | ✅ | 39 | 5. Use Polite vs Assertive Correctly |
-| `04-Web-APIs-and-DOM` | [265-6-avoid-replacing-entire-dom-subtrees.md](04-Web-APIs-and-DOM/DOM/dom/265-6-avoid-replacing-entire-dom-subtrees.md) | ✅ | 29 | 6. Avoid Replacing Entire DOM Subtrees |
+| `04-Web-APIs-and-DOM` | [265-6-avoid-replacing-entire-dom-subtrees.md](04-Web-APIs-and-DOM/DOM/dom/265-6-avoid-replacing-entire-dom-subtrees.md) | ✅ | 28 | 6. Avoid Replacing Entire DOM Subtrees |
 | `04-Web-APIs-and-DOM` | [266-7-accessibility-first-virtualisation.md](04-Web-APIs-and-DOM/DOM/dom/266-7-accessibility-first-virtualisation.md) | ✅ | 38 | 7. Accessibility-First Virtualisation |
 | `04-Web-APIs-and-DOM` | [267-8-accessibility-state-layer.md](04-Web-APIs-and-DOM/DOM/dom/267-8-accessibility-state-layer.md) | ✅ | 33 | 8. Accessibility State Layer |
 | `04-Web-APIs-and-DOM` | [268-9-aria-only-when-necessary.md](04-Web-APIs-and-DOM/DOM/dom/268-9-aria-only-when-necessary.md) | ✅ | 19 | 9. ARIA Only When Necessary |
@@ -1207,8 +1207,8 @@
 | `04-Web-APIs-and-DOM` | [271-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/271-architect-level-interview-answer.md) | — | 5 | Architect-Level Interview Answer |
 | `04-Web-APIs-and-DOM` | [272-key-aria-roles-every-frontend-architect-should-know.md](04-Web-APIs-and-DOM/DOM/dom/272-key-aria-roles-every-frontend-architect-should-know.md) | ✅ | 149 | Key ARIA Roles Every Frontend Architect Should Know |
 | `04-Web-APIs-and-DOM` | [273-focus-management-techniques.md](04-Web-APIs-and-DOM/DOM/dom/273-focus-management-techniques.md) | — | 7 | Focus Management Techniques |
-| `04-Web-APIs-and-DOM` | [274-1-preserve-focus-during-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/274-1-preserve-focus-during-dom-updates.md) | ✅ | 29 | 1. Preserve Focus During DOM Updates |
-| `04-Web-APIs-and-DOM` | [275-2-return-focus-when-closing-components.md](04-Web-APIs-and-DOM/DOM/dom/275-2-return-focus-when-closing-components.md) | ✅ | 29 | 2. Return Focus When Closing Components |
+| `04-Web-APIs-and-DOM` | [274-1-preserve-focus-during-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/274-1-preserve-focus-during-dom-updates.md) | ✅ | 28 | 1. Preserve Focus During DOM Updates |
+| `04-Web-APIs-and-DOM` | [275-2-return-focus-when-closing-components.md](04-Web-APIs-and-DOM/DOM/dom/275-2-return-focus-when-closing-components.md) | ✅ | 28 | 2. Return Focus When Closing Components |
 | `04-Web-APIs-and-DOM` | [276-3-focus-trap-for-dialogs.md](04-Web-APIs-and-DOM/DOM/dom/276-3-focus-trap-for-dialogs.md) | ✅ | 31 | 3. Focus Trap for Dialogs |
 | `04-Web-APIs-and-DOM` | [277-4-visible-focus-indicators.md](04-Web-APIs-and-DOM/DOM/dom/277-4-visible-focus-indicators.md) | ✅ | 23 | 4. Visible Focus Indicators |
 | `04-Web-APIs-and-DOM` | [278-5-logical-tab-order.md](04-Web-APIs-and-DOM/DOM/dom/278-5-logical-tab-order.md) | ✅ | 35 | 5. Logical Tab Order |
@@ -1217,10 +1217,10 @@
 | `04-Web-APIs-and-DOM` | [280-7-announce-dynamic-changes.md](04-Web-APIs-and-DOM/DOM/dom/280-7-announce-dynamic-changes.md) | ✅ | 33 | 7. Announce Dynamic Changes |
 | `04-Web-APIs-and-DOM` | [281-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/281-architect-level-interview-answer.md) | — | 5 | Architect-Level Interview Answer |
 | `04-Web-APIs-and-DOM` | [282-aria-attributes-for-dynamic-content.md](04-Web-APIs-and-DOM/DOM/dom/282-aria-attributes-for-dynamic-content.md) | ✅ | 102 | ARIA Attributes for Dynamic Content |
-| `04-Web-APIs-and-DOM` | [283-react-example-live-region-announcer.md](04-Web-APIs-and-DOM/DOM/dom/283-react-example-live-region-announcer.md) | ✅ | 40 | React Example: Live Region Announcer |
+| `04-Web-APIs-and-DOM` | [283-react-example-live-region-announcer.md](04-Web-APIs-and-DOM/DOM/dom/283-react-example-live-region-announcer.md) | ✅ | 39 | React Example: Live Region Announcer |
 | `04-Web-APIs-and-DOM` | [284-focus-trap-in-modal-dialogs.md](04-Web-APIs-and-DOM/DOM/dom/284-focus-trap-in-modal-dialogs.md) | — | 19 | Focus Trap in Modal Dialogs |
-| `04-Web-APIs-and-DOM` | [285-react-focus-trap-example.md](04-Web-APIs-and-DOM/DOM/dom/285-react-focus-trap-example.md) | ✅ | 57 | React Focus Trap Example |
-| `04-Web-APIs-and-DOM` | [286-returning-focus-after-modal-close.md](04-Web-APIs-and-DOM/DOM/dom/286-returning-focus-after-modal-close.md) | ✅ | 21 | Returning Focus After Modal Close |
+| `04-Web-APIs-and-DOM` | [285-react-focus-trap-example.md](04-Web-APIs-and-DOM/DOM/dom/285-react-focus-trap-example.md) | ✅ | 56 | React Focus Trap Example |
+| `04-Web-APIs-and-DOM` | [286-returning-focus-after-modal-close.md](04-Web-APIs-and-DOM/DOM/dom/286-returning-focus-after-modal-close.md) | ✅ | 20 | Returning Focus After Modal Close |
 | `04-Web-APIs-and-DOM` | [287-automated-accessibility-testing-tools.md](04-Web-APIs-and-DOM/DOM/dom/287-automated-accessibility-testing-tools.md) | — | 20 | Automated Accessibility Testing Tools |
 | `04-Web-APIs-and-DOM` | [288-example-playwright-+-axe.md](04-Web-APIs-and-DOM/DOM/dom/288-example-playwright-%2B-axe.md) | ✅ | 19 | Example: Playwright + Axe |
 | `04-Web-APIs-and-DOM` | [289-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/289-architect-level-interview-answer.md) | — | 26 | Architect-Level Interview Answer |
@@ -1228,25 +1228,25 @@
 | `04-Web-APIs-and-DOM` | [290-how-do-dom-memory-leaks-occur.md](04-Web-APIs-and-DOM/DOM/dom/290-how-do-dom-memory-leaks-occur.md) | — | 7 | How Do DOM Memory Leaks Occur? |
 | `04-Web-APIs-and-DOM` | [291-memory-leak-architecture.md](04-Web-APIs-and-DOM/DOM/dom/291-memory-leak-architecture.md) | ✅ | 26 | Memory Leak Architecture |
 | `04-Web-APIs-and-DOM` | [292-1-detached-dom-nodes.md](04-Web-APIs-and-DOM/DOM/dom/292-1-detached-dom-nodes.md) | ✅ | 53 | 1. Detached DOM Nodes |
-| `04-Web-APIs-and-DOM` | [293-2-event-listener-leaks.md](04-Web-APIs-and-DOM/DOM/dom/293-2-event-listener-leaks.md) | ✅ | 84 | 2. Event Listener Leaks |
+| `04-Web-APIs-and-DOM` | [293-2-event-listener-leaks.md](04-Web-APIs-and-DOM/DOM/dom/293-2-event-listener-leaks.md) | ✅ | 83 | 2. Event Listener Leaks |
 | `04-Web-APIs-and-DOM` | [294-3-closure-leaks.md](04-Web-APIs-and-DOM/DOM/dom/294-3-closure-leaks.md) | ✅ | 77 | 3. Closure Leaks |
-| `04-Web-APIs-and-DOM` | [295-4-timer-leaks.md](04-Web-APIs-and-DOM/DOM/dom/295-4-timer-leaks.md) | ✅ | 84 | 4. Timer Leaks |
+| `04-Web-APIs-and-DOM` | [295-4-timer-leaks.md](04-Web-APIs-and-DOM/DOM/dom/295-4-timer-leaks.md) | ✅ | 83 | 4. Timer Leaks |
 | `04-Web-APIs-and-DOM` | [296-other-common-sources.md](04-Web-APIs-and-DOM/DOM/dom/296-other-common-sources.md) | ✅ | 49 | Other Common Sources |
 | `04-Web-APIs-and-DOM` | [297-detecting-dom-memory-leaks.md](04-Web-APIs-and-DOM/DOM/dom/297-detecting-dom-memory-leaks.md) | ✅ | 18 | Detecting DOM Memory Leaks |
 | `04-Web-APIs-and-DOM` | [298-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/298-architect-level-interview-answer.md) | — | 5 | Architect-Level Interview Answer |
-| `04-Web-APIs-and-DOM` | [299-1-code-examples-for-cleaning-up-event-listeners.md](04-Web-APIs-and-DOM/DOM/dom/299-1-code-examples-for-cleaning-up-event-listeners.md) | ✅ | 104 | 1. Code Examples for Cleaning Up Event Listeners |
+| `04-Web-APIs-and-DOM` | [299-1-code-examples-for-cleaning-up-event-listeners.md](04-Web-APIs-and-DOM/DOM/dom/299-1-code-examples-for-cleaning-up-event-listeners.md) | ✅ | 103 | 1. Code Examples for Cleaning Up Event Listeners |
 | `04-Web-APIs-and-DOM` | [30-step-1-state-changes.md](04-Web-APIs-and-DOM/DOM/dom/30-step-1-state-changes.md) | ✅ | 19 | Step 1: State Changes |
 | `04-Web-APIs-and-DOM` | [00-problem-statement.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/00-problem-statement.md) | — | 7 | 2. How to Detect Memory Leaks with DevTools |
-| `04-Web-APIs-and-DOM` | [01-method-1-heap-snapshot.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/01-method-1-heap-snapshot.md) | ✅ | 31 | Method 1: Heap Snapshot |
-| `04-Web-APIs-and-DOM` | [02-method-2-detached-elements-profiling.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/02-method-2-detached-elements-profiling.md) | ✅ | 30 | Method 2: Detached Elements Profiling |
-| `04-Web-APIs-and-DOM` | [03-method-3-monitor-memory-growth.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/03-method-3-monitor-memory-growth.md) | ✅ | 35 | Method 3: Monitor Memory Growth |
-| `04-Web-APIs-and-DOM` | [04-method-4-react-applications.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/04-method-4-react-applications.md) | ✅ | 19 | Method 4: React Applications |
+| `04-Web-APIs-and-DOM` | [01-method-1-heap-snapshot.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/01-method-1-heap-snapshot.md) | ✅ | 33 | Method 1: Heap Snapshot |
+| `04-Web-APIs-and-DOM` | [02-method-2-detached-elements-profiling.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/02-method-2-detached-elements-profiling.md) | ✅ | 32 | Method 2: Detached Elements Profiling |
+| `04-Web-APIs-and-DOM` | [03-method-3-monitor-memory-growth.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/03-method-3-monitor-memory-growth.md) | ✅ | 37 | Method 3: Monitor Memory Growth |
+| `04-Web-APIs-and-DOM` | [04-method-4-react-applications.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/04-method-4-react-applications.md) | ✅ | 21 | Method 4: React Applications |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/DOM/dom/300-2-how-to-detect-memory-leaks-with-devtools/README.md) | — | 13 | 300-2-how-to-detect-memory-leaks-with-devtools — Multiple Solutions (4 Approaches) |
-| `04-Web-APIs-and-DOM` | [301-3-best-practices-to-prevent-timer-related-leaks.md](04-Web-APIs-and-DOM/DOM/dom/301-3-best-practices-to-prevent-timer-related-leaks.md) | ✅ | 132 | 3. Best Practices to Prevent Timer-Related Leaks |
+| `04-Web-APIs-and-DOM` | [301-3-best-practices-to-prevent-timer-related-leaks.md](04-Web-APIs-and-DOM/DOM/dom/301-3-best-practices-to-prevent-timer-related-leaks.md) | ✅ | 131 | 3. Best Practices to Prevent Timer-Related Leaks |
 | `04-Web-APIs-and-DOM` | [302-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/302-architect-level-interview-answer.md) | — | 5 | Architect-Level Interview Answer |
-| `04-Web-APIs-and-DOM` | [303-react-cleanup-example-with-multiple-listeners.md](04-Web-APIs-and-DOM/DOM/dom/303-react-cleanup-example-with-multiple-listeners.md) | ✅ | 118 | React Cleanup Example with Multiple Listeners |
+| `04-Web-APIs-and-DOM` | [303-react-cleanup-example-with-multiple-listeners.md](04-Web-APIs-and-DOM/DOM/dom/303-react-cleanup-example-with-multiple-listeners.md) | ✅ | 117 | React Cleanup Example with Multiple Listeners |
 | `04-Web-APIs-and-DOM` | [304-detecting-memory-leaks-in-production-applications.md](04-Web-APIs-and-DOM/DOM/dom/304-detecting-memory-leaks-in-production-applications.md) | ✅ | 123 | Detecting Memory Leaks in Production Applications |
-| `04-Web-APIs-and-DOM` | [305-best-practices-for-managing-closures.md](04-Web-APIs-and-DOM/DOM/dom/305-best-practices-for-managing-closures.md) | ✅ | 116 | Best Practices for Managing Closures |
+| `04-Web-APIs-and-DOM` | [305-best-practices-for-managing-closures.md](04-Web-APIs-and-DOM/DOM/dom/305-best-practices-for-managing-closures.md) | ✅ | 115 | Best Practices for Managing Closures |
 | `04-Web-APIs-and-DOM` | [306-architect-level-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/306-architect-level-interview-answer.md) | — | 9 | Architect-Level Interview Answer |
 | `04-Web-APIs-and-DOM` | [307-architect-level-answer.md](04-Web-APIs-and-DOM/DOM/dom/307-architect-level-answer.md) | ✅ | 17 | Architect-Level Answer |
 | `04-Web-APIs-and-DOM` | [308-step-1-reproduce-the-problem.md](04-Web-APIs-and-DOM/DOM/dom/308-step-1-reproduce-the-problem.md) | ✅ | 31 | Step 1: Reproduce the Problem |
@@ -1255,16 +1255,16 @@
 | `04-Web-APIs-and-DOM` | [310-step-3-take-heap-snapshots.md](04-Web-APIs-and-DOM/DOM/dom/310-step-3-take-heap-snapshots.md) | ✅ | 35 | Step 3: Take Heap Snapshots |
 | `04-Web-APIs-and-DOM` | [311-step-4-look-for-detached-dom-nodes.md](04-Web-APIs-and-DOM/DOM/dom/311-step-4-look-for-detached-dom-nodes.md) | ✅ | 31 | Step 4: Look for Detached DOM Nodes |
 | `04-Web-APIs-and-DOM` | [312-step-5-inspect-retainer-chain.md](04-Web-APIs-and-DOM/DOM/dom/312-step-5-inspect-retainer-chain.md) | ✅ | 37 | Step 5: Inspect Retainer Chain |
-| `04-Web-APIs-and-DOM` | [313-step-6-check-event-listeners.md](04-Web-APIs-and-DOM/DOM/dom/313-step-6-check-event-listeners.md) | ✅ | 23 | Step 6: Check Event Listeners |
+| `04-Web-APIs-and-DOM` | [313-step-6-check-event-listeners.md](04-Web-APIs-and-DOM/DOM/dom/313-step-6-check-event-listeners.md) | ✅ | 22 | Step 6: Check Event Listeners |
 | `04-Web-APIs-and-DOM` | [314-step-7-check-timers.md](04-Web-APIs-and-DOM/DOM/dom/314-step-7-check-timers.md) | ✅ | 29 | Step 7: Check Timers |
 | `04-Web-APIs-and-DOM` | [315-step-8-check-closures.md](04-Web-APIs-and-DOM/DOM/dom/315-step-8-check-closures.md) | ✅ | 31 | Step 8: Check Closures |
 | `04-Web-APIs-and-DOM` | [316-step-9-check-async-operations.md](04-Web-APIs-and-DOM/DOM/dom/316-step-9-check-async-operations.md) | ✅ | 38 | Step 9: Check Async Operations |
-| `04-Web-APIs-and-DOM` | [317-step-10-verify-react-component-cleanup.md](04-Web-APIs-and-DOM/DOM/dom/317-step-10-verify-react-component-cleanup.md) | ✅ | 36 | Step 10: Verify React Component Cleanup |
+| `04-Web-APIs-and-DOM` | [317-step-10-verify-react-component-cleanup.md](04-Web-APIs-and-DOM/DOM/dom/317-step-10-verify-react-component-cleanup.md) | ✅ | 35 | Step 10: Verify React Component Cleanup |
 | `04-Web-APIs-and-DOM` | [318-step-11-validate-the-fix.md](04-Web-APIs-and-DOM/DOM/dom/318-step-11-validate-the-fix.md) | ✅ | 25 | Step 11: Validate the Fix |
 | `04-Web-APIs-and-DOM` | [319-typical-root-causes-i-find.md](04-Web-APIs-and-DOM/DOM/dom/319-typical-root-causes-i-find.md) | — | 18 | Typical Root Causes I Find |
-| `04-Web-APIs-and-DOM` | [32-step-3-minimal-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/32-step-3-minimal-dom-updates.md) | ✅ | 33 | Step 3: Minimal DOM Updates |
+| `04-Web-APIs-and-DOM` | [32-step-3-minimal-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/32-step-3-minimal-dom-updates.md) | ✅ | 32 | Step 3: Minimal DOM Updates |
 | `04-Web-APIs-and-DOM` | [320-90-second-architect-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/320-90-second-architect-interview-answer.md) | — | 5 | 90-Second Architect Interview Answer |
-| `04-Web-APIs-and-DOM` | [321-common-memory-leak-fixes-with-code.md](04-Web-APIs-and-DOM/DOM/dom/321-common-memory-leak-fixes-with-code.md) | ✅ | 169 | Common Memory Leak Fixes (With Code) |
+| `04-Web-APIs-and-DOM` | [321-common-memory-leak-fixes-with-code.md](04-Web-APIs-and-DOM/DOM/dom/321-common-memory-leak-fixes-with-code.md) | ✅ | 168 | Common Memory Leak Fixes (With Code) |
 | `04-Web-APIs-and-DOM` | [322-how-to-monitor-memory-during-long-user-sessions.md](04-Web-APIs-and-DOM/DOM/dom/322-how-to-monitor-memory-during-long-user-sessions.md) | ✅ | 166 | How to Monitor Memory During Long User Sessions |
 | `04-Web-APIs-and-DOM` | [323-architect-level-checklist.md](04-Web-APIs-and-DOM/DOM/dom/323-architect-level-checklist.md) | — | 23 | Architect-Level Checklist |
 | `04-Web-APIs-and-DOM` | [324-60-second-interview-answer.md](04-Web-APIs-and-DOM/DOM/dom/324-60-second-interview-answer.md) | — | 24 | 60-Second Interview Answer |
@@ -1287,7 +1287,7 @@
 | `04-Web-APIs-and-DOM` | [48-how-would-you-detect-reflows-and-repaints.md](04-Web-APIs-and-DOM/DOM/dom/48-how-would-you-detect-reflows-and-repaints.md) | ✅ | 72 | How Would You Detect Reflows and Repaints? |
 | `04-Web-APIs-and-DOM` | [49-how-would-you-optimize-reflows.md](04-Web-APIs-and-DOM/DOM/dom/49-how-would-you-optimize-reflows.md) | ✅ | 84 | How Would You Optimize Reflows? |
 | `04-Web-APIs-and-DOM` | [50-how-would-you-optimize-repaints.md](04-Web-APIs-and-DOM/DOM/dom/50-how-would-you-optimize-repaints.md) | ✅ | 23 | How Would You Optimize Repaints? |
-| `04-Web-APIs-and-DOM` | [51-react-specific-optimization.md](04-Web-APIs-and-DOM/DOM/dom/51-react-specific-optimization.md) | ✅ | 25 | React-Specific Optimization |
+| `04-Web-APIs-and-DOM` | [51-react-specific-optimization.md](04-Web-APIs-and-DOM/DOM/dom/51-react-specific-optimization.md) | ✅ | 24 | React-Specific Optimization |
 | `04-Web-APIs-and-DOM` | [52-architect-level-answer-2-minutes.md](04-Web-APIs-and-DOM/DOM/dom/52-architect-level-answer-2-minutes.md) | — | 11 | Architect-Level Answer (2 Minutes) |
 | `04-Web-APIs-and-DOM` | [53-how-does-innerhtml-differ-from-dom-api-manipulation.md](04-Web-APIs-and-DOM/DOM/dom/53-how-does-innerhtml-differ-from-dom-api-manipulation.md) | — | 7 | How does innerHTML differ from DOM API manipulation (createElement) in terms of Performanc |
 | `04-Web-APIs-and-DOM` | [54-quick-summary.md](04-Web-APIs-and-DOM/DOM/dom/54-quick-summary.md) | — | 15 | Quick Summary |
@@ -1295,7 +1295,7 @@
 | `04-Web-APIs-and-DOM` | [56-2-security.md](04-Web-APIs-and-DOM/DOM/dom/56-2-security.md) | ✅ | 55 | 2. Security |
 | `04-Web-APIs-and-DOM` | [57-3-maintainability.md](04-Web-APIs-and-DOM/DOM/dom/57-3-maintainability.md) | ✅ | 80 | 3. Maintainability |
 | `04-Web-APIs-and-DOM` | [58-event-handlers.md](04-Web-APIs-and-DOM/DOM/dom/58-event-handlers.md) | ✅ | 29 | Event Handlers |
-| `04-Web-APIs-and-DOM` | [59-react-connection.md](04-Web-APIs-and-DOM/DOM/dom/59-react-connection.md) | ✅ | 23 | React Connection |
+| `04-Web-APIs-and-DOM` | [59-react-connection.md](04-Web-APIs-and-DOM/DOM/dom/59-react-connection.md) | ✅ | 22 | React Connection |
 | `04-Web-APIs-and-DOM` | [60-architect-interview-answer-2-minutes.md](04-Web-APIs-and-DOM/DOM/dom/60-architect-interview-answer-2-minutes.md) | — | 27 | Architect Interview Answer (2 Minutes) |
 | `04-Web-APIs-and-DOM` | [61-problem-analysis.md](04-Web-APIs-and-DOM/DOM/dom/61-problem-analysis.md) | ✅ | 49 | Problem Analysis |
 | `04-Web-APIs-and-DOM` | [62-solution-1-row-virtualization-most-important.md](04-Web-APIs-and-DOM/DOM/dom/62-solution-1-row-virtualization-most-important.md) | ✅ | 58 | Solution 1: Row Virtualization (Most Important) |
@@ -1305,7 +1305,7 @@
 | `04-Web-APIs-and-DOM` | [66-solution-5-server-side-pagination.md](04-Web-APIs-and-DOM/DOM/dom/66-solution-5-server-side-pagination.md) | ✅ | 36 | Solution 5: Server-Side Pagination |
 | `04-Web-APIs-and-DOM` | [67-solution-6-column-virtualization.md](04-Web-APIs-and-DOM/DOM/dom/67-solution-6-column-virtualization.md) | ✅ | 27 | Solution 6: Column Virtualization |
 | `04-Web-APIs-and-DOM` | [68-react-stack-recommendation.md](04-Web-APIs-and-DOM/DOM/dom/68-react-stack-recommendation.md) | ✅ | 60 | React Stack Recommendation |
-| `04-Web-APIs-and-DOM` | [69-production-optimizations.md](04-Web-APIs-and-DOM/DOM/dom/69-production-optimizations.md) | ✅ | 62 | Production Optimizations |
+| `04-Web-APIs-and-DOM` | [69-production-optimizations.md](04-Web-APIs-and-DOM/DOM/dom/69-production-optimizations.md) | ✅ | 61 | Production Optimizations |
 | `04-Web-APIs-and-DOM` | [70-architecture-diagram.md](04-Web-APIs-and-DOM/DOM/dom/70-architecture-diagram.md) | ✅ | 28 | Architecture Diagram |
 | `04-Web-APIs-and-DOM` | [71-architect-level-answer-2-minutes.md](04-Web-APIs-and-DOM/DOM/dom/71-architect-level-answer-2-minutes.md) | — | 18 | Architect-Level Answer (2 Minutes) |
 | `04-Web-APIs-and-DOM` | [72-how-would-you-measure-dom-performance-in-production.md](04-Web-APIs-and-DOM/DOM/dom/72-how-would-you-measure-dom-performance-in-production.md) | ✅ | 29 | How Would You Measure DOM Performance in Production Without Affecting User Experience? |
@@ -1330,7 +1330,7 @@
 | `04-Web-APIs-and-DOM` | [91-3-use-virtualization-everywhere.md](04-Web-APIs-and-DOM/DOM/dom/91-3-use-virtualization-everywhere.md) | ✅ | 23 | 3. Use Virtualization Everywhere |
 | `04-Web-APIs-and-DOM` | [92-4-use-requestanimationframe.md](04-Web-APIs-and-DOM/DOM/dom/92-4-use-requestanimationframe.md) | ✅ | 19 | 4. Use requestAnimationFrame |
 | `04-Web-APIs-and-DOM` | [93-5-prefer-compositor-friendly-properties.md](04-Web-APIs-and-DOM/DOM/dom/93-5-prefer-compositor-friendly-properties.md) | ✅ | 23 | 5. Prefer Compositor-Friendly Properties |
-| `04-Web-APIs-and-DOM` | [94-6-batch-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/94-6-batch-dom-updates.md) | ✅ | 47 | 6. Batch DOM Updates |
+| `04-Web-APIs-and-DOM` | [94-6-batch-dom-updates.md](04-Web-APIs-and-DOM/DOM/dom/94-6-batch-dom-updates.md) | ✅ | 46 | 6. Batch DOM Updates |
 | `04-Web-APIs-and-DOM` | [95-9-monitor-dom-growth.md](04-Web-APIs-and-DOM/DOM/dom/95-9-monitor-dom-growth.md) | ✅ | 21 | 9. Monitor DOM Growth |
 | `04-Web-APIs-and-DOM` | [96-10-automate-lighthouse-in-ci-cd.md](04-Web-APIs-and-DOM/DOM/dom/96-10-automate-lighthouse-in-ci-cd.md) | ✅ | 17 | 10. Automate Lighthouse in CI/CD |
 | `04-Web-APIs-and-DOM` | [97-architect-level-answer-2-minutes.md](04-Web-APIs-and-DOM/DOM/dom/97-architect-level-answer-2-minutes.md) | — | 11 | Architect-Level Answer (2 Minutes) |
@@ -1338,44 +1338,44 @@
 | `04-Web-APIs-and-DOM` | [99-high-level-comparison.md](04-Web-APIs-and-DOM/DOM/dom/99-high-level-comparison.md) | — | 19 | High-Level Comparison |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/DOM/dom/README.md) | — | 334 | Chapters (Read in Order) |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/DOM/README.md) | — | 20 | Subfolders |
-| `04-Web-APIs-and-DOM` | [00-intro-preamble.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/00-intro-preamble.md) | ✅ | 39 | - DOM stands for Document Object Model is an interface (API) for HTML and XML documents. |
+| `04-Web-APIs-and-DOM` | [00-intro-preamble.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/00-intro-preamble.md) | ✅ | 41 | Intro Preamble |
 | `04-Web-APIs-and-DOM` | [01-dom-vs-virtual-dom-vs-shadow-dom.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/01-dom-vs-virtual-dom-vs-shadow-dom.md) | — | 12 | DOM vs Virtual DOM vs Shadow DOM |
 | `04-Web-APIs-and-DOM` | [02-1-dom-real-dom.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/02-1-dom-real-dom.md) | ✅ | 54 | 1. DOM (Real DOM) |
-| `04-Web-APIs-and-DOM` | [03-2-virtual-dom-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/03-2-virtual-dom-react.md) | ✅ | 50 | 2. Virtual DOM (React) |
-| `04-Web-APIs-and-DOM` | [04-virtual-dom-update-process.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/04-virtual-dom-update-process.md) | ✅ | 41 | Virtual DOM Update Process |
+| `04-Web-APIs-and-DOM` | [03-2-virtual-dom-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/03-2-virtual-dom-react.md) | ✅ | 47 | 2. Virtual DOM (React) |
+| `04-Web-APIs-and-DOM` | [04-virtual-dom-update-process.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/04-virtual-dom-update-process.md) | ✅ | 38 | Virtual DOM Update Process |
 | `04-Web-APIs-and-DOM` | [05-react-reconciliation.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/05-react-reconciliation.md) | ✅ | 23 | React Reconciliation |
 | `04-Web-APIs-and-DOM` | [06-3-shadow-dom.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/06-3-shadow-dom.md) | ✅ | 69 | 3. Shadow DOM |
 | `04-Web-APIs-and-DOM` | [07-visual-comparison.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/07-visual-comparison.md) | ✅ | 45 | Visual Comparison |
 | `04-Web-APIs-and-DOM` | [08-comparison-table.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/08-comparison-table.md) | — | 14 | Comparison Table |
-| `04-Web-APIs-and-DOM` | [09-react-example.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/09-react-example.md) | ✅ | 41 | React Example |
-| `04-Web-APIs-and-DOM` | [10-what-is-shallow-rendering.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/10-what-is-shallow-rendering.md) | ✅ | 22 | What is Shallow Rendering? |
+| `04-Web-APIs-and-DOM` | [09-react-example.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/09-react-example.md) | ✅ | 26 | React Example |
+| `04-Web-APIs-and-DOM` | [10-what-is-shallow-rendering.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/10-what-is-shallow-rendering.md) | ✅ | 18 | What is Shallow Rendering? |
 | `04-Web-APIs-and-DOM` | [11-react-interview-answer.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/11-react-interview-answer.md) | ✅ | 32 | React Interview Answer |
-| `04-Web-APIs-and-DOM` | [12-1-how-virtual-dom-improves-react-performance.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/12-1-how-virtual-dom-improves-react-performance.md) | ✅ | 130 | 1. How Virtual DOM Improves React Performance |
+| `04-Web-APIs-and-DOM` | [12-1-how-virtual-dom-improves-react-performance.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/12-1-how-virtual-dom-improves-react-performance.md) | ✅ | 122 | 1. How Virtual DOM Improves React Performance |
 | `04-Web-APIs-and-DOM` | [13-2-shadow-dom-example-with-web-components.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/13-2-shadow-dom-example-with-web-components.md) | ✅ | 100 | 2. Shadow DOM Example with Web Components |
-| `04-Web-APIs-and-DOM` | [14-3-shallow-rendering-vs-virtual-dom.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/14-3-shallow-rendering-vs-virtual-dom.md) | ✅ | 110 | 3. Shallow Rendering vs Virtual DOM |
+| `04-Web-APIs-and-DOM` | [14-3-shallow-rendering-vs-virtual-dom.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/14-3-shallow-rendering-vs-virtual-dom.md) | ✅ | 104 | 3. Shallow Rendering vs Virtual DOM |
 | `04-Web-APIs-and-DOM` | [15-comparison-table.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/15-comparison-table.md) | — | 15 | Comparison Table |
 | `04-Web-APIs-and-DOM` | [16-senior-react-interview-answer.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/16-senior-react-interview-answer.md) | ✅ | 31 | Senior React Interview Answer |
-| `04-Web-APIs-and-DOM` | [17-custom-youtube-style-video-player-in-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/17-custom-youtube-style-video-player-in-react.md) | ✅ | 108 | Custom YouTube-Style Video Player in React |
-| `04-Web-APIs-and-DOM` | [18-customvideoplayer-jsx.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/18-customvideoplayer-jsx.md) | ✅ | 176 | CustomVideoPlayer.jsx |
-| `04-Web-APIs-and-DOM` | [19-advanced-features-senior-react-interview-version.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/19-advanced-features-senior-react-interview-version.md) | ✅ | 64 | Advanced Features (Senior React Interview Version) |
-| `04-Web-APIs-and-DOM` | [20-why-custom-video-controls-need-accessibility.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/20-why-custom-video-controls-need-accessibility.md) | ✅ | 31 | Why Custom Video Controls Need Accessibility |
-| `04-Web-APIs-and-DOM` | [21-1-accessible-play-pause-button.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/21-1-accessible-play-pause-button.md) | ✅ | 43 | 1. Accessible Play / Pause Button |
-| `04-Web-APIs-and-DOM` | [22-2-keyboard-shortcuts.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/22-2-keyboard-shortcuts.md) | ✅ | 67 | 2. Keyboard Shortcuts |
-| `04-Web-APIs-and-DOM` | [23-3-accessible-progress-bar.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/23-3-accessible-progress-bar.md) | ✅ | 35 | 3. Accessible Progress Bar |
-| `04-Web-APIs-and-DOM` | [24-4-focus-management.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/24-4-focus-management.md) | ✅ | 42 | 4. Focus Management |
-| `04-Web-APIs-and-DOM` | [25-5-captions-subtitles.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/25-5-captions-subtitles.md) | ✅ | 19 | 5. Captions / Subtitles |
-| `04-Web-APIs-and-DOM` | [26-6-live-region-announcements.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/26-6-live-region-announcements.md) | ✅ | 48 | 6. Live Region Announcements |
-| `04-Web-APIs-and-DOM` | [27-8-playlist-accessibility.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/27-8-playlist-accessibility.md) | ✅ | 36 | 8. Playlist Accessibility |
-| `04-Web-APIs-and-DOM` | [28-focus-trap-for-mini-player-modal.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/28-focus-trap-for-mini-player-modal.md) | ✅ | 21 | Focus Trap for Mini Player / Modal |
+| `04-Web-APIs-and-DOM` | [17-custom-youtube-style-video-player-in-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/17-custom-youtube-style-video-player-in-react.md) | ✅ | 107 | Custom YouTube-Style Video Player in React |
+| `04-Web-APIs-and-DOM` | [18-customvideoplayer-jsx.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/18-customvideoplayer-jsx.md) | ✅ | 119 | CustomVideoPlayer.jsx |
+| `04-Web-APIs-and-DOM` | [19-advanced-features-senior-react-interview-version.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/19-advanced-features-senior-react-interview-version.md) | ✅ | 55 | Advanced Features (Senior React Interview Version) |
+| `04-Web-APIs-and-DOM` | [20-why-custom-video-controls-need-accessibility.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/20-why-custom-video-controls-need-accessibility.md) | ✅ | 30 | Why Custom Video Controls Need Accessibility |
+| `04-Web-APIs-and-DOM` | [21-1-accessible-play-pause-button.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/21-1-accessible-play-pause-button.md) | ✅ | 36 | 1. Accessible Play / Pause Button |
+| `04-Web-APIs-and-DOM` | [22-2-keyboard-shortcuts.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/22-2-keyboard-shortcuts.md) | ✅ | 48 | 2. Keyboard Shortcuts |
+| `04-Web-APIs-and-DOM` | [23-3-accessible-progress-bar.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/23-3-accessible-progress-bar.md) | ✅ | 34 | 3. Accessible Progress Bar |
+| `04-Web-APIs-and-DOM` | [24-4-focus-management.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/24-4-focus-management.md) | ✅ | 32 | 4. Focus Management |
+| `04-Web-APIs-and-DOM` | [25-5-captions-subtitles.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/25-5-captions-subtitles.md) | ✅ | 15 | 5. Captions / Subtitles |
+| `04-Web-APIs-and-DOM` | [26-6-live-region-announcements.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/26-6-live-region-announcements.md) | ✅ | 42 | 6. Live Region Announcements |
+| `04-Web-APIs-and-DOM` | [27-8-playlist-accessibility.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/27-8-playlist-accessibility.md) | ✅ | 27 | 8. Playlist Accessibility |
+| `04-Web-APIs-and-DOM` | [28-focus-trap-for-mini-player-modal.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/28-focus-trap-for-mini-player-modal.md) | ✅ | 20 | Focus Trap for Mini Player / Modal |
 | `04-Web-APIs-and-DOM` | [29-wcag-checklist-for-custom-video-player.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/29-wcag-checklist-for-custom-video-player.md) | ✅ | 33 | WCAG Checklist for Custom Video Player |
 | `04-Web-APIs-and-DOM` | [30-senior-react-interview-answer.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/30-senior-react-interview-answer.md) | — | 5 | Senior React Interview Answer |
 | `04-Web-APIs-and-DOM` | [31-shadow-dom-video-player-web-component-+-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/31-shadow-dom-video-player-web-component-%2B-react.md) | ✅ | 39 | Shadow DOM Video Player (Web Component + React) |
 | `04-Web-APIs-and-DOM` | [32-custom-web-component.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/32-custom-web-component.md) | ✅ | 116 | Custom Web Component |
 | `04-Web-APIs-and-DOM` | [33-using-it-in-html.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/33-using-it-in-html.md) | ✅ | 19 | Using It In HTML |
-| `04-Web-APIs-and-DOM` | [34-using-shadow-dom-component-inside-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/34-using-shadow-dom-component-inside-react.md) | ✅ | 34 | Using Shadow DOM Component Inside React |
-| `04-Web-APIs-and-DOM` | [35-youtube-style-playlist-+-shadow-video-player.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/35-youtube-style-playlist-%2B-shadow-video-player.md) | ✅ | 57 | YouTube-Style Playlist + Shadow Video Player |
+| `04-Web-APIs-and-DOM` | [34-using-shadow-dom-component-inside-react.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/34-using-shadow-dom-component-inside-react.md) | ✅ | 25 | Using Shadow DOM Component Inside React |
+| `04-Web-APIs-and-DOM` | [35-youtube-style-playlist-+-shadow-video-player.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/35-youtube-style-playlist-%2B-shadow-video-player.md) | ✅ | 35 | YouTube-Style Playlist + Shadow Video Player |
 | `04-Web-APIs-and-DOM` | [36-accessibility-version.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/36-accessibility-version.md) | ✅ | 23 | Accessibility Version |
-| `04-Web-APIs-and-DOM` | [37-shadow-dom-vs-react-component.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/37-shadow-dom-vs-react-component.md) | ✅ | 30 | Shadow DOM vs React Component |
+| `04-Web-APIs-and-DOM` | [37-shadow-dom-vs-react-component.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/37-shadow-dom-vs-react-component.md) | ✅ | 29 | Shadow DOM vs React Component |
 | `04-Web-APIs-and-DOM` | [38-senior-react-interview-answer.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/38-senior-react-interview-answer.md) | — | 4 | Senior React Interview Answer |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/DOM/what-is-the-dom/README.md) | — | 47 | What is the DOM |
 | `04-Web-APIs-and-DOM` | [01-javascript-file-api-senior-react-interview-guide.md](04-Web-APIs-and-DOM/javascript-file-api/01-javascript-file-api-senior-react-interview-guide.md) | ✅ | 498 | JavaScript File API — Senior React Interview Guide |
@@ -1393,53 +1393,53 @@
 | `04-Web-APIs-and-DOM` | [13-putting-everything-together-production-architecture.md](04-Web-APIs-and-DOM/javascript-file-api/13-putting-everything-together-production-architecture.md) | — | 57 | Putting everything together: production architecture |
 | `04-Web-APIs-and-DOM` | [14-production-style-implementation-resumable-2-gb.md](04-Web-APIs-and-DOM/javascript-file-api/14-production-style-implementation-resumable-2-gb.md) | ✅ | 881 | Production-style implementation: resumable 2 GB video upload |
 | `04-Web-APIs-and-DOM` | [00-problem-statement.md](04-Web-APIs-and-DOM/javascript-file-api/15-javascript-file-api-and-filereader-complete/00-problem-statement.md) | ✅ | 225 | JavaScript File API and FileReader – Complete Interview Guide |
-| `04-Web-APIs-and-DOM` | [01-method-1-readasdataurl.md](04-Web-APIs-and-DOM/javascript-file-api/15-javascript-file-api-and-filereader-complete/01-method-1-readasdataurl.md) | ✅ | 23 | Method 1: readAsDataURL() |
-| `04-Web-APIs-and-DOM` | [02-method-2-url-createobjecturl.md](04-Web-APIs-and-DOM/javascript-file-api/15-javascript-file-api-and-filereader-complete/02-method-2-url-createobjecturl.md) | ✅ | 273 | Method 2: URL.createObjectURL() |
+| `04-Web-APIs-and-DOM` | [01-method-1-readasdataurl.md](04-Web-APIs-and-DOM/javascript-file-api/15-javascript-file-api-and-filereader-complete/01-method-1-readasdataurl.md) | ✅ | 25 | Method 1: readAsDataURL() |
+| `04-Web-APIs-and-DOM` | [02-method-2-url-createobjecturl.md](04-Web-APIs-and-DOM/javascript-file-api/15-javascript-file-api-and-filereader-complete/02-method-2-url-createobjecturl.md) | ✅ | 275 | Method 2: URL.createObjectURL() |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/javascript-file-api/15-javascript-file-api-and-filereader-complete/README.md) | — | 11 | 15-javascript-file-api-and-filereader-complete — Multiple Solutions (2 Approaches) |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/javascript-file-api/README.md) | — | 23 | JavaScript File API |
-| `04-Web-APIs-and-DOM` | [01-index.md](04-Web-APIs-and-DOM/pages/01-index.md) | ✅ | 34 | Welcome to JS Code Challenges |
-| `04-Web-APIs-and-DOM` | [01-dom.md](04-Web-APIs-and-DOM/pages/challenges/01-dom.md) | ✅ | 345 | 1. Show the different ways of selecting an element from DOM |
-| `04-Web-APIs-and-DOM` | [02-primitives.md](04-Web-APIs-and-DOM/pages/challenges/02-primitives.md) | ✅ | 453 | 1. Swap two integers present in variables num1 and num2 without using temporary variable |
-| `04-Web-APIs-and-DOM` | [03-collections.md](04-Web-APIs-and-DOM/pages/challenges/03-collections.md) | ✅ | 546 | 1. Write a function which can concatenate 2 arrays. If only one array is passed it will du |
-| `04-Web-APIs-and-DOM` | [04-async.md](04-Web-APIs-and-DOM/pages/challenges/04-async.md) | ✅ | 598 | 1. Print "Hello, world" with a delay of 3 seconds |
-| `04-Web-APIs-and-DOM` | [05-functions.md](04-Web-APIs-and-DOM/pages/challenges/05-functions.md) | ✅ | 628 | 1. Design a Calulator interface for 2 number inputs which can perform sum, difference, pro |
-| `04-Web-APIs-and-DOM` | [06-objects.md](04-Web-APIs-and-DOM/pages/challenges/06-objects.md) | ✅ | 747 | 1. Display all the keys and values of a nested object |
+| `04-Web-APIs-and-DOM` | [01-index.md](04-Web-APIs-and-DOM/pages/01-index.md) | ✅ | 36 | Interviewees / Interviewers / Knowledge test / Practice |
+| `04-Web-APIs-and-DOM` | [01-dom.md](04-Web-APIs-and-DOM/pages/challenges/01-dom.md) | ✅ | 347 | Show the different ways of selecting an element from DOM |
+| `04-Web-APIs-and-DOM` | [02-primitives.md](04-Web-APIs-and-DOM/pages/challenges/02-primitives.md) | ✅ | 455 | Swap two integers present in variables num1 and num2 without using temporary variable |
+| `04-Web-APIs-and-DOM` | [03-collections.md](04-Web-APIs-and-DOM/pages/challenges/03-collections.md) | ✅ | 548 | Write a function which can concatenate 2 arrays. If only one array is passed it will dupli |
+| `04-Web-APIs-and-DOM` | [04-async.md](04-Web-APIs-and-DOM/pages/challenges/04-async.md) | ✅ | 600 | Print "Hello, world" with a delay of 3 seconds |
+| `04-Web-APIs-and-DOM` | [05-functions.md](04-Web-APIs-and-DOM/pages/challenges/05-functions.md) | ✅ | 630 | Design a Calulator interface for 2 number inputs which can perform sum, difference, produc |
+| `04-Web-APIs-and-DOM` | [06-objects.md](04-Web-APIs-and-DOM/pages/challenges/06-objects.md) | ✅ | 749 | Display all the keys and values of a nested object |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/pages/challenges/README.md) | — | 16 | challenges |
-| `04-Web-APIs-and-DOM` | [01-primitives.md](04-Web-APIs-and-DOM/pages/concepts/01-primitives.md) | ✅ | 411 | 1. Show the usage of typeof operator on different types of values |
-| `04-Web-APIs-and-DOM` | [02-collections.md](04-Web-APIs-and-DOM/pages/concepts/02-collections.md) | ✅ | 510 | 1. Show the different ways of creating an array |
-| `04-Web-APIs-and-DOM` | [03-objects.md](04-Web-APIs-and-DOM/pages/concepts/03-objects.md) | ✅ | 648 | 1. Show the different ways of creating an object |
-| `04-Web-APIs-and-DOM` | [04-functions.md](04-Web-APIs-and-DOM/pages/concepts/04-functions.md) | ✅ | 681 | 1. Write a function which returns another function and execute it after calling |
-| `04-Web-APIs-and-DOM` | [05-async.md](04-Web-APIs-and-DOM/pages/concepts/05-async.md) | ✅ | 613 | 1. Show the execution of 3 asynchronous block of code, one after the other in sequence |
+| `04-Web-APIs-and-DOM` | [01-primitives.md](04-Web-APIs-and-DOM/pages/concepts/01-primitives.md) | ✅ | 413 | Show the usage of typeof operator on different types of values |
+| `04-Web-APIs-and-DOM` | [02-collections.md](04-Web-APIs-and-DOM/pages/concepts/02-collections.md) | ✅ | 512 | Show the different ways of creating an array |
+| `04-Web-APIs-and-DOM` | [03-objects.md](04-Web-APIs-and-DOM/pages/concepts/03-objects.md) | ✅ | 650 | Show the different ways of creating an object |
+| `04-Web-APIs-and-DOM` | [04-functions.md](04-Web-APIs-and-DOM/pages/concepts/04-functions.md) | ✅ | 683 | Write a function which returns another function and execute it after calling |
+| `04-Web-APIs-and-DOM` | [05-async.md](04-Web-APIs-and-DOM/pages/concepts/05-async.md) | ✅ | 615 | Show the execution of 3 asynchronous block of code, one after the other in sequence |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/pages/concepts/README.md) | — | 15 | concepts |
-| `04-Web-APIs-and-DOM` | [01-faq-js.mdx](04-Web-APIs-and-DOM/pages/interview_questions/01-faq-js.mdx) | ✅ | 303 | 1. Explain the concepts of call, apply, and bind in JavaScript. Provide examples. |
+| `04-Web-APIs-and-DOM` | [01-faq-js.mdx](04-Web-APIs-and-DOM/pages/interview_questions/01-faq-js.mdx) | ✅ | 305 | Explain the concepts of call, apply, and bind in JavaScript. Provide examples. |
 | `04-Web-APIs-and-DOM` | [README.md](04-Web-APIs-and-DOM/README.md) | — | 86 | Study Guide: 04-Web-APIs-and-DOM |
 | `04-Web-APIs-and-DOM` | [01-what-is-window-object.md](04-Web-APIs-and-DOM/window/01-what-is-window-object.md) | ✅ | 17 | what is window object |
 | `04-Web-APIs-and-DOM` | [01-window-vs-document.md](04-Web-APIs-and-DOM/window/difference/01-window-vs-document.md) | — | 8 | window vs document |
-| `05-Chrome-DevTools` | [01-chrome-devtools.md](05-Chrome-DevTools/01-chrome-devtools.md) | — | 61 | 1. Performance Panel |
+| `05-Chrome-DevTools` | [01-chrome-devtools.md](05-Chrome-DevTools/01-chrome-devtools.md) | — | 63 | Performance Panel |
 | `05-Chrome-DevTools` | [02-chrome-extensions-every-developer.md](05-Chrome-DevTools/02-chrome-extensions-every-developer.md) | — | 52 | Chrome Extensions Every Developer |
 | `05-Chrome-DevTools` | [03-chrome-devtools-alt1.md](05-Chrome-DevTools/03-chrome-devtools-alt1.md) | ✅ | 398 | Chrome DevTools – Practical debugging guide for our restaurant application |
-| `05-Chrome-DevTools` | [00-problem-statement.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/00-problem-statement.md) | ✅ | 232 | Key DevTools Heap Metrics |
-| `05-Chrome-DevTools` | [01-method-1-real-time-monitoring-with-the.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/01-method-1-real-time-monitoring-with-the.md) | ✅ | 34 | Method 1: Real-Time Monitoring with the Performance Monitor |
-| `05-Chrome-DevTools` | [02-method-2-continuous-session-recording-with-the.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/02-method-2-continuous-session-recording-with-the.md) | ✅ | 45 | Method 2: Continuous Session Recording with the Performance Panel |
-| `05-Chrome-DevTools` | [03-method-3-programmatic-heap-tracking-in-automated.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/03-method-3-programmatic-heap-tracking-in-automated.md) | ✅ | 844 | Method 3: Programmatic Heap Tracking in Automated Tests (performance.memory) |
+| `05-Chrome-DevTools` | [00-problem-statement.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/00-problem-statement.md) | ✅ | 234 | Key DevTools Heap Metrics |
+| `05-Chrome-DevTools` | [01-method-1-real-time-monitoring-with-the.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/01-method-1-real-time-monitoring-with-the.md) | ✅ | 36 | Method 1: Real-Time Monitoring with the Performance Monitor |
+| `05-Chrome-DevTools` | [02-method-2-continuous-session-recording-with-the.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/02-method-2-continuous-session-recording-with-the.md) | ✅ | 47 | Method 2: Continuous Session Recording with the Performance Panel |
+| `05-Chrome-DevTools` | [03-method-3-programmatic-heap-tracking-in-automated.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/03-method-3-programmatic-heap-tracking-in-automated.md) | ✅ | 834 | Method 3: Programmatic Heap Tracking in Automated Tests (performance.memory) |
 | `05-Chrome-DevTools` | [README.md](05-Chrome-DevTools/04-key-devtools-heap-metrics/README.md) | — | 12 | 04-key-devtools-heap-metrics — Multiple Solutions (3 Approaches) |
-| `05-Chrome-DevTools` | [05-how-debugging-performance-issues-using-chrome-devtools.md](05-Chrome-DevTools/05-how-debugging-performance-issues-using-chrome-devtools.md) | — | 97 | Debugging Performance Issues Using Chrome DevTools |
+| `05-Chrome-DevTools` | [05-how-debugging-performance-issues-using-chrome-devtools.md](05-Chrome-DevTools/05-how-debugging-performance-issues-using-chrome-devtools.md) | — | 99 | Debugging Performance Issues Using Chrome DevTools |
 | `05-Chrome-DevTools` | [06-memory-profiling-chrome-devtools-memory-tab.md](05-Chrome-DevTools/06-memory-profiling-chrome-devtools-memory-tab.md) | ✅ | 843 | Memory Profiling & Chrome DevTools Memory Tab – Senior React Interview Guide |
 | `05-Chrome-DevTools` | [README.md](05-Chrome-DevTools/README.md) | — | 21 | Study Guide: 05-Chrome-DevTools |
-| `06-PWA` | [01-what-is-pwa.md](06-PWA/01-what-is-pwa.md) | ✅ | 729 | 𝗙𝗿𝗼𝗺 𝗪𝗲𝗯𝘀𝗶𝘁𝗲 𝘁𝗼 𝗔𝗽𝗽 𝗶𝗻 𝗝𝘂𝘀𝘁 𝗢𝗻𝗲 𝗦𝘁𝗲𝗽 |
-| `06-PWA` | [02-pwa.md](06-PWA/02-pwa.md) | ✅ | 401 | Key Considerations |
-| `06-PWA` | [03-web-worker.md](06-PWA/03-web-worker.md) | ✅ | 2,219 | 1. What are Web Workers? |
-| `06-PWA` | [04-how-do-i-implement-periodic-background-sync-in-a-react.md](06-PWA/04-how-do-i-implement-periodic-background-sync-in-a-react.md) | ✅ | 245 | Prerequisites & Browser Constraints |
+| `06-PWA` | [01-what-is-pwa.md](06-PWA/01-what-is-pwa.md) | ✅ | 731 | What Is Pwa |
+| `06-PWA` | [02-pwa.md](06-PWA/02-pwa.md) | ✅ | 403 | Key Considerations |
+| `06-PWA` | [03-web-worker.md](06-PWA/03-web-worker.md) | ✅ | 2,213 | 1. What are Web Workers? |
+| `06-PWA` | [04-how-do-i-implement-periodic-background-sync-in-a-react.md](06-PWA/04-how-do-i-implement-periodic-background-sync-in-a-react.md) | ✅ | 259 | Prerequisites & Browser Constraints |
 | `06-PWA` | [README.md](06-PWA/README.md) | — | 22 | Study Guide: 06-PWA |
 | `07-Web-Security` | [00-CHEAT-SHEET.md](07-Web-Security/00-CHEAT-SHEET.md) | — | 25 | Browser & Web Security — Quick Cheat Sheet |
 | `07-Web-Security` | [01-what-is-mime-type-sniffing-and-how-attackers-use-it-to.md](07-Web-Security/01-what-is-mime-type-sniffing-and-how-attackers-use-it-to.md) | ✅ | 588 | MIME Type Sniffing — Security, Attack Scenarios & Prevention |
 | `07-Web-Security` | [02-noopener.md](07-Web-Security/02-noopener.md) | — | 19 | noopener |
-| `07-Web-Security` | [03-how-do-i-configure-trusted-types-with-csp-to-eliminate.md](07-Web-Security/03-how-do-i-configure-trusted-types-with-csp-to-eliminate.md) | ✅ | 203 | 1. Configure the CSP Header for Trusted Types |
+| `07-Web-Security` | [03-how-do-i-configure-trusted-types-with-csp-to-eliminate.md](07-Web-Security/03-how-do-i-configure-trusted-types-with-csp-to-eliminate.md) | ✅ | 214 | Configure the CSP Header for Trusted Types |
 | `07-Web-Security` | [04-same-origin-policy-implications-for-js.md](07-Web-Security/04-same-origin-policy-implications-for-js.md) | ✅ | 605 | Same-Origin Policy (SOP) and Its Implications for JavaScript – Senior React Developer Inte |
 | `07-Web-Security` | [05-prevent-dom-based-xss-vulnerabilities-with-trusted-types.md](07-Web-Security/05-prevent-dom-based-xss-vulnerabilities-with-trusted-types.md) | ✅ | 1,248 | Prevent DOM-Based XSS Vulnerabilities with Trusted Types |
-| `07-Web-Security` | [06-ddos.md](07-Web-Security/06-ddos.md) | ✅ | 728 | Q1: What is a DDoS attack? |
-| `07-Web-Security` | [07-explain-sec-fetch-site-and-fetch-metadata-headers-with.md](07-Web-Security/07-explain-sec-fetch-site-and-fetch-metadata-headers-with.md) | ✅ | 144 | The 4 Core Fetch Metadata Headers |
-| `07-Web-Security` | [08-what-is-cross-site-same-site-cross-origin-same-origin-web.md](07-Web-Security/08-what-is-cross-site-same-site-cross-origin-same-origin-web.md) | — | 59 | 1. The Definitions |
+| `07-Web-Security` | [06-ddos.md](07-Web-Security/06-ddos.md) | ✅ | 730 | Q1: What is a DDoS attack? |
+| `07-Web-Security` | [07-explain-sec-fetch-site-and-fetch-metadata-headers-with.md](07-Web-Security/07-explain-sec-fetch-site-and-fetch-metadata-headers-with.md) | ✅ | 146 | The 4 Core Fetch Metadata Headers |
+| `07-Web-Security` | [08-what-is-cross-site-same-site-cross-origin-same-origin-web.md](07-Web-Security/08-what-is-cross-site-same-site-cross-origin-same-origin-web.md) | — | 61 | The Definitions |
 | `07-Web-Security` | [09-web-security-xss-cookies-csrf-and-content-security.md](07-Web-Security/09-web-security-xss-cookies-csrf-and-content-security.md) | ✅ | 434 | Web Security: XSS, Cookies, CSRF and Content Security Policy |
 | `07-Web-Security` | [10-content-security-policy-csp.md](07-Web-Security/10-content-security-policy-csp.md) | ✅ | 993 | Content Security Policy (CSP) — Complete Senior-Level Guide |
 | `07-Web-Security` | [11-web-application-security.md](07-Web-Security/11-web-application-security.md) | ✅ | 2,049 | How do you make sure that your Web Application is Secure? What tools can we use to analyze |

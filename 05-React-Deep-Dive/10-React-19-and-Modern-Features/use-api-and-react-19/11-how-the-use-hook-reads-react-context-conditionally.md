@@ -1,3 +1,5 @@
+# The Problem with useContext (The Old Way)
+
 In React 19, the **`use()` API** can unwrap React Context just like `useContext()`, but with one major capability: **it can be called conditionally**.
 
 Unlike standard React hooks (`useContext`, `useState`, `useEffect`), `use()` is **not bound to the strict Rules of Hooks**. You can invoke it inside `if` statements, ternary operators, `switch` blocks, and loops.

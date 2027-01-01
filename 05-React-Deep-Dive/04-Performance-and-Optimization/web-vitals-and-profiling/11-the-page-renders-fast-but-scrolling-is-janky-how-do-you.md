@@ -1,3 +1,5 @@
+# Step 1: Profile the Scroll in Chrome DevTools Performance Panel
+
 When a page renders fast initially but stutters during scrolling (dropping frames below 60fps/120fps), the bottleneck is almost always occurring in one of three stages of the **pixel rendering pipeline**:
 
 $$\text{JavaScript (Event Handlers)} \longrightarrow \text{Style \& Layout (Reflow)} \longrightarrow \text{Paint \& Composite}$$

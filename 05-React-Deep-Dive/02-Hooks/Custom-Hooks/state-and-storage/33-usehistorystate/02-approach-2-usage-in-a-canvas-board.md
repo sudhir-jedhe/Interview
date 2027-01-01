@@ -1,3 +1,5 @@
+# Approach 2: Usage in a Canvas / Board Component
+
 ### Approach 2: Usage in a Canvas / Board Component
 
 Pair `useHistoryShortcuts` directly with `useHistoryState`:

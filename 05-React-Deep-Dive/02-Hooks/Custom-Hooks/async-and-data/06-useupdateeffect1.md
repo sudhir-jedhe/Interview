@@ -1,3 +1,5 @@
+# Implementation (Built on useIsFirstRender)
+
 `useUpdateEffect` is a custom React hook with the exact same signature as `useEffect` (`(effect, deps)`), except it skips executing the effect callback on the component's initial mount and only triggers when dependencies change on subsequent renders.
 
 ### Implementation (Built on `useIsFirstRender`)

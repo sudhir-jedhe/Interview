@@ -9,7 +9,7 @@
 | [Autocomplete/utils](Autocomplete/utils/) | 0 | 1 | — |
 | [brain-teaser-game](brain-teaser-game/) | 2 | 0 | [01-game-css.md](brain-teaser-game/01-game-css.md), [02-game.md](brain-teaser-game/02-game.md) |
 | [Breadcrumbs-Products](Breadcrumbs-Products/) | 1 | 6 | [01-breadcrumbs.md](Breadcrumbs-Products/01-breadcrumbs.md) |
-| [Challenges](Challenges/README.md) | 9 | 0 | [01-3.md](Challenges/01-3.md), [02-challenge2.md](Challenges/02-challenge2.md), [03-challenge1.md](Challenges/03-challenge1.md) _(+6)_ |
+| [Challenges](Challenges/README.md) | 9 | 0 | [01-3.md](Challenges/01-step-zero-set-up-your-environment.md), [02-challenge2.md](Challenges/02-challenge2.md), [03-challenge1.md](Challenges/03-challenge1.md) _(+6)_ |
 | [Challenges/Challenge/25-5-clock](Challenges/Challenge/25-5-clock/) | 1 | 2 | [01-index.md](Challenges/Challenge/25-5-clock/01-index.md) |
 | [Challenges/Challenge/accordion](Challenges/Challenge/accordion/) | 1 | 2 | [01-index.md](Challenges/Challenge/accordion/01-index.md) |
 | [Challenges/Challenge/analog-clock](Challenges/Challenge/analog-clock/) | 1 | 2 | [01-index.md](Challenges/Challenge/analog-clock/01-index.md) |
@@ -100,8 +100,8 @@
 | [Machine-Coding-Round/Login App](Machine-Coding-Round/Login%20App/) | 3 | 0 | [01-how-do-you-encrypt-sensitive-redux-st...](Machine-Coding-Round/Login%20App/01-how-do-you-encrypt-sensitive-redux-state-stored-in.md), [02-how-do-you-integrate-redux-persist-wi...](Machine-Coding-Round/Login%20App/02-how-do-you-integrate-redux-persist-with-redux-toolkit-for.md), [03-react-with-the-redux-toolkit-which-in...](Machine-Coding-Round/Login%20App/03-react-with-the-redux-toolkit-which-include-login-register.md) |
 | [Machine-Coding-Round/PhoneInput](Machine-Coding-Round/PhoneInput/) | 3 | 1 | [01-app.md](Machine-Coding-Round/PhoneInput/01-app.md), [02-phoneinput.md](Machine-Coding-Round/PhoneInput/02-phoneinput.md), [03-input.md](Machine-Coding-Round/PhoneInput/03-input.md) |
 | [Machine-Coding-Round/pixelArtGrid](Machine-Coding-Round/pixelArtGrid/) | 2 | 0 | [01-2.md](Machine-Coding-Round/pixelArtGrid/01-2.md), [02-1.md](Machine-Coding-Round/pixelArtGrid/02-1.md) |
-| [Machine-Coding-Round/Stepper](Machine-Coding-Round/Stepper/) | 2 | 0 | [01-1.md](Machine-Coding-Round/Stepper/01-1.md), [02-stepper.md](Machine-Coding-Round/Stepper/02-stepper.md) |
-| [Machine-Coding-Round/Table Component](Machine-Coding-Round/Table%20Component/) | 2 | 1 | [01-1.md](Machine-Coding-Round/Table%20Component/01-1.md), [02-smarttable.md](Machine-Coding-Round/Table%20Component/02-smarttable.md) |
+| [Machine-Coding-Round/Stepper](Machine-Coding-Round/Stepper/) | 2 | 0 | [01-1.md](Machine-Coding-Round/Stepper/01-types-config-schema-types-ts.md), [02-stepper.md](Machine-Coding-Round/Stepper/02-stepper.md) |
+| [Machine-Coding-Round/Table Component](Machine-Coding-Round/Table%20Component/) | 2 | 1 | [01-1.md](Machine-Coding-Round/Table%20Component/01-core-data-grid-engine.md), [02-smarttable.md](Machine-Coding-Round/Table%20Component/02-smarttable.md) |
 | [Machine-Coding-Round/Table Component/Components](Machine-Coding-Round/Table%20Component/Components/) | 0 | 9 | — |
 | [Machine-Coding-Round/Table Component/Hooks](Machine-Coding-Round/Table%20Component/Hooks/) | 0 | 6 | — |
 | [Machine-Coding-Round/Table Component/New](Machine-Coding-Round/Table%20Component/New/) | 0 | 2 | — |
@@ -114,8 +114,8 @@
 | [Machine-Coding-Round/Table Component/New/utils](Machine-Coding-Round/Table%20Component/New/utils/) | 0 | 1 | — |
 | [Machine-Coding-Round/Table Component/Pages](Machine-Coding-Round/Table%20Component/Pages/) | 0 | 1 | — |
 | [Machine-Coding-Round/Table Component/Utis.js](Machine-Coding-Round/Table%20Component/Utis.js/) | 0 | 1 | — |
-| [Machine-Coding-Round/Timer](Machine-Coding-Round/Timer/) | 1 | 0 | [01-1.md](Machine-Coding-Round/Timer/01-1.md) |
-| [Machine-Coding-Round/Todolist](Machine-Coding-Round/Todolist/README.md) | 7 | 0 | [01-user-login-logout-authentication-logo...](Machine-Coding-Round/Todolist/01-user-login-logout-authentication-logout-authentication.md), [02-1.md](Machine-Coding-Round/Todolist/02-1.md), [03-to-do-list-application-built-with-hoo...](Machine-Coding-Round/Todolist/03-to-do-list-application-built-with-hooks-usestate.md) _(+4)_ |
+| [Machine-Coding-Round/Timer](Machine-Coding-Round/Timer/) | 1 | 0 | [01-1.md](Machine-Coding-Round/Timer/01-settimeout-execute-once-after-delay.md) |
+| [Machine-Coding-Round/Todolist](Machine-Coding-Round/Todolist/README.md) | 7 | 0 | [01-user-login-logout-authentication-logo...](Machine-Coding-Round/Todolist/01-user-login-logout-authentication-logout-authentication.md), [02-1.md](Machine-Coding-Round/Todolist/02-filterbutton-jsx.md), [03-to-do-list-application-built-with-hoo...](Machine-Coding-Round/Todolist/03-to-do-list-application-built-with-hooks-usestate.md) _(+4)_ |
 | [Machine-Coding-Round/useDocVisible](Machine-Coding-Round/useDocVisible/) | 1 | 0 | [01-1.md](Machine-Coding-Round/useDocVisible/01-1.md) |
 | [Machine-Coding-Round/Virtuliazed](Machine-Coding-Round/Virtuliazed/) | 0 | 7 | — |
 | [Machine-Coding-Round/Virtuliazed/New folder](Machine-Coding-Round/Virtuliazed/New%20folder/) | 0 | 14 | — |

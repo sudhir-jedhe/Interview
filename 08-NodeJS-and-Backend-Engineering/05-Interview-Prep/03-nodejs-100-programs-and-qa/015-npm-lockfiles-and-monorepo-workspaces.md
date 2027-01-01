@@ -1,3 +1,5 @@
+# npm, Lockfiles, and Monorepo Workspaces
+
 ### 15. npm, Lockfiles, and Monorepo Workspaces
 
 **Deep Dive:**

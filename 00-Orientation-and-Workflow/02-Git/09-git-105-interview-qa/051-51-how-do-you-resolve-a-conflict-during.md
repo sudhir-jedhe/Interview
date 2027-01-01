@@ -1,3 +1,5 @@
+# How do you resolve a conflict during a rebase?
+
 **51. How do you resolve a conflict during a rebase?**
 
 1. Resolve conflict markers manually.

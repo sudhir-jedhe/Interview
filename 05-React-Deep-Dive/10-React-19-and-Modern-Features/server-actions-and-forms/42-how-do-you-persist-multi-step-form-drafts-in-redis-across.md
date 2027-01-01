@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 Persisting multi-step form drafts in Redis across page reloads uses a **session-bound draft store**.
 
 Instead of relying solely on client memory or hidden form fields, the Server Action reads a persistent session/draft ID from an `httpOnly` cookie, saves intermediate progress to Redis with a TTL (e.g., 24 hours), and rehydrates the draft on initial Server Component render.

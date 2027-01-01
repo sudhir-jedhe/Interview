@@ -1,3 +1,5 @@
+# Question 56: A child is wrapped in memo but still re-renders every time its parent renders
+
 ### Question 56: A child is wrapped in `memo` but still re-renders every time its parent renders. What would you inspect first?
 
 - **Category:** Scenario | **Level:** Intermediate

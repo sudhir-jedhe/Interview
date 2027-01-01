@@ -1,3 +1,5 @@
+# Why do we use a production build?
+
 A **production build** in React is an optimized version of the application prepared for deployment to end users.
 
 During development, React applications include development tools, debugging information, and code that is not necessary for production. A production build optimizes the application to improve loading speed, performance, and reliability.

@@ -1,3 +1,5 @@
+# Interactive React Carousel Suite
+
 Here is a comprehensive React implementation showcasing all the requested **Web & UI Carousel** and **Social Media Carousel** variations using standard React hooks, Tailwind CSS, and Lucide React icons.
 
 ---

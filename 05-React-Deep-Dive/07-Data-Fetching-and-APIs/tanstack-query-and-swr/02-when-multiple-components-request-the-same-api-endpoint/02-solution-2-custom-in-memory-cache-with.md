@@ -1,3 +1,5 @@
+# Solution 2: Custom In-Memory Cache with Promise Deduplication (Zero Third-Party Libraries)
+
 ### Solution 2: Custom In-Memory Cache with Promise Deduplication (Zero Third-Party Libraries)
 
 If you cannot install external libraries, you can implement **In-flight Request Deduplication** and **In-Memory Caching** using JavaScript `Map` objects.

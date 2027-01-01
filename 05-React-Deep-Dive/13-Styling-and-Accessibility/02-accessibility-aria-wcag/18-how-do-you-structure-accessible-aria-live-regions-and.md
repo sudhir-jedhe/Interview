@@ -1,3 +1,5 @@
+# Accessible Architecture Breakdown
+
 Interactive notifications with action buttons (like an "Undo" toast) present a specific accessibility challenge: **`role="status"` or `aria-live="polite"` alone announces the message to screen readers, but it does NOT provide an easy keyboard navigation mechanism to focus the action button before it disappears.**
 
 To make stacked undo toasts fully accessible under WCAG guidelines:

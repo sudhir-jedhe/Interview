@@ -1,3 +1,5 @@
+# Solution 3: Use a background job queue
+
 ### **Solution 3: Use a background job queue**
 
 For large reports, PDF generation or long-running operations, a background job architecture is often better.

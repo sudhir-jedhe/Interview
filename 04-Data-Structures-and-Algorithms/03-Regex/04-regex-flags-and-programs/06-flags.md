@@ -1,3 +1,5 @@
+# flags
+
 ### 6. `flags`
 
 *Returns a string containing the active flag modifiers sorted alphabetically.*

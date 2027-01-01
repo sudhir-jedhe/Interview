@@ -1,3 +1,5 @@
+# Approach 1: Handle API errors locally
+
 ### **Approach 1: Handle API errors locally**
 
 ```js

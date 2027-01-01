@@ -1,3 +1,5 @@
+# Approach 3: Handle errors at the calling function
+
 ### **Approach 3: Handle errors at the calling function**
 
 Useful when you want to separate API logic from UI error handling.

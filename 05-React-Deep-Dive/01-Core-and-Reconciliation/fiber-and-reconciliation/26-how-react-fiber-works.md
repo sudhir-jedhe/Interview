@@ -1,3 +1,5 @@
+# Why Was Fiber Needed? (Stack Reconciler vs. Fiber)
+
 Here is the English translation and technical explanation of **How React Fiber Works**.
 
 ---

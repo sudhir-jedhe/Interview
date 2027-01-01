@@ -1,3 +1,5 @@
+# Project Structure
+
 Here is a complete, full-stack **Phone Contact Manager** built with **Node.js + Express** (Backend REST API) and **React + Redux Toolkit** (Frontend), structured using the scalable **Atomic Design** principles from your earlier guide.
 
 ---

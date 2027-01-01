@@ -1,3 +1,5 @@
+# The Architecture & Strategy
+
 Handling expired JWT tokens and silent refresh during route navigation requires coordinating your **Auth State**, **React Router Guards**, and your **HTTP Client (Axios or Fetch)**.
 
 ---

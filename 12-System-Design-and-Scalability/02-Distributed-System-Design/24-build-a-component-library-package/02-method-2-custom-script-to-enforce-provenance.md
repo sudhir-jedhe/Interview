@@ -1,3 +1,5 @@
+# Method 2: Custom Script to Enforce Provenance on Target Packages
+
 ### Method 2: Custom Script to Enforce Provenance on Target Packages
 
 If you want your CI build to fail when critical packages lack signed provenance attestations, inspect the package metadata using `npm view`:

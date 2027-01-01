@@ -1,3 +1,5 @@
+# How would you implement a simple caching layer in a Node.js application?
+
 ### 87. How would you implement a simple caching layer in a Node.js application?
 
 Implement a **Cache-Aside** strategy using an in-memory Redis client.

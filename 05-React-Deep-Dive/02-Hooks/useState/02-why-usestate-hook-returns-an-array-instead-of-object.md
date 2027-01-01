@@ -1,3 +1,5 @@
+# Easy Renaming with Array Destructuring
+
 The `useState` hook returns an array with two elements—`[currentState, updateFunction]`—instead of an object (like `{ state, setState }`) primarily to allow **easy renaming via Array Destructuring**.
 
 Here is why that design decision makes writing React code much simpler:

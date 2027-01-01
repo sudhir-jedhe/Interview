@@ -1,3 +1,5 @@
+# State Updates (useState / useReducer)
+
 A React component re-renders whenever its output needs to be recalculated. In React, there are **four primary triggers** that cause a component to re-render, along with a few edge-case mechanisms.
 
 ---

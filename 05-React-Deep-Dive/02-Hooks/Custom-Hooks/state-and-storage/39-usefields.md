@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useFields` matching your API specification. It manages form values in a single object, tracks shallow dirty state against initial values, maps Zod-compatible schema issues using `path[0]`, clears field errors when updated, and gates `submit(onValid)` through validation.
 
 ---

@@ -1,3 +1,5 @@
+# How Code Splitting Works in React
+
 **Code splitting** in React is a performance optimization technique that allows you to split your JavaScript bundle into smaller, more manageable chunks, and only load the code that's needed for the current page or feature. This can drastically reduce the initial load time and improve the performance of your React app, especially for large applications.
 
 When you split the code, only the necessary parts of your application are loaded at first, with additional pieces loaded later as needed. This can help reduce the size of the initial JavaScript bundle, leading to faster page loads.

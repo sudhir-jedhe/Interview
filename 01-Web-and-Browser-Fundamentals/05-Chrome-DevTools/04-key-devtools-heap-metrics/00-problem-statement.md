@@ -1,3 +1,5 @@
+# Key DevTools Heap Metrics
+
 Locating and debugging JavaScript memory leaks in Chrome DevTools requires analyzing the **Heap**—the memory region where objects, closures, and DOM nodes reside.
 
 Memory leaks occur when objects that are no longer needed by the application remain reachable from the **GC Root** (e.g., `window`, active execution stacks, DOM tree), preventing the garbage collector from freeing them.

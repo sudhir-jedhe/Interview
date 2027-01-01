@@ -1,3 +1,5 @@
+# Cumulative Budget Limit with .refine()
+
 In Zod, validating rules that span multiple items in an array—such as **checking for duplicate entries**, **enforcing a cumulative sum/budget limit**, or **ensuring percentage splits total 100%**—is implemented using **`z.array().refine()`** or **`z.array().superRefine()`**.
 
 While `.refine()` works well for returning a single general error, **`.superRefine()` is essential when you need to attach specific error messages to the exact matching element index (path)** in the array.

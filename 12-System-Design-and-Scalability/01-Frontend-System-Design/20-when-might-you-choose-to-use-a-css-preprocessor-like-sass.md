@@ -1,3 +1,5 @@
+# When to choose Sass over Styled Components
+
 I would choose **Sass (SCSS) over Styled Components** when an application has a large amount of static styling, an established CSS architecture, or when we want to keep styling separate from React component logic.
 
 ### **1. When to choose Sass over Styled Components**

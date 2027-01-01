@@ -1,3 +1,5 @@
+# React Re Render 3
+
 ```js
 // This is a React Quiz from BFE.dev
 

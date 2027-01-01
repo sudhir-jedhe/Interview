@@ -1,3 +1,5 @@
+# Same image with different resolutions
+
 In a React application, I manage responsive images using **HTML **`<picture>`**, **`<source>`**, **`srcSet`**, **`sizes`**, and CSS media queries**, depending on the requirement.
 
 There are two different scenarios:

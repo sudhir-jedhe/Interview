@@ -1,3 +1,5 @@
+# Method 2: Compound Component Slots (Vue-style JSX syntax)
+
 ### Method 2: Compound Component Slots (Vue-style JSX syntax)
 
 If you want a syntax that feels closer to Vue's `<template #slotName>`, you can create sub-components and filter `children` by their component type.

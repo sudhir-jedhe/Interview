@@ -1,3 +1,5 @@
+# System Architecture & Database Schema
+
 Here is a full-stack **E-Commerce Application** architecture and implementation using **React** (Frontend) and **Node.js / Express / MongoDB** (Backend).
 
 It includes all requested features:

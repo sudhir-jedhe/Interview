@@ -1,3 +1,5 @@
+# Option 1: Vite + React Project
+
 ### Option 1: Vite + React Project
 
 **1. Create a project and navigate to it**

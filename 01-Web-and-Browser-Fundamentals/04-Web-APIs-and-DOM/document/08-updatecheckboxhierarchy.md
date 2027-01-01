@@ -1,3 +1,5 @@
+# Updatecheckboxhierarchy
+
 ```js
 function updateCheckboxHierarchy(event) {
     const checkbox = event.target;

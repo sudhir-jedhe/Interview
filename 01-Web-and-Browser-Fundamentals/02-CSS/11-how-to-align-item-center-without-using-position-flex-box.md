@@ -1,3 +1,5 @@
+# Using text-align (for inline or inline-block elements)
+
 To align an item **center** without using `position`, `flexbox`, or `grid`, you can use several other CSS techniques. These methods rely on standard layout properties that don't involve newer layout systems. Below are the most common techniques:
 
 ### 1. **Using `text-align` (for inline or inline-block elements)**
@@ -85,6 +87,7 @@ You can use `padding` in conjunction with a known container height/width to crea
 <div style="text-align: center; align-content: center"; width: 200px; height: 200px>
   <span>Centered Item</span>
 </div>
+```
 
 ### When to Use Each Method:
 

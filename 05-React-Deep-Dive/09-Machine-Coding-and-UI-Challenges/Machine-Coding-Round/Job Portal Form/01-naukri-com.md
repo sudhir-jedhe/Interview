@@ -1,3 +1,5 @@
+# Architecture Overview
+
 A full-stack job portal application typically serves three primary user roles: **Job Seekers**, **Recruiters (Employers)**, and **Admins**.
 
 Below is a complete architectural overview and implementation guide to build a robust MERN stack (MongoDB, Express, React, Node.js) Job Portal.

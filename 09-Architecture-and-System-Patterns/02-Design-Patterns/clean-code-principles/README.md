@@ -10,7 +10,7 @@
 - [29-3-yagni-you-aren-t-gonna-need-it.md](29-3-yagni-you-aren-t-gonna-need-it.md)
 - [30-4-separation-of-concerns-soc.md](30-4-separation-of-concerns-soc.md)
 - [31-5-composition-over-inheritance.md](31-5-composition-over-inheritance.md)
-- [32-1000.md](32-1000.md)
+- [32-1000.md](32-advanced-react-example-composition-with-children-and.md)
 - [33-6-refactoring-enterprise-react-applications.md](33-6-refactoring-enterprise-react-applications.md)
 - [34-8-how-clean-code-principles-work-together.md](34-8-how-clean-code-principles-work-together.md)
 - [35-9-common-senior-level-interview-questions.md](35-9-common-senior-level-interview-questions.md)

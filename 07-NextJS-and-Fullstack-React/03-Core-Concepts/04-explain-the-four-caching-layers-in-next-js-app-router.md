@@ -1,3 +1,5 @@
+# Overview of the 4 Caching Layers
+
 The Next.js App Router relies on **four distinct, interlocking caching layers** to minimize network roundtrips, reduce database queries, and deliver pre-rendered HTML/RSC payloads instantly.
 
 Understanding where each cache lives, what it stores, and how to revalidate it is essential for building scalable Next.js applications.

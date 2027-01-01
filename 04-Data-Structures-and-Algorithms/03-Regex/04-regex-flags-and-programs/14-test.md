@@ -1,3 +1,5 @@
+# test()
+
 ### 14. `test()`
 
 *Executes a search for a match in a string. Returns `true` or `false`.*

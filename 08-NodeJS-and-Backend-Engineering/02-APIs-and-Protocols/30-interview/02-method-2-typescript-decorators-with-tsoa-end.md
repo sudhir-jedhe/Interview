@@ -1,3 +1,5 @@
+# Method 2: TypeScript Decorators with tsoa (End-to-End Type Safety)
+
 ### Method 2: TypeScript Decorators with `tsoa` (End-to-End Type Safety)
 
 `tsoa` is the gold standard for TypeScript teams. It uses TypeScript interfaces and class decorators (`@Route`, `@Get`, `@Body`, `@SuccessResponse`) to automatically generate both the **OpenAPI specification file** and the **Express route wiring** during compilation.

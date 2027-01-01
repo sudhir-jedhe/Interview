@@ -1,3 +1,5 @@
+# Step 1: Implement the S3 Promotion Helper
+
 Moving an object from a temporary staging directory (e.g., `uploads/temp/*`) to a permanent destination (e.g., `documents/permanent/*`) in Amazon S3 is handled via the **`CopyObjectCommand`**, followed by a **`DeleteObjectCommand`**.
 
 Because S3 performs copies entirely within the AWS infrastructure without downloading the file bytes to your application server, the operation executes with low latency and zero memory overhead on your Server Action runtime.

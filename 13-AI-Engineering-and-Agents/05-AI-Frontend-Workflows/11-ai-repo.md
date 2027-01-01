@@ -1,3 +1,5 @@
+# Understand and reverse-engineer code
+
 This list highlights an important shift in AI-assisted software engineering: **AI is moving from generating code snippets to participating in the entire software development lifecycle.**
 
 For a senior full-stack developer, I would group these 10 projects into five engineering areas.

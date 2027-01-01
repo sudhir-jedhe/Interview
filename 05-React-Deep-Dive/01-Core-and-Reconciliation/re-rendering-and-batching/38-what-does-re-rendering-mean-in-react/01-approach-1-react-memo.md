@@ -1,3 +1,5 @@
+# Approach 1: React.memo
+
 ### **Approach 1: React.memo**
 
 `React.memo` can skip rendering a child when its props are unchanged according to shallow comparison using `Object.is` for each prop.

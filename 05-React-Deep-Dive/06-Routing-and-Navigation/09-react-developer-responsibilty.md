@@ -1,3 +1,5 @@
+# Defining the Project Architecture
+
 A **React Developer Lead Architect** plays a key role in the overall architecture and development of a project, especially when working with React and front-end technologies. The responsibilities of this role extend beyond just coding, and they involve strategic decision-making, design patterns, mentoring, and collaboration with cross-functional teams. Below are the primary responsibilities of a **React Developer Lead Architect** in a project:
 
 ### **1. Defining the Project Architecture**

@@ -1,3 +1,5 @@
+# Architecture & Lifecycle Flow
+
 Uploading large files (e.g., >100MB up to several gigabytes) directly to Amazon S3 requires **S3 Multipart Uploads**. Standard single `PUT` presigned URLs often time out or fail completely if network connectivity drops mid-upload.
 
 With multipart uploads:

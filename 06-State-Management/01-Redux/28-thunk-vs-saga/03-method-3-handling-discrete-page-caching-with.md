@@ -1,3 +1,5 @@
+# Method 3: Handling Discrete Page Caching with updateQueryData
+
 ## Method 3: Handling Discrete Page Caching with `updateQueryData`
 
 If you are using discrete page keys (`/posts?page=1`, `/posts?page=2`), each page resides in its own isolated cache slot. If a mutation alters an item, you can update specific page keys or use `updateQueryResult` across active subscriptions.

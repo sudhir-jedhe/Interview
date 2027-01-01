@@ -1,3 +1,5 @@
+# Step-by-Step Inspection in Chrome DevTools
+
 When using React Server Components (RSC) and full-stack frameworks like Next.js App Router, the browser downloads the **RSC Flight payload** (a text-based serialized stream containing the virtual DOM tree, module references, and serialized props) during initial SSR (embedded in HTML) and during every client-side page transition.
 
 An oversized Flight payload inflates network transfer size, spikes memory usage, and degrades Interaction to Next Paint (INP) during client-side hydration.

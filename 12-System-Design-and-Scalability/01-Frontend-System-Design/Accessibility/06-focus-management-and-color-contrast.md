@@ -1,3 +1,5 @@
+# Focus Management in Front-End Architecture
+
 Focus management and color contrast are fundamental pillars of front-end architecture. Together, they dictate whether an application is usable by everyone—including people who rely on screen readers, keyboard-only navigation, switch devices, or have low vision or color vision deficiencies.
 
 When treated as structural design requirements rather than post-development enhancements, they directly improve usability, accessibility, and overall product reliability.

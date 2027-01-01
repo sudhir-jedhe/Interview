@@ -1,3 +1,5 @@
+# Common Causes and Fixes
+
 Flickering, jittering, or stacking bugs with sticky headers typically stem from competing browser paint layers, scroll-listener lag, or broken stacking contexts.
 
 ---

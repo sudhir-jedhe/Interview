@@ -1,3 +1,5 @@
+# Accordian
+
 Here is a prompt you can copy and use to generate a production-ready accordion component:
 
 ---

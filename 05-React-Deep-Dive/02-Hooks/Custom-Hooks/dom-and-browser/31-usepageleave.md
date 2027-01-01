@@ -1,3 +1,5 @@
+# Implementation (Modern useEffectEvent — React 19.2+)
+
 `usePageLeave` is a custom React hook that invokes a callback function whenever the user's cursor exits the browser viewport (exit intent)—commonly used to trigger exit-intent modals, save draft progress, or pause active media/timers. It listens to `mouseout` (and optionally `mouseleave`) on `document` and verifies that `event.relatedTarget` is `null` (or outside `document.documentElement`) so internal hover transitions between child DOM elements do not trigger false positives.
 
 ### Implementation (Modern `useEffectEvent` — React 19.2+)

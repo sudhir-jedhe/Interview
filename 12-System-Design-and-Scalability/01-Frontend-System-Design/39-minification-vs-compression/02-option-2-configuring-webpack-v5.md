@@ -1,3 +1,5 @@
+# Option 2: Configuring Webpack (v5)
+
 ## Option 2: Configuring Webpack (v5)
 
 In Webpack 5, JS minification is handled natively out of the box using `terser-webpack-plugin`. For CSS, use `css-minimizer-webpack-plugin`. For pre-compression, use `compression-webpack-plugin`.

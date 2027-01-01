@@ -1,3 +1,5 @@
+# What are some common security vulnerabilities in Node.js applications, and how can you mit
+
 ### 39. What are some common security vulnerabilities in Node.js applications, and how can you mitigate them?
 
 * **SQL/NoSQL Injection:** Mitigate using parameterized queries or trusted ORMs.

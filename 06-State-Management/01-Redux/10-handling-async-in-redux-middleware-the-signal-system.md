@@ -1,3 +1,5 @@
+# Why the Signal System Is Necessary
+
 If the Redux store is a high-speed train network, **reducers are the tracks**: pure, rigid, synchronous, and incapable of waiting for a train that hasn’t arrived yet.
 
 **Middleware acts as the signal and dispatch system.** It sits right at the switch points, inspecting incoming intent before it touches the tracks. When an asynchronous operation arrives—a delayed train, a network request, an I/O read—the signal system pauses, reroutes, waits, and dispatches new signals down the line once the track is actually clear.

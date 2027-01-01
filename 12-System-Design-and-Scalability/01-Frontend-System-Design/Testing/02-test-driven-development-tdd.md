@@ -1,3 +1,5 @@
+# The Core TDD Cycle: "Red-Green-Refactor"
+
 In **Front-End System Design**, **Test-Driven Development (TDD)** is an iterative software development methodology where developers write automated tests _before_ writing the actual application code.
 
 Instead of treating testing as an afterthought, TDD flips the traditional workflow on its head: **tests dictate the design, structure, and behavior of the system**.

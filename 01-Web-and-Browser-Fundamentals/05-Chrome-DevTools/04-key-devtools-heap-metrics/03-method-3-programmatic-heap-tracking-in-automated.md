@@ -1,3 +1,5 @@
+# Method 3: Programmatic Heap Tracking in Automated Tests (performance.memory)
+
 ### Method 3: Programmatic Heap Tracking in Automated Tests (`performance.memory`)
 
 For continuous tracking during automated End-to-End (E2E) testing or user session telemetry, Chromium exposes the non-standard **`performance.memory`** API (available in Chrome, Edge, and Node/Electron):

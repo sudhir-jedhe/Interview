@@ -1,3 +1,5 @@
+# The Microtask Batching Loop (scheduleMicrotask)
+
 While low-priority and concurrent updates yield via **macrotasks** (`MessageChannel`), React processes **discrete events** (clicks, keypresses, focus changes) and **synchronous batching** using **microtasks** (`queueMicrotask` / `Promise.resolve()`).
 
 Microtasks run **immediately at the end of the current JavaScript call stack**, before the browser yields to layout, styling, or paint. This ensures the DOM updates synchronously relative to the user's interaction frame, preventing visual tearing and input lag.

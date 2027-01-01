@@ -1,3 +1,5 @@
+# Core Concept: Prefetch vs. Prerender
+
 The **Speculation Rules API** is a web standard designed to provide near-instant page navigations. It replaces legacy `<link rel="prefetch">` and deprecated prerendering implementations with a structured, declarative JSON configuration.
 
 Instead of imperatively injecting DOM tags, you define rules inside a `<script type="speculationrules">` block (or via the `Speculation-Rules` HTTP header).

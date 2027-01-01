@@ -1,3 +1,5 @@
+# Scenario: Designing a Layered REST API with Input Validation & Clean Architecture
+
 ### 90. Scenario: Designing a Layered REST API with Input Validation & Clean Architecture
 
 **Architecture Breakdown:**

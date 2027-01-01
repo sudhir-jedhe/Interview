@@ -1,3 +1,5 @@
+# Code Output: CommonJS require.cache Singleton & Object Identity
+
 ### 87. Code Output: CommonJS `require.cache` Singleton & Object Identity
 
 **Code:**

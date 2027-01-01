@@ -1,3 +1,5 @@
+# The Default Cascade: Everything Renders Downstream
+
 In React, **reconciliation** is the recursive diffing algorithm that compares the previous Virtual DOM / Fiber tree against the newly returned tree.
 
 To understand how reconciliation decides what to re-render, it is essential to distinguish between **component rendering** (executing your function component to produce a React element) and **DOM mutation** (modifying actual browser DOM nodes during the commit phase).

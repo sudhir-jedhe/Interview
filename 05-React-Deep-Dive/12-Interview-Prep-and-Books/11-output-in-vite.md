@@ -1,3 +1,5 @@
+# Default Output Structure
+
 In Vite, **output** refers to how and where your compiled assets are generated when you run the production build command (`vite build` or `npx vite build`).
 
 ---

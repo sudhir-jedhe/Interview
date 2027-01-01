@@ -1,3 +1,5 @@
+# DRY (Don't Repeat Yourself)
+
 The principles **DRY**, **KISS**, **YAGNI**, and **SOLID** are widely accepted programming practices designed to improve the readability, maintainability, and scalability of code. Let's break them down in the context of JavaScript.
 
 ---

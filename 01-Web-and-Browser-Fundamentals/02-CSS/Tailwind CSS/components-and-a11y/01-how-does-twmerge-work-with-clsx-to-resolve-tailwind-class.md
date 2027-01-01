@@ -1,3 +1,5 @@
+# The Problem: Why clsx Alone Is Not Enough
+
 Combining `clsx` and `twMerge` solves two distinct problems in component styling: **conditional class toggling** and **Tailwind CSS cascade conflict resolution**.
 
 ---

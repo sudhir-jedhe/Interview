@@ -1,3 +1,5 @@
+# Step 1: Enable interpolate-size in Tailwind v4
+
 The modern CSS property **`interpolate-size: allow-keywords`** allows browsers to smoothly animate intrinsic sizing keywords (like `height: auto`, `min-content`, and `max-content`) using standard CSS transitions without JavaScript calculations.
 
 ---

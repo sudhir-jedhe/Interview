@@ -1,3 +1,5 @@
+# React.memo
+
 In React, both `React.memo` and `React.useCallback` are used for optimization, but they serve different purposes. Let's break them down:
 
 ### 1. **`React.memo`**

@@ -1,3 +1,5 @@
+# Key Semantic Elements
+
 A **semantic tag** (or semantic element) in HTML clearly describes its meaning and purpose to both the browser and the developer, rather than just dictating how content should look.
 
 For example, `<p>` clearly indicates a paragraph, and `<button>` defines a clickable button. In contrast, non-semantic tags like `<div>` and `<span>` tell the browser nothing about the type of content they contain—they act purely as generic containers for styling or layout.

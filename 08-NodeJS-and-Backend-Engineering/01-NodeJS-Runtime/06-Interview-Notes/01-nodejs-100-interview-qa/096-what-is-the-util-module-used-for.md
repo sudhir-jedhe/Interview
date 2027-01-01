@@ -1,3 +1,5 @@
+# What is the util module used for?
+
 ### 96. What is the `util` module used for?
 
 The `util` module provides internal utility functions, most notably:

@@ -1,3 +1,5 @@
+# The Definitions
+
 In web security, **Origin** and **Site** are two distinct boundary models used by browsers to enforce security policies like the Same-Origin Policy (SOP), CORS, and Cookie restrictions.
 
 ---

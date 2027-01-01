@@ -1,3 +1,5 @@
+# Step 1: Create a Native useAutoHeight Hook
+
 Using a native `ResizeObserver` hook lets you dynamically animate container height changes as content switches or resizes without needing external helper libraries.
 
 ---

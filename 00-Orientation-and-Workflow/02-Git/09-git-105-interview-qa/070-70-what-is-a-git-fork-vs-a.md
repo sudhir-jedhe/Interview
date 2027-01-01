@@ -1,3 +1,5 @@
+# What is a Git Fork vs a Git Clone?
+
 **70. What is a Git Fork vs a Git Clone?**
 
 * **Fork:** A server-side copy of a repository hosted under your own remote account (e.g., GitHub/GitLab UI operation).

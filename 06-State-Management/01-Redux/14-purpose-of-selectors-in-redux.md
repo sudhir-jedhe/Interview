@@ -1,3 +1,5 @@
+# Purpose of Selectors in Redux
+
 ### **Purpose of Selectors in Redux**
 
 In Redux, **selectors** are functions that are used to extract (or "select") a specific piece of state from the Redux store. They provide a structured way to access and derive data from the store, and they are an essential part of working with Redux, especially when the application state is complex or when you need to optimize performance.

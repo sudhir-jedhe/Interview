@@ -1,3 +1,5 @@
+# Architecture & Conflict Flow
+
 Handling multi-tab draft editing without losing data requires two coordinated layers:
 
 1. **Server-Side Optimistic Locking:** The server tracks a monotonic `version` integer (or timestamp). Mutations specify the `expectedVersion`; if the database version has moved forward, the mutation rejects with a `409 Conflict` and returns the latest remote state.

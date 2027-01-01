@@ -1,3 +1,5 @@
+# "type": "module", Package Scopes, and Import Attributes
+
 ### 37. `"type": "module"`, Package Scopes, and Import Attributes
 
 **Deep Dive:**

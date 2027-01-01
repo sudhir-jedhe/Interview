@@ -1,3 +1,5 @@
+# How do you keep a filtered list in sync? (_Derive it, don't store it_)
+
 **Title:** 5 Senior-Level React Interview Patterns Explained (With Code Examples)
 
 The infographic covers five common React interview questions and contrasts naive, bug-prone approaches with clean, idiomatic React patterns.

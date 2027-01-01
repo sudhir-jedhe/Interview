@@ -1,3 +1,5 @@
+# What's Included
+
 The **Contact Manager** application architecture has been created and saved as a skill (`contact-manager`).
 
 ### What's Included

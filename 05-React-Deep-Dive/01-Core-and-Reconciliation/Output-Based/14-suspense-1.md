@@ -1,3 +1,5 @@
+# Suspense 1
+
 ````js
 // This is a React Quiz from BFE.dev
 

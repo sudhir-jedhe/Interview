@@ -1,3 +1,5 @@
+# Recommended Project Structure
+
 To organize the **OmniMetric** React application into a clean, modular component architecture, split the single-file code into logical modules across `src/utils/`, `src/data/`, `src/hooks/`, and `src/components/`.
 
 ### Recommended Project Structure

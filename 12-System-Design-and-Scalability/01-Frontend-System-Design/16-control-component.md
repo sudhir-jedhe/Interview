@@ -1,3 +1,5 @@
+# You're building a real-time collaborative editing feature where multiple users can simulta
+
 **You're building a real-time collaborative editing feature where multiple users can simultaneously input data into a shared form. Which form handling approach would be more suitable for this scenario, controlled or uncontrolled components, and why?**
 
 **Controlled components** are generally more suitable for real-time collaborative editing because React manages the input values through state, making it easier to synchronize changes between multiple users.

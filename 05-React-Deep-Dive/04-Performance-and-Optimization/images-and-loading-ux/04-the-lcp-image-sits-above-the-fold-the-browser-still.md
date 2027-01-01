@@ -1,3 +1,5 @@
+# Loaded via CSS background-image (The CSSOM Blocker)
+
 When an above-the-fold LCP (Largest Contentful Paint) image is discovered late by the browser, the issue almost always comes down to **bypassing or delaying the browser’s HTML Preload Scanner**.
 
 The browser’s preload scanner reads raw HTML bytes as they stream in to fetch critical subresources before the full DOM and CSSOM are built. If the image reference is hidden from this scanner, resource discovery is blocked.

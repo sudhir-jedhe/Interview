@@ -1,3 +1,5 @@
+# mapStateToProps vs mapDispatchToProps in Redux
+
 ### **`mapStateToProps` vs `mapDispatchToProps` in Redux**
 
 In **React Redux**, `mapStateToProps` and `mapDispatchToProps` are two key functions used in the `connect()` function to link your React components to the Redux store. They both play different roles in the flow of data between your Redux store and React components.

@@ -1,3 +1,5 @@
+# Reference
+
 **`useImperativeHandle`** is a React Hook that allows you to customize the exact object or methods exposed to a parent component when it passes a `ref` to your child component.
 
 In React, data flows declaratively from parent to child via props. However, sometimes a parent needs to **imperatively** trigger an action in a child (like focusing an input, scrolling to a specific item, or opening a modal). `useImperativeHandle` gives you precise control over what the parent can and cannot do.

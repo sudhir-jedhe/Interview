@@ -1,3 +1,5 @@
+# Approach 2: Browser Custom Events
+
 ### **Approach 2: Browser Custom Events**
 
 Useful for simple event-based communication.

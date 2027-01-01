@@ -1,0 +1,13 @@
+# Interview Q&A — Amortized and Case Analysis
+
+**Q: Why is `Array.prototype.push` in JavaScript described as "O(1) amortized" rather than just "O(1)"?**
+Because any *individual* call can be `O(n)` — specifically, the call that triggers a backing-store resize, where every existing element must be copied into the new, larger array. But because engines grow the backing store geometrically (typically doubling), the total copying work summed across any sequence of `n` pushes stays `O(n)`, which spread evenly across those `n` pushes gives `O(1)` per push on average — that's the "amortized" qualifier. Saying plain "O(1)" would be inaccurate, since it's not true for every single call in isolation.
+
+**Q: Why does the growth factor matter for amortized analysis — would growing the array by a fixed +1 slot each time still give O(1) amortized push?**
+No — that would degrade to `O(n)` amortized per push, not `O(1)`. If capacity only grows by a constant amount each time (rather than a constant *factor*, like doubling), a resize (and full copy of all existing elements) is triggered on nearly every single push. Summed over `n` pushes, total copying work becomes `O(1 + 2 + 3 + ... + n) = O(n²)`, which spread over `n` pushes is `O(n)` amortized per push — much worse than the `O(1)` amortized cost that geometric (e.g. doubling) growth achieves.
+
+**Q: What's the worst-case time complexity of quicksort, and why does it differ from its average case?**
+Worst case is `O(n²)`, average/typical case is `O(n log n)`. The difference comes entirely from pivot selection: if the pivot consistently splits the array very unevenly (e.g. always picking the first element as pivot on already-sorted input, so the "smaller" partition is empty every time), the recursion degrades to `n` nested levels each doing `O(n)` work, i.e. `O(n²)`. With a pivot that reliably splits the array roughly in half (e.g. randomized pivot selection, or median-of-three), the recursion has `O(log n)` levels, each doing `O(n)` total work, giving `O(n log n)`.
+
+**Q: If someone asks "what's the complexity of this function" without specifying best/worst/average case, what should you assume, and why?**
+Assume they want worst-case complexity unless told otherwise — it's the standard default in interviews and in practice, because it's the one guarantee that holds regardless of what input you're given, which is what you actually need for capacity planning and SLAs in production systems. If best or average case differs meaningfully from worst case (as with quicksort), it's worth proactively mentioning that distinction rather than waiting to be asked.

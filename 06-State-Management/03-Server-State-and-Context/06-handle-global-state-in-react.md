@@ -1,3 +1,5 @@
+# React Context API (Built-in Solution)
+
 Handling global state in a React application refers to managing state that can be accessed or modified by multiple components across the app, rather than just within a single component. Global state can include things like user authentication data, theme preferences, shopping cart data, or any other data that needs to be shared across different parts of the application.
 
 There are several ways to manage global state in React, ranging from simpler solutions like **React's Context API** to more powerful state management libraries like **Redux** or **Redux Toolkit**. Here's an overview of how to handle global state in React, along with examples for different approaches.

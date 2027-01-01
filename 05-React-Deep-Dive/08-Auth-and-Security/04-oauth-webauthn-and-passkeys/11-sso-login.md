@@ -1,3 +1,5 @@
+# High-Level Overview
+
 Single Sign-On (SSO) allows users to authenticate once and gain access to multiple applications without needing to log in again for each application. In this implementation, we'll demonstrate how to set up an SSO system using **React** (for the frontend) and **Node.js** (for the backend). We'll use **OAuth2** or **OpenID Connect** as the authentication protocol, which are the common standards for SSO integrations.
 
 We’ll cover:

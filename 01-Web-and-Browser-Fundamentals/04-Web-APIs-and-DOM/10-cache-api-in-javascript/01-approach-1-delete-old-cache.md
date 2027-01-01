@@ -1,3 +1,5 @@
+# Approach 1: Delete old cache
+
 ### **Approach 1: Delete old cache**
 
 ```javascript

@@ -1,3 +1,5 @@
+# Using \W to Match Non-Word Characters
+
 Let's break down both examples using the `\W` regular expression and explain what each part does.
 
 ### 1. **Using `\W` to Match Non-Word Characters**

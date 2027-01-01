@@ -1,3 +1,5 @@
+# HTML Structure
+
 We need to make a responsive card, three on the desktop, two on the tablet, one on the mobile. How we can achieve?
 
 The cleanest and most robust way to achieve this is using **CSS Grid** with mobile-first media queries.

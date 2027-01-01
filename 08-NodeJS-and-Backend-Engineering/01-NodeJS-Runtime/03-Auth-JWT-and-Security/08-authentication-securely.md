@@ -1,3 +1,5 @@
+# Overview of the Solution
+
 Implementing authentication securely in full-stack applications requires a clear strategy. Here’s a **step-by-step guide** to handle authentication using **JWT** and **HttpOnly cookies**.
 
 ---

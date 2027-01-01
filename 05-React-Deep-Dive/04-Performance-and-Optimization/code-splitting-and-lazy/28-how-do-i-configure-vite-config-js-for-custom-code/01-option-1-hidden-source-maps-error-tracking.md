@@ -1,3 +1,5 @@
+# Option 1: Hidden Source Maps + Error Tracking (Sentry / LogRocket)
+
 #### Option 1: Hidden Source Maps + Error Tracking (Sentry / LogRocket)
 
 Generate source maps during production build, upload them automatically to an error monitoring tool (like Sentry), and delete the `.map` files from the final web host deployment.

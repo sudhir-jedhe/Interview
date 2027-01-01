@@ -1,3 +1,5 @@
+# API Caching Strategies at a Glance
+
 In Front-End System Design, **API Caching** is the technique of storing the HTTP responses of backend API calls in memory or local client storage so that subsequent requests for the exact same resource can be fulfilled instantly without making a network round-trip to the server.
 
 By caching API responses effectively, front-end applications achieve **sub-millisecond UI rendering**, drastically reduce backend infrastructure costs, eliminate loading spinners, and maintain responsiveness even on slow or spotty networks.

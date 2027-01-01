@@ -1,3 +1,5 @@
+# Option A: setInterval – Recommended
+
 Both implementations are correct. They create a counter that increments every second, but their timer behavior is different.
 
 ## **Option A: **`setInterval`** – Recommended**

@@ -1,3 +1,5 @@
+# What are tuples?
+
 Let's break down your queries about tuples and their use in TypeScript.
 
 ### 1. What are tuples?

@@ -1,3 +1,5 @@
+# Derive During Render (Single Source of Truth)
+
 The pattern of copying props into state—often termed "props in `useState`" or duplicating state—is one of the most common sources of subtle synchronization bugs in React applications.
 
 ### 1. Derive During Render (Single Source of Truth)

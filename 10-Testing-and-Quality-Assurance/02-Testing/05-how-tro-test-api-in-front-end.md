@@ -1,3 +1,5 @@
+# Unit Testing API Calls
+
 Testing APIs in the front-end is essential to ensure that the application interacts correctly with the back-end services, handles responses properly, and manages errors effectively. In JavaScript and front-end frameworks like React, Angular, or Vue.js, there are different ways to test API interactions, depending on the scope and depth of the tests. API tests generally fall into two categories:
 
 1. **Unit Testing**: Testing individual functions or methods responsible for making API requests.

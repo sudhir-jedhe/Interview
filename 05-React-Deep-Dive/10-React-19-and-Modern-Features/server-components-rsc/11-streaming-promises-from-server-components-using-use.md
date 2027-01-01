@@ -1,3 +1,5 @@
+# How the Architecture Works
+
 In modern React (React 19 & Next.js App Router), you can initiate an asynchronous data fetch inside a **Server Component** and pass the **unresolved Promise** directly as a prop to a **Client Component**.
 
 The Client Component unwraps the Promise using the **`use()` hook** inside a `<Suspense>` boundary.

@@ -1,3 +1,5 @@
+# Avoid Passing Large State to Components
+
 Optimizing a **Redux-based React application** is crucial for ensuring that the app remains performant, especially as it scales. Redux helps in managing the state of the application, but improper handling of state updates or rendering can lead to **unnecessary re-renders** of components, which can significantly degrade the performance. Below are the key techniques to **optimize Redux-based React applications** and avoid unnecessary re-renders.
 
 ### 1. **Avoid Passing Large State to Components**

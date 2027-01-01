@@ -1,3 +1,5 @@
+# Domain-Driven Slice Structure
+
 When structuring **Redux Toolkit (RTK)** in a large, feature-based React application, the key challenge is balancing **feature encapsulation** (keeping code modular and co-located) with **global cross-feature communication** (allowing Feature A to react to actions dispatched by Feature B).
 
 Here is an architectural guide to structuring Redux Toolkit slices for clean data sharing and cross-feature action handling.

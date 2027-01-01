@@ -1,3 +1,5 @@
+# Option 1: Polling
+
 ### Option 1: Polling
 
 ```text

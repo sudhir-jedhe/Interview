@@ -1,3 +1,5 @@
+# Option 1: Configuring Vite
+
 ## Option 1: Configuring Vite
 
 Vite uses **Esbuild** by default for lightning-fast JS/TS minification during production builds (or **Terser** if configured), and CSS is minified using Esbuild or LightningCSS.

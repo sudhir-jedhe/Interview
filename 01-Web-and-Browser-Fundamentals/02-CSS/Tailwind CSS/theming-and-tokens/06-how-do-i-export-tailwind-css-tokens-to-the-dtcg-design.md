@@ -1,3 +1,5 @@
+# Understanding the DTCG JSON Format
+
 Exporting Tailwind CSS tokens to the **DTCG (Design Tokens Community Group)** standard requires converting your CSS variable definitions and Tailwind theme values into the standard `{ "$value": "...", "$type": "..." }` schema.
 
 ---

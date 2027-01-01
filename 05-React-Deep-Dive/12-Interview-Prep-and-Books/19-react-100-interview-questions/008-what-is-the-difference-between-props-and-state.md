@@ -1,3 +1,5 @@
+# Question 8: What is the difference between props and state in React?
+
 ### Question 8: What is the difference between props and state in React?
 
 - **Category:** Comparison | **Level:** Beginner

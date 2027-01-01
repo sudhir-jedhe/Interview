@@ -1,3 +1,5 @@
+# Method 3: Using Chrome DevTools & React Developer Tools
+
 ## Method 3: Using Chrome DevTools & React Developer Tools
 
 For visual analysis across your entire application without adding benchmark code:

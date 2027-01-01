@@ -1,3 +1,5 @@
+# Architecture Overview
+
 Building a complete, production-grade Design System like Material Design from scratch requires a structured multi-layer architecture. Material Design isn't just a set of buttons—it is an ecosystem built on **Design Tokens**, **Core Primitives**, **Compound UI Components**, **Theme Engine**, and **Accessibility Contracts**.
 
 Here is a comprehensive, step-by-step blueprint to construct your custom React design system with enterprise-grade standards.

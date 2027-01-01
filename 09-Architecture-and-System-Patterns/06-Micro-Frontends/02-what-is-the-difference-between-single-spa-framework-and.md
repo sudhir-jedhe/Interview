@@ -1,3 +1,5 @@
+# Architectural Core Differences
+
 While both **Single-SPA** and **Webpack Module Federation** are popular solutions for implementing Micro Frontends, they operate at completely different levels of the application stack and solve distinct problems.
 
 The key distinction is:

@@ -1,3 +1,5 @@
+# The Build Optimization Pipeline
+
 In Front-End System Design, **Build Optimization** is the process of transforming, compressing, and structuring raw front-end source code (TypeScript, JSX, CSS, images) into highly efficient, minimal production assets.
 
 Build optimization operates on two distinct frontiers:

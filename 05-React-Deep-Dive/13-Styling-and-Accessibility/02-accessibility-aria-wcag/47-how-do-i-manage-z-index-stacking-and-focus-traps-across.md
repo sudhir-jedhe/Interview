@@ -1,3 +1,5 @@
+# The Modal Stack Manager (context/ModalStackContext.tsx)
+
 Managing nested modals requires solving three distinct challenges:
 
 1. **Dynamic $Z$-Index Hierarchy:** Ensuring each child modal automatically renders above its parent backdrop and content.

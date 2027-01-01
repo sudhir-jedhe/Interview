@@ -1,3 +1,5 @@
+# Question 19: When is using an array index as a React key a problem?
+
 ### Question 19: When is using an array index as a React key a problem?
 
 - **Category:** Scenario | **Level:** Beginner

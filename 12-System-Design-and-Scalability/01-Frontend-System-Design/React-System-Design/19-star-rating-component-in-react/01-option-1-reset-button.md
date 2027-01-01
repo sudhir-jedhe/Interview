@@ -1,3 +1,5 @@
+# Option 1: Reset Button
+
 ### Option 1: Reset Button
 
 ```js

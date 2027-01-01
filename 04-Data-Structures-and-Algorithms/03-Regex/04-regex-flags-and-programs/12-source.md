@@ -1,3 +1,5 @@
+# source
+
 ### 12. `source`
 
 *Returns a string representing the pattern text of the regular expression (excluding slashes and flags).*

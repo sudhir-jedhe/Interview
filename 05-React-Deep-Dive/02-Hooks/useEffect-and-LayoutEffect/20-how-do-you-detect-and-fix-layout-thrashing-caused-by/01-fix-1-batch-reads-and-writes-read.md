@@ -1,3 +1,5 @@
+# Fix 1: Batch Reads and Writes (Read-All, Then Write-All)
+
 #### Fix 1: Batch Reads and Writes (Read-All, Then Write-All)
 
 Separate DOM interactions into a clean **Read Phase** followed by a **Write Phase**. The browser performs only a single layout calculation.

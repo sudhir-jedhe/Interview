@@ -1,3 +1,5 @@
+# What is a Side Effect?
+
 In programming and React, a **side effect** is any operation that affects something outside the scope of the currently executing function, or interacts with the "outside world."
 
 Because React component functions are supposed to be **pure** (given the same props and state, they should simply compute and return JSX), any logic that goes beyond returning JSX is considered a side effect.

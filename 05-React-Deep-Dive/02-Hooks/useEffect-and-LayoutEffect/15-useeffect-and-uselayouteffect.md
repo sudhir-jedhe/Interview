@@ -1,3 +1,5 @@
+# Execution Timeline Comparison
+
 The primary difference between `useEffect` and `useLayoutEffect`—and their respective cleanups—is **when they execute in relation to the browser's paint cycle**.
 
 ---

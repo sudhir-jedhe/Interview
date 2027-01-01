@@ -1,3 +1,5 @@
+# What is the difference between client-side and server-side hooks?
+
 **97. What is the difference between client-side and server-side hooks?**
 
 * **Client-side:** Runs locally on developer machines (e.g., running linters or formatters via Husky on `pre-commit`). Can be bypassed with `--no-verify`.

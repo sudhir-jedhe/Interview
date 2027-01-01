@@ -1,3 +1,5 @@
+# (Emphasis)
+
 Both `<em>` and `<i>` render text in **italics** by default in web browsers, but they differ fundamentally in their **semantic meaning** and **accessibility behavior**.
 
 | Feature                  | `<em>` (Emphasis)                                        | `<i>` (Idiomatic Text)                                                                     |

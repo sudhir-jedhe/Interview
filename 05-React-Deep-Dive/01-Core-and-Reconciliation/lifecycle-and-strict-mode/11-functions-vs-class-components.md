@@ -1,3 +1,5 @@
+# Component Functions vs. Class Components
+
 Here is a breakdown of how **Component Functions**, **Class Components**, **State**, and **Props** relate to each other in React.
 
 ---

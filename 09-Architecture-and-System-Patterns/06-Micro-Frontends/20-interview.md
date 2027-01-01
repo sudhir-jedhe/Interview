@@ -1,3 +1,5 @@
+# Core Architectural Concepts
+
 Here is a curated list of top **Micro Frontend (MFE) interview questions for React developers**, ranging from core architectural principles to advanced React-specific integration patterns.
 
 ---

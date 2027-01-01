@@ -1,3 +1,5 @@
+# Useeffecronce
+
 To call a loading function **only once when the component mounts**, use `useEffect` with an **empty dependency array (`[]`)**.
 
 ```js

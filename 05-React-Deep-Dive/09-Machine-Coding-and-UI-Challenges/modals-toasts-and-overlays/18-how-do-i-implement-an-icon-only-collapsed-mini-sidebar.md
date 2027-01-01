@@ -1,3 +1,5 @@
+# The Collapsible Mini-Sidebar (components/CollapsibleSidebar.tsx)
+
 To implement an icon-only mini-sidebar with hover flyout submenus, the architecture needs to handle two distinct interaction modes:
 
 1. **Expanded Mode (260px):** Standard vertical tree with accordion slide-outs.

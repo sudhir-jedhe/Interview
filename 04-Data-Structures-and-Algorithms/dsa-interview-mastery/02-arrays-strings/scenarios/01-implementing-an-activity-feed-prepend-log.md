@@ -1,0 +1,7 @@
+# Choosing a Structure for a Frequently-Prepended Activity Feed
+
+**Scenario:** You're building an activity feed where new events must always appear at the *top* of the list, and the feed can grow to tens of thousands of entries in a long-lived session before being paginated. Someone on the team implemented it with `feed.unshift(newEvent)` on every new event. Is that a problem, and if so, what's the fix?
+
+**Reasoning:** `unshift` is `O(n)` — every existing element must shift one index to the right to make room at index 0. Calling it once per new event across a growing feed means total cost is `O(1) + O(2) + O(3) + ... + O(n) = O(n²)` over the life of the session, which will visibly degrade as the feed grows into the thousands. Two better options: (1) keep appending with `push` (`O(1)` amortized) and simply render the array in reverse order (or use `flex-direction: column-reverse` in the UI) — the data model doesn't need to match the display order; or (2) if physical prepend order is genuinely required for the underlying data (not just display), maintain the feed as a linked list instead of an array, since prepending to the head of a linked list is `O(1)` regardless of size (see `03-linked-lists`).
+
+**Key takeaway:** "New items go at the top" is a *display* requirement, not necessarily a *data structure* requirement — before reaching for an O(n) operation on every insert, check whether you can keep the cheap end of your structure (the end `push`/`pop` operate on) aligned with the frequent operation, and only flip order at render time.

@@ -1,3 +1,5 @@
+# Balanced Parentheses / Valid Brackets (Stack Pattern)
+
 String regex and parsing problems are a staple of JavaScript and React interviews because they test your knowledge of **algorithms**, **data structures** (stacks, sets, maps), and **V8 engine internals** (such as string immutability and regex execution overhead).
 
 Here are the **top 6 most frequently asked string parsing and regex problems**, categorized by pattern and interview frequency.

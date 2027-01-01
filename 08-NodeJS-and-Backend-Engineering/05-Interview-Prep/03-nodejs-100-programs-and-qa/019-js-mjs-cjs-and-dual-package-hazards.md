@@ -1,3 +1,5 @@
+# .js, .mjs, .cjs, and Dual-Package Hazards
+
 ### 19. `.js`, `.mjs`, `.cjs`, and Dual-Package Hazards
 
 **Deep Dive:**

@@ -1,3 +1,5 @@
+# Question 99: How would you determine whether a React re-render is actually a performance p
+
 ### Question 99: How would you determine whether a React re-render is actually a performance problem?
 
 - **Category:** Practical | **Level:** Advanced

@@ -1,3 +1,5 @@
+# The Execution Timeline
+
 **`useLayoutEffect`** and **`useEffect`** have identical signatures, but they execute at completely different stages of the browser's rendering lifecycle.
 
 - **`useLayoutEffect`** fires **synchronously** immediately after React mutates the DOM, **before the browser paints** the screen.

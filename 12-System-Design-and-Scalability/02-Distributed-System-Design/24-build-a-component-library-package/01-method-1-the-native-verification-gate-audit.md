@@ -1,3 +1,5 @@
+# Method 1: The Native Verification Gate (audit signatures)
+
 ### Method 1: The Native Verification Gate (`audit signatures`)
 
 The simplest and officially supported pipeline enforcement mechanism runs `npm audit signatures` immediately after installation.

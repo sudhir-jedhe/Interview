@@ -1,3 +1,5 @@
+# Step 1: Implement the Worker Script
+
 Running image compression on the main UI thread with standard `<canvas>` can cause dropped frames, unresponsiveness, and jank—especially when processing large camera photos (12MP–48MP) or batches of files.
 
 Offloading the compression to a **Web Worker** using **`createImageBitmap()`** and **`OffscreenCanvas`** runs the entire decoding, downscaling, and WebP encoding process on a background thread without touching the DOM or main thread.

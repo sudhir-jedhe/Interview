@@ -1,3 +1,5 @@
+# Approach 1: Using Promise.all()
+
 ## Approach 1: Using `Promise.all()`
 
 ### Code

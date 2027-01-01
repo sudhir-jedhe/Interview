@@ -1,3 +1,5 @@
+# End-to-End Architecture
+
 Integrating automated virus scanning on S3 file uploads relies on an **asynchronous quarantine and scan pipeline**.
 
 Because virus scanning multi-megabyte/gigabyte files can take several seconds to minutes, running the scan synchronously inside a Next.js Server Action would cause server timeouts. Instead, the upload goes into an isolated **Quarantine Bucket**, an event-driven **AWS Lambda** (running ClamAV or AWS GuardDuty Malware Protection) scans the object, and Server Actions/Client UI poll or listen for status updates before promoting clean files to the **Clean Bucket**.

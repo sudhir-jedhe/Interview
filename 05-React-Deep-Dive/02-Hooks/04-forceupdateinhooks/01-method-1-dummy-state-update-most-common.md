@@ -1,3 +1,5 @@
+# Method 1: Dummy State Update (Most Common)
+
 ### Method 1: Dummy State Update (Most Common)
 
 ```js id="y5qrzc"

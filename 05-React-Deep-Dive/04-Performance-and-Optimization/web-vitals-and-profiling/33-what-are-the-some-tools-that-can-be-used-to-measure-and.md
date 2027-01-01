@@ -1,3 +1,5 @@
+# In-Browser Runtime & Profiling Tools
+
 JavaScript performance analysis spans several layers: browser runtime execution, bundle sizes, memory leaks, and real-user monitoring (RUM).
 
 ---

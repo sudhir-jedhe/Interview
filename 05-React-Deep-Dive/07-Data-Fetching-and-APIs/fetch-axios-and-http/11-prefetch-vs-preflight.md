@@ -1,3 +1,5 @@
+# Prefetch
+
 When you make HTTP requests using **`prefetch`** and **`preflight`**, you are dealing with two different concepts in the context of web performance and security. Here's an explanation of both:
 
 ---

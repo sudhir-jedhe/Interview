@@ -1,3 +1,5 @@
+# String.prototype.search(regexp)
+
 ### 5. `String.prototype.search(regexp)`
 
 *Executes a search for a match and returns the index position of the first match, or `-1` if not found.*

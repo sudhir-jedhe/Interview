@@ -1,3 +1,5 @@
+# Solution 2: Announce result count
+
 ### **Solution 2: Announce result count**
 
 ```html

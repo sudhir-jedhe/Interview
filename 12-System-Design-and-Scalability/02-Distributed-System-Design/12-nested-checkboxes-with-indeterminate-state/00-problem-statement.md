@@ -1,3 +1,5 @@
+# Key Requirements & State Rules
+
 Here is a complete, scalable solution for **Nested Checkboxes with Indeterminate State** (a common Google Frontend System Design / UI coding interview question).
 
 ---

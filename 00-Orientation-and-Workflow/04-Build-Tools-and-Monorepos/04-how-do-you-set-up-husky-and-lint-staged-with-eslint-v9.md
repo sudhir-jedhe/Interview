@@ -1,3 +1,5 @@
+# Step-by-Step Setup
+
 Setting up **Husky** and **lint-staged** automates code quality checks by ensuring only staged files are formatted with Prettier and linted with ESLint before any Git commit succeeds.
 
 ---

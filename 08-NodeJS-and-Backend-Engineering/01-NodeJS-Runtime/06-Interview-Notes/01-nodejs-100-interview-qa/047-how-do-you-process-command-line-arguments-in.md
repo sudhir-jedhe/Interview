@@ -1,3 +1,5 @@
+# How do you process command-line arguments in Node.js?
+
 ### 47. How do you process command-line arguments in Node.js?
 
 Arguments are exposed in the `process.argv` string array (`[0]` is the Node runtime path, `[1]` is the script path, `[2+]` are user arguments). For production applications, use libraries like `yargs` or `commander`.

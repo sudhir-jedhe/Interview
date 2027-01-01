@@ -1,3 +1,5 @@
+# Question 46: What problem does useEffectEvent solve in modern React?
+
 ### Question 46: What problem does `useEffectEvent` solve in modern React?
 
 - **Category:** Concept | **Level:** Intermediate

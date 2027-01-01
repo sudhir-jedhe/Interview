@@ -1,3 +1,5 @@
+# How do you authenticate with private registries (like Nexus, JFrog, GitHub Packages) in .n
+
 **24. How do you authenticate with private registries (like Nexus, JFrog, GitHub Packages) in `.npmrc`?**
 
 * Set scoped registry and auth token tokens:

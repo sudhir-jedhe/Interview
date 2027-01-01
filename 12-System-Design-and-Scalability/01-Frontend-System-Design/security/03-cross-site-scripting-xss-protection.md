@@ -1,3 +1,5 @@
+# Cross-Site Scripting (XSS) Protection
+
 Securing a modern front-end application requires a **defense-in-depth architecture**—implementing controls at the network, browser, code, and header levels.
 
 ---

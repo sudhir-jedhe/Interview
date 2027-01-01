@@ -1,3 +1,5 @@
+# Method 2: Webpack 5 Promise-Based External Remotes (Legacy / Native Webpack)
+
 ## Method 2: Webpack 5 Promise-Based External Remotes (Legacy / Native Webpack)
 
 If you are using classic Webpack 5 without extra plugins, you can use **Promise-based dynamic remotes** directly in your `webpack.config.js`.

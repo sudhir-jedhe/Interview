@@ -1,3 +1,5 @@
+# Data Attributes in HTML, JavaScript, and React
+
 ### Data Attributes in HTML, JavaScript, and React
 
 **Data attributes** are custom attributes in HTML that allow us to store extra information on any HTML element without using extra classes or ids. These attributes start with `data-`, followed by a custom name.

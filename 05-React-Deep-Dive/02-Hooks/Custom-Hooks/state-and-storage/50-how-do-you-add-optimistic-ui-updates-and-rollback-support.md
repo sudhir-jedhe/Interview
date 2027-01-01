@@ -1,3 +1,5 @@
+# Step 1: Extend SWRStore with Mutation & Rollback Support
+
 An **optimistic mutation** immediately writes the anticipated new state into the cache so the UI updates instantly. If the asynchronous operation fails, the store automatically rolls back to the previous snapshot and re-throws the error.
 
 ---

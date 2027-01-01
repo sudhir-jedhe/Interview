@@ -1,3 +1,5 @@
+# The Global Observer Manager (observerManager.ts)
+
 To share an `IntersectionObserver` across components, create a module-level observer manager that uses a `Map` keyed by observer options (e.g., matching `rootMargin` and `threshold`) and a `WeakMap` mapping each watched DOM element to its specific callback.
 
 This avoids spawning dozens or hundreds of observer instances on image-heavy pages, saving browser memory while maintaining individual component lifecycle isolation.

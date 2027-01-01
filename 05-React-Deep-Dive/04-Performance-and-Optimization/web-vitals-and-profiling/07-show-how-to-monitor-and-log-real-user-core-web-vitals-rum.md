@@ -1,3 +1,5 @@
+# Step 1: Install the Dependency
+
 To capture Real User Monitoring (RUM) data for Core Web Vitals (LCP, INP, CLS, FCP, TTFB), use Google's official `web-vitals` library and report metrics to an analytics endpoint or custom backend using `navigator.sendBeacon`.
 
 ---

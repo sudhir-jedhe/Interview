@@ -1,3 +1,5 @@
+# Anatomy of an npm Script
+
 To understand **npm scripts** in depth is to unlock one of the most powerful automation layers in Node.js and modern frontend/backend development. Defined inside the `"scripts"` object of your `package.json`, they serve as your project's command center for building, testing, linting, starting servers, and running deployments.
 
 Here is a comprehensive breakdown of how npm scripts work, how they execute, lifecycle hooks, and best practices.

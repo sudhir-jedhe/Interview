@@ -1,3 +1,5 @@
+# Structure of a JWT
+
 Here is a breakdown of the **JSON Web Token (JWT)** infographic (by Amigoscode), covering both its structure and the basic authentication flow.
 
 ### Structure of a JWT

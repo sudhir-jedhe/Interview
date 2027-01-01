@@ -1,3 +1,5 @@
+# Method 1: Heap Snapshot
+
 ## Method 1: Heap Snapshot
 
 ### Steps

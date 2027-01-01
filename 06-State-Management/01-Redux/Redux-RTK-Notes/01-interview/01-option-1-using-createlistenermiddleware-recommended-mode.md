@@ -1,3 +1,5 @@
+# Option 1: Using createListenerMiddleware (Recommended Modern RTK)
+
 ### Option 1: Using `createListenerMiddleware` (Recommended Modern RTK)
 
 Redux Toolkit includes `createListenerMiddleware` out-of-the-box. It provides type safety, cancellation controls, and access to `dispatch` and `getState`.

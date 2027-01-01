@@ -1,3 +1,5 @@
+# Redux Toolkit in React
+
 ### **Redux Toolkit in React**
 
 Redux Toolkit (RTK) is the official, recommended way to write Redux logic. It simplifies the Redux setup by providing a set of tools and utilities that make it easier to manage state in a Redux store. RTK eliminates much of the boilerplate code that is typically required when using Redux, making it easier to manage state and perform side effects.

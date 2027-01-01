@@ -1,3 +1,5 @@
+# Key Architectural Differences
+
 The comparison between **legacy (raw) Redux** and **Redux Toolkit (RTK)** is very much a "raw engine vs. turbocharged" shift: raw Redux gives you the bare mechanical parts (a single state tree, manual dispatching, and pure reducer functions), but requires you to machine the intake, transmission, and wiring entirely by hand. Redux Toolkit packages that exact same engine with modern internals—pre-configured, tuned, and optimized out of the box.
 
 ---

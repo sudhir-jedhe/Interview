@@ -1,3 +1,5 @@
+# The Hook Object Data Structure
+
 In React Fiber, hooks do not use a Map or an array keyed by name. Instead, every function component's hooks are stored as a **singly-linked list of `Hook` objects** attached to `fiber.memoizedState`.
 
 The order in which hooks are called during execution dictates their exact position in this linked list.

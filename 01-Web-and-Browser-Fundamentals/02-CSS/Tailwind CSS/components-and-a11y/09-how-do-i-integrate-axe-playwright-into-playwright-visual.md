@@ -1,3 +1,5 @@
+# Step 1: Install Dependencies
+
 Integrating `@axe-core/playwright` into your existing visual regression test suite allows you to capture pixel-diff snapshots while simultaneously running rule-based accessibility audits—such as **WCAG 2.1 AA/AAA color contrast violations** (`color-contrast` and `color-contrast-enhanced`)—in a single test run.
 
 ---

@@ -1,3 +1,5 @@
+# unicode
+
 ### 16. `unicode`
 
 *Returns `true` if the `/u` flag is set (enables Unicode surrogate handling and `\p{...}`).*

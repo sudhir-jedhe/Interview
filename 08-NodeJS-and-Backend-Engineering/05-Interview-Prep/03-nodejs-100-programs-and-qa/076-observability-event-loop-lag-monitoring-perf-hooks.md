@@ -1,3 +1,5 @@
+# Observability & Event Loop Lag Monitoring (perf_hooks)
+
 ### 76. Observability & Event Loop Lag Monitoring (`perf_hooks`)
 
 **Deep Dive:**

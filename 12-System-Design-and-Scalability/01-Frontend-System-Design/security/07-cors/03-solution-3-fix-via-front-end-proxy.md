@@ -1,3 +1,5 @@
+# Solution 3: Fix via Front-End Proxy / BFF Architecture
+
 ### Solution 3: Fix via Front-End Proxy / BFF Architecture
 
 If you do not have control over the third-party backend API to add CORS headers, route client requests through a **Same-Origin Reverse Proxy** or **Backend-For-Frontend (BFF)** layer in your front-end repository.

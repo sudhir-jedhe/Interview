@@ -1,3 +1,5 @@
+# Approach 2: Heap snapshots
+
 ### **Approach 2: Heap snapshots**
 
 A heap snapshot identifies what objects are retained in memory.

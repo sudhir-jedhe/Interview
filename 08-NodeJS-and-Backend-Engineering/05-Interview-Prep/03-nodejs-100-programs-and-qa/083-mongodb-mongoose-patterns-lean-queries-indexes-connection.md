@@ -1,3 +1,5 @@
+# MongoDB & Mongoose Patterns: Lean Queries, Indexes & Connection Pooling
+
 ### 83. MongoDB & Mongoose Patterns: Lean Queries, Indexes & Connection Pooling
 
 **Deep Dive:**

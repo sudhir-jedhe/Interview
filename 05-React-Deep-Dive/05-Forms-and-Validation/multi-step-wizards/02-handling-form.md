@@ -1,3 +1,5 @@
+# Controlled Components
+
 Handling forms in React is a fundamental part of building interactive user interfaces. In React, form handling involves managing user inputs, form validation, and form submission. Forms in React are typically handled using either **controlled components** or **uncontrolled components**.
 
 Here, I'll explain how to handle forms in React with the most common approach — **controlled components**. I'll also briefly mention **uncontrolled components** and show how form validation works in React.

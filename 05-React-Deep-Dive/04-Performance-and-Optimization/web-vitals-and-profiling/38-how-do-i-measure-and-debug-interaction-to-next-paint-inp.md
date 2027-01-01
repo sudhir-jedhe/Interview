@@ -1,3 +1,5 @@
+# Real-Time INP Measurement with PerformanceObserver
+
 **Interaction to Next Paint (INP)** assesses page responsiveness by measuring the time from a user interaction (click, tap, or keypress) until the browser presents the next visual frame.
 
 INP is composed of three distinct phases:

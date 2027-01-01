@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useAsyncSelect` matching your API specification. It creates an invisible, temporary `<input type="file" />` in memory, triggers its native click, and resolves the selected file(s) or `null` if the user cancels.
 
 ---

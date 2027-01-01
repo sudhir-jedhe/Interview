@@ -1,3 +1,5 @@
+# Access Modifiers in TypeScript
+
 ### Access Modifiers in TypeScript
 
 In TypeScript, **access modifiers** are used to define the visibility or accessibility of class members (properties and methods). They are used to control how different parts of the program can access and modify class members.

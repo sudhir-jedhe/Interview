@@ -1,3 +1,5 @@
+# Core Architectural Distinction
+
 The **libuv Event Loop** and the **libuv Thread Pool** are two complementary subsystems within Node.js that handle asynchronous operations, but they operate on completely different concurrency models, execution threads, and types of tasks.
 
 ---

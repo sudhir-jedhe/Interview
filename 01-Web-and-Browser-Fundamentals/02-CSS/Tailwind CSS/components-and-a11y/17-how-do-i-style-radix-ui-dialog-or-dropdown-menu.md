@@ -1,3 +1,5 @@
+# Step 1: Install Radix UI Primitives
+
 Radix UI components expose dynamic data attributes like `data-[state=open]` and `data-[state=closed]`, which you can target directly in Tailwind CSS to create smooth entry and exit animations.
 
 ---

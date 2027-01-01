@@ -1,3 +1,5 @@
+# What are the four core internal object types in Git?
+
 **4. What are the four core internal object types in Git?**
 
 * **Blob:** Stores pure raw file contents (unnamed, no permissions).

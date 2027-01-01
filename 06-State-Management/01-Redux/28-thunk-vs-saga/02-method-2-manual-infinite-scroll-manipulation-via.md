@@ -1,3 +1,5 @@
+# Method 2: Manual Infinite Scroll Manipulation via updateQueryData
+
 ## Method 2: Manual Infinite Scroll Manipulation via `updateQueryData`
 
 When a user performs a mutation (like adding or deleting an item from an infinite scrolling list), you can use `updateQueryData` inside `onQueryStarted` to modify the merged array directly.

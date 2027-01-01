@@ -1,3 +1,5 @@
+# Solution 3: Global State Management (Redux Toolkit / React Context)
+
 ### Solution 3: Global State Management (Redux Toolkit / React Context)
 
 If your project already uses Redux or Context API:

@@ -1,3 +1,5 @@
+# Approach 1: Modern & Fast Setup using Vite (Recommended)
+
 Setting up a React project from scratch can mean two things depending on your goal:
 
 1. **Modern Production / App Setup (Recommended):** Using **Vite**, which gives you a lightning-fast build setup, pre-configured JSX/TSX support, and Hot Module Replacement (HMR).

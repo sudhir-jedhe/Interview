@@ -1,3 +1,5 @@
+# What useId Is Designed For
+
 The hook introduced in React 18 for generating unique, hydration-safe IDs across client and server is **`useId`**.
 
 Short answer to your second question: **No, you should NOT use `useId` to generate `key` props for rendering dynamic lists.**

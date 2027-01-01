@@ -1,3 +1,5 @@
+# Solution 1: Fix at the Backend API Server Layer
+
 ### Solution 1: Fix at the Backend API Server Layer
 
 Configure your backend server framework to return explicit CORS headers matching your frontend origin.

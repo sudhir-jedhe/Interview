@@ -1,3 +1,5 @@
+# Method 1: Using console.time / performance.now()
+
 ## Method 1: Using `console.time` / `performance.now()`
 
 The most direct way to measure a specific function's execution time is using `performance.now()` or `console.time()` inside your component or utility functions.

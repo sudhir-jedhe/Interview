@@ -1,3 +1,5 @@
+# Return a Single Root Element
+
 JSX is the syntax extension that allows you to write HTML-like markup directly inside your JavaScript files. While it looks like HTML, it is fundamentally JavaScript under the hood (specifically, it compiles down to `React.createElement()` function calls).
 
 Because it is JavaScript, there are strict rules it must follow to avoid breaking the compiler.

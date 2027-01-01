@@ -1,3 +1,5 @@
+# Method 2: Using useReducer
+
 ### Method 2: Using `useReducer`
 
 Many developers prefer this pattern:

@@ -1,3 +1,5 @@
+# Development Mode: Unbundled & On-Demand
+
 Vite radically speeds up web development by rethinking how code is served during development versus how it is bundled for production.
 
 Traditional tools (like classic Webpack) bundle your entire application into memory before starting the dev server. Vite completely skips bundle-time during development by leveraging **Native ES Modules (ESM)** in modern browsers and **esbuild**.

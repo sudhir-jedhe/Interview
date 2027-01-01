@@ -1,3 +1,5 @@
+# The Persistent State Hook (hooks/useLocalStorageState.ts)
+
 To persist the expanded and collapsed states across page reloads and user sessions, lift the accordion state out of individual recursive items into a **central set of expanded paths** backed by `localStorage`.
 
 ---

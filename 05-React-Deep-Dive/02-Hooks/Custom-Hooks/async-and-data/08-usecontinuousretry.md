@@ -1,3 +1,5 @@
+# Implementation (Using useEffectEvent — React 19.2+ / Experimental)
+
 `useContinuousRetry` is a custom React hook that repeatedly invokes a `callback` function on a fixed `interval` until either the callback returns a truthy value (`true`) or an optional `maxRetries` cap is reached. It returns a boolean (`hasResolved`) indicating whether the callback has succeeded, automatically stopping the interval timer once resolved or exhausted.
 
 ### Implementation (Using `useEffectEvent` — React 19.2+ / Experimental)

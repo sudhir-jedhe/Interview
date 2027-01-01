@@ -1,3 +1,5 @@
+# What are the three primary states/areas in Git?
+
 **2. What are the three primary states/areas in Git?**
 
 * **Working Directory:** The local filesystem containing modified, unstaged files.

@@ -1,3 +1,5 @@
+# Solution 1: Limit visual indentation
+
 ### **Solution 1: Limit visual indentation**
 
 Instead of adding another 24px for every depth:

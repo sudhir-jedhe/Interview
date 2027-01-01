@@ -1,0 +1,13 @@
+# Interview Q&A — Heap Fundamentals
+
+**Q: What is a binary heap, precisely, and how does it differ from a binary search tree?**
+A binary heap is a complete binary tree satisfying a heap property: every parent is ≤ (min-heap) or ≥ (max-heap) both of its children. This is a much weaker invariant than a BST's — a heap says nothing about the relationship between siblings, cousins, or any nodes outside a direct parent-child pair, and nothing about left vs. right ordering at all. That weaker invariant is exactly what makes heap insert/extract cheap (`O(log n)`, always via the last-element-swap trick) but also means a heap has no efficient way to search for an arbitrary value (`O(n)` in the worst case, unlike a BST's `O(log n)` search) — a heap only optimizes access to one specific extreme (the min or the max), never arbitrary lookups.
+
+**Q: Why does a binary heap's completeness matter, and what does it enable?**
+Completeness (every level full except possibly the last, which fills left to right with no gaps) means the tree's shape is fully determined by the element count alone — there's no need to store explicit child pointers, since any index's parent and children can be computed with pure arithmetic (`parent(i) = floor((i-1)/2)`, `left(i) = 2i+1`, `right(i) = 2i+2`). This is what allows a heap to be stored as a plain flat array instead of a pointer-based node structure, which is both more memory-efficient (no pointer overhead) and more cache-friendly (contiguous memory access) than an equivalent explicit tree.
+
+**Q: What's the time complexity to find the minimum (or maximum) element in a min-heap (or max-heap), and why?**
+`O(1)` — the heap property guarantees the minimum (or maximum) is always at the root, which is always `array[0]`, a direct index read with no traversal needed at all. This is the entire value proposition of a heap over, say, a plain unsorted array (`O(n)` to find the min) — at the cost of `O(log n)` instead of `O(1)` for insertion.
+
+**Q: If you needed the median of a heap's elements (not just the min or max), could a single heap give you that efficiently?**
+No — a single heap only gives fast access to one extreme. Finding the median from a single min-heap or max-heap would require draining roughly half the heap (`O(n log n)`), no better than sorting. The standard efficient solution uses **two** heaps simultaneously — a max-heap holding the smaller half of the data and a min-heap holding the larger half, kept balanced in size — so the median is always derivable from the two roots in `O(1)`, with `O(log n)` per insertion to maintain the balance. This "two-heap" technique is itself a very common interview pattern (see the "find median from a data stream" problem).

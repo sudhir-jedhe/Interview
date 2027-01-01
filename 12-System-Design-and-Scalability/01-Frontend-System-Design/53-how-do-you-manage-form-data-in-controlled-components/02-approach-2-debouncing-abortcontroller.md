@@ -1,3 +1,5 @@
+# Approach 2: Debouncing + AbortController
+
 ### **Approach 2: Debouncing + AbortController**
 
 In production, I would also cancel an in-flight request when the search term changes.

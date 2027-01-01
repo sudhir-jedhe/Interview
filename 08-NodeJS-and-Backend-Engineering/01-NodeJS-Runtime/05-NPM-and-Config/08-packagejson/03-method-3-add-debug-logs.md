@@ -1,3 +1,5 @@
+# Method 3: Add Debug Logs
+
 ## Method 3: Add Debug Logs
 
 Example:

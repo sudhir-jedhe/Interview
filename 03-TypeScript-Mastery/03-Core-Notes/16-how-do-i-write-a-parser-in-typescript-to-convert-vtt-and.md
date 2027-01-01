@@ -1,3 +1,5 @@
+# Step 1: Define the TypeScript Interfaces
+
 To parse both **WebVTT (`.vtt`)** and **SubRip (`.srt`)** caption files into strongly typed JSON cue objects in TypeScript, you need a robust parser that handles:
 
 1. **Timestamp formatting differences:** WebVTT uses periods for milliseconds (`00:01:23.456` or `01:23.456`), while SRT uses commas (`00:01:23,456`).

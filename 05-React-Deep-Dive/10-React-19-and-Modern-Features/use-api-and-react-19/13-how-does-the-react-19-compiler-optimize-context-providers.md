@@ -1,3 +1,5 @@
+# The Problem in Traditional React (Manual useMemo Boilerplate)
+
 The **React Compiler** (originally known as React Forget) automates memoization at build time. It converts your JavaScript and JSX into fine-grained reactive blocks cached inside an internal memoization cache (`c(...)`).
 
 Before the compiler, a common performance bottleneck with React Context was object reference instability: passing an inline object to `<Context ... value="{{" }}>` created a brand-new object reference on every render, forcing **every consuming component to re-render**.

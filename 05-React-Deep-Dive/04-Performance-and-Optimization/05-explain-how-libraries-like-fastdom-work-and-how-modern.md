@@ -1,3 +1,5 @@
+# How FastDOM Works
+
 ### How FastDOM Works
 
 **FastDOM** eliminates layout thrashing across large, decoupled codebases by acting as a centralized task scheduler.

@@ -1,3 +1,5 @@
+# Solution 1: Manual Read/Write Batching
+
 ### Solution 1: Manual Read/Write Batching
 
 Separate the loop into two distinct phases: read all geometric values first (when layout is clean), then apply all style modifications.

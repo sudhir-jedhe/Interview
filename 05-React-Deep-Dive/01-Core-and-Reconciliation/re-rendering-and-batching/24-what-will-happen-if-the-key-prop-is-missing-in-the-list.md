@@ -1,3 +1,5 @@
+# Significant Performance Degradation
+
 In React, when you render a list of elements using `.map()` without providing a `key` prop (or if you use an unstable key like `Math.random()`), React will issue a warning in your browser console:
 
 > **Warning:** _Each child in a list should have a unique "key" prop._

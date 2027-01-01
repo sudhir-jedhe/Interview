@@ -1,3 +1,5 @@
+# Static hosting
+
 React applications can be deployed using different hosting platforms and deployment strategies depending on application size, infrastructure, scalability, security, and business requirements.
 
 The most common methods include **static hosting, cloud hosting, container-based deployment, server-based deployment, and CDN-based deployment.**

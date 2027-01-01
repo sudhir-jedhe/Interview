@@ -1,3 +1,5 @@
+# Key Architectural Requirements for a Design System Modal
+
 Here is a complete, production-grade implementation of a **Modal** compound component for a React design system. It combines **React Context** (for implicit state sharing), **React Portals** (for DOM isolation), and **Radix UI Primitive / Slot patterns** (for accessibility and polymorphism).
 
 ---

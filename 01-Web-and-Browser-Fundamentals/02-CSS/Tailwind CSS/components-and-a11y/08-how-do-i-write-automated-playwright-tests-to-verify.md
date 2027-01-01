@@ -1,3 +1,5 @@
+# Step 1: Clipboard Testing Helper
+
 Testing clipboard copy actions and keyboard interactions in Playwright requires two key steps:
 
 1. **Granting Browser Clipboard Permissions:** Enabling `clipboard-read` and `clipboard-write` on the browser context.

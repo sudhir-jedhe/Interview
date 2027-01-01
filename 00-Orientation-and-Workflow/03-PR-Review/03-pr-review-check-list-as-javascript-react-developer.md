@@ -1,3 +1,5 @@
+# React Architecture & State Management
+
 A practical, senior-level Pull Request review checklist tailored for JavaScript and React codebases, broken down into static code analysis and dynamic experience verification.
 
 ---

@@ -1,3 +1,5 @@
+# Question 71: What does concurrent rendering mean in React?
+
 ### Question 71: What does concurrent rendering mean in React?
 
 - **Category:** Concept | **Level:** Advanced

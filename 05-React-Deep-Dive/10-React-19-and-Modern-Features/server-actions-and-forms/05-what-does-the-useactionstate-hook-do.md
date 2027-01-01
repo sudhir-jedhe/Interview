@@ -1,3 +1,5 @@
+# What It Does
+
 **`useActionState`** (previously known in the React 19 beta as `useFormState`) is a core React 19 hook designed to simplify handling asynchronous actions—especially form submissions and server actions.
 
 It eliminates the tedious boilerplate of manually managing loading states, error handling, and result tracking across multiple `useState` hooks.

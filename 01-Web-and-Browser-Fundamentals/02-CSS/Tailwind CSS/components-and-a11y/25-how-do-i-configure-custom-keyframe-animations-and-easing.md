@@ -1,3 +1,5 @@
+# Step 1: Define Keyframes, Animations, and Easings in @theme
+
 In Tailwind CSS v4, custom keyframe animations and easing curves are declared directly in your CSS using standard `@keyframes` combined with the `--animate-*` and `--ease-*` namespaces in the `@theme` block.
 
 ---

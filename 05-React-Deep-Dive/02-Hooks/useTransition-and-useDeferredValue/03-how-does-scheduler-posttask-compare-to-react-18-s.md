@@ -1,3 +1,5 @@
+# Core Architectural Differences
+
 `scheduler.postTask` and React’s `startTransition` / `useTransition` both solve priority-based execution, but they operate at completely different layers of the web stack: **browser-level macrotask scheduling** vs. **framework-level VDOM render scheduling**.
 
 ---

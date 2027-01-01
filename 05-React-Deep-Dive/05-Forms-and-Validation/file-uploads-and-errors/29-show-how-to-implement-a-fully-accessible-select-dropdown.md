@@ -1,3 +1,5 @@
+# Key Architectural & Accessibility Features
+
 Here is a complete, production-ready **Select Dropdown** compound component built in React. It implements strict accessibility standards (**WAI-ARIA Select Pattern**), full keyboard navigation, type-ahead searching, and slot integration (`asChild`).
 
 ---

@@ -1,3 +1,5 @@
+# Approach 2: Cache processed results
+
 ### **Approach 2: Cache processed results**
 
 ```javascript

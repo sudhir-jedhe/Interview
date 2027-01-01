@@ -1,3 +1,5 @@
+# The index.html File Was Cached (The Root Cause in 80% of Cases)
+
 When users continue receiving old JavaScript days after a deployment, the failure almost always stems from **stale caching layers**, **Service Worker lifecycle locks**, or **cache key mismatches**.
 
 Here is what went wrong and where to look.

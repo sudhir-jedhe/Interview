@@ -1,3 +1,5 @@
+# Explanation of the Code
+
 The function `is_touch_enabled()` that you've provided is a way to detect if the user's device supports touch input. This is useful for tailoring the user experience, such as showing touch-friendly elements or adjusting interactions for touch-based devices.
 
 ### Explanation of the Code

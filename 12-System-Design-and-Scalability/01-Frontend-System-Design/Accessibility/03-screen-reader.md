@@ -1,3 +1,5 @@
+# Core Architectural Pillars
+
 A **screen reader** is an assistive technology software that translates digital user interfaces into speech or Braille output. It relies on the operating system's Accessibility API to construct an **Accessibility Tree**—a simplified parallel structure of the DOM—and reads out the role, name, state, and content of UI elements as users navigate using keyboard shortcuts.
 
 When designing front-end architectures for screen reader compatibility, accessibility cannot be treated as a post-build audit item. It must be built into the component architecture, state management layer, and design system.

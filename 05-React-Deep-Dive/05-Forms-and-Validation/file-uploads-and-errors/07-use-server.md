@@ -1,3 +1,5 @@
+# Reference & How It Works
+
 **`'use server'`** is a directive used in React Server Components (RSC) architecture to mark server-side functions that can be invoked securely from client-side code (or server-side code). It forms the foundation of **Server Actions**, enabling seamless Remote Procedure Calls (RPC) between the browser and your server without manual API endpoint setup.
 
 ---

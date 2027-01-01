@@ -1,3 +1,5 @@
+# Approach 3: Time-based expiration
+
 ### **Approach 3: Time-based expiration**
 
 Store a timestamp with the response and check its age before serving it.

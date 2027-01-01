@@ -1,3 +1,5 @@
+# Core Pillar Components of Front-End HLD
+
 **High-Level Design (HLD)** in front-end system design defines the overarching architecture, system boundaries, data flow, and core building blocks of a web application *before* writing actual component logic or code.
 
 While Low-Level Design (LLD) focuses on specific component state, class interfaces, algorithms, and DOM manipulations, **HLD focuses on macro-level decisions**:

@@ -1,3 +1,5 @@
+# Scenario: Coordinated Kubernetes Rolling Deployment & Readiness Drain
+
 ### 92. Scenario: Coordinated Kubernetes Rolling Deployment & Readiness Drain
 
 **Architecture Breakdown:**

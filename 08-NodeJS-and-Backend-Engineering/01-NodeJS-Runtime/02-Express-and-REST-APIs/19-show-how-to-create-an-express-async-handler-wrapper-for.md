@@ -1,3 +1,5 @@
+# Creating the Custom asyncHandler Utility
+
 In Express 4, asynchronous route handlers that throw errors or return rejected Promises do not automatically pass those errors to Express's global error-handling middleware (`app.use((err, req, res, next) => ...)`). Instead, unhandled rejections will hang the request or crash the Node.js process unless explicitly wrapped in a `try...catch` block that calls `next(err)`.
 
 An `asyncHandler` wrapper eliminates the need to write repetitive `try...catch` blocks across every route.

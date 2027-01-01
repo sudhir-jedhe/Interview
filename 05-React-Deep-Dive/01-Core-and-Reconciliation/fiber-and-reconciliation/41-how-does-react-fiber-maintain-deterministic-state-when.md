@@ -1,3 +1,5 @@
+# How Does React Fiber Maintain Deterministic State When
+
 To keep state deterministic when a high-priority update interrupts or skips a lower-priority update, React must guarantee that **the final state reflects all actions in the exact chronological order they were dispatched**.
 
 Skipping an update cannot simply mean dropping it and applying only future updates on top of the old state—that would lead to corrupted intermediate states. React solves this by **re-basing** using two dedicated fields on each hook: `baseState` and `baseQueue`.

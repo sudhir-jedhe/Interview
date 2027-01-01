@@ -1,3 +1,5 @@
+# Canvas Text-Measurement & Layout Persistence Hook
+
 Here is the complete zero-dependency implementation for **Column Auto-Fit (double-click measure) & `localStorage` Persistence**, a **Reactive Column Aggregation Footer with Live Formulas**, and **Full WAI-ARIA 1.2 TreeView Keyboard Accessibility** for the virtualized tree select.
 
 ---

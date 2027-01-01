@@ -1,3 +1,5 @@
+# Question 76: How is useDeferredValue different from debouncing and throttling?
+
 ### Question 76: How is `useDeferredValue` different from debouncing and throttling?
 
 - **Category:** Comparison | **Level:** Advanced

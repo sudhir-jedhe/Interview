@@ -1,3 +1,5 @@
+# V8 Engine Internals: JIT & Garbage Collection
+
 ### 12. V8 Engine Internals: JIT & Garbage Collection
 
 **Deep Dive:**

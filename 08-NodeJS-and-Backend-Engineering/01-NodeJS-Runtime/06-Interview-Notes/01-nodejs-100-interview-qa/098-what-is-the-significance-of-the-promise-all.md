@@ -1,3 +1,5 @@
+# What is the significance of the Promise.all() and Promise.race() methods?
+
 ### 98. What is the significance of the `Promise.all()` and `Promise.race()` methods?
 
 * **`Promise.all()`:** Runs tasks concurrently and waits for every Promise to resolve. If any Promise rejects, the entire call rejects immediately, making it ideal for dependent parallel operations.

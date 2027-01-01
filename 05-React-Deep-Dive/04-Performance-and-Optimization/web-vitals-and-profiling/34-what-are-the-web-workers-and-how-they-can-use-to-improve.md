@@ -1,3 +1,5 @@
+# Main Thread vs. Web Worker Thread
+
 **Web Workers** are a browser API that allows JavaScript code to run in background threads, completely separate from the browser’s main execution thread.
 
 JavaScript in the browser is single-threaded by default. The **main thread** handles everything from executing your application code and handling user interactions to running UI layout, style calculations, and screen rendering (the 60/120 FPS paint loop). If a heavy computational task runs on the main thread, the entire page freezes (unresponsive UI, delayed clicks, dropped animations, and poor Interaction to Next Paint / INP).

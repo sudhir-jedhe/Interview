@@ -1,3 +1,5 @@
+# Question 3: What is a React component?
+
 ### Question 3: What is a React component?
 
 - **Category:** Concept | **Level:** Beginner

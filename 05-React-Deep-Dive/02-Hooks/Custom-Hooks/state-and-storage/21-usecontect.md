@@ -1,3 +1,5 @@
+# Steps to Use useContext
+
 In React, the `useContext` API is used to access the value of a **Context** directly within a functional component. Context provides a way to share values like global state or theme across components without having to manually pass props at every level of the component tree.
 
 ### Steps to Use `useContext`

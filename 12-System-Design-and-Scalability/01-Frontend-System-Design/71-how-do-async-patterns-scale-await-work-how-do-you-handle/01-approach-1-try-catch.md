@@ -1,3 +1,5 @@
+# Approach 1: try/catch
+
 ### **Approach 1: try/catch**
 
 This is the most common approach.

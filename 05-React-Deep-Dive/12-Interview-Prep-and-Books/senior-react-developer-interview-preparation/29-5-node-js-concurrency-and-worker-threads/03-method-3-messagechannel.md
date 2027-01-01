@@ -1,3 +1,5 @@
+# Method 3: MessageChannel
+
 ### **Method 3: MessageChannel**
 
 A `MessageChannel` provides two communication ports.

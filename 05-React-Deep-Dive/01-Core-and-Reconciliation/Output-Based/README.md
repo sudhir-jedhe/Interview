@@ -8,7 +8,7 @@
 | # | File | Code | Lines | Topic |
 | :-: | :--- | :---: | ---: | :--- |
 | 1 | [01-lazy-initial-state.md](01-lazy-initial-state.md) | ✅ | 55 | // This is a React Quiz from BFE.dev |
-| 2 | [02-1.md](02-1.md) | ✅ | 67 | Code Snippet |
+| 2 | [02-1.md](02-code-snippet.md) | ✅ | 67 | Code Snippet |
 | 3 | [03-automatic-batching-1.md](03-automatic-batching-1.md) | ✅ | 60 | // This is a React Quiz from BFE.dev |
 | 4 | [04-useeffect.md](04-useeffect.md) | ✅ | 64 | // This is a React Quiz from BFE.dev |
 | 5 | [05-useref.md](05-useref.md) | ✅ | 50 | // This is a React Quiz from BFE.dev |

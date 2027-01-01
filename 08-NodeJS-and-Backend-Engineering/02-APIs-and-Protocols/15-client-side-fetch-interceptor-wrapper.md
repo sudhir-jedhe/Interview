@@ -1,3 +1,5 @@
+# Client-Side: Fetch Interceptor Wrapper
+
 Show me how to integrate deep key transformation into an API middleware layer or fetch wrapper.
 
 Integrating deep key casing transformation into an API layer allows your JavaScript frontend (which typically operates in `camelCase`) to seamlessly interact with backend services (which often use `snake_case`).

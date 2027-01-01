@@ -1,3 +1,5 @@
+# The Core Anti-Pattern vs. The Decoupled Pattern
+
 To eliminate the latency between a user interaction and the network packet hitting the wire, you must **fire the network request immediately in the event loop before initiating heavy React state transitions, synchronous validations, or render tree reconciliations**.
 
 Here is how to decouple network dispatch from React render cycles.

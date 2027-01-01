@@ -1,3 +1,5 @@
+# Steps Involved in the Webpage Rendering Process
+
 ### **Steps Involved in the Webpage Rendering Process**
 
 When a user enters a URL in the browser and hits enter, the process of rendering a webpage involves multiple steps. Below is an in-depth explanation of each step:

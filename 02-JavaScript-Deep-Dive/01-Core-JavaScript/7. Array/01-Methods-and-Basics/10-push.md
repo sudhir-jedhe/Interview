@@ -42,3 +42,121 @@ console.log(a); // [1, 2, 3, 4, 5]
 ```
 
 This would log `[1, 2, 3, 4, 5]`.
+
+Your explanation is **correct**. The key interview concept is that `Array.prototype.push()` **mutates the original array but returns its new length, not the array itself.**
+
+### **1. Verify the behavior**
+
+```javascript
+const a = [1, 2, 3];
+
+const b = a.push(4);
+
+console.log(a); // [1, 2, 3, 4]
+console.log(b); // 4
+console.log(typeof b); // "number"
+
+const c = b.push(5); // TypeError
+```
+
+Execution stops at the last statement because `b` is a number.
+
+### **2. Important distinction: Mutation vs return value**
+
+| Method      | Mutates original array? | Return value              |
+| ----------- | ----------------------- | ------------------------- |
+| `push()`    | Yes                     | New length                |
+| `pop()`     | Yes                     | Removed element           |
+| `unshift()` | Yes                     | New length                |
+| `shift()`   | Yes                     | Removed element           |
+| `splice()`  | Yes                     | Array of removed elements |
+| `sort()`    | Yes                     | Same array                |
+| `reverse()` | Yes                     | Same array                |
+| `map()`     | No                      | New array                 |
+| `filter()`  | No                      | New array                 |
+
+### **3. Common interview trap**
+
+Why does this work?
+
+```javascript
+const a = [1, 2, 3];
+
+a.push(4).toString();
+
+console.log(a); // [1, 2, 3, 4]
+```
+
+Because `push()` returns `4`, and `4.toString()` is valid.
+
+But this fails:
+
+```javascript
+a.push(5).push(6);
+```
+
+Because the first `push()` returns a number, and numbers don't have an array's `push()` method.
+
+### **4. Interview follow-up questions**
+
+Try predicting the output before executing:
+
+**Question 1:**
+
+```javascript
+const arr = [10, 20];
+
+console.log(arr.push(30, 40));
+console.log(arr);
+```
+
+**Question 2:**
+
+```javascript
+const arr = [10, 20];
+
+const result = arr.pop();
+
+console.log(result);
+console.log(arr);
+```
+
+**Question 3:**
+
+```javascript
+const arr = [1, 2, 3];
+
+const result = arr.splice(1, 1, 100);
+
+console.log(result);
+console.log(arr);
+```
+
+**Question 4:**
+
+```javascript
+const arr = [3, 1, 2];
+
+const result = arr.sort();
+
+console.log(result === arr);
+console.log(arr);
+```
+
+**Question 5:**
+
+```javascript
+const arr = [1, 2, 3];
+
+const result = arr.map((x) => x * 2);
+
+console.log(result === arr);
+console.log(arr);
+console.log(result);
+```
+
+**Senior interview takeaway:** Always distinguish three things when analyzing an array method:
+
+1. Does it mutate the original array?
+2. What exactly does it return?
+3. Does the return value support chaining with the same method?

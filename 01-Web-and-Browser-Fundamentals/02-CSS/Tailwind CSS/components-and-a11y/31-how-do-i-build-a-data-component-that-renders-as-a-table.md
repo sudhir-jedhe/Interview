@@ -1,3 +1,5 @@
+# Step 1: Define Custom Container Breakpoints (Optional)
+
 To build an adaptive data view that renders as a structured tabular layout in wide containers and collapses into stacked key-value cards in narrow containers, combine `@container` on the wrapper with CSS `display` overrides on standard HTML table elements (`block`, `grid`, and `table-cell`).
 
 ---

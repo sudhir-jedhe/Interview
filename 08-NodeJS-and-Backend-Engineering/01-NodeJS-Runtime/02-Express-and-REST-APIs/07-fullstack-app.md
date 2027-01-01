@@ -1,3 +1,5 @@
+# Step 1: Lay the Backend Foundation (Node.js + Express)
+
 Here’s how you can build a **Full-Stack Product from Scratch** step-by-step, based on Sahil Chopra's roadmap, combining **Node.js** for the backend and **React.js** for the frontend.
 
 ---

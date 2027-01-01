@@ -1,3 +1,5 @@
+# Why Use Config-Driven UI?
+
 **Config-Driven UI** (or Server-Driven UI) is a frontend architectural pattern where the structure, layout, behavior, and content of a user interface are defined by a JSON (or YAML) configuration object rather than hardcoded in JSX/HTML.
 
 In this pattern, the frontend acts as a **smart rendering engine**. It receives a schema configuration (often from a backend API or local CMS) and dynamically maps that JSON to a registry of reusable frontend components.

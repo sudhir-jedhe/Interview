@@ -1,3 +1,5 @@
+# Generic Types in TypeScript
+
 ### Generic Types in TypeScript
 
 **Generics** in TypeScript allow you to write flexible and reusable code while maintaining type safety. They enable you to define functions, classes, interfaces, or type aliases that work with any data type, without losing the benefits of type checking.

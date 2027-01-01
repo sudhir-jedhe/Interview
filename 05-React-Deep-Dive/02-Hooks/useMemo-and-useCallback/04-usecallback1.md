@@ -1,3 +1,5 @@
+# Reference
+
 **`useCallback`** is a React Hook that lets you cache a function definition between re-renders.
 
 In JavaScript, functions are objects. Every time a component re-renders, any function defined inside it is re-created as a brand new object in memory (`function A !== function B`). `useCallback` tells React to save the original function and return that exact same memory reference on subsequent renders, as long as its dependencies haven't changed.

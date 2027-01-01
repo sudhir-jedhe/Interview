@@ -1,3 +1,5 @@
+# Step Graph Architecture
+
 Handling dynamic branching where subsequent steps depend on earlier choices requires a **deterministic state machine** paired with a **directed acyclic graph (DAG)** of step transitions.
 
 Rather than hardcoding index incrementation (`step + 1`), dynamic pathing dynamically evaluates the accumulated form state to determine the valid next step, previous step, and branch-specific validation rules.

@@ -1,3 +1,5 @@
+# Solution 1: Structured logging
+
 ## **Solution 1: Structured logging**
 
 Use a logger such as Pino or Winston.

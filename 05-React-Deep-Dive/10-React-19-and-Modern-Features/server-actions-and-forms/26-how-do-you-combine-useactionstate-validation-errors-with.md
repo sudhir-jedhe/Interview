@@ -1,3 +1,5 @@
+# Step-by-Step Implementation: Live Comment Feed with Validation
+
 Combining **`useActionState`** (for authoritative server validation, error states, and DB mutations) with **`useOptimistic`** (for immediate user feedback) requires a clean separation between **optimistic transient state** and **committed server state**.
 
 When an error occurs on the server, React automatically rolls back `useOptimistic` to the last committed state, allowing `useActionState` to cleanly render validation messages without leaving orphaned optimistic items in your UI.

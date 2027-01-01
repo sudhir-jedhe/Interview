@@ -1,3 +1,5 @@
+# Describe how to connect a Node.js application to a database
+
 ### 42. Describe how to connect a Node.js application to a database
 
 Use driver libraries (e.g., `pg` for PostgreSQL, `mongoose` for MongoDB) configured with a **connection pool** to manage concurrent connections efficiently without connection thrashing.

@@ -1,3 +1,5 @@
+# Option 2: Custom JWT Authentication
+
 #### **Option 2: Custom JWT Authentication**
 
 1. Set up a backend endpoint for authentication using **Node.js** or any backend framework.

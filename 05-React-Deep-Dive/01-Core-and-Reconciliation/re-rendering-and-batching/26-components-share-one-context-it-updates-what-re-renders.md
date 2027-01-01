@@ -1,3 +1,5 @@
+# Why Do All 50 Consumers Re-Render?
+
 When a React Context provider's value updates, **all 50 components that consume that context (via `useContext(MyContext)` or `<MyContext.Consumer>`) will re-render.**
 
 Here is the exact breakdown of _why_ this happens, why `React.memo` won't save them, and how to fix it.

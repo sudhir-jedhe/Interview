@@ -1,3 +1,5 @@
+# Step 1: Request Validation Middleware (src/middleware/validate.js)
+
 Integrating **Zod** schema validation with your Express error architecture gives you type-safe request validation and automatically converts validation failures into structured HTTP $400$ Bad Request responses.
 
 Here is a complete, production-ready implementation that hooks directly into custom error classes and the centralized error-handling middleware.

@@ -1,3 +1,5 @@
+# How do you handle error handling in asynchronous code with a callback function?
+
 ### 10. How do you handle error handling in asynchronous code with a callback function?
 
 Node.js standardizes on the **error-first callback** pattern: the first parameter is reserved for an error object (or `null`/`undefined` on success), followed by result data.

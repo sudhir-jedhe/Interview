@@ -1,3 +1,5 @@
+# NormalizedFileExplorer.tsx
+
 In a nested tree, renaming or adding a deeply nested file forces you to clone every ancestor array up to the root. Even with `React.memo`, passing a new `node` object reference down invalidates every ancestor along that path.
 
 Normalizing the tree into a flat `Record<string, FileNode>` (the same pattern Redux Toolkit and VS Code use) solves this:

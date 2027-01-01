@@ -1,3 +1,5 @@
+# What exactly do we test on an individual button?
+
 Good question. You're asking about **UI Design Testing and Component-Level Testing** — not just whether a button works functionally, but whether an individual button looks correct in the browser.
 
 For a senior React developer, I would explain this using three testing layers:

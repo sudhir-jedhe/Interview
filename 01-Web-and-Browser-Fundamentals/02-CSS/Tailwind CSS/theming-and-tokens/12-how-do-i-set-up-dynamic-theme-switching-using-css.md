@@ -1,3 +1,5 @@
+# Step 1: Define Semantic CSS Variables & Themes
+
 Dynamic theme switching (such as Light, Dark, or multi-tenant branded themes) is cleanest when you combine **semantic CSS custom properties** in Tailwind v4 with **`class-variance-authority` (CVA)**.
 
 This separates color definitions (handled at runtime by CSS variables) from component layout and style variants (handled by CVA).

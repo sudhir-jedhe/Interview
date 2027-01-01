@@ -1,3 +1,5 @@
+# Question 50: How does React decide whether to preserve or reset component state?
+
 ### Question 50: How does React decide whether to preserve or reset component state?
 
 - **Category:** Concept | **Level:** Intermediate

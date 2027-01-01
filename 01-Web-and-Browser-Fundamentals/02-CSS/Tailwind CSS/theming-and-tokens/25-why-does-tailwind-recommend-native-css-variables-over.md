@@ -1,3 +1,5 @@
+# Why Tailwind Recommends CSS Variables Over @apply
+
 Tailwind CSS v4 is designed around a **CSS-first, variable-native architecture**. While `@apply` is still supported via `@reference`, the core team explicitly recommends using **standard CSS variables (`var(--...)`)** or component abstractions over `@apply`.
 
 ---

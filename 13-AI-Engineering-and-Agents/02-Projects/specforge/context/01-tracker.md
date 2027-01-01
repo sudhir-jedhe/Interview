@@ -1,3 +1,5 @@
+# Status
+
 ## Status
 
 - **Completed:** Sections 01–13B — Core MVP complete

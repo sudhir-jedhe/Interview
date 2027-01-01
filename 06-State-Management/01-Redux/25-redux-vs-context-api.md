@@ -1,3 +1,5 @@
+# Redux vs Context API
+
 ### **Redux vs Context API**
 
 Both **Redux** and **Context API** are state management solutions in React, but they serve different purposes, come with different trade-offs, and are suitable for different kinds of applications. Here's a comprehensive comparison of Redux and Context API:

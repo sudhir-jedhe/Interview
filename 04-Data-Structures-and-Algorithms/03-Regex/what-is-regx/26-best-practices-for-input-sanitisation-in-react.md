@@ -92,7 +92,9 @@ This helps prevent regex injection and broken patterns. [[codingtechroom.com]](h
 
 const sql =
 
-  `SELECT * FROM users</span></div><div class="scriptor-paragraph"><span attribution="{&quot;name&quot;:&quot;Copilot&quot;,&quot;oid&quot;:&quot;E64C3D4F-5E12-4514-AD9B-893A6FAFD00C&quot;,&quot;id&quot;:&quot;E64C3D4F-5E12-4514-AD9B-893A6FAFD00C&quot;,&quot;userInfo&quot;:{&quot;name&quot;:&quot;Copilot&quot;,&quot;oid&quot;:&quot;E64C3D4F-5E12-4514-AD9B-893A6FAFD00C&quot;,&quot;id&quot;:&quot;E64C3D4F-5E12-4514-AD9B-893A6FAFD00C&quot;},&quot;timestamp&quot;:1784706000000,&quot;dataSource&quot;:0}">&nbsp;&nbsp; WHERE name='${name}'`;
+  `SELECT * FROM users
+
+&nbsp;&nbsp; WHERE name='${name}'`;
 
 ✅ Good
 

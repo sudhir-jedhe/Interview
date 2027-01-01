@@ -1,3 +1,5 @@
+# Approach 3: Invoking Actions Programmatically (e.g., onClick or startTransition)
+
 ### Approach 3: Invoking Actions Programmatically (e.g., `onClick` or `startTransition`)
 
 Server Actions are standard async JavaScript functions. You can trigger them outside forms inside event handlers using `useTransition`:

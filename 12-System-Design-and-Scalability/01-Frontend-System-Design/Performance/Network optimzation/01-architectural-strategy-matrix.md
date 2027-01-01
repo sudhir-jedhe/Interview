@@ -1,3 +1,5 @@
+# Architectural Strategy Matrix
+
 In Front-End System Design, **Latency Minimization** and **Data Transfer Optimization** are twin objectives aimed at eliminating round-trip delays ($RTT$) and reducing payload sizes over the wire.
 
 - **Latency Minimization** focuses on reducing the time it takes for a request to travel, execute, and return (improving TTFB and interactive readiness).

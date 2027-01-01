@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useSearchState` matching your specification. It reads directly from `window.location.search`, keeps the browser URL updated via `history.replaceState`, dispatches notifications across subscribers, omits default or empty values to keep the URL clean, and supports hash routing.
 
 ---

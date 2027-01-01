@@ -1,3 +1,5 @@
+# Implementation
+
 Show how to implement a companion useStack (LIFO) React hook with push, pop, peek, and clear helpers.
 
 `useStack` is a custom React hook that manages a **LIFO (Last-In, First-Out)** stack data structure in reactive state, exposing `push`, `pop`, `peek`, `clear`, and `reset` helpers alongside `top`, `size`, `isEmpty`, and `stack` snapshots.

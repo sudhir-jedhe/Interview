@@ -1,3 +1,5 @@
+# useMemo vs useCallback in React
+
 ### **`useMemo` vs `useCallback` in React**
 
 Both `useMemo` and `useCallback` are hooks provided by React to optimize performance by **memoizing** values or functions, but they serve different purposes. Here's a breakdown of the differences between them, their use cases, and examples:

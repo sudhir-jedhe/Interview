@@ -1,3 +1,5 @@
+# Install Dependencies
+
 To configure Prettier with ESLint v9 Flat Config, use **`eslint-config-prettier`** to turn off all ESLint formatting rules that might conflict with Prettier.
 
 ---

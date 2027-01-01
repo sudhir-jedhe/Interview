@@ -1,3 +1,5 @@
+# The Core Difference: How They Work in Development
+
 Both **Webpack** and **Vite** are build tools designed to bundle modern web applications, but they approach the development and build process with fundamentally different architectures.
 
 While Webpack dominated the web ecosystem for years as the default choice (notably powering Create React App), Vite has rapidly become the modern standard for new web applications due to its speed and simplicity.

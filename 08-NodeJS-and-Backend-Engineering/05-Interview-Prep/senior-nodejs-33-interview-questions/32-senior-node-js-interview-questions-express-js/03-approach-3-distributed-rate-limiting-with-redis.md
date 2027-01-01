@@ -1,3 +1,5 @@
+# Approach 3: Distributed rate limiting with Redis
+
 ### **Approach 3: Distributed rate limiting with Redis**
 
 Consider a Node.js application running across four instances.

@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useSelection` matching your specification. It tracks selected IDs in click order, provides $O(1)$ membership lookups, and supports both `multiple` and `single` selection modes.
 
 ---

@@ -1,3 +1,5 @@
+# Question 67: What does a Suspense boundary do when one of its children suspends?
+
 ### Question 67: What does a `Suspense` boundary do when one of its children suspends?
 
 - **Category:** Concept | **Level:** Intermediate

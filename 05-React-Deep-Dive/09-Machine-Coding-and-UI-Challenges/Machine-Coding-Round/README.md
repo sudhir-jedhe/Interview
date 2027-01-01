@@ -20,10 +20,10 @@
 | 7 | [07-excel.md](07-excel.md) | — | 484 | Excel |
 | 8 | [08-restaurant-reservation-widget.md](08-restaurant-reservation-widget.md) | ✅ | 672 | Step-by-Step Implementation |
 | 9 | [09-housing-society-maintenance-application.md](09-housing-society-maintenance-application.md) | — | 464 | Housing Society Maintenance Application |
-| 10 | [10-2.md](10-2.md) | ✅ | 921 | 1. How to display dynamic HTML data in React? |
+| 10 | [10-2.md](10-how-to-display-dynamic-html-data-in.md) | ✅ | 921 | 1. How to display dynamic HTML data in React? |
 | 11 | [11-email-client-like-gmail.md](11-email-client-like-gmail.md) | — | 535 | Email client like gmail |
 | 12 | [12-chat-application.md](12-chat-application.md) | — | 611 | Chat application |
-| 13 | [13-1.md](13-1.md) | ✅ | 934 | Maching Coding - 1 |
+| 13 | [13-1.md](13-maching-coding-1.md) | ✅ | 934 | Maching Coding - 1 |
 | 14 | [14-message-manager.md](14-message-manager.md) | — | 673 | Message Manager |
 | 15 | [15-shopping-cart.md](15-shopping-cart.md) | ✅ | 752 | System Architecture & Database Schema |
 | 16 | [16-task-manager.md](16-task-manager.md) | — | 746 | What's Included |

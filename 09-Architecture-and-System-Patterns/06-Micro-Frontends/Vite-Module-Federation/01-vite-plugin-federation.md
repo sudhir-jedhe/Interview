@@ -1,3 +1,5 @@
+# Step 1: Install the Plugin in Both Projects
+
 To configure Module Federation in Vite using `@originjs/vite-plugin-federation`, you set up two separate applications: a **Remote** (which exposes components or utilities) and a **Host** (which consumes the exposed modules).
 
 ---

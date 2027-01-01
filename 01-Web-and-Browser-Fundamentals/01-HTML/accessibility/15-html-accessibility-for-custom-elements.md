@@ -1,3 +1,5 @@
+# Semantics and ARIA
+
 Making custom elements (Web Components) accessible requires manually replicating the semantic information, keyboard behavior, and state updates that native HTML elements provide by default.
 
 ### 1. Semantics and ARIA

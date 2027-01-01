@@ -1,3 +1,5 @@
+# Types & Design Tokens
+
 Here is the complete zero-dependency implementation of a **Toggle Button & Toggle Button Group Component System built from scratch** in React with TypeScript.
 
 It covers:

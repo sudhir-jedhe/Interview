@@ -1,3 +1,5 @@
+# Use Caching
+
 Optimizing API performance is essential to ensure that your system scales effectively, handles increasing traffic, and provides a fast and reliable experience for users. Here are several strategies and best practices to optimize the performance of an API:
 
 ### 1. **Use Caching**

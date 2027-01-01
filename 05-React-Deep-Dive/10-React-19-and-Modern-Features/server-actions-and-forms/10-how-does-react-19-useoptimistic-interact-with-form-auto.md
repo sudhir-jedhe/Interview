@@ -1,3 +1,5 @@
+# The End-to-End Lifecycle
+
 In React 19, **`useOptimistic`**, **Actions (Transitions)**, and **Form Auto-Resets** are designed to work together as a single unified lifecycle.
 
 `useOptimistic` manages temporary UI state during an in-flight async transition, while React coordinates the form's native DOM state, automatic resets on success, and automatic rollbacks on server failure.

@@ -1,3 +1,5 @@
+# Step 1: Set up your environment
+
 Building your own POSIX-compliant shell can be an exciting challenge! You’ll gain a deep understanding of how shells work, from command parsing to process management. Here's a step-by-step guide to building a basic shell in Node.js.
 
 ### **Step 1: Set up your environment**

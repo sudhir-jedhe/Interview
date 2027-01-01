@@ -1,3 +1,5 @@
+# scheduler.yield(): Breaking Up Long Synchronous Tasks
+
 The **Prioritized Task Scheduling API** (via `window.scheduler`) gives you explicit control over how and when JavaScript tasks run on the browser's main thread. In React applications, using `scheduler.yield()` and `scheduler.postTask()` allows you to break up long-running non-React computations (data processing, parsing, filtering) and prioritize background tasks without blocking user interactions or degrading **Interaction to Next Paint (INP)**.
 
 ---

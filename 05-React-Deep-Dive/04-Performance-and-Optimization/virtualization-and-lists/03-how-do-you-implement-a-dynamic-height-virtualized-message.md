@@ -1,3 +1,5 @@
+# Key Challenges in Virtualized Chat Lists
+
 Implementing a virtualized message list with **dynamic heights** and **reverse scrolling** (Chat UI layout) is notorious for scroll jumping.
 
 When older messages are prepended to the top of the list or when images/media load dynamically, the browser's scroll position shifts unless you explicitly offset it or leverage modern CSS scroll anchoring.

@@ -1,3 +1,5 @@
+# Question 75: Why should a controlled text input's value update not be placed inside a Tran
+
 ### Question 75: Why should a controlled text input's value update not be placed inside a Transition?
 
 - **Category:** Scenario | **Level:** Advanced

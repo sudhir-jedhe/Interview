@@ -1,3 +1,5 @@
+# Anatomy of handleHotUpdate(ctx)
+
 The `handleHotUpdate` hook gives you fine-grained control over Vite’s HMR execution. When a file is modified on disk, Vite passes an update context to this hook, allowing you to:
 
 * **Filter/Prune modules:** Prevent unnecessary full reloads when only metadata changes.

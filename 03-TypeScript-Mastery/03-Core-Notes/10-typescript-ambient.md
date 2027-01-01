@@ -1,3 +1,5 @@
+# Ambient Declarations
+
 In TypeScript, the `ambient` keyword is used in the context of declaring types for code that exists outside the TypeScript project but is expected to be available during runtime. This is most often used in declaration files (e.g., `.d.ts` files) to define types for external libraries or global variables that TypeScript doesn't directly know about.
 
 ### **Ambient Declarations**

@@ -1,3 +1,5 @@
+# Step 1: Install Dependencies & Run the Health Check
+
 Setting up the **React Compiler** requires a modern React build setup (such as **Vite**, **Next.js**, or a custom **Babel** pipeline) running **React 19**.
 
 Here is a complete, step-by-step guide to installing, configuring, and verifying the compiler in your project.

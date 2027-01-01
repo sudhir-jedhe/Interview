@@ -1,3 +1,5 @@
+# Question 51: Why can defining a component inside another component accidentally reset stat
+
 ### Question 51: Why can defining a component inside another component accidentally reset state?
 
 - **Category:** Scenario | **Level:** Intermediate

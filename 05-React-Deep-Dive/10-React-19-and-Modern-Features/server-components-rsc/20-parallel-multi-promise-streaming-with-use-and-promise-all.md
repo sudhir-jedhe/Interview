@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 When streaming multiple asynchronous resources in React 19, combining **`Promise.all`** with **`use()`** allows you to initiate multiple data-fetching operations concurrently on the server and stream a single, synchronized result tuple to the client inside a `<Suspense>` boundary.
 
 This pattern is ideal when datasets are interdependent and displaying partial data would cause layout shifts or invalid intermediate UI states (e.g., side-by-side product comparisons, exchange rate conversions, or correlated analytics).

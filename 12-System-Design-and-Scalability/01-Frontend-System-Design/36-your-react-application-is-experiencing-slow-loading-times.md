@@ -1,3 +1,5 @@
+# Identify where the loading delay occurs
+
 When a React application experiences slow loading after deployment, I would follow a **measure → identify bottleneck → optimize → verify** approach rather than immediately changing the code.
 
 The issue could be related to JavaScript bundle size, network latency, server response time, CDN configuration, caching, API performance, or rendering.

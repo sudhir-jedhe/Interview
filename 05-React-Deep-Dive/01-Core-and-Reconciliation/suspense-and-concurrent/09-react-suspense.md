@@ -1,3 +1,5 @@
+# How Suspense Works Under the Hood
+
 **React Suspense** is a core React mechanism that lets components declaratively "wait" for something asynchronous—such as fetching data, loading code split bundles, or waiting for images—before rendering their UI.
 
 Instead of writing manual loading checks inside every component, Suspense lets you define a fallback UI at a higher level in your component tree.

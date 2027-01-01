@@ -1,3 +1,5 @@
+# Key Considerations
+
 To solve the problem where we need to create a `BetterChannel` that builds on top of `SomeChannel` and handles callbacks and replies with a better structure, we need to think about message ordering, delayed message handling, and ensuring reliability.
 
 ### Key Considerations

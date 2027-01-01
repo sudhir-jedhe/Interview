@@ -1,3 +1,5 @@
+# Core Data Sharing Patterns
+
 How do Micro Frontends share data?
 
 Micro Frontends aim to remain as decoupled as possible, but some level of state sharing is inevitable (like user authentication, shopping cart counts, or theme preferences).

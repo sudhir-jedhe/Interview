@@ -1,3 +1,5 @@
+# Request Handlers, Async Error Propagation & Double-Send Guards
+
 ### 45. Request Handlers, Async Error Propagation & Double-Send Guards
 
 **Deep Dive:**

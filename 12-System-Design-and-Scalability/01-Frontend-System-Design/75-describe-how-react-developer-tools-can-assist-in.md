@@ -1,3 +1,5 @@
+# Profiler – Identify unnecessary re-renders
+
 **React Developer Tools (React DevTools)** helps identify performance bottlenecks by showing which components are rendering, how often they render, and how much time they take to render.
 
 It provides two important features: **Components** and **Profiler**.

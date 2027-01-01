@@ -1,3 +1,5 @@
+# Step 1: Types & Server Action
+
 Combining **React 19’s `useOptimistic**`with**React Hook Form’s`useFieldArray\*\*` allows dynamic array modifications (adding, deleting, or updating line items) to render instantly on screen while a Server Action persists the changes asynchronously.
 
 Because `useFieldArray` maintains internal form state (for uncontrolled inputs and validation) and `useOptimistic` manages visual presentation during pending transitions, the optimal architecture uses:

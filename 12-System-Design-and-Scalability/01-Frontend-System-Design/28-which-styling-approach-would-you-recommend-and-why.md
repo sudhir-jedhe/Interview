@@ -1,3 +1,5 @@
+# Why choose CSS variables?
+
 For a large-scale React application where consistent theming is essential, I would recommend a **centralized design system using CSS variables (CSS custom properties), combined with CSS Modules or Styled Components depending on the project's requirements.**
 
 My preference would be to use **CSS variables with a centralized theme configuration** because they provide consistent styling, easy theme switching, good maintainability, and minimal runtime styling overhead.

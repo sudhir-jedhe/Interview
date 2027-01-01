@@ -1,3 +1,5 @@
+# Option 1: Using React Router (useSearchParams)
+
 ### Option 1: Using React Router (`useSearchParams`)
 
 This implementation integrates with React Router (v6/v7).

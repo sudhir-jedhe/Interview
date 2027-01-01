@@ -1,3 +1,5 @@
+# Configure environment variables
+
 In a React application, environment variables help manage configuration separately for **development, testing, staging, and production** without changing application code.
 
 For example, API URLs, feature flags, analytics keys, and other environment-specific settings can be configured independently.

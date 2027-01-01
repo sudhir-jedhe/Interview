@@ -1,3 +1,5 @@
+# Question 38: Why should you avoid storing redundant or derived data in React state?
+
 ### Question 38: Why should you avoid storing redundant or derived data in React state?
 
 - **Category:** Concept | **Level:** Intermediate

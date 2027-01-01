@@ -1,3 +1,5 @@
+# Question 96: What does the  component introduced in React 19.2 solve?
+
 ### Question 96: What does the `<Activity>` component introduced in React 19.2 solve?
 
 - **Category:** Concept | **Level:** Advanced

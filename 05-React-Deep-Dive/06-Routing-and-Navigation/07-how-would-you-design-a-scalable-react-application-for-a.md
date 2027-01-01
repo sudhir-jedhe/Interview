@@ -1,3 +1,5 @@
+# Architecture & Folder Structure: Feature-Sliced Modules
+
 Scaling a dashboard with 100+ pages requires optimizing three core pillars: **bundle delivery**, **codebase maintainability**, and **runtime performance**.
 
 ---

@@ -1,3 +1,5 @@
+# Summary Matrix
+
 In a React application—including Micro-Frontend (MFE) architectures—**sharing data and triggering actions** across components or isolated apps requires picking the right communication pattern based on how closely coupled the components are.
 
 Here are the primary strategies for sharing data and triggering actions in React, ranging from simple component trees to decoupled Micro-Frontends.

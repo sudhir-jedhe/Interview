@@ -1,3 +1,5 @@
+# Approach 2: Lightweight Shared Store (Zustand / Nano Stores)
+
 ### Approach 2: Lightweight Shared Store (Zustand / Nano Stores)
 
 If you want state to be framework-agnostic or avoid bidirectional remote dependencies (Host depending on Remote, and Remote depending on Host), share an external store package (like Zustand or Nano Stores) via the `shared` config.

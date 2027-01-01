@@ -1,3 +1,5 @@
+# Explanation of the Code Examples
+
 The **Singleton Design Pattern** ensures that a class has only one instance throughout the application and provides a global point of access to that instance. This is useful in scenarios where you need a single object to coordinate actions, like a configuration object, a database connection, or a logging system.
 
 ### **Explanation of the Code Examples**

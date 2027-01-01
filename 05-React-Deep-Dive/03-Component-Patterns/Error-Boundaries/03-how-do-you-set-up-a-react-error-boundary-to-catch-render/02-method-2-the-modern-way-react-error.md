@@ -1,3 +1,5 @@
+# Method 2: The Modern Way (react-error-boundary Library)
+
 ### Method 2: The Modern Way (`react-error-boundary` Library)
 
 Writing class components in modern React feels outdated. The widely adopted industry standard is using the `react-error-boundary` npm package, which provides a clean functional API and allows you to easily reset the error state.

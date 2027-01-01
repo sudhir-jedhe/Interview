@@ -1,3 +1,5 @@
+# How Should I Organize Design System Tokens Between
+
 A scalable design system maintains a strict **three-tier boundary**: Global tokens and Semantic tokens live in Tailwind v4's CSS `@theme`, while Component-specific permutations, structural logic, and state interactions belong exclusively inside component-level **CVA** definitions.
 
 ```text

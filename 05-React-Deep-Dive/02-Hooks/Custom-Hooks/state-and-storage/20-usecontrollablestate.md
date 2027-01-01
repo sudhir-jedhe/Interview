@@ -1,3 +1,5 @@
+# Interview Breakdown: Staff-Level Dropdown Component
+
 ### Interview Breakdown: Staff-Level Dropdown Component
 
 At a Staff Front End level, a prompt like *"Write a dropdown component"* is not an assessment of basic HTML/CSS or a simple `useState` toggle. It evaluates your ability to design robust, reusable design-system architecture, support dual-mode state patterns, and handle complex DOM and accessibility requirements.

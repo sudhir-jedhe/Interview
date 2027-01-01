@@ -1,3 +1,5 @@
+# dependencies vs devDependencies vs peerDependencies
+
 Top npm interview questions categorized by core concepts, dependency types, versioning rules, and build pipeline commands.
 
 ---

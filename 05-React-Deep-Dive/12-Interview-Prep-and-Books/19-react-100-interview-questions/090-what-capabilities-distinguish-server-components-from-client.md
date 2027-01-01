@@ -1,3 +1,5 @@
+# Question 90: What capabilities distinguish Server Components from Client Components?
+
 ### Question 90: What capabilities distinguish Server Components from Client Components?
 
 - **Category:** Comparison | **Level:** Advanced

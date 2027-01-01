@@ -1,3 +1,5 @@
+# The Anti-Pattern vs. The Pattern
+
 The **"children-as-props"** pattern avoids unnecessary re-renders through **reference equality** ($=== comparison$) of React Elements created in a parent scope, triggering React Fiber's default bailout mechanism without requiring `React.memo`.
 
 ---

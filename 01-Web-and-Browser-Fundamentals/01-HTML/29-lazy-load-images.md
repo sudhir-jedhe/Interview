@@ -1,3 +1,5 @@
+# Native HTML Lazy Loading (Recommended)
+
 Lazy loading images defers loading offscreen images until the user scrolls near them, dramatically cutting initial page weight, data usage, and First Contentful Paint (FCP).
 
 ---

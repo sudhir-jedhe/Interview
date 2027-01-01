@@ -1,3 +1,5 @@
+# Question 100: What does flushSync do, and why is it considered a last-resort React API?
+
 ### Question 100: What does `flushSync` do, and why is it considered a last-resort React API?
 
 - **Category:** Concept | **Level:** Advanced

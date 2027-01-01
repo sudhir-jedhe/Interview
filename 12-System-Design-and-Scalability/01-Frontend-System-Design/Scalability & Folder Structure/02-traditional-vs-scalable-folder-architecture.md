@@ -1,3 +1,5 @@
+# Traditional vs. Scalable Folder Architecture
+
 In front-end system design, scalability is defined by **how gracefully an application codebase handles growth in three dimensions**:
 
 1. **Feature Scale:** Adding new features without causing regression bugs or cognitive overload.

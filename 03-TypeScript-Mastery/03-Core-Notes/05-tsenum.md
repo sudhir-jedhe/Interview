@@ -1,3 +1,5 @@
+# When You Need Predictability
+
 String-based enums are useful when you need a more readable and predictable set of values that are not automatically incremented, as in the case with number-based enums. They can be a good choice when the values of the enum need to represent something meaningful or human-readable, such as status codes, categories, or configuration settings. Here are some key scenarios where string-based enums are particularly helpful:
 
 ### 1. **When You Need Predictability**

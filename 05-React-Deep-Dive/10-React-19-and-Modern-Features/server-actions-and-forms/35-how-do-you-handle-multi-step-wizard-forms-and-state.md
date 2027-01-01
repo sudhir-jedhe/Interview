@@ -1,3 +1,5 @@
+# Wizard State Schema and Server Action
+
 Handling multi-step wizard forms with React 19’s `useActionState` involves managing accumulated step data, validating inputs per step, and tracking the active step index within the action's returned state.
 
 You can persist the in-progress wizard state either via **Server Action State Accumulation** (passing accumulated fields via hidden inputs) or **Browser Storage Synchronization** (`sessionStorage`/`localStorage`).

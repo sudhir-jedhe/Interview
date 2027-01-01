@@ -1,3 +1,5 @@
+# Option 2: Vite (React, Vue, Svelte, or Vanilla)
+
 ### Option 2: Vite (React, Vue, Svelte, or Vanilla)
 
 1. **Install Tailwind CSS & Vite Plugin:**

@@ -148,7 +148,7 @@ const clonededError = structuredClone(error);
 console.log(clonededError instanceof Error);
 console.log(clonededError instanceof SyntaxError);
 
-````js
+```
 
 ### Step-by-Step Explanation:
 

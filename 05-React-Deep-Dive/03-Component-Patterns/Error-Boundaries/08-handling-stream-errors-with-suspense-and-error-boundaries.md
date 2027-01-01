@@ -1,3 +1,5 @@
+# The Dual Boundary Architecture
+
 When streaming data in React 19 (via Server Components, the Flight protocol, or `use(promise)`), **`<Suspense>` handles the loading phase, while `<ErrorBoundary>` catches stream rejections and runtime failures.**
 
 If a streamed Promise rejects after the initial HTML shell has already been sent to the browser, React captures the failure at the nearest enclosing Error Boundary without crashing the rest of the application.

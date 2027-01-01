@@ -1,3 +1,5 @@
+# The async Attribute (Independent Scripts)
+
 Loading JavaScript asynchronously prevents the script from blocking the HTML parser, significantly speeding up page load times. Depending on your use case, here are the most effective ways to do it.
 
 ---

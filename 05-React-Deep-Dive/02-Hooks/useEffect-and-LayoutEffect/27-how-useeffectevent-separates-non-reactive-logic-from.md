@@ -1,3 +1,5 @@
+# The Core Problem: Reactive vs. Non-Reactive Logic
+
 `useEffectEvent` is a specialized React hook designed to solve one of the most frustrating problems in React: **having to include values in a `useEffect` dependency array that you need to read, but which shouldn't trigger the effect to re-run.**
 
 It lets you extract **non-reactive logic** into a dedicated event function that always sees the latest props and state without being listed as a dependency.

@@ -1,3 +1,5 @@
+# Solution 2: Semantic HTML
+
 ### **Solution 2: Semantic HTML**
 
 Use semantic buttons and appropriate labels.

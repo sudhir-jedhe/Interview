@@ -1,3 +1,5 @@
+# Option 2: Framework-Agnostic (window.location & history.replaceState)
+
 ### Option 2: Framework-Agnostic (`window.location` & `history.replaceState`)
 
 If you are not using React Router (or are in standard React/Vite without routing libraries), use `window.history.replaceState` coupled with the `popstate` event:

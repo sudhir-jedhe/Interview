@@ -1,3 +1,5 @@
+# Solution 2: Ignore stale API responses
+
 ## **Solution 2: Ignore stale API responses**
 
 Another approach is to use a cleanup flag.

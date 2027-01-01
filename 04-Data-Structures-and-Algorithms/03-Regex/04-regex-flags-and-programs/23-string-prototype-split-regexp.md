@@ -1,3 +1,5 @@
+# String.prototype.split(regexp)
+
 ### 6. `String.prototype.split(regexp)`
 
 *Splits a String into an Array of substrings using a regular expression as the delimiter.*

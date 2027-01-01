@@ -186,3 +186,479 @@ function fetchWithInterceptors(url, options = {}) {
 5. **Retrying Failed Requests**: Automatically retry failed API requests due to network or server issues before alerting the user.
 
 By using interceptors, you can centralize the logic for requests and responses, making your API interactions more efficient and maintainable. This allows for better separation of concerns, ensuring that business logic and UI logic aren't coupled with repetitive network-related code.
+
+Your notes explain the basic concept correctly. However, there are several important details worth improving for **senior React developer interviews**, especially because we've already built a reusable Fetch API client with token refresh, retries, cancellation, and TanStack Query.
+
+Let's review the concept, correct some pitfalls, and implement a reusable interceptor architecture.
+
+# **1. What are API interceptors?**
+
+An interceptor is a middleware-like mechanism that executes logic around an HTTP request or response.
+
+There are two primary interception points:
+
+**React component**
+
+userApi.getTransactions()
+
+**Request interceptors**
+
+- Add authorization headers
+- Add correlation IDs
+- Configure request metadata
+- Log request timing
+
+**HTTP request → Server**
+
+**Response interceptors**
+
+- Normalize responses
+- Handle authentication errors
+- Transform errors
+- Record performance metrics
+
+**React component receives result**
+
+# **2. Axios vs Fetch interceptors**
+
+| Feature                 | Axios                            | Fetch                     |
+| ----------------------- | -------------------------------- | ------------------------- |
+| Request interceptors    | Built-in                         | Custom wrapper            |
+| Response interceptors   | Built-in                         | Custom wrapper            |
+| Request transformation  | Built-in                         | Manual                    |
+| Response transformation | Built-in                         | Manual                    |
+| HTTP error rejection    | Automatic for non-2xx by default | No                        |
+| Request cancellation    | AbortSignal                      | AbortSignal               |
+| Timeout                 | Configurable                     | AbortSignal required      |
+| Retry                   | Custom interceptor or library    | Custom wrapper            |
+| Interceptor removal     | `eject()`                        | Depends on wrapper design |
+
+**Important distinction:** Fetch does not reject its Promise for HTTP 400 or 500 responses. You must inspect `response.ok` or `response.status`.
+
+# **3. Axios request and response interceptors**
+
+First install Axios:
+
+```bash
+npm install axios
+```
+
+## **3.1 Create an Axios instance**
+
+Avoid attaching application-specific interceptors to the global Axios object. Create an instance so configuration and interceptors are isolated.
+
+`api/axios-client.ts`
+
+```typescript
+import axios from "axios";
+
+export const axiosClient = axios.create({
+  baseURL: "/api/v1",
+
+  timeout: 15_000,
+
+  headers: {
+    Accept: "application/json",
+  },
+
+  withCredentials: true,
+});
+```
+
+## **3.2 Request interceptor**
+
+```typescript
+import { axiosClient } from "./axios-client";
+
+axiosClient.interceptors.request.use(
+  (config) => {
+    const token = authManager.getAccessToken();
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    config.headers["X-Request-ID"] = crypto.randomUUID();
+
+    return config;
+  },
+
+  (error) => Promise.reject(error),
+);
+```
+
+Every request passing through this instance receives the configured headers.
+
+For an application using an HttpOnly refresh cookie, the refresh token itself should not be read by JavaScript. The short-lived access token can remain in memory.
+
+## **3.3 Response interceptor**
+
+```typescript
+axiosClient.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+
+  (error) => {
+    if (error.response?.status === 401) {
+      // Centralized authentication handling.
+      authManager.clearAuth();
+    }
+
+    return Promise.reject(error);
+  },
+);
+```
+
+A 401 does not always mean the user must immediately log out. For an expired access token, attempt one controlled refresh first. Clear the session if refresh fails.
+
+# **4. Important correction: Token refresh interceptor**
+
+A common interview question:
+
+**Your application makes 10 parallel API requests. All 10 receive 401. How do you prevent 10 token refresh requests?**
+
+Use the single-flight pattern.
+
+```typescript
+import type { AxiosError, InternalAxiosRequestConfig } from "axios";
+
+import { axiosClient } from "./axios-client";
+import { authManager } from "./auth-manager";
+
+interface RetryConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
+
+let refreshPromise: Promise<string> | null = null;
+
+axiosClient.interceptors.response.use(
+  (response) => response,
+
+  async (error: AxiosError) => {
+    const originalRequest = error.config as RetryConfig | undefined;
+
+    if (
+      error.response?.status !== 401 ||
+      !originalRequest ||
+      originalRequest._retry ||
+      originalRequest.url?.includes("/auth/refresh")
+    ) {
+      return Promise.reject(error);
+    }
+
+    originalRequest._retry = true;
+
+    try {
+      if (!refreshPromise) {
+        refreshPromise = authManager.refreshAccessToken().finally(() => {
+          refreshPromise = null;
+        });
+      }
+
+      const newToken = await refreshPromise;
+
+      originalRequest.headers.Authorization = `Bearer ${newToken}`;
+
+      return axiosClient(originalRequest);
+    } catch (refreshError) {
+      authManager.clearAuth();
+
+      return Promise.reject(refreshError);
+    }
+  },
+);
+```
+
+Senior interview concept
+
+**Single-flight token refresh**
+
+```plaintext
+Request A ── 401 ──┐
+Request B ── 401 ──┤
+Request C ── 401 ──┼── One refresh request
+Request D ── 401 ──┤
+Request E ── 401 ──┘
+                         |
+                         v
+                   New access token
+                         |
+             ┌───────────┼───────────┐
+             v           v           v
+          Retry A     Retry B     Retry C
+```
+
+This handles concurrent requests within one JavaScript runtime. Cross-tab refresh coordination and backend refresh-token rotation still require separate design.
+
+# **5. Implement Fetch interceptors using middleware**
+
+Since our existing application uses Fetch, we'll extend that architecture rather than replace it with Axios.
+
+The key idea is to define reusable request and response interceptor types.
+
+`api/interceptors.ts`
+
+```typescript
+export type RequestInterceptor = (
+  input: RequestInfo | URL,
+  init: RequestInit,
+) =>
+  | Promise<{
+      input: RequestInfo | URL;
+      init: RequestInit;
+    }>
+  | {
+      input: RequestInfo | URL;
+      init: RequestInit;
+    };
+
+export type ResponseInterceptor = (
+  response: Response,
+) => Promise<Response> | Response;
+
+export type ErrorInterceptor = (error: unknown) => Promise<unknown> | unknown;
+```
+
+## **5.1 Create the interceptor manager**
+
+`api/fetch-client.ts`
+
+```typescript
+import type {
+  RequestInterceptor,
+  ResponseInterceptor,
+  ErrorInterceptor,
+} from "./interceptors";
+
+export class FetchClient {
+  private requestInterceptors: RequestInterceptor[] = [];
+
+  private responseInterceptors: ResponseInterceptor[] = [];
+
+  private errorInterceptors: ErrorInterceptor[] = [];
+
+  useRequest(interceptor: RequestInterceptor) {
+    this.requestInterceptors.push(interceptor);
+
+    return () => {
+      this.requestInterceptors = this.requestInterceptors.filter(
+        (item) => item !== interceptor,
+      );
+    };
+  }
+
+  useResponse(interceptor: ResponseInterceptor) {
+    this.responseInterceptors.push(interceptor);
+
+    return () => {
+      this.responseInterceptors = this.responseInterceptors.filter(
+        (item) => item !== interceptor,
+      );
+    };
+  }
+
+  useError(interceptor: ErrorInterceptor) {
+    this.errorInterceptors.push(interceptor);
+
+    return () => {
+      this.errorInterceptors = this.errorInterceptors.filter(
+        (item) => item !== interceptor,
+      );
+    };
+  }
+
+  async request(
+    input: RequestInfo | URL,
+    init: RequestInit = {},
+  ): Promise<Response> {
+    try {
+      let currentInput = input;
+      let currentInit = init;
+
+      // Execute request interceptors in registration order.
+      for (const interceptor of this.requestInterceptors) {
+        const result = await interceptor(currentInput, currentInit);
+
+        currentInput = result.input;
+        currentInit = result.init;
+      }
+
+      let response = await fetch(currentInput, currentInit);
+
+      // Execute response interceptors in registration order.
+      for (const interceptor of this.responseInterceptors) {
+        response = await interceptor(response);
+      }
+
+      return response;
+    } catch (initialError) {
+      let error = initialError;
+
+      for (const interceptor of this.errorInterceptors) {
+        error = await interceptor(error);
+      }
+
+      throw error;
+    }
+  }
+}
+
+export const fetchClient = new FetchClient();
+```
+
+This is a teaching implementation of an interceptor pipeline. A production implementation should also define explicit handling for interceptor failures, cloned response bodies, typed errors, and aborts.
+
+## **5.2 Register request interceptors**
+
+```typescript
+import { fetchClient } from "./fetch-client";
+import { authManager } from "./auth-manager";
+
+fetchClient.useRequest(async (input, init) => {
+  const headers = new Headers(init.headers);
+
+  const token = authManager.getAccessToken();
+
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+
+  headers.set("X-Request-ID", crypto.randomUUID());
+
+  return {
+    input,
+    init: {
+      ...init,
+      headers,
+      credentials: "include",
+    },
+  };
+});
+```
+
+Using `Headers` is important because `RequestInit.headers` can be a `Headers` object, an array of tuples, or a plain object. Object spreading alone does not correctly handle all three forms.
+
+## **5.3 Register response interceptors**
+
+```typescript
+fetchClient.useResponse((response) => {
+  if (response.status === 401) {
+    console.warn("Authentication required");
+  }
+
+  return response;
+});
+```
+
+Remember: this only observes the response. The API client still needs to check `response.ok` and convert HTTP failures into typed errors.
+
+## **5.4 Register error interceptors**
+
+```typescript
+fetchClient.useError((error) => {
+  // Send sanitized diagnostics to monitoring.
+  console.error("API request failed", error);
+
+  return error;
+});
+```
+
+Never log access tokens, cookies, passwords, or sensitive financial payloads.
+
+# **6. Interceptors vs TanStack Query**
+
+This is particularly important for our financial transactions dashboard.
+
+Don't confuse HTTP interceptors with TanStack Query lifecycle callbacks.
+
+| Responsibility            | Best location           |
+| ------------------------- | ----------------------- |
+| Add authorization header  | API client interceptor  |
+| Add request ID            | API client interceptor  |
+| Refresh expired token     | API client              |
+| Parse HTTP response       | API client              |
+| Normalize HTTP errors     | API client              |
+| Retry GET query           | TanStack Query          |
+| Cache transaction pages   | TanStack Query          |
+| Invalidate transactions   | TanStack Query          |
+| Optimistic status update  | TanStack Query mutation |
+| Roll back failed update   | TanStack Query mutation |
+| Process WebSocket updates | WebSocket integration   |
+| Show error notification   | UI-level error handling |
+
+A useful principle:
+
+**Interceptors handle transport-level concerns. TanStack Query handles server-state concerns.**
+
+For example, don't put transaction cache invalidation inside a generic response interceptor. The interceptor shouldn't need to understand which business resource was updated.
+
+# **7. Common interceptor mistakes in interviews**
+
+| Mistake                                 | Better approach                                                          |
+| --------------------------------------- | ------------------------------------------------------------------------ |
+| Refresh token on every 401              | Single-flight refresh                                                    |
+| Infinite retry loop                     | `_retry` flag and bounded refresh                                        |
+| Retry every POST                        | Require idempotency                                                      |
+| Retry all HTTP errors                   | Retry only appropriate transient failures                                |
+| Log entire Axios config                 | Redact sensitive headers and payloads                                    |
+| Mutate global Axios defaults            | Use a configured instance                                                |
+| Parse every Fetch response as JSON      | Handle 204, text, JSON and malformed payloads                            |
+| Install interceptors repeatedly         | Register once and eject when necessary                                   |
+| Store long-lived tokens in localStorage | Prefer an HttpOnly refresh cookie and short-lived in-memory access token |
+| Put business logic in interceptors      | Keep business logic in API/domain layers                                 |
+
+One subtle issue with Fetch interceptors: a response body is a stream. If an interceptor calls `response.json()`, the calling API client cannot read the body again unless the response was cloned first. Prefer transforming the response in one well-defined parsing layer.
+
+# **8. Senior-level interview scenarios**
+
+**Interview practice**
+
+5/6 answered
+
+**1. Five API requests receive 401 simultaneously. How do you avoid multiple refresh requests?**
+
+Use a shared refresh Promise (single-flight). Every failed request awaits the same refresh operation, then retries at most once.
+
+Hide answer
+
+**2. An interceptor is registered every time a React component renders. What can happen?**
+
+The interceptor can execute multiple times per request, causing duplicated headers, logging, refresh attempts, or memory leaks. Register it once or clean it up.
+
+Hide answer
+
+**3. A response interceptor calls response.json(). The API client then calls response.json(). What happens?**
+
+The response body stream has already been consumed. The second read fails. Parse once or clone before consuming.
+
+Hide answer
+
+**4. Should every failed POST request be retried?**
+
+No. The operation may already have succeeded on the server. Retry only when the endpoint supports idempotency, using the same idempotency key.
+
+Hide answer
+
+**5. Should a 401 interceptor redirect immediately to login?**
+
+Not necessarily. Attempt one valid refresh first. If refresh fails, clear the session and let centralized application-level authentication handling navigate to login.
+
+Hide answer
+
+**6. Should a generic response interceptor invalidate the transaction cache?**
+
+Show answer
+
+## **9. Final interview summary**
+
+Remember this distinction:
+
+- **Request interceptor:** Runs before the HTTP request.
+- **Response interceptor:** Runs after the HTTP response arrives.
+- **Error interceptor:** Handles transport or processing errors.
+- **Axios:** Provides native request and response interceptor APIs.
+- **Fetch:** Requires a custom wrapper or middleware pipeline.
+- **TanStack Query:** Manages caching, query retries, optimistic updates, and invalidation independently.
+
+For your existing React architecture, I'd keep the Fetch API client and introduce a small interceptor pipeline rather than migrating to Axios solely to gain interceptors.

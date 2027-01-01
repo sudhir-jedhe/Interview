@@ -1,3 +1,5 @@
+# toString()
+
 ### 15. `toString()`
 
 *Returns a string representing the complete regular expression literal format (including delimiters and flags).*

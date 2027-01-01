@@ -1,3 +1,5 @@
+# The Custom Hook Implementation
+
 Here is a production-ready custom React hook, `useLazyBackground`, written in TypeScript. It uses `IntersectionObserver` to defer loading the image until the element approaches the viewport, preloads the image off-DOM, and handles smooth transitions, loading states, and error states.
 
 ---

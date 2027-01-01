@@ -1,3 +1,5 @@
+# Code Output: Stream .pipe() Scheduling, 'end' vs 'finish' Lifecycle
+
 ### 88. Code Output: Stream `.pipe()` Scheduling, `'end'` vs `'finish'` Lifecycle
 
 **Code:**

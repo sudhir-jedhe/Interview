@@ -1,3 +1,5 @@
+# Monorepo Directory Layout
+
 Setting up a **pnpm workspace monorepo** with Vite gives you an ultra-fast development environment using pnpm’s strict dependency resolution and Vite’s native ES Module server.
 
 Here is a step-by-step guide to building a production-ready monorepo containing:

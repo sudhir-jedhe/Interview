@@ -1,3 +1,5 @@
+# Option 2: Using Lightning CSS in Vite
+
 ### Option 2: Using Lightning CSS in Vite
 
 **Lightning CSS** (formerly Parcel CSS) is written in Rust. It replaces PostCSS, Autoprefixer, and CSS minifiers (like `esbuild` or `cssnano`) with a single tool that runs **over 100x faster**.

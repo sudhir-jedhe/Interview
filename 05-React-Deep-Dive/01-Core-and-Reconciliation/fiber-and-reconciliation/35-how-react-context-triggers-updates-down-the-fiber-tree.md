@@ -1,3 +1,5 @@
+# How Consumers Register (readContext / useContext)
+
 React Context updates do not rely on standard top-down prop passing. Instead, React uses a push-based tree traversal algorithm centered around **`propagateContextChange()`** and a linked list of dependencies on each Fiber (`fiber.dependencies`).
 
 This mechanism allows context changes to **bypass intermediate components** wrapped in `React.memo` or `shouldComponentUpdate`.

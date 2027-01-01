@@ -1,3 +1,5 @@
+# The Role of Testing Across the Engineering Lifecycle
+
 In Front-End System Design and modern web engineering, **testing is not merely a bug-hunting phase at the end of a sprint—it is a foundational architectural pillar**.
 
 As front-end applications have evolved from simple static layouts into distributed, stateful, highly interactive systems (micro-frontends, SSR/RSC streams, offline-first PWA architectures), a weak testing strategy leads to brittle codebases, continuous regression cycles, degraded Core Web Vitals, and severe production failures.

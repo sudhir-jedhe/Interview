@@ -1,3 +1,5 @@
+# Step-by-Step Upgrade Workflow
+
 Upgrading React—whether moving between major versions (such as **React 17 $\rightarrow$ React 18** or **React 18 $\rightarrow$ React 19**) or minor releases—requires a structured approach to prevent breaking changes, runtime errors, or build failures.
 
 Below is a step-by-step upgrade guide, followed by key changes required for major React releases.

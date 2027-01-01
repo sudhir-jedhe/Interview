@@ -1,3 +1,5 @@
+# Approach 1: Debouncing using setTimeout
+
 ### **Approach 1: Debouncing using setTimeout**
 
 ```js

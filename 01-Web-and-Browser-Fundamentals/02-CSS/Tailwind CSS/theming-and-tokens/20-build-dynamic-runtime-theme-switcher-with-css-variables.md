@@ -1,3 +1,5 @@
+# Complete @theme Variable Namespace Reference
+
 In Tailwind CSS v4, the `@theme` directive maps specific CSS variable prefix namespaces directly to corresponding utility classes, modifiers, and design tokens.
 
 ---

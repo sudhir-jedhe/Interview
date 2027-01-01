@@ -1,3 +1,5 @@
+# Question 28: What do the dependency array and cleanup function do in useEffect?
+
 ### Question 28: What do the dependency array and cleanup function do in `useEffect`?
 
 - **Category:** Concept | **Level:** Beginner

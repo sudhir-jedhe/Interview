@@ -1,3 +1,5 @@
+# Architectural Checklist for a Design System Component
+
 Design System Component i
 Designing a production-ready **Design System Component** in React requires balancing accessibility, reusability, customizability, and strict TypeScript safety.
 

@@ -1,72 +1,226 @@
-# Custom .includes() Implementation:
+Your `customIncludes()` implementation is a good starting point. It correctly handles `NaN` and negative `fromIndex` values for ordinary arrays.
 
-You've implemented a custom version of the `.includes()` method for arrays, named `customIncludes`, which behaves similarly to the native `.includes()` method. Here's a breakdown of the implementation and its usage, followed by an explanation of the example cases:
+However, there are some important differences between your implementation and native `Array.prototype.includes()` that are worth understanding for JavaScript interviews.
 
-### 1. **Custom `.includes()` Implementation:**
+# **1. Important correction: SameValueZero**
+
+Native `includes()` uses **SameValueZero** equality, not `===`.
+
+SameValueZero behaves as follows:
+
+| Comparison            | Result  |
+| --------------------- | ------- |
+| `NaN` and `NaN`       | `true`  |
+| `+0` and `-0`         | `true`  |
+| `1` and `"1"`         | `false` |
+| `{}` and another `{}` | `false` |
+| Same object reference | `true`  |
+
+Your implementation handles `NaN` separately, which is correct for these cases.
+
+You can simplify the comparison using `Object.is()` with a special consideration: `Object.is(+0, -0)` is false, whereas SameValueZero considers them equal.
+
+# **2. Improved customIncludes implementation**
 
 ```javascript
-Array.prototype.customIncludes = function (searchElement, fromIndex = 0) {
-  const length = this.length;
+function customIncludes(searchElement, fromIndex = 0) {
+  if (this == null) {
+    throw new TypeError("Invalid receiver");
+  }
 
-  // Handle negative indices
-  let startIndex = fromIndex >= 0 ? fromIndex : Math.max(0, length + fromIndex);
+  const obj = Object(this);
+  const length = Math.min(
+    Math.max(Math.trunc(Number(obj.length)) || 0, 0),
+    Number.MAX_SAFE_INTEGER,
+  );
+
+  if (length === 0) return false;
+
+  const number = Number(fromIndex);
+
+  let startIndex;
+
+  if (Number.isNaN(number)) {
+    startIndex = 0;
+  } else if (number === Infinity) {
+    return false;
+  } else if (number === -Infinity) {
+    startIndex = 0;
+  } else {
+    const integer = Math.trunc(number);
+    startIndex = integer >= 0 ? integer : Math.max(length + integer, 0);
+  }
 
   for (let i = startIndex; i < length; i++) {
+    const value = obj[i];
+
     if (
-      this[i] === searchElement ||
-      (Number.isNaN(this[i]) && Number.isNaN(searchElement))
+      value === searchElement ||
+      (Number.isNaN(value) && Number.isNaN(searchElement))
     ) {
       return true;
     }
   }
 
   return false;
-};
+}
 ```
 
-### Explanation of the Custom `.includes()` Method
+This is a practical approximation of the native behavior, not a fully spec-compliant polyfill. In particular, exact `ToLength` and `ToIntegerOrInfinity` conversions have additional coercion requirements.
 
-- **`searchElement`**: The element we are searching for in the array.
-- **`fromIndex`**: The index at which to start the search (default is `0`).
-- **Handling Negative Indices**: If `fromIndex` is negative, we calculate the correct starting index by adding it to the length of the array. This is similar to how negative indices work in other languages.
-- **Looping through the Array**: We iterate through the array starting from `startIndex`, and check if the element at index `i` is equal to `searchElement`.
-  - We use `===` to compare elements normally.
-  - Special handling is done for `NaN` values because `NaN` is not equal to itself in JavaScript, so we explicitly check if both elements are `NaN` using `Number.isNaN()`.
+# **3. Important edge cases**
 
-If the element is found, the method returns `true`. If the loop completes without finding the element, it returns `false`.
-
-### Example Usage
+### **A. Searching for NaN**
 
 ```javascript
-const numbers = [1, 2, 3, 4, 5];
+const arr = [1, 2, NaN, 4];
 
-console.log(numbers.customIncludes(3)); // Output: true
-console.log(numbers.customIncludes(6)); // Output: false
+console.log(arr.includes(NaN)); // true
 ```
 
-- **`numbers.customIncludes(3)`**: The element `3` is present in the array, so it returns `true`.
-- **`numbers.customIncludes(6)`**: The element `6` is not present, so it returns `false`.
+`NaN === NaN` is false, so a plain strict-equality comparison would fail.
 
-### 2. **Using Native `.includes()` with Strings:**
+### **B. Negative fromIndex**
 
 ```javascript
-const arr = ["Geeks", "for", "geeks", "Javascript", "HTML", "CSS"];
+const arr = [10, 20, 30, 40, 50];
 
-console.log(arr.includes("geeks")); // Output: true
-console.log(arr.includes("Javascript")); // Output: true
-console.log(arr.includes("CSS")); // Output: true
-console.log(arr.includes("React")); // Output: false
+console.log(arr.includes(30, -3)); // true
+console.log(arr.includes(20, -3)); // false
 ```
 
-- **`arr.includes("geeks")`**: Returns `true` because `"geeks"` exists as a string in the array (note that `.includes()` is case-sensitive).
-- **`arr.includes("Javascript")`**: Returns `true` because `"Javascript"` is present.
-- **`arr.includes("CSS")`**: Returns `true` because `"CSS"` is present.
-- **`arr.includes("React")`**: Returns `false` because `"React"` is not present in the array.
+Calculation:
 
-### Key Points
+```javascript
+length = 5;
+fromIndex = -3;
 
-- **Case Sensitivity**: The `.includes()` method (both native and custom) is case-sensitive, meaning `"geeks"` and `"Geeks"` are considered different values.
-- **NaN Handling**: Your custom implementation correctly handles `NaN` values, while the native `.includes()` method does not consider `NaN` equal to itself (e.g., `NaN === NaN` is `false`).
-- **Negative Indices**: Your custom method supports negative `fromIndex` values, which is a nice feature that behaves similarly to Python or other languages' array slicing.
+startIndex = Math.max(5 + -3, 0);
+// 2
+```
 
-Your custom `.includes()` is a great exercise in understanding the underlying behavior of the native `.includes()` and how to extend its functionality, especially with custom logic for edge cases like `NaN` and negative indices!
+Search starts at index 2.
+
+### **C. Positive fromIndex beyond array length**
+
+```javascript
+const arr = [1, 2, 3];
+
+console.log(arr.includes(2, 5)); // false
+```
+
+### **D. Empty array**
+
+```javascript
+console.log([].includes(undefined)); // false
+```
+
+### **E. Signed zero**
+
+```javascript
+console.log([+0].includes(-0)); // true
+```
+
+### **F. Sparse arrays**
+
+```javascript
+const arr = [10, , 30];
+
+console.log(arr.includes(undefined)); // true
+```
+
+Why?
+
+A hole is read as `undefined` when there is no inherited indexed property.
+
+**Important:** `includes()` does not skip holes.
+
+# **4. includes() vs indexOf() vs find()**
+
+| Feature            | includes()    | indexOf()               | find()                      |
+| ------------------ | ------------- | ----------------------- | --------------------------- |
+| Comparison         | SameValueZero | Strict equality         | Callback                    |
+| Returns            | Boolean       | Index or -1             | Element or undefined        |
+| Finds NaN          | Yes           | No                      | Yes, with suitable callback |
+| Visits holes       | Yes           | Skips absent properties | Yes                         |
+| Supports fromIndex | Yes           | Yes                     | No                          |
+
+Example:
+
+```javascript
+const arr = [1, 2, NaN, 4];
+
+console.log(arr.includes(NaN)); // true
+console.log(arr.indexOf(NaN)); // -1
+console.log(arr.find((x) => Number.isNaN(x))); // NaN
+```
+
+# **5. Proxy interview question**
+
+Consider:
+
+```javascript
+const arr = new Proxy([10, 20, 30], {
+  get(target, property, receiver) {
+    console.log("GET:", property);
+    return Reflect.get(target, property, receiver);
+  },
+
+  has(target, property) {
+    console.log("HAS:", property);
+    return Reflect.has(target, property);
+  },
+});
+
+console.log(arr.includes(20));
+```
+
+**Key observation:**
+
+- `includes()` performs property reads.
+- It does not perform an indexed `in` check.
+- Therefore, indexed `get` traps execute, but indexed `has` traps do not.
+
+# **6. Complexity**
+
+| Metric          | Complexity |
+| --------------- | ---------- |
+| Best case       | O(1)       |
+| Average case    | O(n)       |
+| Worst case      | O(n)       |
+| Auxiliary space | O(1)       |
+
+# **7. Interview practice questions**
+
+**Question 1**
+
+console.log([NaN].includes(NaN));\
+console.log([NaN].indexOf(NaN));
+
+Reveal answer
+
+**Question 2**
+
+const arr = [10, , 30];\
+console.log(arr.includes(undefined));
+
+Reveal answer
+
+**Question 3**
+
+console.log([10, 20, 30].includes(20, -2));
+
+Reveal answer
+
+**Question 4**
+
+console.log([+0].includes(-0));\
+console.log([{}].includes({}));
+
+Reveal answer
+
+**Senior interview takeaway:** Remember these three distinctions:
+
+1. `includes()` uses SameValueZero.
+2. `includes()` visits sparse-array holes.
+3. `includes()` is generic and can work with array-like objects, not just arrays.

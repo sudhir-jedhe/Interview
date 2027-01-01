@@ -1,3 +1,5 @@
+# Step 1: Types and Upload Contracts
+
 Managing multiple dynamic file uploads within a multi-step wizard requires tracking each file's upload lifecycle independently (progress percentage, S3 presigned URL generation, error/abort states) using `XMLHttpRequest` (or fetch streams), while syncing the confirmed file metadata into your form state for subsequent steps.
 
 ---

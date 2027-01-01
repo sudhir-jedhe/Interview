@@ -1,3 +1,5 @@
+# exec()
+
 ### 5. `exec()`
 
 *Executes a search in a string. Returns an Array with full match and capture groups, or `null` if no match.*

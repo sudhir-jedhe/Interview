@@ -1,3 +1,5 @@
+# Token Architecture (CSS Custom Properties)
+
 Supporting dark mode or multiple themes cleanly requires decoupling the theme tokens from the component render cycle using **CSS Custom Properties (Variables)**, managing the active preference (including OS-level sync and persistence), and preventing the notorious "Flash of Unstyled Content" (FOUC).
 
 ---

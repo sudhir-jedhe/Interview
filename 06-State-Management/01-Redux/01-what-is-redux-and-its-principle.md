@@ -1,3 +1,5 @@
+# Single Source of Truth
+
 Redux is a predictable state container for JavaScript apps, and it follows three core principles that ensure consistency and manageability in large applications. These principles help to enforce a unidirectional data flow, making it easier to understand, test, and debug your app's state.
 
 ### **1. Single Source of Truth**

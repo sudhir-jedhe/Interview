@@ -1,3 +1,5 @@
+# TypeScript Configuration
+
 Implementing type-safe error handling with `Error.cause` in TypeScript requires aligning your `tsconfig.json` compiler options, normalizing `unknown` caught values, and structuring generic error classes so domain metadata and nested causes remain strongly typed.
 
 ### 1. TypeScript Configuration

@@ -1,3 +1,5 @@
+# Method 1: CSS Grid (Recommended)
+
 ### Method 1: CSS Grid (Recommended)
 
 CSS Grid is ideal for explicit multi-column layouts because it handles equal-height cards and consistent spacing automatically.

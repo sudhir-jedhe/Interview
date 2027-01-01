@@ -1,3 +1,5 @@
+# Regular Expression for Password Validation
+
 The provided code is a comprehensive solution to validate and categorize password strength based on several criteria. Here's a breakdown and explanation of each part of the solution:
 
 ### **1. Regular Expression for Password Validation**

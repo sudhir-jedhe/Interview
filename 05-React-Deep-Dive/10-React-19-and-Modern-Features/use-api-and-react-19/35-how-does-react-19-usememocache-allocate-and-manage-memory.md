@@ -1,3 +1,5 @@
+# Where the Cache Lives on the Fiber
+
 In React 19, **`useMemoCache`** (often exposed by the compiler runtime as `_c` or `React.c`) is the internal runtime primitive that powers the React Compiler's fine-grained memoization.
 
 Unlike traditional hooks (`useState`, `useMemo`), which store values as individual nodes in a singly-linked list on the Fiber, `useMemoCache` allocates a **flat, fixed-size JavaScript array** stored directly on the Fiber node.

@@ -1,3 +1,5 @@
+# Web Application Security & Cryptography (Q1–Q62 & Code Challenges Q1–Q3)
+
 Here is the complete catalog of all 249 questions present across your interview preparation screenshots, organized chronologically by their respective technical domain:
 
 ---

@@ -1,3 +1,5 @@
+# Mathematics & Accessibility Engine
+
 Here is a complete, production-grade **Slider System built from scratch** in React and TypeScript with **zero external dependencies**.
 
 It handles every variant in your list: **continuous, discrete, fractional steps, custom marks, restricted snaps, multi-thumb ranges, push/minimum-distance constraints, dual text inputs, vertical orientation, removed/inverted tracks, non-linear/logarithmic math, and complete WAI-ARIA slider accessibility**.

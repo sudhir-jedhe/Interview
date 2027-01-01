@@ -1,3 +1,5 @@
+# Usepermission
+
 Here is a production-ready `usePermission` React hook that queries permission status (`granted`, `denied`, `prompt`) for browser features (such as `geolocation`, `camera`, `notifications`, `clipboard-read`, etc.) using the native `navigator.permissions` API.
 
 It listens for status updates when a user modifies permissions in their browser settings and handles compatibility gracefully.

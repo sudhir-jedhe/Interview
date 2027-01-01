@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `useResetState` matching your exact specification, following the official React pattern for [adjusting state based on previous props during render](https://www.google.com/search?q=https://react.dev/learn/you-might-not-need-an-effect%23adjusting-some-state-when-a-prop-changes) to avoid race conditions, layout flashes, and unnecessary `useEffect` cycles.
 
 ---

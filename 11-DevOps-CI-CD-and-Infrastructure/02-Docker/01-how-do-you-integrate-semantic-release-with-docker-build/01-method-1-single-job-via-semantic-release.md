@@ -1,3 +1,5 @@
+# Method 1: Single Job via @semantic-release/exec (Recommended)
+
 ### Method 1: Single Job via `@semantic-release/exec` (Recommended)
 
 This approach uses `@semantic-release/exec` to execute shell commands during the release lifecycle. If no release is necessary (e.g., only `docs:` or `chore:` commits), Docker build/push is skipped automatically.

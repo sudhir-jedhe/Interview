@@ -1,3 +1,5 @@
+# Approach 1: Use the web-vitals library
+
 ### **Approach 1: Use the web-vitals library**
 
 Install:

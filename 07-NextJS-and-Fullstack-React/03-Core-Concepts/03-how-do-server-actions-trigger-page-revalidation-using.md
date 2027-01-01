@@ -1,3 +1,5 @@
+# How the Single-Roundtrip Revalidation Cycle Works
+
 In Next.js (App Router), **Server Actions** mutate data on the server and trigger cache invalidation via **`revalidatePath`** or **`revalidateTag`**.
 
 When either function is called within a Server Action, Next.js clears the relevant entries in the server-side **Data Cache** and **Full Route Cache**, re-renders the affected React Server Components (RSC) on the server, and streams the updated RSC Flight payload back to the client in the **same network roundtrip**.

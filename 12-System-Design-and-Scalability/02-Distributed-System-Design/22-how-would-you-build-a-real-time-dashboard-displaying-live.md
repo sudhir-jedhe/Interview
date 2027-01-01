@@ -1,3 +1,5 @@
+# Architectural Strategy & Design Choices
+
 Building a real-time dashboard capable of handling high-frequency data updates requires an architecture that decouples **network ingestion** from **React’s rendering pipeline**. Pushing fast incoming messages directly into React state will lock the main thread, cause layout thrashing, and drop frame rates.
 
 Here is an architectural breakdown and code implementation for building a resilient real-time dashboard.

@@ -1,3 +1,5 @@
+# Build Your Own UI Library: A Step-by-Step Guide
+
 ### **Build Your Own UI Library: A Step-by-Step Guide**
 
 In this challenge, you'll build a simple, customizable UI component library from scratch. You'll create reusable components, ensure they're accessible and responsive, package your code for distribution, and publish it to npm. This project will enhance your skills in component development, modular code structuring, and package management.
@@ -545,8 +547,6 @@ import { Modal } from "my-ui-library";
 </Modal>;
 ```
 
-```
-
 ---
 
 ### **Conclusion**
@@ -581,4 +581,3 @@ As your project grows, scale easily with reusable components.
 
 𝗖𝗼𝗻𝗰𝗹𝘂𝘀𝗶𝗼𝗻
 Component libraries are essential tools in modern frontend development, ensuring 𝘀𝗽𝗲𝗲𝗱, 𝗰𝗼𝗻𝘀𝗶𝘀𝘁𝗲𝗻𝗰𝘆, and 𝘀𝗰𝗮𝗹𝗮𝗯𝗶𝗹𝗶𝘁𝘆 in your UI projects.
-```

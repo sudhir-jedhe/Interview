@@ -1,3 +1,5 @@
+# What Breaks in a Single State Object (useState({ ... }))
+
 Choosing between a single state object (`useState({ ... })`) and multiple individual state calls (`useState(...)`) in React depends on state co-location and update frequency. Both approaches have specific failure modes and edge cases that can break your application.
 
 Here is a breakdown of what breaks in each approach, why it happens, and how to prevent it.

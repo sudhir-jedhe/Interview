@@ -1,3 +1,5 @@
+# Project Layout
+
 Docker Compose orchestrates multi-container applications using a declarative YAML file. It configures shared networks, storage volumes, environment variables, and startup dependencies automatically.
 
 Here is how to run the Node.js application alongside both a PostgreSQL database and a Redis cache.

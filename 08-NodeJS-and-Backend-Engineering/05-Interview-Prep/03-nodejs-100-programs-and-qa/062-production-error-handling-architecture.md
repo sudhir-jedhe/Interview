@@ -1,3 +1,5 @@
+# Production Error Handling Architecture (Operational vs Programmer Errors)
+
 ### 62. Production Error Handling Architecture (Operational vs Programmer Errors)
 
 **Deep Dive:**

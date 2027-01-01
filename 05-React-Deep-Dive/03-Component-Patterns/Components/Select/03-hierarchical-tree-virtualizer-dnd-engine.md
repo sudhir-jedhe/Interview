@@ -1,3 +1,5 @@
+# Hierarchical Tree Virtualizer & DnD Engine
+
 Here is the complete zero-dependency implementation uniting all three advanced capabilities:
 
 1. **Virtualized Hierarchical Tree Engine**: Flattens visible (non-collapsed) nested nodes into a 1D windowed array with variable indent depth, handling 10,000+ deep nodes at 60 FPS.

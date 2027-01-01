@@ -1,3 +1,5 @@
+# Searchable Tree Component (SearchableTree.jsx)
+
 A complete, searchable **Tree View (File/Folder Explorer)** in React featuring recursive rendering, text-search highlighting, auto-expanding ancestor folders when matches are found, and item selection.
 
 ---

@@ -1,3 +1,5 @@
+# The Fiber Data Structure
+
 React Fiber is React's core reconciliation engine. It breaks rendering down into an incremental, interruptible unit-of-work pipeline using a singly-linked tree of **Fiber nodes** and a **Double Buffering** strategy.
 
 ---

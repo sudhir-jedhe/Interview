@@ -1,3 +1,5 @@
+# Optimizing Largest Contentful Paint (LCP)
+
 Optimizing Core Web Vitals in a production React application requires addressing the complete delivery and execution lifecycle: network delivery, HTML parsing, JavaScript hydration, and UI rendering.
 
 ---

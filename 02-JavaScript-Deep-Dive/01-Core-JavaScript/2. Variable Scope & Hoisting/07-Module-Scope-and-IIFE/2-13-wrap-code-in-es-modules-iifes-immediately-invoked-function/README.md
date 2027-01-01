@@ -7,4 +7,4 @@
 - [00-intro-preamble.md](00-intro-preamble.md)
 - [01-2-13-wrap-code-in-es-modules-iifes-or-scoped.md](01-2-13-wrap-code-in-es-modules-iifes-or-scoped.md)
 - [02-2-14-javascript-module-pattern-revealing-module.md](02-2-14-javascript-module-pattern-revealing-module.md)
-- [03-1.md](03-1.md)
+- [03-1.md](03-how-are-private-variables-different-from-public.md)

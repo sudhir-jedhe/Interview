@@ -1,3 +1,5 @@
+# Option 1: Pointer Events (Modern & Best)
+
 ## Option 1: Pointer Events (Modern & Best)
 
 `pointerdown`, `pointermove`, and `pointerup` work for:

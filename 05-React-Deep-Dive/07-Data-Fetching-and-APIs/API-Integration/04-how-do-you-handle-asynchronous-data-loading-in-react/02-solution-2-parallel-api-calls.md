@@ -1,3 +1,5 @@
+# Solution 2: Parallel API calls
+
 ### **Solution 2: Parallel API calls**
 
 If independent APIs are required, use `Promise.allSettled()` so one failed widget doesn't prevent other widgets from displaying.

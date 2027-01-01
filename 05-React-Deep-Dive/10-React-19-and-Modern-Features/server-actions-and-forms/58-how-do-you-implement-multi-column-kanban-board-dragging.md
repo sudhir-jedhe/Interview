@@ -1,3 +1,5 @@
+# Step 1: Types & Multi-Column Reorder Action
+
 Implementing a multi-column Kanban board with cross-list drag-and-drop requires managing two dimensions of movement:
 
 1. **Intra-column reordering:** Changing the vertical rank/order within the same status column.

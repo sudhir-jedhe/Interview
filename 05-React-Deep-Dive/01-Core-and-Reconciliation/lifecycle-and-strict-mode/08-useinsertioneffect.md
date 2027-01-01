@@ -1,3 +1,5 @@
+# Reference
+
 **`useInsertionEffect`** is a highly specialized React Hook introduced in React 18. It is designed **exclusively for CSS-in-JS library authors**.
 
 If you are building a standard React application, you should almost certainly use `useEffect` or `useLayoutEffect`.

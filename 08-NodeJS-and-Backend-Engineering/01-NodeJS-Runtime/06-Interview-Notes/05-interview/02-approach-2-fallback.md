@@ -1,3 +1,5 @@
+# Approach 2: Fallback
+
 ### **Approach 2: Fallback**
 
 If notifications fail, the transaction should not necessarily fail.

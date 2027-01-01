@@ -1,3 +1,5 @@
+# Approach 1: Local React state
+
 ### **Approach 1: Local React state**
 
 ```typescript

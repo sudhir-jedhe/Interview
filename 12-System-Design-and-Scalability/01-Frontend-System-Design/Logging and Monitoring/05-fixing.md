@@ -1,3 +1,5 @@
+# The Incident Response Lifecycle for Front-End Systems
+
 In **Front-End System Design**, detecting an issue through telemetry and alerting is only half the battle. Resolving the anomaly requires a structured **Triage $\rightarrow$ Isolation $\rightarrow$ Remediation $\rightarrow$ Prevention** strategy to fix the root cause without introducing new regressions.
 
 Here is the comprehensive strategy and best-practice playbook for addressing issues and anomalies detected through front-end monitoring.

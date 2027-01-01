@@ -1,3 +1,5 @@
+# React Core & State Mechanics
+
 Here is an architectural, in-depth breakdown answering all 45 fundamental React, Web Performance, Browser Internals, and Rendering Engine questions, complete with code examples.
 
 ---

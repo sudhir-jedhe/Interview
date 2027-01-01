@@ -1,3 +1,5 @@
+# Reference
+
 **`renderToString`** is a classic React Server-Side Rendering (SSR) API. It takes a React component tree and synchronously renders it into a static HTML string.
 
 While it was the standard way to do SSR in older versions of React, it is now considered a legacy approach for full applications because it **does not support streaming** or `<Suspense>`. However, it is still used in specific scenarios like generating static emails or simple static sites.

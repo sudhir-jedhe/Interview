@@ -1,3 +1,5 @@
+# Cryptographic Action IDs & Endpoint Obfuscation
+
 In React Server Components and frameworks like Next.js, **Server Actions** are public HTTP endpoints exposed by the server.
 
 Because any client can invoke these endpoints directly via `POST` requests, React and modern RSC runtimes enforce a multi-layered security model based on **cryptographic action IDs**, **encrypted bound closures**, and **strict Same-Origin CSRF defenses**.

@@ -1,3 +1,5 @@
+# Detecting iOS Devices (iPhone, iPad, iPod)
+
 The code you've provided demonstrates multiple ways to detect device types (iOS, Android) and browsers (Chrome, Firefox, Safari, IE, Opera) using JavaScript. Below is an explanation of each section and how it works:
 
 ### 1. **Detecting iOS Devices (iPhone, iPad, iPod)**

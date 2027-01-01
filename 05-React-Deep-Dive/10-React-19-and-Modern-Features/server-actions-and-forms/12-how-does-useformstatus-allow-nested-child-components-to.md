@@ -1,3 +1,5 @@
+# The Problem It Solves: Prop Drilling Form State
+
 In React 19, **`useFormStatus`** is a specialized hook from `react-dom` that allows deeply nested child components to access the submission status, data, and HTTP method of their parent `<form>` **without prop drilling or custom Context providers**.
 
 It acts like an implicit React Context subscription created automatically by any `<form action={...}>`.

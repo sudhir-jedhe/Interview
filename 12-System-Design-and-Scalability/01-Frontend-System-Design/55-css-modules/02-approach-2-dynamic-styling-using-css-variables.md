@@ -1,3 +1,5 @@
+# Approach 2: Dynamic styling using CSS variables
+
 ### **Approach 2: Dynamic styling using CSS variables**
 
 ```js

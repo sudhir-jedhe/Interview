@@ -1,3 +1,5 @@
+# Why stream.pipeline() and Readable.compose() replace .pipe()
+
 ### 55. Why `stream.pipeline()` and `Readable.compose()` replace `.pipe()`
 
 **Deep Dive:**

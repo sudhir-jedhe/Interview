@@ -1,3 +1,5 @@
+# Immediate Mitigation (Emergency Response)
+
 When a CPU-intensive task runs on the main thread in Node.js, it blocks the single-threaded Event Loop. This prevents incoming network sockets, I/O callbacks, and other HTTP requests from being processed—causing latency to skyrocket across **all** API endpoints until the CPU task completes.
 
 Here is how to systematically solve this issue, structured into **Immediate Mitigation**, **Architectural Fixes**, and **System-Level Offloading**.

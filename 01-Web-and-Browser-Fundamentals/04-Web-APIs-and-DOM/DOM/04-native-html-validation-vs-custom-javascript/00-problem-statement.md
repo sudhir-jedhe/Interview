@@ -1,3 +1,5 @@
+# Native HTML Validation vs. Custom JavaScript
+
 JavaScript form validation ensures that user input meets specific criteria (e.g., non-empty fields, valid email formats, password strength) **before** sending data to a server.
 
 Validation should be handled at two levels:

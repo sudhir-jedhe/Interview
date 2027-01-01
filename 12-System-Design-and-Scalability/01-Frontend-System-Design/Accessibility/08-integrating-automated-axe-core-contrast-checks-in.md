@@ -1,3 +1,5 @@
+# Integrating Automated axe-core Contrast Checks in Playwright
+
 ## 1. Integrating Automated axe-core Contrast Checks in Playwright
 
 Playwright integrates with `axe-core` via the official `@axe-core/playwright` package. This allows you to perform automated audits—including color contrast checks—directly in end-to-end tests.

@@ -1,3 +1,5 @@
+# Why Use CSS Sprites? (Benefits)
+
 A **CSS Sprite** is a web performance optimization technique where multiple small images or icons (such as social media icons, buttons, or navigation markers) are combined into a **single large image (Sprite Sheet)** instead of being kept in separate files.
 
 Using CSS properties like `background-position`, `width`, and `height`, a specific portion of this single image is displayed on the webpage.

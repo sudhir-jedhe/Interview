@@ -1,3 +1,5 @@
+# Option 3: Custom events
+
 ### **Option 3: Custom events**
 
 ```typescript

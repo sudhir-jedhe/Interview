@@ -1,3 +1,5 @@
+# The Scoped Environment
+
 To add block statements, conditional branches (`if`/`else`), and loops (`while`), we need three coordinated updates:
 
 1. **Lexical Scoping in the Environment**: When entering a block `{ ... }`, instantiate a child `Environment` holding a reference to its `parent`. Identifiers resolve up the scope chain, but bindings created with `let`/`const` remain local to the block.

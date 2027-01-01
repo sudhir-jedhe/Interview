@@ -1,3 +1,5 @@
+# Problem
+
 To replace the **last occurrence** of a pattern in a string using JavaScript, the logic you're trying to implement is almost perfect! Let's walk through the solution step by step and clarify how this works.
 
 ### Problem

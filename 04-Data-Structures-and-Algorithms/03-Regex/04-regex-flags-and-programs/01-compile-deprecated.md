@@ -1,3 +1,5 @@
+# compile() (Deprecated)
+
 ### 1. `compile()` *(Deprecated)*
 
 *Recompiles a regular expression with a new pattern or flags. **Note:** Deprecated in JS standards; use `new RegExp()` instead.*

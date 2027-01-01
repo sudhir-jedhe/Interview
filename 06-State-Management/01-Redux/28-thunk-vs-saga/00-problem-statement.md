@@ -1,3 +1,5 @@
+# Redux-Thunk vs Redux-Saga
+
 ### **Redux-Thunk vs Redux-Saga**
 
 Both **redux-thunk** and **redux-saga** are middleware used to handle asynchronous actions in Redux, but they have different approaches and use cases. Let's break down the differences and primary features of each.

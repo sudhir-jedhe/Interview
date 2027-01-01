@@ -1,3 +1,5 @@
+# TypeScript vs JavaScript: Key Differences
+
 ### TypeScript vs JavaScript: Key Differences
 
 **TypeScript** and **JavaScript** are closely related, but they have key differences. TypeScript is a superset of JavaScript, which means it extends JavaScript with additional features. Here's a breakdown of the differences:

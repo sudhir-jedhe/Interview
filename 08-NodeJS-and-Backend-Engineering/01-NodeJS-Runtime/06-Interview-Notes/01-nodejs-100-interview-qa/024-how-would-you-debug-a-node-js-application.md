@@ -1,3 +1,5 @@
+# How would you debug a Node.js application?
+
 ### 24. How would you debug a Node.js application?
 
 1. **VS Code Debugger:** Set breakpoints visually using `.vscode/launch.json`.

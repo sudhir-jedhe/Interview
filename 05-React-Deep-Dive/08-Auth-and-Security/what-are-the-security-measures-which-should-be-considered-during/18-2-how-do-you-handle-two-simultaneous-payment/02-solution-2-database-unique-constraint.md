@@ -1,3 +1,5 @@
+# Solution 2: Database unique constraint
+
 ## **Solution 2: Database unique constraint**
 
 ```sql

@@ -1,3 +1,5 @@
+# Approach 1: Sequential Async/Await in a Single Effect (Native React)
+
 ## Approach 1: Sequential Async/Await in a Single Effect (Native React)
 
 If you are using plain React state (`useState` + `useEffect`) without third-party query libraries, **do not write nested `.then()` callbacks or separate dependent `useEffect` blocks.**

@@ -1,3 +1,5 @@
+# What is reducer in Redux and How It Works?
+
 ### **What is `reducer` in Redux and How It Works?**
 
 In Redux, a **reducer** is a **pure function** that specifies how the application's state should change in response to an **action**. Reducers are responsible for handling the actions dispatched to the Redux store and updating the state accordingly. They work by **receiving the current state** and an **action** as arguments, and then returning a **new state** based on the action's type and payload.

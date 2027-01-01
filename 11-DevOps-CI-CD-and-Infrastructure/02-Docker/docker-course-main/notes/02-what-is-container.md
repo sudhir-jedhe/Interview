@@ -1,3 +1,5 @@
+# How Containers Work Under the Hood
+
 A **Docker container** is a runnable, isolated runtime instance created from a Docker image.
 
 It packages the application code together with its runtime, system tools, libraries, and configurations, running as an isolated process directly on the host operating system's kernel.

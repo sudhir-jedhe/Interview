@@ -1,3 +1,5 @@
+# Lab vs. Field Testing Topology
+
 Lighthouse measures **synthetic lab conditions** under a clean, controlled profile, while field data (Real User Monitoring / CrUX) records **real-world human sessions across the 75th percentile ($p75$)**.
 
 Both numbers are accurate because Lighthouse and real users experience entirely different runtime environments, network realities, and navigation paths.

@@ -1,3 +1,5 @@
+# How Can I Update This Tokenizer To Record Line And Column
+
 To track source coordinates accurately, you need to monitor **newlines (`\n`)** as the cursor moves through the string.
 
 Because `matchAll` produces a `match.index` (the raw 0-based character offset) for every matched segment, you can incrementally compute line and column numbers by scanning through any text that occurred between the previous match and the current one.

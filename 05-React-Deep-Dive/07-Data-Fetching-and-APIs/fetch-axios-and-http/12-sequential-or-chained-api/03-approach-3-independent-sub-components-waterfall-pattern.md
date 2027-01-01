@@ -1,3 +1,5 @@
+# Approach 3: Independent Sub-components (Waterfall Pattern)
+
 ## Approach 3: Independent Sub-components (Waterfall Pattern)
 
 If each step in the chain renders its own sub-view, you can split the queries across individual child components. Each child component only mounts (or fetches) when its parent passes down the required ID.

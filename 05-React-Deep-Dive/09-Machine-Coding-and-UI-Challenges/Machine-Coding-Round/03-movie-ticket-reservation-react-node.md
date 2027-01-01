@@ -1,3 +1,5 @@
+# System Architecture & Workflow
+
 Here is a complete, production-ready MERN (MongoDB, Express, React, Node.js) **Movie Ticket Reservation Application** architecture and implementation guide.
 
 It covers seat map grid selection, real-time seat locking (to prevent two users from booking the same seat), role-based control (Users vs. Admins), and booking confirmation.

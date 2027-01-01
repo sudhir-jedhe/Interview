@@ -1,3 +1,5 @@
+# Component Code (TrafficLight.jsx)
+
 A complete, production-ready Traffic Light simulator in React with customizable timers, manual overrides, and accessible markup.
 
 ### 1. Component Code (`TrafficLight.jsx`)

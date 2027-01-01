@@ -1,3 +1,5 @@
+# System Design Taxonomy: The 4 Types of State
+
 In a front-end system design interview, candidates often make the mistake of picking a favorite state management tool (e.g., Redux) and applying it to everything. High-scoring candidates treat state management as an **architectural tradeoff exercise** centered on re-render performance, mental overhead, bundle size, and separation of concerns.
 
 Here is how to frame and deliver this topic in a system design interview.

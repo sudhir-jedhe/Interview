@@ -1,3 +1,5 @@
+# What's the difference between blocking and non-blocking code execution?
+
 ### 5. What's the difference between blocking and non-blocking code execution?
 
 * **Blocking (Synchronous):** The main JavaScript execution thread halts until the operation finishes. No other code, timer, or network request can execute during this time.

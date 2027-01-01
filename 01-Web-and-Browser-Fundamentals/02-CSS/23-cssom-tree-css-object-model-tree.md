@@ -1,3 +1,5 @@
+# What is CSSOM Tree?
+
 Yes! **CSSOM stands for CSS Object Model.**
 
 The **CSSOM Tree (CSS Object Model Tree)** is a browser-generated representation of CSS stylesheets. It contains the CSS rules and style information that the browser uses to calculate how HTML elements should look.

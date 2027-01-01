@@ -1,3 +1,5 @@
+# Option 2: Next.js Project
+
 ### Option 2: Next.js Project
 
 #### For a New Next.js Project (Fastest)

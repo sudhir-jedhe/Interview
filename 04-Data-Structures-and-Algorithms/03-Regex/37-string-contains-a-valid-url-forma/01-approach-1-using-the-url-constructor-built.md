@@ -1,3 +1,5 @@
+# Approach 1: Using the URL constructor (built-in JavaScript method)
+
 ### **Approach 1: Using the `URL` constructor (built-in JavaScript method)**
 
 ```javascript

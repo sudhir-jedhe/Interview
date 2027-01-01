@@ -1,3 +1,5 @@
+# Workflow Architecture
+
 For files exceeding 100MB up to several gigabytes/terabytes, a single presigned `PUT` URL is vulnerable to network drops and S3's 5GB single-PUT limit.
 
 The **direct-to-S3 Multipart Upload** pattern divides a large file into fixed-size chunks (e.g., 5MB–10MB), uploads multiple chunks in parallel directly from the browser to S3, and stitches them together once all parts succeed.

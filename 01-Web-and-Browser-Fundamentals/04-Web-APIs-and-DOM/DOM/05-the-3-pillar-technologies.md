@@ -1,3 +1,5 @@
+# The 3 Pillar Technologies
+
 Explain Shadow DOM, custom elements, and Web Components with code examples
 
 **Web Components** is a suite of three main W3C standard technologies—**Custom Elements**, **Shadow DOM**, and **HTML Templates**—that allow developers to create reusable, encapsulated, custom HTML tags that work across any web application without relying on third-party frameworks like React or Vue.

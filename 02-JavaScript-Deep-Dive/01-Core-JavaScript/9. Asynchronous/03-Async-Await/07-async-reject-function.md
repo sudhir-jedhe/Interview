@@ -169,10 +169,9 @@ asyncReject(testInputs, (num, callback) => {
 })
   .then(result => console.log("Rejected (odd) numbers:", result))
   .catch(error => console.error("Error:", error));
-  ```
+```
 
-  ```
-  I'll implement the async reject function and demonstrate its usage. Here's the implementation:
+I'll implement the async reject function and demonstrate its usage. Here's the implementation:
 
 ```javascript project="Async Reject" file="asyncReject.js"
 ...
@@ -211,5 +210,3 @@ This is because:
 I've also included an additional test case that rejects odd numbers to further demonstrate the function's behavior with a larger input set and different rejection criteria.
 
 This implementation correctly handles errors, maintains input order, processes inputs in parallel, and returns the rejected inputs as specified.
-
-  ```

@@ -1,3 +1,5 @@
+# Method 1: Persistence using SessionStorage
+
 ## Method 1: Persistence using `SessionStorage`
 
 This pattern synchronizes form data to `sessionStorage` in real-time as the user types using `useWatch` or `watch`, and initializes `useForm` with that stored state on mount.

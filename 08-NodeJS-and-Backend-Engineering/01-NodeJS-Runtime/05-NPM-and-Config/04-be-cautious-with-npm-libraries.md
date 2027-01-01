@@ -1,3 +1,5 @@
+# Be Cautious with NPM Libraries in Frontend Development
+
 ### Be Cautious with NPM Libraries in Frontend Development
 
 NPM libraries are an essential part of frontend development, offering convenience and speeding up development. However, they come with their own set of risks. Below are the key considerations for using npm libraries wisely:

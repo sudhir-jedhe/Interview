@@ -1,3 +1,5 @@
+# Why React Requires a Single Root Element
+
 In React, wrapping JSX in a `div` or another element is often done for structural reasons, but there are some important considerations and alternatives to understand. Let me explain this in detail:
 
 ### Why React Requires a Single Root Element

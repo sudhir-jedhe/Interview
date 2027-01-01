@@ -1,3 +1,5 @@
+# Pattern 1: Promise-Level Transparent Fallback Loader (Recommended)
+
 To implement a fallback strategy where a host loads a local fallback component if a remote Micro-Frontend (MFE) is unreachable, you can resolve the failure at two architectural tiers:
 
 1. **Promise-level Fallback Loader (Seamless):** Intercept the dynamic `import()` at the JavaScript module level. If the remote fetch throws or rejects after retries, return the local bundled fallback component transparently to `React.lazy`.

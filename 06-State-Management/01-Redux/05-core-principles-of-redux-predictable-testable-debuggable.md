@@ -1,3 +1,5 @@
+# Single Source of Truth
+
 Redux is built on three foundational architectural principles that directly guarantee applications remain **predictable**, **testable**, and **debuggable**.
 
 ---

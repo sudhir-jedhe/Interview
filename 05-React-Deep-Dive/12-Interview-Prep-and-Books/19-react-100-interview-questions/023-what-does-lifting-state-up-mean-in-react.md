@@ -1,3 +1,5 @@
+# Question 23: What does lifting state up mean in React?
+
 ### Question 23: What does lifting state up mean in React?
 
 - **Category:** Concept | **Level:** Beginner

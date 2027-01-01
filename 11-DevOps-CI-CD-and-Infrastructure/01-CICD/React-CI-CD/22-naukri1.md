@@ -1,3 +1,5 @@
+# Mentoring the Team (Scaling Standards Without Bottlenecks)
+
 How do you mentor team and use agile flow? How do you lead the full stack delivery with the CI/CD, code review, and automation to reduce the production bugs?
 
 In a **staff-level interview**, this question tests two things at once: **how you multiply other engineers** (mentorship + Agile execution) and **how you turn quality into a system** (CI/CD, code review, and automation) so production bugs drop sustainably rather than through heroics.

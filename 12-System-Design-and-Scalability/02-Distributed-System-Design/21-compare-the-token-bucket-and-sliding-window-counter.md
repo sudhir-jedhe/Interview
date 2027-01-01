@@ -1,3 +1,5 @@
+# Key Difference at a Glance
+
 Here is a detailed, side-by-side comparison of the **Token Bucket** and **Sliding Window Counter** algorithms—the two most popular choices for building production rate limiters in distributed systems.
 
 ---

@@ -1,3 +1,5 @@
+# Comparison Matrix
+
 Here are the primary ways to share data between sibling components in React, ranging from native primitives to specialized state managers.
 
 ---

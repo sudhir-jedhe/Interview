@@ -1,3 +1,5 @@
+# What is Code Splitting in React?
+
 ### 1. What is Code Splitting in React?
 
 **Code Splitting** is an optimization technique where your application's JavaScript bundle is split into smaller, independent chunks rather than shipping one massive JavaScript bundle to the browser on initial page load.

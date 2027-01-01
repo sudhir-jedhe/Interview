@@ -1,3 +1,5 @@
+# Flag Syntax
+
 Here is a breakdown of every JavaScript Regular Expression flag along with the syntax and **3 concrete examples** for each flag.
 
 ---

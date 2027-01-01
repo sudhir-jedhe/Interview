@@ -1,3 +1,5 @@
+# Step 1: Fluid Spacing Mathematical Formula
+
 In Tailwind CSS v4, defining custom spacing variables inside the `@theme` directive under the `--spacing-*` namespace automatically binds them across all spacing, padding, margin, gap, and dimension utilities without requiring manual configuration in JavaScript.
 
 ---

@@ -1,3 +1,5 @@
+# Core Philosophy
+
 Here is a structured overview of the concepts illustrated in the **PR Review Blind Spot** guide:
 
 ---

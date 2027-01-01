@@ -1,3 +1,5 @@
+# Module Caching Internals (require.cache & ESM Module Map)
+
 ### 36. Module Caching Internals (`require.cache` & ESM Module Map)
 
 **Deep Dive:**

@@ -1,3 +1,5 @@
+# Solution 2: Use shallowEqual
+
 ### **Solution 2: Use shallowEqual**
 
 ```javascript

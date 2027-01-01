@@ -1,3 +1,5 @@
+# GET Method (Retrieve Data)
+
 Sure! Below is an example of how you can use each of the HTTP methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`, and `TRACE`) in a **React** application. We'll use `axios` for making HTTP requests, but you can also use the native `fetch` API if you prefer.
 
 First, make sure to install `axios` if you haven't already:

@@ -1,3 +1,5 @@
+# Question 88: What is selective hydration, and how do Suspense boundaries help?
+
 ### Question 88: What is selective hydration, and how do `Suspense` boundaries help?
 
 - **Category:** Concept | **Level:** Advanced

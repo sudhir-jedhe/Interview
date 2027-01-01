@@ -1,3 +1,5 @@
+# The  Component
+
 To create an accessible, production-ready `<LazyImage/>` component backed by the shared observer pattern, you must balance performance with accessibility fundamentals:
 
 1. **Avoid Layout Shifts (CLS):** Reserve layout space using explicit `width`/`height` or CSS `aspect-ratio` before the image loads.

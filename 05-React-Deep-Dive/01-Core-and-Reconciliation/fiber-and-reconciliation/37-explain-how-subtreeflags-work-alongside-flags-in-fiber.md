@@ -1,3 +1,5 @@
+# The Problem: The Commit Phase Traversal Bottleneck
+
 While individual **`flags`** tell React what work needs to be executed on a *specific* Fiber node during the Commit Phase, **`subtreeFlags`** tell React whether **any descendant Fiber node** inside that component's subtree has pending work.
 
 Together, `flags` and `subtreeFlags` allow React to skip entire un-mutated subtrees in $O(1)$ time during the Commit Phase traversal, preventing unnecessary top-down tree walks.

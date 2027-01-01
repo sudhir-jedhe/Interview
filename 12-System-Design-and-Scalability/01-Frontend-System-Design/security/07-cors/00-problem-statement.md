@@ -1,3 +1,5 @@
+# How CORS is Validated in Front-End System Design
+
 **Cross-Origin Resource Sharing (CORS)** is a browser security mechanism that uses HTTP headers to determine whether a web application running at one origin (e.g., `[https://app.mydomain.com](https://app.mydomain.com)`) is allowed to request and read restricted resources hosted on a different origin (e.g., `[https://api.partnerdomain.com](https://api.partnerdomain.com)`).
 
 An **origin** is defined by the combination of **Protocol (Scheme) + Domain (Host) + Port**. If any of these three elements differ between the requesting page and the target API, the request is considered **Cross-Origin**.

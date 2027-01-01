@@ -1,3 +1,5 @@
+# Solution 2: Use memoization where appropriate
+
 ### **Solution 2: Use memoization where appropriate**
 
 ```javascript

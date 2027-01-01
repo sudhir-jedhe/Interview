@@ -1,3 +1,5 @@
+# Production Execution Pipeline
+
 In a real browser and production environment, a React application is **compiled, bundled, and served as static/streaming assets** that hydrate (or mount) onto the DOM, execute against real network/runtime constraints, and depend on infrastructure (CDN, reverse proxy/BFF, CSP, observability) for correctness and speed.
 
 Unlike local dev servers (`vite`/`next dev` with unminified bundles, HMR, and verbose error overlays), production optimizes for **small payloads, deterministic caching, security boundaries, and Core Web Vitals**.

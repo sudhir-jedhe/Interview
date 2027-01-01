@@ -1,3 +1,5 @@
+# 1️⃣ Data Fetching
+
 `useEffect` is a React Hook that allows you to perform side effects in functional components. It runs after the render cycle and can be used for a variety of scenarios such as data fetching, event listeners, subscriptions, and more. Below are several use cases of `useEffect` in different scenarios:
 
 ---

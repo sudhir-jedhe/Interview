@@ -1,3 +1,5 @@
+# Method 2: Preload CSS
+
 #### Method 2: **Preload CSS**
 
 Use `<link rel="preload">` to preload your CSS file. This allows the browser to fetch the CSS in parallel with other resources like HTML and images:

@@ -1,3 +1,5 @@
+# Implementation (Modern useEffectEvent — React 19.2+)
+
 `useIntervalWhen` is a custom React hook that runs a `callback` repeatedly at a given `delay` only while a boolean `when` condition is `true`. When `when` flips to `false`, the interval pauses automatically and clears its timer; when `when` flips back to `true`, it resumes cleanly—giving you full declarative start, pause, and resume control.
 
 ### Implementation (Modern `useEffectEvent` — React 19.2+)

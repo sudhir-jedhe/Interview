@@ -1,3 +1,5 @@
+# Code Explanation
+
 The code snippet you've provided sets up an event listener for the `beforeunload` event, which is triggered when the user is about to navigate away from the page (e.g., by closing the browser tab, refreshing the page, or navigating to another page).
 
 Here's a breakdown of how the code works:

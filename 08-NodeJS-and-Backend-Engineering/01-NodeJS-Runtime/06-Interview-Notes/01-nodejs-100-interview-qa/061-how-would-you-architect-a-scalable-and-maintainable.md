@@ -1,3 +1,5 @@
+# How would you architect a scalable and maintainable Node.js application?
+
 ### 61. How would you architect a scalable and maintainable Node.js application?
 
 Use **Clean Architecture** or **Hexagonal Architecture** principles:

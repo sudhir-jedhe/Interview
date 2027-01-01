@@ -1,3 +1,5 @@
+# Step 1: Define Schemas & Server Action
+
 When an optimistic update fails in Next.js, the UI automatically rolls back via `useOptimistic`. Showing an interactive **Retry Toast** allows the user to re-trigger the failed mutation without re-typing their inputs or losing context.
 
 The standard pattern pairs **`useOptimistic`**, a lightweight toast library (like `sonner`), and a **reusable action dispatcher** that encapsulates the payload for re-execution.

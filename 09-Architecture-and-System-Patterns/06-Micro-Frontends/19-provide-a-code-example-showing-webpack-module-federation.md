@@ -1,3 +1,5 @@
+# Application Architecture
+
 Here is a complete, working code example demonstrating a **Host App** and a **Remote MFE** (Micro Frontend) built with React and Webpack 5 Module Federation.
 
 ---

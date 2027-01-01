@@ -1,3 +1,5 @@
+# Step 1: Configure Playwright for Blob Reporting in CI
+
 Playwright has native support for **test sharding** via the `--shard=x/y` CLI argument.
 
 To execute tests across 4 parallel jobs and combine the results into a single unified HTML report, use a GitHub Actions **matrix strategy** for the test workers followed by a **merge-reports** job.

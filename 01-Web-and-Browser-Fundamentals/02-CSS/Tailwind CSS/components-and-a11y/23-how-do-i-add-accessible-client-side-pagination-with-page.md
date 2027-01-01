@@ -1,3 +1,5 @@
+# Step 1: Install Icons
+
 To add accessible client-side pagination with page size controls and direct jump-to-page navigation to the adaptive table, you need to manage page slice boundaries, clamp boundary conditions on filter/search mutations, and configure ARIA navigation landmarks (`<nav aria-label="Pagination Navigation">`), live regions, and `aria-current="page"` indicators.
 
 ---

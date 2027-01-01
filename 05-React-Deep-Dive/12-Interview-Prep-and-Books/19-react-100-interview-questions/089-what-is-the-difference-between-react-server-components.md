@@ -1,3 +1,5 @@
+# Question 89: What is the difference between React Server Components and traditional server
+
 ### Question 89: What is the difference between React Server Components and traditional server-side rendering?
 
 - **Category:** Comparison | **Level:** Advanced

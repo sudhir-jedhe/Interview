@@ -1,3 +1,5 @@
+# String.prototype.match(regexp)
+
 ### 1. `String.prototype.match(regexp)`
 
 *Retrieves matched elements as an Array. Without `/g`, returns detailed match data; with `/g`, returns an array of all matched strings.*

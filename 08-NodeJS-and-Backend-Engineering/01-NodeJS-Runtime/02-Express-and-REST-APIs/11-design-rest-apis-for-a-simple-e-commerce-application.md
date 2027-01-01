@@ -1,3 +1,5 @@
+# Folder Structure
+
 Here is a complete, production-ready REST API implementation for an E-Commerce application built with **Node.js, Express, and MongoDB (Mongoose)**, including password hashing (bcrypt) and JWT authentication middleware.
 
 ---

@@ -1,3 +1,5 @@
+# Implementation
+
 To add comment support, you need two things:
 
 1. **Regular expression patterns** placed before the operator rule so `//` and `/*` aren't split into `/` and `*`:

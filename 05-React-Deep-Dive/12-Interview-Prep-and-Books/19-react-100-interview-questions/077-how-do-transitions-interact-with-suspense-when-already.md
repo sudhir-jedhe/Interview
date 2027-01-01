@@ -1,3 +1,5 @@
+# Question 77: How do Transitions interact with Suspense when already visible content suspen
+
 ### Question 77: How do Transitions interact with `Suspense` when already visible content suspends again?
 
 - **Category:** Concept | **Level:** Advanced

@@ -1,3 +1,5 @@
+# Method 1: Async CSS Loading
+
 #### Method 1: **Async CSS Loading**
 
 Use JavaScript to load CSS asynchronously:

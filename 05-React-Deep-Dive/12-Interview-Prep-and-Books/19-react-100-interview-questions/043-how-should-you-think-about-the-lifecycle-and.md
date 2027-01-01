@@ -1,3 +1,5 @@
+# Question 43: How should you think about the lifecycle and cleanup of a React Effect?
+
 ### Question 43: How should you think about the lifecycle and cleanup of a React Effect?
 
 - **Category:** Concept | **Level:** Intermediate

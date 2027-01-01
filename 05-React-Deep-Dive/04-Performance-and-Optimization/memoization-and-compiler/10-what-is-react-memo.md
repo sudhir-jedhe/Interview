@@ -1,3 +1,5 @@
+# What Is React Memo
+
 What is React.memo()?
 • How does shallow comparison work?
 • What types of values are compared?

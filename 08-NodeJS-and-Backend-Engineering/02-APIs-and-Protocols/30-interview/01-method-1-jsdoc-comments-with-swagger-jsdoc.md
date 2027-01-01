@@ -1,3 +1,5 @@
+# Method 1: JSDoc Comments with swagger-jsdoc and swagger-ui-express
+
 ### Method 1: JSDoc Comments with `swagger-jsdoc` and `swagger-ui-express`
 
 This approach scans your route files for OpenAPI YAML blocks written inside JSDoc comments (`/** @openapi ... */`) and serves Swagger UI.

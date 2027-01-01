@@ -1,3 +1,5 @@
+# Checking if an element has a specific class (contains)
+
 The code you provided outlines some of the basic operations you can perform using the `classList` property in JavaScript to manipulate CSS classes of HTML elements.
 
 Here's a quick summary of each part of the code:

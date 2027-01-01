@@ -1,3 +1,5 @@
+# Question 34: When should you use the functional form of a React state setter?
+
 ### Question 34: When should you use the functional form of a React state setter?
 
 - **Category:** Practical | **Level:** Intermediate

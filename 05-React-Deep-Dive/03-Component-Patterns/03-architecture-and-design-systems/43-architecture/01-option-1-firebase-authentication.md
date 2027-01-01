@@ -1,3 +1,5 @@
+# Option 1: Firebase Authentication
+
 #### **Option 1: Firebase Authentication**
 
 1. Install Firebase SDK:

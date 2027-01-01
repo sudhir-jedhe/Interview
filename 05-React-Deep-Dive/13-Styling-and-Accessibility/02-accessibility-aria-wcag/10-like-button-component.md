@@ -1,3 +1,5 @@
+# Implementation
+
 An interactive, accessible React Like Button component with toggle animation, live counter, and optimistic updates.
 
 ---

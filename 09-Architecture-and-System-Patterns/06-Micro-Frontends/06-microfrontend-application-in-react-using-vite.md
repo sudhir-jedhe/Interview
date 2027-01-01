@@ -1,3 +1,5 @@
+# Project Structure (Monorepo setup using pnpm/npm workspaces)
+
 Building a **Micro-Frontend (MFE)** architecture in React using **Vite** leverages Native ES Modules (ESM) to deliver fast development startup times, instant Hot Module Replacement (HMR), and efficient production builds via Rollup.
 
 The standard way to implement Module Federation in Vite is using the **`@module-federation/vite`** plugin.

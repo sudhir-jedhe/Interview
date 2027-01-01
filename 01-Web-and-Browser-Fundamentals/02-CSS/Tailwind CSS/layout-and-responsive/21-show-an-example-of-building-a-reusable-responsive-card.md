@@ -1,3 +1,5 @@
+# Component Implementation (React / JSX)
+
 A responsive card built with container queries adapts smoothly whether it is placed inside a narrow `300px` sidebar or a full-width main feed—without relying on the screen or viewport width.
 
 ---

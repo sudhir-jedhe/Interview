@@ -1,3 +1,5 @@
+# The Single-Threaded Nature (Main Thread)
+
 The relationship between **CPU cores** and a **Node.js process** is one of the most fundamental concepts in Node.js architecture.
 
 A single Node.js process does not automatically utilize all available CPU cores on a multi-core machine. By default, **one Node.js process runs its main execution code on a single thread on a single CPU core**, though it uses hidden background threads for certain tasks.

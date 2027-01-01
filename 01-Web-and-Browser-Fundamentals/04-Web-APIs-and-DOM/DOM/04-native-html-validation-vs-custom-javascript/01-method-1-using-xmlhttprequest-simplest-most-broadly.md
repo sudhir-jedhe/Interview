@@ -1,3 +1,5 @@
+# Method 1: Using XMLHttpRequest (Simplest & Most Broadly Supported)
+
 ## Method 1: Using `XMLHttpRequest` (Simplest & Most Broadly Supported)
 
 `XMLHttpRequest` provides an `xhr.upload` object that emits continuous `progress` events as bytes are sent to the server.

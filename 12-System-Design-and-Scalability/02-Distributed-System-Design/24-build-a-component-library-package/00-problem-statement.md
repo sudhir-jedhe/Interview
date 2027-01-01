@@ -1,3 +1,5 @@
+# Non-Breaking Library Design Principles
+
 To build a component library package that dozens of teams can safely consume and upgrade across major release cycles, architectural defensive design matters just as much as functional code.
 
 The strategy below outlines the **Architecture Rules for Non-Breaking Components**, followed by a production-ready, extensible **`Button`** component (the foundational atom of any design system) featuring slot composition, strict tokenization, polymorphism, and forward compatibility.

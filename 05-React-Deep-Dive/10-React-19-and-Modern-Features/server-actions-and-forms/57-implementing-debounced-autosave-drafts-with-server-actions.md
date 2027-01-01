@@ -1,3 +1,5 @@
+# Step 1: Server Action for Draft Persistence
+
 Implementing debounced autosave drafts with Server Actions requires solving three concurrency challenges:
 
 1. **Race Conditions:** Slower network responses from an earlier keystroke must not overwrite newer saves.

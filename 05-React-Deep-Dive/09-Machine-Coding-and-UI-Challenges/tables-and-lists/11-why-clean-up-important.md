@@ -1,3 +1,5 @@
+# It Prevents Memory Leaks
+
 In React, the **cleanup function** in `useEffect` (the function you return from an effect) is important because it **prevents memory leaks, stale subscriptions, and unintended behavior** when components re-render or leave the screen (unmount).
 
 When an effect sets up an ongoing task—like an event listener, a timer, or a WebSocket connection—that task lives on in browser memory until explicitly stopped.

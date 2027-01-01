@@ -1,3 +1,5 @@
+# Core Architecture & State Machine
+
 A production-ready global top progress bar (similar to NProgress, YouTube, or GitHub's loading bar) looks simple on the surface, but requires addressing edge cases like concurrent requests, micro-delays, perceived performance, error states, and framework-agnostic architecture.
 
 ---

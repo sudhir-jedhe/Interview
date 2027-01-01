@@ -1,3 +1,5 @@
+# Example 1: Filtering Array Elements with Regular Expressions
+
 Let's break down the code examples and explain what's happening with regular expressions and JavaScript's `.test()` method in each case.
 
 ### Example 1: Filtering Array Elements with Regular Expressions

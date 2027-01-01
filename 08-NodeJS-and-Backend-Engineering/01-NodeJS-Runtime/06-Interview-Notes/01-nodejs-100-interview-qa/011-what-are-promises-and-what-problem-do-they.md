@@ -1,3 +1,5 @@
+# What are Promises, and what problem do they solve with asynchronous code?
+
 ### 11. What are Promises, and what problem do they solve with asynchronous code?
 
 Promises are objects representing the eventual completion (`resolve`) or failure (`reject`) of an asynchronous task. They eliminate deeply nested "callback hell" by providing chainable `.then()` and `.catch()` pipelines.

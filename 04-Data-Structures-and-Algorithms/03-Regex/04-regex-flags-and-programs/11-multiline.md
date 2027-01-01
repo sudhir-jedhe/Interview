@@ -1,3 +1,5 @@
+# multiline
+
 ### 11. `multiline`
 
 *Returns `true` if the `/m` flag is set (enables `^` and `$` line-level anchors).*

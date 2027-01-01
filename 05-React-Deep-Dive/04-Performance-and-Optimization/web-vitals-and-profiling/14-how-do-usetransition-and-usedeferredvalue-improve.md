@@ -1,3 +1,5 @@
+# The Core Problem: Synchronous Main Thread Blocking
+
 `useTransition` and `useDeferredValue` leverage React's **Concurrent Renderer** to split state updates into two distinct priority tiers: **urgent** updates (immediate user feedback) and **transition/non-urgent** updates (heavy computations and large UI re-renders).
 
 By preventing heavy background updates from locking the browser's main thread, they directly reduce the **Processing Duration** and **Input Delay** phases of INP.

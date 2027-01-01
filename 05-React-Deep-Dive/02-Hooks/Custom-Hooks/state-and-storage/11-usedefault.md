@@ -1,3 +1,5 @@
+# Implementation
+
 `useDefault` is a custom React hook that wraps `useState` and automatically falls back to a specified `defaultValue` whenever the state is set to `null` or `undefined`. It mirrors `useState`'s `[state, setState]` tuple signature, eliminating defensive null-coalescing checks (`value ?? defaultValue`) throughout your JSX and event handlers.
 
 ### Implementation

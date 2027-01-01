@@ -1,3 +1,5 @@
+# Match Every Setup with a Mirror Cleanup
+
 A cleanup function in `useEffect` runs before the component unmounts and **before every re-execution of the effect** when dependencies change. Writing robust cleanups ensures your application avoids memory leaks, stale subscriptions, and async race conditions.
 
 ---

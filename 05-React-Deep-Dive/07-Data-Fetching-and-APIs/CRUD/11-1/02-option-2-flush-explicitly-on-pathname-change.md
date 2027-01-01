@@ -1,3 +1,5 @@
+# Option 2: Flush Explicitly on pathname Change (When the Toast Provider Stays Mounted)
+
 ### Option 2: Flush Explicitly on `pathname` Change (When the Toast Provider Stays Mounted)
 
 If you lift `useUndoDelete` into a persistent layout or context provider (so toasts remain visible even while switching routes), the component won't unmount on navigation—so unmount cleanup won't run.

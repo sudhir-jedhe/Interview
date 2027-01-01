@@ -1,3 +1,5 @@
+# Solution 2: Fix at the Reverse Proxy / Edge Layer (Nginx)
+
 ### Solution 2: Fix at the Reverse Proxy / Edge Layer (Nginx)
 
 Configuring CORS at your Nginx edge gateway or CDN (Cloudflare) removes the CORS workload from your application microservices and guarantees consistent headers across all routes.

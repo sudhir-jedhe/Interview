@@ -1,3 +1,5 @@
+# Method 2: Catching Errors in useTransition (For Event Handlers)
+
 ## Method 2: Catching Errors in `useTransition` (For Event Handlers)
 
 If an async action is invoked programmatically inside an event handler (e.g., `onClick`) using `useTransition`, wrap the async call in a standard `try/catch` block inside `startTransition`.

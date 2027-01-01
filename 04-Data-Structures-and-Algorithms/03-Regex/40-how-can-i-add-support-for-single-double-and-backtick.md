@@ -1,3 +1,5 @@
+# Implementation
+
 To add string literal support, we need regular expression patterns that:
 
 1. Handle single- and double-quoted strings, allowing for escaped quotes (like `\'` or `\"`) using `"(?:\\.|[^"\\])*"` and `'(?:\\.|[^'\\])*'`.

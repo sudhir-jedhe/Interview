@@ -1,3 +1,5 @@
+# Approach 1: Prop drilling
+
 ### **Approach 1: Prop drilling**
 
 Pass props through every component.

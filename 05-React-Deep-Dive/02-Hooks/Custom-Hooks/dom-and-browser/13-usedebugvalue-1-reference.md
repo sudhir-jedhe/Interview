@@ -1,3 +1,5 @@
+# Reference
+
 **`useDebugValue`** is a React Hook that lets you add custom labels to your custom Hooks in the React Developer Tools extension.
 
 It does not affect how your component renders or behaves in production. Its sole purpose is to improve the developer experience by making it easier to inspect what is happening inside complex custom Hooks during debugging.

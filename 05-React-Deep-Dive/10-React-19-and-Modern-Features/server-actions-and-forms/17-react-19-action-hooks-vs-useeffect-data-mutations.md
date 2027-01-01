@@ -1,3 +1,5 @@
+# The Fundamental Architectural Shift
+
 In React, asynchronous data mutations (submitting forms, creating records, toggling likes, updating settings) were historically handled using a combination of `onSubmit` handlers, manual state flags, and `useEffect` synchronizers.
 
 React 19 establishes **Actions** (`useActionState`, `useOptimistic`, `useFormStatus`, and `startTransition`) as the first-class standard for handling data mutations, replacing `useEffect`-driven mutation workflows entirely.

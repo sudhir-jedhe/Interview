@@ -1,3 +1,5 @@
+# How Generics Help in Large-Scale Applications
+
 How does TypeScript's Generics feature help in large-scale applications?
 11. Explain utility types like Partial, Pick, Omit, and Record.
 

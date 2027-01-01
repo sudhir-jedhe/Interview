@@ -1,3 +1,5 @@
+# Solution 3: Use password hashing
+
 ### **Solution 3: Use password hashing**
 
 Never query users by plaintext password.

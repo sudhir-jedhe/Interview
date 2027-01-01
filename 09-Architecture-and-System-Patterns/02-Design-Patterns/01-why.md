@@ -1,3 +1,5 @@
+# Why Use Design Patterns in JavaScript?
+
 Here’s a detailed breakdown for each section:
 
 ---

@@ -1,3 +1,5 @@
+# Approach 1: Native Form Submission
+
 ### Approach 1: Native Form Submission
 
 Pass the Server Action directly to the `<form action={...}>` prop.

@@ -1,3 +1,5 @@
+# Question 68: What is the difference between Suspense and an Error Boundary?
+
 ### Question 68: What is the difference between `Suspense` and an Error Boundary?
 
 - **Category:** Comparison | **Level:** Intermediate

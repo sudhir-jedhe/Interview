@@ -1,3 +1,5 @@
+# What are the three modes of git reset?
+
 **71. What are the three modes of `git reset`?**
 
 * **`--soft`:** Moves `HEAD` pointer to the target commit; leaves the Staging Area and Working Directory untouched.

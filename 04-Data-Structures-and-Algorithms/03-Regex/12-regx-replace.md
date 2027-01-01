@@ -1,3 +1,5 @@
+# Explanation of the Code
+
 ### Explanation of the Code
 
 The goal of this code is to remove consecutive duplicate characters from a given string.

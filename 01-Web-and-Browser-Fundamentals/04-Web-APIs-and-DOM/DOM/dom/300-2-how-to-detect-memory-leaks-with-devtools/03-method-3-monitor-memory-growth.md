@@ -1,3 +1,5 @@
+# Method 3: Monitor Memory Growth
+
 ## Method 3: Monitor Memory Growth
 
 ### Performance Monitor

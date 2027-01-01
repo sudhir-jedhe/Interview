@@ -1,3 +1,5 @@
+# The Inline Context Value Trap
+
 Here is a masterclass batch of output-based questions focusing on **React Context, `React.memo`, and Re-render Optimization**. These questions test your understanding of referential equality, component composition, and how Context interacts with memoized components.
 
 ---

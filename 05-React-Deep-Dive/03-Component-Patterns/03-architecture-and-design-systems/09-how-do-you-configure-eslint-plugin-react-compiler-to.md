@@ -1,3 +1,5 @@
+# Installation
+
 The `eslint-plugin-react-compiler` enforces the Rules of React that the React Compiler relies on. It identifies impure patterns, illegal mutations, and conditions that cause the compiler to **bail out** (skip optimizing a component or hook).
 
 ---

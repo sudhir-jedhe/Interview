@@ -1,3 +1,5 @@
+# Scenario: End-to-End Production Readiness Audit & Smoke Verification
+
 ### 100. Scenario: End-to-End Production Readiness Audit & Smoke Verification
 
 **Architecture Breakdown:**

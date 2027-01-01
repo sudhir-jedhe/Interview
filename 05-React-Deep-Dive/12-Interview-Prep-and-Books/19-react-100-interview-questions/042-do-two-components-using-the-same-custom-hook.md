@@ -1,3 +1,5 @@
+# Question 42: Do two components using the same custom Hook share the same state?
+
 ### Question 42: Do two components using the same custom Hook share the same state?
 
 - **Category:** Concept | **Level:** Intermediate

@@ -1,3 +1,5 @@
+# The High-Specificity Prompting Framework
+
 High-specificity prompting treats the LLM as an **execution engine** rather than a product manager. When a prompt lacks detail, the model fills in the gaps by guessing component structure, state management, and error handling—which leads to hours spent refactoring hallucinated edge cases.
 
 ---

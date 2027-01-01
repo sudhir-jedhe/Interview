@@ -1,3 +1,5 @@
+# Detecting Layout Thrashing
+
 **Layout thrashing** (forced synchronous layout) occurs when JavaScript repeatedly interleaves reading geometric properties from the DOM with writing modifications back to the DOM.
 
 Because `useLayoutEffect` runs synchronously immediately after React commits DOM mutations but **before the browser paints**, layout thrashing inside this hook forces the browser engine to perform costly reflow calculations synchronously on the main thread, causing severe frame drops and poor **Interaction to Next Paint (INP)** scores.

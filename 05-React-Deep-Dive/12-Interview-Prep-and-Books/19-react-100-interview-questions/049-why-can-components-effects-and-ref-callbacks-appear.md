@@ -1,3 +1,5 @@
+# Question 49: Why can components, Effects, and ref callbacks appear to run twice in React S
+
 ### Question 49: Why can components, Effects, and ref callbacks appear to run twice in React Strict Mode?
 
 - **Category:** Concept | **Level:** Intermediate

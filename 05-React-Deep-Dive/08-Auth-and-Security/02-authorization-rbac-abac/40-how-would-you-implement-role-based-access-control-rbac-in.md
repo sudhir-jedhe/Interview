@@ -1,3 +1,5 @@
+# Define the Roles & Permissions Architecture
+
 Implementing Role-Based Access Control (RBAC) in React requires a centralized permissions model that controls access at both the **Route level** (page views) and the **Component/UI level** (buttons, actions, navigation links).
 
 ---

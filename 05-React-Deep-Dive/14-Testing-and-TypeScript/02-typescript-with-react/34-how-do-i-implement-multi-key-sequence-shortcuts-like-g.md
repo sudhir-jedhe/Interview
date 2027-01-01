@@ -1,3 +1,5 @@
+# The Multi-Key Hook (hooks/useKeySequence.ts)
+
 Multi-key sequences (like GitHub or Gmail’s `g` then `d` to go to dashboard) require a **timed buffer state machine**.
 
 The implementation needs to:

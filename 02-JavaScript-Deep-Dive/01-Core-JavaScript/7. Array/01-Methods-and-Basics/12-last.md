@@ -1,96 +1,181 @@
-# Last
+Your solution for **LeetCode #2619 – Array Prototype Last** is correct. There are a few important JavaScript edge cases worth adding to make the explanation interview-ready.
 
-Here is the complete guide and solution for LeetCode #2619: **Array Prototype Last** (extending JavaScript's `Array.prototype` so that calling `.last()` on any array returns its last element, or `-1` if the array is empty).
+## **1. Problem statement**
 
----
+Implement `Array.prototype.last()` so that:
 
-> **Solution:**
+- If the array is empty, return `-1`.
+- Otherwise, return the last element.
+- Do not modify the original array.
+- Support any element type, including `null`, `undefined`, `false`, `0`, and objects.
+
+## **2. Recommended implementation**
 
 ```javascript
-/**
- * Extends Array.prototype to add a last() method.
- * 
- * @return {null|boolean|number|string|Array|Object} The last element or -1 if empty.
- */
-Array.prototype.last = function() {
+Array.prototype.last = function () {
   if (this.length === 0) {
     return -1;
   }
+
   return this[this.length - 1];
 };
-
 ```
 
----
+**Complexity:**
 
-### Alternative Implementation Approaches
+- Time: O(1)
+- Auxiliary space: O(1)
+- Mutation: No
 
-#### 1. Ternary Operator (Concise One-Liner)
+## **3. Important correction to your&#x20;**`at()`**&#x20;alternative**
+
+You suggested:
 
 ```javascript
-Array.prototype.last = function() {
+Array.prototype.last = function () {
+  return this.at(-1) ?? -1;
+};
+```
+
+This is not equivalent to the original implementation.
+
+Consider:
+
+```javascript
+const arr = [1, undefined];
+
+console.log(arr.last()); // undefined
+```
+
+But:
+
+```javascript
+console.log(arr.at(-1) ?? -1); // -1
+```
+
+The nullish coalescing operator replaces both `null` and `undefined` with `-1`, even when they are legitimate array elements.
+
+A better implementation is:
+
+```javascript
+Array.prototype.last = function () {
+  return this.length === 0 ? -1 : this.at(-1);
+};
+```
+
+This preserves `null` and `undefined` when they are actual last elements.
+
+## **4. Important edge cases**
+
+```javascript
+Array.prototype.last = function () {
   return this.length === 0 ? -1 : this[this.length - 1];
 };
 
+console.log([1, 2, 3].last()); // 3
+console.log([].last()); // -1
+console.log([0].last()); // 0
+console.log([false].last()); // false
+console.log([""].last()); // ""
+console.log([null].last()); // null
+console.log([undefined].last()); // undefined
+console.log([{}].last()); // {}
+console.log([[1, 2]].last()); // [1, 2]
 ```
 
-#### 2. Modern `at()` Method (ES2022)
+## **5. Senior-level edge cases: Sparse arrays**
 
-`Array.prototype.at(-1)` accesses the last element of an array. If the array is empty, `at(-1)` returns `undefined`, which can be defaulted to `-1` using nullish coalescing `??`:
+Remember your previous sparse-array questions.
 
 ```javascript
-Array.prototype.last = function() {
-  return this.at(-1) ?? -1;
-};
+const arr = new Array(3);
 
+console.log(arr.length); // 3
+console.log(arr.last()); // undefined
+console.log(2 in arr); // false
 ```
 
-#### 3. Using `pop()` on a Copy (Immutable)
+Why does it return `undefined` instead of `-1`?
 
-`pop()` mutates the array, so if you use `pop()`, you must clone the array first:
+Because the array is not empty. Its length is `3`, even though its last index is a hole.
+
+This is an important distinction:
+
+| Array            | Length | `.last()` |
+| ---------------- | ------ | --------- |
+| `[]`             | 0      | -1        |
+| `[1, 2, 3]`      | 3      | 3         |
+| `[1, undefined]` | 2      | undefined |
+| `[1, ,]`         | 2      | undefined |
+| `new Array(3)`   | 3      | undefined |
+
+## **6. Why should you avoid&#x20;**`pop()`**?**
 
 ```javascript
-Array.prototype.last = function() {
+const arr = [10, 20, 30];
+
+console.log(arr.pop()); // 30
+console.log(arr); // [10, 20]
+```
+
+`pop()` modifies the original array, so it does not satisfy the non-mutating requirement.
+
+Your copy-based approach works:
+
+```javascript
+Array.prototype.last = function () {
   return this.length ? [...this].pop() : -1;
 };
-
 ```
 
----
+However, it takes O(n) time and O(n) additional space, making it less efficient than direct indexing.
 
-### Usage Examples
+## **7. More interview follow-up questions**
 
-#### Example 1: Non-Empty Numerical Array
+Try predicting the output.
+
+**Question 1:**
 
 ```javascript
-const arr1 = [null, {}, 3];
-console.log(arr1.last()); 
-// Output: 3
+const arr = [1, 2, 3];
 
+console.log(arr.last());
+console.log(Array.prototype.last.call("hello"));
 ```
 
-#### Example 2: Empty Array
+**Question 2:**
 
 ```javascript
-const arr2 = [];
-console.log(arr2.last()); 
-// Output: -1
+const arr = new Array(3);
 
+console.log(arr.last());
+console.log(arr.at(-1));
+console.log(arr.includes(undefined));
 ```
 
-#### Example 3: Array Containing Falsy Last Element
+**Question 3:**
 
 ```javascript
-const arr3 = [1, 2, 0];
-console.log(arr3.last()); 
-// Output: 0 (Correctly returns 0, not -1)
+const arr = [1, undefined];
 
+console.log(arr.last());
+console.log(arr.at(-1) ?? -1);
+console.log(arr.at(-1) || -1);
 ```
 
----
+**Question 4:**
 
-### Key Takeaways
+```javascript
+const arr = [10, 20, 30];
 
-1. **`this` Binding:** Inside a method attached to `Array.prototype`, `this` references the array instance calling `.last()`.
-2. **$O(1)$ Time & Space Complexity:** Accessing `this[this.length - 1]` takes constant time $O(1)$ and uses no extra memory space.
-3. **Falsy Values Handling:** Always check `this.length === 0` rather than checking `if (!this[this.length - 1])`, because valid array elements can be falsy values like `0`, `false`, `""`, `null`, or `undefined`.
+const result = arr.last();
+
+console.log(result);
+console.log(arr);
+```
+
+**Question 5:**
+
+Implement `Array.prototype.first()` with the same requirements, returning `-1` only when the array is empty.
+
+**Final interview takeaway:** For this problem, checking `this.length === 0` is essential. Never use truthiness or nullish coalescing to determine whether the array is empty, because `undefined`, `null`, `0`, and `false` can all be legitimate array elements.

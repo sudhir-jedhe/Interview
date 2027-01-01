@@ -1,3 +1,5 @@
+# Method 1: Real-Time Monitoring with the Performance Monitor
+
 ### Method 1: Real-Time Monitoring with the Performance Monitor
 
 The **Performance Monitor** displays live, real-time system metrics—including JS Heap size, CPU usage, DOM nodes, and layout recalculations—updating continuously as you interact with the page.

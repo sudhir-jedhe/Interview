@@ -1,3 +1,5 @@
+# Scenario: Centralized Error Handling with Cause Chains & Safe Client Envelopes
+
 ### 95. Scenario: Centralized Error Handling with Cause Chains & Safe Client Envelopes
 
 **Architecture Breakdown:**

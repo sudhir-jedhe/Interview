@@ -1,3 +1,5 @@
+# Pattern 1: Granular Parallel Streaming (Recommended)
+
 To coordinate multiple parallel async operations in React 19 without blocking the initial HTML stream or creating sequential waterfalls, you initiate all promises concurrently on the server and stream them to the client.
 
 Depending on your UI requirements, you coordinate them using either **Independent Granular Suspense Boundaries** (progressive out-of-order rendering) or **Batched Suspense Boundaries** (synchronized "all-or-nothing" rendering).

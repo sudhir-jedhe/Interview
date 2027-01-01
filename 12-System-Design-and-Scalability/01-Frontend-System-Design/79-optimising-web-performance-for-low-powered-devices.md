@@ -1,3 +1,5 @@
+# Client-Side Device & Network Signals
+
 Optimising Web Performance for Low-Powered Devices
 Detect low-powered devices from CPU, memory and network signals, then ship them a lighter bundle.
 

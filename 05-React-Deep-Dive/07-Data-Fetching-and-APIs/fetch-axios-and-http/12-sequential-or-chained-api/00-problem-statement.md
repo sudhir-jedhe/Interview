@@ -1,3 +1,5 @@
+# Scenario: The Dependent API Requirement
+
 Structuring dependent (sequential or chained) API calls cleanly in React comes down to whether you want to manage them **imperatively inside an effect/event handler** or **declaratively using modern data-fetching hooks**.
 
 Here are the standard, production-ready approaches depending on your architectural choices.

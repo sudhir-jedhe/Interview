@@ -1,3 +1,5 @@
+# Question 66: How does React.lazy support code splitting?
+
 ### Question 66: How does `React.lazy` support code splitting?
 
 - **Category:** Concept | **Level:** Intermediate

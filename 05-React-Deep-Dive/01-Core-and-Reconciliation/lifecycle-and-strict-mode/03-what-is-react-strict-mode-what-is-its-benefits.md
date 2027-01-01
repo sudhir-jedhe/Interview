@@ -1,3 +1,5 @@
+# What Is React Strict Mode What Is Its Benefits
+
 **React Strict Mode** is a development-only helper tool (`<React.StrictMode>`) that highlights potential problems, side-effect bugs, and deprecated patterns in an application.
 
 It does not render any visible UI or alter production behavior—it only activates extra checks, runtime warnings, and intentional double-invocations in development.

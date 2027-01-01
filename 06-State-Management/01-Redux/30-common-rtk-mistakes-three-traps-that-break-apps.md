@@ -1,3 +1,5 @@
+# Trap 1: Mutating and Returning State Simultaneously in Immer
+
 These are the three most common Redux Toolkit traps that cause hard-to-trace runtime bugs, broken reactivity, or performance degradation:
 
 ---

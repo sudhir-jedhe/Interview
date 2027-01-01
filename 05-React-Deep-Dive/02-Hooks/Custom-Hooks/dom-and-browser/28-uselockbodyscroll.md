@@ -1,3 +1,5 @@
+# Implementation
+
 `useLockBodyScroll` is a custom React hook that freezes scrolling on `document.body` (by setting `overflow: hidden`) as long as the calling component is mounted (or active), automatically restoring the body's original `overflow` style during cleanup when the component unmounts.
 
 ### Implementation

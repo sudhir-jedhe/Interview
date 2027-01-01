@@ -1,3 +1,5 @@
+# Option 1: Configuring Custom PostCSS Plugins
+
 ### Option 1: Configuring Custom PostCSS Plugins
 
 Vite automatically discovers standalone configuration files (`postcss.config.js` or `postcss.config.cjs`). Alternatively, you can define plugins inline inside `vite.config.js`.

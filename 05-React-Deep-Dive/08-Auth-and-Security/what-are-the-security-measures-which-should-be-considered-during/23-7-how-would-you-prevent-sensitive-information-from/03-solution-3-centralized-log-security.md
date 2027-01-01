@@ -1,3 +1,5 @@
+# Solution 3: Centralized log security
+
 ## **Solution 3: Centralized log security**
 
 Consider:

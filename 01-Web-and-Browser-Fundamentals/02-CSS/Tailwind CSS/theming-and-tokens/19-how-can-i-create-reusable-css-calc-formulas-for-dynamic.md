@@ -1,3 +1,5 @@
+# The Universal Fluid Formula in Pure CSS
+
 You can make the browser calculate the slope and intercept at runtime by embedding the linear equation directly inside CSS `calc()`.
 
 By defining unitless configuration variables, the formula calculates the exact fluid curve dynamically.

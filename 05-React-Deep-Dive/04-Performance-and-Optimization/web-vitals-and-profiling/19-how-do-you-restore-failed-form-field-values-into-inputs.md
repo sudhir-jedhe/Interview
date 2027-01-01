@@ -1,3 +1,5 @@
+# Step 1: Server Action Returning Submitted Payload on Error
+
 When an optimistic update fails and rolls back, clearing the inputs prematurely (`form.reset()`) creates a frustrating user experience: the temporary UI item disappears, the error banner appears, and the user's typed text is lost.
 
 To restore failed values cleanly:

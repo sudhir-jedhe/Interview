@@ -1,3 +1,5 @@
+# What is a Test Pyramid?
+
 ### 52. What is a Test Pyramid?
 
 The Test Pyramid is a testing strategy model:

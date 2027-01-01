@@ -1,3 +1,5 @@
+# Question 22: How do you create a controlled input in React?
+
 ### Question 22: How do you create a controlled input in React?
 
 - **Category:** Practical | **Level:** Beginner

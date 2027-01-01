@@ -1,3 +1,5 @@
+# Implementation
+
 `useRenderCount` is a lightweight custom React hook that tracks and returns how many times a component has rendered. Unlike `useDebugInformation` (which diffs props, state, and context), `useRenderCount` focuses strictly on counting render cycles—making it ideal for quickly verifying memoization (`React.memo`, `useMemo`, `useCallback`) or spotting unexpected re-render loops.
 
 ### Implementation

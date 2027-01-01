@@ -1,3 +1,5 @@
+# Approach 1: Pairing useList with @dnd-kit
+
 ### Approach 1: Pairing `useList` with `@dnd-kit`
 
 `@dnd-kit` exposes an `onDragEnd` event returning `active.id` and `over.id`. You find their indexes and pass them directly into `list.move(oldIndex, newIndex)`.

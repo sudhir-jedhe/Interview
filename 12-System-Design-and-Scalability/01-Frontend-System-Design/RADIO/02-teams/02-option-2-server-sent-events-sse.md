@@ -1,3 +1,5 @@
+# Option 2: Server Sent Events (SSE)
+
 ### Option 2: Server Sent Events (SSE)
 
 ```text

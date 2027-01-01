@@ -1,3 +1,5 @@
+# Explain the role of the EventEmitter
+
 ### 17. Explain the role of the `EventEmitter`
 
 Node.js follows an event-driven architecture. The `EventEmitter` class (from the `events` module) allows objects to emit named events that trigger registered listener functions synchronously.

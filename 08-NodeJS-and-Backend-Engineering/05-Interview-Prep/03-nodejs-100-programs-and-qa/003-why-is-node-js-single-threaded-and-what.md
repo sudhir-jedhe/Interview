@@ -1,3 +1,5 @@
+# Why is Node.js single-threaded, and what actually runs off the main thread?
+
 ### 3. Why is Node.js single-threaded, and what actually runs off the main thread?
 
 **Deep Dive:**

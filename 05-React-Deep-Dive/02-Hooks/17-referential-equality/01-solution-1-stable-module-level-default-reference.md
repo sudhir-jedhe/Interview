@@ -1,3 +1,5 @@
+# Solution 1: Stable Module-Level Default Reference (Best Practice)
+
 #### Solution 1: Stable Module-Level Default Reference (Best Practice)
 
 Declare the fallback array outside the component so its memory reference remains constant across all renders:

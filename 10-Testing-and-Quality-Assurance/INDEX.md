@@ -1,6 +1,6 @@
 # Searchable Index: 10-Testing-and-Quality-Assurance
 
-> Auto-generated from real repository files. **Total notes:** `95` · **With code examples:** `16` (16.8%)  
+> Auto-generated from real repository files. **Total notes:** `96` · **With code examples:** `17` (17.7%)  
 > Tip: Press `Cmd+F` / `Ctrl+F` to jump straight to any concept or code example, or return to [Track README](README.md) · [Master README](../README.md) · [Interview Hub](../14-Interview-Preparation-and-Mastery/00-INTERVIEW-HUB.md).
 
 ## Module Overview
@@ -9,32 +9,33 @@
 | :--- | ---: | ---: | ---: |
 | (root) | 1 | 1 | 100% |
 | [01-QA](01-QA/README.md) | 3 | 0 | 0% |
-| [02-Testing](02-Testing/README.md) | 91 | 15 | 16% |
+| [02-Testing](02-Testing/README.md) | 92 | 16 | 17% |
 
 ## All Notes
 
 | Module | File | Code | Lines | Topic / First Heading |
 | :--- | :--- | :---: | ---: | :--- |
 | `(root)` | [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md) | ✅ | 63 | Testing & Quality Assurance — Quick Cheat Sheet |
-| `01-QA` | [01-qa-interview.md](01-QA/01-qa-interview.md) | — | 127 | 1. What does quality mean to you as a QA engineer? |
+| `01-QA` | [01-qa-interview.md](01-QA/01-qa-interview.md) | — | 129 | What does quality mean to you as a QA engineer? |
 | `01-QA` | [01-interview.md](01-QA/Playwright/01-interview.md) | — | 756 | interview |
 | `01-QA` | [README.md](01-QA/README.md) | — | 18 | Study Guide: 01-QA |
-| `02-Testing` | [01-what-is-unit-test-integration-test-end-2-end-test.md](02-Testing/01-what-is-unit-test-integration-test-end-2-end-test.md) | ✅ | 145 | Unit Test, Integration Test, and End-to-End Test in JavaScript |
-| `02-Testing` | [02-what-is-snapshot-testing.md](02-Testing/02-what-is-snapshot-testing.md) | ✅ | 202 | Snapshot Testing |
-| `02-Testing` | [03-to-be-or-not-to-be.md](02-Testing/03-to-be-or-not-to-be.md) | ✅ | 75 | Full Code |
-| `02-Testing` | [00-problem-statement.md](02-Testing/04-testingcustomexpect/00-problem-statement.md) | — | 11 | Key Features |
-| `02-Testing` | [01-solution-1-basic-approach.md](02-Testing/04-testingcustomexpect/01-solution-1-basic-approach.md) | ✅ | 20 | Solution 1: Basic Approach |
-| `02-Testing` | [02-solution-2-enhanced-error-messages.md](02-Testing/04-testingcustomexpect/02-solution-2-enhanced-error-messages.md) | ✅ | 28 | Solution 2: Enhanced Error Messages |
-| `02-Testing` | [03-solution-3-using-helper-functions-tobe-and.md](02-Testing/04-testingcustomexpect/03-solution-3-using-helper-functions-tobe-and.md) | ✅ | 102 | Solution 3: Using Helper Functions (toBe and notToBe) |
+| `02-Testing` | [00-VITEST-RTL-PLAYWRIGHT-PRACTICAL-GUIDE.md](02-Testing/00-VITEST-RTL-PLAYWRIGHT-PRACTICAL-GUIDE.md) | ✅ | 109 | Vitest, React Testing Library & Playwright — Practical Interview Guide |
+| `02-Testing` | [01-what-is-unit-test-integration-test-end-2-end-test.md](02-Testing/01-what-is-unit-test-integration-test-end-2-end-test.md) | ✅ | 147 | Unit Test, Integration Test, and End-to-End Test in JavaScript |
+| `02-Testing` | [02-what-is-snapshot-testing.md](02-Testing/02-what-is-snapshot-testing.md) | ✅ | 204 | Snapshot Testing |
+| `02-Testing` | [03-to-be-or-not-to-be.md](02-Testing/03-to-be-or-not-to-be.md) | ✅ | 77 | Full Code |
+| `02-Testing` | [00-problem-statement.md](02-Testing/04-testingcustomexpect/00-problem-statement.md) | — | 13 | Key Features |
+| `02-Testing` | [01-solution-1-basic-approach.md](02-Testing/04-testingcustomexpect/01-solution-1-basic-approach.md) | ✅ | 22 | Solution 1: Basic Approach |
+| `02-Testing` | [02-solution-2-enhanced-error-messages.md](02-Testing/04-testingcustomexpect/02-solution-2-enhanced-error-messages.md) | ✅ | 30 | Solution 2: Enhanced Error Messages |
+| `02-Testing` | [03-solution-3-using-helper-functions-tobe-and.md](02-Testing/04-testingcustomexpect/03-solution-3-using-helper-functions-tobe-and.md) | ✅ | 104 | Solution 3: Using Helper Functions (toBe and notToBe) |
 | `02-Testing` | [README.md](02-Testing/04-testingcustomexpect/README.md) | — | 12 | 04-testingcustomexpect — Multiple Solutions (3 Approaches) |
-| `02-Testing` | [05-how-tro-test-api-in-front-end.md](02-Testing/05-how-tro-test-api-in-front-end.md) | ✅ | 221 | 1. Unit Testing API Calls |
-| `02-Testing` | [06-cypress.md](02-Testing/06-cypress.md) | ✅ | 201 | 1. What is Cypress, and how does it work with React? |
-| `02-Testing` | [07-what-if-ai-questions-become-more-important-than-react.md](02-Testing/07-what-if-ai-questions-become-more-important-than-react.md) | ✅ | 169 | 1. How do you use AI while coding? |
-| `02-Testing` | [08-function-testing.md](02-Testing/08-function-testing.md) | ✅ | 433 | 1. What exactly do we test on an individual button? |
-| `02-Testing` | [00-problem-statement.md](02-Testing/09-unit-testing-in-javascript-intervie/00-problem-statement.md) | ✅ | 520 | Q1 & Q19: How to unit test an object with database queries / Strategy for database-driven  |
-| `02-Testing` | [01-approach-1-mock-a-service-function.md](02-Testing/09-unit-testing-in-javascript-intervie/01-approach-1-mock-a-service-function.md) | ✅ | 17 | Approach 1: Mock a service function |
-| `02-Testing` | [02-approach-2-mock-fetch.md](02-Testing/09-unit-testing-in-javascript-intervie/02-approach-2-mock-fetch.md) | ✅ | 15 | Approach 2: Mock fetch |
-| `02-Testing` | [03-approach-3-mock-using-msw.md](02-Testing/09-unit-testing-in-javascript-intervie/03-approach-3-mock-using-msw.md) | ✅ | 533 | Approach 3: Mock using MSW |
+| `02-Testing` | [05-how-tro-test-api-in-front-end.md](02-Testing/05-how-tro-test-api-in-front-end.md) | ✅ | 223 | Unit Testing API Calls |
+| `02-Testing` | [06-cypress.md](02-Testing/06-cypress.md) | ✅ | 203 | What is Cypress, and how does it work with React? |
+| `02-Testing` | [07-what-if-ai-questions-become-more-important-than-react.md](02-Testing/07-what-if-ai-questions-become-more-important-than-react.md) | ✅ | 171 | How do you use AI while coding? |
+| `02-Testing` | [08-function-testing.md](02-Testing/08-function-testing.md) | ✅ | 407 | What exactly do we test on an individual button? |
+| `02-Testing` | [00-problem-statement.md](02-Testing/09-unit-testing-in-javascript-intervie/00-problem-statement.md) | ✅ | 513 | Q1 & Q19: How to unit test an object with database queries / Strategy for database-driven  |
+| `02-Testing` | [01-approach-1-mock-a-service-function.md](02-Testing/09-unit-testing-in-javascript-intervie/01-approach-1-mock-a-service-function.md) | ✅ | 19 | Approach 1: Mock a service function |
+| `02-Testing` | [02-approach-2-mock-fetch.md](02-Testing/09-unit-testing-in-javascript-intervie/02-approach-2-mock-fetch.md) | ✅ | 17 | Approach 2: Mock fetch |
+| `02-Testing` | [03-approach-3-mock-using-msw.md](02-Testing/09-unit-testing-in-javascript-intervie/03-approach-3-mock-using-msw.md) | ✅ | 511 | Approach 3: Mock using MSW |
 | `02-Testing` | [README.md](02-Testing/09-unit-testing-in-javascript-intervie/README.md) | — | 12 | 09-unit-testing-in-javascript-intervie — Multiple Solutions (3 Approaches) |
 | `02-Testing` | [10-playwright-interview.md](02-Testing/10-playwright-interview.md) | — | 66 | Playwright interview |
 | `02-Testing` | [01-end-to-end-e2e-testing-vs-component-testing.md](02-Testing/E2E/01-end-to-end-e2e-testing-vs-component-testing.md) | ✅ | 161 | Architecture: End-to-End (E2E) Testing vs. Component Testing |

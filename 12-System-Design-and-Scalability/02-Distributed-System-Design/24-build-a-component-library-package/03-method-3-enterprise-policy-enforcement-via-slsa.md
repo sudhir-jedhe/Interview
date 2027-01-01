@@ -1,3 +1,5 @@
+# Method 3: Enterprise Policy Enforcement via SLSA / Sigstore (Scorecard / Witness)
+
 ### Method 3: Enterprise Policy Enforcement via SLSA / Sigstore (Scorecard / Witness)
 
 For strict organizational zero-trust enforcement:

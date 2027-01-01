@@ -1,3 +1,5 @@
+# Step 1: Implement the Plugin
+
 Here is a complete, runnable example of a custom Vite plugin that accomplishes two common tasks:
 
 1. **Virtual Module:** Creates an in-memory module (`virtual:build-info`) that exposes dynamic build metadata (git commit, timestamp, environment) without creating a real file on disk.

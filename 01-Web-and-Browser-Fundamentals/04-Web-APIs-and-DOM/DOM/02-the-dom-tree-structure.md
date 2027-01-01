@@ -1,3 +1,5 @@
+# The DOM Tree Structure
+
 The **HTML DOM (Document Object Model)** is an object-oriented, tree-based representation of an HTML document created by the browser during parsing. The **DOM API** is the programming interface (exposed through JavaScript) that allows developers to dynamically inspect, manipulate, add, delete, and style HTML elements and handle user interactions in real time.
 
 ---

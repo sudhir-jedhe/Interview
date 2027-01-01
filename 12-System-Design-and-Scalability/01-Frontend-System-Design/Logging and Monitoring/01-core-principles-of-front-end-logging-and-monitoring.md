@@ -1,3 +1,5 @@
+# Core Principles of Front-End Logging and Monitoring
+
 In **Front-End System Design**, **Logging and Monitoring** serve as the primary observational layer for applications executing in untrusted, highly fragmented client environments. Because front-end software runs on thousands of different user devices, browser engines, screen sizes, and network connections, robust logging and monitoring principles are essential for detecting regressions, diagnosing root causes, and ensuring a seamless user experience.
 
 ---

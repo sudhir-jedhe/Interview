@@ -1,3 +1,5 @@
+# Question 85: What bugs occur if getSnapshot in useSyncExternalStore returns a new object e
+
 ### Question 85: What bugs occur if `getSnapshot` in `useSyncExternalStore` returns a new object every time?
 
 - **Category:** Scenario | **Level:** Advanced

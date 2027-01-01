@@ -1,3 +1,5 @@
+# Why Performance Monitoring Is Critical
+
 In Front-End System Design, **Performance Monitoring** is the continuous practice of measuring, capturing, analyzing, and acting upon telemetry data regarding an application’s speed, responsiveness, resource consumption, and visual stability in production.
 
 Unlike synthetic testing (running tests locally or in CI pipelines), production performance monitoring measures how your application behaves across thousands of real-world permutations: varying network speeds, low-end mobile devices, geographic latencies, browser engines, and unexpected user interaction paths.

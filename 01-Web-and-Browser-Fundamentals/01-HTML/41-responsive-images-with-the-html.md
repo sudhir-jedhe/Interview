@@ -1,3 +1,5 @@
+# Best approach: HTML  element
+
 This can be implemented using **Responsive Images with the HTML **`<picture>`** element and CSS media queries**.
 
 The requirement is to display different foreground images depending on the device or viewport size.

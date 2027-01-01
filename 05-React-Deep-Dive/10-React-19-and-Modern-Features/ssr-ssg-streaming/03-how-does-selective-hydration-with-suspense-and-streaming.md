@@ -1,3 +1,5 @@
+# The Three Core Problems of Traditional SSR vs. Modern Streaming
+
 How does Selective Hydration with Suspense and streaming SSR work in React 18 and 19?
 
 In traditional React SSR (React 17 and earlier), hydration was an **all-or-nothing, waterfall process**:

@@ -1,3 +1,5 @@
+# GET (Retrieve Data)
+
 In REST APIs, HTTP methods define the actions that can be performed on the resources (which are typically represented as URLs). The most common HTTP methods used in RESTful web services are **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, and others. Each of these methods corresponds to a specific operation or action. Here's a breakdown of the most common HTTP methods and their differences:
 
 ---

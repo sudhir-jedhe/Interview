@@ -1,3 +1,5 @@
+# Fetching API Data Without useEffect
+
 ### 1. Fetching API Data Without `useEffect`
 
 - **Data-Fetching Libraries:** **TanStack Query (`useQuery`)** or **SWR (`useSWR`)** handle caching, deduplication, retries, and background revalidation automatically.

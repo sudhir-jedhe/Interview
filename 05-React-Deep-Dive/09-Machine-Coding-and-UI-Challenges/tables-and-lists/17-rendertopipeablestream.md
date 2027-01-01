@@ -1,3 +1,5 @@
+# Reference
+
 **`renderToPipeableStream`** is the modern Server-Side Rendering (SSR) API designed specifically for Node.js environments. It renders a React tree to HTML and pipes it into a Node.js Writable Stream.
 
 Crucially, it fully supports React 18's **Streaming** and **Suspense** features. Instead of waiting for all data to load on the server before sending the page, it immediately sends the "shell" of your app (the layout and loading states), and then streams the remaining content to the browser as the data resolves.

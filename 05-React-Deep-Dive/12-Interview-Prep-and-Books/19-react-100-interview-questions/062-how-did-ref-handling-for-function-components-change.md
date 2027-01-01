@@ -1,3 +1,5 @@
+# Question 62: How did ref handling for function components change in React 19 compared with
+
 ### Question 62: How did `ref` handling for function components change in React 19 compared with older React versions?
 
 - **Category:** Comparison | **Level:** Intermediate

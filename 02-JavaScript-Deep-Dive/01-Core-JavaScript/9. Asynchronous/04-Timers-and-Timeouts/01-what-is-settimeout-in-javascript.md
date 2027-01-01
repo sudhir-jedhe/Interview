@@ -40,3 +40,4 @@ Example:
 setInterval(() => {
   console.log("This will repeat every 3 seconds");
 }, 3000);
+```

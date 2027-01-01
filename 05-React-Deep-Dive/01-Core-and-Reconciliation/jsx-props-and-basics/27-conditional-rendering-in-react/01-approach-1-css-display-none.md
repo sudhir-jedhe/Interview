@@ -1,3 +1,5 @@
+# Approach 1: CSS display: none
+
 ### **Approach 1: CSS **`display: none`
 
 ```js

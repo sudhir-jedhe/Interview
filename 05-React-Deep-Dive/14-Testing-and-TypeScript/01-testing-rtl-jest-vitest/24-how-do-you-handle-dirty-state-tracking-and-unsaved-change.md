@@ -1,3 +1,5 @@
+# The Sparse Diff Pattern (Recommended for Scalable Forms)
+
 Dirty-state tracking without copying full props into state comes down to **storing only the diff (changeset) or computing dirtiness against a snapshot** rather than keeping a parallel copy of the entire record.
 
 ---

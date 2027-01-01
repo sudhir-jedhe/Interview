@@ -1,3 +1,5 @@
+# Basic Syntax
+
 The `try`, `catch`, and `finally` blocks in JavaScript are powerful constructs used to handle errors gracefully, allowing developers to prevent their applications from crashing due to unexpected conditions. Here's a detailed breakdown of these constructs with various examples, use cases, and nuances.
 
 ### **Basic Syntax**

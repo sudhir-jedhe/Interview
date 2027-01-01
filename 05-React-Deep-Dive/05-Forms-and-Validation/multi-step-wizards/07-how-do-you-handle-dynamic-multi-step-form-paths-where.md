@@ -1,3 +1,5 @@
+# Define Step Identifiers and Conditional Schemas
+
 Handling dynamic branching in a multi-step form requires a **deterministic state machine** within the Server Action. Instead of hardcoding sequential steps (e.g., `step + 1`), dynamic pathing computes the next or previous step by evaluating accumulated choices stored in the form state.
 
 ---

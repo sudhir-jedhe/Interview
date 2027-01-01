@@ -1,3 +1,5 @@
+# How do you handle inter-service communication in a microservices architecture?
+
 ### 63. How do you handle inter-service communication in a microservices architecture?
 
 * **Synchronous:** gRPC (high-throughput, schema-enforced Protobufs) or REST over HTTPS.

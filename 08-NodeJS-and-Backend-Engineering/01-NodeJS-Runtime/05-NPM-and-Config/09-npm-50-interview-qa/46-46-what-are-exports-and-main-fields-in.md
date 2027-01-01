@@ -1,3 +1,5 @@
+# What are "exports" and "main" fields in package.json?
+
 **46. What are `"exports"` and `"main"` fields in `package.json`?**
 
 * `"main"`: Legacy CommonJS entry point file.

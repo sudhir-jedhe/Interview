@@ -1,3 +1,5 @@
+# Approach 1: Timeout
+
 ### **Approach 1: Timeout**
 
 Never wait indefinitely for another service.

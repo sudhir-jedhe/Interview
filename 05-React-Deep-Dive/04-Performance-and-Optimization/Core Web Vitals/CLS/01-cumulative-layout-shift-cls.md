@@ -1,3 +1,5 @@
+# Specify Dimensions for Media (Images, Videos, etc.)
+
 **Layout shifting** refers to a phenomenon where visible elements on a webpage move or shift unexpectedly during page load or while interacting with the page. This can occur when the browser recalculates the layout of the page as new content, images, or resources are loaded. Layout shifts can lead to a poor user experience, especially if elements move while the user is interacting with the page.
 
 In recent years, **Google** has placed increased emphasis on preventing layout shifts as part of their **Core Web Vitals** for assessing page performance. The **Cumulative Layout Shift (CLS)** metric measures how much the content shifts during page load, and a low CLS score is a good indicator of a stable and smooth layout.

@@ -1,3 +1,5 @@
+# Step 1: Install @module-federation/enhanced
+
 To load remote Micro-Frontend (MFE) URLs dynamically at runtime from an API endpoint (e.g., `/api/v1/mfe-manifest`), you cannot use static `remotes` declarations inside `vite.config.ts`. Instead, you use the **`@module-federation/enhanced`** runtime API (specifically `init` and `loadRemote`), which allows you to fetch remote URLs dynamically during app initialization before rendering React.
 
 ---

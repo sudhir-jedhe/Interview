@@ -1,3 +1,5 @@
+# Solution 2: Animation Loops with requestAnimationFrame
+
 ### Solution 2: Animation Loops with `requestAnimationFrame`
 
 When animating or handling high-frequency events (like scroll or resize), defer the write step to `requestAnimationFrame` (rAF) so updates synchronize directly with the screen refresh cycle.

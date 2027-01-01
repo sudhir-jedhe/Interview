@@ -1,3 +1,5 @@
+# Production-Ready RESTful API: Node.js, Express, Postgres (pg), & JWT Authentication
+
 ### Production-Ready RESTful API: Node.js, Express, Postgres (pg), & JWT Authentication
 
 This complete, modular implementation covers all core requirements: scalable Express routing, custom error handling middleware, CRUD operations via a PostgreSQL database (`pg` driver), and secure JWT authentication.

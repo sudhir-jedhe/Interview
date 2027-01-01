@@ -1,3 +1,5 @@
+# Approach 2: Using Regular Expressions
+
 ### **Approach 2: Using Regular Expressions**
 
 ```javascript

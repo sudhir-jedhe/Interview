@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 Generating thumbnails directly in the client and uploading both the full-size image and thumbnail to S3/R2 via presigned URLs removes the need for expensive, memory-heavy serverless image-processing pipelines (like Sharp in AWS Lambda).
 
 ---

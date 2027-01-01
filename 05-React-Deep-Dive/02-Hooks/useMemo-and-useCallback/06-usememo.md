@@ -1,3 +1,5 @@
+# Syntax
+
 `useMemo` is a React Hook that **caches (memoizes) the result of a calculation** between re-renders.
 
 It prevents expensive computations from running on every single render unless one of its dependencies changes.

@@ -1,3 +1,5 @@
+# Step 1: Register Fluid Spacing and Typography in @theme
+
 Combining **fluid padding**, **fluid text**, and **`aspect-ratio`** inside a query container produces a self-contained card or media block that scales all of its interior proportions simultaneously without layout shifts or text overflow.
 
 ---

@@ -1,3 +1,5 @@
+# Question 59: When should you use Context instead of props or component composition?
+
 ### Question 59: When should you use Context instead of props or component composition?
 
 - **Category:** Comparison | **Level:** Intermediate

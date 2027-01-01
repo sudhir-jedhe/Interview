@@ -1,3 +1,5 @@
+# Q9: How would you write an inline style in React?
+
 Here are comprehensive, interview-ready answers with clear code examples for the React questions visible in your screenshots.
 
 ---

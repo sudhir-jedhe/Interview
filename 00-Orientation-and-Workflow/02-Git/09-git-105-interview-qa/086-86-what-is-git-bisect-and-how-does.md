@@ -1,3 +1,5 @@
+# What is git bisect and how does it work?
+
 **86. What is `git bisect` and how does it work?**
 
 * A binary-search debugging tool to find the exact commit that introduced a bug.

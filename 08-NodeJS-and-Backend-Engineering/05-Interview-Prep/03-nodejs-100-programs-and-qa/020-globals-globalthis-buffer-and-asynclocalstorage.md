@@ -1,3 +1,5 @@
+# Globals (globalThis), Buffer, and AsyncLocalStorage
+
 ### 20. Globals (`globalThis`), `Buffer`, and `AsyncLocalStorage`
 
 **Deep Dive:**

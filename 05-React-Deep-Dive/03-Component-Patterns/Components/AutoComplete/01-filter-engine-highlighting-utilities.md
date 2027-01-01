@@ -1,3 +1,5 @@
+# Filter Engine & Highlighting Utilities
+
 Here is the complete, architectural, zero-dependency implementation of an enterprise-grade **Autocomplete / Combobox System built from scratch** in React and TypeScript.
 
 This implementation covers the complete spectrum: headless logic hook (`useAutocomplete`), custom fuzzy/highlight filtering, multi-value tag management, async searching, infinite loading, grouping, freeSolo/creatable modes, virtualization, custom inputs (GitHub picker, Google Places, Country Select), and complete WAI-ARIA 1.2 Combobox accessibility.

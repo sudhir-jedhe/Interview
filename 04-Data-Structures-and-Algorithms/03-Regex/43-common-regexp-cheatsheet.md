@@ -1,3 +1,5 @@
+# Regular Expressions Cheat Sheet
+
 ### Regular Expressions Cheat Sheet
 
 Here's a quick reference guide for common regular expressions in JavaScript, as well as some advanced features to enhance your pattern matching.

@@ -1,3 +1,5 @@
+# ignoreCase
+
 ### 9. `ignoreCase`
 
 *Returns `true` if the `/i` flag is set.*

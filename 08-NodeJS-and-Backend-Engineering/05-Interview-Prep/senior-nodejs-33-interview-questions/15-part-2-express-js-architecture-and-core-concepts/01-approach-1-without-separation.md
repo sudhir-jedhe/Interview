@@ -1,3 +1,5 @@
+# Approach 1: Without separation
+
 ### **Approach 1: Without separation**
 
 Everything is written in one file.

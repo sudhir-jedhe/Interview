@@ -1,3 +1,5 @@
+# Question 65: A click inside a modal portal triggers an onClick handler on a React ancestor
+
 ### Question 65: A click inside a modal portal triggers an `onClick` handler on a React ancestor outside the portal's DOM container. Why?
 
 - **Category:** Scenario | **Level:** Intermediate

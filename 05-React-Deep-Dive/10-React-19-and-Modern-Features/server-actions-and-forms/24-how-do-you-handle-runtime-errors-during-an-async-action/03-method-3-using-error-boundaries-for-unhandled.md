@@ -1,3 +1,5 @@
+# Method 3: Using Error Boundaries (For Unhandled Action Errors)
+
 ## Method 3: Using Error Boundaries (For Unhandled Action Errors)
 
 If an async action throws an uncaught error (or if you intentionally re-throw an error inside an action), React 19 will bubble the exception up to the nearest **Error Boundary**.

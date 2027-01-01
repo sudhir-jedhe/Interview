@@ -1,3 +1,5 @@
+# Step 1: Container Queries (Built-in Core Feature)
+
 In modern Tailwind CSS (v4), **container queries are built into core** (no plugin needed), while the **typography plugin** (`@tailwindcss/typography`) is imported directly in your CSS using standard `@plugin` directives.
 
 ---

@@ -1,3 +1,5 @@
+# What is git stash pop vs git stash apply?
+
 **80. What is `git stash pop` vs `git stash apply`?**
 
 * `git stash pop`: Applies the most recent stash entry and drops it from the stash list.

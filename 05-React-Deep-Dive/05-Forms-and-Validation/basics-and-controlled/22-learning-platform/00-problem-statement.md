@@ -1,3 +1,5 @@
+# Project Architecture Overview
+
 ### Project Architecture Overview
 
 A documentation learning platform like the PrepHub layout shown in the screenshot requires a 3-pane responsive layout:

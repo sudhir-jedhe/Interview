@@ -1,3 +1,5 @@
+# Cart Context & State Machine (CartContext.jsx)
+
 An enterprise-grade, optimized E-Commerce Cart implementation utilizing **`useReducer` + Context**, **Local Storage Persistence**, a **Compound Component Sliding Drawer UI**, memoized selectors, and coupon validation.
 
 ---

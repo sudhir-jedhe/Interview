@@ -1,3 +1,5 @@
+# How the Compiler Treats Existing Memoization Hooks
+
 When adopting the React Compiler, developers should follow a simple guiding principle: **Leave existing `useMemo`, `useCallback`, and `React.memo` calls in place initially, and stop writing new ones.**
 
 The compiler is designed to be fully backward-compatible. It understands manual memoization hooks, treats them safely, and layers automatic optimization over your existing codebase.

@@ -1,3 +1,5 @@
+# Dynamic Multi-Slider (Click-to-Add & Double-Click-to-Remove)
+
 Here is the complete zero-dependency implementation for **Dynamic Click-to-Add & Double-Click-to-Remove Thumbs**, an **Interactive Resource & Budget Allocation Panel**, and a **10-Band Graphic Audio Equalizer** with frequency curves and DSP presets.
 
 ---

@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 When handling multi-step wizards that contain both standard metadata (strings, numbers, choices) and file attachments, submitting binary file data on every intermediate step causes severe memory bloat, high network overhead, and potential payload size limits in Server Actions (e.g., Next.js's default 1MB/4MB Server Action body limit).
 
 The standard architectural pattern decouples **binary file transfer** from **step progression**:

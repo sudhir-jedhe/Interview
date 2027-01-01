@@ -1,3 +1,5 @@
+# Step 1: Enable "Record Why Each Component Rendered"
+
 The **React DevTools Profiler** is a browser extension tool that records component render times and reasons. It allows you to pinpoint exactly which components are re-rendering, how long those renders take, and **why** they re-rendered.
 
 ---

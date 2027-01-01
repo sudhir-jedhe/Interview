@@ -1,3 +1,5 @@
+# What is Make?
+
 Building your own version of **Make** is a fascinating challenge that will help you understand build automation and dependency management. We'll break this down step by step to create a simplified version of **Make** in Node.js.
 
 ---

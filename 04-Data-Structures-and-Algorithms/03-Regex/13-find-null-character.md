@@ -1,3 +1,5 @@
+# Example 1: Checking for Null Characters (\0)
+
 Let's break down the two examples where you're using the **null character `\0`** (the ASCII NUL character, also known as a null byte).
 
 ---

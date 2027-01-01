@@ -1,3 +1,5 @@
+# Option 1: Local state
+
 ### **Option 1: Local state**
 
 ```js

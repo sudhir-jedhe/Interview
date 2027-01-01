@@ -1,3 +1,5 @@
+# Step 1: Load Custom Fonts (next/font or @font-face)
+
 In Tailwind CSS v4, custom fonts, theme colors, and design tokens are declared directly inside your CSS file using the **`@theme`** directive and standard CSS custom properties.
 
 ---

@@ -1,3 +1,5 @@
+# The Fundamental Separation: React.cache() vs. Data Cache
+
 Understanding how `React.cache()` interacts with Server Action revalidation (such as `revalidatePath` or `revalidateTag` in Next.js / React Server Components) while using `useOptimistic` requires looking at the lifecycle of **Request-Scoped Cache vs. Long-Lived Data Cache**.
 
 ---

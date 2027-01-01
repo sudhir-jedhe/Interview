@@ -1,3 +1,5 @@
+# Update Dependencies
+
 Migrating a TypeScript project to ESLint v9 Flat Config replaces the legacy `.eslintrc.*` and `.eslintignore` files with a single `eslint.config.mjs` (or `eslint.config.js` / `eslint.config.ts`) file using the unified `typescript-eslint` library.
 
 ---

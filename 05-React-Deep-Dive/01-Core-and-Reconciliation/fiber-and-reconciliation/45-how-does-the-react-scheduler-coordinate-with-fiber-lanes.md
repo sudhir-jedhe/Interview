@@ -1,3 +1,5 @@
+# The Division of Labor: Fiber Lanes vs. Scheduler Priorities
+
 The **React Scheduler** (`scheduler` package) is an independent, cooperative multitasking engine that acts like an OS process scheduler for the browser's main thread. It works alongside **React Fiber** (`react-reconciler`), which decides *what* to render and with what priority (Lanes), while the Scheduler decides *when* to execute that work without dropping browser frames.
 
 ---

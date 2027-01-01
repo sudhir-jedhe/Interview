@@ -1,3 +1,5 @@
+# The Three Phases of a Component Lifecycle
+
 Understanding the **React Lifecycle** is essential for managing side effects, fetching data, handling DOM interactions, and optimizing component performance.
 
 In modern React, components are divided into **Function Components** (using React Hooks) and legacy **Class Components** (using lifecycle methods).

@@ -1,3 +1,5 @@
+# Reference
+
 **`useActionState`** (introduced in React 19) is a powerful Hook designed to manage asynchronous operations, track their pending states, and update the UI based on their results. It was created to streamline data mutations, form submissions, and server actions without needing manual `useState` and `isPending` boilerplate.
 
 Here is a comprehensive breakdown of the `useActionState` API, its usage, and how to troubleshoot common issues.

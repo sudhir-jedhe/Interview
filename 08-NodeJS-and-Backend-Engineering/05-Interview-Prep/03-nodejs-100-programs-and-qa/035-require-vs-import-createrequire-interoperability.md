@@ -1,3 +1,5 @@
+# require() vs import & createRequire() Interoperability
+
 ### 35. `require()` vs `import` & `createRequire()` Interoperability
 
 **Deep Dive:**

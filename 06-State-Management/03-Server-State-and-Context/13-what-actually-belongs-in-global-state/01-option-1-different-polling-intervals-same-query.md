@@ -1,3 +1,5 @@
+# Option 1: Different polling intervals, same query
+
 ### **Option 1: Different polling intervals, same query**
 
 TanStack Query supports observer-level polling configuration.

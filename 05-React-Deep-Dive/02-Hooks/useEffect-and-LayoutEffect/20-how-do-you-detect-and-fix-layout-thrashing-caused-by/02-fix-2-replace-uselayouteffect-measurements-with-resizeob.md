@@ -1,3 +1,5 @@
+# Fix 2: Replace useLayoutEffect Measurements with ResizeObserver
+
 #### Fix 2: Replace `useLayoutEffect` Measurements with `ResizeObserver`
 
 Instead of synchronously measuring the DOM in the render/commit pipeline, use `ResizeObserver`. It delivers size changes asynchronously at the start of the next frame, completely avoiding layout thrashing.

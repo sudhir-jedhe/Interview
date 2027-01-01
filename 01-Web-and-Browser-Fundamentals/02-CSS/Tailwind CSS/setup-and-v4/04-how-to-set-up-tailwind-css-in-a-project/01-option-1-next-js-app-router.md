@@ -1,3 +1,5 @@
+# Option 1: Next.js (App Router)
+
 ### Option 1: Next.js (App Router)
 
 1. **Install Tailwind CSS & PostCSS plugin:**

@@ -1,3 +1,5 @@
+# Strategy 1: Separate State from Action Handlers (The Dual-Context Pattern)
+
 When a value inside a React Context Provider changes, **every component that calls `useContext` on that provider will re-render**, even if it only uses a piece of the context that didn't change.
 
 If you put both **frequently changing state** (like user input, active tabs, or mouse coordinates) and **rarely changing state** (like user settings) into a single Context object, any minor update forces the entire consumer component tree to re-render.

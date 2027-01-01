@@ -1,3 +1,5 @@
+# Execution Pipeline & Browser Paint Intermission
+
 The **Passive Effects Phase** is the fourth and final sub-phase of React's **Commit Phase**.
 
 While the preceding phases (Before Mutation, Mutation, and Layout) execute **synchronously on the main thread** to ensure live DOM consistency before the screen updates, the Passive Effects Phase is explicitly designed to be **asynchronous and non-blocking**.

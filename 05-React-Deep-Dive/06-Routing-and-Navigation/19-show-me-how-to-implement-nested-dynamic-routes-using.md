@@ -1,3 +1,5 @@
+# Route Configuration (createBrowserRouter)
+
 Using `createBrowserRouter` with **loaders** eliminates `useEffect` data fetching waterfalls by parallelizing data fetching before components render. In nested setups, parent and child loaders run in parallel across the route tree.
 
 ---

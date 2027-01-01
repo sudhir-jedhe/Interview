@@ -1,3 +1,5 @@
+# Step 1: Install Dependencies
+
 Building accessible tabs with a sliding background pill indicator requires two key pieces:
 
 1. **Radix UI (`@radix-ui/react-tabs`)** for accessibility, keyboard navigation (`ArrowLeft` / `ArrowRight`), and `aria-*` state synchronization.

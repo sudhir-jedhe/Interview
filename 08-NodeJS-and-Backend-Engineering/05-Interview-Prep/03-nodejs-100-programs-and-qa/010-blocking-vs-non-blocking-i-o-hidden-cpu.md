@@ -1,3 +1,5 @@
+# Blocking vs Non-Blocking I/O & Hidden CPU Blocking
+
 ### 10. Blocking vs Non-Blocking I/O & Hidden CPU Blocking
 
 **Deep Dive:**

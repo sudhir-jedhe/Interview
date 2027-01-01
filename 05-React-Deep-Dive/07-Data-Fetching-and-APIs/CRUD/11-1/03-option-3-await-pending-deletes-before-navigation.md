@@ -1,3 +1,5 @@
+# Option 3: Await Pending Deletes Before Navigation (useBlocker in Data Routers)
+
 ### Option 3: Await Pending Deletes Before Navigation (`useBlocker` in Data Routers)
 
 If you're using `createBrowserRouter` and want to guarantee the HTTP `DELETE` finishes (or let the user confirm) **before** the new route fetches fresh data, use `useBlocker` instead of fire-and-forget `fetch(..., { keepalive: true })`:

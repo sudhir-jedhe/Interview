@@ -1,3 +1,5 @@
+# Implementation (Using useSyncExternalStore)
+
 `useNetworkState` is a client-side custom React hook that subscribes to the browser's `navigator.onLine` events (`online` / `offline`) and the **Network Information API** (`navigator.connection`), returning a reactive snapshot of connectivity status, estimated bandwidth, latency, data-saver mode, and connection type.
 
 ### Implementation (Using `useSyncExternalStore`)

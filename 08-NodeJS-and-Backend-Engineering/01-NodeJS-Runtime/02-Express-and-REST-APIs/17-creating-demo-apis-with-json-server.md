@@ -1,3 +1,5 @@
+# Setup & Installation
+
 **`json-server`** lets you spin up a full, zero-code fake REST API with persistent CRUD operations from a single JSON file in under a minute—ideal for frontend prototyping, mocking backend endpoints, and testing HTTP clients.
 
 ---

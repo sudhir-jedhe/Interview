@@ -1,3 +1,5 @@
+# Question 98: What are the 'use memo' and 'use no memo' directives in React Compiler?
+
 ### Question 98: What are the `'use memo'` and `'use no memo'` directives in React Compiler?
 
 - **Category:** Comparison | **Level:** Advanced

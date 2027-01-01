@@ -1,3 +1,5 @@
+# Code Splitting & Lazy Loading
+
 Optimizing a React app is essential to ensure better performance, faster load times, and a smooth user experience. There are multiple strategies and techniques you can apply to optimize both the **build** and **runtime** performance of your React application.
 
 Here's a comprehensive guide to **optimize a React app** across various areas:

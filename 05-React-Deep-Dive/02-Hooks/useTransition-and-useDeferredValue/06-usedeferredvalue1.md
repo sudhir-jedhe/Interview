@@ -1,3 +1,5 @@
+# Reference
+
 **`useDeferredValue`** is a React Hook that lets you defer updating a specific part of the UI so that it doesn't block the main thread. It is primarily used to keep your application highly responsive—like ensuring a text input doesn't lag—while React handles heavy background calculations or data fetching.
 
 Here is a detailed breakdown of its API and how to implement its core usage patterns.

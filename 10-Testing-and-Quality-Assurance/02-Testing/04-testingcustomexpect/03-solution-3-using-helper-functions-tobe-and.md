@@ -1,3 +1,5 @@
+# Solution 3: Using Helper Functions (toBe and notToBe)
+
 ### **Solution 3: Using Helper Functions (`toBe` and `notToBe`)**
 
 ```javascript

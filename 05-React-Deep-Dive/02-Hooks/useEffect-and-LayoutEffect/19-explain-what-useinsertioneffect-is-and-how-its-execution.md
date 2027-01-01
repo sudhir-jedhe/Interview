@@ -1,3 +1,5 @@
+# The Problem It Solves: Style Invalidation & Forced Reflows
+
 `useInsertionEffect` is a specialized Hook introduced in React 18 specifically for **CSS-in-JS library authors** (like styled-components and Emotion). It allows injecting dynamic `<style>` tags or CSS rules into the DOM **before** any layout measurements are read.
 
 ---

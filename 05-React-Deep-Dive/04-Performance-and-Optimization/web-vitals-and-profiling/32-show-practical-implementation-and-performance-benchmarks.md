@@ -1,3 +1,5 @@
+# Practical Implementation: Long Feed Optimization
+
 ### Practical Implementation: Long Feed Optimization
 
 When rendering long lists (infinite scrolls, tables, feeds), browsers normally execute full Layout and Paint cycles for every DOM node on initial load—even if 95% of those items are below the fold.

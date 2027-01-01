@@ -1,3 +1,5 @@
+# Configure the Redis Client & Rate Limiter
+
 Because Server Actions are public HTTP endpoints, they can be targeted by automated bots or brute-force requests.
 
 You can rate limit Server Actions at two distinct layers:

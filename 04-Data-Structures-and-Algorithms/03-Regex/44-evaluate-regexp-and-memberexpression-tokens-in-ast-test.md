@@ -1,3 +1,5 @@
+# Minimal AST Nodes Needed
+
 To evaluate expressions like `/test/.test(str)` or `obj.method(arg)` in an AST interpreter, you need two pieces working together:
 
 1. **A Parser** that parses tokens into nodes following the standard ESTree spec:

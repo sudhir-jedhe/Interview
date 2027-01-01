@@ -1,3 +1,5 @@
+# What are Git Submodules vs Git Subtrees?
+
 **93. What are Git Submodules vs Git Subtrees?**
 
 * **Submodule:** A pointer commit SHA tracking a specific external Git repository embedded inside your repo. Requires `git submodule update --init`.

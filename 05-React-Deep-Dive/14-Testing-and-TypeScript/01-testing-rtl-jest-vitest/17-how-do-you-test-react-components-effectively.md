@@ -1,3 +1,5 @@
+# The Core Philosophy: Test Behavior, Not Implementation
+
 Testing React components effectively requires a balanced strategy that prioritizes user-centric behavior over implementation details. The goal is to build confidence that your application works for end users while maintaining a resilient test suite that doesn't break when you refactor code.
 
 Here is the modern industry-standard approach using **React Testing Library (RTL)** and **Vitest** (or **Jest**).

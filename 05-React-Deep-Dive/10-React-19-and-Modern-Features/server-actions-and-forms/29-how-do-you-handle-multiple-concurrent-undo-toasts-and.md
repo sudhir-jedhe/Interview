@@ -1,3 +1,5 @@
+# Step 1: The Permanent Server Action
+
 Managing multiple concurrent undo toasts in React 19 requires coordinating three pieces of state:
 
 1. **Speculative UI Layer (`useOptimistic`):** Keeps deleted items hidden instantly from the main list.

@@ -1,3 +1,5 @@
+# What is Middleware in Redux?
+
 ### **What is Middleware in Redux?**
 
 **Middleware** in Redux is a **function** that sits between the **dispatching of an action** and the **reduction of the state** in the Redux store. Middleware allows you to extend Redux's capabilities by intercepting and processing actions before they reach the reducers or by dispatching additional actions.

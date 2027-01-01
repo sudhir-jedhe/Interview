@@ -35,3 +35,10 @@ Follow steps **1 → 5** so theory builds naturally into code, quizzes, and hand
 ### Step 5: Practice, Problems & Challenges (1)
 
 - [Blind 75.md](19-blind-75.md) ✅
+
+## Quick Guides & Moved Algorithm Notes
+- [00-CHEAT-SHEET.md](00-CHEAT-SHEET.md)
+- [00-TOP-12-INTERVIEW-PATTERNS-JS.md](00-TOP-12-INTERVIEW-PATTERNS-JS.md)
+- [01-flood-fill-algorithm.md](01-flood-fill-algorithm.md)
+- [02-k-means.md](02-k-means.md)
+- [03-containerwithmaxwater.md](03-containerwithmaxwater.md)

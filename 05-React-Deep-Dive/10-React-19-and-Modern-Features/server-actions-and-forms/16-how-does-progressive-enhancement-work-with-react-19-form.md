@@ -1,3 +1,5 @@
+# How the Dual Lifecycle Works
+
 In React 19, form actions work **before or even without client JavaScript downloading and executing**.
 
 When JavaScript is disabled (or still downloading over a slow connection), React falls back to standard web-native form submission behavior (`<form method="POST">`) without requiring custom legacy fallbacks.

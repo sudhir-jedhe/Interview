@@ -1,3 +1,5 @@
+# Securing JWTs on the Client-Side
+
 ### **Securing JWTs on the Client-Side**
 
 JSON Web Tokens (JWTs) are a popular method for authentication, but their improper storage and handling on the client side can expose them to attacks. Here's a detailed guide on securing JWTs to mitigate risks like **XSS (Cross-Site Scripting)** and **CSRF (Cross-Site Request Forgery)**.

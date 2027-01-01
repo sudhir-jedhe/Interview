@@ -1,3 +1,5 @@
+# Basic Record with Union Keys (Exhaustive Dictionaries)
+
 TypeScript's built-in **`Record<Keys, Type>`** utility type is a shorthand mapped type that constructs an object type whose property keys are `Keys` and whose property values are `Type`.
 
 Under the hood, TypeScript defines `Record` directly as a mapped type:

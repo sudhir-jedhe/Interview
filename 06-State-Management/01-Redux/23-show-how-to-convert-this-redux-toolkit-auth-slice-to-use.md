@@ -1,3 +1,5 @@
+# File Structure
+
 Here is how to convert a synchronous Redux Toolkit authentication slice into an asynchronous flow using **`createAsyncThunk`**.
 
 This implementation handles asynchronous API requests for `login`, `register`, and `logout`, manages loading and error states, and stores JWT access tokens securely in memory while persisting user metadata.

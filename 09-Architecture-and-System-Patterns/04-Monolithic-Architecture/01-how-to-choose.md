@@ -1,3 +1,5 @@
+# Monolithic architecture (React application)
+
 As a senior React developer, I would organize the project differently depending on whether we choose a **monolithic architecture or a microservices-based architecture**.
 
 One important distinction: React is a frontend library. On the frontend, the equivalent architectural decision is often **monolithic frontend vs micro-frontends**. Microservices primarily describe backend services.

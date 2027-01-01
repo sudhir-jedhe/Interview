@@ -1,3 +1,5 @@
+# Working with Whitespace in JavaScript using Regular Expressions
+
 ### Working with Whitespace in JavaScript using Regular Expressions
 
 Whitespace characters (spaces, tabs, newlines, etc.) are essential for formatting text and separating elements within a string. In JavaScript, the `\s` regular expression is used to match any whitespace character, and this can be quite useful for various string manipulation tasks.

@@ -1,3 +1,5 @@
+# Set Up the React Project
+
 To build your own real-time search filter in React, we'll walk through how to achieve the following:
 
 - Fetch data from the **JSONPlaceholder API** (`/posts` endpoint).

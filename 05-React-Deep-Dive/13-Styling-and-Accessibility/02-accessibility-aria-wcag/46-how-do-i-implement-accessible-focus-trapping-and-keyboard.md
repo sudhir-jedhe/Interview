@@ -1,3 +1,5 @@
+# Accessible Flyout Component (components/AccessibleFlyoutItem.tsx)
+
 To make hover flyouts fully accessible, they must operate like standard menus following the **WAI-ARIA Menu/Menubar Design Pattern**:
 
 1. **Trigger Semantics:** Use `aria-haspopup="true"` and `aria-expanded`.

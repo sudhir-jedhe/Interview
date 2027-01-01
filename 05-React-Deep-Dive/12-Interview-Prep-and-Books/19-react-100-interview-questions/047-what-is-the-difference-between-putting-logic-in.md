@@ -1,3 +1,5 @@
+# Question 47: What is the difference between putting logic in an event handler and putting 
+
 ### Question 47: What is the difference between putting logic in an event handler and putting it in an Effect?
 
 - **Category:** Comparison | **Level:** Intermediate

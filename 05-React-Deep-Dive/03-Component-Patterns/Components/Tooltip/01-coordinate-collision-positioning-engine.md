@@ -1,3 +1,5 @@
+# Coordinate & Collision Positioning Engine
+
 Here is a complete, production-ready **Tooltip Component System built from scratch** in React and TypeScript with **zero external floating/positioning libraries**.
 
 ---

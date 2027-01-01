@@ -1,3 +1,5 @@
+# Overview of DOM Rendering Patterns
+
 In Front-End System Design, **DOM Rendering Patterns** dictate **where, when, and how** application HTML, CSS, and JavaScript are generated and painted to the screen. Choosing the right rendering pattern directly controls **Core Web Vitals** (TTFB, LCP, INP, CLS), server hosting costs, bundle sizes, and overall user experience.
 
 ---

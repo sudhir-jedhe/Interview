@@ -1,3 +1,5 @@
+# File Structure
+
 Here is a complete, production-ready React application setup using **Redux Toolkit (RTK)** to manage authentication state (`login`, `register`, `logout`) with automatic state persistence in **`localStorage`**.
 
 ---

@@ -1,3 +1,5 @@
+# Completely Removing from the DOM (Conditional Rendering)
+
 There are two fundamental approaches to hiding elements in React: **removing them completely from the DOM** (unmounting/conditional rendering) and **keeping them in the DOM while concealing them visually** (CSS-based approaches).
 
 | Method                          | Remains in DOM? | Resets State/Lifecycle? | Layout Impact            |

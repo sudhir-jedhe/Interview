@@ -1,8 +1,6 @@
 # allPrimesfromToN
 
 ```js
-
-```js
 let allPrimes = (n) => {
     //Create new n+1 array and mark them as true
     let isPrime = new Array(n+1).fill(true);
@@ -27,10 +25,9 @@ let allPrimes = (n) => {
  
     return primes;
  }
+```
 
-
-
- Input:
+Input:
 10
 
 Output:

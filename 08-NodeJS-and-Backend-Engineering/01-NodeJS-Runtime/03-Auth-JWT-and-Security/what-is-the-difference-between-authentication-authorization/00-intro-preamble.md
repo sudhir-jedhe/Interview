@@ -1,3 +1,5 @@
+# Difference Between Authentication and Authorization
+
 ## **Difference Between Authentication and Authorization**
 
 **Authentication** verifies **who you are**, whereas **Authorization** determines **what you are allowed to access or do**.

@@ -1,3 +1,5 @@
+# Reference & How It Works
+
 **`'use client'`** is a directive used in React Server Components (RSC) architecture to mark the boundary between server-side code and client-side code. It explicitly tells the bundler that the file and its imported dependency tree belong on the client.
 
 ---

@@ -1,3 +1,5 @@
+# Granular Subscriptions vs. All-or-Nothing Notifications
+
 The metaphor of **“pipeline vs. buckets”** gets straight to the architectural difference between Redux and React’s Context API:
 
 * **Context API is a bucket brigade:** You put a value into a container at the top of the tree, and the entire bucket is tipped downstream to whoever asked for it (and often whoever sits nearby).

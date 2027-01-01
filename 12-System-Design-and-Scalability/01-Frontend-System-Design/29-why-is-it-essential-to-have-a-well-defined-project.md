@@ -1,3 +1,5 @@
+# Better code organization
+
 A well-defined project structure is essential in a React application because it improves **maintainability, scalability, code reusability, collaboration, and testability**.
 
 In a small application, developers can manage files easily. However, in a large-scale application with multiple developers and business modules, poor project organization can lead to duplicated code, tight coupling, difficult debugging, and slower development.

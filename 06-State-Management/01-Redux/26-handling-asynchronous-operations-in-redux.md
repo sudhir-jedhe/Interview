@@ -1,3 +1,5 @@
+# Handling Async Operations with Redux Thunk
+
 Handling **asynchronous operations** in Redux is a common task when interacting with APIs, making network requests, or performing other asynchronous operations like fetching data or submitting forms. Since Redux itself is **synchronous**, it doesn't provide built-in support for async operations. However, there are several strategies and middleware that can help you handle async logic in Redux, with the most popular being **Redux Thunk** and **Redux Saga**.
 
 Let's walk through the most common approaches for handling async operations in Redux.

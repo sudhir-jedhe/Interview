@@ -1,3 +1,5 @@
+# Method 2: Enable Verbose Logging
+
 ## Method 2: Enable Verbose Logging
 
 ```bash

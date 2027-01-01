@@ -1,3 +1,5 @@
+# Overview: Architectural Philosophy
+
 Here is the complete, professional breakdown of an **Enterprise React Application Architecture and Folder Structure** in English, structured specifically for a Senior/Lead Front-End Developer interview.
 
 ---

@@ -1,3 +1,5 @@
+# Solution 1: AbortController (Recommended)
+
 ## **Solution 1: AbortController (Recommended)**
 
 Use `AbortController` to cancel the previous API request when the component unmounts.

@@ -1,3 +1,5 @@
+# Contrast Calculation Engine (utils/contrast.ts)
+
 An interactive theme switcher that calculates real-time WCAG 2.1 contrast ratios uses relative luminance math to evaluate text-to-background contrast, ensuring every selected color scheme meets accessibility standards (AA $\ge 4.5:1$, AAA $\ge 7:1$).
 
 ---

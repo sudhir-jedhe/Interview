@@ -1,3 +1,5 @@
+# Core Concepts & Fundamentals
+
 The most critical and frequently asked interview questions covering **`package.json`** and **`package-lock.json`**, categorized by concepts, practical scenarios, and internal mechanics.
 
 ---

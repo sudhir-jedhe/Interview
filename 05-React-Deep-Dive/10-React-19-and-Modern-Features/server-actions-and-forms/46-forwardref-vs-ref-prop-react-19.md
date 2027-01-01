@@ -1,3 +1,5 @@
+# forwardRef vs a ref Prop (React 19+)
+
 ### 1. `forwardRef` vs a `ref` Prop (React 19+)
 
 | Dimension                | `forwardRef` (Legacy / React 16.8–18)                                                                  | `ref` as a Standard Prop (React 19)                                                |

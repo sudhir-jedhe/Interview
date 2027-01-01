@@ -1,3 +1,5 @@
+# The Problem: "Wrapper Hell" and False Hierarchy
+
 Before React 16.8, sharing stateful logic (like subscription management, mouse tracking, or form handling) across components required either **Higher-Order Components (HOCs)** or **Render Props**.
 
 React **Custom Hooks** replaced the Render Props pattern by decoupling stateful logic from the component rendering hierarchy entirely.

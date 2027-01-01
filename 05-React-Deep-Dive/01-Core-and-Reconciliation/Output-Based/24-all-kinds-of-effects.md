@@ -1,3 +1,5 @@
+# All Kinds Of Effects
+
 ```js
 // This is a React Quiz from BFE.dev
 

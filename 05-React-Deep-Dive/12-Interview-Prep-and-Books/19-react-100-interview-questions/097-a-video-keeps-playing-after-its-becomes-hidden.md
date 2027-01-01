@@ -1,3 +1,5 @@
+# Question 97: A video keeps playing after its  becomes hidden. Why can that happen?
+
 ### Question 97: A video keeps playing after its `<Activity>` becomes hidden. Why can that happen?
 
 - **Category:** Scenario | **Level:** Advanced

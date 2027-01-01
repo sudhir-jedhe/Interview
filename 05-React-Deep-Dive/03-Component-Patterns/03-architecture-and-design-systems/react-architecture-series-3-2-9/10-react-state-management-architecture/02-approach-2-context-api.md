@@ -1,3 +1,5 @@
+# Approach 2: Context API
+
 ### **Approach 2: Context API**
 
 Provide a shared value through Context.

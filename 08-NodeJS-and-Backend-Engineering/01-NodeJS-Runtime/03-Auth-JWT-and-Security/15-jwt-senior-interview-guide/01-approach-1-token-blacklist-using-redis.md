@@ -1,3 +1,5 @@
+# Approach 1: Token blacklist using Redis
+
 ### **Approach 1: Token blacklist using Redis**
 
 When a user logs out, store the token identifier (`jti`) in Redis until the token expires.

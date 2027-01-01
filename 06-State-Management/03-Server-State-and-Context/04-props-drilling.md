@@ -1,3 +1,5 @@
+# What is Props Drilling?
+
 ### What is Props Drilling?
 
 **Props drilling** refers to the process of passing data from a parent component to a deeply nested child component through multiple layers of intermediate components. This can make the code harder to maintain and less readable, especially when there are many layers of components involved.

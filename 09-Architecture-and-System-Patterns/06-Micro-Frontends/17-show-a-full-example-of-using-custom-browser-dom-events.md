@@ -1,3 +1,5 @@
+# Step 1: Create a Strongly-Typed Event Contract
+
 Show a full example of using custom browser DOM events for communication between two isolated Micro-Frontends.
 
 Using native **Custom DOM Events** is the industry-standard, framework-agnostic way to enable communication between isolated Micro-Frontends (MFEs). It keeps MFEs completely decoupled—neither app needs to know about the internal implementation, state management, or React component hierarchy of the other.

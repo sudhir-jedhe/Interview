@@ -1,3 +1,5 @@
+# Local Component State (useState)
+
 In React, choosing the right way to store values depends on **where** the data needs to be accessed, **how often** it changes, and whether changes should **trigger a UI re-render**.
 
 Here is a breakdown of the primary ways to store values in React:

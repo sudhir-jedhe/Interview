@@ -1,3 +1,5 @@
+# Approach 2: Different limits for different APIs
+
 ### **Approach 2: Different limits for different APIs**
 
 Not every endpoint should have the same rate limit.

@@ -1,3 +1,5 @@
+# Approach 1: Generate a cache key
+
 ### **Approach 1: Generate a cache key**
 
 The cache key should include:

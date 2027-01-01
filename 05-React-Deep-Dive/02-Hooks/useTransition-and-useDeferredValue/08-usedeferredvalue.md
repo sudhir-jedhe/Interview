@@ -1,3 +1,5 @@
+# Syntax
+
 `useDeferredValue` is a React hook introduced in **React 18** that lets you defer updating a non-critical part of the UI. It accepts a value (like state or a prop) and returns a "lagging" version of that value that updates in the background.
 
 ---

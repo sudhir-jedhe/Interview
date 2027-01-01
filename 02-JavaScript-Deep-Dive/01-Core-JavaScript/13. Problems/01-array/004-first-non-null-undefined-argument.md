@@ -1,6 +1,35 @@
-# first-non-null-undefined-argument
+# **First Non-Null / Undefined Argument in JavaScript**
 
-```js
+Your code demonstrates the implementation of a **coalesce function**, similar to the nullish coalescing operator (`??`) in JavaScript.
+
+The purpose is to return the first argument that is neither `null` nor `undefined`.
+
+Let's understand all four examples, including an important issue in your `yearlyIncome()` implementation.
+
+## **1. Problem statement**
+
+Given multiple arguments, return the first argument that is not `null` or `undefined`.
+
+If all arguments are `null` or `undefined`, return `undefined`.
+
+### **Input and output**
+
+| Input                                | Output      |
+| ------------------------------------ | ----------- |
+| `coalesce(null, undefined, "Hello")` | `"Hello"`   |
+| `coalesce(null, 10, 20)`             | `10`        |
+| `coalesce(undefined, false, true)`   | `false`     |
+| `coalesce(null, undefined)`          | `undefined` |
+| `coalesce(0, 10)`                    | `0`         |
+| `coalesce("", "Hello")`              | `""`        |
+
+**Important:** Unlike `||`, this function must preserve valid falsy values such as `0`, `false`, and `""`.
+
+## **2. Approach 1: Using&#x20;**`arguments`
+
+Your first implementation:
+
+```javascript
 function coalesce() {
   for (let i = 0; i < arguments.length; i++) {
     if (arguments[i] != null) {
@@ -9,75 +38,1184 @@ function coalesce() {
   }
 }
 
-console.log(coalesce(null, undefined, "First", 1, 2, 3, null)); //First
+console.log(coalesce(null, undefined, "First", 1, 2, 3, null));
 
-/*********************** */
+// First
+```
 
+### **Explanation**
+
+The `arguments` object is an array-like object available inside traditional functions.
+
+It contains all arguments passed to the function.
+
+```javascript
+function demo() {
+  console.log(arguments);
+  console.log(arguments.length);
+}
+
+demo("Hello", 10, true);
+```
+
+Conceptually:
+
+```javascript
+{
+  0: "Hello",
+  1: 10,
+  2: true,
+  length: 3
+}
+```
+
+### **Important condition**
+
+```javascript
+arguments[i] != null;
+```
+
+This uses loose inequality intentionally.
+
+In JavaScript:
+
+```javascript
+null == undefined; // true
+
+null != undefined; // false
+```
+
+Therefore:
+
+```javascript
+value != null;
+```
+
+excludes both `null` and `undefined`.
+
+But it preserves:
+
+```javascript
+0 != null; // true
+false != null; // true
+"" != null; // true
+NaN != null; // true
+```
+
+### **Step-by-step execution**
+
+For:
+
+```javascript
+coalesce(null, undefined, "First", 1, 2);
+```
+
+| Index | Value     | `value != null` | Action   |
+| ----- | --------- | --------------- | -------- |
+| 0     | null      | false           | Continue |
+| 1     | undefined | false           | Continue |
+| 2     | "First"   | true            | Return   |
+
+Output:
+
+```plaintext
+First
+```
+
+**Complexity:**
+
+- Time: O(n) worst case.
+- Space: O(1) auxiliary space.
+
+## **3. Approach 2: Using ES6 Rest Parameters and&#x20;**`find()`
+
+Your second implementation:
+
+```javascript
 const coalesceES6 = (...args) =>
   args.find((_) => ![null, undefined].includes(_));
+
 console.log(coalesceES6(null, undefined, "Value One", 1, 2, 3, null));
 
-/************************************************************** */
+// Value One
+```
 
-let products = [
+### **Explanation**
+
+There are two important concepts here.
+
+**A. Rest parameters**
+
+```javascript
+(...args)
+```
+
+Rest parameters collect all arguments into a real array.
+
+```javascript
+function demo(...args) {
+  console.log(Array.isArray(args)); // true
+}
+
+demo(10, 20, 30);
+```
+
+**B. Array.find()**
+
+```javascript
+args.find(callback);
+```
+
+`find()` returns the first element for which the callback returns `true`.
+
+Your condition:
+
+```javascript
+![null, undefined].includes(_);
+```
+
+Checks whether the current value is neither `null` nor `undefined`.
+
+Example:
+
+```javascript
+[null, undefined].includes(null); // true
+[null, undefined].includes(10); // false
+```
+
+After applying `!`:
+
+```javascript
+![null, undefined].includes(null); // false
+![null, undefined].includes(10); // true
+```
+
+### **Improved implementation**
+
+You don't need to create a temporary array for every callback execution.
+
+```javascript
+const coalesce = (...args) => args.find((value) => value != null);
+```
+
+This is shorter and easier to understand.
+
+**Complexity:**
+
+- Time: O(n) worst case.
+- Space: O(n) for the rest parameter array.
+
+Note that `find()` also visits empty array positions as `undefined`, unlike methods such as `filter()`.
+
+## **4. Approach 3: Using coalesce for product descriptions**
+
+Your third example demonstrates a practical use case: providing a fallback summary when a product summary is missing.
+
+### **Your implementation**
+
+```javascript
+const products = [
   {
     id: 1,
-    desc: `The best in class toaster that has 140 
- watt power consumption with nice features that 
- roast your bread just fine. Also comes bundled 
- in a nice cute case.`,
-    summ: `Get world class breakfasts`,
+    desc: "The best in class toaster that has 140 watt power consumption.",
+    summ: "Get world class breakfasts",
   },
   {
     id: 2,
-    desc: `A massager that relieves all your pains 
- without the hassles of charging it daily 
- or even hourly as it comes packed with Li-Ion 
- batteries that last upto 8 hrs.`,
+    desc: "A massager that relieves all your pains without hassles.",
     summ: "Warm comfort for your back",
   },
   {
     id: 3,
-    desc: `An air conditioner with a difference that 
- not only cools your room to the best temperatures 
- but also provides cleanliness and disinfection at 
- best in class standards`,
+    desc: "An air conditioner with a difference that provides cleanliness.",
     summ: null,
   },
 ];
 
-const coalesceES6 = (...args) =>
-  args.find((_) => ![null, undefined].includes(_));
+const coalesce = (...args) => args.find((value) => value != null);
 
 function displayProdCat(products) {
-  for (let product of products) {
+  for (const product of products) {
     console.log(`ID = ${product.id}`);
     console.log(`Description = ${product.desc}`);
-    let summProd = coalesceES6(product.summ, product.desc.slice(0, 50) + "...");
-    console.log(`Summary = ${summProd}`);
+
+    const summary = coalesce(product.summ, product.desc.slice(0, 50) + "...");
+
+    console.log(`Summary = ${summary}`);
   }
 }
 
 displayProdCat(products);
+```
 
-/************************** */
+### **Explanation**
 
+Consider product 3:
+
+```javascript
+{
+  id: 3,
+  desc: "An air conditioner with a difference...",
+  summ: null
+}
+```
+
+The function receives:
+
+```javascript
+coalesce(null, "An air conditioner with a difference...");
+```
+
+Execution:
+
+1. First argument is `null`, so skip it.
+2. Second argument contains the fallback description.
+3. Return the fallback description.
+
+This is called **fallback value handling**.
+
+### **Important interview distinction**
+
+What happens if the summary is an empty string?
+
+```javascript
+const product = {
+  summ: "",
+};
+
+console.log(coalesce(product.summ, "Default summary"));
+// ""
+```
+
+Your coalesce implementation returns an empty string because it only excludes `null` and `undefined`.
+
+If you want to exclude all falsy values, you would use:
+
+```javascript
+const summary = product.summ || "Default summary";
+```
+
+These two approaches have different behavior.
+
+\| Value | `coalesce(value, "Default")` | `value || "Default"` |\
+\|---|---|---|\
+\| `null` | Default | Default |\
+\| `undefined` | Default | Default |\
+\| `0` | 0 | Default |\
+\| `false` | false | Default |\
+\| `""` | "" | Default |\
+\| `NaN` | NaN | Default |\
+\| `"Hello"` | Hello | Hello |
+
+## **5. Approach 4: Using coalesce with&#x20;**`reduce()`**&#x20;for yearly income**
+
+This is the most interesting example because it combines three JavaScript concepts:
+
+1. Sparse arrays.
+2. `reduce()`.
+3. Nullish fallback values.
+
+### **Your implementation**
+
+```javascript
 const incomeFigures = {
   default: 1000,
   monthWise: [1200, , 600, 2100, , 329, 1490, , 780, 980, , 1210],
 };
 
-const coalesceES6 = (...args) =>
-  args.find((_) => ![null, undefined].includes(_));
+const coalesce = (...args) => args.find((value) => value != null);
 
 function yearlyIncome(incomeFig) {
   return incomeFig.monthWise.reduce(
-    (total, inc) => total + coalesceES6(inc, incomeFig.default)
+    (total, inc) => total + coalesce(inc, incomeFig.default),
   );
 }
 
-console.log(
-  `Yearly income equals 
-${yearlyIncome(incomeFigures)}`
-);
+console.log(yearlyIncome(incomeFigures));
 ```
+
+### **Step 1: Understand the sparse array**
+
+Your array contains 12 positions representing 12 months.
+
+**Monthly income**
+
+Month 1
+
+**1,200**\
+
+Month 2
+
+**Empty**\
+
+Hole
+
+Month 3
+
+**600**\
+
+Month 4
+
+**2,100**\
+
+Month 5
+
+**Empty**\
+
+Hole
+
+Month 6
+
+**329**\
+
+Month 7
+
+**1,490**\
+
+Month 8
+
+**Empty**\
+
+Hole
+
+Month 9
+
+**780**\
+
+Month 10
+
+**980**\
+
+Month 11
+
+**Empty**\
+
+Hole
+
+Month 12
+
+**1,210**\
+
+Empty positions are sparse holes, not explicitly stored undefined values.
+
+Notice:
+
+```javascript
+const arr = [1200, , 600];
+
+console.log(arr.length); // 3
+console.log(1 in arr); // false
+```
+
+Index `1` does not contain an actual property.
+
+### **Step 2: Understand the coalesce fallback**
+
+```javascript
+coalesce(600, 1000); // 600
+
+coalesce(undefined, 1000); // 1000
+```
+
+The intended business rule is:
+
+- If monthly income exists, use it.
+- Otherwise, use the default income of 1000.
+
+### **Step 3: Important issue with your reduce implementation**
+
+Your current implementation does not actually apply the default income to sparse holes.
+
+Why?
+
+Because `reduce()` skips missing array indexes.
+
+For example:
+
+```javascript
+const arr = [100, , 300];
+
+const result = arr.reduce((total, value) => {
+  console.log(value);
+  return total + coalesce(value, 1000);
+});
+
+console.log(result);
+```
+
+Output:
+
+```plaintext
+300
+400
+```
+
+The callback is never executed for the missing index `1`.
+
+Also, because you didn't provide an initial accumulator, `reduce()` uses the first existing element (`100`) as the initial accumulator.
+
+Therefore, your original yearly income calculation ignores all sparse months.
+
+### **Step 4: Correct implementation**
+
+If the intention is to use the default income for every missing month, explicitly iterate through all 12 positions.
+
+```javascript
+function yearlyIncome(incomeFig) {
+  return incomeFig.monthWise.reduce(
+    (total, inc) => total + coalesce(inc, incomeFig.default),
+    0,
+  );
+}
+```
+
+However, this still skips sparse holes.
+
+A correct solution is:
+
+```javascript
+function yearlyIncome(incomeFig) {
+  return Array.from({ length: 12 }, (_, index) =>
+    coalesce(incomeFig.monthWise[index], incomeFig.default),
+  ).reduce((total, income) => total + income, 0);
+}
+
+console.log(yearlyIncome(incomeFigures));
+```
+
+Here, `Array.from()` creates 12 positions and calls the mapping function for every position.
+
+MONTHLY CALCULATION
+
+| Month | Actual income | Applied income |
+| ----- | ------------- | -------------- |
+| 1     | 1200          | 1200           |
+| 2     | Missing       | 1000           |
+| 3     | 600           | 600            |
+| 4     | 2100          | 2100           |
+| 5     | Missing       | 1000           |
+| 6     | 329           | 329            |
+| 7     | 1490          | 1490           |
+| 8     | Missing       | 1000           |
+| 9     | 780           | 780            |
+| 10    | 980           | 980            |
+| 11    | Missing       | 1000           |
+| 12    | 1210          | 1210           |
+
+# **12,689**
+
+Corrected yearly income
+
+**Another important edge case:** If an index explicitly contains `undefined`, your coalesce function will use the default. A sparse hole is accessed as `undefined` too, but `reduce()` skips that hole before invoking the callback.
+
+## **6. Comparison:&#x20;**`arguments`**, Rest Parameters,&#x20;**`find()`**&#x20;and&#x20;**`??`
+
+| Feature                   | `arguments` | Rest `...args`  | `find()`            | `??`                      |
+| ------------------------- | ----------- | --------------- | ------------------- | ------------------------- |
+| Available since           | ES3         | ES6             | ES6                 | ES2020                    |
+| Array or array-like       | Array-like  | Array           | Array method        | Operator                  |
+| Returns first non-nullish | Custom loop | Custom callback | Yes, with predicate | Only between two operands |
+| Preserves falsy values    | Yes         | Yes             | Yes                 | Yes                       |
+
+### **Modern JavaScript alternative: Nullish coalescing**
+
+```javascript
+const value = null ?? "Default";
+
+console.log(value); // Default
+```
+
+For multiple values, chain the operator:
+
+```javascript
+const value = null ?? undefined ?? "First" ?? 100;
+
+console.log(value); // First
+```
+
+Unlike your custom function, `??` directly handles only two operands at a time.
+
+## **7. Best implementation for interviews**
+
+I recommend this implementation:
+
+```javascript
+function coalesce(...args) {
+  return args.find((value) => value != null);
+}
+
+console.log(coalesce(null, undefined, 0, 10));
+// 0
+
+console.log(coalesce(null, undefined, false, true));
+// false
+
+console.log(coalesce(null, undefined, ""));
+// ""
+
+console.log(coalesce(null, undefined));
+// undefined
+```
+
+### **Complexity analysis**
+
+- Time complexity: O(n) worst case.
+- Space complexity: O(n), because rest parameters create an array.
+
+If you want O(1) auxiliary space, use the traditional `arguments` implementation.
+
+## **8. Senior JavaScript interview follow-up questions**
+
+1. What is the difference between `??` and `||`?
+2. Why does `value != null` check both `null` and `undefined`?
+3. What happens when all arguments are `null` or `undefined`?
+4. What is the difference between `arguments` and rest parameters?
+5. Why are rest parameters real arrays but `arguments` is array-like?
+6. Does `Array.prototype.find()` visit sparse array holes?
+7. What is the difference between `find()` and `filter()`?
+8. How would you implement `coalesce()` without using any built-in array methods?
+9. How would you implement a lazy coalesce function that evaluates fallback functions only when needed?
+10. Why does `reduce()` skip sparse array holes?
+11. How would you handle explicit `undefined` differently from a missing array property?
+12. What is the difference between `??`, `?.`, and `||`?
+
+## **9. Quick practice challenge**
+
+**Test your understanding**
+
+0/5 answered
+
+**1. What is the output?**
+
+coalesce(null, undefined, 0, 10)
+
+10
+
+0
+
+null
+
+undefined
+
+**2. What is the output?**
+
+null || 100
+
+null
+
+100
+
+undefined
+
+**3. What is the output?**
+
+0 ?? 100
+
+100
+
+0
+
+undefined
+
+**4. What is the output?**
+
+[10, , 30].reduce((a,b) => a+b, 0)
+
+40
+
+1040
+
+NaN
+
+**5. What is the output?**
+
+[10, , 30].find((v,i) => i === 1)
+
+undefined
+
+30
+
+NaN
+
+Submit answers
+
+**Key interview takeaway:** Coalesce is about nullish-value handling, not falsy-value handling. Understanding this distinction is essential when working with API responses, configuration defaults, optional properties, and missing financial data.
+
+# **JavaScript Interview Questions:&#x20;**`coalesce()`**, Nullish Values, and Sparse Arrays**
+
+## **1. What is the difference between&#x20;**`??`**&#x20;and&#x20;**`||`**?**
+
+Both operators provide fallback values, but they treat falsy values differently.
+
+- `||` returns the right-hand value when the left-hand value is **falsy**.
+- `??` returns the right-hand value only when the left-hand value is `null`**&#x20;or&#x20;**`undefined`.
+
+```javascript
+console.log(0 || 100); // 100
+console.log(0 ?? 100); // 0
+
+console.log(false || true); // true
+console.log(false ?? true); // false
+
+console.log("" || "Guest"); // "Guest"
+console.log("" ?? "Guest"); // ""
+
+console.log(null ?? "Guest"); // "Guest"
+console.log(undefined ?? "Guest"); // "Guest"
+```
+
+\| Value | `value || fallback` | `value ?? fallback` |\
+\|---|---|---|\
+\| `0` | fallback | `0` |\
+\| `false` | fallback | `false` |\
+\| `""` | fallback | `""` |\
+\| `NaN` | fallback | `NaN` |\
+\| `null` | fallback | fallback |\
+\| `undefined` | fallback | fallback |
+
+**Interview takeaway:** Use `??` when valid values include `0`, `false`, or an empty string.
+
+## **2. Why does&#x20;**`value != null`**&#x20;check both&#x20;**`null`**&#x20;and&#x20;**`undefined`**?**
+
+JavaScript's loose equality has a special rule: `null` and `undefined` are equal to each other when using `==`.
+
+```javascript
+console.log(null == undefined); // true
+console.log(null === undefined); // false
+```
+
+Therefore:
+
+```javascript
+function isNotNullish(value) {
+  return value != null;
+}
+```
+
+This is equivalent to:
+
+```javascript
+function isNotNullish(value) {
+  return value !== null && value !== undefined;
+}
+```
+
+It preserves other falsy values:
+
+```javascript
+console.log(isNotNullish(0)); // true
+console.log(isNotNullish(false)); // true
+console.log(isNotNullish("")); // true
+console.log(isNotNullish(NaN)); // true
+console.log(isNotNullish(null)); // false
+console.log(isNotNullish(undefined)); // false
+```
+
+**Interview takeaway:** `!= null` is a deliberate and commonly used shorthand for checking both nullish values.
+
+## **3. What happens when all arguments are&#x20;**`null`**&#x20;or&#x20;**`undefined`**?**
+
+A coalesce function returns `undefined` if no non-nullish argument is found.
+
+```javascript
+function coalesce(...args) {
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] != null) {
+      return args[i];
+    }
+  }
+
+  return undefined;
+}
+
+console.log(coalesce(null, undefined)); // undefined
+console.log(coalesce(null, null)); // undefined
+console.log(coalesce()); // undefined
+console.log(coalesce(null, 0, 10)); // 0
+```
+
+Why?
+
+1. The function checks each argument.
+2. Both `null` and `undefined` fail the condition.
+3. No value is returned inside the loop.
+4. The function reaches the final `return undefined`.
+
+Note: A JavaScript function also returns `undefined` implicitly if it reaches its end without returning anything.
+
+## **4. What is the difference between&#x20;**`arguments`**&#x20;and rest parameters?**
+
+| Feature            | `arguments`                  | Rest parameters      |
+| ------------------ | ---------------------------- | -------------------- |
+| Syntax             | Built into regular functions | `...args`            |
+| Type               | Array-like object            | Array                |
+| Array methods      | Not directly available       | Available            |
+| Contains arguments | All passed arguments         | Remaining parameters |
+| Arrow functions    | Not available                | Available            |
+| Access             | `arguments[0]`               | `args[0]`            |
+
+Example using `arguments`:
+
+```javascript
+function sum() {
+  let total = 0;
+
+  for (let i = 0; i < arguments.length; i++) {
+    total += arguments[i];
+  }
+
+  return total;
+}
+
+console.log(sum(10, 20, 30)); // 60
+```
+
+Example using rest parameters:
+
+```javascript
+function sum(...args) {
+  return args.reduce((total, value) => total + value, 0);
+}
+
+console.log(sum(10, 20, 30)); // 60
+```
+
+`arguments` is not available inside arrow functions:
+
+```javascript
+const sum = (...args) => {
+  return args.reduce((total, value) => total + value, 0);
+};
+```
+
+## **5. Why are rest parameters real arrays but&#x20;**`arguments`**&#x20;is array-like?**
+
+They are created differently by JavaScript.
+
+- `arguments` is a special object available in regular function execution contexts. It has indexed properties and a `length` property.
+- Rest parameters collect remaining arguments into a genuine Array.
+
+```javascript
+function example(...args) {
+  console.log(Array.isArray(args)); // true
+  console.log(Array.isArray(arguments)); // true in modern JavaScript?
+}
+```
+
+Correction to the second comment: `Array.isArray(arguments)` is **false**. `arguments` is array-like, not an actual array.
+
+You can convert it:
+
+```javascript
+function example() {
+  const args1 = Array.from(arguments);
+  const args2 = [...arguments];
+
+  console.log(Array.isArray(args1)); // true
+  console.log(Array.isArray(args2)); // true
+}
+```
+
+Why does the distinction matter? Rest parameters support methods such as `.map()`, `.filter()`, and `.reduce()` directly.
+
+## **6. Does&#x20;**`Array.prototype.find()`**&#x20;visit sparse array holes?**
+
+**Yes.** `find()` visits every index from `0` to `length - 1`, including holes. A hole is passed to the callback as `undefined`.
+
+```javascript
+const numbers = [10, , 30];
+
+const result = numbers.find((value, index) => {
+  console.log(index, value);
+  return value === undefined;
+});
+
+console.log(result); // undefined
+```
+
+The callback runs for indexes `0`, `1`, and `2`.
+
+Compare with `forEach()` and `filter()`:
+
+```javascript
+const numbers = [10, , 30];
+
+numbers.find((value, index) => {
+  console.log("find:", index, value);
+  return false;
+});
+
+numbers.filter((value, index) => {
+  console.log("filter:", index, value);
+  return true;
+});
+```
+
+`find()` visits the hole; `filter()` skips it.
+
+## **7. What is the difference between&#x20;**`find()`**&#x20;and&#x20;**`filter()`**?**
+
+Both search an array based on a condition, but their return values are different.
+
+| Feature                  | `find()`               | `filter()`                     |
+| ------------------------ | ---------------------- | ------------------------------ |
+| Returns                  | First matching element | Array of all matching elements |
+| Result when no match     | `undefined`            | Empty array                    |
+| Stops after match        | Yes                    | No                             |
+| Callback on sparse holes | Yes                    | No                             |
+| Output                   | Single value           | New array                      |
+
+Example:
+
+```javascript
+const numbers = [10, 20, 30, 40, 50];
+
+const firstMatch = numbers.find((value) => value > 25);
+const allMatches = numbers.filter((value) => value > 25);
+
+console.log(firstMatch); // 30
+console.log(allMatches); // [30, 40, 50]
+```
+
+**Performance:**
+
+- `find()` can stop early, so its best case is O(1), worst case O(n).
+- `filter()` examines all applicable indexes, so it takes O(n) time and O(k) output space, where `k` is the number of matches.
+
+## **8. How would you implement&#x20;**`coalesce()`**&#x20;without using any built-in array methods?**
+
+Use a normal loop and `arguments`.
+
+```javascript
+function coalesce() {
+  for (let i = 0; i < arguments.length; i++) {
+    const value = arguments[i];
+
+    if (value !== null && value !== undefined) {
+      return value;
+    }
+  }
+
+  return undefined;
+}
+
+console.log(coalesce(null, undefined, 0, 10)); // 0
+console.log(coalesce(null, false, true)); // false
+console.log(coalesce(null, undefined)); // undefined
+```
+
+You can also use the shorter nullish check:
+
+```javascript
+function coalesce() {
+  for (let i = 0; i < arguments.length; i++) {
+    if (arguments[i] != null) {
+      return arguments[i];
+    }
+  }
+
+  return undefined;
+}
+```
+
+**Complexity:**
+
+- Time: O(n) worst case.
+- Auxiliary space: O(1).
+- Early return: stops at the first non-nullish value.
+
+This implementation doesn't call `find()`, `filter()`, `reduce()`, or any other array method.
+
+## **9. How would you implement a lazy coalesce function that evaluates fallback functions only when needed?**
+
+A normal coalesce function receives already-evaluated arguments.
+
+```javascript
+function expensiveFallback() {
+  console.log("Fallback executed");
+  return "Default";
+}
+
+const result = coalesce("Available", expensiveFallback());
+// Fallback executed even though "Available" is already valid.
+```
+
+JavaScript evaluates function arguments before calling `coalesce()`.
+
+To avoid unnecessary work, pass functions (thunks) instead.
+
+```javascript
+function lazyCoalesce(...getters) {
+  for (let i = 0; i < getters.length; i++) {
+    const value = getters[i]();
+
+    if (value != null) {
+      return value;
+    }
+  }
+
+  return undefined;
+}
+```
+
+Example:
+
+```javascript
+function expensiveFallback() {
+  console.log("Fallback executed");
+  return "Default";
+}
+
+const result = lazyCoalesce(
+  () => "Available",
+  () => expensiveFallback(),
+  () => "Another fallback",
+);
+
+console.log(result); // Available
+// Fallback executed is NOT printed.
+```
+
+If the first getter returns `null` or `undefined`, the next getter is evaluated.
+
+```javascript
+const result = lazyCoalesce(
+  () => null,
+  () => undefined,
+  () => "Final value",
+);
+
+console.log(result); // Final value
+```
+
+**Important design decision:** This version expects every argument to be a function. That avoids ambiguity when the actual value you want to return is itself a function.
+
+**Interview takeaway:** Lazy evaluation is useful when fallbacks involve expensive API calls, database access, computations, or other work that should only happen when required.
+
+## **10. Why does&#x20;**`reduce()`**&#x20;skip sparse array holes?**
+
+Array methods such as `reduce()` check whether an index exists before invoking the callback.
+
+```javascript
+const numbers = [10, , 30];
+
+const result = numbers.reduce((total, value) => {
+  console.log(value);
+  return total + value;
+}, 0);
+
+console.log(result);
+```
+
+Output:
+
+```plaintext
+10
+30
+40
+```
+
+The callback does not execute for index `1` because that property is missing.
+
+Compare:
+
+```javascript
+const numbers = [10, undefined, 30];
+
+const result = numbers.reduce((total, value) => {
+  console.log(value);
+  return total;
+}, 0);
+```
+
+Here the callback executes for all three indexes because index `1` exists and its value is explicitly `undefined`.
+
+**Important:** `reduce()` uses a property-existence check. An inherited indexed property can also be visited. It isn't limited to checking an array's own properties.
+
+## **11. How would you handle explicit&#x20;**`undefined`**&#x20;differently from a missing array property?**
+
+Use `Object.hasOwn()`.
+
+A missing property and an explicitly assigned `undefined` value behave similarly when you simply read them:
+
+```javascript
+const arr = [10, undefined, 30];
+
+console.log(arr[1]); // undefined
+
+delete arr[1];
+
+console.log(arr[1]); // undefined
+```
+
+But they are different internally.
+
+```javascript
+const arr = [10, undefined, 30];
+
+console.log(Object.hasOwn(arr, 1)); // true
+
+delete arr[1];
+
+console.log(Object.hasOwn(arr, 1)); // false
+```
+
+`Object.hasOwn()` tells us whether the array itself owns that property, regardless of its value.
+
+**Practical implementation:**
+
+```javascript
+function getArrayValue(arr, index) {
+  if (!Object.hasOwn(arr, index)) {
+    return "MISSING";
+  }
+
+  if (arr[index] === undefined) {
+    return "EXPLICIT UNDEFINED";
+  }
+
+  return arr[index];
+}
+
+const arr = [10, undefined, 30];
+
+console.log(getArrayValue(arr, 1));
+// EXPLICIT UNDEFINED
+
+delete arr[1];
+
+console.log(getArrayValue(arr, 1));
+// MISSING
+```
+
+| Expression                  | What it checks                   |
+| --------------------------- | -------------------------------- |
+| `arr[index]`                | Reads the value                  |
+| `index in arr`              | Checks own or inherited property |
+| `Object.hasOwn(arr, index)` | Checks only an own property      |
+
+**Interview takeaway:** Use `Object.hasOwn()` when you need to distinguish an explicit `undefined` from an absent property.
+
+## **12. What is the difference between&#x20;**`??`**,&#x20;**`?.`**, and&#x20;**`||`**?**
+
+These operators solve different problems.
+
+\| Operator | Purpose | Behavior |\
+\|---|---|---|\
+\| `??` | Nullish fallback | Uses fallback for `null` or `undefined` |\
+\| `?.` | Optional chaining | Safely accesses a property or calls a method |\
+\| `||` | Logical fallback | Uses fallback for any falsy value |
+
+### `??`**&#x20;— Nullish coalescing**
+
+```javascript
+const username = null ?? "Guest";
+
+console.log(username); // Guest
+```
+
+Only `null` and `undefined` trigger the fallback.
+
+### `?.`**&#x20;— Optional chaining**
+
+```javascript
+const user = {
+  profile: {
+    name: "John",
+  },
+};
+
+console.log(user?.profile?.name); // John
+console.log(user?.address?.city); // undefined
+```
+
+Without optional chaining, accessing `user.address.city` would throw an error because `address` is undefined.
+
+### `||`**&#x20;— Logical OR**
+
+```javascript
+const age = 0 || 18;
+
+console.log(age); // 18
+```
+
+Because `0` is falsy, the fallback is selected.
+
+### **Combining all three**
+
+A common real-world example:
+
+```javascript
+const user = {
+  profile: null,
+};
+
+const username = user?.profile?.name ?? "Guest";
+
+console.log(username); // Guest
+```
+
+Execution:
+
+1. `user?.profile` safely accesses `profile`.
+2. `profile` is `null`, so the next optional access returns `undefined`.
+3. `??` detects `undefined` and returns `"Guest"`.
+
+Another example:
+
+```javascript
+const user = {
+  profile: {
+    name: "",
+  },
+};
+
+console.log(user?.profile?.name ?? "Guest"); // ""
+console.log(user?.profile?.name || "Guest"); // Guest
+```
+
+**Remember:** `?.` does not provide a fallback by itself. It prevents errors during access when the value before it is nullish.
+
+## **Interview quick revision**
+
+\| Question | Key answer |\
+\|---|---|\
+\| `??` vs `||` | Nullish values vs all falsy values |\
+\| `!= null` | Checks both null and undefined |\
+\| All arguments nullish | Returns undefined |\
+\| `arguments` vs rest | Array-like object vs real array |\
+\| Does `find()` visit holes? | Yes |\
+\| Does `filter()` visit holes? | No |\
+\| Does `reduce()` visit holes? | No, unless an inherited indexed property exists |\
+\| Missing vs explicit undefined | Use `Object.hasOwn()` |\
+\| Lazy coalesce | Pass functions and evaluate sequentially |\
+\| `?.` | Safe property or method access |
+
+### **One important senior-level edge case**
+
+Consider:
+
+```javascript
+const arr = [10, , 30];
+
+Array.prototype[1] = 20;
+
+console.log(arr.find((value) => value === 20)); // 20
+
+const result = arr.reduce((total, value) => {
+  return total + value;
+}, 0);
+
+console.log(result); // 60
+
+delete Array.prototype[1];
+```
+
+Why?
+
+- The hole at index `1` has no own property.
+- But `Array.prototype` now has an inherited property at index `1`.
+- `find()` reads the value at that index.
+- `reduce()` also visits it because the property exists in the prototype chain.
+
+This demonstrates the difference between a missing own property and a property that is inherited.

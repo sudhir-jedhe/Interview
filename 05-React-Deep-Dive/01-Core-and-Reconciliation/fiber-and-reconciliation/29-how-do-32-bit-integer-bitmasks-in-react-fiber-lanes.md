@@ -1,3 +1,5 @@
+# The 31-bit Bitmask Layout
+
 React Fiber represents priority and concurrent task groups using **31-bit integer bitmasks** (JavaScript treats bitwise operands as 32-bit signed integers; React reserves 31 bits to avoid sign-bit pitfalls).
 
 Lanes replaced the older expiration-time model (which used continuous numbers) because numbers only represent a 1D scale of urgency. Bitmasks allow React to represent **both priority** (which bit position is active) and **groups/batches of independent work** (multiple bits flipped simultaneously) in $O(1)$ operations with zero heap allocation.

@@ -1,3 +1,5 @@
+# Scope & Correctness (Fundamental: Reading a diff)
+
 **Title:** 15 Things to Check Before Merging AI-Generated Code (Explained in Detail)
 
 This checklist provides a structured code-review framework for auditing pull requests written by AI coding agents. Because AI tools can generate clean-looking code that subtly hallucinates APIs, weakens tests, or bypasses security boundaries, the chart categorizes 15 checks across **6 engineering fundamentals** and assigns each check a severity level:

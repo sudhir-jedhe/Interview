@@ -1,3 +1,5 @@
+# High-Level Decision Rule
+
 Choosing between the **Cluster module** and **Worker Threads (`worker_threads`)** comes down to whether your bottleneck is **I/O throughput across CPU cores (network scaling)** or **heavy computation blocking the JavaScript main thread (CPU task offloading)**.
 
 ---

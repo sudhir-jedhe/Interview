@@ -1,3 +1,5 @@
+# The Update and UpdateQueue Data Structures
+
 When you call `setState` or `dispatch`, React does not update `hook.memoizedState` immediately. Instead, it appends an **`Update` object** to a **circular singly-linked list** attached to `hook.queue.pending`.
 
 ---

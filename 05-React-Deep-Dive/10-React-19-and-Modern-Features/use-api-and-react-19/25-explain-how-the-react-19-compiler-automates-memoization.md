@@ -1,3 +1,5 @@
+# The Core Problem with Manual Memoization (React.memo, useMemo, useCallback)
+
 The **React Compiler** (formerly known as _Auto-Memo_ or _Forget_) shifts performance optimization from a **manual runtime burden** on developers to an **automated build-time transformation**.
 
 By analyzing JavaScript code at compile time using static analysis, the React Compiler automatically memoizes components, props, hooks, and intermediate calculations.

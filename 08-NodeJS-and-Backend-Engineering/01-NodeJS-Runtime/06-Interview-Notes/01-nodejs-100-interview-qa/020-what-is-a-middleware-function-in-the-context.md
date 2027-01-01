@@ -1,3 +1,5 @@
+# What is a middleware function in the context of Express.js?
+
 ### 20. What is a middleware function in the context of Express.js?
 
 A middleware function has access to the request object (`req`), response object (`res`), and the `next` function in the application’s request-response cycle. It can execute logic, modify `req`/`res`, terminate the request, or call `next()` to pass control down the chain.

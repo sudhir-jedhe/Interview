@@ -1,3 +1,5 @@
+# The Single Source of Truth & Passthrough Rule
+
 Managing async states across multiple concurrent form actions requires coordinating optimistic updates, network requests, state transitions, and UI lockouts so that out-of-order responses don't corrupt your application state.
 
 React 19 provides built-in mechanisms like `useTransition`, `useActionState`, and `useOptimistic` to handle these scenarios. The core rules for managing concurrent form actions safely are detailed below.

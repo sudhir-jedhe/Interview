@@ -1,58 +1,163 @@
-# Explanation of customIsArray
+Your explanation is understandable, but there is an important correction: `Object.prototype.toString.call(value)`**&#x20;is not a reliable replacement for&#x20;**`Array.isArray()`**&#x20;in modern JavaScript.**
 
-Your implementation of `customIsArray` and the polyfill for `Array.isArray` is spot-on! Here's an explanation of the code you've written:
+It can be fooled by `Symbol.toStringTag`.
 
-### Explanation of `customIsArray`
-
-This function checks if a given value is an array using `Object.prototype.toString.call(value)`. Here's how it works:
+## **1. Your implementation**
 
 ```javascript
 function customIsArray(value) {
-  return Object.prototype.toString.call(value) === '[object Array]';
+  return Object.prototype.toString.call(value) === "[object Array]";
 }
 ```
 
-- **`Object.prototype.toString.call(value)`** returns a string that looks like `"[object Type]"`, where `Type` is the internal type of the object. For arrays, it will return `"[object Array]"`.
-- By comparing this result with `"[object Array]"`, the function determines whether `value` is an array.
-
-#### Example Usage
+It works for ordinary arrays:
 
 ```javascript
 console.log(customIsArray([1, 2, 3])); // true
-console.log(customIsArray("hello"));   // false
-console.log(customIsArray({}));        // false
+console.log(customIsArray("hello")); // false
+console.log(customIsArray({})); // false
+console.log(customIsArray(null)); // false
 ```
 
-### Explanation of the Polyfill for `Array.isArray`
-
-The polyfill for `Array.isArray` checks if `Array.isArray` is already defined in the global scope. If it's not, it defines the method using the same `Object.prototype.toString.call(value)` approach:
+However, consider this:
 
 ```javascript
-if (!Array.isArray) {
-  Array.isArray = function(arg) {
-    return Object.prototype.toString.call(arg) === '[object Array]';
-  };
+const obj = {
+  [Symbol.toStringTag]: "Array",
+};
+
+console.log(Object.prototype.toString.call(obj));
+// "[object Array]"
+
+console.log(Array.isArray(obj));
+// false
+```
+
+Your implementation incorrectly returns `true`.
+
+## **2. Why is&#x20;**`Array.isArray()`**&#x20;better?**
+
+`Array.isArray()` checks whether an object has the internal Array brand rather than relying on its displayed type tag.
+
+```javascript
+console.log(Array.isArray([])); // true
+console.log(Array.isArray({})); // false
+console.log(Array.isArray(null)); // false
+console.log(Array.isArray("hello")); // false
+console.log(Array.isArray(new Array())); // true
+```
+
+## **3. Cross-realm array detection**
+
+This is one of the most important interview questions.
+
+An array created inside an iframe belongs to a different JavaScript realm.
+
+```javascript
+const iframeArray = iframe.contentWindow.Array(1, 2, 3);
+```
+
+Compare:
+
+```javascript
+iframeArray instanceof Array; // false
+Array.isArray(iframeArray); // true
+```
+
+Why?
+
+- `instanceof` checks the prototype chain against the current realm's `Array.prototype`.
+- `Array.isArray()` checks the object's internal array identity.
+- Therefore, `Array.isArray()` works across realms.
+
+## **4. Can we implement a reliable custom version?**
+
+In modern JavaScript, the best approach is to use the native method:
+
+```javascript
+function customIsArray(value) {
+  return Array.isArray(value);
 }
 ```
 
-- **`if (!Array.isArray)`**: This condition checks if the `Array.isArray` method is already defined.
-- If it's not defined, it assigns a new function to `Array.isArray`, which checks if the passed argument is an array by using `Object.prototype.toString.call(arg)`.
+If you're specifically implementing a historical polyfill, the `Object.prototype.toString` approach is commonly seen, but it is not fully equivalent to the native method.
 
-This polyfill ensures that `Array.isArray` works even in environments (such as old browsers) that don't natively support it.
+There is no straightforward pure-JavaScript replacement that perfectly reproduces the native internal array-brand check.
 
-#### Example Usage
+## **5. Important edge cases**
+
+| Input                            | `typeof` | `Array.isArray()` |
+| -------------------------------- | -------- | ----------------- |
+| `[]`                             | object   | true              |
+| `{}`                             | object   | false             |
+| `null`                           | object   | false             |
+| `"hello"`                        | string   | false             |
+| `new Array(3)`                   | object   | true              |
+| `new Uint8Array(3)`              | object   | false             |
+| `arguments`                      | object   | false             |
+| `Object.create(Array.prototype)` | object   | false             |
+
+## **6. Senior-level interview questions**
+
+Try predicting the results:
+
+**Question 1:&#x20;**`Symbol.toStringTag`**&#x20;spoofing**
 
 ```javascript
-let arr = [1, 2, 3];
-console.log(Array.isArray(arr));         // true
-console.log(Array.isArray("string"));    // false
-console.log(Array.isArray({abc: 'xyz'})); // false
+const obj = {
+  [Symbol.toStringTag]: "Array",
+};
+
+console.log(Object.prototype.toString.call(obj));
+console.log(Array.isArray(obj));
 ```
 
-### Why Use `Object.prototype.toString.call()`?
+**Question 2: Prototype manipulation**
 
-This method is commonly used to accurately detect the type of an object, because the `typeof` operator is not reliable for objects like arrays and `null` (it returns `"object"` for both). The `Object.prototype.toString.call()` method, on the other hand, provides a more accurate internal class name.
+```javascript
+const obj = Object.create(Array.prototype);
 
-### Conclusion
+console.log(obj instanceof Array);
+console.log(Array.isArray(obj));
+```
 
-Your approach is effective for checking whether a value is an array and provides a polyfill for `Array.isArray`, which can be used in environments where it's not natively supported. It's a clean and well-tested way of ensuring compatibility across different JavaScript environments.
+**Question 3: Cross-realm arrays**
+
+```javascript
+const iframe = document.createElement("iframe");
+document.body.appendChild(iframe);
+
+const arr = new iframe.contentWindow.Array(1, 2, 3);
+
+console.log(arr instanceof Array);
+console.log(Array.isArray(arr));
+```
+
+**Question 4: Revoked Proxy**
+
+```javascript
+const { proxy, revoke } = Proxy.revocable([], {});
+
+revoke();
+
+console.log(Array.isArray(proxy));
+```
+
+Expected result: `TypeError`.
+
+**Question 5: Typed arrays**
+
+```javascript
+console.log(Array.isArray(new Uint8Array(3)));
+console.log(Array.isArray(new Int32Array(3)));
+console.log(Array.isArray(new Float64Array(3)));
+```
+
+All three return `false`.
+
+**Final interview takeaway:**
+
+- `typeof` cannot distinguish arrays from ordinary objects.
+- `instanceof Array` can fail across realms.
+- `Object.prototype.toString.call()` can be spoofed.
+- `Array.isArray()` is the reliable built-in array detection method.

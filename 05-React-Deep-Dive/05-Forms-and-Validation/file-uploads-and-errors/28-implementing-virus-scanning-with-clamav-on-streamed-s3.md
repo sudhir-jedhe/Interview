@@ -1,3 +1,5 @@
+# Architecture & Data Flow
+
 When streaming uploads through Next.js or proxying S3 file streams, running virus inspection without writing files to local disk avoids exhausting server memory and disk I/O.
 
 Connecting **Node.js WebStreams / `Readable` streams** directly to a **ClamAV daemon (`clamd`) via TCP sockets** using the **`INSTREAM` protocol** scans chunks in real time as they arrive. If clean, the stream pipes directly to S3; if infected, the stream is aborted immediately.

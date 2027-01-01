@@ -1,3 +1,5 @@
+# How the Trick Works
+
 That retro sci-fi / chamfered border look uses **cut (beveled) corners** rather than rounded ones. Because standard `border-radius` only creates curves—and `border` gets sliced off by `clip-path`—the cleanest pure-CSS approach is to layer **two chamfered `clip-path: polygon(...)` shapes** (an outer border layer and an inner background layer) using a tiny `padding` for the border thickness.
 
 Here is a complete, runnable HTML/CSS example recreating the **METRICS** panel, its chamfered header tab, and the inner 2×2 beveled grid cells.

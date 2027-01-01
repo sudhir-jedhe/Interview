@@ -1,3 +1,5 @@
+# Solution Matrix
+
 When a user types in a search box and an API call fires on every keystroke, it creates several severe issues:
 
 - **Network & Server Flooding:** Typing "react" quickly sends 5 parallel network requests (`r`, `re`, `rea`, `reac`, `react`).

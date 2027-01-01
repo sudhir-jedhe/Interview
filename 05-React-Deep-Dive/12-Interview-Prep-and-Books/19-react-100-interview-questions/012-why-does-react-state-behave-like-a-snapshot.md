@@ -1,3 +1,5 @@
+# Question 12: Why does React state behave like a snapshot, and what does this handler log?
+
 ### Question 12: Why does React state behave like a snapshot, and what does this handler log?
 
 - **Category:** Code Output | **Level:** Beginner

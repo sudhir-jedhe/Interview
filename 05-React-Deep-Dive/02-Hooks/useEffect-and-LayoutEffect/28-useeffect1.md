@@ -1,3 +1,5 @@
+# How It Works
+
 **`useEffect`** is a React Hook that lets you synchronize a component with an external system.
 
 In React, the main job of a component is to render UI based on props and state. Anything that falls outside of this pure rendering cycle—like fetching data from a server, manually changing the DOM, or setting up a subscription—is called a **side effect**. `useEffect` is the designated place to put these side effects.

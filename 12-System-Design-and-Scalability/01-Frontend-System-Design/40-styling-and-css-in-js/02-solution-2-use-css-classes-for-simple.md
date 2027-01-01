@@ -1,3 +1,5 @@
+# Solution 2: Use CSS classes for simple state changes
+
 ### **Solution 2: Use CSS classes for simple state changes**
 
 ```css

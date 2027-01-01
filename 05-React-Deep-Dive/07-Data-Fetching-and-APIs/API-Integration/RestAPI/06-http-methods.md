@@ -1,3 +1,5 @@
+# GET (Read Data)
+
 Here is how the common HTTP methods map out in a full-stack **React (frontend)** and **Node.js/Express (backend)** application.
 
 ---

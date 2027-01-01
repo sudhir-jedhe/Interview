@@ -1,3 +1,5 @@
+# Nested Checkbox Component (CheckboxTree.jsx)
+
 A complete, recursive **Nested Checkbox Tree** component in React supporting infinite nesting, cascading parent-to-child selections, child-to-parent synchronization, and the HTML `indeterminate` state (partial selection).
 
 ---

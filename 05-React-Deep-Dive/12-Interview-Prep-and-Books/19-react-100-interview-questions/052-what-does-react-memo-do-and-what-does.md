@@ -1,3 +1,5 @@
+# Question 52: What does React.memo do, and what does it not prevent?
+
 ### Question 52: What does `React.memo` do, and what does it not prevent?
 
 - **Category:** Concept | **Level:** Intermediate

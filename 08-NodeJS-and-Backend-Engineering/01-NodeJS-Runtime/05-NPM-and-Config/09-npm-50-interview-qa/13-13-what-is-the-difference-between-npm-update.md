@@ -1,3 +1,5 @@
+# What is the difference between npm update and npm install?
+
 **13. What is the difference between `npm update` and `npm install`?**
 
 * `npm install` installs missing dependencies based on `package-lock.json`.

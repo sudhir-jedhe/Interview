@@ -1,3 +1,5 @@
+# Step-by-Step Implementation
+
 Named container queries solve the **context collision problem**: when you nest multiple containers inside each other, child elements naturally evaluate against the _nearest_ ancestor container.
 
 By labeling containers with `@container/<name>`, child elements can selectively query either the outer layout section (e.g., the sidebar) or the immediate inner component (e.g., an individual card) regardless of DOM depth.

@@ -1,3 +1,5 @@
+# Question 17: How do you render a list in React?
+
 ### Question 17: How do you render a list in React?
 
 - **Category:** Practical | **Level:** Beginner

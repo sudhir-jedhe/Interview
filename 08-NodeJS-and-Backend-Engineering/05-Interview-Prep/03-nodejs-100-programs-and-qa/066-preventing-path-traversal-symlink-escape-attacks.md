@@ -1,3 +1,5 @@
+# Preventing Path Traversal & Symlink Escape Attacks
+
 ### 66. Preventing Path Traversal & Symlink Escape Attacks
 
 **Deep Dive:**

@@ -1,3 +1,5 @@
+# What are Side Effects in JavaScript and React?
+
 ## **What are Side Effects in JavaScript and React?**
 
 **Side effects are operations performed by a function that interact with something outside its own scope or produce changes beyond returning a value.**

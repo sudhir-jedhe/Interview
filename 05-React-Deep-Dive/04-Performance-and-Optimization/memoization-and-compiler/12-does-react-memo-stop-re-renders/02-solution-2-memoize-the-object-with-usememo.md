@@ -1,3 +1,5 @@
+# Solution 2: Memoize the Object with useMemo (Best for Dynamic Data)
+
 ### Solution 2: Memoize the Object with `useMemo` (Best for Dynamic Data)
 
 If the object depends on internal state or props, stabilize its reference using `useMemo`:

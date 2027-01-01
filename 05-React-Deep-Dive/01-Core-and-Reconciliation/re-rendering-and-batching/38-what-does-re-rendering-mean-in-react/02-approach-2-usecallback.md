@@ -1,3 +1,5 @@
+# Approach 2: useCallback
+
 ### **Approach 2: useCallback**
 
 A function created inside a component gets a new reference on each render.

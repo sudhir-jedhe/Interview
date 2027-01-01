@@ -1,3 +1,5 @@
+# Key Architectural & SRS Highlights
+
 Here is a complete, production-structured **Full-Stack Advanced Digital Clock & Time-Suite Application** built with **Node.js + Express** (Backend API for persisting presets, alarms, and sleep schedules) and **React + TypeScript + Redux Toolkit** (Frontend with drift-free `performance.now()` / `Date.now()` timing engines and Web Audio API synthesized chimes).
 
 ### Key Architectural & SRS Highlights

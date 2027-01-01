@@ -1,3 +1,5 @@
+# High-Level Architecture
+
 Designing a browser-based coding platform like **CodeSandbox** or **StackBlitz** involves two distinct runtime paradigms: **Client-Side Bundling** (in-browser evaluation for frontend frameworks) and **Server-Side / Containerized MicroVMs** (for full-stack runtimes like Node.js, Python, and Go).
 
 ---

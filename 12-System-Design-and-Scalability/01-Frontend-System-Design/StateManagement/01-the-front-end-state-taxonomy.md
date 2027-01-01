@@ -1,3 +1,5 @@
+# The Front-End State Taxonomy
+
 In **Front-End System Design**, **State Management** refers to the architecture, patterns, and tools used to store, update, and share data across an application's user interface.
 
 As a web application grows, managing how state transitions flow—from form inputs and UI toggles to cached server APIs and persistent user sessions—is what separates a fragile application from a fast, scalable, and seamless user experience.

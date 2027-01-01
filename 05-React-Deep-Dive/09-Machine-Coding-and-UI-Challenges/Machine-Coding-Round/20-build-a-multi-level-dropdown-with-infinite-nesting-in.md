@@ -1,3 +1,5 @@
+# Recursive Dropdown Item (DropdownItem.jsx)
+
 An infinite-level nested dropdown in React using a **recursive component tree pattern**, automatic click-outside detection, keyboard accessibility, and hover/click expansion triggers.
 
 ---

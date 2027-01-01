@@ -1,3 +1,5 @@
+# Conditional Unwrapping with Optional Props
+
 Because React 19’s **`use()`** API is not bound by the traditional Rules of Hooks, you can call it inside **`if` statements, ternary operators, early return guards, and `switch` blocks**.
 
 This allows a component to suspend and unwrap a streamed Promise **only when a specific condition is met**, avoiding unnecessary suspense states or unneeded data unwrapping.

@@ -1,3 +1,5 @@
+# useCounter.ts
+
 A reusable, type-safe `useCounter` hook designed to eliminate stale closures, enforce `min`/`max` clamping on initialization and updates, and maintain referential stability for all returned handlers.
 
 ---

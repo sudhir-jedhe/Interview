@@ -1,3 +1,5 @@
+# What are Props?
+
 In React, both **`state`** and **`props`** are plain JavaScript objects used to hold data that controls what a component renders, but they serve completely different purposes.
 
 The simplest way to remember the difference is:

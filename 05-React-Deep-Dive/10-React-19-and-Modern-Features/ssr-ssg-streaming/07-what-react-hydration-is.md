@@ -1,3 +1,5 @@
+# What is React hydration?
+
 **React hydration** is the process of attaching event listeners and making a server-rendered HTML page interactive on the client side. When a React application is server-side rendered, the HTML is sent to the client, and React takes over to make it dynamic by attaching event handlers and initializing state. This process is called hydration.
 
 **What is React hydration?**

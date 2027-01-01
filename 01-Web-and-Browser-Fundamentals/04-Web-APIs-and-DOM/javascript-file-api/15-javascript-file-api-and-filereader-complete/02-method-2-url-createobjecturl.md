@@ -1,3 +1,5 @@
+# Method 2: URL.createObjectURL()
+
 ### **Method 2: URL.createObjectURL()**
 
 ```javascript

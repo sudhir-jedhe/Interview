@@ -1,3 +1,5 @@
+# Navigating the Playground Interface
+
 The **React Compiler Playground** (available on the official React docs at `playground.react.dev`) is an interactive development environment designed to inspect how the compiler analyzes, optimizes, and transforms your source code through its compilation pipeline.
 
 It lets you inspect every transformation stage—from High-Level Intermediate Representation (HIR) and Static Single Assignment (SSA) down to the final JavaScript output with its runtime memoization slots (`useMemoCache`).

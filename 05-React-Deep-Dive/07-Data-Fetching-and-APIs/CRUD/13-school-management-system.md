@@ -1,3 +1,5 @@
+# Implemented Architecture & Capabilities
+
 Here is a complete, production-structured **Full-Stack School Management System** built with **Node.js + Express + JWT** (Backend) and **React + TypeScript + Redux Toolkit** (Frontend), implementing your Functional and Non-Functional Requirements specification.
 
 ### Implemented Architecture & Capabilities

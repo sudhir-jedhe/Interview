@@ -1,3 +1,5 @@
+# Part 1: How to Handle Loading and Error States in React
+
 Handling **Loading** and **Error** states in API calls—and effectively debugging them—is a core skill for building resilient React applications.
 
 ---

@@ -1,3 +1,5 @@
+# Option 2: Split queries by data responsibility
+
 ### **Option 2: Split queries by data responsibility**
 
 Often this is the better architecture.

@@ -1,3 +1,5 @@
+# The Problem: Why Retry Logic?
+
 Here’s a **step-by-step guide** to implementing retry logic in **Node.js**, making your application more resilient when dealing with temporary network or external API failures.
 
 ---

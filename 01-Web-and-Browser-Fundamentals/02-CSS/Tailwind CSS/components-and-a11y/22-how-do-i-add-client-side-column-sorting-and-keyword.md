@@ -1,3 +1,5 @@
+# Step 1: Install Icons
+
 To add client-side column sorting and keyword filtering to the adaptive container query table, implement a controlled state pattern with `useMemo` for sorting/filtering calculations, accessible `aria-sort` headers, and a mobile-friendly sort selector when the component collapses into card mode.
 
 ---

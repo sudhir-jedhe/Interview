@@ -1,3 +1,5 @@
+# Approach 2: TanStack Query
+
 ### **Approach 2: TanStack Query**
 
 If the application uses TanStack Query, update the existing cache.

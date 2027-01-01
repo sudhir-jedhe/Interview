@@ -1,3 +1,5 @@
+# Use ESLint for coding standards
+
 In a large-scale React project, I ensure code consistency and enforce coding standards through a combination of **ESLint, Prettier, TypeScript, Git hooks, code reviews, shared component guidelines, and CI/CD quality checks**.
 
 The goal is to make sure every developer follows the same coding practices, regardless of their experience or coding style.

@@ -1,3 +1,5 @@
+# The Core Problem: Single-Threaded Event Loop Bottlenecks
+
 React uses **Time Slicing**, the internal **`shouldYield()`** predicate, and the **`scheduler` package** to transform rendering from a single synchronous, main-thread-blocking operation into a cooperative multitasking loop.
 
 ---

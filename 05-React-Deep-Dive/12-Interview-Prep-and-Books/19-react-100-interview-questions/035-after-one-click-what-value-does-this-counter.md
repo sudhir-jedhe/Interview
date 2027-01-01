@@ -1,3 +1,5 @@
+# Question 35: After one click, what value does this counter display?
+
 ### Question 35: After one click, what value does this counter display?
 
 - **Category:** Code Output | **Level:** Intermediate

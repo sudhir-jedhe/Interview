@@ -61,7 +61,7 @@
 | 52 | [52-animateleft.md](52-animateleft.md) | ✅ | 150 | Explanation of Functions |
 | 53 | [53-get-images.md](53-get-images.md) | ✅ | 189 | 1. Extracting All Images with getElementsByTagName() |
 | 54 | [54-arithmetictriplets.md](54-arithmetictriplets.md) | ✅ | 233 | Solution Walkthrough: |
-| 55 | [55-7.md](55-7.md) | ✅ | 186 | Verbatim Code from the Image |
+| 55 | [55-7.md](55-verbatim-code-from-the-image.md) | ✅ | 186 | Verbatim Code from the Image |
 | 56 | [56-parseint.md](56-parseint.md) | ✅ | 219 | 1. parseInt(" 1") |
 | 57 | [57-countcharacters.md](57-countcharacters.md) | ✅ | 244 | countCharacters.js |
 | 58 | [58-countcomments.md](58-countcomments/README.md) | ✅ | 391 | Count Total Comments (Nested Comments Interview Question) |
@@ -69,6 +69,6 @@
 | 60 | [60-pairsum.md](60-pairsum.md) | ✅ | 551 | Problem Example |
 | 61 | [61-array-and-string-manipulation.md](61-array-and-string-manipulation.md) | ✅ | 371 | 42. Check if two values are deeply equal |
 | 62 | [62-maximumproduct.md](62-maximumproduct.md) | ✅ | 367 | import { maximumProduct } from "./maximumProduct.js"; |
-| 63 | [63-6.md](63-6.md) | ✅ | 753 | 1. Most Frequent Element / Character |
-| 64 | [64-1.md](64-1.md) | ✅ | 1,025 | 1. Return Sum of Two Numbers |
+| 63 | [63-6.md](63-most-frequent-element-character.md) | ✅ | 753 | 1. Most Frequent Element / Character |
+| 64 | [64-1.md](64-return-sum-of-two-numbers.md) | ✅ | 1,025 | 1. Return Sum of Two Numbers |
 | 65 | [65-lru-cach.md](65-lru-cach.md) | ✅ | 1,541 | // Implementing an efficient LRU cache in JavaScript |

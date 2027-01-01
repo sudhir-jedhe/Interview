@@ -1,3 +1,5 @@
+# Step-by-Step Lifecycle of a State Update
+
 When you invoke a `useState` setter function (e.g., `setCount(prev => prev + 1)` or `setCount(5)`), React does not immediately mutate the current variable in place. Instead, it schedules an update and initiates a multi-phase lifecycle.
 
 ---

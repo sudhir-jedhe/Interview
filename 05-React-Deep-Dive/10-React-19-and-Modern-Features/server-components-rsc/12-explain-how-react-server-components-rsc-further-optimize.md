@@ -1,3 +1,5 @@
+# React Server Components (RSC) represent a fundamental shift in how React delivers code to 
+
 **React Server Components (RSC)** represent a fundamental shift in how React delivers code to the browser. While traditional client-side function components already improved build size over class components, **RSC takes bundle optimization a step further: it reduces the client-side JavaScript bundle for server components to exactly zero bytes.**
 
 ---

@@ -1,3 +1,5 @@
+# Part 1: Step-by-Step Investigation Playbook
+
 Investigating an unexpected $20\times$ latency jump (from $100\text{ms}$ to $2,000\text{ms}$) in production requires a systematic, triage-first approach: **isolate the bottleneck**, **gather telemetry**, **formulate hypotheses**, and **verify with profiling**.
 
 Below is a detailed engineering investigation playbook, followed by a concrete code example demonstrating how to diagnose and fix the issue.

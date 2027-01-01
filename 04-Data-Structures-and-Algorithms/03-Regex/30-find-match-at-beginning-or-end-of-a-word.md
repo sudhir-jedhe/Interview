@@ -1,3 +1,5 @@
+# Example 1: Matching the Word "GeeksforGeeks"
+
 Let's go through both examples in detail, where you're using the regular expression boundary `\b` to match specific words and replace them.
 
 ---

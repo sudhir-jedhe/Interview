@@ -1,3 +1,5 @@
+# Installation & Dependency Setup
+
 Automating accessibility testing in your CI/CD pipeline ensures your front-end application continually adheres to **WCAG 2.1 AA** and **ADA Section 508** standards before code hits production.
 
 Combining **Playwright** (for browser automation and navigation) with **`@axe-core/playwright`** (Deque’s battle-tested accessibility engine) allows you to scan dynamically rendered DOM states, modal dialogs, and interactive component flows.

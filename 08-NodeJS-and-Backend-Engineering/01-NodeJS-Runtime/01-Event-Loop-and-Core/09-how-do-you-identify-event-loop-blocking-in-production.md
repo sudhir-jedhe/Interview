@@ -1,3 +1,5 @@
+# Programmatic Monitoring (In-Code Metrics)
+
 Identifying Event Loop blocking in production requires monitoring **how long the single thread is delayed** from executing scheduled callbacks. When synchronous code runs on the main thread, it halts the event loop, causing incoming HTTP requests to queue up and response latencies to spike.
 
 Here is how to identify, measure, and pinpoint event loop blocking in a live production environment.

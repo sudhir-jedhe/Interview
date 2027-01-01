@@ -1,3 +1,5 @@
+# Bundler
+
 In web development, **bundlers** and **transpilers** are two essential tools that play key roles in optimizing and preparing JavaScript, CSS, and other assets for production environments. They are often confused because they both deal with transforming files, but they serve different purposes.
 
 Here’s a breakdown of the differences between a **bundler** and a **transpiler**:

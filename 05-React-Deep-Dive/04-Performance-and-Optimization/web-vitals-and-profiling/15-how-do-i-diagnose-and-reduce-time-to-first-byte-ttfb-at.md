@@ -1,3 +1,5 @@
+# Step 1: Diagnose Where the Time Is Spent
+
 **Time to First Byte (TTFB)** measures the duration between the browser initiating a request for the document and receiving the very first byte of the response. For a "Good" user experience, Google's Core Web Vitals targets a **$\text{TTFB} \le 800\text{ms}$** (ideally $< 200\text{ms}$ on cached edge hits).
 
 $$\text{TTFB} = \text{DNS} + \text{TCP Handshake} + \text{TLS Negotiation} + \text{Request Upload} + \text{Server/CDN Processing} + \text{First Byte Transit}$$

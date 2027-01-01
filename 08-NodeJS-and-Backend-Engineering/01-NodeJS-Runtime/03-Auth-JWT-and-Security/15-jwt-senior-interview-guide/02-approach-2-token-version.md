@@ -1,3 +1,5 @@
+# Approach 2: Token version
+
 ### **Approach 2: Token version**
 
 Store a token version for each user in the database.

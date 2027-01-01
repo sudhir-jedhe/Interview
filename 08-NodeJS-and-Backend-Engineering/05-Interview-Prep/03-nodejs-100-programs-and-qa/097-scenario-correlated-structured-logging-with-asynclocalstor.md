@@ -1,3 +1,5 @@
+# Scenario: Correlated Structured Logging with AsyncLocalStorage & Pino
+
 ### 97. Scenario: Correlated Structured Logging with `AsyncLocalStorage` & Pino
 
 **Architecture Breakdown:**

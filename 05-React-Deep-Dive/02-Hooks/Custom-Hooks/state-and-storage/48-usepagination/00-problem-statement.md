@@ -1,3 +1,5 @@
+# Implementation
+
 Here is the complete implementation of `usePagination` matching your exact API specification, including safe 1-based index clamping, offset calculation, and auto-resetting on page size adjustments.
 
 ---

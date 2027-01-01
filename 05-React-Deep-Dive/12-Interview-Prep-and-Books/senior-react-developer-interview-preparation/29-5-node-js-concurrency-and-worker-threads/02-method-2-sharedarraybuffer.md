@@ -1,3 +1,5 @@
+# Method 2: SharedArrayBuffer
+
 ### **Method 2: SharedArrayBuffer**
 
 Multiple workers can access shared memory through `SharedArrayBuffer`.

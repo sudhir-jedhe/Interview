@@ -1,3 +1,5 @@
+# Implementation
+
 In compiler and lexer design, regular expressions usually don't try to distinguish reserved keywords from generic identifiers directly in the pattern. Doing so creates massive, unwieldy regexes.
 
 Instead, the standard pattern is:

@@ -1,3 +1,5 @@
+# The Problem: The Dynamic Import Waterfall
+
 When browsers fetch split JavaScript chunks via dynamic imports (`import('./Dashboard.js')`), they often encounter a **network waterfall problem**.
 
 Vite eliminates these waterfalls during production builds by automatically rewriting dynamic imports and injecting **`<link rel="modulepreload">`** hints into the HTML entry point and runtime chunks.

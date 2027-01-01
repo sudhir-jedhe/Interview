@@ -1,3 +1,5 @@
+# JSON Web Tokens (JWTs) Explained
+
 ### **JSON Web Tokens (JWTs) Explained**
 
 A **JSON Web Token (JWT)** is a compact and self-contained way to securely transmit information between two parties. It's commonly used for authentication and authorization in web applications.

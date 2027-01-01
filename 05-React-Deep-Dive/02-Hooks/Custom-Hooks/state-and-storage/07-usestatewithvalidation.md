@@ -1,3 +1,5 @@
+# Implementation
+
 `useStateWithValidation` is a custom React hook that wraps `useState` alongside a validation predicate, automatically tracking whether the current state value is valid whenever it updates. It returns a three-element tuple—`[state, setState, isValid]`—making it ideal for real-time form inputs, step wizards, and inline validation feedback without duplicating validation logic across event handlers.
 
 ### Implementation

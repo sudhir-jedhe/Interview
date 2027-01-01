@@ -1,3 +1,5 @@
+# Return setData from a custom hook — Recommended
+
 Yes. In React, you can return `setData` from a component, but **it depends on what you mean by returning it.**
 
 ### **1. Return **`setData`** from a custom hook — Recommended**

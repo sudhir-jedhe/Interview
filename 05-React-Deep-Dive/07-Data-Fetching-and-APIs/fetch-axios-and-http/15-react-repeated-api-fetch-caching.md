@@ -1,3 +1,5 @@
+# Cause 1: Missing or Misconfigured useEffect Dependency Array
+
 Here's my take: When a React component fetches the same API repeatedly (often causing an infinite rendering loop), it is almost always caused by **missing or incorrect dependency arrays in `useEffect**`, or **unstable object/function references created inside the render body**.
 
 Here is how to diagnose and fix this problem cleanly.

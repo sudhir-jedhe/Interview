@@ -1,3 +1,5 @@
+# hasIndices
+
 ### 8. `hasIndices`
 
 *Returns `true` if the `/d` flag is set (enables start/end match index arrays).*

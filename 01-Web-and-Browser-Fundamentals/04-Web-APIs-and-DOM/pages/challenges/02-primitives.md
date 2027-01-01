@@ -1,3 +1,5 @@
+# Swap two integers present in variables num1 and num2 without using temporary variable
+
 ### 1. Swap two integers present in variables num1 and num2 without using temporary variable
 
 - The swapping of 2 variables is possible with simple Destructuring assignment using array

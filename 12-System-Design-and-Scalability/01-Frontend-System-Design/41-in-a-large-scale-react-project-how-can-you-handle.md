@@ -1,3 +1,5 @@
+# Follow feature-based architecture
+
 In a large-scale React project, I would manage dependencies between modules and components using **loose coupling, modular architecture, dependency injection, shared services, and clearly defined interfaces**.
 
 The main objective is to make components independently maintainable, testable, reusable, and scalable without creating unnecessary dependencies.

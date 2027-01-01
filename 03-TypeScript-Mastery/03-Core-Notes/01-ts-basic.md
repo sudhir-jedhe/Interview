@@ -1,3 +1,5 @@
+# Static Type-Checking
+
 Here’s a breakdown of the mentioned concepts to help understand their roles in TypeScript:
 
 ---

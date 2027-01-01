@@ -1,3 +1,5 @@
+# Step 1: Server Action for Multi-Step Binary Processing
+
 Handling file uploads in a multi-step wizard requires special consideration: **`File` objects and binary streams cannot be serialized back and forth across intermediate server-action roundtrips** in React's Flight protocol without massive performance penalties and loss of reference identity.
 
 The industry-standard pattern is **Two-Phase Binary Staging**:

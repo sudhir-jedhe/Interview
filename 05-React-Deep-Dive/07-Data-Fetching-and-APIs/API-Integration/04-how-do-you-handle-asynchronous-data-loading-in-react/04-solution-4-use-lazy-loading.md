@@ -1,3 +1,5 @@
+# Solution 4: Use lazy loading
+
 ### **Solution 4: Use lazy loading**
 
 Load important dashboard widgets first and defer less important widgets.

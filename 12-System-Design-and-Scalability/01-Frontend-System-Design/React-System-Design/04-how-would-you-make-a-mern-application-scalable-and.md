@@ -1,3 +1,5 @@
+# Architectural Patterns & Clean Code
+
 Making a MERN (MongoDB, Express, React, Node.js) application scalable and maintainable requires structuring both the **frontend** and **backend** for clean separation of concerns, efficient data flow, and minimal runtime bottlenecks.
 
 Here is a comprehensive, production-tested roadmap for building scalable and maintainable MERN systems.

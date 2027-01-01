@@ -1,3 +1,5 @@
+# What is "Rendering as a User" in React Testing Library?
+
 ### **1. What is "Rendering as a User" in React Testing Library?**
 
 **Rendering as a user** means testing a React component from the user's perspective rather than testing its internal implementation.

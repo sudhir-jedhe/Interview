@@ -1,3 +1,5 @@
+# Count Set Bits in a Binary Number
+
 ### 1. Count Set Bits in a Binary Number
 
 > **Problem Statement:** Implement a function to find set bits in binary representation of a given integer.

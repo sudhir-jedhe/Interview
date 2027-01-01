@@ -1,3 +1,5 @@
+# 1️⃣ Large-Scale Architecture & Project Structure
+
 Here is an enterprise-grade playbook covering all 10 core architectural pillars for Senior/Staff React Engineering interviews.
 
 ---

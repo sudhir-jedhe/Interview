@@ -1,3 +1,5 @@
+# Case-insensitive substring matching in JavaScript
+
 Yes, you can check if a JavaScript string contains a substring regardless of case by using a **case-insensitive regular expression**. This can be achieved by utilizing the `RegExp` constructor along with the `'i'` flag, which makes the regular expression case-insensitive. This approach is better than the naive approach of converting both strings to lowercase because it uses the regular expression engine, which is optimized for such tasks.
 
 Here's how you can do it:

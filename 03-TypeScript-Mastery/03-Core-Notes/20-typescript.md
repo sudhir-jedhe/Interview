@@ -1,3 +1,5 @@
+# Entry & Basic Questions (Screenshots 1 & 2)
+
 Here is a complete, structured guide providing answers and code examples for **all remaining non-highlighted questions** from your screenshots, categorized by category and screen.
 
 ---

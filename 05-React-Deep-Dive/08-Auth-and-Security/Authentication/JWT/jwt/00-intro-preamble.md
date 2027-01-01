@@ -1,3 +1,5 @@
+# Common JWT (JSON Web Token) Interview Questions & Answers
+
 ### Common JWT (JSON Web Token) Interview Questions & Answers
 
 JSON Web Tokens (JWT) are a core building block of modern web application architecture, especially in React and Node.js stacks. Interviewers love asking about JWTs to test your understanding of cryptography, stateless authentication, security vulnerabilities, and lifecycle management.

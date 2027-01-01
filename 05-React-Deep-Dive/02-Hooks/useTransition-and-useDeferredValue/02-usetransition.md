@@ -1,3 +1,5 @@
+# Syntax & Return Values
+
 `useTransition` is a React Hook introduced in **React 18** that allows you to update state without blocking the UI. It marks specific state updates as **non-urgent transitions**, enabling React to interrupt or defer them if the user performs a high-priority action (like typing into an input field or clicking a button).
 
 ---

@@ -1,3 +1,5 @@
+# Approach 3: useMemo
+
 ### **Approach 3: useMemo**
 
 Use `useMemo` to cache an expensive calculation or preserve a value's reference when appropriate.

@@ -1,3 +1,5 @@
+# Regex Breakdown
+
 The function `validateEmail(email)` is designed to validate email addresses using a **regular expression**. This regular expression checks the structure of an email to ensure it adheres to common email formats. Let's break it down to understand how it works:
 
 ### **Regex Breakdown**

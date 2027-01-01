@@ -1,3 +1,5 @@
+# Side-by-Side Architectural Comparison
+
 Choosing between a **Monolith** and **Microservices** is fundamentally a trade-off between **in-process simplicity** and **distributed independence**. Every advantage microservices gain in independent scaling and team autonomy is paid for in network latency, eventual consistency, and operational complexity.
 
 ---

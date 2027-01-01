@@ -1,3 +1,5 @@
+# Strategy 1: Dynamic Script Loading (Promise-Based Remotes) — Recommended
+
 Hardcoding remote URLs in `webpack.config.js` (`remoteApp@http://localhost:3001/remoteEntry.js`) works during local development, but in real-world CI/CD pipelines, remote URLs change across environments (Dev, Staging, Production).
 
 Here are the **two main strategies** to dynamically load remote URLs in Webpack Module Federation:

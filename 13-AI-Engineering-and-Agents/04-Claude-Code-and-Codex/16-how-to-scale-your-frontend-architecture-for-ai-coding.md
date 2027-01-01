@@ -1,3 +1,5 @@
+# Code Organization
+
 **Title:** How to Scale Your Frontend Architecture for AI Coding Agents (With Practical Code Examples)
 
 When multiple AI coding agents (like Cursor, Claude Code, or Codex) work in parallel on a frontend codebase, architectural weak spots turn into merge conflicts, duplicated components, and bundle bloat within days. Scaling for a team of agents requires enforcing strict boundaries, predictable conventions, and automated guardrails across six core areas.

@@ -1,3 +1,5 @@
+# Detecting Newline Characters in a String
+
 In your code snippets, you are testing the use of newline characters (`\n`) in strings and using regular expressions (`RegExp`) to detect the presence of newline characters. Let's go over both functions and explain how they work.
 
 ### 1. **Detecting Newline Characters in a String**

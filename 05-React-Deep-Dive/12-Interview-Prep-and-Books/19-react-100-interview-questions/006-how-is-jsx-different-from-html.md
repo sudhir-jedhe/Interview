@@ -1,3 +1,5 @@
+# Question 6: How is JSX different from HTML?
+
 ### Question 6: How is JSX different from HTML?
 
 - **Category:** Comparison | **Level:** Beginner

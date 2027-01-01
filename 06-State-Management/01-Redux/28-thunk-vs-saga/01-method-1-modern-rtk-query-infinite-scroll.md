@@ -1,3 +1,5 @@
+# Method 1: Modern RTK Query Infinite Scroll (serializeQueryArgs + merge)
+
 ## Method 1: Modern RTK Query Infinite Scroll (`serializeQueryArgs` + `merge`)
 
 RTK Query has built-in support for merging Paginated API results directly in the endpoint definition.

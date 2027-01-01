@@ -1,3 +1,5 @@
+# Implementation
+
 `useSet` is a custom React hook that wraps JavaScript's native `Set` data structure in reactive state, exposing immutable-friendly helper methods (`add`, `delete`, `toggle`, `clear`, `reset`) that automatically clone the underlying `Set` so React detects reference changes and triggers re-renders reliably.
 
 ### Implementation

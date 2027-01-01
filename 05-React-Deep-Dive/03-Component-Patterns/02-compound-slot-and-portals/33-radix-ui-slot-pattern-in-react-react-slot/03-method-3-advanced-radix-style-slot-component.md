@@ -1,3 +1,5 @@
+# Method 3: Advanced Radix-style Slot Component (asChild pattern)
+
 ### Method 3: Advanced Radix-style `Slot` Component (`asChild` pattern)
 
 Libraries like **Radix UI** use a `<Slot>` component that merges its props (and ref) directly onto its immediate child element. This allows a component like `<Button asChild>` to render a link (`<a>`), route link (`<Link>`), or native `<button>` while retaining button styling.

@@ -1,3 +1,5 @@
+# Question 69: What is an Error Boundary in React, and what errors does it handle?
+
 ### Question 69: What is an Error Boundary in React, and what errors does it handle?
 
 - **Category:** Concept | **Level:** Intermediate

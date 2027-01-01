@@ -1,3 +1,5 @@
+# Step 1: Fluid Spacing Math Formula
+
 In Tailwind CSS v4, defining custom spacing variables inside the `@theme` directive under the `--spacing-*` namespace automatically registers them across all spacing utilities: padding (`p-*`), margin (`m-*`), gap (`gap-*`), width/height (`w-*`, `h-*`), and insets (`top-*`, `inset-*`).
 
 ---

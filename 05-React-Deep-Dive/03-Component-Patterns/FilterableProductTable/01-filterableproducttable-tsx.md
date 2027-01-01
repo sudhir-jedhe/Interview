@@ -1,3 +1,5 @@
+# FilterableProductTable.tsx
+
 Here is the refactored, fully typed **TypeScript** implementation of the `FilterableProductTable` architecture.
 
 It includes:

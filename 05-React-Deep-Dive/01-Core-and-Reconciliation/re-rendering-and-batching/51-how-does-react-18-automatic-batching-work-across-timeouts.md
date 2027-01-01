@@ -1,3 +1,5 @@
+# React 17 vs. React 18: What Changed?
+
 **Automatic Batching** groups multiple state updates (`setState`) into a single re-render cycle for optimal performance.
 
 While React 17 only batched updates triggered directly inside React Synthetic Event handlers, **React 18 batches state updates everywhere by default**—including native event listeners, `setTimeout`, Promises, and fetch callbacks.

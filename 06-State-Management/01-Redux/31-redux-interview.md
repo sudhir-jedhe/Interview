@@ -1,3 +1,5 @@
+# Q1: Do you need to keep all component states in Redux store?
+
 Here are detailed, interview-ready answers for **Q1 to Q35** from your Redux interview screenshots, complete with code examples where applicable.
 
 ---

@@ -1,3 +1,5 @@
+# Question 48: What is the difference between useEffect and useLayoutEffect?
+
 ### Question 48: What is the difference between `useEffect` and `useLayoutEffect`?
 
 - **Category:** Comparison | **Level:** Intermediate

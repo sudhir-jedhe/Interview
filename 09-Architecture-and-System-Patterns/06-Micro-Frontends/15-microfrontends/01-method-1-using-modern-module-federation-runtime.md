@@ -1,3 +1,5 @@
+# Method 1: Using Modern Module Federation Runtime Engine (Recommended)
+
 ## Method 1: Using Modern Module Federation Runtime Engine (Recommended)
 
 Modern Module Federation (v2.0+) moves container initialization from build-time configuration into a **runtime JavaScript SDK** (`@module-federation/enhanced`).

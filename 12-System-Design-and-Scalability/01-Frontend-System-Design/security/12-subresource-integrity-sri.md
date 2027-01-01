@@ -1,3 +1,5 @@
+# How SRI Prevents Supply Chain Attacks
+
 **Subresource Integrity (SRI)** is a browser security feature that verifies files fetched from external third-party servers—such as Content Delivery Networks (CDNs)—haven't been altered or tampered with before execution.
 
 When an application loads external scripts (`<script>`) or stylesheets (`<link>`), SRI allows developers to supply a base64-encoded cryptographic hash of the expected file content. Upon fetching the resource, the browser calculates its hash in real time. If the hashes do not match perfectly, the browser blocks execution immediately.

@@ -1,3 +1,5 @@
+# Approach 1: Latest-Ref Pattern (Zero Listener Re-attachments)
+
 ### Approach 1: Latest-Ref Pattern (Zero Listener Re-attachments)
 
 Storing `undo`, `redo`, `canUndo`, and `canRedo` inside a single `ref` updated on render allows `useEffect` to register the `keydown` listener **once** on mount while always invoking the latest callbacks:

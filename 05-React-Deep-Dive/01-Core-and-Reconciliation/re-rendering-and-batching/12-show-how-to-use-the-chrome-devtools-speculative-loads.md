@@ -1,3 +1,5 @@
+# Step 1: Open the Speculative Loads Panel
+
 Chrome DevTools includes a dedicated **Speculative loads** panel in the **Application** tab designed to inspect, debug, and trace speculation rules (both prefetch and prerender).
 
 ---

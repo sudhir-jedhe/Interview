@@ -1,3 +1,5 @@
+# Send Only What the Browser Needs (_Pass the field, not the record_)
+
 **Title:** How to Stop Your React App From Leaking Secrets (With Real-World Scenarios & Code)
 
 **Core Rule:** _"If it reaches the browser, a user can read it."_ Anything passed into Client Component props, bundled into client-side JavaScript, or returned in a Server Action / API payload is visible in DevTools, React Flight payloads, or the Network tab—even if you never render it on screen.

@@ -1,3 +1,5 @@
+# Step 1: Types & Server Action
+
 Implementing optimistic drag-and-drop reordering with React 19 combines `@hello-pangea/dnd` (or HTML5 Drag and Drop / `@dnd-kit`), **`useOptimistic`**, and **`startTransition`**.
 
 When a user drops an item, the client calculates the new array order locally, paints it instantly via `useOptimistic`, and triggers a Server Action in the background to persist the new sort orders in the database. If the server mutation fails, React automatically rolls back the list to its previous state.

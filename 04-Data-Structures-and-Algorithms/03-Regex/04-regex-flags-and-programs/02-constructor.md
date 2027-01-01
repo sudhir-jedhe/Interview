@@ -1,3 +1,5 @@
+# constructor
+
 ### 2. `constructor`
 
 *Returns the function that created the `RegExp` prototype (the `RegExp` constructor itself).*

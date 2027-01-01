@@ -1,3 +1,5 @@
+# Step 1: Define Hero Aspect & Height Tokens in @theme
+
 To configure a fluid background video hero banner in Tailwind CSS v4, combine **CSS `aspect-ratio` bounds (`min-h`/`max-h`)**, **`object-cover` absolute positioning**, and **`motion-reduce:` / `forced-colors:` accessibility fallbacks** so the video smoothly scales without clipping text, and swaps to a static poster when reduced motion is preferred.
 
 ---

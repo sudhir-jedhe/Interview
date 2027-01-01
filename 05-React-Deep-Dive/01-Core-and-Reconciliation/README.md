@@ -155,7 +155,7 @@ Follow steps **1 → 5** so theory builds naturally into code, quizzes, and hand
 ### Step 4: Output Traps & Quizzes (32)
 
 - [1.1. React re-render 1.md](Output-Based/31-react-re-render-1.md) ✅
-- [1.md](Output-Based/02-1.md) ✅
+- [1.md](Output-Based/02-code-snippet.md) ✅
 - [10. useLayoutEffect().md](Output-Based/21-uselayouteffect.md) ✅
 - [11. callback props.md](Output-Based/06-callback-props.md) ✅
 - [12. useEffect.md](Output-Based/04-useeffect.md) ✅

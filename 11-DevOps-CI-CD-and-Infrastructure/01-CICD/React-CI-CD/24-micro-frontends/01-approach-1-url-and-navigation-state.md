@@ -1,3 +1,5 @@
+# Approach 1: URL and navigation state
+
 ### **Approach 1: URL and navigation state**
 
 Use URLs for navigation and shareable state.

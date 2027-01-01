@@ -1,3 +1,5 @@
+# The Two-Step Lifecycle: SSR + Hydration
+
 What explain now what react hydration is
 
 **React hydration** is the process where React attaches to pre-rendered HTML in the browser, builds its internal Virtual DOM tree, wires up event listeners, and turns static markup into a fully interactive React application.

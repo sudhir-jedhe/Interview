@@ -1,3 +1,5 @@
+# The Evolution: Traditional SSR vs. Modern Streaming
+
 In React 18 and 19, **Streaming Server-Side Rendering (SSR)** and **Selective Hydration** eliminate the traditional "all-or-nothing" SSR waterfall. Instead of waiting for the entire page's data, HTML, and JavaScript to load before making anything interactive, React breaks the UI into independent chunks managed by `<Suspense>`.
 
 ---

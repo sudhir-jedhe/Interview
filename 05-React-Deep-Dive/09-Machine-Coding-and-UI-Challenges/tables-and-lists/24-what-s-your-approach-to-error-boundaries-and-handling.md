@@ -1,3 +1,5 @@
+# Error Boundary Architecture & Granular Placement
+
 A resilient error-handling architecture prevents a single component failure from crashing the entire application (the "white screen of death"), reports contextual telemetry to monitoring systems like Sentry, and presents actionable, localized recovery paths to the user.
 
 ---

@@ -1,3 +1,5 @@
+# Difference Between useState and useReducer
+
 In React, both `useState` and `useReducer` are used for managing state, but they serve different purposes and are suited for different use cases.
 
 - **`useState`** is the most straightforward and commonly used hook for simple state management in React.

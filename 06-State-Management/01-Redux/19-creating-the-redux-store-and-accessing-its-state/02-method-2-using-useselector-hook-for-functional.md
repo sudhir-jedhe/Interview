@@ -1,3 +1,5 @@
+# Method 2: Using useSelector() Hook (For Functional Components)
+
 #### **Method 2: Using `useSelector()` Hook (For Functional Components)**
 
 The `useSelector()` hook is part of `react-redux` and allows React functional components to **subscribe** to the Redux store and access specific parts of the state. It automatically re-renders the component when the relevant part of the state changes.

@@ -1,3 +1,5 @@
+# Conceptual Questions
+
 Implementing and managing **authorization** across a React (frontend) and Node.js (backend) stack is a favorite topic in full-stack interviews. Interviewers want to ensure you understand that frontend security is just for UX, while backend security is where actual authorization enforcement happens.
 
 Here are the most common React + Node.js authorization interview questions, broken down by category, along with concise answers.

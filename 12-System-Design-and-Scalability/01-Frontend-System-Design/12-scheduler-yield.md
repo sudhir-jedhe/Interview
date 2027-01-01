@@ -1,3 +1,5 @@
+# Scheduler Yield
+
 One 200 ms JavaScript task means a click has to wait up to 200 ms.
 The browser runs your code, handles input and updates the screen on one main thread.
 

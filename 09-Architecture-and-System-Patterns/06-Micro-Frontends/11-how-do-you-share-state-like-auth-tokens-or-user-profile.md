@@ -1,3 +1,5 @@
+# Cross-MFE State Sharing Strategies
+
 Sharing state across independent micro frontends (MFEs) requires a strategy that keeps individual apps loosely coupled while ensuring shared data—like authentication tokens, user profiles, or active themes—remains synchronized across the entire platform.
 
 Here are the **4 industry-standard architectural patterns** to manage cross-MFE state effectively.

@@ -1,3 +1,5 @@
+# Quick Comparison Summary
+
 The debate between **`type: "module"` (ES Modules / ESM)** and **CommonJS (CJS)** comes down to how JavaScript modules are defined, loaded, and executed in Node.js and modern browsers.
 
 Here is a comprehensive comparison of their differences, syntax, and when to use each.

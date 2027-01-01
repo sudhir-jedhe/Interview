@@ -1,3 +1,5 @@
+# Restaurant Reservation Widget
+
 To build a React component for a restaurant reservation widget with the given user flow, we will break down the task into several parts:
 
 1. **Initial Button:**

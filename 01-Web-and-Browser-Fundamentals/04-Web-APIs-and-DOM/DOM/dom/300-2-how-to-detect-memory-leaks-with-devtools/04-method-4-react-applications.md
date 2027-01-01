@@ -1,3 +1,5 @@
+# Method 4: React Applications
+
 ## Method 4: React Applications
 
 ### Symptoms

@@ -1,3 +1,5 @@
+# How does the node:path module handle cross-platform normalization and resolution?
+
 ### 24. How does the `node:path` module handle cross-platform normalization and resolution?
 
 **Deep Dive:**

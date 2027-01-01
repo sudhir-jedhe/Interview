@@ -1,3 +1,5 @@
+# What does git commit -m vs git commit -am do?
+
 **21. What does `git commit -m` vs `git commit -am` do?**
 
 * `-m`: Attaches a message to staged changes.

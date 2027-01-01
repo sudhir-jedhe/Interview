@@ -1,3 +1,5 @@
+# Four Subtle Bugs in the Current Snippet
+
 This `useAsync.md` pattern is a classic interview staple—having a single `{ status, value, error }` state object prevents impossible UI states (like `isLoading: true` and `error !== null` at the same time), and pairing `useCallback` with `immediate` gives callers clean control over both mount-time and manual execution.
 
 Before dropping it into your repository or using it in a live coding round, here is a focused review of the **subtle bugs hiding in this snippet**:

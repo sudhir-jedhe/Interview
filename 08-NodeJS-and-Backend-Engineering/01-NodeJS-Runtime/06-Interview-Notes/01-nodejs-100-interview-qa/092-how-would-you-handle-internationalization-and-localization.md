@@ -1,3 +1,5 @@
+# How would you handle internationalization and localization?
+
 ### 92. How would you handle internationalization and localization?
 
 Use libraries like `i18next`. Determine the client's preferred language from the `Accept-Language` HTTP header or user profile, and load the corresponding translation bundle.

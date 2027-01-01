@@ -1,3 +1,5 @@
+# Option 3: Standalone Tailwind CLI (Static HTML / General Projects)
+
 ### Option 3: Standalone Tailwind CLI (Static HTML / General Projects)
 
 1. **Install Tailwind CSS CLI:**

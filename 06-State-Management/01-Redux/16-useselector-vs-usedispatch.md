@@ -1,3 +1,5 @@
+# useSelector
+
 In React-Redux, the hooks `useSelector` and `useDispatch` are essential for interacting with the Redux store. They are part of the **React-Redux hooks API** and provide a more modern way to interact with the store compared to the older `connect` API. Let's break down the differences and use cases for each.
 
 ---

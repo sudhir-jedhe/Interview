@@ -1,3 +1,5 @@
+# Step 1: Measure Baseline Performance Metrics
+
 To debug a slow initial load dashboard with heavy bundles and multiple API requests, systematically profile the execution path from network ingestion to paint.
 
 ---

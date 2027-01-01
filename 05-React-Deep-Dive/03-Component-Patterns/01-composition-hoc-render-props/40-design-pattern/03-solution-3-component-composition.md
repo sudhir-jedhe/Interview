@@ -1,3 +1,5 @@
+# Solution 3: Component composition
+
 ### **Solution 3: Component composition**
 
 Sometimes you don't need Context at all. Pass a component as a slot instead of passing all its data through intermediate components.

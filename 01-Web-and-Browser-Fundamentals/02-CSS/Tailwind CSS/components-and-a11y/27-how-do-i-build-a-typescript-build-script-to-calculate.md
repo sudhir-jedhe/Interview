@@ -1,3 +1,5 @@
+# Linear Interpolation Math
+
 To calculate linear CSS `clamp()` formulas automatically, use the slope-intercept equation ($y = mx + b$) to interpolate between minimum and maximum viewport bounds.
 
 ---

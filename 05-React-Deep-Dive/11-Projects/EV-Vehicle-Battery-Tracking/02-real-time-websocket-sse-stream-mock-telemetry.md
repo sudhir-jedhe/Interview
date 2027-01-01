@@ -1,3 +1,5 @@
+# Real-Time WebSocket/SSE Stream & Mock Telemetry Simulator (src/hooks/useTelemetryStream.js
+
 Here is the complete implementation incorporating these enterprise fleet operations modules into the Spiro IoTHub codebase:
 
 - **Live WebSocket / SSE Simulation Feed:** Real-time event streaming updating GPS coordinates, velocity, packet logs, and fault triggers without manual polling.

@@ -1,3 +1,5 @@
+# Approach 3: Garbage collection monitoring
+
 ### **Approach 3: Garbage collection monitoring**
 
 Node.js supports performance entries for garbage collection.

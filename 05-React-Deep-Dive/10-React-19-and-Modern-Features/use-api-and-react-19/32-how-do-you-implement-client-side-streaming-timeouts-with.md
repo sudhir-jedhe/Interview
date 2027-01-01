@@ -1,3 +1,5 @@
+# Step-by-Step Implementation
+
 How do you implement client-side streaming timeouts with fallback content using Promise.race and use()?
 To prevent a slow network stream from hanging a `<Suspense>` boundary indefinitely, you can race the streaming promise against a client-side timeout promise using **`Promise.race()`** before unwrapping it with **`use()`**.
 

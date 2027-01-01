@@ -1,3 +1,5 @@
+# The Single-Roundtrip Lifecycle
+
 React Server Actions, the RSC wire format, cache revalidation, and optimistic updates work together as a single unified mutation lifecycle. Instead of the classic multi-step pattern—_trigger API $\rightarrow$ parse JSON $\rightarrow$ invalidate client store $\rightarrow$ trigger re-fetch_—React coordinates mutations and UI updates in a **single network roundtrip**.
 
 ---

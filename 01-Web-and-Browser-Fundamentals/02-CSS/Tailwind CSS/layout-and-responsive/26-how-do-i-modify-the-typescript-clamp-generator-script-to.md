@@ -1,3 +1,5 @@
+# Step 1: Extended TypeScript Generator (scripts/generate-fluid-tokens.ts)
+
 In Tailwind CSS v4, custom spacing tokens defined under the `--spacing-*` namespace in `@theme` automatically map to all spacing-based utilities: padding (`p-*`), margin (`m-*`), gap (`gap-*`), width/height sizing (`w-*`, `h-*`), and container insets.
 
 ---

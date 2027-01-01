@@ -1,3 +1,5 @@
+# Solution 2: Use Worker Threads for CPU-intensive work
+
 ### **Solution 2: Use Worker Threads for CPU-intensive work**
 
 For heavy calculations, use worker threads.

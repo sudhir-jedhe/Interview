@@ -1,3 +1,5 @@
+# Traditional CSS Approach
+
 Here is how a responsive **User Profile Card** looks when built with Traditional CSS versus Tailwind CSS:
 
 ### 1. Traditional CSS Approach

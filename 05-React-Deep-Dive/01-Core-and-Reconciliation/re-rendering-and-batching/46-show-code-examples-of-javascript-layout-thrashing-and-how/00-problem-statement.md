@@ -1,3 +1,5 @@
+# The Anti-Pattern: Layout Thrashing
+
 Layout thrashing occurs when JavaScript repeatedly interleaves **DOM reads** (requesting layout metrics) and **DOM writes** (modifying styles or structure). This forces the browser to recalculate layout synchronously on every iteration instead of waiting to batch changes at the end of the frame.
 
 ---

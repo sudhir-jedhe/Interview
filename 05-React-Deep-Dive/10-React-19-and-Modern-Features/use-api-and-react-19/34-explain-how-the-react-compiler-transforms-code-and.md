@@ -1,3 +1,5 @@
+# How the React Compiler Transforms Code
+
 The **React Compiler** (formerly codenamed _React Forget_) transforms React code from developer-friendly, unoptimized JavaScript into low-level, highly optimized execution code. It automates memoization at build time, eliminating the need to manually write `useMemo`, `useCallback`, or `React.memo`.
 
 ---

@@ -1,3 +1,5 @@
+# Method 2: Using React  Component
+
 ## Method 2: Using React `<Profiler>` Component
 
 React provides a built-in `<Profiler>` component that measures how long a subtree takes to render and _why_ it rendered.

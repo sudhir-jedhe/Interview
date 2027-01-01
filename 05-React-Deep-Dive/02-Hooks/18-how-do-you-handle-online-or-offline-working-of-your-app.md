@@ -1,3 +1,5 @@
+# Reliable Network Detection (Beyond navigator.onLine)
+
 Handling online and offline capabilities effectively requires a **three-tier architecture**: **State Detection**, **Offline Storage & Caching**, and **Background Synchronization / Conflict Resolution**.
 
 ---

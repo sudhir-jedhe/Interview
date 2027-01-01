@@ -1,3 +1,5 @@
+# String.prototype.matchAll(regexp)
+
 ### 2. `String.prototype.matchAll(regexp)`
 
 *Returns an Iterator yielding full match arrays (including capture groups) for every match in the string. Requires the `/g` flag.*

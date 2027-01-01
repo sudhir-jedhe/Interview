@@ -1,3 +1,5 @@
+# Solution 1: Use multiple selectors
+
 ### **Solution 1: Use multiple selectors**
 
 ```javascript

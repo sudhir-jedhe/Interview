@@ -1,3 +1,5 @@
+# Create The Host App
+
 Building a React Microfrontend (MFE) architecture from scratch is best achieved using **Webpack Module Federation**. This allows separate React applications to share components and dependencies at runtime.
 
 Because configuration order is critical to ensuring dependencies and state load correctly, follow these exact steps.

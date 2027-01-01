@@ -1,3 +1,5 @@
+# Method 1: readAsDataURL()
+
 ### **Method 1: readAsDataURL()**
 
 ```javascript

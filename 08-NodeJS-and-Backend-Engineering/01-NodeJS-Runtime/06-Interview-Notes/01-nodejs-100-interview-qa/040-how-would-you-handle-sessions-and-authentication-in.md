@@ -1,3 +1,5 @@
+# How would you handle sessions and authentication in a Node.js application?
+
 ### 40. How would you handle sessions and authentication in a Node.js application?
 
 * **Stateless (JWT):** The server issues a cryptographically signed token containing claims; clients send it in the `Authorization: Bearer <token>` header.

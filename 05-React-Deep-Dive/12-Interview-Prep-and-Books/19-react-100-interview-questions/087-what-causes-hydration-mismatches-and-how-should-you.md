@@ -1,3 +1,5 @@
+# Question 87: What causes hydration mismatches, and how should you debug them?
+
 ### Question 87: What causes hydration mismatches, and how should you debug them?
 
 - **Category:** Scenario | **Level:** Advanced

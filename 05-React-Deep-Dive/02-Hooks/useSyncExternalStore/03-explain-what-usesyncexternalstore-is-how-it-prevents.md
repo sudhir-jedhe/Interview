@@ -1,3 +1,5 @@
+# What is "Tearing"?
+
 `useSyncExternalStore` is a Hook introduced in React 18 designed specifically for **subscribing to external (non-React) data stores**—such as Redux, Zustand, browser APIs (`window.innerWidth`, `navigator.onLine`), or custom event emitters—while preventing **tearing** during concurrent rendering.
 
 ---

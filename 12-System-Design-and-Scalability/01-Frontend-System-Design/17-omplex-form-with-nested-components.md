@@ -1,3 +1,5 @@
+# Why choose controlled components?
+
 For a **complex form with nested components, I would prefer controlled components**, especially when the form requires centralized state management, validation, and communication between parent and child components.
 
 However, for very large forms, I would consider a hybrid approach using **React Hook Form**, which uses uncontrolled inputs by default and provides efficient form-state management.

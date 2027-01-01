@@ -1,3 +1,5 @@
+# Example 1: Matching the Word "for" with \B
+
 Let's break down each of your examples, where you're using the **`\B`** regular expression pattern, which is the **negation** of the word boundary anchor `\b`.
 
 ---

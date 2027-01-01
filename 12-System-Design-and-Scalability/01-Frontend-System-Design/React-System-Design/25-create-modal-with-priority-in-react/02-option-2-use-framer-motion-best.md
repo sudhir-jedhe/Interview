@@ -1,3 +1,5 @@
+# Option 2: Use Framer Motion (Best)
+
 ## Option 2: Use Framer Motion (Best)
 
 Install:

@@ -1,3 +1,5 @@
+# The Anatomy of Senior-Level Slip-ups
+
 Senior frontend interviews use deceptively simple tasks like a Dice Roller to expose whether an engineer relies on habit and luck or understands foundational math, state modeling, event handling, and accessibility.
 
 ---

@@ -1,3 +1,5 @@
+# Question 74: What is the difference between useTransition and startTransition?
+
 ### Question 74: What is the difference between `useTransition` and `startTransition`?
 
 - **Category:** Comparison | **Level:** Advanced

@@ -1,3 +1,5 @@
+# The Anatomy of the Legacy useRef Hack
+
 Before `useEffectEvent`, the standard React workaround for reading the latest props or state inside an effect without re-triggering that effect was the **"latest ref callback hack"** (often implemented via custom hooks like `useLatest`, `useEvent`, or manual `useRef` assignments).
 
 `useEffectEvent` replaces these hacks with a first-class, compiler-safe API that eliminates boilerplate and avoids concurrent rendering edge cases.

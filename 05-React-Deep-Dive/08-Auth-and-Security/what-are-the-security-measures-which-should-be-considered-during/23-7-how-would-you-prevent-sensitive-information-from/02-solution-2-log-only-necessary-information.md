@@ -1,3 +1,5 @@
+# Solution 2: Log only necessary information
+
 ## **Solution 2: Log only necessary information**
 
 Avoid logging:

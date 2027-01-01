@@ -1,3 +1,5 @@
+# 1xx: Informational
+
 HTTP status codes are standardized responses sent by a server to a client (such as a browser or API client) to indicate the result of the request. Each status code is a three-digit number, where:
 
 - The first digit indicates the **category** of the response.

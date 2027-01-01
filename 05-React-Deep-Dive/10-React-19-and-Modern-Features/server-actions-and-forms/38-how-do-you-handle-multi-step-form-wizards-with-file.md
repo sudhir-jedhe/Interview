@@ -1,3 +1,5 @@
+# Step 1: Define the Wizard Action & File Staging
+
 Handling file uploads across a multi-step wizard presents a unique challenge: **native `<input type="file" />` elements cannot retain their value across step re-renders or navigation for browser security reasons**, and raw `File` / `Blob` instances cannot be retained in persistent serializable state across server boundaries.
 
 The idiomatic solution in React 19 is **Staged / Eager Uploads**:

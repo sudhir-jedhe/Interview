@@ -1,3 +1,5 @@
+# Step 1: Install Playwright & Test Runner
+
 Automated visual regression testing ensures that updating design tokens (colors, spacing, typography, radii) doesn't introduce unintended layout shifts, broken contrast, or misaligned components.
 
 The industry standard approach combines **Storybook + Playwright Test Runner** (or Chromatic) running inside **GitHub Actions** against your component library.

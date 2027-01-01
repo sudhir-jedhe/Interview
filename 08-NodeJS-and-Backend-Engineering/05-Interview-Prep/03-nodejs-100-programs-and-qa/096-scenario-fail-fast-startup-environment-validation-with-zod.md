@@ -1,3 +1,5 @@
+# Scenario: Fail-Fast Startup Environment Validation with Zod Transforms
+
 ### 96. Scenario: Fail-Fast Startup Environment Validation with Zod Transforms
 
 **Architecture Breakdown:**

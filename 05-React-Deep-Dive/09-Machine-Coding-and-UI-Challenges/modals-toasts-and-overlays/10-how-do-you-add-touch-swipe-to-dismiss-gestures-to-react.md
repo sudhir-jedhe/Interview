@@ -1,3 +1,5 @@
+# Step-by-Step Implementation
+
 To add touch and mouse swipe-to-dismiss gestures to undo toast notifications, use standard **Pointer Events** (`onPointerDown`, `onPointerMove`, `onPointerUp`).
 
 Using Pointer Events handles both touch screens and mouse drag interactions with a single API, while updating `transform: translateX` directly on the DOM ref ensures 60/120 FPS performance without React re-render lag.

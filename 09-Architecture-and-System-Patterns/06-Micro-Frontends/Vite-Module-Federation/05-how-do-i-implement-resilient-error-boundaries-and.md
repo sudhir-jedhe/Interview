@@ -1,3 +1,5 @@
+# Step 1: Resilient Dynamic Remote Loader with Retries (loadRemoteWithRetry.ts)
+
 When building micro-frontends with dynamic remotes in Vite, network blips, CDN hiccups, or transient deployment mismatches can cause dynamic imports of `remoteEntry.js` or individual chunks to fail.
 
 A resilient micro-frontend architecture handles this using two cooperating layers:

@@ -1,3 +1,5 @@
+# Creating the Redux Store and Accessing Its State
+
 ### **Creating the Redux Store and Accessing Its State**
 
 In Redux, the **store** is the central object that holds the application's state and allows us to interact with it. It provides methods to dispatch actions, get the current state, and subscribe to changes. Let’s break down how to create and access the Redux store.

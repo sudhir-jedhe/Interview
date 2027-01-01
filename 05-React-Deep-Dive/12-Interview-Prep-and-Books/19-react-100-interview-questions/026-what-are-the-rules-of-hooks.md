@@ -1,3 +1,5 @@
+# Question 26: What are the Rules of Hooks?
+
 ### Question 26: What are the Rules of Hooks?
 
 - **Category:** Concept | **Level:** Beginner

@@ -1,3 +1,5 @@
+# Snapshot Testing
+
 ### Snapshot Testing
 
 **Snapshot testing** is a type of testing primarily used in JavaScript (and other programming languages) to verify the UI or output of a component at a specific point in time. It allows you to capture the "snapshot" (or current state) of the rendered output of a component or function, and then compare it with future outputs to detect unintended changes or regressions.

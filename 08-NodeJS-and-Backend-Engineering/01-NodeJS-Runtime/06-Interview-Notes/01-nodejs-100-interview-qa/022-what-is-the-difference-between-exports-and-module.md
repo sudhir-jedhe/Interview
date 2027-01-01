@@ -1,3 +1,5 @@
+# What is the difference between exports and module.exports?
+
 ### 22. What is the difference between `exports` and `module.exports`?
 
 `module.exports` is the actual object exported by CommonJS. `exports` is merely an initial reference pointing to `module.exports`. If you reassign `exports = ...`, you sever that link and export nothing.

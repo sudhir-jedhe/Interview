@@ -1,3 +1,5 @@
+# Modules: import and export
+
 In modern web development, **React** and **ES6 (ECMAScript 2015)** are deeply intertwined. ES6 introduced fundamental JavaScript features—such as classes, arrow functions, destructuring, modules, and template literals—that made writing React components cleaner, more concise, and more readable.
 
 Below is a guide to the most essential ES6 features and how they are used in React.

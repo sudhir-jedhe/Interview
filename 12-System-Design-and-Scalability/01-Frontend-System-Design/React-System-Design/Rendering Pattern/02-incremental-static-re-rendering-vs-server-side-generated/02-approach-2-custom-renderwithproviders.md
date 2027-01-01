@@ -1,3 +1,5 @@
+# Approach 2: Custom renderWithProviders
+
 ## Approach 2: Custom `renderWithProviders`
 
 Preferred production pattern.

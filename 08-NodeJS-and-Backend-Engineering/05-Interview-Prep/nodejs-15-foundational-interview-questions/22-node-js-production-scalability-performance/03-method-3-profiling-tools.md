@@ -1,3 +1,5 @@
+# Method 3: Profiling tools
+
 ### **Method 3: Profiling tools**
 
 - Node.js built-in profiler.

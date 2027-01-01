@@ -1,3 +1,5 @@
+# What is the difference between Git Porcelain and Plumbing commands?
+
 **88. What is the difference between Git Porcelain and Plumbing commands?**
 
 * **Porcelain:** High-level, user-friendly CLI commands designed for daily developer interaction (`git add`, `git commit`, `git checkout`).

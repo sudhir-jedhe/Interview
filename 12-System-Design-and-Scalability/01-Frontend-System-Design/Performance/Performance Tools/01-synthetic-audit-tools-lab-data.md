@@ -1,3 +1,5 @@
+# Synthetic & Audit Tools (Lab Data)
+
 **Front-End Performance Tools** are specialized utilities designed to measure, diagnose, profile, and monitor the speed, efficiency, and visual stability of web applications.
 
 To effectively optimize a front-end system, performance tools are grouped across **four distinct functional operational categories**:

@@ -1,3 +1,5 @@
+# Define the Action and Route Configuration
+
 React Router data routers handle mutations using **`action` functions** paired with the **`<Form>` component**. When a `<Form>` is submitted, React Router intercepts the browser request, executes the route's `action`, and **automatically revalidates** (re-runs) all active loaders on the page, keeping your UI in sync without manual state management.
 
 ---

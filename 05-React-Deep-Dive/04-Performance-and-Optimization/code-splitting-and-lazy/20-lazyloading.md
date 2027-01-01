@@ -1,3 +1,5 @@
+# Lazyloading
+
 // For example suppose you are visiting an e-commerce website where there are many list of items, It does not makes any sense to load all the items at once, instead it is better to fetch more items after user has seen the previous items.
 
 // Often we pre-fetch say 20 items and then fetch more items once the user has seen them by either scrolling down to end or with pagination.

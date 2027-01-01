@@ -23,7 +23,7 @@
 - [15-12-important-differences-number-parseint-and.md](15-12-important-differences-number-parseint-and.md) — 12. Important Differences: Number() , parseInt() , and parseFloat() (`1.0 KB`)
 - [16-13-senior-level-interview-questions.md](16-13-senior-level-interview-questions.md) — 13. Senior-Level Interview Questions (`2.9 KB`)
 - [17-javascript-type-coercion-15-senior-level-interview.md](17-javascript-type-coercion-15-senior-level-interview.md) — JavaScript Type Coercion – 15 Senior-Level Interview Questions and Answers (`14.9 KB`)
-- [18-0.md](18-0.md) — 0 (`2.0 KB`)
+- [18-0.md](18-scenario-2-empty-array-treated-as-available.md) — 0 (`2.0 KB`)
 - [19-final-quick-revision.md](19-final-quick-revision.md) — Final Quick Revision (`1.9 KB`)
 - [20-3-2-6-javascript-operators-complete-guide-for.md](20-3-2-6-javascript-operators-complete-guide-for.md) — 3.2.6 JavaScript Operators — Complete Guide for Senior Developers (`16.8 KB`)
 - [21-11-operator-precedence.md](21-11-operator-precedence.md) — 11. Operator Precedence (`3.6 KB`)

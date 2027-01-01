@@ -1,3 +1,5 @@
+# dotAll
+
 ### 3. `dotAll`
 
 *Returns `true` if the `/s` flag is set (allows `.` to match newlines `\n`).*

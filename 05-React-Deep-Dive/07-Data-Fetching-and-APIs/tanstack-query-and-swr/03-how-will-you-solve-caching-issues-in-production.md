@@ -1,3 +1,5 @@
+# Static Asset Invalidation (The Hash-and-HTML Rule)
+
 Production caching bugs usually manifest in two ways: **users receive stale JavaScript/CSS bundles after a deployment**, or **APIs return stale data / race conditions between client memory and server caches**.
 
 A robust caching strategy breaks the application into four distinct layers:

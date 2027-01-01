@@ -1,3 +1,5 @@
+# The Call-Site Inspector Utility (src/utils/tracer.js)
+
 To log **which function is being called from which exact file and line number**, you can inspect the runtime V8 execution stack without throwing a real uncaught exception.
 
 Here is a lightweight, zero-dependency **Caller Tracing Utility** you can drop into your code, along with an automatic wrapper for tracking React components and hooks.

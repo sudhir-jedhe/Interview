@@ -1,3 +1,5 @@
+# Three Subtle Improvements
+
 
 This `useArray` note is clean, well-typed, and hits the right core principles—especially typing `initialValue` as `T[] | (() => T[])` for native lazy initialization support, functional updaters with empty `useCallback` dependencies, and `useMemo` on the returned object.
 

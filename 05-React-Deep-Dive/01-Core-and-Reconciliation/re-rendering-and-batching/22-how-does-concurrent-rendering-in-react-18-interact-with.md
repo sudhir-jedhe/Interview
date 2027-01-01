@@ -1,3 +1,5 @@
+# The Problem: Concurrent Rendering vs. Dynamic Style Injection
+
 In React 18, **Concurrent Rendering** makes the render phase **asynchronous, interruptible, and repeatable**. React can start rendering a component tree, pause it to handle user input, discard in-flight work, or re-render a subtree multiple times before committing changes to the screen.
 
 This execution model introduces major issues for runtime CSS-in-JS libraries that inject styles dynamically, which is why **`useInsertionEffect`** was added.

@@ -1,3 +1,5 @@
+# Step 1: Create Drag-and-Drop Test Helpers
+
 Testing drag-and-drop reordering in Playwright requires handling two different implementation types:
 
 1. **HTML5 Native Drag-and-Drop API** (`dragstart`, `dragover`, `drop`)

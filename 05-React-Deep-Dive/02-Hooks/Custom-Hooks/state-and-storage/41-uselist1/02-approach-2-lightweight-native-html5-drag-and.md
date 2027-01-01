@@ -1,3 +1,5 @@
+# Approach 2: Lightweight Native HTML5 Drag-and-Drop
+
 ### Approach 2: Lightweight Native HTML5 Drag-and-Drop
 
 When zero external dependencies are required, rely directly on HTML5 `dragstart`, `dragover`, and `drop` events with an indicator line showing the target insertion boundary.

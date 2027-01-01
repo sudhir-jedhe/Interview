@@ -1,3 +1,5 @@
+# Offload Theme Values to CSS Custom Properties (Best Approach)
+
 When a theme changes in React, massive re-renders usually happen because the root theme context changes its reference, forcing every consumer component—and often entire subtrees—to run their render phase.
 
 ---

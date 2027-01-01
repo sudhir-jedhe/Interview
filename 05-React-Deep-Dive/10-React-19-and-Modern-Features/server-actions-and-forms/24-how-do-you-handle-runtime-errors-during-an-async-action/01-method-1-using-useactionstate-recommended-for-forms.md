@@ -1,3 +1,5 @@
+# Method 1: Using useActionState (Recommended for Forms)
+
 ## Method 1: Using `useActionState` (Recommended for Forms)
 
 When working with forms or mutations managed by `useActionState`, runtime errors are best handled by catching them inside the action function and returning an **error object** as part of the action state. This avoids throwing unhandled exceptions that break the UI.

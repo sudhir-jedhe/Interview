@@ -1,3 +1,5 @@
+# How does Node.js handle garbage collection?
+
 ### 38. How does Node.js handle garbage collection?
 
 Node.js relies on the V8 GC. Memory is divided into:

@@ -1,3 +1,5 @@
+# Core Philosophy
+
 A structured breakdown of the concepts illustrated in the **"Loading States Are Product Communication"** guide:
 
 ---

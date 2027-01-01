@@ -1,3 +1,5 @@
+# Method 2: Simple event-loop lag measurement
+
 ### **Method 2: Simple event-loop lag measurement**
 
 ```javascript

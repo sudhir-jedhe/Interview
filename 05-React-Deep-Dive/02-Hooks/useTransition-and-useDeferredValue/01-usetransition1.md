@@ -1,3 +1,5 @@
+# Reference
+
 **`useTransition`** is a React Hook that lets you update state without blocking the UI, allowing critical interactions (like typing in an input or clicking a button) to remain snappy and responsive while heavy background rendering occurs.
 
 ---

@@ -1,3 +1,5 @@
+# Key Structural Differences
+
 The shift from **`createAsyncThunk`** to **`RTK Query (RTKQ)`** represents the evolution of modern Redux: moving away from writing low-level, imperative data-fetching plumbing and toward an automated, declarative data-caching layer.
 
 While `createAsyncThunk` requires manual state management for loading, errors, and caching, RTK Query eliminates this boilerplate by handling network status, de-duplication, and cache invalidation out of the box.

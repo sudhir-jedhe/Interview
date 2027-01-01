@@ -1,3 +1,5 @@
+# What is Re-Rendering?
+
 ### What is Re-Rendering?
 
 In React, **re-rendering** is the process where React calls a component function again to compute its updated Virtual DOM (VDOM). React compares this new VDOM against the previous VDOM (a process called **Reconciliation**) to decide whether real DOM updates are required.

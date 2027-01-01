@@ -1,3 +1,5 @@
+# Solution 3: Selector-based subscriptions
+
 ### **Solution 3: Selector-based subscriptions**
 
 For more complex applications, consider:

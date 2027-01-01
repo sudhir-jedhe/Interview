@@ -1,3 +1,5 @@
+# Solution 1: Split Contexts
+
 ### **Solution 1: Split Contexts**
 
 Separate frequently changing state from stable actions.

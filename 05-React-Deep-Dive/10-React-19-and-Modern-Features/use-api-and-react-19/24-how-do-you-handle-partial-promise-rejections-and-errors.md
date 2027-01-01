@@ -1,3 +1,5 @@
+# Strategy 1: Isolated Error Boundaries per  Slot (Recommended)
+
 When streaming multiple parallel promises, handling partial failures is critical so that a failure in one non-essential data source does not crash the entire page or bring down sibling components.
 
 In React 19, you handle partial rejections using three primary strategies depending on your architectural needs:

@@ -1,3 +1,5 @@
+# Step 1: Install next-themes
+
 Integrating `next-themes` with Tailwind CSS v4 in the Next.js App Router prevents flash of unstyled content (FOUC) and ensures server-safe hydration when switching themes.
 
 ---

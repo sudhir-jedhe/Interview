@@ -1,3 +1,5 @@
+# Step 1: Create a docker-compose.yml file
+
 To run **PostgreSQL** using Docker Compose, you need to create a `docker-compose.yml` file and start it via the terminal.
 
 ---

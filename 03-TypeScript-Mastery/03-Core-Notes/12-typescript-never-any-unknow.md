@@ -1,3 +1,5 @@
+# any Type
+
 The TypeScript types `any`, `unknown`, and `never` have different purposes and behaviors, and understanding their differences is key to writing type-safe code. Here's a detailed comparison:
 
 ### **1. `any` Type**

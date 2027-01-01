@@ -1,3 +1,5 @@
+# Why startTransition Is Essential for Retries
+
 How do you reset React Error Boundaries and retry failed streamed promises using startTransition?
 
 When a streamed promise rejects, the `use()` hook throws the error into the nearest `<ErrorBoundary>`.

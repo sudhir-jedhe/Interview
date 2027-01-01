@@ -1,3 +1,5 @@
+# Why Use .env Files? (The Twelve-Factor App Pattern)
+
 **`.env`** (Environment) files are plain text files used in software development to store sensitive or environment-specific configuration data—such as database URLs, API keys, port numbers, and secret tokens—separately from your application's source code.
 
 ---

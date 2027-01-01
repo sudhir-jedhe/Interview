@@ -1,3 +1,5 @@
+# Parsing & Validating Query Strings Safely
+
 ### 30. Parsing & Validating Query Strings Safely
 
 **Deep Dive:**
